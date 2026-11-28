@@ -1,0 +1,91 @@
+{
+  "verification_id": "S1B-SRC-002-CHECK-1",
+  "executed_at_utc": "2026-09-08T21:25:52.2017577Z",
+  "scope": "Source byte equality and inventory extraction only; not application or behavioral testing.",
+  "file_count": 12,
+  "all_hashes_match": true,
+  "backend01_matrix_module_count": 30,
+  "backend01_matrix_has_SupportLookup": false,
+  "backend01_matrix_modules": [
+    "Tenancy",
+    "Identity",
+    "Authorization",
+    "Agents",
+    "AgentHierarchy",
+    "AgentPaymentAccounts",
+    "FloatLedger",
+    "Deposits",
+    "CustomizedDeposits",
+    "ManualDeposits",
+    "Withdrawals",
+    "WithdrawalReasons",
+    "Routing",
+    "Presence",
+    "Ranking",
+    "Fraud",
+    "Reporting",
+    "AgentDebtWriteOffs",
+    "FloatTransfers",
+    "Audit",
+    "Notifications",
+    "Telegram",
+    "Realtime",
+    "Iframe",
+    "ProviderIntegrations",
+    "Idempotency",
+    "Reconciliation",
+    "EmergencyControls",
+    "SystemHealth",
+    "Files"
+  ],
+  "files": [
+    {
+      "path": "00-README-DOCUMENTATION-INDEX.md",
+      "matches": true
+    },
+    {
+      "path": "spec/ERRATA-V4.4.md",
+      "matches": true
+    },
+    {
+      "path": "spec/agent_payment_platform_authoritative_v4_4_Final.md",
+      "matches": true
+    },
+    {
+      "path": "implementation/02-MODULE-DEPENDENCY-MAP.md",
+      "matches": true
+    },
+    {
+      "path": "implementation/01-IMPLEMENTATION-ROADMAP.md",
+      "matches": true
+    },
+    {
+      "path": "backend/01-BACKEND-ARCHITECTURE.md",
+      "matches": true
+    },
+    {
+      "path": "backend/02-LARAVEL-MODULE-STRUCTURE.md",
+      "matches": true
+    },
+    {
+      "path": "backend/04-FINANCIAL-TRANSACTION-PATTERNS.md",
+      "matches": true
+    },
+    {
+      "path": "domains/15-FRAUD-RISK.md",
+      "matches": true
+    },
+    {
+      "path": "domains/22-SUPPORT-LOOKUP.md",
+      "matches": true
+    },
+    {
+      "path": "domains/24-LIMITS-CAPS-AND-TIME-WINDOWS.md",
+      "matches": true
+    },
+    {
+      "path": "domains/25-PROVIDER-INITIATED-REVERSALS-AND-HOLD-REVOCATIONS.md",
+      "matches": true
+    }
+  ]
+}

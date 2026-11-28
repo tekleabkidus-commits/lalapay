@@ -1,0 +1,94 @@
+--- REQ031/COMPOSITION-OWNER.md
++++ REQ032/COMPOSITION-OWNER.md
+@@ -44,3 +44,5 @@
+ The initial run passed 36 methods because importing a TestCase directly also exposed its 17 unchanged profile methods to unittest discovery. That actual evidence is retained. The import now references the helper's module, and the final focused run passes 22 owner methods without skips. No original failure/evidence was discarded. No unchanged application/source full suite or archive was repeated. No private material, crypto, file lease, native process/service, socket, container, database, actual filesystem audit/fsync or resource deletion was created or performed.
+ 
+ Source2.1.0/Kit1.0.1 remain active; r3 NOT_ADOPTED, G004-A/B/C/FX01–13, qualified/full-fixture/full-E0/UI/hosted gates remain open. REQ030 profile is accepted only in its pure metadata scope. This owner implementation requires its own exact independent review.
++
++S1B-OWN-031-F01 repair: begin_teardown previously chose its component method or a successful no-op before acquiring dispatch's owner lock. A request queued while creation had not assigned the controller could therefore return without leaving PRECHECK or revoking the graph. The method lookup now happens inside the dispatched operation, with no no-op fallback. A new deterministic clock/dispatch-barrier regression retains the two-plane pre-repair failure, then checks queued calls after both successful and failed construction. Successful creation at PRECHECK followed by teardown correctly rejects and revokes; failed creation leaves no graph and teardown rejects. Explicit pre-construction rejection and genuine orderly metadata transitions from both PROVISION and TEST pass in both planes. The final focused suite has 24 methods; the intermediate23-method passing run remains retained. This is an inert concurrency repair, not actual shutdown or resource cleanup evidence.
+--- REQ031/composition_owner.py
++++ REQ032/composition_owner.py
+@@ -283,7 +283,9 @@
+         return self._dispatch(lambda: self._channel(consumer).finish_inert_exchange(response, flags=flags))
+ 
+     def begin_teardown(self):
+-        return self._dispatch(self._run.begin_teardown if self._run else lambda: None)
++        # Resolve the component only after dispatch acquires the owner lock.
++        # A call queued during create must evaluate the resulting graph state.
++        return self._dispatch(lambda: self._run.begin_teardown())
+ 
+     def revoke(self):
+         return self._dispatch(self._latch, cleanup=True)
+--- REQ031/test_composition_owner.py
++++ REQ032/test_composition_owner.py
+@@ -153,6 +153,70 @@
+         self.assertTrue(all(c.closed for c in calls)); self.assert_revoked()
+         with self.assertRaises(CompositionOwnerFailure): self.o.create(**self.inputs)
+ 
++    def test_teardown_queued_during_create_resolves_actual_state_under_dispatch_lock(self):
++        for plane in ('local', 'ci'):
++            for constructor_fails in (False, True):
++                with self.subTest(plane=plane, constructor_fails=constructor_fails):
++                    inputs = test_composition_profile.CompositionTests().inputs(plane)
++                    clock_entered, clock_release, dispatch_entered = (threading.Event() for _ in range(3))
++                    clock_calls = 0; results = {}; observations = []
++                    def clock():
++                        nonlocal clock_calls
++                        clock_calls += 1
++                        if clock_calls == 1:
++                            clock_entered.set()
++                            if not clock_release.wait(timeout=3): raise RuntimeError('INERT-TEST-GATE-TIMEOUT')
++                            if constructor_fails: raise RuntimeError('INERT-CONSTRUCTOR-FAULT')
++                        return 100.0
++                    class ObservedOwner(DisabledCompositionOwner):
++                        def _dispatch(self, operation, *, cleanup=False):
++                            observations.append((self._run is None, self._busy))
++                            dispatch_entered.set()
++                            return super()._dispatch(operation, cleanup=cleanup)
++                    backend = MemoryBackend()
++                    owner = ObservedOwner(clock=clock, wall_clock_ms=lambda: 1_000_000, backend=backend,
++                                          effects=InertEffects(), native_adapter=InertAdapter(inputs['native']))
++                    def create():
++                        try: owner.create(**inputs); results['create'] = 'returned'
++                        except CompositionOwnerFailure: results['create'] = 'denied'
++                    def teardown():
++                        try: owner.begin_teardown(); results['teardown'] = 'returned'
++                        except CompositionOwnerFailure: results['teardown'] = 'denied'
++                    creator = threading.Thread(target=create); caller = threading.Thread(target=teardown)
++                    creator.start()
++                    try:
++                        self.assertTrue(clock_entered.wait(timeout=2))
++                        caller.start(); self.assertTrue(dispatch_entered.wait(timeout=2))
++                        self.assertEqual([(True, True)], observations)
++                    finally:
++                        clock_release.set(); creator.join(timeout=3)
++                        if caller.ident is not None: caller.join(timeout=3)
++                    self.assertFalse(creator.is_alive() or caller.is_alive())
++                    self.assertEqual({'create': 'denied' if constructor_fails else 'returned', 'teardown': 'denied'}, results)
++                    state = owner.snapshot()
++                    if constructor_fails:
++                        self.assertEqual('NOT_CREATED', state.construction); self.assertEqual((), state.channels)
++                        self.assertIsNone(owner._registry._active)
++                    else:
++                        self.assertEqual('CLEANUP_PENDING', state.phase); self.assertTrue(state.failed)
++                        self.assertTrue(all(closed and not pending for _, closed, _, pending in state.channels))
++                        self.assertTrue(owner._registry._pending)
++                    self.assertEqual([], backend.lines)
++
++    def test_uncreated_and_genuine_orderly_teardown_states_remain_distinct(self):
++        for plane in ('local', 'ci'):
++            for phase in ('PROVISION', 'TEST'):
++                self.owner(plane, create=False)
++                with self.assertRaisesRegex(CompositionOwnerFailure, '^COMPOSITION_GRAPH_UNAVAILABLE$'):
++                    self.o.begin_teardown()
++                self.assertEqual('NOT_CREATED', self.o.snapshot().construction)
++                self.assertIsNone(self.o._registry._active)
++                self.o.create(**self.inputs); self.through(phase)
++                self.o.begin_teardown(); self.assertEqual('TEARDOWN', self.o.snapshot().phase)
++                self.assertFalse(self.o.snapshot().failed)
++                self.exchange('db.provision', 'database-bootstrap')
++                self.o.revoke(); self.assert_revoked()
++
+     def test_dependency_shapes_reject_without_run_claim_or_adapter_calls(self):
+         for changes in [dict(clock=None), dict(wall_clock_ms=0), dict(utc_clock=False), dict(backend=object()),
+                         dict(effects=object()), dict(native_adapter=object())]:

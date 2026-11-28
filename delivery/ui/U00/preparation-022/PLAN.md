@@ -1,0 +1,3 @@
+# Backoffice addenda reconciliation
+
+Author named facts for twelve still-unnamed frontend03 units: cross-cutting rules and required acceptance; statement/limit addenda; debt write-offs, recovery disputes and full transfer corrections. Preserve frozen004/016/019 ledgers and original967/195 discrepancy. Source2.1.0 and adopted1.0.1 govern. This is interpretation-only work while B reviews021;112 frontend inputs and16 artifacts remain byte-identical. Every fact implementation status stays OPEN. Review against exact domain/API/security owner context, including no new dual requirement for dispute annotation and full transfer correction's debt/financial-stop guards. Archive the exact inputs and output bytes for every validation invocation, including failures.

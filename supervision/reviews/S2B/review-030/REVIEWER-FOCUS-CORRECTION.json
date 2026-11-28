@@ -1,0 +1,7 @@
+{
+  "original_spec_sha256": "1a2b4c13917d621dc172edc9e6d52383de88674a974f8e62f0b93a58c55d2da5",
+  "original_result": "5 PASS,1 reviewer focus-precondition failure; both draft transitions passed before the unrelated-copy focus assertion",
+  "correction": "Focus the input after checking the checkbox, before testing unrelated-copy focus preservation. Original sources/raw/results preserved. Only affected test selected for rerun.",
+  "source_under_test_mutation": "NONE",
+  "serialization_qualification": "The helper decoded existing CRLF bytes and wrote through Windows text translation, yielding CRCRLF plus the one focus insertion. Exact byte transformation verified; whitespace-only serialization is not another test behavior change."
+}

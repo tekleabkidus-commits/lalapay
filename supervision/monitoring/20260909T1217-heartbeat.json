@@ -1,0 +1,44 @@
+{
+  "at_utc": "2026-09-09T12:18:51.810138+00:00",
+  "heartbeat_trigger_utc": "2026-09-09T12:17:48.941Z",
+  "automation_id": "supervise-lalapay-delivery",
+  "control_before_sha256": "90c5784f8e1975c5014594cb289156aaf65fe814d837c553b2c5f809e562dca7",
+  "control_after_sha256": "aa96320c8b448c38de75511f10b4e03be4d4e2e0408f4b3b1da6a01eedd279d5",
+  "observations": [
+    {
+      "path": "supervision/reviews/S1B/r41/evidence-audit.json",
+      "bytes": 27835,
+      "sha256": "504e1e9997867d1b567d18f12be086cf48872610dde81c122fc56790cd058f09",
+      "modified_at_utc": "2026-09-09T12:16:20.805530+00:00",
+      "scope": "Fresh unsealed progress evidence only; no result accepted."
+    },
+    {
+      "path": "supervision/reviews/S1B/r41/independent-decoder-results.json",
+      "bytes": 1966,
+      "sha256": "fcc1d6daf668e7a5e9365d566306cf218ceb51521bd672b096e8f16b67d1dd7a",
+      "modified_at_utc": "2026-09-09T12:14:11.328879+00:00",
+      "scope": "Fresh unsealed progress evidence only; no result accepted."
+    },
+    {
+      "path": "delivery/ui/U00/preparation-031/capture-checkpoint.py",
+      "bytes": 15875,
+      "sha256": "c0bbf448bf6dcedc4adc5f6007782563457a04331b61d50d2fe6dc04e4e93a1a",
+      "modified_at_utc": "2026-09-09T12:18:38.232421+00:00",
+      "scope": "Fresh unsealed progress evidence only; no result accepted."
+    },
+    {
+      "path": "delivery/ui/U00/preparation-031/CAPTURE-NARRATIVE.md",
+      "bytes": 8070,
+      "sha256": "053ec9efebe1947ab2e6a043316f01796c81fff96451f6305b0341330f4435d3",
+      "modified_at_utc": "2026-09-09T12:17:59.818319+00:00",
+      "scope": "Fresh unsealed progress evidence only; no result accepted."
+    }
+  ],
+  "engineering": "B041 independentresult12:14/evidenceaudit12:16 fresh; count resets0. No sealed041 report yet; A legitimately waits B.",
+  "ui": "031capture script/narrative12:17 fresh after canonical/viewport work. No immutable031 request yet; B legitimately awaits it.",
+  "user_status_response": "User asked currentstage; answered foundationE0.03 thirdofsix andU0.02 secondoffour, no completedstages. Checkpointnumbers41/31 are reviewbatches, not stages. Work authorization unchanged.",
+  "readiness": "Runbook/plan/currenthandoffs read; no dependency or stageacceptance changed.",
+  "messages_sent": 0,
+  "new_acceptance": false,
+  "user_action_required": false
+}

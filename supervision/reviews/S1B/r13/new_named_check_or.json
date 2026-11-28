@@ -1,0 +1,15 @@
+{
+  "scope": "Static supported-subset SQL/metadata and PHP-wrapper checks only; runtime rollout/evidence claims are not proven",
+  "result": "FAIL",
+  "migrations": [
+    {
+      "migration": "2026_09_09_000001_expand_example.php",
+      "errors": [
+        {
+          "rule": "MIG005",
+          "detail": "Existing CHECK additions require reviewed old/new semantics; this subset supports only the exact staged column IS NOT NULL form, never list/equality/OR substitutes"
+        }
+      ]
+    }
+  ]
+}

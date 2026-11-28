@@ -1,0 +1,653 @@
+{
+  "stages": [
+    {
+      "id": "E0",
+      "review_focus": [
+        "Reconcile the root live manifest's 160 documents with the full package inventory; preserve baseline 2.1.0 bytes and classify document validation separately from runtime evidence.",
+        "Inspect module ownership and dependency enforcement: controllers call application contracts, Reporting stays read-only, FloatLedger owns ledger append, and Shared Support does not accumulate business logic.",
+        "Check locked runtime/dependency versions, configuration caching, required PHP extensions and independent local/ci/staging/production connection and storage identities.",
+        "Verify separate app_rw, app_ro and migration identities; protected financial schema uses exact decimals, tenant/composite constraints and TEXT plus CHECK state vocabularies.",
+        "Review correlation, redaction, stable error envelopes, in-transaction audit and pure-database outbox insertion before publisher machinery exists.",
+        "Inspect PostgreSQL-backed CI, intentional negative architecture/migration fixtures, health deployment and EXPAND-compatible application rollback evidence."
+      ],
+      "failure_probes": [
+        "Substitute the historical manifest for the root manifest in a temporary fixture; validation must reject it rather than claiming a newer baseline passes.",
+        "Attempt schema alteration with the runtime identity and data mutation with the read-only identity; preserve actual PostgreSQL results.",
+        "Inject a foreign-model import, controller query, floating money column and financial observer write into isolated negative fixtures; the intended checks must detect each.",
+        "Roll back a health command after state, audit and outbox insertion; none may survive while a successful command preserves one correlation identity.",
+        "Boot cached configuration with a missing secret or unavailable dependency; ensure safe readiness failure without secret-bearing output."
+      ],
+      "fix_boundaries": [
+        "Locally fix scaffolding, lint, configuration examples, tests and harmless health behavior when source requirements are clear; preserve unrelated user changes.",
+        "Do not rewrite the original release or relabel a documentary PASS as application verification.",
+        "Treat hosting items marked VERIFY as unresolved until current official runtime evidence exists; do not provision production accounts or invent platform support.",
+        "Keep migrations reversible through the documented compatibility strategy; do not delete financial history or weaken protected-table checks to make CI pass."
+      ],
+      "handoff_emphasis": [
+        "Record exact application root, repository revision, dirty changes, lockfiles and available command entry points; distinguish inspected files from assumed repository structure.",
+        "List each CI lane as configured, executed, passed, failed or unavailable, including missing PostgreSQL or non-production deployment access.",
+        "Record module contracts, role grants and environment VERIFY items that E1–E5 must consume; mark the health slice's actual deployment status."
+      ],
+      "evidence_expected": [
+        "Baseline identity and hash outputs with command, working directory and date; negative verifier outcomes from isolated copies.",
+        "Architecture, dependency, migration and PostgreSQL-role check outputs tied to the reviewed revision.",
+        "Health request/response, rollback and non-production deployment records when actually executed; otherwise precise NOT_RUN reasons."
+      ]
+    },
+    {
+      "id": "E1",
+      "review_focus": [
+        "Trace credential-derived TenantContext through HTTP, reused workers, schedulers and CLI, including finally-path cleanup, tenant-aware raw SQL and cache/storage/channel prefixes.",
+        "Check tenant isolation at application scope and composite-FK levels, uniform foreign/nonexistent resource responses and explicitly audited SaaS context.",
+        "Review idempotent provisioning and seed verification, one enabled V1 operating currency, immutable tenant currency and truthful onboarding prerequisites.",
+        "Inspect typed versioned setting history and stored UTC day windows; historical limit membership cannot be recomputed from the current timezone or configuration.",
+        "Reconcile the exact 11-key FeatureGate catalog, defaults, platform boundaries, tenant settings, dependencies and agent allowances; permissions are evaluated separately.",
+        "Review lifecycle entry restrictions, recovery/wind-down exemptions, activation coverage and offboarding disposition gates; E2 authorization and Files dependencies remain explicit."
+      ],
+      "failure_probes": [
+        "Fail a tenant-A job and execute tenant-B work on the same worker; no A context, rows, object keys or channels may survive.",
+        "Send a mismatched tenant header, foreign ID and missing ID; the header cannot override credentials and safe resource responses must not leak membership.",
+        "Race timezone/setting edits around 23-hour, 25-hour and transition days; reject gaps/overlaps and ensure an edit cannot replenish allowance.",
+        "Disable a feature or suspend a tenant after work is submitted; new entry must stop while permitted completion/recovery remains operable.",
+        "Retry partially completed provisioning and activation with missing dual holders or certification; no duplicate seeds or fabricated activation readiness."
+      ],
+      "fix_boundaries": [
+        "Fix isolation, seed idempotency, configuration validation and centralized feature resolution locally within the source catalog.",
+        "Do not add feature keys, currencies, permission names or lifecycle exemptions without the owning contract; preserve disabled business-dependent policies.",
+        "Do not rewrite historical windows or consumption to repair current settings; use documented history and change-control mechanisms.",
+        "Keep protected adapters fail-closed until E2 is integrated, and keep real branding uploads unavailable until authorized Files behavior and scan integration are verified."
+      ],
+      "handoff_emphasis": [
+        "Inventory every delivered entry point and model with its tenant-context and isolation evidence, including reused-worker coverage.",
+        "List seed groups and activation checklist items by implemented/verified/missing status; separate onboarding mechanism from actual tenant approval.",
+        "Carry exact setting snapshot moments, timezone-window decisions, FeatureGate keys and E2/E5 integration dependencies to later sessions."
+      ],
+      "evidence_expected": [
+        "Two-tenant HTTP/job/CLI/SQL tests and database constraint outcomes against PostgreSQL.",
+        "Historical setting/window fixtures showing immutable old membership and exact current headroom across timezone transitions.",
+        "Feature default/dependency matrix, lifecycle entry/completion matrix and provisioning retry results."
+      ]
+    },
+    {
+      "id": "E2",
+      "review_focus": [
+        "Inspect agent, tenant staff and SaaS realm separation across tables, guards, sessions, reset flows and permission resolution.",
+        "Verify deny precedence, boundary removal, multiple-role resolution, anti-self-escalation and fresh PostgreSQL authority for dangerous actions.",
+        "Review session-bound MFA enrollment, recovery, step-up freshness, revocation and intent preservation without storing secrets in logs or browser URLs.",
+        "Check exact-payload dual approval with distinct current eligible checkers, canonical PENDING/APPROVED/REJECTED/EXPIRED/EXECUTED states and atomic execution consumption.",
+        "Inspect mandatory-dual activation coverage, emergency operator readiness, sensitive-access audit and replacement of E1 fail-closed adapters.",
+        "Trace Files authorization from upload initialization through byte-stable completion and synchronous authoritative digest, asynchronous scanning, quarantine, current authorized signed reads and retention."
+      ],
+      "failure_probes": [
+        "Remove an actor's boundary/permission after approval but before execution; cached or earlier authority must not authorize the dangerous action.",
+        "Attempt self-approval, cross-realm session use, stale MFA and changed payload/evidence; each must reject without partial state or money effects.",
+        "Race approval expiry, rejection and execution; exactly one legal settlement occurs, with no invented shared CANCELLED approval state.",
+        "Swap upload bytes, mismatch tenant/entity, race duplicate completion or request PENDING/quarantined content; digest binding and authorized availability must hold.",
+        "Revoke file access after a prior view and retry a new signed-read request; current authority must be enforced without public object exposure."
+      ],
+      "fix_boundaries": [
+        "Fix realm isolation, authorization guards, approval binding and private Files code in the local repository with targeted negative tests.",
+        "Do not grant Owner universal bypass, add undocumented permissions or make approval an alternative to current resource/permission checks.",
+        "Keep workflow-specific evidence gates: synchronous upload completion does not mean scan availability, and funding submission is not generically blocked merely because its completed proof awaits scanning.",
+        "Do not enable evidence deletion or scanning exceptions without the owner policy; E5 scan workers and hosting/retention decisions remain separate dependencies."
+      ],
+      "handoff_emphasis": [
+        "Record delivered realm endpoints, canonical permission/state catalogs, unresolved compact DTO contracts and E1 adapter integration status.",
+        "Track each dangerous action's MFA, checker independence, payload/version/evidence binding and execution-time revalidation coverage.",
+        "Record Files object classes, completion/scan/read states, queue dependencies, retention decisions and which consumers may use each evidence state."
+      ],
+      "evidence_expected": [
+        "Authorization and separation-of-duties matrix results, including revocation between proposal and execution.",
+        "Concurrent approval settlement outputs showing one atomic effect with original payload binding.",
+        "Private upload/digest/quarantine/signed-read tests and actual scanner integration outputs, clearly separating fixtures from real scanning."
+      ]
+    },
+    {
+      "id": "E3",
+      "review_focus": [
+        "Trace exact Money/Rate/Percent representations, currency-scale wire strings and overflow/rounding rules to the single owner; reject binary float arithmetic.",
+        "Inspect append-only ledger constraints, permanent effect identities, replay projections, account balances, exposures and holds; FloatLedger is the only posting owner.",
+        "Audit every delivered report-affecting writer for shared tenant admission before financial locks and admitted event time sampled after serialization.",
+        "Verify canonical advisory/transaction/account/subordinate lock order and the explicit credit-first obligation exception; AVAILABLE decisions use locked PostgreSQL truth.",
+        "Review staff top-up/deduction/adjustment/manual commission, direct reversal and atomic PendingReversal creation/freeze with full-or-stop credit-first recovery.",
+        "Inspect per-key Limits resolution, snapshot times, historical windows and serialized headroom, plus tolerant transfer/debt schema without premature orchestration enablement."
+      ],
+      "failure_probes": [
+        "Retry staff posting after response-cache expiry and lost response; permanent identity permits one effect and rejects changed payload under the same identity.",
+        "Race exposure/hold creation and debit adjustments on a hot account; AVAILABLE and ledger balance remain nonnegative with exact replay equality.",
+        "Race direct reversal with a credit and insufficient-AVAILABLE obligation creation; the entire reversal resolves once or the full obligation and risk restriction commit together.",
+        "Credit an account with ordered obligations where the next full amount cannot fit; recovery must stop without partial settlement or automatic unfreeze.",
+        "Hold a writer before/after the capture gate and force retry; event times obey the checkpoint floor and no provider/cache call occurs inside retriable closures."
+      ],
+      "fix_boundaries": [
+        "Fix owner primitives, constraints and concurrency/replay tests locally; preserve all historical entries and permanent references.",
+        "Do not introduce direct balance writes, partial reversal recovery, automatic unfreeze, client-authoritative arithmetic or alternate ledger writers.",
+        "Manual commission is an externally calculated typed credit with source evidence, not an automatic commission engine or invented API.",
+        "E3 primitives do not enable E8 transfers/E13 debt policy; HTTP financial exposure also waits for actual E2 authority and E5 idempotency integration."
+      ],
+      "handoff_emphasis": [
+        "Map each implemented financial flow and primitive to source, owner code, database constraints and actual replay/race results.",
+        "Record writer-admission coverage and any uncovered migration/import/recovery path; keep final-publication readiness pending when coverage is incomplete.",
+        "Describe remaining E4 lifecycle, E5 endpoint, E8 transfer and E13 debt integrations separately from completed financial core work."
+      ],
+      "evidence_expected": [
+        "Exact arithmetic and scale fixtures, ledger replay outputs and PostgreSQL immutability/uniqueness results.",
+        "Independent-session barrier schedules for AVAILABLE, reversal and credit-first recovery, with final ledger/obligation/lifecycle assertions.",
+        "Lock/admission traces, permanent idempotency evidence and Limits boundary/history results."
+      ]
+    },
+    {
+      "id": "E4",
+      "review_focus": [
+        "Review agent onboarding and float-account provisioning without conflating activation with deposit-routing eligibility or forbidding allowed PENDING prefunding.",
+        "Compare every capability-by-status cell to the single AgentCapabilityGate, including current-state CAS and system-finality exceptions.",
+        "Inspect hierarchy cycle/depth controls, canonical hierarchy advisory gate and immutable assignment/transfer parent snapshots across reparenting.",
+        "Trace vaulted payment identifiers, masking/reveal authorization and immutable account versions when identifier or holder changes.",
+        "Verify independent account approval, current eligibility, active-account cardinality/ceilings and per-agent serialized selection.",
+        "Inspect blocking/freezing session revocation and disposition fan-out, including durable detection of missed events and already-issued provider completion."
+      ],
+      "failure_probes": [
+        "Race activation/freeze/block with assignment and privileged account changes; actions must recheck the current capability and preserve defined system completion.",
+        "Concurrently reparent two nodes into a cycle and race reparenting with a transfer/assignment fixture; no cycle or mutable historical attribution may result.",
+        "Race two payment-account approvals at the ceiling and attempt creator self-approval; at most the permitted active versions survive.",
+        "Edit an account after assignment and request the original transaction instructions; its immutable bound account version remains unchanged.",
+        "Drop the lifecycle notification and run the disposition detector; unsafe stranded work must be found without reinterpreting an event as financial truth."
+      ],
+      "fix_boundaries": [
+        "Fix current-state gate enforcement, hierarchy locking, vault access and version-selection behavior locally against the owner matrix.",
+        "Do not merge parent/child permissions or balances, mutate historical lineage or turn hierarchy membership into transfer authority.",
+        "Do not conflate emergency agent stop with lifecycle freeze or cancel possibly paid work through administrative shortcuts.",
+        "Keep normal parent transfers default OFF until E8 requirements and approved policy are satisfied; do not raise account ceilings by assumption."
+      ],
+      "handoff_emphasis": [
+        "Record actual capability/status coverage and the later deposit/withdrawal integration tests still needed beyond fixture consumers.",
+        "Preserve hierarchy lock keys, snapshot fields and payment-account version/approval contracts for routing and checkout sessions.",
+        "List lifecycle detector, session revocation and notification behavior with executed outage evidence and unresolved source contracts."
+      ],
+      "evidence_expected": [
+        "Capability-by-status test matrix and negative current-state/realm tests.",
+        "Hierarchy concurrency and immutable lineage/account snapshot results.",
+        "Vault reveal/masking authorization, independent approval/ceiling race and missed-disposition detection evidence."
+      ]
+    },
+    {
+      "id": "E5",
+      "review_focus": [
+        "Check provider capability/configuration versions, infrastructure-plane separation and explicit disabled behavior for missing or uncertified semantics.",
+        "Inspect Kind-1 claim-first response idempotency versus permanent Kind-2 financial identity, payload mismatch handling and lineage across credential rotation.",
+        "Trace durable ProviderOperation intent before transport, pure-DB Phase A/C, provider-only Phase B and common CAS-guarded finality for request/callback/recovery.",
+        "Review raw-body signature verification, timestamp/replay checks, inbox dedup, amount/currency/reference matching and transport acknowledgement versus wallet finality.",
+        "Inspect stale IN_FLIGHT recovery, visibility-dependent NOT_FOUND semantics, same-key retry, ambiguity budgets and circuit entry/completion distinctions.",
+        "Review at-least-once outbox publishing, queue isolation, tenant-context cleanup, bounded retries, scheduler coverage and the reusable FakeProvider fault harness."
+      ],
+      "failure_probes": [
+        "Lose a successful Phase-B response and deliver the callback before request completion; one shared finality closure must converge without duplicate posting.",
+        "Expire the HTTP response cache and rotate credentials before replay; the permanent operation key must still bind one intent/effect.",
+        "Crash an IN_FLIGHT worker, then return NOT_FOUND from a COMPLETED_ONLY provider; remain ambiguous rather than proving nonexecution.",
+        "Tamper raw callback bytes, replay a timestamp and send a valid signature with wrong amount/currency; no incorrect financial effect may be accepted.",
+        "Crash publisher after transport but before acknowledgement and duplicate a tenant job; dedup and context cleanup preserve one logical outcome."
+      ],
+      "fix_boundaries": [
+        "Fix generic interfaces, journal transitions, idempotency, queue/inbox/outbox code and FakeProvider tests locally when source behavior is explicit.",
+        "Do not infer Paydrom or other real-provider semantics, certification or safe cancellation from adapter naming or transport success.",
+        "Do not turn timeout into failure, call providers inside financial transactions or mint a new key to escape ambiguous intent.",
+        "No production credentials, provider communications or live financial execution are authorized by the review prompt; preserve E17 evidence gates."
+      ],
+      "handoff_emphasis": [
+        "Record every capability as declared, implemented in FakeProvider, verified, unsupported or awaiting provider evidence.",
+        "Map operation states/crash windows to recovery commands and actual contract-test evidence; identify untested callback/request winner orders.",
+        "List queue/scheduler/scanner integrations and E2/E3 dependencies required before protected money endpoints can be exposed."
+      ],
+      "evidence_expected": [
+        "FakeProvider scenario outputs with persisted operation keys, CAS outcomes and ledger-effect counts.",
+        "Raw-signature/inbox/payload rejection tests and same-intent replay after TTL/rotation.",
+        "Publisher/worker crash recovery and tenant-isolation results with queue topology and configuration identity."
+      ]
+    },
+    {
+      "id": "E6",
+      "review_focus": [
+        "Inspect one deposit transition authority with immutable requested amount, assignment/account/parent/limit snapshots, submission fact and provider-finality identity.",
+        "Trace Flow 1 atomic assignment plus exposure and account instructions, ensuring no deposit redirect path is accidentally introduced.",
+        "Review required real-world transaction reference, registry uniqueness, optional private proof and exact submission-versus-expiry arbitration.",
+        "Check exact/custom confirmation routes against api/04, shared guarded implementation, exact confirmed amount and historical cap delta without client arithmetic.",
+        "Inspect resolve-on-behalf evidence, policy, independent approval, version binding and current authority; provider calls remain outside financial locks.",
+        "Verify PSP acknowledgement/finality capability gates, common success/ambiguity/recovery closure, post-terminal correction requests and Flow 21 deposit reversal consumers."
+      ],
+      "failure_probes": [
+        "Race payment submission with exact expiry and reference reuse; one legal outcome wins without retaining both expired exposure and submitted work.",
+        "Race exact/custom confirmation and request/callback/recovery finality; one confirmed amount and one ledger effect survive.",
+        "Change tenant timezone/caps after assignment and increase customization; use the documented historical basis and serialized delta, not refreshed allowance.",
+        "Submit an on-behalf approval then change authority/evidence/resource version; execution must reject stale intent and avoid provider duplication.",
+        "Deliver a late contradictory PSP observation or provider reversal after finality; retain original finalized day and create the documented correction/reversal evidence without reopening deposit finality."
+      ],
+      "fix_boundaries": [
+        "Fix deposit state, snapshot, registry, cap and finality implementation with E3/E5 owner services and focused local race tests.",
+        "Do not invent deposit redirection, merge normative public exact/custom routes silently, or fabricate a server-preview API while its exact contract is pending.",
+        "Deposit provider reversal uses Flow 21 or its documented obligation path; Flow 24 belongs only to withdrawal post-payout exceptions.",
+        "Keep Paydrom-specific behavior and unresolved on-behalf/supersede policies gated; do not convert optional proof into an unsupported universal submission dependency."
+      ],
+      "handoff_emphasis": [
+        "Record state/actor matrix, route/DTO status, immutable snapshot fields and which deterministic routing fixtures await E10 replacement.",
+        "List every finality/recovery/reversal path with provider journal identities, source-version correction coverage and untested crash schedules.",
+        "Give U6 exact server-provided amounts, conflict reasons, proof states and on-behalf consequences; flag unratified preview contracts."
+      ],
+      "evidence_expected": [
+        "PostgreSQL deposit invariant/replay and expiry/confirmation race outcomes for exact and customized amounts.",
+        "FakeProvider rejection, ambiguity, duplicate finality and provider-reversal evidence.",
+        "API fixtures, private proof authorization results and source-derived cap/on-behalf tests tied to revision."
+      ]
+    },
+    {
+      "id": "E7",
+      "review_focus": [
+        "Compare the complete withdrawal state-by-actor matrix with immutable destination, assignment chain and provider-held amount contracts.",
+        "Verify all three documented provider hold modes and capability-specific confirmation/release semantics, with PROCESSING treated as possibly paid.",
+        "Reconcile all eight protected reasons including hold horizon, player cancellation and hold revocation addenda; check actor restrictions and reason/version handshake.",
+        "Inspect assignment/start-processing/redirect/claim boundaries, pre-processing player cancel and exact cancellation/hold-horizon races.",
+        "Review frozen entry and independently approved exits with evidence, current permissions, payout knowledge and safe original operation identity.",
+        "Check post-payout Flow 24 exception semantics and cross-type exclusivity between normal withdrawal credit and exception credit; every finality writer participates in report admission."
+      ],
+      "failure_probes": [
+        "Race player cancellation with start-processing/claim/hold revocation in both winner orders; no unsafe refund or two payers may result.",
+        "Race redirect against the original assignee's payout claim and retry with stale assignment/reason versions; only one current authorized action wins.",
+        "Lose provider confirmation after payout is claimed, then exhaust hold horizon; do not release the player's hold on ambiguity.",
+        "Race normal confirmation against an approved exception settlement; the cross-entry-type guard permits exactly one withdrawal credit.",
+        "Apply emergency mass-cancel to PROCESSING, FROZEN_FOR_REVIEW and PAYOUT_CLAIMED+ fixtures; only the source-defined containment transitions are possible."
+      ],
+      "fix_boundaries": [
+        "Fix state/actor/reason guards, capability gates and normal/exception exclusivity locally with the canonical financial owner.",
+        "Do not release a hold after payout claim, interpret PROCESSING as unpaid, or use administrative cancellation to bypass frozen review.",
+        "Flow 24 is withdrawal post-payout exception handling only; preserve distinct approval, case and withdrawal state vocabularies.",
+        "Keep unsafe provider refund modes, loss ownership and destination/handover policy decisions explicit rather than choosing business outcomes in code."
+      ],
+      "handoff_emphasis": [
+        "Carry all eight reason IDs, actor permissions, assignment/resource versions and the complete withdrawal transition matrix to the next session.",
+        "Record actual mode-by-mode FakeProvider evidence and every unresolved frozen/exception/hold-horizon scenario.",
+        "Provide U7 truthful state/action visibility, stale-intent handling and protected review requirements without exposing internal secrets or inventing payer certainty."
+      ],
+      "evidence_expected": [
+        "Provider mode/hold equivalence tests and R30–R34 cancellation race results.",
+        "Independent-session redirect/claim and normal/exception credit exclusivity traces with ledger replay.",
+        "Frozen exit MFA/dual/evidence/revocation tests and complete protected-reason seed parity."
+      ]
+    },
+    {
+      "id": "E8",
+      "review_focus": [
+        "Inspect manual deposits as separate verified-cash entities with immutable draft, reference registry, supersede rules, provider finality and KPI exclusions.",
+        "Keep the FAILED_PROVIDER linked-manual-recovery discrepancy visible between domains/07 and domains/09; review agreed owner resolution before enabling that branch.",
+        "Verify funding proof bytes/digest are sealed at upload completion and submission, scan status gates review, quarantine causes governed rejection/blocklist and requests never reserve float.",
+        "Review funding open-request uniqueness, all APPROVED exits, SoD, request-before-account lock order and one-commit Flow 17/18 execution with permanent FFR reference.",
+        "Inspect parent/direct-child transfer feature/policy/allowance gates, private signed impact preview, both-account ordering and revalidation of hierarchy, recipient obligations and emergency stops.",
+        "Check Flow 25 atomic equal/opposite legs, recipient credit-first recovery, full corrective countertransfer approvals and structural exclusion from new funding/revenue/ranking."
+      ],
+      "failure_probes": [
+        "Submit with a completed but PENDING scan proof, then try review; submission follows the source gate while review waits. A still-uploading or later-quarantined proof follows its distinct rejection behavior.",
+        "Race proof blocklisting with reuse across agents and race second approval against withdraw/reject/expiry; blocked evidence never executes and one settlement wins.",
+        "Replay funding execution after cache expiry or reduce AVAILABLE before cash-out execution; one FFR entry is possible and failed guards retain a reviewable request without partial deduction.",
+        "Race transfer confirmation with reparenting, recipient obligation changes, either party's stop and another transfer; stale impact requires fresh explicit confirmation and no half-transfer can commit.",
+        "Race full transfer correction against debit/recovery and retry an old approved correction after a stop; preserve original legs, full conservation and current guards."
+      ],
+      "fix_boundaries": [
+        "Fix local manual/funding/transfer orchestration through existing financial owner primitives; never append independent transfer legs or directly overwrite balances.",
+        "Do not make proof scan readiness a universal funding submission requirement, use OCR as financial truth or reserve float merely because a funding request exists.",
+        "Follow backend/04 canonical admission/advisory gate → funding request → account → subordinate approval order; retain the earlier contradictory domains/29 wording as a recorded source issue.",
+        "Do not silently widen linked recovery eligibility, enable transfers/policy exceptions, invent partial correction or turn a private impact token into public financial data."
+      ],
+      "handoff_emphasis": [
+        "Track manual deposit, funding and transfer implementation/evidence separately, including exact excluded KPI/report classifications.",
+        "Record funding proof state matrix, resubmittable rejection/blocklist behavior, FFR linkage and all approval exit results.",
+        "Preserve transfer policy versions, preview refresh contract gaps, current disabled conditions and downstream ledger-consumer readiness."
+      ],
+      "evidence_expected": [
+        "Manual credit/reference/supersede/FakeProvider tests with unresolved linkage branch clearly marked.",
+        "Funding upload/scan/blocklist, R35/R36/R43/R44-style approval/replay races and one-commit request-to-ledger linkage results.",
+        "Two-account conservation, hierarchy/impact/stop race results and full corrective countertransfer replay with independent reporting exclusion checks."
+      ]
+    },
+    {
+      "id": "E9",
+      "review_focus": [
+        "Trace server-created checkout sessions from authenticated credential lineage to one bound transaction intent, secure token lifecycle and exact tenant/player scope.",
+        "Review origin allowlists, CSP/frame policy, postMessage origin/source checks, iframe authentication and sensitive-storage restrictions.",
+        "Verify deposit checkout uses immutable assignment/account instructions, source-required submission fields and truthful requested versus confirmed amount receipts.",
+        "Inspect withdrawal destination confirmation, safe cancellation visibility and state projection without leaking internal risk or payer details.",
+        "Check reload/reconnect/manual polling as read reconciliation, fresh-session/new-request no-agent retry and explicit consumed/expired token behavior.",
+        "Reconcile frontend/05 expired-session wording against domains/18/api/06: a public reference never becomes post-expiry authority; cover restricted-cookie/mobile embedded browsers."
+      ],
+      "failure_probes": [
+        "Consume one session twice, change payload under its identity and reuse a consumed no-agent session for a new request; reject duplicated intent.",
+        "Spoof postMessage from a foreign origin/window, embed on an unlisted origin or steal only a public reference; no protected status or action is exposed.",
+        "Expire the bearer while a payment remains live, then reload and poll; require fresh authorized session or tenant UI rather than weakening session authority.",
+        "Lose connectivity immediately after submit/cancel and reconnect; authoritative reads resolve outcome without automatically issuing a second command.",
+        "Run required flows under restricted third-party cookies and mobile Safari with keyboard/focus navigation; preserve useful error and recovery states."
+      ],
+      "fix_boundaries": [
+        "Fix local session guards, iframe API integration, origin handling and browser state logic against ratified contracts.",
+        "Do not add public-reference lookup after expiry, recycle consumed session intent or store bearer/payment secrets in URLs/local storage.",
+        "Do not compute authoritative financial consequences in the browser or introduce demo-derived screens, fields or journey shortcuts.",
+        "Keep unspecified support/refresh/preview DTOs contract-pending and preserve feature, provider and tenant-state gates from their owners."
+      ],
+      "handoff_emphasis": [
+        "Record supported create/resume/expire/consume transitions and exact origin/CSP/postMessage settings without secret values.",
+        "List browser/device/accessibility journeys actually exercised, screenshots/traces and unavailable test environments.",
+        "Give U9 current backend contract versions, remaining UX source conflicts and every action-uncertainty/recovery behavior."
+      ],
+      "evidence_expected": [
+        "Session intent/replay/expiry and cross-origin authorization results.",
+        "Actual embedded browser traces or screenshots across required environments, clearly separating mocks from integrated behavior.",
+        "Deposit/withdrawal reconnect and exact receipt/cancel tests with safe token/log/storage inspection."
+      ]
+    },
+    {
+      "id": "E10",
+      "review_focus": [
+        "Inspect server-timed tenant-scoped multi-device presence, grace windows and honest derived lifecycle/emergency restrictions.",
+        "Verify every routing hard gate occurs in prefilter and again under commit locks; Redis/presence cannot override PostgreSQL AVAILABLE or current lifecycle.",
+        "Review deposit versus withdrawal eligibility, method/account availability, caps, parent lineage and provider/feature/emergency conditions.",
+        "Check versioned weighted selection, stable audit attribution, fairness configuration and exclusion of invented cash liquidity or hardcoded rank policy.",
+        "Trace routing retries/exhaustion, held withdrawal windows and redirect-chain exclusions without duplicate assignment/exposure.",
+        "Confirm real routing replaces deterministic E6/E7 fixtures and Redis outage refuses new routing while existing assignments/provider recovery stay operable."
+      ],
+      "failure_probes": [
+        "Race 100 candidate assignments against a hot account and stale prefilter availability; commit guards must prevent over-reservation.",
+        "Disconnect Redis after candidate selection or expire one device while another is active; derived presence and outage posture must match source rules.",
+        "Change lifecycle, payment account, feature, hierarchy or emergency stop between prefilter and commit; stale eligibility cannot bind an assignment.",
+        "Exhaust candidates during a held withdrawal and retry a redirect chain; preserve hold/recovery semantics without choosing an excluded agent.",
+        "Change ranking weight policy during selection and replay the audit; the selected policy/version must remain explainable without changing financial correctness."
+      ],
+      "fix_boundaries": [
+        "Fix central eligibility, presence derivation and candidate/commit integration locally; measure fairness separately from money invariants.",
+        "Do not bypass hard gates when Redis is missing, substitute cached balance truth or create a physical-cash liquidity subsystem.",
+        "Do not cancel assigned work because presence drops or treat emergency stop as lifecycle freeze.",
+        "Keep numeric weights and business capacity targets versioned and source/owner-approved rather than inventing new policy."
+      ],
+      "handoff_emphasis": [
+        "Record each hard gate and its two enforcement locations, plus any surviving deterministic routing adapters.",
+        "Carry device/grace/outage contracts and actual Redis failure results to U10 and operations.",
+        "Separate measured routing throughput/fairness from proposed targets and list hot-account/race coverage still missing."
+      ],
+      "evidence_expected": [
+        "Prefilter-to-commit race tests and independent ledger/AVAILABLE replay after concurrent assignments.",
+        "Presence multi-device/time/grace and Redis outage/recovery results.",
+        "Selection audit fixtures, candidate exhaustion/redirect tests and measured qualification outputs."
+      ]
+    },
+    {
+      "id": "E11",
+      "review_focus": [
+        "Reconcile canonical event names, versions, stable IDs, owner/audience contracts and outbox-only committed fact publication.",
+        "Inspect private channel subscription and delivery-time authorization after permission, role, realm or tenant changes.",
+        "Verify Manual Refresh and reconnect share authoritative sync, reconcile resource versions and never reissue financial commands.",
+        "Check persistent in-app notifications, critical assignment preference floors and optional push/channel independence.",
+        "Review tenant-owned Telegram bot secrets, single-use numeric-identity linking, optional secondary accounts and safe unlink/rotation.",
+        "Inspect masking, link authority, bounded tenant queues and tolerant transfer/debt/statement event consumers without claiming later producers already exist."
+      ],
+      "failure_probes": [
+        "Duplicate, reorder and drop committed events, then run Manual Refresh; UI state converges to authoritative versions without replaying commands.",
+        "Revoke permission after channel subscription and deliver a sensitive event; current delivery visibility must match the API entitlement.",
+        "Replay or cross-tenant reuse a Telegram linking code and spoof a username; numeric identity and single-use tenant binding prevent hijack.",
+        "Disable all optional channels or lose Telegram/push/realtime infrastructure; critical in-app assignment facts and financial completion remain available.",
+        "Deliver a documented future transfer/debt/statement envelope to an older tolerant consumer; avoid crash or invented state mutation."
+      ],
+      "fix_boundaries": [
+        "Fix local event serialization, channel policy, sync, notification preferences and Telegram transport with safe fixtures.",
+        "Do not make realtime/Telegram acknowledgement a money gate or execute financial commands from transport handlers.",
+        "Do not send real bot messages or contact users as part of review; external communication needs existing user authorization.",
+        "Do not expose raw payment identifiers, secrets or reusable bearer authority in messages; retain critical notification floors and exact event vocabulary."
+      ],
+      "handoff_emphasis": [
+        "Record delivered event/consumer schema versions and later producer dependencies separately from mock compatibility tests.",
+        "Describe sync cursor/version behavior, reconnect uncertainty handling and channel revocation coverage for UI sessions.",
+        "List optional-channel health, link/rotation/unlink state and queue retry/dead-letter ownership without credentials."
+      ],
+      "evidence_expected": [
+        "Duplicate/out-of-order/gap convergence and Manual Refresh read-only traces.",
+        "Private channel delivery authorization and tenant/realm boundary tests.",
+        "Telegram single-use binding, masking and optional-channel outage tests with simulated transport clearly labeled."
+      ]
+    },
+    {
+      "id": "E12",
+      "review_focus": [
+        "Trace each ranking metric to immutable time, actor, amount basis and source classification; verify manual/funding/transfer/debt exclusions structurally.",
+        "Review versioned independent score engines and INHERIT/CUSTOM effective policy rather than magic weights or current-policy historical recomputation.",
+        "Inspect scheduled period snapshots, atomic publication, idempotent retry and run-now override-clearing policy from the current decision register.",
+        "Separate official published rank from confidence, probation and temporary live routing weight.",
+        "Review override actor/reason/expiry, read-only simulation and clear automatic versus overridden values with immutable history.",
+        "Verify only the documented reviewed fraud-case inputs affect future rankings; raw signals/reason edits do not rewrite published periods."
+      ],
+      "failure_probes": [
+        "Add manual deposits, funding, transfers and debt receipts to fixtures with equal gross volume; excluded sources must not improve ranking.",
+        "Rerun the same period while changing policy/reason settings or receiving late risk review; the published snapshot remains immutable and attributable.",
+        "Race scheduled publication, run-now and override expiry; official rank and live weight remain distinct with one explained outcome.",
+        "Execute simulation with an authorized viewer and inspect all writes; no ranks, policies, overrides or routing outcomes may change.",
+        "Apply confidence/probation to an otherwise eligible agent; weights may change only as defined and never bypass routing hard gates."
+      ],
+      "fix_boundaries": [
+        "Fix source queries, snapshot/version binding, publication idempotency and expiry/simulation logic locally.",
+        "Do not invent score weights, treat raw risk signals as automatic penalties or mutate historical published rank to reflect current policy.",
+        "Do not count transfers/funding/manual activity as normal performance or merge displayed rank with temporary routing weight.",
+        "Keep compact simulation/run-now contracts explicit and resolve owner policy before live controls are enabled."
+      ],
+      "handoff_emphasis": [
+        "Record each metric's source/time/actor/amount/exclusion contract and actual fixture coverage.",
+        "Carry published period IDs, policy versions, override expiry rules and confidence/probation distinctions to U12.",
+        "List E13 reviewed-case inputs still pending and any unresolved run-now/simulation contract without marking dependent behavior built."
+      ],
+      "evidence_expected": [
+        "Independent metric calculation and structural exclusion tests.",
+        "Publication/retry/override race results with immutable snapshot comparisons.",
+        "Simulation write-audit and routing hard-gate compatibility evidence."
+      ]
+    },
+    {
+      "id": "E13",
+      "review_focus": [
+        "Map documented fraud signal families to versioned source windows, dedup, false-positive controls and explainable evidence.",
+        "Inspect case assignment/review/decisions and consequences through the allowed Agents API; keep narrow automatic-action boundaries.",
+        "Verify effective debt-loss policy versions, full-obligation proposals, sealed evidence, independent approvals and disabled DEC-025 execution defaults.",
+        "Review account → obligation → case → approval locking, current AVAILABLE recovery precedence and atomic WRITTEN_OFF resolution without ledger effect or lifecycle release.",
+        "Trace later full external recovery as a separate policy/consent/evidence workflow without reopening the obligation or crediting float.",
+        "Check immutable receipt/dispute history, verified-recovery projection exclusion and report admission/source-version correction for every debt fact writer."
+      ],
+      "failure_probes": [
+        "Inject duplicate risk signals or raw unreviewed suspicion; no undocumented lifecycle consequence or historical rank rewrite is permitted.",
+        "Race write-off with Flow 23 recovery and a new credit; only one full obligation resolution wins, and recoverable AVAILABLE cannot be forgiven by stale approval.",
+        "Change policy/evidence/authority between debt proposal and execution; stale cases must reject without altering float or auto-unfreezing.",
+        "Try partial external collection, duplicate full receipt or replacement of disputed evidence; unsupported mechanics remain disabled and immutable records survive.",
+        "Dispute a recorded receipt after statement publication; retain receipt bytes/facts, exclude its verified projection correctly and queue the required historical correction."
+      ],
+      "fix_boundaries": [
+        "Fix risk case mechanics, debt state/locking, projection logic and evidence checks locally behind the documented policy gates.",
+        "Do not activate loss allocation/recovery consent, invent partial settlement or choose who bears financial loss.",
+        "Write-off and later external receipt create no ledger entry, float adjustment or automatic unfreeze; reporting cannot repair obligation source rows.",
+        "Keep disputed receipt replacement disabled until specified; suggestions may propose an owner decision but cannot silently become implemented policy."
+      ],
+      "handoff_emphasis": [
+        "Record each risk signal and permitted case consequence with evidence and any missing detector inputs.",
+        "Carry actual debt policy/consent statuses, case approval bindings and race coverage; distinguish mechanism implemented from policy enabled.",
+        "Describe immutable receipt/dispute facts, verified totals and historical report correction dependencies for E14/U13."
+      ],
+      "evidence_expected": [
+        "Risk signal dedup/false-positive and case consequence authorization tests.",
+        "Write-off versus recovery race traces proving one full resolution with unchanged ledger/float/lifecycle.",
+        "Receipt/dispute/replay and reporting projection tests with disabled-policy negative coverage."
+      ]
+    },
+    {
+      "id": "E14",
+      "review_focus": [
+        "Inventory report families, immutable source lineage, scope/permission boundaries, exact money totals and separate operational versus commercial availability.",
+        "Audit all report-affecting writers and complete scoped capture: shared writer/exclusive closer gate, drain, fresh primary snapshot, full canonical content and atomic checkpoint/capture.",
+        "Verify safe_through is an admission floor, not proof of other scopes; exact cutoff is strictly before H, and auxiliary append-only interval [previous_safe_through,H) never substitutes for complete capture.",
+        "Inspect row/byte ceilings, fair coalescing/cooldown, independently effective cancellation through commit and stable-capture-ID resolution of uncertain commit.",
+        "Review immutable daily revisions, source-version correction requests including pre-FINAL records, canonical digest/totals, approved manual corrections and durable replacement notices.",
+        "Check revision-bound pagination, complete zero-day/period manifests, movements versus opening/closing/stock memo totals, secure exports and contract-pending append-only support notes.",
+        "Keep commercial metrics NOT_CONFIGURED until actual approved pricing and source completeness exist; own-agent, provider-lineage and all-agent control entitlements remain distinct."
+      ],
+      "failure_probes": [
+        "Hold writers across closer acquisition and place events exactly at the old floor/H; test R54–R58 semantics without omitting equality-at-old-floor or including equality-at-H.",
+        "Change an old terminal row's canonical finality/version after capture or request a new lineage/filter after tenant H advanced; capture full scoped content and retain uncovered correction requests.",
+        "Exceed actual row/byte limit, stall through commit or lose commit acknowledgement; no partial checkpoint/FINAL, and uncertain state resolves by stable ID on primary.",
+        "Flood multi-credential same-tenant capture/filter requests; coalescing/cooldown must preserve writer opportunity and verified cancellation, not just client timeouts.",
+        "Replace one daily revision in a month containing proven zero days; sum movement lines only, retain first opening/final closing and stock memos, and produce a new immutable period artifact.",
+        "Replay notices/pages under wrong revision or scope and request support correction without current approval; no mixed revision, cross-scope disclosure or report-origin money mutation."
+      ],
+      "fix_boundaries": [
+        "Fix local report queries, capture protocol, revision/digest/pagination and correction authorization against exact owner contracts; include targeted concurrency evidence.",
+        "Do not publish partial-day FINAL, use timestamp-only delta/live outside-gate backfill, infer complete scope from tenant H or claim timeouts prove released locks.",
+        "Reporting corrections never move money or edit arbitrary source rows; manual correction requires source identity/version/evidence and independent reports.statements.correct authorization.",
+        "Do not fill missing commercial figures with zero, sum daily balance stocks, invent support note/API contracts or enable an unmeasured capture tier."
+      ],
+      "handoff_emphasis": [
+        "List the full writer inventory and every delivered capture scope with actual row/byte policy, measured tier and uncovered historical evidence.",
+        "Record checkpoint/capture/revision identities, pending source corrections, notice replacement contract and exact cutoff tests; keep CLOSING/prior FINAL states explicit.",
+        "Carry report entitlement/API gaps, monthly constituent manifests, support-note contract status and operational/commercial availability to U14 and operations."
+      ],
+      "evidence_expected": [
+        "Real PostgreSQL/pooler writer/closer barrier and R54–R58 results, including fresh-snapshot/cutoff/old-day changes.",
+        "Capture size/fairness/watchdog/uncertain-commit measurements through transaction completion with configuration/topology identity.",
+        "Independent exact totals and RFC8785 digest checks, immutable revision/pagination/notice replacement tests and monthly zero-day manifest results.",
+        "Scope/permission/export/manual-correction negative tests and NOT_CONFIGURED commercial-source fixtures."
+      ]
+    },
+    {
+      "id": "E15",
+      "review_focus": [
+        "Map every relevant financial, transfer, obligation, cap and artifact invariant to preventive enforcement or a monitored detector with mismatch evidence.",
+        "Inspect real health inputs, freshness/lag and alert ownership across provider recovery, outbox/queues, storage, reconciliation and capture.",
+        "Review union composition of all emergency scopes and exact entry-versus-in-flight behavior, including PROCESSING freeze and protected frozen/claimed/exception exemptions.",
+        "Verify agent-only stops preserve documented assigned work while tenant/platform/either-party stops gate new and old-draft transfer posting and approved corrections.",
+        "Confirm payment direction/method/rail/provider/threshold scopes do not incidentally block internal transfers; threshold controls apply at payment request creation.",
+        "Inspect scoped operator commands, dry-run/precondition/evidence runbooks, incident ownership and recovery through domain commands with original identities."
+      ],
+      "failure_probes": [
+        "Seed one mismatch in each detector family and verify actionable evidence/alert routing; detectors must not silently repair source balances or obligations.",
+        "Activate agent stop after deposit submission or withdrawal assignment; documented in-flight actions remain possible while new assignments/agent entry are refused.",
+        "Apply each party's stop after transfer draft or correction approval, then apply unrelated rail/amount controls; only actual applicable scopes block posting.",
+        "Run emergency mass-cancel over PROCESSING, frozen, claimed, release-pending and exception rows; source exemptions and freeze semantics hold server-side.",
+        "Retry recovery after provider success/response loss and outage restoration; original identity and current guards avoid duplicated finality."
+      ],
+      "fix_boundaries": [
+        "Fix local detectors, scope predicates, health aggregation and command/runbook safeguards; preserve incident evidence and failed cases.",
+        "Do not directly edit ledger/obligation/source rows to silence reconciliation or reset identities to make recovery appear clean.",
+        "Do not equate emergency stop with lifecycle suspension/freeze or bypass a stop because a transfer correction was already approved.",
+        "Do not activate real production controls, send alerts to others or perform operational recovery outside the current authorized local scope."
+      ],
+      "handoff_emphasis": [
+        "Inventory detector coverage, thresholds/targets, alert channels/owners and missing operational inputs without pretending staffing is assigned.",
+        "Carry the complete emergency scope and state matrix, observed failures and exact safe recovery commands to U15/E18.",
+        "Record unresolved mismatches/cases, last verified recovery evidence and operations dependencies so a fresh session cannot discard aged work."
+      ],
+      "evidence_expected": [
+        "Seeded mismatch detection results with safe diagnostics and zero unauthorized repair writes.",
+        "Emergency scope/state/transfer-party matrix and activation/deactivation/expiry authorization tests.",
+        "Non-production recovery rehearsal, original-identity replay and alert/health freshness outputs."
+      ]
+    },
+    {
+      "id": "E16",
+      "review_focus": [
+        "Reconcile source requirements, all 25 financial flows, R1–R58 and browser/security/chaos cases to executable tests and release-candidate evidence; skipped/unrun remain incomplete.",
+        "Inspect security and tenant isolation across every realm, file, API, browser, webhook, export and dangerous action; assess current critical/high findings at the source release bar.",
+        "Review independent-session concurrency barriers and crash windows before/after financial/provider/outbox/capture commit, with final invariant replay rather than exception-free assertions.",
+        "Check measured load/fairness under hot accounts/tenants and largest complete lineage/day/control/feed scopes, including concurrent writers and capture storms.",
+        "Inspect restore of database, object evidence, keys/config and immutable captures/notices, forward recovery across the restore point and measured RPO/RTO.",
+        "Review N/N+1 migration/worker/client compatibility, application rollback, checkout asset retention and complete responsive/accessibility/browser qualification."
+      ],
+      "failure_probes": [
+        "Choose a named race marked PASS and reproduce both winner orders with independent sessions and controlled barriers; compare expected end state and full invariants.",
+        "Restore from before a provider success while retaining later evidence; recover forward without repeating the external operation or losing finality.",
+        "Overload the largest indivisible capture and force watchdog/commit failure; qualification must fail honestly without truncating a FINAL artifact.",
+        "Run old/new workers across an EXPAND migration while financial work and iframe sessions remain active; no history deletion or unsupported event crash.",
+        "Test offline/reconnect, restricted iframe cookies, keyboard/focus and screen reader paths on required browsers; no automatic queued offline money commands."
+      ],
+      "fix_boundaries": [
+        "Fix confirmed local defects and weak evidence-producing tests, then rerun impacted source scenarios and invariants; preserve original failures in the review record.",
+        "Do not weaken source acceptance thresholds, replace PostgreSQL locking tests with mocks, delete failing tests or count NOT_RUN as PASS.",
+        "Keep business capacity/RPO/RTO targets labeled proposed until approved and measured; do not assert production capacity from fixture size.",
+        "No production chaos, destructive restore or live traffic test is authorized by this review session; use explicitly available isolated environments."
+      ],
+      "handoff_emphasis": [
+        "Record candidate revision, exact environments/configuration, test IDs/results and stale evidence that must rerun after a fix.",
+        "List all remaining critical/high findings, failed races, unqualified capture tiers and unavailable browser/restore environments with owners/actions.",
+        "Separate code complete, reviewed, runtime verified, performance qualified and release eligible; hand E18 only evidence-backed statuses."
+      ],
+      "evidence_expected": [
+        "Machine-readable requirement/flow/race/test mapping with real command outputs and retained failures/skips.",
+        "Concurrent schedule/crash traces, post-run ledger/state/artifact invariant results and security findings with file/line/source evidence.",
+        "Load histograms/topology, actual watchdog release and restore/RPO/RTO measurements plus browser/accessibility traces."
+      ]
+    },
+    {
+      "id": "E17",
+      "review_focus": [
+        "Audit provider-origin written capability evidence, contract versions and unresolved questionnaire answers before provider-specific implementation.",
+        "Verify withdrawal mode, safe release/refund semantics, status visibility, transport acknowledgement, finality and optional statement/list capability independently.",
+        "Inspect adapter exact scale/currency, raw-body signatures, replay/time rules, external reference mapping and permanent operation identity through retries.",
+        "Review sandbox certification against all mandatory enabled-capability cases, including callback-before-response, lost success, contradictions and hold horizon.",
+        "Check certified adapter build/capability matrix against prepared production configuration with environment/secret/callback isolation.",
+        "Separate generic harness success, provider sandbox certification, business agreement, production configuration and actual live enablement decisions."
+      ],
+      "failure_probes": [
+        "Remove evidence for an enabled capability or change provider contract semantics; the affected behavior must become pending/disabled rather than inferred.",
+        "Return RECEIVED_ONLY without usable status lookup or COMPLETED_ONLY NOT_FOUND after ambiguity; no unproved wallet finality/nonexecution conclusion.",
+        "Lose a successful response and retry after cache expiry; preserve the original provider operation identity and exactly one financial effect.",
+        "Send wrong scale/currency, mutated signature bytes, late revocation and contradictory finality; reject/freeze/escalate through documented canonical outcomes.",
+        "Attempt staging credentials/callbacks against production-shaped configuration and enable an uncertified mode; environment/capability guards refuse it."
+      ],
+      "fix_boundaries": [
+        "Fix adapter code and certification harness locally only for provider semantics backed by actual written evidence; generic interfaces can progress independently.",
+        "Do not invent Paydrom contracts, infer cancellation safety, equate HTTP acknowledgement with finality or mark unrun sandbox cases certified.",
+        "Do not provision/use production secrets, contact providers, sign agreements or enable live money under this documentation/review authorization.",
+        "Record provider questions and suggested mappings as proposals until confirmed; missing evidence blocks only the affected behavior, not independent fixes."
+      ],
+      "handoff_emphasis": [
+        "Carry evidence document/version/date for each provider capability and exact open questions without exposing credentials or raw sensitive payloads.",
+        "Record adapter/certification build identity, executed sandbox scenarios, disabled exceptions and recertification triggers.",
+        "List production configuration, agreements, tenant activation and launch approvals as separate pending/completed evidence categories."
+      ],
+      "evidence_expected": [
+        "Provider-origin capability matrix and contract references, explicitly distinguishing confirmed, proposed and unknown semantics.",
+        "Redacted real sandbox request/response/operation traces with invariant and mandatory certification results.",
+        "Environment isolation and certified-build/configuration parity checks without secrets or fabricated production approval."
+      ]
+    },
+    {
+      "id": "E18",
+      "review_focus": [
+        "Reconcile every source business/readiness BLOCKER with accountable role, actual evidence, effective policy and authorized decision; interim defaults are not approvals.",
+        "Review release-candidate engineering/UI/security/provider/load/restore evidence freshness and separate feature-specific readiness for transfers, debt, captures and commercial sources.",
+        "Inspect first-tenant onboarding, dual-holder coverage, certified integration, approved limits and private evidence without synthetic production money or certification flags.",
+        "Review cutover rehearsal, immutable deployment artifact, migration/backup ordering, named roles, abort signals and rollback preserving all financial history.",
+        "Check progressive opening and first-operation verification plans against source sequence, actual staffing and containment readiness; no launch occurs from a review prompt alone.",
+        "Inspect hypercare clean-day/ownership exit evidence, aged financial/correction cases, role-specific training and factual external claims aligned with enabled capability."
+      ],
+      "failure_probes": [
+        "Remove one mandatory business approval or replace candidate evidence with an older build; the affected release gate remains pending rather than inheriting PASS.",
+        "Prepare first-tenant activation with one eligible dual holder, uncertified capability or missing loss/recovery consent; no unauthorized feature or tenant opening.",
+        "Rehearse abort after deployment but before expansion, with in-flight operation fixtures; rollback preserves ledger, operation identity and recovery paths.",
+        "Inject a reconciliation mismatch, growing ambiguity or failed capture watchdog during opening rehearsal; stop expansion and preserve incident evidence.",
+        "Reach the planned hypercare duration with aged unowned cases or incomplete training; elapsed time alone cannot close hypercare."
+      ],
+      "fix_boundaries": [
+        "Fix local checklists, runbooks, configuration validation, training/source discrepancies and confirmed code defects, rerunning affected evidence as needed.",
+        "Do not self-approve business/legal/provider/finance decisions, downgrade source BLOCKERs or turn interim SLA/capacity/retention values into commitments.",
+        "Do not deploy, open production traffic, execute real payments, send customer communications or activate features without the user's applicable authorization and source-required readiness evidence.",
+        "Suggestions from Claude or Codex remain attributed proposals until accepted through the appropriate owner process; neither model's confidence is release sign-off."
+      ],
+      "handoff_emphasis": [
+        "Record exact release candidate, gate-by-gate evidence freshness, feature-specific enablement status and remaining named-role/approval gaps.",
+        "Preserve cutover/abort/recovery sequence, actual rehearsal outcomes and authorized next action; distinguish prepared from performed operations.",
+        "Carry every unresolved financial/security/correction case, hypercare criterion, training gap and ongoing recertification/change-control obligation into the next session."
+      ],
+      "evidence_expected": [
+        "Source checklist/readiness matrix with actual owner decisions and linked candidate-specific engineering/UI/provider evidence.",
+        "Non-production cutover/abort/rollback rehearsal records and verified first-tenant configuration checks.",
+        "Actual training/hypercare/operating ownership evidence when performed, otherwise explicit pending work with prerequisites and no fabricated sign-off."
+      ]
+    }
+  ]
+}

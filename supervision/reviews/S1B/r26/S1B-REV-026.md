@@ -1,0 +1,17 @@
+# S1B-REV-026 — lifecycle repair retest
+
+Disposition: **PASS**, closing **S1B-LFC-024-F01** and **S1B-LFC-024-F02** for the disabled lifecycle increment. Native findings S1B-NAT-025-F01/F02 remain OPEN. This is no source adoption or operational qualification.
+
+The24-file overlay manifest SHA256 `3aa4271ef9904612dafc18ae9467dd2ce72a9681402c98a6a762b27518c8ebdd` verifies against the224-member REQ024 base. Exactly three lifecycle files change. The other12 code files and182 source members remain identical; REQ025 native files are not part of this repair. All15 A26 handoffs preserve their exact REQ025 prefixes, including the intervening native checkpoint.
+
+F01 closes: immediate revoke now exposes CLEANUP_PENDING, which Channel rejects. B replayed the exact ten r24 local/ci administration scenarios and inert payloads using an unchanged, hash-bound copy of the original helper prefix. Pending and fresh exchanges all raise ProtocolFailure, close the channel, clear pending state and keep next_sequence at1. Controller inspection also denies. Six positive orderly controls preserve valid admin exchanges, including a pending PROVISION request finished after the transition to live TEARDOWN and new requests after orderly teardown from PROVISION/TEST. Cleanup still works after explicit revocation despite an invalid clock.
+
+F02 closes: the producer reserves its sequence before invoking the potentially uncertain adapter. B replayed all eight original retaining-append failures, including cleanup acknowledgment failure. Each retained event/prefix remains byte-equivalent under the same deterministic JSON encoding; the next cleanup ID is strictly greater, all retained IDs are unique, and successful inert cleanup reaches DESTROYED only after its acknowledgments. A before-retention fault leaves the expected gap: burned1, retained cleanup2/3. Three successive uncertain cleanup attempts retain distinct1/2/3, followed by successful4/5. Burning the last uint64 event ID leaves cleanup pending at exhaustion, with no further append or phase effect.
+
+All29 submitted methods pass without skips. The exact code diff, author receipt hashes, B command receipts, raw logs and independent results are retained. Tests exercised only the narrow controller repair and its unchanged Channel/object dependencies; the unchanged source/full application/native suites were not repeated. No B test setup correction or failed B attempt occurred in this retest.
+
+At sealing, all224 base members,24 overlay members,15 copied code files and182 copied source members remain stable. Original r24 and r25 indexed evidence is preserved. Evidence is bound by REVIEW-EVIDENCE-SHA256.json; copied trees are separately bound in copied-inputs.json. No A file was modified.
+
+No actual material, cryptography, native process/lease, filesystem journal/fsync, socket, container, database or service operation occurred. Inert audit acknowledgment does not reenable the accepted terminally failed protocol journal. Producer sequence reservation does not supply durable global audit ordering. Full audit integration, qualified runtime/identity, native/root/material/watchdog and persistent reconciliation remain missing or unqualified.
+
+Source2.1.0/bounded Kit1.0.1 remain active; candidate3.0.0-r3 NOT ADOPTED. G004-A/B/C, FX01–13, actual qualified reviewers/implementation/runtime/run authority, SUP-G001–003 and incomplete E0/UI/hosted gates remain OPEN. Next: consume the frozen native repair for the two independent r25 findings; no stage acceptance or unchanged full-suite run.

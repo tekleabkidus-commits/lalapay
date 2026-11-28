@@ -1,0 +1,5 @@
+# Keyed application document titles
+
+Make each app's initial built HTML title and runtime document title use the same local app-copy key. Preserve the four existing English defaults. Runtime title changes use plain document.title text, with no raw HTML insertion, page remount, focus movement, financial consent reset or state loss. Build-time title escaping prevents catalog text from becoming markup. No language, direction, tenant pack delivery or locale authority is inferred; existing en bootstrap remains the default until its owner contract is implemented.
+
+Use a small shared metadata helper and app-local title hooks/config imports to preserve build independence. Exercise all four actual apps: built default title, runtime title-only replacement/revert and HTML-like text, with agent/backoffice review consent and SaaS/checkout state retained. No payment, auth, network source or backend binding changes. Draft and prototype separately while B reviews020; defaults are reserved for B. B019 final source interpretation pass will be verified and captured here, with its intermediate061547 history-only qualification.

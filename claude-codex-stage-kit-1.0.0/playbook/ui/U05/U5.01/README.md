@@ -1,0 +1,183 @@
+# U5.01 — Platform method and provider catalogs
+
+**Planning library 1.0.0 · source baseline 2.1.0 · 2026-09-07 · status: PLANNED / NOT IMPLEMENTED.**
+
+Workstream: UI/UX and frontend delivery.
+
+Specify stable method codes and evidence-backed provider versions.
+
+Parent stage: [U5](../README.md). Dedicated implementation prompt: [PROMPT.md](PROMPT.md).
+
+## Entry conditions and dependencies
+
+[E5](../../../engineering/E05/README.md), [U0](../../U00/README.md)
+
+Read the source owners below, complete the contract worksheet and confirm predecessor evidence before dependent implementation. Source gaps do not block unrelated work; they do block inventing the affected API, policy or provider behavior.
+
+## Deliverables
+
+- [ ] Annotated field-level screen specifications for Payment method catalog, Tenant adoption view, Provider definitions and versions including copy, navigation and role visibility.
+- [ ] Complete state/action/error matrix for Platform method and provider catalogs, traced to the cited domain owners.
+- [ ] Contract fixture set for the listed platform method and provider catalogs success, refusal, stale and recovery cases; label mock-only versus backend-verified fixtures.
+- [ ] Reviewable implementation handoff for Platform method and provider catalogs: API/schema gaps, component breakdown, telemetry redaction and execution evidence checklist.
+
+## Implementation procedure
+
+1. Create an explicit field-to-projection, action-to-command and permission mapping for Payment method catalog, Tenant adoption view, Provider definitions and versions. Resolve missing DTO, route, permission, upload or pagination details with the cited API owner before live integration; mock contracts remain visibly provisional.
+2. Separate immutable stable codes from editable display/validation versions.
+3. Display provider adapter definitions and version-specific certification evidence.
+4. Make tenant adoption read-only from catalog view unless a sourced tenant-setting command is invoked in its owner app.
+5. Show uncertified/fail-closed adapter state and avoid any enabled payment claim from mere configuration.
+6. Implement in the owning separate React+TypeScript application through shared packages; attach latest server versions at submit, retain the same key for an uncertain unchanged intent or MFA continuation, refetch on conflict, require fresh confirmation after changed facts, and never show optimistic financial success.
+
+## Screen and interaction specifications
+
+### Payment method catalog
+
+| Concern | Contract |
+| --- | --- |
+| Audience | saas-admin: SaaS method catalog manager |
+| Permission rule | saas.methods.catalog. |
+| API contract | Use the matching api/03 SaaS, api/04 agent, api/05 backoffice or api/06 checkout owner section. Compact catalog groups require exact route/DTO/error/pagination ratification before integration; do not infer URLs from a screen name. |
+| Responsive behavior | Within this one application and the same authorized role, preserve permitted content/actions at mobile <640, tablet <1024 and desktop. Responsive parity never grants another surface or role's rights. Tables become labeled cards; dialogs become full-screen sheets with amount/context and keyboard-safe actions visible. |
+| Accessibility | Visible field labels and associated hints/errors; semantic landmarks; keyboard-operable controls; dialog focus trap and return with cancel focused on severe actions; text status labels; polite debounced updates; reduced motion; 44×44 touch targets; AA contrast; readable 2× text/copy expansion. |
+
+**Data and fields**
+
+- immutable stable code
+- display/validation defaults
+- enabled flag
+- catalog version
+
+**Actions and interactions**
+
+- Create permitted master code
+- Edit mutable display/validation defaults
+- Inspect tenant adoption
+
+**Visible states**
+
+- Initial authority fetch: labeled skeleton; financial actions disabled until authenticated projection arrives.
+- Empty: explain why no matching records exist and preserve filters; no missing number is coerced to zero.
+- Error: map catalog code to plain-language guidance, retain safe inputs and expose correlation ID only in support detail.
+- Stale or offline: retain last good in-memory projection with its timestamp; disable mutations when the API is unreachable.
+- Permission denied, revoked session, foreign reference or unavailable feature: use the owner-defined safe response and clear unauthorized cached detail.
+- Scope check: render only this screen's declared application/actor action set; another realm's actions are absent, and direct requests remain server-denied.
+
+**Validation and failure handling**
+
+- Changing existing method code is not an editable operation.
+- Certification badge belongs to exact adapter version, not provider name alone.
+- Tenant staff cannot reach SaaS master catalog mutation.
+
+### Tenant adoption view
+
+| Concern | Contract |
+| --- | --- |
+| Audience | saas-admin: SaaS method catalog viewer |
+| Permission rule | saas.methods.catalog and permitted adoption read; no tenant setting mutation here. |
+| API contract | Use the matching api/03 SaaS, api/04 agent, api/05 backoffice or api/06 checkout owner section. Compact catalog groups require exact route/DTO/error/pagination ratification before integration; do not infer URLs from a screen name. |
+| Responsive behavior | Within this one application and the same authorized role, preserve permitted content/actions at mobile <640, tablet <1024 and desktop. Responsive parity never grants another surface or role's rights. Tables become labeled cards; dialogs become full-screen sheets with amount/context and keyboard-safe actions visible. |
+| Accessibility | Visible field labels and associated hints/errors; semantic landmarks; keyboard-operable controls; dialog focus trap and return with cancel focused on severe actions; text status labels; polite debounced updates; reduced motion; 44×44 touch targets; AA contrast; readable 2× text/copy expansion. |
+
+**Data and fields**
+
+- method stable code
+- adopting tenant identity/status
+- read-only tenant enablement
+
+**Actions and interactions**
+
+- Inspect adopting tenants
+- Open permitted tenant configuration snapshot
+
+**Visible states**
+
+- Initial authority fetch: labeled skeleton; financial actions disabled until authenticated projection arrives.
+- Empty: explain why no matching records exist and preserve filters; no missing number is coerced to zero.
+- Error: map catalog code to plain-language guidance, retain safe inputs and expose correlation ID only in support detail.
+- Stale or offline: retain last good in-memory projection with its timestamp; disable mutations when the API is unreachable.
+- Permission denied, revoked session, foreign reference or unavailable feature: use the owner-defined safe response and clear unauthorized cached detail.
+- Scope check: render only this screen's declared application/actor action set; another realm's actions are absent, and direct requests remain server-denied.
+
+**Validation and failure handling**
+
+- Changing existing method code is not an editable operation.
+- Certification badge belongs to exact adapter version, not provider name alone.
+- Tenant staff cannot reach SaaS master catalog mutation.
+
+### Provider definitions and versions
+
+| Concern | Contract |
+| --- | --- |
+| Audience | saas-admin: SaaS integration administrator |
+| Permission rule | saas.providers.configure; version-bound certification read. |
+| API contract | Use the matching api/03 SaaS, api/04 agent, api/05 backoffice or api/06 checkout owner section. Compact catalog groups require exact route/DTO/error/pagination ratification before integration; do not infer URLs from a screen name. |
+| Responsive behavior | Within this one application and the same authorized role, preserve permitted content/actions at mobile <640, tablet <1024 and desktop. Responsive parity never grants another surface or role's rights. Tables become labeled cards; dialogs become full-screen sheets with amount/context and keyboard-safe actions visible. |
+| Accessibility | Visible field labels and associated hints/errors; semantic landmarks; keyboard-operable controls; dialog focus trap and return with cancel focused on severe actions; text status labels; polite debounced updates; reduced motion; 44×44 touch targets; AA contrast; readable 2× text/copy expansion. |
+
+**Data and fields**
+
+- provider
+- adapter version
+- certification status
+- evidence link
+- supported declared capability summary
+
+**Actions and interactions**
+
+- Inspect provider definitions/versions
+- Open certification evidence
+- Configure permitted integration
+
+**Visible states**
+
+- Initial authority fetch: labeled skeleton; financial actions disabled until authenticated projection arrives.
+- Empty: explain why no matching records exist and preserve filters; no missing number is coerced to zero.
+- Error: map catalog code to plain-language guidance, retain safe inputs and expose correlation ID only in support detail.
+- Stale or offline: retain last good in-memory projection with its timestamp; disable mutations when the API is unreachable.
+- Permission denied, revoked session, foreign reference or unavailable feature: use the owner-defined safe response and clear unauthorized cached detail.
+- Scope check: render only this screen's declared application/actor action set; another realm's actions are absent, and direct requests remain server-denied.
+
+**Validation and failure handling**
+
+- Changing existing method code is not an editable operation.
+- Certification badge belongs to exact adapter version, not provider name alone.
+- Tenant staff cannot reach SaaS master catalog mutation.
+
+## Acceptance scenarios
+
+| Test ID | Required observable outcome | Evidence status |
+| --- | --- | --- |
+| U5.01-AC01 | Changing existing method code is not an editable operation. | NOT RUN |
+| U5.01-AC02 | Certification badge belongs to exact adapter version, not provider name alone. | NOT RUN |
+| U5.01-AC03 | Tenant staff cannot reach SaaS master catalog mutation. | NOT RUN |
+| U5.01-AC04 | Exercise initial loading, true empty, field error, safe not-found, permission removal, API loss and stale recovery on every named screen; assert no sensitive persistence or financial command replay. | NOT RUN |
+| U5.01-AC05 | Walk all actions with keyboard and a screen reader at mobile <640, tablet <1024 and desktop widths; retain content/action parity, visible focus, 44×44 touch targets, labeled errors and 2× copy expansion. | NOT RUN |
+
+## UI and cross-team handoff
+
+- Assign Payment method catalog, Tenant adoption view, Provider definitions and versions to Authorized SaaS catalog managers; publish annotated desktop, tablet and mobile layouts plus state variants.
+- Use the shared design-system, api-client, realtime-client and shared-utils packages; each application retains its own build, auth, cache and deployment boundary.
+- Capture field provenance for: immutable code|display defaults|validation format|enabled flag|adapter/version|certification badge|evidence link|adopting tenants. Public references are navigation identifiers; internal IDs, lock names, preview tokens and policy hashes are never product copy.
+- Bind allowed actions to server projections and permission catalogs; prove the listed scenarios against the backend before marking integration complete. This document is planned work and contains no claim of software tests passed.
+- The screen-specific actor, action and permission contract below overrides the work-package audience summary. Mixed-audience work packages never authorize shared mutations. Concurrency/intent/preview tokens stay private in api-client DTOs; public configuration and statement revisions remain visible only as required by their owners.
+
+## Boundary and prohibited shortcuts
+
+Design and contract-mock work may proceed after source review. Production behavior requires the owning engineering gate, ratified contracts, permission/MFA checks and applicable feature/policy approvals. No client financial authority, offline financial queue, invented route or permission, or bypass action.
+
+## Governing source documents
+
+| Owner/reference | Version; classification | Source and review guide |
+| --- | --- | --- |
+| frontend/04 | 1.2.1; NORMATIVE | [Original](../../../reference/baseline-2.1.0/docs-engineering/frontend/04-SAAS-ADMIN-UX.md) · [Section guide](../../../reference/source-guides/frontend-04.md) |
+| frontend/03 | 1.2.1; NORMATIVE | [Original](../../../reference/baseline-2.1.0/docs-engineering/frontend/03-TENANT-BACKOFFICE-UX.md) · [Section guide](../../../reference/source-guides/frontend-03.md) |
+| domains/19 | 1.5.0; NORMATIVE | [Original](../../../reference/baseline-2.1.0/docs-engineering/domains/19-PROVIDER-INTEGRATIONS.md) · [Section guide](../../../reference/source-guides/domains-19.md) |
+| api/03 | 2.0.0; NORMATIVE | [Original](../../../reference/baseline-2.1.0/docs-engineering/api/03-INTERNAL-API.md) · [Section guide](../../../reference/source-guides/api-03.md) |
+| security/09 | 1.0.0; NORMATIVE | [Original](../../../reference/baseline-2.1.0/docs-engineering/security/09-SECRETS-KEY-MANAGEMENT.md) · [Section guide](../../../reference/source-guides/security-09.md) |
+| domains/04 | 1.0.0; NORMATIVE | [Original](../../../reference/baseline-2.1.0/docs-engineering/domains/04-AGENT-PAYMENT-ACCOUNTS.md) · [Section guide](../../../reference/source-guides/domains-04.md) |
+
+## Completion and review
+
+Complete the [contract worksheet](../../../templates/CONTRACT-WORKSHEET.md) for exact schema/API/permission/error/event/state identifiers. Map relevant [source units](../../../registers/SOURCE-UNITS.csv) to implementation and tests. Use [the evidence record](../../../templates/WORK-PACKAGE-EVIDENCE.md) and [artifact-specific DoD](../../../governance/DELIVERY-CONTRACT.md). No unchecked requirement, unrun scenario or unresolved activation gate becomes complete through this document.

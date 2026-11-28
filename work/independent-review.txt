@@ -1,0 +1,39 @@
+LalaPay 2.0.0 — Independent review of the delivered package
+
+Method: full-tree diff against the verified 1.5.1 baseline (110 substantive edits, 4 front-matter-only, 5 added files); both new domain documents and the rewritten closure protocol read in full; manifest, fixtures, catalogs, lock order, permissions, decisions, errata, and version records re-checked mechanically; no code present. Verdict first: this is good work — approve it as the new baseline, with two P2 items to close in a small 2.0.1 before the reporting/transfer epics treat these documents as acceptance criteria.
+
+1. Integrity and lineage — verified
+
+Root manifest: release 2.0.0, 160 entries, 0 hash failures (155 baseline + domains/30, domains/31, 3 statement fixtures). The frozen spec and all three historical audit files are byte-identical to 1.5.1; only ERRATA gained entries 14–21 (8, as claimed). The CHANGELOG's per-file version table matches front-matter on every sampled document. OpenAPI parses (11 paths, v2 reconciliation endpoints present, v1 checkout/callbacks retained as stated).
+
+2. The big call it got right — and a correction I have to own
+
+The package rejects the 1.5.1 closure design (my design) and it is right to. My DEC-024 claimed statement_timeout/idle_in_transaction bound total transaction age, so midnight + G proved completeness. They don't: a multi-statement transaction can stay under both limits per-statement and still outlive G, and now() is transaction-start time either way. The replacement is genuinely sound:
+
+a shared report-admission advisory gate taken by every financial writer (incl. Flow 23, transfers, write-offs, imports, break-glass) at lock position 0, enforced by DB guard triggers, prepared transactions prohibited;
+admitted event_at = greatest(clock_timestamp(), safe_through) sampled after locks;
+the closer takes the gate exclusive (acquisition is the drain proof), picks H, captures projected content in a fresh statement snapshot, advances safe_through atomically, and only then serializes/publishes;
+OPEN | CLOSING | FINAL with "elapsed grace never turns CLOSING into FINAL", persisted content artifacts (RFC 8785, provider_reversal_status excluded from the allowlist precisely because it mutates post-terminal), revisioned corrections with a durable /v2/statement-notices channel, bootstrap/migration/failover rules, and capture-snapshot-bound feed cursors that close the out-of-order-paging hole. R49 encodes the exact "longer than G" counterexample.
+
+Items 1 and 3 are equally solid: per-basis cap table with redirect release-on-stored-day / consume-on-admitted-day (backend/04:422), settings-history-versioned windows, staff-on-behalf lock keys that deliberately omit the day (sampled after locking — nice catch), R52; and a v2 totals contract that is richer than my 1.5.1 schema (requested_amount, finalized/unfinalized split, "window ≠ creation day" stated), with all three fixtures matching the brief's worked numbers (5×2,000 → 10,000/8,000/2,000; the 2,000→2,500 customization; a true zero day distinguished from unavailable).
+
+domains/30 and domains/31 are conservative where it counts: write-off posts no ledger entry, is policy-gated outside the feature catalog, refuses when AVAILABLE would let Flow 23 recover, and external recovery is evidence-only with append-only disputes; transfers bind preview tokens to obligation-set digests, consume caps at execution (corrections don't refund them), enforce pair coherence in the DB, and the correction path guards source obligations with no force-debit. The 1.5.1 protections (RV-002 digest-at-persist, RV-003 APPROVED exits with atomic approval settlement, RV-005 blocklist) survive intact.
+
+3. Findings
+ID	Sev	Finding	Fix
+RW-001	P2	Capture scope under the exclusive gate is ambiguous, and it's the new availability risk. §2.9.1 step 3 says the closer "copies all relevant projected content … with event time < H" while holding the gate that blocks every financial writer in the tenant. If that copy is whole-day (or whole-history on bootstrap/migration) rather than the delta (previous_safe_through, H], closure becomes a tenant-wide financial-write outage proportional to volume. qa/11 measures gate wait and infra/08 registers the metrics, but no document states the capture-scope rule or a writer-wait budget.	State normatively in domains/20 §2.9.1: each capture copies only the delta window; day/feed artifacts assemble from committed captures; migration backfills capture in bounded batches outside the gate where provable; add a p99 admission-wait budget with the alert tied to it.
+RW-002	P2	Two manifests, one convention. Root docs-manifest.json is the verified 2.0.0 inventory, but the in-tree docs-engineering/archive/docs-manifest.json is still the 1.5.1/155 file, and implementation/08 §5 owns "the library release and manifest." Preserving the 1.5.1 snapshot is right; leaving it at the canonical path under the old name makes "count = manifest" ambiguous for docs-lint and future integrators.	Rename the preserved file docs-manifest-1.5.1.json (or place the 2.0.0 manifest in archive/ per the old rule) and have implementation/08 §5 name the canonical location explicitly.
+RW-003	P3	Four infrastructure documents (01/02/05/06) received version/changed_on bumps with byte-identical bodies — a bump-without-content-change, against the library's own hygiene.	Revert the four bumps or record the reason in the CHANGELOG line.
+RW-004	P3	Fixture totals match the documented examples literally, and packaging claims schema validation on Sep 5 — but a scripted rows→totals→RFC 8785→digest re-derivation is not itself a committed docs-lint step, so the property rests on a one-time check.	Add the re-derivation to the implementation/03 docs-lint list (the fixtures make it a one-file script).
+RW-005	verify	The dual-approval settlement rename (PENDING → REJECTED with settlement reasons, replacing 1.5.1's CANCELLED) must be one naming set across database/02 §5.13, database/07, funding, write-off, transfer, and the reversal re-credit path. Spot checks agree; a full grep pass belongs in the 2.0.1 checklist.	—
+note	—	Per-query persisted feed snapshots (24 h TTL, capture reuse) are a real storage/ops cost; bounds exist in api/02/qa/11. Acceptable — monitor.	—
+4. Readiness (my independent reading)
+Item	Docs complete	Pending decisions	Implementation-ready as acceptance criteria
+1 Daily limits	✅	tenant limit values	YES
+2 Statement closing	✅	—	YES after RW-001 (one paragraph, but it's the load-bearing one)
+3 Totals	✅ (fixtures bind it)	—	YES (+ RW-004 lint)
+4 Debt write-off	✅ mechanism	DEC-025 loss policy, partials — correctly disabled	YES (execution stays policy-gated)
+5 Transfers	✅	DEC-026 tenant limits, risk-recipient exception	YES (feature OFF default)
+6 Dashboard	✅ operational; commercial as availability-contract	DEC-027 pricing/billing	YES for operational; commercial correctly "Not configured"
+
+Production remains NO on the unchanged gates, as the package itself says. My recommendation: accept 2.0.0, cut a 2.0.1 carrying RW-001 and RW-002 (plus RW-003/004 while in there), and only then pin these documents in the E14/E8 DoD records. Want me to apply those four fixes here?

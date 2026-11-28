@@ -1,0 +1,39 @@
+{
+  "result": "PASS_DOCUMENTARY_PRE_FINAL_CHECKPOINT",
+  "candidate": "3.0.0",
+  "source_baseline": "2.1.0",
+  "source_manifest_sha256": "24c200a9b2e3f05d2399a2d8dee50669cf146b79ddc5e156150f5c68a5ff95b2",
+  "evidence_run": "evidence/source-candidate-3.0.0/run-20260909T022043-b67ac8",
+  "evidence_report_sha256": "c382942b890fc655e460e4585ba0840946fe43c8559293514ef3e691dbbe53e9",
+  "actual_results": {
+    "focused_checks": 21,
+    "focused_failures": 0,
+    "focused_skips": 0,
+    "frozen_regressions": 23,
+    "candidate_adapted_literal_probes": 3,
+    "static_contract_regressions": 9,
+    "actual_section_mappings": 22,
+    "changed_live_files": 6,
+    "unchanged_live_files": 154
+  },
+  "scope": "Documentary and metadata model only; no operational credentials/keys/services generated",
+  "retained_failure": {
+    "path": "evidence/source-candidate-3.0.0/run-20260909T021944-7af426",
+    "reason": "Original E0.01 supplemental probe intentionally pins2.1.0 and rejected candidate3.0.0 tuple. Candidate-only adaptation changes exactly that expected tuple with provenance; original untouched."
+  },
+  "final_integrity": "Final no-skip report is external to this package to avoid self-hash recursion, included in immutable review request and package receipt.",
+  "gates": {
+    "source_adoption": "NOT_ADOPTED",
+    "qualified_architecture_security_database": "PENDING",
+    "SUP-G004-A": "OPEN",
+    "SUP-G004-B": "OPEN",
+    "SUP-G004-C": "OPEN",
+    "FX01-FX12": "BLOCKED/NOT_RUN"
+  },
+  "not_run": [
+    "Full historical natural-language re-audit",
+    "Actual authenticated PostgreSQL/TLS/role/isolation/audit/lifecycle/cleanup",
+    "Qualified reviewer approval",
+    "Hosted deployment/pool/store/provider/financial acceptance"
+  ]
+}

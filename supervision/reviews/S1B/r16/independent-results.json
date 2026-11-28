@@ -1,0 +1,83 @@
+[
+  {
+    "scenario": "failed_postgres",
+    "exit_code": 1,
+    "report": "independent/failed_postgres/evidence/20260909T032330-38f590f7/run.json",
+    "status": "FAIL"
+  },
+  {
+    "scenario": "blocked_postgres",
+    "exit_code": 1,
+    "report": "independent/blocked_postgres/evidence/20260909T032331-14efa7d1/run.json",
+    "status": "BLOCKED"
+  },
+  {
+    "scenario": "all_synthetic_pass",
+    "exit_code": 0,
+    "report": "independent/all_synthetic_pass/evidence/20260909T032331-d08715e3/run.json",
+    "status": "COMMANDS_PASSED"
+  },
+  {
+    "scenario": "changed_input",
+    "exit_code": 1,
+    "changes": [
+      "source.php"
+    ],
+    "report": "independent/changed_input/evidence/20260909T032332-682a91a1/run.json"
+  },
+  {
+    "scenario": "deleted_input",
+    "exit_code": 1,
+    "changes": [
+      "source.php"
+    ],
+    "report": "independent/deleted_input/evidence/20260909T032333-d10312ed/run.json"
+  },
+  {
+    "scenario": "added_input",
+    "exit_code": 1,
+    "changes": [
+      "added.php"
+    ],
+    "report": "independent/added_input/evidence/20260909T032334-d83dce6e/run.json"
+  },
+  {
+    "scenario": "missing_postgres",
+    "outcome": "ValueError before any lane execution; no success report"
+  },
+  {
+    "scenario": "duplicate_replacing_postgres",
+    "outcome": "ValueError before any lane execution; no success report"
+  },
+  {
+    "scenario": "reordered",
+    "outcome": "ValueError before any lane execution; no success report"
+  },
+  {
+    "scenario": "cold_actual_phpstan_generated_cache",
+    "actual_static_analysis_exit": 0,
+    "all_ten_command_statuses": [
+      "COMMAND_PASSED",
+      "COMMAND_PASSED",
+      "COMMAND_PASSED",
+      "COMMAND_PASSED",
+      "COMMAND_PASSED",
+      "COMMAND_PASSED",
+      "COMMAND_PASSED",
+      "COMMAND_PASSED",
+      "COMMAND_PASSED",
+      "COMMAND_PASSED"
+    ],
+    "aggregate_exit": 1,
+    "aggregate_status": "FAIL",
+    "changed_inputs": [
+      ".phpstan-cache/resultCache.php"
+    ],
+    "actual_source_unchanged": true,
+    "phpstan_launcher_sha256": "c9f40a8f58e63b02c97ff933bbf7d84da7494ebb64e7a54d58f2a7ee469fc831",
+    "phpstan_phar_sha256": "a3293d850a9966fbef43e39d04f2b081b8eec35839126c43a54684f21b10ad69",
+    "php_sha256": "59773cdaa2a4aa7baea08cb8ebba8e149b289dd69a8fa2f91ff5273d865ebfdd",
+    "report": "independent/cold_phpstan/evidence/20260909T032334-52d3d8ab/run.json",
+    "finding": "S1B-E006-016-F01"
+  }
+]

@@ -1,0 +1,45 @@
+# S1B-REV-009 — partial E0.03 use-time encryption review
+
+**REVIEWED_WITH_FINDINGS.** The final immutable application passes **305 tests / 2,736 assertions**, PHPStan level 8 and both production scans in B's copy. The use-time encrypter and current inventory have supporting local evidence. One P3 scanner-consistency finding remains; PHPStan independently blocks the demonstrated casing variant, so it is not a demonstrated bypass of the combined checks. No full E0.03/E0 acceptance is granted.
+
+S1A-REQ-009 manifest SHA-256 `d37b50773cfd5777e8947bcb558a7fe8e18fa01de53f21cc431f72d5d32f69e1`: all **877 file identities** verified; **746 original application files** copied exactly. Fifteen application inputs differ from REQ-008. Five source pins match live and frozen 2.1.0. Reviewer task 01a082e3-caf3-73c0-a346-faeba32c9d67 owns only B artifacts; A retains live implementation/handoffs. Source candidate 3.0.0 and SUP-G004 qualification authority are separate from this application snapshot.
+
+## S1B-E003-009-F01 — normalize registered PHP class identity in the access rule
+
+**P3 / high confidence.** `application/tools/architecture/ArchitectureScanner.php:400` compares the inferred receiver type case-sensitively with its three registered secret-store classes. PHP resolves loaded class/interface names case-insensitively. The same direct read with a differently cased type therefore loses the `secret-access-path` diagnostic:
+
+```php
+namespace App\Modules\SystemHealth\Application;
+use app\kernel\secrets\secretstore as Adapter;
+function probe(Adapter $store, $ref): void { $store->read($ref); }
+```
+
+The exact-case control produces the required diagnostic. All three lowercase variants—SecretStore, InMemoryLocalSecretStore and UnavailableSecretStore—produce empty diagnostics. Six AST-only cases and PHP ReflectionClass canonical-name checks are retained in probe_case.php and secret-class-casing.json: three controls pass, three violations are missed. The harness never executes a store read. Reflection confirms the alternate names resolve to the registered types after their canonical definitions load.
+
+Source security/09 section 1 requires a single audited resolver path and bans direct store SDK access elsewhere. The submitted bounded rule explicitly covers these three known types; this is not a demand to infer arbitrary unregistered adapters or interprocedural calls. Case-insensitive PHP type identity is inside that direct typed-receiver scope.
+
+Mitigation and severity: a separate actual PHPStan level-8 run against an otherwise typed lowercase-interface fixture reports `interface.nameCase` and exits 1. Thus the current combined static checks block this tested variant. The finding concerns the advertised standalone architecture rule and its negative evidence, not an observed unaudited runtime read or full-pipeline security bypass. This backstop is why the finding is P3 rather than P2.
+
+Smallest correction: normalize only PHP class identity for this registered-type comparison, preserving original spelling for diagnostics. Do not case-fold secret reference strings, namespaces, environment planes or paths, whose exact checks must remain intact. Retest canonical and case-variant references for all three stores, the legitimate SecretResolver path and unrelated ordinary file readers. Existing PHPStan case enforcement should remain enabled. An affected scanner suite and production scan suffice for this narrow repair; no encrypter/full-suite repeat is necessary absent another change.
+
+## Actual implementation review and independent execution
+
+The final full suite covers the submitted final cipher option: **305 tests / 2,736 assertions**, zero errors/failures/skips. A correctly recorded its own earlier 304-test run as preceding that final option and its final 24-test affected run separately; B's final full result adds current evidence without rewriting A's history. PHPStan and both production scans pass on the exact final app.
+
+B reused its prior private REQ-008 vendor installation by exact file copy, verified the identical lock and all 102 package versions/source/dist references, then generated a fresh autoloader. No A vendor/autoloader was used. PHP 8.3.30 and the previously locked Laravel/PHPUnit/PHPStan versions remain the tested local runtime. All TEMP/TMP/TMPDIR, Composer and analysis/cache/generated test paths stay under r9. All 746 copied original application files and all 877 immutable request members remain unchanged. Exact tool hashes, command argv/cwd/times/return codes and raw outputs are retained.
+
+Code inspection confirms ReferenceEncrypter holds current/previous SecretReference objects and delegates each operation to a fresh Laravel Encrypter constructed from freshly resolved keys. It does not persist that cipher instance or a raw key field. It validates 32-byte raw/strict-base64 material, supports the two declared AES-256 ciphers, rejects unsupported cipher configuration, and performs audited use-time resolution for explicit getKey/getAllKeys/getPreviousKeys calls too. Current implementation resolves the configured previous keys on each operation as well; operational availability/rotation policy remains unqualified.
+
+The provider is lazy: construction/configuration does not read a key or generate one. The default store and auditor throw explicit unavailable failures, so registration does not silently enable unconfigured encryption. Current/previous config ingress validates canonical references plus exact plane/namespace, while app.key remains null and app.previous_keys empty. Application consumers inherit the deny posture until actual approved store/audit adapters are supplied. The registered surfaces, queues and missing readiness/authentication are not promoted by this binding.
+
+The submitted tests cover lazy binding, current and previous reference rotation on the same instance, CBC/GCM, serialized/string round trips, tampering, missing key/store, invalid material and audit failure, plus real config-cache/cached-boot and current/previous invalid ingress. B additionally ran nine independent encrypter checks: explicit key getters, audit accounting, same-instance material rotation/old-ciphertext decryption, absence of raw keys in the service's direct properties, secret-free audit metadata and safe denial of explicit retrieval on audit failure. All nine pass. Those direct-property checks do not claim memory zeroization or arbitrary third-party adapter heap safety; actual store and runtime integration remain unqualified. All generated values are unbound synthetic framework app-key-class fixtures, with no DB credential or TLS-key issuance.
+
+The environment inventory matches the four actual config env() inputs and example values, with explicit purpose/owner/required/type/classification/validation/state fields. It candidly scopes itself to current inputs and distinguishes future DB, Redis/storage, queue, hosted and UI configuration. Its AST test verifies the present config calls; it is not future complete environment/SDK proof. The sole bounded store-read rule is partial enforcement, with the P3 case-identity issue above and expressly deferred unregistered SDK/interprocedural coverage.
+
+## Continuity, scope and remaining gates
+
+E0-CHG-A07 reconciles REQ-008's five closures, records the exact partial encrypter/inventory/access-rule work and distinguishes earlier full versus final targeted tests. E0.03 DEL/STEP/AC runtime requirements remain incomplete: real secret stores/ACLs, durable audit, required-service startup/readiness, operational rotation/session effects, SerializableClosure signing, DB connector/reconnect, actual authenticated services/roles, TLS and DB/host timezone qualification. E0.04 remains proposal-only; E0.05/06 remain partial. Prior catalog item texts and all twelve UI handoff obligations retain their unpublished/incomplete dispositions and ownership. No source fallback is closed by test counts.
+
+SUP-G001–003 remain open. SUP-G004-A requires source adoption and qualified authority for a precise bounded run; B is actual fixture qualification after that permission; C is separate hosted/operational qualification. All phases remain open. No test here used the gated DB/TLS material path. SUP-009's added TLS-key candidate scope and the complete source package/fixture contract await their own agent review; earlier SUP-008 textual closures remain intact and supply no qualified approval.
+
+Evidence: review.py, input-audit.json, vendor-copy-hashes.json, dependencies.json, source-audit.json, commands.json, raw logs, phpunit.xml, results.json, probe_case.php, secret-class-casing.json, probe_encrypter.php, encrypter-independent.json and the separate casing-phpstan-backstop.json/raw outputs. Exact next action: A repairs F01 with a narrow immutable scanner retest; B checks affected fixtures/controls. Continue the separate source-candidate and dependency-ready E0 preparation, preserving all active source/qualification gates. No full stage/project acceptance.

@@ -1,0 +1,70 @@
+--- work/transaction040/test_transaction_filesystem_initial.py
++++ candidate-fixture/test_transaction_filesystem.py
+@@ -19,6 +19,7 @@
+     def __init__(self):
+         self.nodes={};self.links={};self.handles={};self.locks={};self.next_fd=10;self.next_inode=10
+         self.uid=1100;self.pid=40;self.events=[];self.probes=[];self.limit=10000
++        self.atomic=threading.RLock()
+         self.fault_at=None;self.fault_when='before';self.error=OSError;self.hook=None;self.count=0
+         for name,ino,uid,mode in [('root',1,0,0o755),('home',2,0,0o755),('store',3,1100,0o700)]:
+             self.nodes[name]=self.node(ino,uid,stat.S_IFDIR|mode,2)
+@@ -58,9 +59,10 @@
+         return nullcontext([SimpleNamespace(name=name) for (parent,name) in self.links if parent==self.handles[fd]])
+     def flock(self,fd,flags):
+         def action():
+-            key=self.handles[fd]
+-            if flags!=6 or key in self.locks:raise BlockingIOError()
+-            self.locks[key]=fd
++            with self.atomic:
++                key=self.handles[fd]
++                if flags!=6 or key in self.locks:raise BlockingIOError()
++                self.locks[key]=fd
+         return self.event('lock:'+self.handles[fd],action)
+     def disk(self,fd):
+         node=self.nodes[self.handles[fd]];self.probes.append(self.handles[fd])
+@@ -341,5 +343,45 @@
+                     expected_sequence=1,previous_record_sha256='f'*64 if mutation=='wrong_hash' else t.ZERO)
+                 self.assertEqual(old,k.bytes());self.assert_pending(owner)
+ 
++    def test_maximum_operations_and_duplicate_direct_record_cannot_truncate_or_retry(self):
++        k=Kernel()
++        with k.install():
++            owner=self.owner(k)
++            for n in range(1,65):self.finish(owner,n)
++            old=k.bytes();self.assertTrue(all(len(old[s+'.jsonl'].splitlines())==64 for s in t.STREAMS))
++            with self.assertRaises(t.TransactionFailure):owner.register_intent(intent(65))
++            self.assertEqual(old,k.bytes());self.assert_pending(owner)
++        k=Kernel()
++        with k.install():
++            owner=self.owner(k);self.finish(owner);a=json.loads(owner.snapshot().attempts[0]);old=k.bytes()
++            p=json.loads(a['attempted_records']['membership']);p['sequence']=2;p['payload']['journal_sequence']=2
++            p['previous_record_sha256']=t._sha(a['attempted_records']['membership'].encode())
++            with self.assertRaises(t.TransactionFailure):owner._session.append_and_acknowledge('membership',t._canonical(p)+b'\n',
++                expected_sequence=2,previous_record_sha256=p['previous_record_sha256'])
++            self.assertEqual(old,k.bytes())
++
++    def test_invalid_run_and_foreign_stream_sequence_inputs_fail_before_any_append(self):
++        class Foreign:
++            calls=0
++            def __eq__(self,other):Foreign.calls+=1;raise AssertionError('FOREIGN_COMPARE')
++        for raw in (b'{}',b'{"run_id":1,"run_id":2}',b' '*8193,{},t._canonical(dict(run(),started_monotonic_ns=True))):
++            k=Kernel()
++            with k.install(),self.assertRaises(t.TransactionFailure):k.storage().open_new(ident(1),raw)
++            self.assertEqual([],k.events)
++        for stream,sequence,previous in ((Foreign(),1,t.ZERO),('membership',True,t.ZERO),('membership',Foreign(),t.ZERO),('membership',1,Foreign())):
++            k=Kernel()
++            with k.install():
++                owner=self.owner(k);old=k.bytes()
++                with self.assertRaises(t.TransactionFailure):owner._session.append_and_acknowledge(stream,b'{}',expected_sequence=sequence,previous_record_sha256=previous)
++                self.assertEqual(old,k.bytes())
++        self.assertEqual(0,Foreign.calls)
++
++    def test_unsupported_root_and_ancestor_custody_fail_before_any_file_creation(self):
++        for node,field,value in [('store','magic',0x6969),('store','st_mode',stat.S_IFDIR|0o755),
++                ('home','st_mode',stat.S_IFDIR|0o777),('home','st_uid',999),('store','st_uid',0)]:
++            k=Kernel();setattr(k.nodes[node],field,value)
++            with k.install(),self.assertRaises(t.TransactionFailure):self.owner(k)
++            self.assertEqual({},k.bytes());self.assertEqual({},k.handles)
++
+ 
+ if __name__=='__main__':unittest.main(verbosity=2)

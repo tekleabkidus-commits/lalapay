@@ -1,0 +1,350 @@
+{
+  "status": "PASS_SCOPED",
+  "createdAt": "2026-09-11T22:56:48.251283+00:00",
+  "scope": "Local U0.02 component/tier/qualification matrix and targeted checks only; no real AT/device/language-owner/backend/Auth/Files/MFA/provider/deployed or production qualification.",
+  "componentCount": 21,
+  "components": [
+    {
+      "name": "Button",
+      "source": "frontend/packages/design-system/src/primitives.tsx",
+      "exportPresent": true,
+      "sourceSha256": "4be8a3fb9e880695a0bdbc69c351cdea5bf518ed65c598a176c74c9aa8974bf3",
+      "category": "control",
+      "callerAuthority": "local caller action",
+      "states": [
+        "enabled",
+        "disabled"
+      ],
+      "dangerousTier": "none",
+      "verifiedExample": "agent-portal/App.tsx"
+    },
+    {
+      "name": "Field",
+      "source": "frontend/packages/design-system/src/primitives.tsx",
+      "exportPresent": true,
+      "sourceSha256": "4be8a3fb9e880695a0bdbc69c351cdea5bf518ed65c598a176c74c9aa8974bf3",
+      "category": "field",
+      "callerAuthority": "local caller draft",
+      "states": [
+        "ready",
+        "error",
+        "required"
+      ],
+      "dangerousTier": "none",
+      "verifiedExample": "agent-portal/App.tsx"
+    },
+    {
+      "name": "AmountField",
+      "source": "frontend/packages/design-system/src/primitives.tsx",
+      "exportPresent": true,
+      "sourceSha256": "4be8a3fb9e880695a0bdbc69c351cdea5bf518ed65c598a176c74c9aa8974bf3",
+      "category": "field",
+      "callerAuthority": "local caller decimal text",
+      "states": [
+        "empty",
+        "invalid",
+        "valid"
+      ],
+      "dangerousTier": "none",
+      "verifiedExample": "agent-portal/DepositExamples.tsx"
+    },
+    {
+      "name": "ChoiceField",
+      "source": "frontend/packages/design-system/src/primitives.tsx",
+      "exportPresent": true,
+      "sourceSha256": "4be8a3fb9e880695a0bdbc69c351cdea5bf518ed65c598a176c74c9aa8974bf3",
+      "category": "field",
+      "callerAuthority": "local caller selection",
+      "states": [
+        "selected",
+        "disabled"
+      ],
+      "dangerousTier": "none",
+      "verifiedExample": "agent-portal/FoundationInputs.tsx"
+    },
+    {
+      "name": "StatusBadge",
+      "source": "frontend/packages/design-system/src/primitives.tsx",
+      "exportPresent": true,
+      "sourceSha256": "4be8a3fb9e880695a0bdbc69c351cdea5bf518ed65c598a176c74c9aa8974bf3",
+      "category": "status",
+      "callerAuthority": "caller-supplied status",
+      "states": [
+        "neutral",
+        "positive",
+        "warning",
+        "danger"
+      ],
+      "dangerousTier": "none",
+      "verifiedExample": "agent-portal/App.tsx"
+    },
+    {
+      "name": "Notice",
+      "source": "frontend/packages/design-system/src/primitives.tsx",
+      "exportPresent": true,
+      "sourceSha256": "4be8a3fb9e880695a0bdbc69c351cdea5bf518ed65c598a176c74c9aa8974bf3",
+      "category": "feedback",
+      "callerAuthority": "caller-supplied explanation",
+      "states": [
+        "neutral",
+        "warning",
+        "danger"
+      ],
+      "dangerousTier": "none",
+      "verifiedExample": "saas-admin/App.tsx"
+    },
+    {
+      "name": "Skeleton",
+      "source": "frontend/packages/design-system/src/primitives.tsx",
+      "exportPresent": true,
+      "sourceSha256": "4be8a3fb9e880695a0bdbc69c351cdea5bf518ed65c598a176c74c9aa8974bf3",
+      "category": "loading",
+      "callerAuthority": "caller loading projection",
+      "states": [
+        "loading"
+      ],
+      "dangerousTier": "none",
+      "verifiedExample": "iframe-checkout/App.tsx"
+    },
+    {
+      "name": "Metric",
+      "source": "frontend/packages/design-system/src/primitives.tsx",
+      "exportPresent": true,
+      "sourceSha256": "4be8a3fb9e880695a0bdbc69c351cdea5bf518ed65c598a176c74c9aa8974bf3",
+      "category": "projection",
+      "callerAuthority": "caller value and availability",
+      "states": [
+        "AVAILABLE",
+        "STALE",
+        "NOT_CONFIGURED",
+        "UNAVAILABLE"
+      ],
+      "dangerousTier": "none",
+      "verifiedExample": "saas-admin/App.tsx"
+    },
+    {
+      "name": "ErrorSummary",
+      "source": "frontend/packages/design-system/src/primitives.tsx",
+      "exportPresent": true,
+      "sourceSha256": "4be8a3fb9e880695a0bdbc69c351cdea5bf518ed65c598a176c74c9aa8974bf3",
+      "category": "feedback",
+      "callerAuthority": "caller field/error mapping",
+      "states": [
+        "alert",
+        "linked-field"
+      ],
+      "dangerousTier": "none",
+      "verifiedExample": "agent-portal/LifecyclePanel.tsx"
+    },
+    {
+      "name": "Tabs",
+      "source": "frontend/packages/design-system/src/primitives.tsx",
+      "exportPresent": true,
+      "sourceSha256": "4be8a3fb9e880695a0bdbc69c351cdea5bf518ed65c598a176c74c9aa8974bf3",
+      "category": "navigation",
+      "callerAuthority": "caller local tab IDs",
+      "states": [
+        "selected",
+        "empty",
+        "keyboard-wrap"
+      ],
+      "dangerousTier": "none",
+      "verifiedExample": "agent-portal/App.tsx"
+    },
+    {
+      "name": "Timeline",
+      "source": "frontend/packages/design-system/src/primitives.tsx",
+      "exportPresent": true,
+      "sourceSha256": "4be8a3fb9e880695a0bdbc69c351cdea5bf518ed65c598a176c74c9aa8974bf3",
+      "category": "status",
+      "callerAuthority": "caller ordered entries",
+      "states": [
+        "ordered",
+        "empty"
+      ],
+      "dangerousTier": "none",
+      "verifiedExample": "backoffice/App.tsx"
+    },
+    {
+      "name": "ResponsiveTable",
+      "source": "frontend/packages/design-system/src/primitives.tsx",
+      "exportPresent": true,
+      "sourceSha256": "4be8a3fb9e880695a0bdbc69c351cdea5bf518ed65c598a176c74c9aa8974bf3",
+      "category": "collection",
+      "callerAuthority": "caller rows and columns",
+      "states": [
+        "table",
+        "card-label"
+      ],
+      "dangerousTier": "none",
+      "verifiedExample": "backoffice/App.tsx"
+    },
+    {
+      "name": "Drawer",
+      "source": "frontend/packages/design-system/src/primitives.tsx",
+      "exportPresent": true,
+      "sourceSha256": "4be8a3fb9e880695a0bdbc69c351cdea5bf518ed65c598a176c74c9aa8974bf3",
+      "category": "dialog",
+      "callerAuthority": "caller local review",
+      "states": [
+        "closed",
+        "open",
+        "focus-return"
+      ],
+      "dangerousTier": "standard",
+      "verifiedExample": "agent-portal/ProofExample.tsx"
+    },
+    {
+      "name": "DangerousDialog",
+      "source": "frontend/packages/design-system/src/primitives.tsx",
+      "exportPresent": true,
+      "sourceSha256": "4be8a3fb9e880695a0bdbc69c351cdea5bf518ed65c598a176c74c9aa8974bf3",
+      "category": "dialog",
+      "callerAuthority": "caller reviewed identity and authority",
+      "states": [
+        "cancel-first",
+        "affirmation",
+        "busy",
+        "severe"
+      ],
+      "dangerousTier": "standard/severe",
+      "verifiedExample": "backoffice/FrozenReviewExamples.tsx"
+    },
+    {
+      "name": "MaskedValue",
+      "source": "frontend/packages/design-system/src/primitives.tsx",
+      "exportPresent": true,
+      "sourceSha256": "4be8a3fb9e880695a0bdbc69c351cdea5bf518ed65c598a176c74c9aa8974bf3",
+      "category": "protected-display",
+      "callerAuthority": "caller masked/revealed value",
+      "states": [
+        "masked",
+        "revealed",
+        "disabled"
+      ],
+      "dangerousTier": "none",
+      "verifiedExample": "agent-portal/RevealExample.tsx"
+    },
+    {
+      "name": "UploadRow",
+      "source": "frontend/packages/design-system/src/primitives.tsx",
+      "exportPresent": true,
+      "sourceSha256": "4be8a3fb9e880695a0bdbc69c351cdea5bf518ed65c598a176c74c9aa8974bf3",
+      "category": "file-state",
+      "callerAuthority": "caller file state only",
+      "states": [
+        "UPLOADING",
+        "SCAN_PENDING",
+        "CLEAN",
+        "REJECTED"
+      ],
+      "dangerousTier": "none",
+      "verifiedExample": "agent-portal/ProofExample.tsx"
+    },
+    {
+      "name": "RevisionNotice",
+      "source": "frontend/packages/design-system/src/primitives.tsx",
+      "exportPresent": true,
+      "sourceSha256": "4be8a3fb9e880695a0bdbc69c351cdea5bf518ed65c598a176c74c9aa8974bf3",
+      "category": "revision",
+      "callerAuthority": "caller immutable revision choice",
+      "states": [
+        "current",
+        "newer",
+        "explicit-select"
+      ],
+      "dangerousTier": "none",
+      "verifiedExample": "agent-portal/App.tsx"
+    },
+    {
+      "name": "AppFrame",
+      "source": "frontend/packages/design-system/src/primitives.tsx",
+      "exportPresent": true,
+      "sourceSha256": "4be8a3fb9e880695a0bdbc69c351cdea5bf518ed65c598a176c74c9aa8974bf3",
+      "category": "shell",
+      "callerAuthority": "app-owned realm presentation",
+      "states": [
+        "nav",
+        "environment",
+        "skip-link"
+      ],
+      "dangerousTier": "none",
+      "verifiedExample": "all app App.tsx"
+    },
+    {
+      "name": "SearchableCombobox",
+      "source": "frontend/packages/design-system/src/SearchableCombobox.tsx",
+      "exportPresent": true,
+      "sourceSha256": "5ee150f23b9429a16b33642af01a42d40cd5630c937da3fa2e6d29fc468a7c67",
+      "category": "restricted-choice",
+      "callerAuthority": "caller supplied options",
+      "states": [
+        "loading",
+        "no-results",
+        "disabled",
+        "keyboard"
+      ],
+      "dangerousTier": "none",
+      "verifiedExample": "agent-portal/FoundationInputs.tsx"
+    },
+    {
+      "name": "VirtualizedTable",
+      "source": "frontend/packages/design-system/src/VirtualizedTable.tsx",
+      "exportPresent": true,
+      "sourceSha256": "e2853be59758e50e3c01a7ff2106ab7bf492f1ed2b03b576d3a477c0b41f8e4d",
+      "category": "collection",
+      "callerAuthority": "caller retained window",
+      "states": [
+        "ready",
+        "loading",
+        "error",
+        "stale",
+        "paged",
+        "scrolling"
+      ],
+      "dangerousTier": "none",
+      "verifiedExample": "agent-portal/CollectionExample.tsx"
+    },
+    {
+      "name": "TypedConfirmationDialog",
+      "source": "frontend/packages/design-system/src/TypedConfirmationDialog.tsx",
+      "exportPresent": true,
+      "sourceSha256": "faf59fefcbd62e11795530d3bfa180a07f12dedc9b2634fea8b1a81b21f10b0c",
+      "category": "dialog",
+      "callerAuthority": "caller exact challenge and gates",
+      "states": [
+        "typed-mismatch",
+        "affirmed",
+        "severe"
+      ],
+      "dangerousTier": "typed/severe",
+      "verifiedExample": "backoffice/ConfirmationExamples.tsx"
+    }
+  ],
+  "checks": {
+    "all21Exports": true,
+    "target44Token": true,
+    "focusVisible": true,
+    "reducedMotion": true,
+    "responsiveBreakpoints": true,
+    "errorSummaryLinkedAlert": true,
+    "refreshAnnouncement": true,
+    "submitErrorLinkedSummary": true,
+    "expandedTwoXCopy": true,
+    "keyboardTabs": true,
+    "keyboardDialogs": true,
+    "keyboardCombobox": true,
+    "keyboardCollection": true,
+    "noSensitiveBoundaryTokens": true
+  },
+  "targetedCommand": [
+    "C:\\Users\\Kidus\\Documents\\ChatGPT\\Lapay\\frontend\\node_modules\\.bin\\vitest.cmd",
+    "run",
+    "tests/tokens.test.ts",
+    "tests/lifecycle-fixture.test.ts",
+    "tests/document-title.test.ts"
+  ],
+  "targetedExitCode": 0,
+  "stdoutSha256": "9f20e902c26a26046abfd9b71bfd23bf97cf8bf9e1d7d0e76275f0902d5d878d",
+  "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+}

@@ -1,0 +1,138 @@
+{
+  "at_utc": "2026-09-09T04:43:42.093Z",
+  "automation_id": "supervise-lalapay-delivery",
+  "type": "HEARTBEAT",
+  "inputs_read": [
+    "supervision/CONTROL.json",
+    "supervision/SUPERVISOR-RUNBOOK.md",
+    "supervision/STAGE-PLAN.json",
+    "claude-codex-stage-kit-1.0.1/engineering/E00/SESSION-HANDOFF.md",
+    "claude-codex-stage-kit-1.0.1/ui/U00/SESSION-HANDOFF.md"
+  ],
+  "polls": [
+    {
+      "schemaVersion": 1,
+      "cursor": "16b692b0-43ae-4d1a-b3e9-cda9fd51035b:6",
+      "revision": 6,
+      "changed": false,
+      "thread": {
+        "id": "01a082ae-1be9-7901-aa6c-8553fe198cb1",
+        "hostId": "local",
+        "status": {
+          "type": "active",
+          "activeFlags": []
+        }
+      },
+      "latestTurn": {
+        "id": "01a08470-3dd2-7800-855f-2c24c681cbd3",
+        "status": "inProgress",
+        "error": null,
+        "startedAt": 1788928343,
+        "completedAt": null,
+        "durationMs": null
+      },
+      "latestAssistantMessageId": null,
+      "latestAssistantMessage": null,
+      "latestToolMarkerId": null,
+      "latestToolMarker": null
+    },
+    {
+      "schemaVersion": 1,
+      "cursor": "976a209d-23b1-4cf6-9792-c06eec22c3cd:14",
+      "revision": 14,
+      "changed": false,
+      "thread": {
+        "id": "01a082e3-caf3-73c0-a346-faeba32c9d67",
+        "hostId": "local",
+        "status": {
+          "type": "active",
+          "activeFlags": []
+        }
+      },
+      "latestTurn": {
+        "id": "01a0846a-3342-7a62-8f78-85938a988098",
+        "status": "inProgress",
+        "error": null,
+        "startedAt": 1788927947,
+        "completedAt": null,
+        "durationMs": null
+      },
+      "latestAssistantMessageId": null,
+      "latestAssistantMessage": null,
+      "latestToolMarkerId": null,
+      "latestToolMarker": null
+    },
+    {
+      "schemaVersion": 1,
+      "cursor": "b5d9a7d5-1691-471b-912b-17c15ebc710d:2",
+      "revision": 2,
+      "changed": false,
+      "thread": {
+        "id": "01a082f0-3a43-7b03-8cdd-bda7bacbb1ae",
+        "hostId": "local",
+        "status": {
+          "type": "active",
+          "activeFlags": []
+        }
+      },
+      "latestTurn": {
+        "id": "01a082f0-479e-7913-a7f6-dfdd99f42533",
+        "status": "interrupted",
+        "error": null,
+        "startedAt": 1788903180,
+        "completedAt": null,
+        "durationMs": null
+      },
+      "latestAssistantMessageId": "msg_0ed1404903c8602c016aa0862edcb487d0b9d69c258f70b619",
+      "latestAssistantMessage": {
+        "id": "msg_0ed1404903c8602c016aa0862edcb487d0b9d69c258f70b619",
+        "turnId": "01a082f0-479e-7913-a7f6-dfdd99f42533",
+        "phase": "commentary",
+        "text": "The fixed-snapshot verification run passed: typechecking, boundary checks, 26 unit checks, four production builds, 16 browser checks and the dependency audit. The isolated build probe also confirmed that a backoffice-only change leaves checkout assets unchanged. These results cover local fixtures; backend joins, deployed asset retention and manual screen-reader checks remain open."
+      },
+      "latestToolMarkerId": "exec-8a2a64c7-e651-4984-a96a-80ae27350d89",
+      "latestToolMarker": {
+        "id": "exec-8a2a64c7-e651-4984-a96a-80ae27350d89",
+        "turnId": "01a082f0-479e-7913-a7f6-dfdd99f42533",
+        "type": "commandExecution",
+        "name": "commandExecution",
+        "status": "completed"
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "cursor": "47e5d605-eb9b-4c3a-a1a9-26c0e03a26fb:12",
+      "revision": 12,
+      "changed": true,
+      "thread": {
+        "id": "01a082f0-efb7-7212-9b0f-e44153dc2e62",
+        "hostId": "local",
+        "status": {
+          "type": "active",
+          "activeFlags": []
+        }
+      },
+      "latestTurn": {
+        "id": "01a08473-5f0e-73a0-8aa1-1008a130a642",
+        "status": "inProgress",
+        "error": null,
+        "startedAt": 1788928548,
+        "completedAt": null,
+        "durationMs": null
+      },
+      "latestAssistantMessageId": null,
+      "latestAssistantMessage": null,
+      "latestToolMarkerId": null,
+      "latestToolMarker": null
+    }
+  ],
+  "observations": {
+    "S1A": "Native metadata source, tests and obligation map have fresh writes; no frozen checkpoint received yet.",
+    "S1B": "REQ024 turn remains active since 04:25 with no r24 directory/current-turn items visible. A bounded read confirms no error but cannot establish current operation. This is unconfirmed progress, not a declared hang.",
+    "S2A": "Separate helper preparation-013 has fresh integration/contract files. No new acceptance inferred.",
+    "S2B": "Notice repair retest has fresh source/artifact identity and reviewer-test-correction files. No final disposition received."
+  },
+  "action": "Sent one noninterrupting diagnostic progress request to S1B, asking its actual current step/blocker and to continue exact REQ024 if nothing is running. No duplicate task, destructive interruption, unchanged rerun or user escalation.",
+  "readiness": "E0/U0 remain incomplete; E1/U1 are not ready for dispatch.",
+  "notification_decision": "DONT_NOTIFY"
+}

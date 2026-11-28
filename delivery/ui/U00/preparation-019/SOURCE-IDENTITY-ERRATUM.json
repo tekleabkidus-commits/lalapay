@@ -1,0 +1,47 @@
+{
+  "frozen017ManifestSha256": "bed17e3905fda9cad7ec8f2b3e9cd2647afb7d1efb2bb2e637b4742477ec71d3",
+  "prosePath": "supervision/requests/S2A/S2A-REQ-017/snapshot/delivery/ui/U00/preparation-017/FIELD-CONTRACT.md",
+  "proseSha256": "a66a8615355a2e6296afd916d695a34743611bb08040eeaabf31d4f47f7f3021",
+  "correctImplementationPath": "supervision/requests/S2A/S2A-REQ-017/snapshot/frontend/apps/agent-portal/src/withdrawal-fixtures.ts",
+  "correctImplementationSha256": "7c79fe2b13ac7c84967bf98580738f1654360ddd7dd4697cbd98eee0458dd3df",
+  "correctCodes": [
+    "ACCOUNT_NAME_MISMATCH_WITH_DEPOSIT",
+    "INVALID_ACCOUNT_NUMBER",
+    "ACCOUNT_NOT_FOUND"
+  ],
+  "exactSourceRows": [
+    {
+      "unitId": "SRC049-U0033",
+      "docId": "domains/11",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/domains/11-WITHDRAWAL-REASON-ENGINE.md",
+      "fileSha256": "99fa3bf780d468c1a890da068cc6d87ba4b2d8acae3d593debe74d1eb76b9911",
+      "startLine": 74,
+      "endLine": 74,
+      "text": "| `ACCOUNT_NAME_MISMATCH_WITH_DEPOSIT` | CANCEL | PLAYER_DETAILS | NONE |",
+      "textSha256": "2e45391942e1eb1d60da8d20783a91b26999292e5cc56a5ab1054e59b0996384"
+    },
+    {
+      "unitId": "SRC049-U0034",
+      "docId": "domains/11",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/domains/11-WITHDRAWAL-REASON-ENGINE.md",
+      "fileSha256": "99fa3bf780d468c1a890da068cc6d87ba4b2d8acae3d593debe74d1eb76b9911",
+      "startLine": 75,
+      "endLine": 75,
+      "text": "| `INVALID_ACCOUNT_NUMBER` | CANCEL | PLAYER_DETAILS | NONE |",
+      "textSha256": "512d00623d0f225be55dd227022ac619a8f3bd46940f6f19d4153091cd202528"
+    },
+    {
+      "unitId": "SRC049-U0035",
+      "docId": "domains/11",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/domains/11-WITHDRAWAL-REASON-ENGINE.md",
+      "fileSha256": "99fa3bf780d468c1a890da068cc6d87ba4b2d8acae3d593debe74d1eb76b9911",
+      "startLine": 76,
+      "endLine": 76,
+      "text": "| `ACCOUNT_NOT_FOUND` | CANCEL | PLAYER_DETAILS | NONE |",
+      "textSha256": "a7b374763d89507f39b3289ac91af8c0ea6fa156dcc8e618f43e487d73606574"
+    }
+  ],
+  "correction": "delivery/ui/U00/preparation-018/PROTECTED-REASON-ERRATUM.md",
+  "softwareDelta": [],
+  "B017Disposition": "F02_P3_CONFIRMED;018_RETEST_PENDING"
+}

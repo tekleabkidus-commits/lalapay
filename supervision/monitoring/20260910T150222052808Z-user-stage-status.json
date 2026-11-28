@@ -1,0 +1,32 @@
+{
+  "at_utc": "2026-09-10T15:02:22.052808+00:00",
+  "type": "USER_STATUS_AND_CURRENT_PROGRESS",
+  "current_stages": [
+    "E0",
+    "U0"
+  ],
+  "completed_stages": [],
+  "ui042": {
+    "manifest_sha256": "2760144ae317d616bd0b93fb24e115a0b71ce7cdb2dc2cd7ffc2eeca92e2f63b",
+    "verified_files": 2255,
+    "identity_receipt": "supervision/monitoring/S2A-REQ-042-identity.json",
+    "scope": "Source-only checkout session/support/resume/embedding overlay; 158 software identities unchanged from041. Independent semantic review pending; no stage acceptance."
+  },
+  "engineering049": {
+    "status": "AUTHOR_PREPARING_COHESIVE_PACKAGE",
+    "run": "evidence/e0/scans-ci/20260910T145624-9d227ab0/run.json",
+    "local_commands_passed": 6,
+    "required_lanes": 10,
+    "aggregate": "BLOCKED",
+    "remaining": [
+      "PostgreSQL integration",
+      "Full repository/diff/current release secret scan scope",
+      "Security tenant integration",
+      "Nonproduction deployment rehearsal"
+    ],
+    "independent_review": "PENDING"
+  },
+  "delay_explanation": "Excessively fragmented infrastructure/review work, unresolved real environment requirements, and almost17-hour unobserved gap. No productive or continuously monitored gap claimed. Combined scans/CI and foundation exit remain priority; no bypass.",
+  "control_before_sha256": "a9460184d5849bd0ec68776ce6cf9e8ad8f63966e6ed5bf7d32b0fa8dd66fb3a",
+  "control_after_sha256": "860dc2f87d2b761b7bf9a1fb8b8264ac80155ee0bdd0e4a5f7ff987fac33ff78"
+}

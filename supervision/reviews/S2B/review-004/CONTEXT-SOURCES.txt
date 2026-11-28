@@ -1,0 +1,55 @@
+SRC071-U0004 frontend/02:13
+**Classification:** NORMATIVE for screen inventory, action availability rules, and dialog contracts. Rendering rules inherit `frontend/01 §4–5`; realtime/refresh behavior inherits `frontend/06` (every screen below is live-updating + Manual-Refresh-covered unless marked static); state discipline inherits `frontend/08`. Status→action availability derives from the constants maps mirroring `domains/02 §3`, `domains/07 §4`, `domains/10 §5` — this document never restates state machines.
+**Source requirements:** Spec §11A, §12, §13, §15, §16, §8/§38.2 (float display); master prompt §7.3–7.4.
+
+SRC125-U0043 security/03:82
+Agents authenticate via `backend/08`; capability = (lifecycle status per disposition matrix) × (assignment binding) × (explicit grants: `manual_deposits.create`, `funding_requests.create`, `agent_float.transfer_to_child`). No role editor exists for agents; sub-agents inherit nothing implicitly (hierarchy is reporting structure, not permission structure — `domains/03`).
+
+SRC077-U0033 frontend/08:72
+**CHG-0005 additions:** `NORMATIVE:` money strings held in state are the `backend/11 §6` exact-scale form and are submitted unchanged — the client never performs monetary arithmetic, rounding, or re-formatting of a submitted amount (display formatting is a rendering concern, never parsed back — `backend/11 §8`). `NORMATIVE:` the **effective-feature projection** (keys → effective ON/OFF + config) is server state delivered with the bootstrap/`/sync/state` and invalidated by `tenant.feature_changed`; affordances read it; a `FEATURE_DISABLED` response triggers invalidate-and-refetch (`domains/28 §5.4`).
+
+SRC072-U0004 frontend/03:13
+**Classification:** NORMATIVE for page inventory, action gating, and the staff dialog contracts (freeze exits, resolve-on-behalf, ledger ops). Inherits `frontend/01 §4–5`, `frontend/06 §2–3` (staff channel), `frontend/08`. Permission strings: `security/03 §3`; every action below is Policy-gated server-side — UI gating is `<PermissionGate>` rendering only.
+**Source requirements:** Spec §5, §12.13, §16.15, §16.17/§47, §21, §22, §23, §25, §35, §36, §38.4; master prompt §7.8.
+
+SRC125-U0039 security/03:74
+Dangerous actions (bold above; realization of Spec §5.6) require **MFA step-up**: a fresh second-factor verification within a short window (default 5 min, config) bound to the session; the step-up event is recorded (`mfa_reauth_events`) and referenced by the action's audit row. Step-up UX replays the original intent with the same idempotency key (`api/09 MFA_REAUTH_REQUIRED`). Dangerous actions marked *(dual)* additionally require the maker/checker workflow (§6). Every dangerous execution emits a security event; per-actor dangerous-action rates feed staff-risk analytics (Spec §22.3).
+
+SRC125-U0041 security/03:78
+Mechanism: `dual_approval_requests` (`database/02 §5.13`) — initiator creates PENDING with exact `payload_hash`; a *different* holder of the same permission approves; the executing transaction validates APPROVED + hash match and marks EXECUTED in-commit (one approval = one execution). Expiry on PENDING (config, default 24h). Mandatory-dual core: FROZEN_FOR_REVIEW exits (Flows 14–16), confirm-type resolve-on-behalf and post-payout exception verdicts. Release 2.0 extensions are fully catalogued in §14/§14.1 and `security/13 §12`: debt policy/write-off/external-recovery, transfer correction, manual statement replacement and conditional risk-recipient policy approval. Config-optional dual: large top-up/deduction/adjustment/reversal above the ODR §50.9 threshold; PendingReversal creation if the owner opts in (`domains/06 §9`). Both approvers' identities, evidence refs, and reason are immutable audit facts.
+
+SRC073-U0004 frontend/04:13
+**Classification:** NORMATIVE for page inventory and SaaS-scope action gating. Inherits `frontend/01`, `frontend/06/08`. SaaS realm permissions: `security/03 §3`; cross-tenant reads only via SaaSContext capabilities (`backend/07 §8`) — every cross-tenant view below names its capability.
+**Source requirements:** Spec §2 (SaaS layer), §4, §6, §7, §16.18, §22.4, §26, §36; master prompt §7.9.
+
+SRC073-U0009 frontend/04:24
+**Dashboard** — extend the existing platform dashboard with Operational Performance and Commercial Performance views under §2A; retain platform alerts and infrastructure health. Operational reads use `saas.business_metrics.view` + `cross_tenant.health`; commercial reads use `saas.commercial_metrics.view` + `cross_tenant.business_metrics`. Both are audited SaaSContext executions, with no implicit tenant transaction-detail access.
+
+SRC074-U0004 frontend/05:13
+**Classification:** NORMATIVE for screen inventory, copy contracts, and resume semantics. Session/security model: `domains/18` (the authority for everything trust-related); this document is the experience over that model. Inherits `frontend/01 §4` cross-cutting rules; bundle-budget + polling cadence per `frontend/01 §2` / `domains/17 §4`.
+**Source requirements:** Spec §28 (iframe), §12 (deposit UX points), §13.5 (customized display), §16.1–16.2, §33 player-visible states; master prompt §7.10.
+
+SRC056-U0004 domains/18:12
+**Classification:** NORMATIVE. Normative owner of: checkout-session lifecycle and authority rules, origin/embedding policy, and the postMessage protocol. Table: `database/02 §5.12`. UX over this model: `frontend/05`. Browser-security hardening details: `frontend/09` + `security/07`.
+**Source requirements:** Spec §6, §28 (all), §37A.6, §30.9 (intents); `backend/07 §5` derivation row.
+
+SRC056-U0009 domains/18:23
+```text
+Tenant/provider backend → server-to-server CREATE SESSION
+  (credential-authenticated; tenant derived from credential — never payload;
+   inputs: player provider-id, direction, amount policy, method allowlist,
+   locale; provider intent bound where applicable — provider_intents Kind-2)
+→ session row: ACTIVE, token minted (opaque, high-entropy, stored HASHED),
+  expires_at (short; direction-tuned defaults)
+→ tenant embeds iframe URL carrying the token
+→ iframe API calls authenticate by token → session row → TenantContext
+→ CONSUMED on transaction creation (one session : one transaction intent);
+  EXPIRED by sweep; REVOKED by tenant/staff/emergency action
+Post-consumption: the bound transaction's status remains viewable through the
+session's status-view mode until session end-of-life; after that, status-view
+requires a fresh session or the tenant's own UI (interpretation fixed here —
+transactions never become publicly pollable by ref alone).
+```
+
+SRC056-U0010 domains/18:40
+Rules: amount/method/player are session-bound — client submissions must fall inside session policy (violations: `VALIDATION_FAILED` + tamper counter); one-session-one-transaction (a second create on a CONSUMED session ⇒ 409; new business attempt = new session); token never appears in logs (hashed at rest, redacted in transit logging).

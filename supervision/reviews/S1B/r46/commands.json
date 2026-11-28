@@ -1,0 +1,105 @@
+[
+  {
+    "label": "full-regression-and-original-probe",
+    "started_at_utc": "2026-09-09T20:22:11.474384+00:00",
+    "argv": [
+      "C:/Users/Kidus/AppData/Local/Microsoft/WinGet/Packages/PHP.PHP.8.3_Microsoft.Winget.Source_8wekyb3d8bbwe/php.exe",
+      "vendor/phpunit/phpunit/phpunit",
+      "--display-warnings",
+      "--fail-on-warning",
+      "--do-not-cache-result",
+      "tests",
+      "../probes/BoundaryIndependentTest.php"
+    ],
+    "cwd": "C:\\Users\\Kidus\\Documents\\ChatGPT\\Lapay\\supervision\\reviews\\S1B\\r46\\application",
+    "exit_code": 0,
+    "raw_log_sha256": "dbb06c5d710ef12568caaba64fdb6b3c98bf045353524acfdad1771e27afa30c",
+    "copied_application_inputs_changed": []
+  },
+  {
+    "label": "independent-repair-boundaries",
+    "started_at_utc": "2026-09-09T20:23:54.290332+00:00",
+    "argv": [
+      "C:/Users/Kidus/AppData/Local/Microsoft/WinGet/Packages/PHP.PHP.8.3_Microsoft.Winget.Source_8wekyb3d8bbwe/php.exe",
+      "vendor/phpunit/phpunit/phpunit",
+      "--display-warnings",
+      "--fail-on-warning",
+      "--do-not-cache-result",
+      "../probes/RepairBoundaryIndependentTest.php"
+    ],
+    "cwd": "C:\\Users\\Kidus\\Documents\\ChatGPT\\Lapay\\supervision\\reviews\\S1B\\r46\\application",
+    "exit_code": 0,
+    "raw_log_sha256": "be9da748568c53b5134472d1ebd7ea89fd106e765342dd954759ea749f536dac",
+    "copied_application_inputs_changed": []
+  },
+  {
+    "label": "public-example-control",
+    "started_at_utc": "2026-09-09T20:23:56.374888+00:00",
+    "argv": [
+      "C:/Python314/python.exe",
+      "-X",
+      "utf8",
+      "-B",
+      "../public_example_control.py",
+      "C:/Users/Kidus/AppData/Local/Microsoft/WinGet/Packages/PHP.PHP.8.3_Microsoft.Winget.Source_8wekyb3d8bbwe/php.exe"
+    ],
+    "cwd": "C:\\Users\\Kidus\\Documents\\ChatGPT\\Lapay\\supervision\\reviews\\S1B\\r46\\application",
+    "exit_code": 0,
+    "raw_log_sha256": "171372ae0979226e79d3d3d58abe95825945c67b308f528be7db0f55ccec1df5",
+    "copied_application_inputs_changed": []
+  },
+  {
+    "label": "static",
+    "started_at_utc": "2026-09-09T20:24:12.187695+00:00",
+    "argv": [
+      "C:/Users/Kidus/AppData/Local/Microsoft/WinGet/Packages/PHP.PHP.8.3_Microsoft.Winget.Source_8wekyb3d8bbwe/php.exe",
+      "vendor/phpstan/phpstan/phpstan",
+      "analyse",
+      "--no-progress",
+      "--memory-limit=512M"
+    ],
+    "cwd": "C:\\Users\\Kidus\\Documents\\ChatGPT\\Lapay\\supervision\\reviews\\S1B\\r46\\application",
+    "exit_code": 0,
+    "raw_log_sha256": "2945d932e7309c709c197d795e14622d37370fee80ca32446170d1ab08155a2d",
+    "copied_application_inputs_changed": []
+  },
+  {
+    "label": "architecture",
+    "started_at_utc": "2026-09-09T20:24:57.233004+00:00",
+    "argv": [
+      "C:/Users/Kidus/AppData/Local/Microsoft/WinGet/Packages/PHP.PHP.8.3_Microsoft.Winget.Source_8wekyb3d8bbwe/php.exe",
+      "tools/architecture/check.php"
+    ],
+    "cwd": "C:\\Users\\Kidus\\Documents\\ChatGPT\\Lapay\\supervision\\reviews\\S1B\\r46\\application",
+    "exit_code": 0,
+    "raw_log_sha256": "62521b291a3d3cfee8ca8df456b5213bff69d384b4722897f19947e12ec49037",
+    "copied_application_inputs_changed": []
+  },
+  {
+    "label": "standards",
+    "started_at_utc": "2026-09-09T20:24:59.034728+00:00",
+    "argv": [
+      "C:/Users/Kidus/AppData/Local/Microsoft/WinGet/Packages/PHP.PHP.8.3_Microsoft.Winget.Source_8wekyb3d8bbwe/php.exe",
+      "tools/standards/check.php"
+    ],
+    "cwd": "C:\\Users\\Kidus\\Documents\\ChatGPT\\Lapay\\supervision\\reviews\\S1B\\r46\\application",
+    "exit_code": 0,
+    "raw_log_sha256": "072de49f42985e3ef7c9f3cbf8b02f854944b3bf117cec4daf65f9798cc050e0",
+    "copied_application_inputs_changed": []
+  },
+  {
+    "label": "evidence-audit",
+    "started_at_utc": "2026-09-09T20:26:20.576439+00:00",
+    "argv": [
+      "C:/Python314/python.exe",
+      "-X",
+      "utf8",
+      "-B",
+      "../evidence_audit.py"
+    ],
+    "cwd": "C:\\Users\\Kidus\\Documents\\ChatGPT\\Lapay\\supervision\\reviews\\S1B\\r46\\application",
+    "exit_code": 0,
+    "raw_log_sha256": "8d945ab32911ddbe6b335b2a42edab77e148c1043abccb29d7c4cb9221f7a8d0",
+    "copied_application_inputs_changed": []
+  }
+]

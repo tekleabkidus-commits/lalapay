@@ -1,0 +1,62 @@
+{
+  "original_three_fixture_file_hashes": {
+    "composer.lock": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+    "phpstan.neon": "4c5e5112312fae2cb64db150bb11fcd4a26d41a38b27bb162e9fbdd5abec3bd9",
+    "app/Example.php": "ba3f83352f84b17307d8c12a7167a2d82f93352b6955e2d285bc5a867622956e"
+  },
+  "runtime_identities": {
+    "php": "59773cdaa2a4aa7baea08cb8ebba8e149b289dd69a8fa2f91ff5273d865ebfdd",
+    "phpstan_launcher": "c9f40a8f58e63b02c97ff933bbf7d84da7494ebb64e7a54d58f2a7ee469fc831",
+    "phpstan_phar": "a3293d850a9966fbef43e39d04f2b081b8eec35839126c43a54684f21b10ad69"
+  },
+  "cases": [
+    {
+      "case": "original_cold",
+      "exit_code": 0,
+      "status": "COMMANDS_PASSED",
+      "changes": [],
+      "static_exit": 0,
+      "report": "independent/evidence/20260909T033219-93c8fafd/run.json"
+    },
+    {
+      "case": "warm",
+      "exit_code": 0,
+      "status": "COMMANDS_PASSED",
+      "changes": [],
+      "static_exit": 0,
+      "report": "independent/evidence/20260909T033226-bba6b9e4/run.json"
+    },
+    {
+      "case": "config_mutation",
+      "exit_code": 1,
+      "status": "FAIL",
+      "changes": [
+        "phpstan.neon"
+      ],
+      "static_exit": 0,
+      "report": "independent/evidence/20260909T033229-3f876bbb/run.json"
+    },
+    {
+      "case": "source_mutation",
+      "exit_code": 1,
+      "status": "FAIL",
+      "changes": [
+        "app/Example.php"
+      ],
+      "static_exit": 0,
+      "report": "independent/evidence/20260909T033232-c9260705/run.json"
+    },
+    {
+      "case": "nested_cache_source",
+      "exit_code": 1,
+      "status": "FAIL",
+      "changes": [
+        "app/.phpstan-cache/source.php"
+      ],
+      "static_exit": 0,
+      "report": "independent/evidence/20260909T033237-10d419d3/run.json"
+    }
+  ],
+  "scope": "Actual isolated single-class PHPStan only;9 synthetic lanes per run; no full app/DB/crypto/Docker",
+  "S1B-E006-016-F01": "CLOSED"
+}

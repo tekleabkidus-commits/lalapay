@@ -1,0 +1,220 @@
+{
+  "commands": [
+    {
+      "path": "work/scans/runs/20260909T213602-initial-dependency-audit-1cf48d",
+      "exit_code": 0,
+      "argv": [
+        "C:/Users/Kidus/Documents/ChatGPT/Lapay/work/.venv/Scripts/python.exe",
+        "-B",
+        "tooling/security/scan_gates.py",
+        "dependency_audit",
+        "--workspace-root",
+        "..",
+        "--evidence-root",
+        "../work/scans/executions"
+      ],
+      "log_sha256": "9a3a00e2a91ceb945c0d0b9f6afcf5b0431ae7c1c6f993a4e5fe6c2edee0154a",
+      "inputs_sha256": "ae6e4c5225e14667eb23709db04d3e327e54304e94bd38ba7e7c97ee19776d2b",
+      "input_count": 819,
+      "matches_final": false
+    },
+    {
+      "path": "work/scans/runs/20260909T213732-secret-scan-after-capture-repair-d3eb50",
+      "exit_code": 1,
+      "argv": [
+        "C:/Users/Kidus/Documents/ChatGPT/Lapay/work/.venv/Scripts/python.exe",
+        "-B",
+        "tooling/security/scan_gates.py",
+        "secret_scan",
+        "--workspace-root",
+        "..",
+        "--evidence-root",
+        "../work/scans/executions"
+      ],
+      "log_sha256": "473c06dfb7bbe75d084d5747ea751b7468f227ca6b974dfb16d5a6a13aa348b2",
+      "inputs_sha256": "ae6e4c5225e14667eb23709db04d3e327e54304e94bd38ba7e7c97ee19776d2b",
+      "input_count": 819,
+      "matches_final": false
+    },
+    {
+      "path": "work/scans/runs/20260910T145030-scan-policy-controls-bcc82e",
+      "exit_code": 0,
+      "argv": [
+        "C:/Users/Kidus/Documents/ChatGPT/Lapay/work/.venv/Scripts/python.exe",
+        "-B",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tooling/security",
+        "-p",
+        "test_scan_policy.py",
+        "-v"
+      ],
+      "log_sha256": "55bd314f287cb1e552d6d1f2437ba493cee755c70f510efed335da5033a0fbd4",
+      "inputs_sha256": "1fb4b3a5111118e710cc613cbc6134f07fac9ad783439393bd861771559534fd",
+      "input_count": 820,
+      "matches_final": false
+    },
+    {
+      "path": "work/scans/runs/20260910T145225-foundation-runner-controls-0898da",
+      "exit_code": 0,
+      "argv": [
+        "C:/Users/Kidus/Documents/ChatGPT/Lapay/work/.venv/Scripts/python.exe",
+        "-B",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tooling/ci",
+        "-p",
+        "test_run_foundation.py",
+        "-v"
+      ],
+      "log_sha256": "67910479643052a3e040321a101fc1b1d558acd9000381e86c5f62d09f43dd32",
+      "inputs_sha256": "c39746414bed32e73109899b1ec0e607acfad22cee74523627cad05c219b1da6",
+      "input_count": 820,
+      "matches_final": false
+    },
+    {
+      "path": "work/scans/runs/20260910T145317-real-scanner-controls-ff46a6",
+      "exit_code": 0,
+      "argv": [
+        "C:/Users/Kidus/Documents/ChatGPT/Lapay/work/.venv/Scripts/python.exe",
+        "-B",
+        "C:/Users/Kidus/Documents/ChatGPT/Lapay/work/scans/run_controls.py"
+      ],
+      "log_sha256": "34707302fe1a2f009b9a2805a31db8aeb2b513b9717cd7f87a31823992142327",
+      "inputs_sha256": "c39746414bed32e73109899b1ec0e607acfad22cee74523627cad05c219b1da6",
+      "input_count": 820,
+      "matches_final": false
+    },
+    {
+      "path": "work/scans/runs/20260910T145602-final-policy-controls-384384",
+      "exit_code": 0,
+      "argv": [
+        "C:/Users/Kidus/Documents/ChatGPT/Lapay/work/.venv/Scripts/python.exe",
+        "-B",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tooling/security",
+        "-p",
+        "test_scan_policy.py",
+        "-v"
+      ],
+      "log_sha256": "631c84540e8d2701bc84fb334dfd55613a4e1bde72e771306f9b15ef2f74084a",
+      "inputs_sha256": "f83ba44084646f316ca960cfa567252e1d999297afd9fd19387067f12189b890",
+      "input_count": 823,
+      "matches_final": false
+    },
+    {
+      "path": "work/scans/runs/20260910T145607-pinned-installer-existing-verification-cfc4e0",
+      "exit_code": 0,
+      "argv": [
+        "C:/Users/Kidus/Documents/ChatGPT/Lapay/work/.venv/Scripts/python.exe",
+        "-B",
+        "tooling/security/install_gitleaks.py",
+        "--workspace-root",
+        "C:/Users/Kidus/Documents/ChatGPT/Lapay"
+      ],
+      "log_sha256": "5bba84493d8800ef0b45b2c244ae9fea2ad24c1ff9564b05167ffe174eba6438",
+      "inputs_sha256": "f83ba44084646f316ca960cfa567252e1d999297afd9fd19387067f12189b890",
+      "input_count": 823,
+      "matches_final": false
+    },
+    {
+      "path": "work/scans/runs/20260910T145622-integrated-foundation-4a7132",
+      "exit_code": 1,
+      "argv": [
+        "C:/Users/Kidus/Documents/ChatGPT/Lapay/work/.venv/Scripts/python.exe",
+        "-B",
+        "tooling/ci/run_foundation.py",
+        "--workspace-root",
+        "C:/Users/Kidus/Documents/ChatGPT/Lapay",
+        "--evidence-root",
+        "C:/Users/Kidus/Documents/ChatGPT/Lapay/evidence/e0/scans-ci"
+      ],
+      "log_sha256": "03fbb0f816900d9e3aed7e786e0bb0678d828c258c27feb4b15b449f5275b8e3",
+      "inputs_sha256": "f83ba44084646f316ca960cfa567252e1d999297afd9fd19387067f12189b890",
+      "input_count": 823,
+      "matches_final": false
+    },
+    {
+      "path": "work/scans/runs/20260910T145911-final-malformed-policy-controls-295841",
+      "exit_code": 0,
+      "argv": [
+        "C:/Users/Kidus/Documents/ChatGPT/Lapay/work/.venv/Scripts/python.exe",
+        "-B",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tooling/security",
+        "-p",
+        "test_scan_policy.py",
+        "-v"
+      ],
+      "log_sha256": "a16969429bf4ac1a7e4b5136f8672a6c590ef017d169095f0f0f3032b96e3186",
+      "inputs_sha256": "3afbd2ac7e39ad4ba9ae6849e58096c0f4276a2ff749a6102d88d39c6c16c838",
+      "input_count": 823,
+      "matches_final": true
+    },
+    {
+      "path": "work/scans/runs/20260910T145915-final-nested-runner-controls-b3cb43",
+      "exit_code": 0,
+      "argv": [
+        "C:/Users/Kidus/Documents/ChatGPT/Lapay/work/.venv/Scripts/python.exe",
+        "-B",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tooling/ci",
+        "-p",
+        "test_run_foundation.py",
+        "-v"
+      ],
+      "log_sha256": "06a1c86e3f852fe0a42ed7e1ab6e5295c32d66c7332e0febb321fc406318645f",
+      "inputs_sha256": "3afbd2ac7e39ad4ba9ae6849e58096c0f4276a2ff749a6102d88d39c6c16c838",
+      "input_count": 823,
+      "matches_final": true
+    },
+    {
+      "path": "work/scans/runs/20260910T145959-final-source-secret-scan-cc9a26",
+      "exit_code": 2,
+      "argv": [
+        "C:/Users/Kidus/Documents/ChatGPT/Lapay/work/.venv/Scripts/python.exe",
+        "-B",
+        "tooling/security/scan_gates.py",
+        "secret_scan",
+        "--workspace-root",
+        "C:/Users/Kidus/Documents/ChatGPT/Lapay",
+        "--evidence-root",
+        "C:/Users/Kidus/Documents/ChatGPT/Lapay/work/scans/executions"
+      ],
+      "log_sha256": "98ebc2c46a8489fcd1fae35aa5e423dffbec6a41aa4fc75691f9235110c50fae",
+      "inputs_sha256": "3afbd2ac7e39ad4ba9ae6849e58096c0f4276a2ff749a6102d88d39c6c16c838",
+      "input_count": 823,
+      "matches_final": true
+    },
+    {
+      "path": "work/scans/runs/20260910T150009-final-saved-output-interpretation-8b36d5",
+      "exit_code": 0,
+      "argv": [
+        "C:/Users/Kidus/Documents/ChatGPT/Lapay/work/.venv/Scripts/python.exe",
+        "-B",
+        "C:/Users/Kidus/Documents/ChatGPT/Lapay/work/scans/final_validation.py"
+      ],
+      "log_sha256": "91f09f18cc8bcf25defcf53d3709624892c8266d5a2c6879d24d1e9ac6093a84",
+      "inputs_sha256": "3afbd2ac7e39ad4ba9ae6849e58096c0f4276a2ff749a6102d88d39c6c16c838",
+      "input_count": 823,
+      "matches_final": true
+    }
+  ],
+  "preparation_failures": [
+    "work/scans/runs/20260909T213602-initial-secret-scan-c82394"
+  ],
+  "nonzero_commands_retained": 3
+}

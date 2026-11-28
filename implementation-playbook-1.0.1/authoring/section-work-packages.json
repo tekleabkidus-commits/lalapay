@@ -1,0 +1,4424 @@
+{
+  "version": "1.0.1",
+  "source_release": "2.1.0",
+  "reviewed_by": "Codex root with read-only source_audit and normative_mappings subagents",
+  "review_scope": "Explicit heading/content navigation mappings; not owner approval, complete semantic coverage or application evidence. Unmapped sections retain document-level fallback.",
+  "precedence": "V4.4 as amended by ERRATA, then index-listed normative owner. Global authority references do not imply task ownership.",
+  "source_sha256": {
+    "spec/agent_payment_platform_authoritative_v4_4_Final": "8e0fb04cf37f82dd162fec7af227d3d42d266353ed4eca4024839c40e36f9a54",
+    "database/02": "b97fedfad41385770098b8e80602b547bd4644b3872c133503ff1a1a07a6f35d",
+    "backend/04": "4bae4a8805bbeec312345726326aff4b311871eee84b729003ed5c04b79becdb",
+    "api/04": "e14916b09461de8d0ae703ca269937ef72e8a5142af292dd280a09e919cdeefa",
+    "api/05": "d98c8b1a5abd838e28de1637f0c2164e4ab54d618104fca069489d729a511196",
+    "frontend/02": "b899d432d6aff05a828ec0f8136264832d5655e7d4296c9dda8279f9ceafb236",
+    "frontend/03": "ce28d3ade44f8b56a9caf0c86117e2d9d78b2ce8f10a334f1817b192d12d9285",
+    "frontend/04": "08786501be97886a1cb641ecb7d3264a0176d25ba0cca329daae3e28ee6db411",
+    "database/05": "85da89bcc248906661bef637262ff03f3878b1822f372694f583bb1f9ddf175d",
+    "implementation/01": "cce927a3886121f00d99c6c9629119ca9d3cb86f2e6abbbd4237009cbcaef6d3"
+  },
+  "documents": {
+    "spec/agent_payment_platform_authoritative_v4_4_Final": [
+      {
+        "heading": "Document preamble and metadata",
+        "tasks": [
+          "E0.01"
+        ],
+        "rationale": "Frozen source identity, metadata and version provenance are baseline-review context, not application implementation or acceptance evidence."
+      },
+      {
+        "heading": "Multi-Tenant Betting Agent Payment Platform — Authoritative V4.4 Specification",
+        "tasks": [
+          "E0.01"
+        ],
+        "rationale": "Frozen source identity, metadata and version provenance are baseline-review context, not application implementation or acceptance evidence."
+      },
+      {
+        "heading": "1. Executive Summary",
+        "tasks": [
+          "E0.01",
+          "U0.01"
+        ],
+        "rationale": "Product identity and explicit exclusions."
+      },
+      {
+        "heading": "2. Product Principles",
+        "tasks": [
+          "E0.02",
+          "E1.01",
+          "E3.02",
+          "E5.01",
+          "E10.03",
+          "E12.03",
+          "E14.01"
+        ],
+        "rationale": "Tenant and provider separation, immutable history, live eligibility and scheduled ranking."
+      },
+      {
+        "heading": "2.1 Single-purpose product",
+        "tasks": [
+          "E0.01",
+          "U0.01"
+        ],
+        "rationale": "Source §2.1 (Single-purpose product) narrows the parent review to the named implementation and UI consumers. Parent subject: Tenant and provider separation, immutable history, live eligibility and scheduled ranking."
+      },
+      {
+        "heading": "2.2 Financial truth is immutable",
+        "tasks": [
+          "E3.02"
+        ],
+        "rationale": "Source §2.2 (Financial truth is immutable) narrows the parent review to the named implementation and UI consumers. Parent subject: Tenant and provider separation, immutable history, live eligibility and scheduled ranking."
+      },
+      {
+        "heading": "2.3 Provider independence",
+        "tasks": [
+          "E5.01"
+        ],
+        "rationale": "Source §2.3 (Provider independence) narrows the parent review to the named implementation and UI consumers. Parent subject: Tenant and provider separation, immutable history, live eligibility and scheduled ranking."
+      },
+      {
+        "heading": "2.4 Tenant isolation",
+        "tasks": [
+          "E1.01",
+          "E1.06"
+        ],
+        "rationale": "Source §2.4 (Tenant isolation) narrows the parent review to the named implementation and UI consumers. Parent subject: Tenant and provider separation, immutable history, live eligibility and scheduled ranking."
+      },
+      {
+        "heading": "2.5 Real-time eligibility, scheduled performance",
+        "tasks": [
+          "E10.03",
+          "E12.03"
+        ],
+        "rationale": "Source §2.5 (Real-time eligibility, scheduled performance) narrows the parent review to the named implementation and UI consumers. Parent subject: Tenant and provider separation, immutable history, live eligibility and scheduled ranking."
+      },
+      {
+        "heading": "2.6 Existing transactions preserve history",
+        "tasks": [
+          "E1.03",
+          "E4.03",
+          "E4.04",
+          "E14.01"
+        ],
+        "rationale": "Source §2.6 (Existing transactions preserve history) narrows the parent review to the named implementation and UI consumers. Parent subject: Tenant and provider separation, immutable history, live eligibility and scheduled ranking."
+      },
+      {
+        "heading": "3. Multi-Tenant Hierarchy",
+        "tasks": [
+          "E1.02",
+          "E2.02",
+          "E2.03",
+          "E4.01",
+          "E4.02",
+          "E4.06",
+          "U4.01",
+          "U4.02"
+        ],
+        "rationale": "SaaS/tenant hierarchy and lifecycle-dependent operational authority."
+      },
+      {
+        "heading": "3.1 SaaS Owner",
+        "tasks": [
+          "E2.03",
+          "U2.05"
+        ],
+        "rationale": "Source §3.1 (SaaS Owner) narrows the parent review to the named implementation and UI consumers. Parent subject: SaaS/tenant hierarchy and lifecycle-dependent operational authority."
+      },
+      {
+        "heading": "3.2 SaaS Admin",
+        "tasks": [
+          "E2.02",
+          "U2.05"
+        ],
+        "rationale": "Source §3.2 (SaaS Admin) narrows the parent review to the named implementation and UI consumers. Parent subject: SaaS/tenant hierarchy and lifecycle-dependent operational authority."
+      },
+      {
+        "heading": "3.3 Tenant",
+        "tasks": [
+          "E1.02",
+          "E1.03",
+          "E1.04",
+          "U1.01"
+        ],
+        "rationale": "Source §3.3 (Tenant) narrows the parent review to the named implementation and UI consumers. Parent subject: SaaS/tenant hierarchy and lifecycle-dependent operational authority."
+      },
+      {
+        "heading": "3.4 Agent and sub-agent",
+        "tasks": [
+          "E4.01",
+          "E4.02",
+          "U4.01"
+        ],
+        "rationale": "Source §3.4 (Agent and sub-agent) narrows the parent review to the named implementation and UI consumers. Parent subject: SaaS/tenant hierarchy and lifecycle-dependent operational authority."
+      },
+      {
+        "heading": "3.5 Authoritative Agent Lifecycle — V4",
+        "tasks": [
+          "E4.02",
+          "E3.06",
+          "E3.07",
+          "U4.02"
+        ],
+        "rationale": "Source §3.5 (Authoritative Agent Lifecycle — V4) narrows the parent review to the named implementation and UI consumers. Parent subject: SaaS/tenant hierarchy and lifecycle-dependent operational authority."
+      },
+      {
+        "heading": "3.6 Agent Status × Transaction Disposition Matrix",
+        "tasks": [
+          "E4.02",
+          "E4.06",
+          "E6.06",
+          "E7.07",
+          "U4.02"
+        ],
+        "rationale": "Source §3.6 (Agent Status × Transaction Disposition Matrix) narrows the parent review to the named implementation and UI consumers. Parent subject: SaaS/tenant hierarchy and lifecycle-dependent operational authority. Apply errata 21 over the frozen lifecycle table."
+      },
+      {
+        "heading": "4. Tenant White-Label Customization",
+        "tasks": [
+          "E1.03",
+          "E1.04",
+          "E3.01",
+          "U1.02"
+        ],
+        "rationale": "Typed branding, localization and one exact operating currency."
+      },
+      {
+        "heading": "4.1 Branding",
+        "tasks": [
+          "E1.04",
+          "U1.02"
+        ],
+        "rationale": "Source §4.1 (Branding) narrows the parent review to the named implementation and UI consumers. Parent subject: Typed branding, localization and one exact operating currency."
+      },
+      {
+        "heading": "4.2 Currency",
+        "tasks": [
+          "E3.01",
+          "E1.03"
+        ],
+        "rationale": "Source §4.2 (Currency) narrows the parent review to the named implementation and UI consumers. Parent subject: Typed branding, localization and one exact operating currency."
+      },
+      {
+        "heading": "5. Roles and Permissions",
+        "tasks": [
+          "E2.02",
+          "E2.03",
+          "E2.04",
+          "E2.05",
+          "E2.06",
+          "U2.03",
+          "U2.04"
+        ],
+        "rationale": "Permission catalogs, grant ceilings, overrides, dangerous actions and dual control."
+      },
+      {
+        "heading": "5.1 Permission philosophy",
+        "tasks": [
+          "E2.02"
+        ],
+        "rationale": "Source §5.1 (Permission philosophy) narrows the parent review to the named implementation and UI consumers. Parent subject: Permission catalogs, grant ceilings, overrides, dangerous actions and dual control."
+      },
+      {
+        "heading": "5.2 Default role templates",
+        "tasks": [
+          "E2.03",
+          "U2.03"
+        ],
+        "rationale": "Source §5.2 (Default role templates) narrows the parent review to the named implementation and UI consumers. Parent subject: Permission catalogs, grant ceilings, overrides, dangerous actions and dual control."
+      },
+      {
+        "heading": "5.3 User-specific overrides",
+        "tasks": [
+          "E2.02",
+          "E2.03",
+          "U2.03"
+        ],
+        "rationale": "Source §5.3 (User-specific overrides) narrows the parent review to the named implementation and UI consumers. Parent subject: Permission catalogs, grant ceilings, overrides, dangerous actions and dual control."
+      },
+      {
+        "heading": "5.4 Permission categories",
+        "tasks": [
+          "E2.02",
+          "E2.06"
+        ],
+        "rationale": "Source §5.4 (Permission categories) narrows the parent review to the named implementation and UI consumers. Parent subject: Permission catalogs, grant ceilings, overrides, dangerous actions and dual control."
+      },
+      {
+        "heading": "5.5 Permission precedence and anti-escalation rules",
+        "tasks": [
+          "E2.02",
+          "E2.03",
+          "U2.03"
+        ],
+        "rationale": "Source §5.5 (Permission precedence and anti-escalation rules) narrows the parent review to the named implementation and UI consumers. Parent subject: Permission catalogs, grant ceilings, overrides, dangerous actions and dual control."
+      },
+      {
+        "heading": "5.6 Dangerous permissions",
+        "tasks": [
+          "E2.04",
+          "E2.05",
+          "E2.06",
+          "U2.04"
+        ],
+        "rationale": "Source §5.6 (Dangerous permissions) narrows the parent review to the named implementation and UI consumers. Parent subject: Permission catalogs, grant ceilings, overrides, dangerous actions and dual control."
+      },
+      {
+        "heading": "6. Protected Iframe Administration",
+        "tasks": [
+          "E9.01",
+          "E9.02",
+          "E9.06",
+          "U9.07"
+        ],
+        "rationale": "SaaS-only iframe administration and secure session/origin protocol."
+      },
+      {
+        "heading": "6.1 Who may edit",
+        "tasks": [
+          "E9.02",
+          "E2.02",
+          "U9.07"
+        ],
+        "rationale": "Source §6.1 (Who may edit) narrows the parent review to the named implementation and UI consumers. Parent subject: SaaS-only iframe administration and secure session/origin protocol."
+      },
+      {
+        "heading": "6.2 Iframe V1 only",
+        "tasks": [
+          "E9.02",
+          "U9.07"
+        ],
+        "rationale": "Source §6.2 (Iframe V1 only) narrows the parent review to the named implementation and UI consumers. Parent subject: SaaS-only iframe administration and secure session/origin protocol."
+      },
+      {
+        "heading": "6.3 Iframe security design",
+        "tasks": [
+          "E9.01",
+          "E9.02",
+          "E9.06",
+          "U9.07"
+        ],
+        "rationale": "Source §6.3 (Iframe security design) narrows the parent review to the named implementation and UI consumers. Parent subject: SaaS-only iframe administration and secure session/origin protocol."
+      },
+      {
+        "heading": "7. Payment Methods",
+        "tasks": [
+          "E1.04",
+          "E4.05",
+          "U5.01",
+          "U4.05"
+        ],
+        "rationale": "SaaS payment-method catalogs and per-tenant adoption."
+      },
+      {
+        "heading": "8. Agent Digital Float",
+        "tasks": [
+          "E3.02",
+          "E3.04",
+          "E3.05",
+          "U3.01",
+          "U3.03"
+        ],
+        "rationale": "Prepaid digital float with typed immutable postings and nonnegative AVAILABLE."
+      },
+      {
+        "heading": "8.1 Only one balance type",
+        "tasks": [
+          "E3.02",
+          "U3.01"
+        ],
+        "rationale": "Source §8.1 (Only one balance type) narrows the parent review to the named implementation and UI consumers. Parent subject: Prepaid digital float with typed immutable postings and nonnegative AVAILABLE."
+      },
+      {
+        "heading": "8.2 Balance movement",
+        "tasks": [
+          "E3.04",
+          "E6.04",
+          "E7.06",
+          "E8.02"
+        ],
+        "rationale": "Source §8.2 (Balance movement) narrows the parent review to the named implementation and UI consumers. Parent subject: Prepaid digital float with typed immutable postings and nonnegative AVAILABLE."
+      },
+      {
+        "heading": "8.3 Prepayment model",
+        "tasks": [
+          "E3.02",
+          "E3.05"
+        ],
+        "rationale": "Source §8.3 (Prepayment model) narrows the parent review to the named implementation and UI consumers. Parent subject: Prepaid digital float with typed immutable postings and nonnegative AVAILABLE."
+      },
+      {
+        "heading": "8.4 Top-up / deduction",
+        "tasks": [
+          "E3.05",
+          "E8.05",
+          "U3.03"
+        ],
+        "rationale": "Source §8.4 (Top-up / deduction) narrows the parent review to the named implementation and UI consumers. Parent subject: Prepaid digital float with typed immutable postings and nonnegative AVAILABLE. Apply errata 12: funding requests do not transfer staff posting authority."
+      },
+      {
+        "heading": "8.5 Negative balance",
+        "tasks": [
+          "E3.04",
+          "E3.06"
+        ],
+        "rationale": "Source §8.5 (Negative balance) narrows the parent review to the named implementation and UI consumers. Parent subject: Prepaid digital float with typed immutable postings and nonnegative AVAILABLE."
+      },
+      {
+        "heading": "9. Agent Payment Accounts",
+        "tasks": [
+          "E4.04",
+          "E4.05",
+          "U4.04",
+          "U4.05"
+        ],
+        "rationale": "Account versions, approval ceilings and permanent transaction snapshots."
+      },
+      {
+        "heading": "9.1 Stored vs active",
+        "tasks": [
+          "E4.05",
+          "U4.04",
+          "U4.05"
+        ],
+        "rationale": "Source §9.1 (Stored vs active) narrows the parent review to the named implementation and UI consumers. Parent subject: Account versions, approval ceilings and permanent transaction snapshots."
+      },
+      {
+        "heading": "9.2 Agent capabilities",
+        "tasks": [
+          "E4.04",
+          "E4.05",
+          "U4.04"
+        ],
+        "rationale": "Source §9.2 (Agent capabilities) narrows the parent review to the named implementation and UI consumers. Parent subject: Account versions, approval ceilings and permanent transaction snapshots."
+      },
+      {
+        "heading": "9.3 Approval mode",
+        "tasks": [
+          "E4.05",
+          "U4.05"
+        ],
+        "rationale": "Source §9.3 (Approval mode) narrows the parent review to the named implementation and UI consumers. Parent subject: Account versions, approval ceilings and permanent transaction snapshots."
+      },
+      {
+        "heading": "9.4 Historical account snapshot",
+        "tasks": [
+          "E4.04",
+          "E6.02",
+          "U4.04"
+        ],
+        "rationale": "Source §9.4 (Historical account snapshot) narrows the parent review to the named implementation and UI consumers. Parent subject: Account versions, approval ceilings and permanent transaction snapshots."
+      },
+      {
+        "heading": "9.5 Editing account identifiers",
+        "tasks": [
+          "E4.04",
+          "U4.04"
+        ],
+        "rationale": "Source §9.5 (Editing account identifiers) narrows the parent review to the named implementation and UI consumers. Parent subject: Account versions, approval ceilings and permanent transaction snapshots."
+      },
+      {
+        "heading": "9.6 Soft removal",
+        "tasks": [
+          "E4.04",
+          "U4.04"
+        ],
+        "rationale": "Source §9.6 (Soft removal) narrows the parent review to the named implementation and UI consumers. Parent subject: Account versions, approval ceilings and permanent transaction snapshots."
+      },
+      {
+        "heading": "10. Agent Telegram Notification Linking",
+        "tasks": [
+          "E11.05",
+          "E11.06",
+          "U11.03",
+          "U11.04"
+        ],
+        "rationale": "Private tenant-bot linking and notification delivery."
+      },
+      {
+        "heading": "10.1 Secure linking",
+        "tasks": [
+          "E11.05",
+          "U11.03"
+        ],
+        "rationale": "Source §10.1 (Secure linking) narrows the parent review to the named implementation and UI consumers. Parent subject: Private tenant-bot linking and notification delivery."
+      },
+      {
+        "heading": "10.2 Secondary Telegram accounts",
+        "tasks": [
+          "E11.05",
+          "U11.03"
+        ],
+        "rationale": "Source §10.2 (Secondary Telegram accounts) narrows the parent review to the named implementation and UI consumers. Parent subject: Private tenant-bot linking and notification delivery."
+      },
+      {
+        "heading": "10.3 Personal notifications",
+        "tasks": [
+          "E11.06",
+          "U11.04"
+        ],
+        "rationale": "Source §10.3 (Personal notifications) narrows the parent review to the named implementation and UI consumers. Parent subject: Private tenant-bot linking and notification delivery."
+      },
+      {
+        "heading": "10.4 Telegram is not transaction authority",
+        "tasks": [
+          "E11.06",
+          "U11.04"
+        ],
+        "rationale": "Source §10.4 (Telegram is not transaction authority) narrows the parent review to the named implementation and UI consumers. Parent subject: Private tenant-bot linking and notification delivery."
+      },
+      {
+        "heading": "11. Agent Presence, Activity, and Availability",
+        "tasks": [
+          "E10.01",
+          "E10.02",
+          "U10.01",
+          "U10.03"
+        ],
+        "rationale": "Authenticated presence signals, timing and durable operational aggregates."
+      },
+      {
+        "heading": "11.1 Presence signals",
+        "tasks": [
+          "E10.01",
+          "U10.01"
+        ],
+        "rationale": "Source §11.1 (Presence signals) narrows the parent review to the named implementation and UI consumers. Parent subject: Authenticated presence signals, timing and durable operational aggregates."
+      },
+      {
+        "heading": "11.2 Presence states",
+        "tasks": [
+          "E10.01",
+          "U10.01"
+        ],
+        "rationale": "Source §11.2 (Presence states) narrows the parent review to the named implementation and UI consumers. Parent subject: Authenticated presence signals, timing and durable operational aggregates."
+      },
+      {
+        "heading": "11.3 SaaS default timing",
+        "tasks": [
+          "E10.01",
+          "E10.02",
+          "U10.03"
+        ],
+        "rationale": "Source §11.3 (SaaS default timing) narrows the parent review to the named implementation and UI consumers. Parent subject: Authenticated presence signals, timing and durable operational aggregates."
+      },
+      {
+        "heading": "11.4 Browser/session loss",
+        "tasks": [
+          "E10.02",
+          "U10.03"
+        ],
+        "rationale": "Source §11.4 (Browser/session loss) narrows the parent review to the named implementation and UI consumers. Parent subject: Authenticated presence signals, timing and durable operational aggregates."
+      },
+      {
+        "heading": "11.5 Mobile processing grace",
+        "tasks": [
+          "E10.02",
+          "U16.02"
+        ],
+        "rationale": "Source §11.5 (Mobile processing grace) narrows the parent review to the named implementation and UI consumers. Parent subject: Authenticated presence signals, timing and durable operational aggregates."
+      },
+      {
+        "heading": "11.6 Screen-time reporting",
+        "tasks": [
+          "E10.02",
+          "E14.01",
+          "U10.01",
+          "U14.03"
+        ],
+        "rationale": "Source §11.6 (Screen-time reporting) narrows the parent review to the named implementation and UI consumers. Parent subject: Authenticated presence signals, timing and durable operational aggregates."
+      },
+      {
+        "heading": "11A. Agent Portal Real-Time Updates and Manual Refresh",
+        "tasks": [
+          "E11.01",
+          "E11.02",
+          "E11.03",
+          "E11.04",
+          "E11.07",
+          "U11.01",
+          "U11.02",
+          "U11.05"
+        ],
+        "rationale": "Realtime convergence, manual authoritative synchronization and notification floors."
+      },
+      {
+        "heading": "11A.1 Automatic realtime updates",
+        "tasks": [
+          "E11.01",
+          "E11.07",
+          "U11.05"
+        ],
+        "rationale": "Source §11A.1 (Automatic realtime updates) narrows the parent review to the named implementation and UI consumers. Parent subject: Realtime convergence, manual authoritative synchronization and notification floors."
+      },
+      {
+        "heading": "11A.2 Multi-tab/device synchronization",
+        "tasks": [
+          "E11.07",
+          "U11.05"
+        ],
+        "rationale": "Source §11A.2 (Multi-tab/device synchronization) narrows the parent review to the named implementation and UI consumers. Parent subject: Realtime convergence, manual authoritative synchronization and notification floors."
+      },
+      {
+        "heading": "11A.3 Realtime is never financial authority",
+        "tasks": [
+          "E11.03",
+          "E11.07",
+          "U11.01"
+        ],
+        "rationale": "Source §11A.3 (Realtime is never financial authority) narrows the parent review to the named implementation and UI consumers. Parent subject: Realtime convergence, manual authoritative synchronization and notification floors."
+      },
+      {
+        "heading": "11A.4 Manual Refresh",
+        "tasks": [
+          "E11.03",
+          "U11.01"
+        ],
+        "rationale": "Source §11A.4 (Manual Refresh) narrows the parent review to the named implementation and UI consumers. Parent subject: Realtime convergence, manual authoritative synchronization and notification floors."
+      },
+      {
+        "heading": "11A.5 Realtime disconnection behavior",
+        "tasks": [
+          "E11.03",
+          "E11.07",
+          "U11.01"
+        ],
+        "rationale": "Source §11A.5 (Realtime disconnection behavior) narrows the parent review to the named implementation and UI consumers. Parent subject: Realtime convergence, manual authoritative synchronization and notification floors."
+      },
+      {
+        "heading": "11A.6 Notification channels",
+        "tasks": [
+          "E11.04",
+          "E11.06",
+          "U11.02",
+          "U11.04"
+        ],
+        "rationale": "Source §11A.6 (Notification channels) narrows the parent review to the named implementation and UI consumers. Parent subject: Realtime convergence, manual authoritative synchronization and notification floors."
+      },
+      {
+        "heading": "11A.7 Critical assignment notifications",
+        "tasks": [
+          "E11.04",
+          "U11.02",
+          "U11.04"
+        ],
+        "rationale": "Source §11A.7 (Critical assignment notifications) narrows the parent review to the named implementation and UI consumers. Parent subject: Realtime convergence, manual authoritative synchronization and notification floors."
+      },
+      {
+        "heading": "11A.8 Implementation architecture",
+        "tasks": [
+          "E11.01",
+          "E5.06"
+        ],
+        "rationale": "Source §11A.8 (Implementation architecture) narrows the parent review to the named implementation and UI consumers. Parent subject: Realtime convergence, manual authoritative synchronization and notification floors."
+      },
+      {
+        "heading": "11A.9 Agent-Facing Definition of Done — Realtime and Refresh",
+        "tasks": [
+          "E11.07",
+          "U11.05"
+        ],
+        "rationale": "Source §11A.9 (Agent-Facing Definition of Done — Realtime and Refresh) narrows the parent review to the named implementation and UI consumers. Parent subject: Realtime convergence, manual authoritative synchronization and notification floors."
+      },
+      {
+        "heading": "12. Deposit Flow",
+        "tasks": [
+          "E6.01",
+          "E6.02",
+          "E6.03",
+          "E6.04",
+          "E6.06",
+          "E6.08",
+          "E10.03",
+          "U6.01",
+          "U6.02",
+          "U6.04"
+        ],
+        "rationale": "Deposit creation, fixed assignment, submission, finality, expiry and staff recovery."
+      },
+      {
+        "heading": "12.1 Deposit initiation",
+        "tasks": [
+          "E6.02",
+          "E9.03",
+          "U9.01"
+        ],
+        "rationale": "Source §12.1 (Deposit initiation) narrows the parent review to the named implementation and UI consumers. Parent subject: Deposit creation, fixed assignment, submission, finality, expiry and staff recovery."
+      },
+      {
+        "heading": "12.2 Agent eligibility",
+        "tasks": [
+          "E10.03",
+          "E6.02"
+        ],
+        "rationale": "Source §12.2 (Agent eligibility) narrows the parent review to the named implementation and UI consumers. Parent subject: Deposit creation, fixed assignment, submission, finality, expiry and staff recovery."
+      },
+      {
+        "heading": "12.3 Digital-float availability model",
+        "tasks": [
+          "E3.04",
+          "U3.01"
+        ],
+        "rationale": "Source §12.3 (Digital-float availability model) narrows the parent review to the named implementation and UI consumers. Parent subject: Deposit creation, fixed assignment, submission, finality, expiry and staff recovery."
+      },
+      {
+        "heading": "12.4 Routing exposure and assignment",
+        "tasks": [
+          "E6.02",
+          "E10.05"
+        ],
+        "rationale": "Source §12.4 (Routing exposure and assignment) narrows the parent review to the named implementation and UI consumers. Parent subject: Deposit creation, fixed assignment, submission, finality, expiry and staff recovery."
+      },
+      {
+        "heading": "12.5 Deposit payment-account snapshot",
+        "tasks": [
+          "E6.01",
+          "E6.02",
+          "E9.03",
+          "U9.02"
+        ],
+        "rationale": "Source §12.5 (Deposit payment-account snapshot) narrows the parent review to the named implementation and UI consumers. Parent subject: Deposit creation, fixed assignment, submission, finality, expiry and staff recovery."
+      },
+      {
+        "heading": "12.6 Request expiry",
+        "tasks": [
+          "E6.03",
+          "E8.01",
+          "U9.04"
+        ],
+        "rationale": "Source §12.6 (Request expiry) narrows the parent review to the named implementation and UI consumers. Parent subject: Deposit creation, fixed assignment, submission, finality, expiry and staff recovery."
+      },
+      {
+        "heading": "12.7 Mandatory external transaction ID",
+        "tasks": [
+          "E6.03",
+          "E2.07",
+          "U9.03"
+        ],
+        "rationale": "Source §12.7 (Mandatory external transaction ID) narrows the parent review to the named implementation and UI consumers. Parent subject: Deposit creation, fixed assignment, submission, finality, expiry and staff recovery."
+      },
+      {
+        "heading": "12.8 Unified external-reference registry",
+        "tasks": [
+          "E3.02",
+          "E6.03",
+          "E13.01"
+        ],
+        "rationale": "Source §12.8 (Unified external-reference registry) narrows the parent review to the named implementation and UI consumers. Parent subject: Deposit creation, fixed assignment, submission, finality, expiry and staff recovery."
+      },
+      {
+        "heading": "12.9 Agent actionable request",
+        "tasks": [
+          "E6.04",
+          "E6.05",
+          "E11.04",
+          "U6.01",
+          "U6.02",
+          "U6.03"
+        ],
+        "rationale": "Source §12.9 (Agent actionable request) narrows the parent review to the named implementation and UI consumers. Parent subject: Deposit creation, fixed assignment, submission, finality, expiry and staff recovery."
+      },
+      {
+        "heading": "12.10 Safe financial posting order",
+        "tasks": [
+          "E6.04",
+          "E3.03",
+          "E3.04"
+        ],
+        "rationale": "Source §12.10 (Safe financial posting order) narrows the parent review to the named implementation and UI consumers. Parent subject: Deposit creation, fixed assignment, submission, finality, expiry and staff recovery."
+      },
+      {
+        "heading": "12.11 Agent-action SLA after payment submission",
+        "tasks": [
+          "E6.06",
+          "E11.04",
+          "E15.02",
+          "U6.04"
+        ],
+        "rationale": "Source §12.11 (Agent-action SLA after payment submission) narrows the parent review to the named implementation and UI consumers. Parent subject: Deposit creation, fixed assignment, submission, finality, expiry and staff recovery."
+      },
+      {
+        "heading": "12.12 Deposit no-agent behavior",
+        "tasks": [
+          "E6.02",
+          "E10.05",
+          "U9.04"
+        ],
+        "rationale": "Source §12.12 (Deposit no-agent behavior) narrows the parent review to the named implementation and UI consumers. Parent subject: Deposit creation, fixed assignment, submission, finality, expiry and staff recovery."
+      },
+      {
+        "heading": "12.13 Resolve-on-Behalf — V4 Mandatory Control",
+        "tasks": [
+          "E6.06",
+          "E2.05",
+          "U6.04"
+        ],
+        "rationale": "Source §12.13 (Resolve-on-Behalf — V4 Mandatory Control) narrows the parent review to the named implementation and UI consumers. Parent subject: Deposit creation, fixed assignment, submission, finality, expiry and staff recovery."
+      },
+      {
+        "heading": "13. Customized Deposits",
+        "tasks": [
+          "E6.05",
+          "E13.01",
+          "E14.01",
+          "U6.03",
+          "U14.02"
+        ],
+        "rationale": "Requested-versus-confirmed customization and dedicated report/risk treatment."
+      },
+      {
+        "heading": "13.1 Financial treatment",
+        "tasks": [
+          "E6.05",
+          "U6.03"
+        ],
+        "rationale": "Source §13.1 (Financial treatment) narrows the parent review to the named implementation and UI consumers. Parent subject: Requested-versus-confirmed customization and dedicated report/risk treatment."
+      },
+      {
+        "heading": "13.2 Customized Deposit Report",
+        "tasks": [
+          "E14.01",
+          "U14.02"
+        ],
+        "rationale": "Source §13.2 (Customized Deposit Report) narrows the parent review to the named implementation and UI consumers. Parent subject: Requested-versus-confirmed customization and dedicated report/risk treatment."
+      },
+      {
+        "heading": "13.3 Fraud monitoring",
+        "tasks": [
+          "E13.01",
+          "U13.01"
+        ],
+        "rationale": "Source §13.3 (Fraud monitoring) narrows the parent review to the named implementation and UI consumers. Parent subject: Requested-versus-confirmed customization and dedicated report/risk treatment."
+      },
+      {
+        "heading": "14. Payment Not Found",
+        "tasks": [
+          "E6.03",
+          "E6.04",
+          "E6.06",
+          "E13.01",
+          "E14.01",
+          "U6.02",
+          "U9.04"
+        ],
+        "rationale": "Payment Not Found releases exposure without ledger movement and differs from abandonment."
+      },
+      {
+        "heading": "15. Manual Agent Deposit",
+        "tasks": [
+          "E8.01",
+          "E8.02",
+          "E8.09",
+          "E12.01",
+          "E13.01",
+          "E14.01",
+          "U8.01",
+          "U8.02"
+        ],
+        "rationale": "Manual correction flows, independent storage and structural performance exclusion."
+      },
+      {
+        "heading": "15.1 Purpose",
+        "tasks": [
+          "E8.01",
+          "U8.01"
+        ],
+        "rationale": "Source §15.1 (Purpose) narrows the parent review to the named implementation and UI consumers. Parent subject: Manual correction flows, independent storage and structural performance exclusion."
+      },
+      {
+        "heading": "15.2 Tenant and agent control",
+        "tasks": [
+          "E8.01",
+          "E1.05",
+          "E3.08"
+        ],
+        "rationale": "Source §15.2 (Tenant and agent control) narrows the parent review to the named implementation and UI consumers. Parent subject: Manual correction flows, independent storage and structural performance exclusion."
+      },
+      {
+        "heading": "15.3 Required fields",
+        "tasks": [
+          "E8.01",
+          "U8.01"
+        ],
+        "rationale": "Source §15.3 (Required fields) narrows the parent review to the named implementation and UI consumers. Parent subject: Manual correction flows, independent storage and structural performance exclusion."
+      },
+      {
+        "heading": "15.4 Safe posting flow",
+        "tasks": [
+          "E8.02"
+        ],
+        "rationale": "Source §15.4 (Safe posting flow) narrows the parent review to the named implementation and UI consumers. Parent subject: Manual correction flows, independent storage and structural performance exclusion."
+      },
+      {
+        "heading": "15.5 Performance exclusion",
+        "tasks": [
+          "E8.09",
+          "E12.01",
+          "E14.01"
+        ],
+        "rationale": "Source §15.5 (Performance exclusion) narrows the parent review to the named implementation and UI consumers. Parent subject: Manual correction flows, independent storage and structural performance exclusion."
+      },
+      {
+        "heading": "15.6 Manual Deposit Report",
+        "tasks": [
+          "E14.01",
+          "E13.01",
+          "U8.02",
+          "U14.03"
+        ],
+        "rationale": "Source §15.6 (Manual Deposit Report) narrows the parent review to the named implementation and UI consumers. Parent subject: Manual correction flows, independent storage and structural performance exclusion."
+      },
+      {
+        "heading": "16. Withdrawal Flow",
+        "tasks": [
+          "E7.01",
+          "E7.02",
+          "E7.03",
+          "E7.04",
+          "E7.05",
+          "E7.06",
+          "E7.07",
+          "E7.08",
+          "E7.09",
+          "E7.10",
+          "U7.01",
+          "U7.02",
+          "U7.03",
+          "U7.04",
+          "U7.05",
+          "U7.06"
+        ],
+        "rationale": "Withdrawal hold, assignment, payout evidence, cancellation and controlled exceptions."
+      },
+      {
+        "heading": "16.1 Provider wallet authority and hold",
+        "tasks": [
+          "E7.02",
+          "E5.01"
+        ],
+        "rationale": "Source §16.1 (Provider wallet authority and hold) narrows the parent review to the named implementation and UI consumers. Parent subject: Withdrawal hold, assignment, payout evidence, cancellation and controlled exceptions."
+      },
+      {
+        "heading": "16.2 Player payout destination",
+        "tasks": [
+          "E7.01",
+          "E9.04",
+          "U7.01",
+          "U9.05"
+        ],
+        "rationale": "Source §16.2 (Player payout destination) narrows the parent review to the named implementation and UI consumers. Parent subject: Withdrawal hold, assignment, payout evidence, cancellation and controlled exceptions."
+      },
+      {
+        "heading": "16.3 Name/account matching",
+        "tasks": [
+          "E7.03",
+          "E7.05",
+          "U7.03"
+        ],
+        "rationale": "Source §16.3 (Name/account matching) narrows the parent review to the named implementation and UI consumers. Parent subject: Withdrawal hold, assignment, payout evidence, cancellation and controlled exceptions."
+      },
+      {
+        "heading": "16.4 Withdrawal routing",
+        "tasks": [
+          "E10.03",
+          "E7.04"
+        ],
+        "rationale": "Source §16.4 (Withdrawal routing) narrows the parent review to the named implementation and UI consumers. Parent subject: Withdrawal hold, assignment, payout evidence, cancellation and controlled exceptions."
+      },
+      {
+        "heading": "16.5 Agent workflow",
+        "tasks": [
+          "E7.04",
+          "E7.06",
+          "U7.01",
+          "U7.02"
+        ],
+        "rationale": "Source §16.5 (Agent workflow) narrows the parent review to the named implementation and UI consumers. Parent subject: Withdrawal hold, assignment, payout evidence, cancellation and controlled exceptions."
+      },
+      {
+        "heading": "16.6 PAYOUT_CLAIMED lock",
+        "tasks": [
+          "E7.06",
+          "E7.09",
+          "U7.02",
+          "U7.06"
+        ],
+        "rationale": "Source §16.6 (PAYOUT_CLAIMED lock) narrows the parent review to the named implementation and UI consumers. Parent subject: Withdrawal hold, assignment, payout evidence, cancellation and controlled exceptions."
+      },
+      {
+        "heading": "16.7 Tenant-configurable withdrawal cancellation/reassignment reasons",
+        "tasks": [
+          "E7.03",
+          "U7.03"
+        ],
+        "rationale": "Source §16.7 (Tenant-configurable withdrawal cancellation/reassignment reasons) narrows the parent review to the named implementation and UI consumers. Parent subject: Withdrawal hold, assignment, payout evidence, cancellation and controlled exceptions."
+      },
+      {
+        "heading": "16.8 CANCEL-type reason behavior",
+        "tasks": [
+          "E7.05",
+          "U7.02",
+          "U7.04"
+        ],
+        "rationale": "Source §16.8 (CANCEL-type reason behavior) narrows the parent review to the named implementation and UI consumers. Parent subject: Withdrawal hold, assignment, payout evidence, cancellation and controlled exceptions."
+      },
+      {
+        "heading": "16.9 REDIRECT-type reason behavior",
+        "tasks": [
+          "E7.04",
+          "U7.02"
+        ],
+        "rationale": "Source §16.9 (REDIRECT-type reason behavior) narrows the parent review to the named implementation and UI consumers. Parent subject: Withdrawal hold, assignment, payout evidence, cancellation and controlled exceptions."
+      },
+      {
+        "heading": "16.10 Maximum withdrawal reassignments",
+        "tasks": [
+          "E7.04",
+          "E10.05",
+          "U10.02"
+        ],
+        "rationale": "Source §16.10 (Maximum withdrawal reassignments) narrows the parent review to the named implementation and UI consumers. Parent subject: Withdrawal hold, assignment, payout evidence, cancellation and controlled exceptions."
+      },
+      {
+        "heading": "16.11 Cancellation reason permissions",
+        "tasks": [
+          "E7.03",
+          "E2.02",
+          "U7.03"
+        ],
+        "rationale": "Source §16.11 (Cancellation reason permissions) narrows the parent review to the named implementation and UI consumers. Parent subject: Withdrawal hold, assignment, payout evidence, cancellation and controlled exceptions."
+      },
+      {
+        "heading": "16.12 Agent-performance effect of withdrawal reasons",
+        "tasks": [
+          "E7.03",
+          "E12.01",
+          "U7.03"
+        ],
+        "rationale": "Source §16.12 (Agent-performance effect of withdrawal reasons) narrows the parent review to the named implementation and UI consumers. Parent subject: Withdrawal hold, assignment, payout evidence, cancellation and controlled exceptions."
+      },
+      {
+        "heading": "16.13 Withdrawal routing exhaustion",
+        "tasks": [
+          "E7.05",
+          "E10.05"
+        ],
+        "rationale": "Source §16.13 (Withdrawal routing exhaustion) narrows the parent review to the named implementation and UI consumers. Parent subject: Withdrawal hold, assignment, payout evidence, cancellation and controlled exceptions."
+      },
+      {
+        "heading": "16.14 Provider confirmation ambiguity after agent has paid",
+        "tasks": [
+          "E7.06",
+          "E7.09",
+          "E5.05",
+          "U7.06"
+        ],
+        "rationale": "Source §16.14 (Provider confirmation ambiguity after agent has paid) narrows the parent review to the named implementation and UI consumers. Parent subject: Withdrawal hold, assignment, payout evidence, cancellation and controlled exceptions. Apply errata 2–4 and the owning exception flows before implementing ambiguous payout resolution."
+      },
+      {
+        "heading": "16.15 FROZEN_FOR_REVIEW — Authoritative V4",
+        "tasks": [
+          "E7.07",
+          "E7.08",
+          "U7.05"
+        ],
+        "rationale": "Source §16.15 (FROZEN_FOR_REVIEW — Authoritative V4) narrows the parent review to the named implementation and UI consumers. Parent subject: Withdrawal hold, assignment, payout evidence, cancellation and controlled exceptions."
+      },
+      {
+        "heading": "16.16 PROCESSING Cancel/Redirect Safety Guard",
+        "tasks": [
+          "E7.04",
+          "E7.05",
+          "U7.02"
+        ],
+        "rationale": "Source §16.16 (PROCESSING Cancel/Redirect Safety Guard) narrows the parent review to the named implementation and UI consumers. Parent subject: Withdrawal hold, assignment, payout evidence, cancellation and controlled exceptions."
+      },
+      {
+        "heading": "16.17 Withdrawal Reason Versioning and Permanent Codes",
+        "tasks": [
+          "E7.03",
+          "U7.03"
+        ],
+        "rationale": "Source §16.17 (Withdrawal Reason Versioning and Permanent Codes) narrows the parent review to the named implementation and UI consumers. Parent subject: Withdrawal hold, assignment, payout evidence, cancellation and controlled exceptions."
+      },
+      {
+        "heading": "16.18 SaaS-Protected Withdrawal Reasons",
+        "tasks": [
+          "E7.03",
+          "U7.03"
+        ],
+        "rationale": "Source §16.18 (SaaS-Protected Withdrawal Reasons) narrows the parent review to the named implementation and UI consumers. Parent subject: Withdrawal hold, assignment, payout evidence, cancellation and controlled exceptions."
+      },
+      {
+        "heading": "16.19 Redirect Candidate Exclusion",
+        "tasks": [
+          "E7.04",
+          "E10.05"
+        ],
+        "rationale": "Source §16.19 (Redirect Candidate Exclusion) narrows the parent review to the named implementation and UI consumers. Parent subject: Withdrawal hold, assignment, payout evidence, cancellation and controlled exceptions."
+      },
+      {
+        "heading": "16.20 Redirect Handover Context",
+        "tasks": [
+          "E7.04",
+          "U7.01",
+          "E18.01"
+        ],
+        "rationale": "Source §16.20 (Redirect Handover Context) narrows the parent review to the named implementation and UI consumers. Parent subject: Withdrawal hold, assignment, payout evidence, cancellation and controlled exceptions."
+      },
+      {
+        "heading": "16.21 Cherry-Picking Detection Without Historical Reclassification",
+        "tasks": [
+          "E13.01",
+          "E12.01",
+          "E12.05",
+          "U12.04"
+        ],
+        "rationale": "Source §16.21 (Cherry-Picking Detection Without Historical Reclassification) narrows the parent review to the named implementation and UI consumers. Parent subject: Withdrawal hold, assignment, payout evidence, cancellation and controlled exceptions."
+      },
+      {
+        "heading": "17. Routing Engine",
+        "tasks": [
+          "E10.03",
+          "E10.04",
+          "E10.05",
+          "E10.06",
+          "U10.02"
+        ],
+        "rationale": "Hard eligibility, weighted selection and safe assignment integration."
+      },
+      {
+        "heading": "17.1 Two-stage model",
+        "tasks": [
+          "E10.03",
+          "E10.04"
+        ],
+        "rationale": "Source §17.1 (Two-stage model) narrows the parent review to the named implementation and UI consumers. Parent subject: Hard eligibility, weighted selection and safe assignment integration."
+      },
+      {
+        "heading": "17.2 Deposit routing",
+        "tasks": [
+          "E10.03",
+          "E10.05",
+          "E6.02"
+        ],
+        "rationale": "Source §17.2 (Deposit routing) narrows the parent review to the named implementation and UI consumers. Parent subject: Hard eligibility, weighted selection and safe assignment integration."
+      },
+      {
+        "heading": "17.3 Withdrawal routing",
+        "tasks": [
+          "E10.03",
+          "E10.05",
+          "E7.04"
+        ],
+        "rationale": "Source §17.3 (Withdrawal routing) narrows the parent review to the named implementation and UI consumers. Parent subject: Hard eligibility, weighted selection and safe assignment integration."
+      },
+      {
+        "heading": "17.4 Weighted routing",
+        "tasks": [
+          "E10.04",
+          "U10.02"
+        ],
+        "rationale": "Source §17.4 (Weighted routing) narrows the parent review to the named implementation and UI consumers. Parent subject: Hard eligibility, weighted selection and safe assignment integration."
+      },
+      {
+        "heading": "17.5 Workload",
+        "tasks": [
+          "E10.03",
+          "E10.04"
+        ],
+        "rationale": "Source §17.5 (Workload) narrows the parent review to the named implementation and UI consumers. Parent subject: Hard eligibility, weighted selection and safe assignment integration."
+      },
+      {
+        "heading": "17.6 Real-time presence vs scheduled ranking",
+        "tasks": [
+          "E10.04",
+          "E12.04",
+          "U10.02"
+        ],
+        "rationale": "Source §17.6 (Real-time presence vs scheduled ranking) narrows the parent review to the named implementation and UI consumers. Parent subject: Hard eligibility, weighted selection and safe assignment integration."
+      },
+      {
+        "heading": "17.7 Routing concurrency and assignment version",
+        "tasks": [
+          "E7.04",
+          "E10.05",
+          "E10.06"
+        ],
+        "rationale": "Source §17.7 (Routing concurrency and assignment version) narrows the parent review to the named implementation and UI consumers. Parent subject: Hard eligibility, weighted selection and safe assignment integration."
+      },
+      {
+        "heading": "18. Performance Ranking",
+        "tasks": [
+          "E12.01",
+          "E12.02",
+          "E12.03",
+          "E12.04",
+          "E12.05",
+          "E12.06",
+          "U12.01",
+          "U12.02",
+          "U12.03",
+          "U12.04"
+        ],
+        "rationale": "Attributable ranking metrics, versioned policy, scheduled publication and overrides."
+      },
+      {
+        "heading": "18.1 Separate performance domains",
+        "tasks": [
+          "E12.01",
+          "U12.01"
+        ],
+        "rationale": "Source §18.1 (Separate performance domains) narrows the parent review to the named implementation and UI consumers. Parent subject: Attributable ranking metrics, versioned policy, scheduled publication and overrides."
+      },
+      {
+        "heading": "18.2 Published ranking schedule",
+        "tasks": [
+          "E12.03",
+          "U12.03"
+        ],
+        "rationale": "Source §18.2 (Published ranking schedule) narrows the parent review to the named implementation and UI consumers. Parent subject: Attributable ranking metrics, versioned policy, scheduled publication and overrides."
+      },
+      {
+        "heading": "18.3 Inheritance",
+        "tasks": [
+          "E12.02",
+          "U12.02"
+        ],
+        "rationale": "Source §18.3 (Inheritance) narrows the parent review to the named implementation and UI consumers. Parent subject: Attributable ranking metrics, versioned policy, scheduled publication and overrides."
+      },
+      {
+        "heading": "18.4 Ranking score vs live routing weight",
+        "tasks": [
+          "E12.04",
+          "U12.01"
+        ],
+        "rationale": "Source §18.4 (Ranking score vs live routing weight) narrows the parent review to the named implementation and UI consumers. Parent subject: Attributable ranking metrics, versioned policy, scheduled publication and overrides."
+      },
+      {
+        "heading": "18.5 Manual override",
+        "tasks": [
+          "E12.05",
+          "U12.04"
+        ],
+        "rationale": "Source §18.5 (Manual override) narrows the parent review to the named implementation and UI consumers. Parent subject: Attributable ranking metrics, versioned policy, scheduled publication and overrides."
+      },
+      {
+        "heading": "18.6 Scoring inputs at scale",
+        "tasks": [
+          "E12.01"
+        ],
+        "rationale": "Source §18.6 (Scoring inputs at scale) narrows the parent review to the named implementation and UI consumers. Parent subject: Attributable ranking metrics, versioned policy, scheduled publication and overrides."
+      },
+      {
+        "heading": "18.7 Confidence/probation",
+        "tasks": [
+          "E12.04",
+          "U12.02"
+        ],
+        "rationale": "Source §18.7 (Confidence/probation) narrows the parent review to the named implementation and UI consumers. Parent subject: Attributable ranking metrics, versioned policy, scheduled publication and overrides."
+      },
+      {
+        "heading": "18.8 Anti-gaming",
+        "tasks": [
+          "E12.06",
+          "E13.01"
+        ],
+        "rationale": "Source §18.8 (Anti-gaming) narrows the parent review to the named implementation and UI consumers. Parent subject: Attributable ranking metrics, versioned policy, scheduled publication and overrides."
+      },
+      {
+        "heading": "18.9 Ranking simulation",
+        "tasks": [
+          "E12.05",
+          "U12.02"
+        ],
+        "rationale": "Source §18.9 (Ranking simulation) narrows the parent review to the named implementation and UI consumers. Parent subject: Attributable ranking metrics, versioned policy, scheduled publication and overrides."
+      },
+      {
+        "heading": "18.10 `ranking.run_now` and Overrides",
+        "tasks": [
+          "E12.03",
+          "E12.05",
+          "U12.03"
+        ],
+        "rationale": "Source §18.10 (`ranking.run_now` and Overrides) narrows the parent review to the named implementation and UI consumers. Parent subject: Attributable ranking metrics, versioned policy, scheduled publication and overrides."
+      },
+      {
+        "heading": "19. Agent and Sub-Agent Hierarchy",
+        "tasks": [
+          "E4.03",
+          "U4.03"
+        ],
+        "rationale": "Cycle-safe reparenting and immutable historical lineage."
+      },
+      {
+        "heading": "20. Transaction Limits",
+        "tasks": [
+          "E3.08",
+          "E1.03",
+          "U1.03"
+        ],
+        "rationale": "Hierarchical limits, player caps and amended consumption-window semantics."
+      },
+      {
+        "heading": "20.1 Player-side request limits",
+        "tasks": [
+          "E3.08",
+          "E6.02",
+          "E7.02"
+        ],
+        "rationale": "Source §20.1 (Player-side request limits) narrows the parent review to the named implementation and UI consumers. Parent subject: Hierarchical limits, player caps and amended consumption-window semantics."
+      },
+      {
+        "heading": "21. Emergency Controls",
+        "tasks": [
+          "E15.03",
+          "U15.03",
+          "U15.04"
+        ],
+        "rationale": "Emergency entry gates preserve safe resolution of in-flight payments."
+      },
+      {
+        "heading": "22. Fraud & Risk Center",
+        "tasks": [
+          "E13.01",
+          "E13.02",
+          "U13.01",
+          "U13.02",
+          "U13.03"
+        ],
+        "rationale": "Risk evidence, cases and separately governed consequences."
+      },
+      {
+        "heading": "22.1 Core agent fraud signals",
+        "tasks": [
+          "E13.01",
+          "U13.01"
+        ],
+        "rationale": "Source §22.1 (Core agent fraud signals) narrows the parent review to the named implementation and UI consumers. Parent subject: Risk evidence, cases and separately governed consequences."
+      },
+      {
+        "heading": "22.2 Core player fraud/abuse signals",
+        "tasks": [
+          "E13.01",
+          "U13.01"
+        ],
+        "rationale": "Source §22.2 (Core player fraud/abuse signals) narrows the parent review to the named implementation and UI consumers. Parent subject: Risk evidence, cases and separately governed consequences."
+      },
+      {
+        "heading": "22.3 Staff/admin risk signals",
+        "tasks": [
+          "E13.01",
+          "E13.02",
+          "U13.01"
+        ],
+        "rationale": "Source §22.3 (Staff/admin risk signals) narrows the parent review to the named implementation and UI consumers. Parent subject: Risk evidence, cases and separately governed consequences."
+      },
+      {
+        "heading": "22.4 Cross-tenant analytics",
+        "tasks": [
+          "E13.02",
+          "U13.03"
+        ],
+        "rationale": "Source §22.4 (Cross-tenant analytics) narrows the parent review to the named implementation and UI consumers. Parent subject: Risk evidence, cases and separately governed consequences."
+      },
+      {
+        "heading": "23. Reports",
+        "tasks": [
+          "E14.01",
+          "E14.03",
+          "E14.05",
+          "U14.01",
+          "U14.02",
+          "U14.05",
+          "U14.07",
+          "U14.08"
+        ],
+        "rationale": "Individually permissioned report families and report-only period closing."
+      },
+      {
+        "heading": "23.1 Main Deposit Report rule",
+        "tasks": [
+          "E14.01",
+          "E12.01",
+          "U14.02"
+        ],
+        "rationale": "Source §23.1 (Main Deposit Report rule) narrows the parent review to the named implementation and UI consumers. Parent subject: Individually permissioned report families and report-only period closing."
+      },
+      {
+        "heading": "23.2 Closing report",
+        "tasks": [
+          "E14.05",
+          "U14.07",
+          "U14.08"
+        ],
+        "rationale": "Source §23.2 (Closing report) narrows the parent review to the named implementation and UI consumers. Parent subject: Individually permissioned report families and report-only period closing."
+      },
+      {
+        "heading": "24. Commission",
+        "tasks": [
+          "E3.05",
+          "U3.05"
+        ],
+        "rationale": "Externally calculated manual COMMISSION_CREDIT; no automatic commission engine."
+      },
+      {
+        "heading": "25. Support Lookup",
+        "tasks": [
+          "E14.07",
+          "U14.10"
+        ],
+        "rationale": "Authorized reference lookup and immutable event timelines."
+      },
+      {
+        "heading": "26. Provider Integration Architecture",
+        "tasks": [
+          "E5.01",
+          "E5.03",
+          "E5.04",
+          "E5.05",
+          "E17.01",
+          "E17.02",
+          "E17.03",
+          "U5.03"
+        ],
+        "rationale": "Declared provider capabilities, operations and certified finality evidence."
+      },
+      {
+        "heading": "26.1 Goal",
+        "tasks": [
+          "E5.01"
+        ],
+        "rationale": "Source §26.1 (Goal) narrows the parent review to the named implementation and UI consumers. Parent subject: Declared provider capabilities, operations and certified finality evidence."
+      },
+      {
+        "heading": "26.2 Integration patterns",
+        "tasks": [
+          "E5.01",
+          "E17.01"
+        ],
+        "rationale": "Source §26.2 (Integration patterns) narrows the parent review to the named implementation and UI consumers. Parent subject: Declared provider capabilities, operations and certified finality evidence."
+      },
+      {
+        "heading": "26.3 Canonical provider capabilities",
+        "tasks": [
+          "E5.01",
+          "E5.03"
+        ],
+        "rationale": "Source §26.3 (Canonical provider capabilities) narrows the parent review to the named implementation and UI consumers. Parent subject: Declared provider capabilities, operations and certified finality evidence."
+      },
+      {
+        "heading": "26.4 Capability matrix",
+        "tasks": [
+          "E5.01",
+          "E17.03",
+          "U5.03"
+        ],
+        "rationale": "Source §26.4 (Capability matrix) narrows the parent review to the named implementation and UI consumers. Parent subject: Declared provider capabilities, operations and certified finality evidence."
+      },
+      {
+        "heading": "26.5 Withdrawal modes",
+        "tasks": [
+          "E5.01",
+          "E7.02"
+        ],
+        "rationale": "Source §26.5 (Withdrawal modes) narrows the parent review to the named implementation and UI consumers. Parent subject: Declared provider capabilities, operations and certified finality evidence."
+      },
+      {
+        "heading": "26.6 Provider degradation policy",
+        "tasks": [
+          "E5.05",
+          "U5.04"
+        ],
+        "rationale": "Source §26.6 (Provider degradation policy) narrows the parent review to the named implementation and UI consumers. Parent subject: Declared provider capabilities, operations and certified finality evidence."
+      },
+      {
+        "heading": "26.7 Status Lookup Visibility",
+        "tasks": [
+          "E5.05",
+          "E17.03"
+        ],
+        "rationale": "Source §26.7 (Status Lookup Visibility) narrows the parent review to the named implementation and UI consumers. Parent subject: Declared provider capabilities, operations and certified finality evidence."
+      },
+      {
+        "heading": "26.8 PSP Callback Acknowledgement Semantics",
+        "tasks": [
+          "E5.04",
+          "E6.07",
+          "E17.03"
+        ],
+        "rationale": "Source §26.8 (PSP Callback Acknowledgement Semantics) narrows the parent review to the named implementation and UI consumers. Parent subject: Declared provider capabilities, operations and certified finality evidence."
+      },
+      {
+        "heading": "26.9 DEBIT_AND_REFUND Safe Cancellation Requirement",
+        "tasks": [
+          "E7.02",
+          "E7.05",
+          "E17.03",
+          "E18.01"
+        ],
+        "rationale": "Source §26.9 (DEBIT_AND_REFUND Safe Cancellation Requirement) narrows the parent review to the named implementation and UI consumers. Parent subject: Declared provider capabilities, operations and certified finality evidence."
+      },
+      {
+        "heading": "27. Paydrom / PSP Integration Strategy",
+        "tasks": [
+          "E17.01",
+          "E17.02",
+          "E17.03",
+          "U17.01"
+        ],
+        "rationale": "Written Paydrom capability evidence and sandbox certification remain required."
+      },
+      {
+        "heading": "27.1 Desired V1 model",
+        "tasks": [
+          "E17.01",
+          "U17.02"
+        ],
+        "rationale": "Source §27.1 (Desired V1 model) narrows the parent review to the named implementation and UI consumers. Parent subject: Written Paydrom capability evidence and sandbox certification remain required."
+      },
+      {
+        "heading": "27.2 Questions requiring Paydrom confirmation",
+        "tasks": [
+          "E17.01"
+        ],
+        "rationale": "Source §27.2 (Questions requiring Paydrom confirmation) narrows the parent review to the named implementation and UI consumers. Parent subject: Written Paydrom capability evidence and sandbox certification remain required."
+      },
+      {
+        "heading": "27.3 Do not build assumptions",
+        "tasks": [
+          "E5.01",
+          "E17.01"
+        ],
+        "rationale": "Source §27.3 (Do not build assumptions) narrows the parent review to the named implementation and UI consumers. Parent subject: Written Paydrom capability evidence and sandbox certification remain required."
+      },
+      {
+        "heading": "28. Iframe Checkout Flow",
+        "tasks": [
+          "E9.01",
+          "E9.02",
+          "E9.03",
+          "E9.04",
+          "E9.05",
+          "E9.06",
+          "U9.01",
+          "U9.02",
+          "U9.03",
+          "U9.04",
+          "U9.05",
+          "U9.06",
+          "U9.07"
+        ],
+        "rationale": "Authoritative checkout sessions and separate payment/resume browser flows."
+      },
+      {
+        "heading": "28.1 Checkout session creation",
+        "tasks": [
+          "E9.01",
+          "U9.01"
+        ],
+        "rationale": "Source §28.1 (Checkout session creation) narrows the parent review to the named implementation and UI consumers. Parent subject: Authoritative checkout sessions and separate payment/resume browser flows."
+      },
+      {
+        "heading": "28.2 Deposit iframe",
+        "tasks": [
+          "E9.03",
+          "U9.02",
+          "U9.03",
+          "U9.04"
+        ],
+        "rationale": "Source §28.2 (Deposit iframe) narrows the parent review to the named implementation and UI consumers. Parent subject: Authoritative checkout sessions and separate payment/resume browser flows."
+      },
+      {
+        "heading": "28.3 Withdrawal iframe",
+        "tasks": [
+          "E9.04",
+          "U9.05",
+          "U9.06"
+        ],
+        "rationale": "Source §28.3 (Withdrawal iframe) narrows the parent review to the named implementation and UI consumers. Parent subject: Authoritative checkout sessions and separate payment/resume browser flows."
+      },
+      {
+        "heading": "28.4 Iframe security",
+        "tasks": [
+          "E9.02",
+          "E9.06",
+          "U9.07"
+        ],
+        "rationale": "Source §28.4 (Iframe security) narrows the parent review to the named implementation and UI consumers. Parent subject: Authoritative checkout sessions and separate payment/resume browser flows."
+      },
+      {
+        "heading": "28.5 Resume behavior",
+        "tasks": [
+          "E9.05",
+          "U9.06"
+        ],
+        "rationale": "Source §28.5 (Resume behavior) narrows the parent review to the named implementation and UI consumers. Parent subject: Authoritative checkout sessions and separate payment/resume browser flows."
+      },
+      {
+        "heading": "28.6 postMessage events",
+        "tasks": [
+          "E9.02",
+          "U9.07"
+        ],
+        "rationale": "Source §28.6 (postMessage events) narrows the parent review to the named implementation and UI consumers. Parent subject: Authoritative checkout sessions and separate payment/resume browser flows."
+      },
+      {
+        "heading": "29. Technology, Laravel, and Laravel Cloud Standards",
+        "tasks": [
+          "E0.02",
+          "E0.03",
+          "E0.04",
+          "E0.05",
+          "E0.06",
+          "E1.01",
+          "E3.03",
+          "E5.06",
+          "U0.03"
+        ],
+        "rationale": "Laravel modular architecture, PostgreSQL authority, environment isolation and safe delivery."
+      },
+      {
+        "heading": "29.1 Locked technology direction",
+        "tasks": [
+          "E0.02",
+          "E0.03",
+          "U0.03",
+          "E18.02"
+        ],
+        "rationale": "Source §29.1 (Locked technology direction) narrows the parent review to the named implementation and UI consumers. Parent subject: Laravel modular architecture, PostgreSQL authority, environment isolation and safe delivery."
+      },
+      {
+        "heading": "29.2 Why Laravel is acceptable for this financial platform",
+        "tasks": [
+          "E0.02",
+          "E3.03"
+        ],
+        "rationale": "Source §29.2 (Why Laravel is acceptable for this financial platform) narrows the parent review to the named implementation and UI consumers. Parent subject: Laravel modular architecture, PostgreSQL authority, environment isolation and safe delivery."
+      },
+      {
+        "heading": "29.3 Mandatory modular-monolith structure",
+        "tasks": [
+          "E0.02"
+        ],
+        "rationale": "Source §29.3 (Mandatory modular-monolith structure) narrows the parent review to the named implementation and UI consumers. Parent subject: Laravel modular architecture, PostgreSQL authority, environment isolation and safe delivery."
+      },
+      {
+        "heading": "29.4 PostgreSQL remains authoritative",
+        "tasks": [
+          "E0.04",
+          "E3.02",
+          "E3.03",
+          "E3.04"
+        ],
+        "rationale": "Source §29.4 (PostgreSQL remains authoritative) narrows the parent review to the named implementation and UI consumers. Parent subject: Laravel modular architecture, PostgreSQL authority, environment isolation and safe delivery."
+      },
+      {
+        "heading": "29.5 Redis role",
+        "tasks": [
+          "E0.03",
+          "E10.02",
+          "E16.05"
+        ],
+        "rationale": "Source §29.5 (Redis role) narrows the parent review to the named implementation and UI consumers. Parent subject: Laravel modular architecture, PostgreSQL authority, environment isolation and safe delivery."
+      },
+      {
+        "heading": "29.6 Laravel queues / Laravel Cloud queues",
+        "tasks": [
+          "E5.06",
+          "E0.05"
+        ],
+        "rationale": "Source §29.6 (Laravel queues / Laravel Cloud queues) narrows the parent review to the named implementation and UI consumers. Parent subject: Laravel modular architecture, PostgreSQL authority, environment isolation and safe delivery."
+      },
+      {
+        "heading": "29.7 Laravel Cloud deployment architecture",
+        "tasks": [
+          "E0.03",
+          "E0.06"
+        ],
+        "rationale": "Source §29.7 (Laravel Cloud deployment architecture) narrows the parent review to the named implementation and UI consumers. Parent subject: Laravel modular architecture, PostgreSQL authority, environment isolation and safe delivery."
+      },
+      {
+        "heading": "29.8 Laravel Cloud scaling",
+        "tasks": [
+          "E16.04"
+        ],
+        "rationale": "Source §29.8 (Laravel Cloud scaling) narrows the parent review to the named implementation and UI consumers. Parent subject: Laravel modular architecture, PostgreSQL authority, environment isolation and safe delivery."
+      },
+      {
+        "heading": "29.9 Laravel Octane / long-lived runtimes",
+        "tasks": [
+          "E1.01",
+          "E16.02",
+          "E16.04"
+        ],
+        "rationale": "Source §29.9 (Laravel Octane / long-lived runtimes) narrows the parent review to the named implementation and UI consumers. Parent subject: Laravel modular architecture, PostgreSQL authority, environment isolation and safe delivery."
+      },
+      {
+        "heading": "29.10 API standards",
+        "tasks": [
+          "E0.05",
+          "E5.01",
+          "E5.04",
+          "E9.02"
+        ],
+        "rationale": "Source §29.10 (API standards) narrows the parent review to the named implementation and UI consumers. Parent subject: Laravel modular architecture, PostgreSQL authority, environment isolation and safe delivery."
+      },
+      {
+        "heading": "29.11 Dependency/package policy",
+        "tasks": [
+          "E0.02",
+          "E0.06"
+        ],
+        "rationale": "Source §29.11 (Dependency/package policy) narrows the parent review to the named implementation and UI consumers. Parent subject: Laravel modular architecture, PostgreSQL authority, environment isolation and safe delivery."
+      },
+      {
+        "heading": "29.12 Pure-DB Financial Transaction Rule",
+        "tasks": [
+          "E3.03",
+          "E0.05",
+          "E0.02"
+        ],
+        "rationale": "Source §29.12 (Pure-DB Financial Transaction Rule) narrows the parent review to the named implementation and UI consumers. Parent subject: Laravel modular architecture, PostgreSQL authority, environment isolation and safe delivery."
+      },
+      {
+        "heading": "29.13 Explicit TenantContext Standard",
+        "tasks": [
+          "E1.01",
+          "E1.06"
+        ],
+        "rationale": "Source §29.13 (Explicit TenantContext Standard) narrows the parent review to the named implementation and UI consumers. Parent subject: Laravel modular architecture, PostgreSQL authority, environment isolation and safe delivery."
+      },
+      {
+        "heading": "29.14 Canonical Financial Lock Order",
+        "tasks": [
+          "E3.03",
+          "E3.04",
+          "E8.07",
+          "E8.08"
+        ],
+        "rationale": "Source §29.14 (Canonical Financial Lock Order) narrows the parent review to the named implementation and UI consumers. Parent subject: Laravel modular architecture, PostgreSQL authority, environment isolation and safe delivery."
+      },
+      {
+        "heading": "29.15 Deployment / Migration Safety",
+        "tasks": [
+          "E0.04",
+          "E0.06",
+          "E16.06"
+        ],
+        "rationale": "Source §29.15 (Deployment / Migration Safety) narrows the parent review to the named implementation and UI consumers. Parent subject: Laravel modular architecture, PostgreSQL authority, environment isolation and safe delivery."
+      },
+      {
+        "heading": "30. API Reliability",
+        "tasks": [
+          "E0.05",
+          "E3.01",
+          "E5.02",
+          "E5.03",
+          "E5.04",
+          "E5.05",
+          "E5.06",
+          "E14.04",
+          "U0.04"
+        ],
+        "rationale": "Permanent effect identity, transport retry, journal, safe errors and exact wire money."
+      },
+      {
+        "heading": "30.1 Idempotency",
+        "tasks": [
+          "E5.02"
+        ],
+        "rationale": "Source §30.1 (Idempotency) narrows the parent review to the named implementation and UI consumers. Parent subject: Permanent effect identity, transport retry, journal, safe errors and exact wire money."
+      },
+      {
+        "heading": "30.2 Provider operation journal",
+        "tasks": [
+          "E5.03"
+        ],
+        "rationale": "Source §30.2 (Provider operation journal) narrows the parent review to the named implementation and UI consumers. Parent subject: Permanent effect identity, transport retry, journal, safe errors and exact wire money."
+      },
+      {
+        "heading": "30.3 Pending/recovery states",
+        "tasks": [
+          "E5.05"
+        ],
+        "rationale": "Source §30.3 (Pending/recovery states) narrows the parent review to the named implementation and UI consumers. Parent subject: Permanent effect identity, transport retry, journal, safe errors and exact wire money."
+      },
+      {
+        "heading": "30.4 Transactional outbox/inbox",
+        "tasks": [
+          "E0.05",
+          "E5.04",
+          "E5.06"
+        ],
+        "rationale": "Source §30.4 (Transactional outbox/inbox) narrows the parent review to the named implementation and UI consumers. Parent subject: Permanent effect identity, transport retry, journal, safe errors and exact wire money."
+      },
+      {
+        "heading": "30.5 Circuit breaker",
+        "tasks": [
+          "E5.05"
+        ],
+        "rationale": "Source §30.5 (Circuit breaker) narrows the parent review to the named implementation and UI consumers. Parent subject: Permanent effect identity, transport retry, journal, safe errors and exact wire money."
+      },
+      {
+        "heading": "30.6 Webhook/callback delivery",
+        "tasks": [
+          "E5.04"
+        ],
+        "rationale": "Source §30.6 (Webhook/callback delivery) narrows the parent review to the named implementation and UI consumers. Parent subject: Permanent effect identity, transport retry, journal, safe errors and exact wire money."
+      },
+      {
+        "heading": "30.7 External API errors",
+        "tasks": [
+          "E0.05",
+          "U0.04"
+        ],
+        "rationale": "Source §30.7 (External API errors) narrows the parent review to the named implementation and UI consumers. Parent subject: Permanent effect identity, transport retry, journal, safe errors and exact wire money."
+      },
+      {
+        "heading": "30.8 Versioning",
+        "tasks": [
+          "E5.04",
+          "E14.04",
+          "U0.04"
+        ],
+        "rationale": "Source §30.8 (Versioning) narrows the parent review to the named implementation and UI consumers. Parent subject: Permanent effect identity, transport retry, journal, safe errors and exact wire money."
+      },
+      {
+        "heading": "30.9 Permanent Finality Dedup vs Expiring Response Cache",
+        "tasks": [
+          "E5.02",
+          "E3.02",
+          "E9.01"
+        ],
+        "rationale": "Source §30.9 (Permanent Finality Dedup vs Expiring Response Cache) narrows the parent review to the named implementation and UI consumers. Parent subject: Permanent effect identity, transport retry, journal, safe errors and exact wire money."
+      },
+      {
+        "heading": "30.10 Monetary Wire Format",
+        "tasks": [
+          "E3.01",
+          "U0.04"
+        ],
+        "rationale": "Source §30.10 (Monetary Wire Format) narrows the parent review to the named implementation and UI consumers. Parent subject: Permanent effect identity, transport retry, journal, safe errors and exact wire money."
+      },
+      {
+        "heading": "31. API / Developer Portal",
+        "tasks": [
+          "E5.07",
+          "E17.01",
+          "E17.03",
+          "E17.04",
+          "U17.01",
+          "U17.02",
+          "U17.03"
+        ],
+        "rationale": "Machine-derived developer documentation, onboarding and certification scenarios."
+      },
+      {
+        "heading": "31.1 Integration onboarding wizard",
+        "tasks": [
+          "E5.01",
+          "E17.04",
+          "U5.02",
+          "U17.02"
+        ],
+        "rationale": "Source §31.1 (Integration onboarding wizard) narrows the parent review to the named implementation and UI consumers. Parent subject: Machine-derived developer documentation, onboarding and certification scenarios."
+      },
+      {
+        "heading": "31.2 Sandbox scenarios",
+        "tasks": [
+          "E5.07",
+          "E17.03",
+          "U17.01"
+        ],
+        "rationale": "Source §31.2 (Sandbox scenarios) narrows the parent review to the named implementation and UI consumers. Parent subject: Machine-derived developer documentation, onboarding and certification scenarios."
+      },
+      {
+        "heading": "32. Provider/Integration Backoffice",
+        "tasks": [
+          "E5.01",
+          "E5.04",
+          "E5.05",
+          "E17.04",
+          "U5.02",
+          "U5.03",
+          "U5.04"
+        ],
+        "rationale": "Safe integration configuration and redacted operational diagnostics."
+      },
+      {
+        "heading": "33. Transaction State Models",
+        "tasks": [
+          "E6.01",
+          "E7.01",
+          "E8.01",
+          "E8.02",
+          "E16.03"
+        ],
+        "rationale": "Amended transaction state catalogs and CAS transition authority."
+      },
+      {
+        "heading": "33.1 Deposit",
+        "tasks": [
+          "E6.01"
+        ],
+        "rationale": "Source §33.1 (Deposit) narrows the parent review to the named implementation and UI consumers. Parent subject: Amended transaction state catalogs and CAS transition authority."
+      },
+      {
+        "heading": "33.2 Manual Deposit",
+        "tasks": [
+          "E8.01",
+          "E8.02"
+        ],
+        "rationale": "Source §33.2 (Manual Deposit) narrows the parent review to the named implementation and UI consumers. Parent subject: Amended transaction state catalogs and CAS transition authority."
+      },
+      {
+        "heading": "33.3 Withdrawal",
+        "tasks": [
+          "E7.01",
+          "E7.09"
+        ],
+        "rationale": "Source §33.3 (Withdrawal) narrows the parent review to the named implementation and UI consumers. Parent subject: Amended transaction state catalogs and CAS transition authority. Apply errata 2–4 for the additional exception states."
+      },
+      {
+        "heading": "33.4 Compare-and-set transition rule",
+        "tasks": [
+          "E6.01",
+          "E7.01",
+          "E8.02",
+          "E16.03"
+        ],
+        "rationale": "Source §33.4 (Compare-and-set transition rule) narrows the parent review to the named implementation and UI consumers. Parent subject: Amended transaction state catalogs and CAS transition authority."
+      },
+      {
+        "heading": "34. Reconciliation",
+        "tasks": [
+          "E15.01",
+          "E14.05",
+          "U15.02",
+          "U14.07"
+        ],
+        "rationale": "Ledger/reservation/provider reconciliation without settlement or silent repair."
+      },
+      {
+        "heading": "34.1 Agent ledger identity",
+        "tasks": [
+          "E15.01",
+          "E14.05"
+        ],
+        "rationale": "Source §34.1 (Agent ledger identity) narrows the parent review to the named implementation and UI consumers. Parent subject: Ledger/reservation/provider reconciliation without settlement or silent repair."
+      },
+      {
+        "heading": "34.2 Hold/exposure hygiene",
+        "tasks": [
+          "E15.01"
+        ],
+        "rationale": "Source §34.2 (Hold/exposure hygiene) narrows the parent review to the named implementation and UI consumers. Parent subject: Ledger/reservation/provider reconciliation without settlement or silent repair."
+      },
+      {
+        "heading": "34.3 Provider-side reconciliation",
+        "tasks": [
+          "E15.01",
+          "E5.05"
+        ],
+        "rationale": "Source §34.3 (Provider-side reconciliation) narrows the parent review to the named implementation and UI consumers. Parent subject: Ledger/reservation/provider reconciliation without settlement or silent repair."
+      },
+      {
+        "heading": "34.4 Closing report",
+        "tasks": [
+          "E14.05",
+          "U14.07"
+        ],
+        "rationale": "Source §34.4 (Closing report) narrows the parent review to the named implementation and UI consumers. Parent subject: Ledger/reservation/provider reconciliation without settlement or silent repair."
+      },
+      {
+        "heading": "35. Audit Logging",
+        "tasks": [
+          "E0.05",
+          "E2.06",
+          "U14.11"
+        ],
+        "rationale": "Immutable actor, scope, change, evidence and correlation audit records."
+      },
+      {
+        "heading": "36. System Health Center",
+        "tasks": [
+          "E15.02",
+          "E15.05",
+          "U15.01",
+          "U15.05"
+        ],
+        "rationale": "Health aggregation consumes financial, provider, delivery and infrastructure telemetry."
+      },
+      {
+        "heading": "37. Security Requirements",
+        "tasks": [
+          "E0.03",
+          "E0.05",
+          "E1.01",
+          "E2.01",
+          "E2.02",
+          "E2.04",
+          "E2.06",
+          "E2.07",
+          "E3.03",
+          "E5.04",
+          "E9.02",
+          "E16.02"
+        ],
+        "rationale": "Authentication, authorization, secrets, exact financial concurrency and protected data/transport."
+      },
+      {
+        "heading": "37.1 Authentication",
+        "tasks": [
+          "E2.01",
+          "E2.04",
+          "U2.01",
+          "U2.02"
+        ],
+        "rationale": "Source §37.1 (Authentication) narrows the parent review to the named implementation and UI consumers. Parent subject: Authentication, authorization, secrets, exact financial concurrency and protected data/transport."
+      },
+      {
+        "heading": "37.2 Authorization",
+        "tasks": [
+          "E1.01",
+          "E2.02",
+          "E2.03"
+        ],
+        "rationale": "Source §37.2 (Authorization) narrows the parent review to the named implementation and UI consumers. Parent subject: Authentication, authorization, secrets, exact financial concurrency and protected data/transport."
+      },
+      {
+        "heading": "37.3 Secrets",
+        "tasks": [
+          "E0.03",
+          "E2.06",
+          "E5.01"
+        ],
+        "rationale": "Source §37.3 (Secrets) narrows the parent review to the named implementation and UI consumers. Parent subject: Authentication, authorization, secrets, exact financial concurrency and protected data/transport."
+      },
+      {
+        "heading": "37.4 Financial concurrency",
+        "tasks": [
+          "E3.01",
+          "E3.03",
+          "E3.04"
+        ],
+        "rationale": "Source §37.4 (Financial concurrency) narrows the parent review to the named implementation and UI consumers. Parent subject: Authentication, authorization, secrets, exact financial concurrency and protected data/transport."
+      },
+      {
+        "heading": "37.5 Proof storage",
+        "tasks": [
+          "E2.07"
+        ],
+        "rationale": "Source §37.5 (Proof storage) narrows the parent review to the named implementation and UI consumers. Parent subject: Authentication, authorization, secrets, exact financial concurrency and protected data/transport."
+      },
+      {
+        "heading": "37.6 Rate limiting",
+        "tasks": [
+          "E2.01",
+          "E5.04",
+          "E9.02",
+          "E16.02"
+        ],
+        "rationale": "Source §37.6 (Rate limiting) narrows the parent review to the named implementation and UI consumers. Parent subject: Authentication, authorization, secrets, exact financial concurrency and protected data/transport."
+      },
+      {
+        "heading": "37.7 PII/account data minimization",
+        "tasks": [
+          "E0.05",
+          "E2.06",
+          "E4.04"
+        ],
+        "rationale": "Source §37.7 (PII/account data minimization) narrows the parent review to the named implementation and UI consumers. Parent subject: Authentication, authorization, secrets, exact financial concurrency and protected data/transport."
+      },
+      {
+        "heading": "37.8 Iframe/browser security",
+        "tasks": [
+          "E9.02",
+          "E9.06",
+          "U9.07"
+        ],
+        "rationale": "Source §37.8 (Iframe/browser security) narrows the parent review to the named implementation and UI consumers. Parent subject: Authentication, authorization, secrets, exact financial concurrency and protected data/transport."
+      },
+      {
+        "heading": "37.9 Provider/callback security",
+        "tasks": [
+          "E5.04",
+          "E17.02"
+        ],
+        "rationale": "Source §37.9 (Provider/callback security) narrows the parent review to the named implementation and UI consumers. Parent subject: Authentication, authorization, secrets, exact financial concurrency and protected data/transport."
+      },
+      {
+        "heading": "37.10 Time authority",
+        "tasks": [
+          "E0.03",
+          "E1.03",
+          "E3.03",
+          "E14.02"
+        ],
+        "rationale": "Source §37.10 (Time authority) narrows the parent review to the named implementation and UI consumers. Parent subject: Authentication, authorization, secrets, exact financial concurrency and protected data/transport. Apply errata 14 and release-2.1 clarification: transaction-start time is not commit-completeness proof."
+      },
+      {
+        "heading": "37A. Application Security and Penetration-Testing Program",
+        "tasks": [
+          "E16.01",
+          "E16.02",
+          "E16.03",
+          "E16.04",
+          "E16.06",
+          "U16.03"
+        ],
+        "rationale": "Attack-class security qualification and retained independent evidence."
+      },
+      {
+        "heading": "37A.1 Highest-risk attack classes for this platform",
+        "tasks": [
+          "E16.01",
+          "E16.02",
+          "E16.03"
+        ],
+        "rationale": "Source §37A.1 (Highest-risk attack classes for this platform) narrows the parent review to the named implementation and UI consumers. Parent subject: Attack-class security qualification and retained independent evidence."
+      },
+      {
+        "heading": "37A.2 BOLA / IDOR / tenant isolation",
+        "tasks": [
+          "E1.01",
+          "E1.06",
+          "E16.02"
+        ],
+        "rationale": "Source §37A.2 (BOLA / IDOR / tenant isolation) narrows the parent review to the named implementation and UI consumers. Parent subject: Attack-class security qualification and retained independent evidence."
+      },
+      {
+        "heading": "37A.3 Client parameter manipulation",
+        "tasks": [
+          "E0.02",
+          "E9.01",
+          "E16.02"
+        ],
+        "rationale": "Source §37A.3 (Client parameter manipulation) narrows the parent review to the named implementation and UI consumers. Parent subject: Attack-class security qualification and retained independent evidence."
+      },
+      {
+        "heading": "37A.4 Mass-assignment safety",
+        "tasks": [
+          "E0.02",
+          "E16.02"
+        ],
+        "rationale": "Source §37A.4 (Mass-assignment safety) narrows the parent review to the named implementation and UI consumers. Parent subject: Attack-class security qualification and retained independent evidence."
+      },
+      {
+        "heading": "37A.5 SQL injection",
+        "tasks": [
+          "E0.02",
+          "E0.04",
+          "E16.02"
+        ],
+        "rationale": "Source §37A.5 (SQL injection) narrows the parent review to the named implementation and UI consumers. Parent subject: Attack-class security qualification and retained independent evidence."
+      },
+      {
+        "heading": "37A.6 XSS",
+        "tasks": [
+          "E1.04",
+          "U0.02",
+          "U16.03"
+        ],
+        "rationale": "Source §37A.6 (XSS) narrows the parent review to the named implementation and UI consumers. Parent subject: Attack-class security qualification and retained independent evidence."
+      },
+      {
+        "heading": "37A.7 CSRF / browser sessions",
+        "tasks": [
+          "E2.01",
+          "U2.01",
+          "U16.03"
+        ],
+        "rationale": "Source §37A.7 (CSRF / browser sessions) narrows the parent review to the named implementation and UI consumers. Parent subject: Attack-class security qualification and retained independent evidence."
+      },
+      {
+        "heading": "37A.8 Authentication attacks",
+        "tasks": [
+          "E2.01",
+          "E2.04",
+          "E16.02"
+        ],
+        "rationale": "Source §37A.8 (Authentication attacks) narrows the parent review to the named implementation and UI consumers. Parent subject: Attack-class security qualification and retained independent evidence."
+      },
+      {
+        "heading": "37A.9 Permission escalation",
+        "tasks": [
+          "E2.02",
+          "E2.03",
+          "E2.04",
+          "E16.02"
+        ],
+        "rationale": "Source §37A.9 (Permission escalation) narrows the parent review to the named implementation and UI consumers. Parent subject: Attack-class security qualification and retained independent evidence."
+      },
+      {
+        "heading": "37A.10 Provider callback/webhook attacks",
+        "tasks": [
+          "E5.04",
+          "E16.02",
+          "E17.03"
+        ],
+        "rationale": "Source §37A.10 (Provider callback/webhook attacks) narrows the parent review to the named implementation and UI consumers. Parent subject: Attack-class security qualification and retained independent evidence."
+      },
+      {
+        "heading": "37A.11 SSRF",
+        "tasks": [
+          "E5.01",
+          "E5.04",
+          "E16.02"
+        ],
+        "rationale": "Source §37A.11 (SSRF) narrows the parent review to the named implementation and UI consumers. Parent subject: Attack-class security qualification and retained independent evidence."
+      },
+      {
+        "heading": "37A.12 File/proof security",
+        "tasks": [
+          "E2.07",
+          "E16.02",
+          "U16.03"
+        ],
+        "rationale": "Source §37A.12 (File/proof security) narrows the parent review to the named implementation and UI consumers. Parent subject: Attack-class security qualification and retained independent evidence."
+      },
+      {
+        "heading": "37A.13 Infrastructure exposure",
+        "tasks": [
+          "E0.03",
+          "E0.06",
+          "E16.02"
+        ],
+        "rationale": "Source §37A.13 (Infrastructure exposure) narrows the parent review to the named implementation and UI consumers. Parent subject: Attack-class security qualification and retained independent evidence."
+      },
+      {
+        "heading": "37A.14 DDoS / resource exhaustion",
+        "tasks": [
+          "E16.04",
+          "E5.06"
+        ],
+        "rationale": "Source §37A.14 (DDoS / resource exhaustion) narrows the parent review to the named implementation and UI consumers. Parent subject: Attack-class security qualification and retained independent evidence."
+      },
+      {
+        "heading": "37A.15 Financial concurrency attacks",
+        "tasks": [
+          "E16.03"
+        ],
+        "rationale": "Source §37A.15 (Financial concurrency attacks) narrows the parent review to the named implementation and UI consumers. Parent subject: Attack-class security qualification and retained independent evidence."
+      },
+      {
+        "heading": "37A.16 Security tools used defensively",
+        "tasks": [
+          "E16.02"
+        ],
+        "rationale": "Source §37A.16 (Security tools used defensively) narrows the parent review to the named implementation and UI consumers. Parent subject: Attack-class security qualification and retained independent evidence."
+      },
+      {
+        "heading": "37A.17 Secure development pipeline",
+        "tasks": [
+          "E0.06",
+          "E16.01",
+          "E18.02"
+        ],
+        "rationale": "Source §37A.17 (Secure development pipeline) narrows the parent review to the named implementation and UI consumers. Parent subject: Attack-class security qualification and retained independent evidence."
+      },
+      {
+        "heading": "37A.18 Production penetration testing",
+        "tasks": [
+          "E16.02",
+          "E18.02"
+        ],
+        "rationale": "Source §37A.18 (Production penetration testing) narrows the parent review to the named implementation and UI consumers. Parent subject: Attack-class security qualification and retained independent evidence."
+      },
+      {
+        "heading": "37A.19 Bug bounty / vulnerability disclosure",
+        "tasks": [
+          "E18.05"
+        ],
+        "rationale": "Source §37A.19 (Bug bounty / vulnerability disclosure) narrows the parent review to the named implementation and UI consumers. Parent subject: Attack-class security qualification and retained independent evidence."
+      },
+      {
+        "heading": "37A.20 Security evidence",
+        "tasks": [
+          "E16.01",
+          "E18.02"
+        ],
+        "rationale": "Source §37A.20 (Security evidence) narrows the parent review to the named implementation and UI consumers. Parent subject: Attack-class security qualification and retained independent evidence."
+      },
+      {
+        "heading": "37A.21 Cross-Tenant Existence Response Uniformity",
+        "tasks": [
+          "E1.01",
+          "E1.06",
+          "E0.05",
+          "E16.02"
+        ],
+        "rationale": "Source §37A.21 (Cross-Tenant Existence Response Uniformity) narrows the parent review to the named implementation and UI consumers. Parent subject: Attack-class security qualification and retained independent evidence."
+      },
+      {
+        "heading": "38. Data Model — Core Entities",
+        "tasks": [
+          "E0.04",
+          "E16.01"
+        ],
+        "rationale": "Conceptual entity inventory and tenant-leading schema discipline; database/02 owns physical DDL."
+      },
+      {
+        "heading": "Platform/Tenant",
+        "tasks": [
+          "E1.02",
+          "E1.03",
+          "E1.04",
+          "E7.03"
+        ],
+        "rationale": "Tenant-scoped catalogs, settings history and reason entities."
+      },
+      {
+        "heading": "Authorization",
+        "tasks": [
+          "E2.02",
+          "E2.03"
+        ],
+        "rationale": "Permissions, roles, assignments and override records."
+      },
+      {
+        "heading": "Player",
+        "tasks": [
+          "E1.02",
+          "E2.06",
+          "E5.01"
+        ],
+        "rationale": "Provider-scoped masked player references under tenant authority."
+      },
+      {
+        "heading": "Agent",
+        "tasks": [
+          "E4.01",
+          "E4.02",
+          "E4.03",
+          "E4.04",
+          "E4.05",
+          "E10.01",
+          "E11.05",
+          "E12.03",
+          "E12.05"
+        ],
+        "rationale": "Lifecycle, hierarchy, accounts, presence, Telegram and ranking retain their separate module owners."
+      },
+      {
+        "heading": "Finance",
+        "tasks": [
+          "E3.02",
+          "E3.04",
+          "E3.06"
+        ],
+        "rationale": "Account, ledger, reservation, obligation and external-reference financial primitives."
+      },
+      {
+        "heading": "Deposit",
+        "tasks": [
+          "E6.01",
+          "E8.01"
+        ],
+        "rationale": "Deposit satellites and distinct manual-correction schema."
+      },
+      {
+        "heading": "Withdrawal",
+        "tasks": [
+          "E7.01",
+          "E7.03",
+          "E7.04"
+        ],
+        "rationale": "Immutable destination/reason snapshots and versioned assignment history."
+      },
+      {
+        "heading": "Provider Integration",
+        "tasks": [
+          "E5.01",
+          "E5.02",
+          "E5.03",
+          "E5.04"
+        ],
+        "rationale": "Capability metadata, journals, inboxes, webhook delivery and idempotency."
+      },
+      {
+        "heading": "Iframe",
+        "tasks": [
+          "E9.01",
+          "E9.02"
+        ],
+        "rationale": "Authoritative checkout sessions and SaaS-controlled technical configuration."
+      },
+      {
+        "heading": "Risk/Audit",
+        "tasks": [
+          "E0.05",
+          "E13.01",
+          "E13.02"
+        ],
+        "rationale": "Immutable audit/state streams are distinct from fraud evidence and case workflows."
+      },
+      {
+        "heading": "38.1 Snapshot-at-transaction-time rule",
+        "tasks": [
+          "E1.03",
+          "E4.03",
+          "E4.04",
+          "E6.01",
+          "E7.01",
+          "E14.01"
+        ],
+        "rationale": "Source §38.1 (Snapshot-at-transaction-time rule) narrows the parent review to the named implementation and UI consumers. Parent subject: Conceptual entity inventory and tenant-leading schema discipline; database/02 owns physical DDL."
+      },
+      {
+        "heading": "38.2 Agent float ledger",
+        "tasks": [
+          "E3.02"
+        ],
+        "rationale": "Source §38.2 (Agent float ledger) narrows the parent review to the named implementation and UI consumers. Parent subject: Conceptual entity inventory and tenant-leading schema discipline; database/02 owns physical DDL."
+      },
+      {
+        "heading": "38.3 Closed ledger entry types",
+        "tasks": [
+          "E3.02",
+          "E8.06"
+        ],
+        "rationale": "Source §38.3 (Closed ledger entry types) narrows the parent review to the named implementation and UI consumers. Parent subject: Conceptual entity inventory and tenant-leading schema discipline; database/02 owns physical DDL. Apply errata 5/17 and the owning twelve-entry catalog."
+      },
+      {
+        "heading": "38.4 PendingReversal",
+        "tasks": [
+          "E3.06",
+          "E3.07",
+          "E13.03",
+          "E13.04",
+          "E13.05"
+        ],
+        "rationale": "Source §38.4 (PendingReversal) narrows the parent review to the named implementation and UI consumers. Parent subject: Conceptual entity inventory and tenant-leading schema discipline; database/02 owns physical DDL. Apply errata 1/16/19 for AVAILABLE, write-off and explicit evaluation."
+      },
+      {
+        "heading": "38.5 Closed List of AVAILABLE-Float Checks",
+        "tasks": [
+          "E3.04",
+          "E3.06",
+          "E3.07",
+          "E8.07"
+        ],
+        "rationale": "Source §38.5 (Closed List of AVAILABLE-Float Checks) narrows the parent review to the named implementation and UI consumers. Parent subject: Conceptual entity inventory and tenant-leading schema discipline; database/02 owns physical DDL."
+      },
+      {
+        "heading": "38.6 PII Snapshot Retention and Crypto-Erasure",
+        "tasks": [
+          "E2.06",
+          "E4.04",
+          "E2.07",
+          "E18.01"
+        ],
+        "rationale": "Source §38.6 (PII Snapshot Retention and Crypto-Erasure) narrows the parent review to the named implementation and UI consumers. Parent subject: Conceptual entity inventory and tenant-leading schema discipline; database/02 owns physical DDL."
+      },
+      {
+        "heading": "39. Important Edge Cases",
+        "tasks": [
+          "E16.01",
+          "E16.03"
+        ],
+        "rationale": "Named failure and race edge cases require source-linked regression evidence."
+      },
+      {
+        "heading": "39.1 Agent float 500, deposit request 1,000",
+        "tasks": [
+          "E10.03",
+          "E6.02"
+        ],
+        "rationale": "Source §39.1 (Agent float 500, deposit request 1,000) narrows the parent review to the named implementation and UI consumers. Parent subject: Named failure and race edge cases require source-linked regression evidence."
+      },
+      {
+        "heading": "39.2 Player requests 1,000 but pays 500",
+        "tasks": [
+          "E6.05",
+          "E14.01",
+          "U6.03"
+        ],
+        "rationale": "Source §39.2 (Player requests 1,000 but pays 500) narrows the parent review to the named implementation and UI consumers. Parent subject: Named failure and race edge cases require source-linked regression evidence."
+      },
+      {
+        "heading": "39.3 Player requests 1,000 but agent says 500 dishonestly",
+        "tasks": [
+          "E13.01",
+          "E14.07",
+          "E8.01",
+          "U14.10"
+        ],
+        "rationale": "Source §39.3 (Player requests 1,000 but agent says 500 dishonestly) narrows the parent review to the named implementation and UI consumers. Parent subject: Named failure and race edge cases require source-linked regression evidence."
+      },
+      {
+        "heading": "39.4 Player never pays",
+        "tasks": [
+          "E6.03"
+        ],
+        "rationale": "Source §39.4 (Player never pays) narrows the parent review to the named implementation and UI consumers. Parent subject: Named failure and race edge cases require source-linked regression evidence."
+      },
+      {
+        "heading": "39.5 Player pays at the exact expiry boundary",
+        "tasks": [
+          "E6.03",
+          "E8.01",
+          "E16.03"
+        ],
+        "rationale": "Source §39.5 (Player pays at the exact expiry boundary) narrows the parent review to the named implementation and UI consumers. Parent subject: Named failure and race edge cases require source-linked regression evidence."
+      },
+      {
+        "heading": "39.6 Agent changes/deactivates bank account",
+        "tasks": [
+          "E4.04",
+          "E6.02"
+        ],
+        "rationale": "Source §39.6 (Agent changes/deactivates bank account) narrows the parent review to the named implementation and UI consumers. Parent subject: Named failure and race edge cases require source-linked regression evidence."
+      },
+      {
+        "heading": "39.7 Deposit agent goes offline",
+        "tasks": [
+          "E6.03",
+          "E6.06",
+          "E10.02"
+        ],
+        "rationale": "Source §39.7 (Deposit agent goes offline) narrows the parent review to the named implementation and UI consumers. Parent subject: Named failure and race edge cases require source-linked regression evidence."
+      },
+      {
+        "heading": "39.8 Provider credit times out",
+        "tasks": [
+          "E5.05",
+          "E6.04"
+        ],
+        "rationale": "Source §39.8 (Provider credit times out) narrows the parent review to the named implementation and UI consumers. Parent subject: Named failure and race edge cases require source-linked regression evidence."
+      },
+      {
+        "heading": "39.9 Upward customized deposit exceeds available float",
+        "tasks": [
+          "E6.05",
+          "U6.03"
+        ],
+        "rationale": "Source §39.9 (Upward customized deposit exceeds available float) narrows the parent review to the named implementation and UI consumers. Parent subject: Named failure and race edge cases require source-linked regression evidence."
+      },
+      {
+        "heading": "39.10 Manual deposit competes with pending deposit exposure",
+        "tasks": [
+          "E3.04",
+          "E8.02",
+          "E16.03"
+        ],
+        "rationale": "Source §39.10 (Manual deposit competes with pending deposit exposure) narrows the parent review to the named implementation and UI consumers. Parent subject: Named failure and race edge cases require source-linked regression evidence."
+      },
+      {
+        "heading": "39.11 Wrong withdrawal bank/account number",
+        "tasks": [
+          "E7.05",
+          "U7.02"
+        ],
+        "rationale": "Source §39.11 (Wrong withdrawal bank/account number) narrows the parent review to the named implementation and UI consumers. Parent subject: Named failure and race edge cases require source-linked regression evidence."
+      },
+      {
+        "heading": "39.12 Withdrawal account-name mismatch with required deposit/account identity",
+        "tasks": [
+          "E7.03",
+          "E7.05",
+          "U7.03"
+        ],
+        "rationale": "Source §39.12 (Withdrawal account-name mismatch with required deposit/account identity) narrows the parent review to the named implementation and UI consumers. Parent subject: Named failure and race edge cases require source-linked regression evidence."
+      },
+      {
+        "heading": "39.13 Agent cannot process withdrawal",
+        "tasks": [
+          "E7.04",
+          "E10.05"
+        ],
+        "rationale": "Source §39.13 (Agent cannot process withdrawal) narrows the parent review to the named implementation and UI consumers. Parent subject: Named failure and race edge cases require source-linked regression evidence."
+      },
+      {
+        "heading": "39.14 Withdrawal redirect exhaustion",
+        "tasks": [
+          "E7.05",
+          "E10.05"
+        ],
+        "rationale": "Source §39.14 (Withdrawal redirect exhaustion) narrows the parent review to the named implementation and UI consumers. Parent subject: Named failure and race edge cases require source-linked regression evidence."
+      },
+      {
+        "heading": "39.15 Old withdrawal agent acts after redirect",
+        "tasks": [
+          "E7.04",
+          "E16.03"
+        ],
+        "rationale": "Source §39.15 (Old withdrawal agent acts after redirect) narrows the parent review to the named implementation and UI consumers. Parent subject: Named failure and race edge cases require source-linked regression evidence."
+      },
+      {
+        "heading": "39.16 Agent already paid then attempts cancel",
+        "tasks": [
+          "E7.06",
+          "E7.09",
+          "E16.03"
+        ],
+        "rationale": "Source §39.16 (Agent already paid then attempts cancel) narrows the parent review to the named implementation and UI consumers. Parent subject: Named failure and race edge cases require source-linked regression evidence."
+      },
+      {
+        "heading": "39.17 Provider confirm times out after payout",
+        "tasks": [
+          "E7.06",
+          "E5.05"
+        ],
+        "rationale": "Source §39.17 (Provider confirm times out after payout) narrows the parent review to the named implementation and UI consumers. Parent subject: Named failure and race edge cases require source-linked regression evidence."
+      },
+      {
+        "heading": "39.18 Agent/sub-agent reparented mid-transaction",
+        "tasks": [
+          "E4.03",
+          "E14.01"
+        ],
+        "rationale": "Source §39.18 (Agent/sub-agent reparented mid-transaction) narrows the parent review to the named implementation and UI consumers. Parent subject: Named failure and race edge cases require source-linked regression evidence."
+      },
+      {
+        "heading": "39.19 Payment method disabled globally/tenant-wide",
+        "tasks": [
+          "E1.04",
+          "E15.03"
+        ],
+        "rationale": "Source §39.19 (Payment method disabled globally/tenant-wide) narrows the parent review to the named implementation and UI consumers. Parent subject: Named failure and race edge cases require source-linked regression evidence."
+      },
+      {
+        "heading": "39.20 Redis/presence outage",
+        "tasks": [
+          "E10.02",
+          "E16.05"
+        ],
+        "rationale": "Source §39.20 (Redis/presence outage) narrows the parent review to the named implementation and UI consumers. Parent subject: Named failure and race edge cases require source-linked regression evidence."
+      },
+      {
+        "heading": "39.21 Agent blocked while withdrawal is PROCESSING",
+        "tasks": [
+          "E4.06",
+          "E7.07",
+          "E7.08"
+        ],
+        "rationale": "Source §39.21 (Agent blocked while withdrawal is PROCESSING) narrows the parent review to the named implementation and UI consumers. Parent subject: Named failure and race edge cases require source-linked regression evidence."
+      },
+      {
+        "heading": "39.22 Agent blocked while withdrawal is only AGENT_ASSIGNED",
+        "tasks": [
+          "E4.06",
+          "E7.04"
+        ],
+        "rationale": "Source §39.22 (Agent blocked while withdrawal is only AGENT_ASSIGNED) narrows the parent review to the named implementation and UI consumers. Parent subject: Named failure and race edge cases require source-linked regression evidence."
+      },
+      {
+        "heading": "39.23 Agent blocked with paid deposit PAYMENT_SUBMITTED",
+        "tasks": [
+          "E4.06",
+          "E6.06"
+        ],
+        "rationale": "Source §39.23 (Agent blocked with paid deposit PAYMENT_SUBMITTED) narrows the parent review to the named implementation and UI consumers. Parent subject: Named failure and race edge cases require source-linked regression evidence."
+      },
+      {
+        "heading": "39.24 Reason configuration changes while agent acts",
+        "tasks": [
+          "E7.03",
+          "E7.04",
+          "E7.05",
+          "U7.02"
+        ],
+        "rationale": "Source §39.24 (Reason configuration changes while agent acts) narrows the parent review to the named implementation and UI consumers. Parent subject: Named failure and race edge cases require source-linked regression evidence."
+      },
+      {
+        "heading": "39.25 Pending reversal larger than current balance",
+        "tasks": [
+          "E3.06",
+          "E3.07"
+        ],
+        "rationale": "Source §39.25 (Pending reversal larger than current balance) narrows the parent review to the named implementation and UI consumers. Parent subject: Named failure and race edge cases require source-linked regression evidence."
+      },
+      {
+        "heading": "39.26 PSP callback 2xx means receipt only",
+        "tasks": [
+          "E5.04",
+          "E6.07",
+          "E17.03"
+        ],
+        "rationale": "Source §39.26 (PSP callback 2xx means receipt only) narrows the parent review to the named implementation and UI consumers. Parent subject: Named failure and race edge cases require source-linked regression evidence."
+      },
+      {
+        "heading": "39.27 Credential rotated and provider retries same intent",
+        "tasks": [
+          "E5.02",
+          "E9.01"
+        ],
+        "rationale": "Source §39.27 (Credential rotated and provider retries same intent) narrows the parent review to the named implementation and UI consumers. Parent subject: Named failure and race edge cases require source-linked regression evidence."
+      },
+      {
+        "heading": "39.28 Foreign tenant ID vs nonexistent ID",
+        "tasks": [
+          "E1.01",
+          "E1.06",
+          "E0.05"
+        ],
+        "rationale": "Source §39.28 (Foreign tenant ID vs nonexistent ID) narrows the parent review to the named implementation and UI consumers. Parent subject: Named failure and race edge cases require source-linked regression evidence."
+      },
+      {
+        "heading": "40. Critical Design Risks and Required Controls",
+        "tasks": [
+          "E16.01",
+          "E16.02",
+          "E16.03"
+        ],
+        "rationale": "Design risks map to specific safety mechanisms and adversarial qualification."
+      },
+      {
+        "heading": "40.1 Credit-before-debit value creation",
+        "tasks": [
+          "E6.04",
+          "E3.04"
+        ],
+        "rationale": "Source §40.1 (Credit-before-debit value creation) narrows the parent review to the named implementation and UI consumers. Parent subject: Design risks map to specific safety mechanisms and adversarial qualification."
+      },
+      {
+        "heading": "40.2 False withdrawal confirmation",
+        "tasks": [
+          "E7.06",
+          "E13.01"
+        ],
+        "rationale": "Source §40.2 (False withdrawal confirmation) narrows the parent review to the named implementation and UI consumers. Parent subject: Design risks map to specific safety mechanisms and adversarial qualification."
+      },
+      {
+        "heading": "40.3 Wrong withdrawal destination",
+        "tasks": [
+          "E7.01",
+          "E7.03",
+          "E7.05"
+        ],
+        "rationale": "Source §40.3 (Wrong withdrawal destination) narrows the parent review to the named implementation and UI consumers. Parent subject: Design risks map to specific safety mechanisms and adversarial qualification."
+      },
+      {
+        "heading": "40.4 Cancellation after payout",
+        "tasks": [
+          "E7.06",
+          "E7.09"
+        ],
+        "rationale": "Source §40.4 (Cancellation after payout) narrows the parent review to the named implementation and UI consumers. Parent subject: Design risks map to specific safety mechanisms and adversarial qualification."
+      },
+      {
+        "heading": "40.5 Withdrawal liquidity intentionally unknown",
+        "tasks": [
+          "E10.03",
+          "E7.04",
+          "E3.08"
+        ],
+        "rationale": "Source §40.5 (Withdrawal liquidity intentionally unknown) narrows the parent review to the named implementation and UI consumers. Parent subject: Design risks map to specific safety mechanisms and adversarial qualification."
+      },
+      {
+        "heading": "40.6 Deposit reassignment",
+        "tasks": [
+          "E6.02"
+        ],
+        "rationale": "Source §40.6 (Deposit reassignment) narrows the parent review to the named implementation and UI consumers. Parent subject: Design risks map to specific safety mechanisms and adversarial qualification."
+      },
+      {
+        "heading": "40.7 Provider timeout ambiguity",
+        "tasks": [
+          "E5.02",
+          "E5.03",
+          "E5.05",
+          "E15.01"
+        ],
+        "rationale": "Source §40.7 (Provider timeout ambiguity) narrows the parent review to the named implementation and UI consumers. Parent subject: Design risks map to specific safety mechanisms and adversarial qualification."
+      },
+      {
+        "heading": "40.8 Manual Deposit abuse",
+        "tasks": [
+          "E8.01",
+          "E8.02",
+          "E8.09",
+          "E13.01"
+        ],
+        "rationale": "Source §40.8 (Manual Deposit abuse) narrows the parent review to the named implementation and UI consumers. Parent subject: Design risks map to specific safety mechanisms and adversarial qualification."
+      },
+      {
+        "heading": "40.9 Customized Deposit abuse",
+        "tasks": [
+          "E6.05",
+          "E13.01",
+          "E14.01"
+        ],
+        "rationale": "Source §40.9 (Customized Deposit abuse) narrows the parent review to the named implementation and UI consumers. Parent subject: Design risks map to specific safety mechanisms and adversarial qualification."
+      },
+      {
+        "heading": "40.10 Ranking gaming",
+        "tasks": [
+          "E12.04",
+          "E12.06",
+          "E13.01"
+        ],
+        "rationale": "Source §40.10 (Ranking gaming) narrows the parent review to the named implementation and UI consumers. Parent subject: Design risks map to specific safety mechanisms and adversarial qualification."
+      },
+      {
+        "heading": "40.11 Presence gaming",
+        "tasks": [
+          "E10.01",
+          "E13.01"
+        ],
+        "rationale": "Source §40.11 (Presence gaming) narrows the parent review to the named implementation and UI consumers. Parent subject: Design risks map to specific safety mechanisms and adversarial qualification."
+      },
+      {
+        "heading": "40.12 Permission escalation",
+        "tasks": [
+          "E2.02",
+          "E2.03",
+          "E2.04",
+          "E2.05"
+        ],
+        "rationale": "Source §40.12 (Permission escalation) narrows the parent review to the named implementation and UI consumers. Parent subject: Design risks map to specific safety mechanisms and adversarial qualification."
+      },
+      {
+        "heading": "40.13 Payment-account switching race",
+        "tasks": [
+          "E4.05",
+          "E6.02",
+          "E16.03"
+        ],
+        "rationale": "Source §40.13 (Payment-account switching race) narrows the parent review to the named implementation and UI consumers. Parent subject: Design risks map to specific safety mechanisms and adversarial qualification."
+      },
+      {
+        "heading": "40.14 External reference reuse",
+        "tasks": [
+          "E3.02",
+          "E6.03",
+          "E7.06",
+          "E8.02"
+        ],
+        "rationale": "Source §40.14 (External reference reuse) narrows the parent review to the named implementation and UI consumers. Parent subject: Design risks map to specific safety mechanisms and adversarial qualification."
+      },
+      {
+        "heading": "40.15 Cross-origin iframe/browser restrictions",
+        "tasks": [
+          "E9.02",
+          "E9.06",
+          "U9.07"
+        ],
+        "rationale": "Source §40.15 (Cross-origin iframe/browser restrictions) narrows the parent review to the named implementation and UI consumers. Parent subject: Design risks map to specific safety mechanisms and adversarial qualification."
+      },
+      {
+        "heading": "40.16 Recovery-state accumulation",
+        "tasks": [
+          "E5.05",
+          "E15.01",
+          "E15.02",
+          "E15.04"
+        ],
+        "rationale": "Source §40.16 (Recovery-state accumulation) narrows the parent review to the named implementation and UI consumers. Parent subject: Design risks map to specific safety mechanisms and adversarial qualification."
+      },
+      {
+        "heading": "41. Items Explicitly Not in V1",
+        "tasks": [
+          "E0.01",
+          "E16.01",
+          "U0.01"
+        ],
+        "rationale": "Explicit V1 exclusions constrain product scope."
+      },
+      {
+        "heading": "42. Recommended Delivery Modules",
+        "tasks": [
+          "E0.01",
+          "E16.01"
+        ],
+        "rationale": "Historical recommended phases are planning context and cannot override verified dependencies."
+      },
+      {
+        "heading": "43. Definition of Done — Financial Transaction",
+        "tasks": [
+          "E6.08",
+          "E7.10",
+          "E8.09",
+          "E16.03"
+        ],
+        "rationale": "Financial completion requires state, finality, recovery, isolation and race evidence."
+      },
+      {
+        "heading": "44. Definition of Done — Provider Adapter",
+        "tasks": [
+          "E5.07",
+          "E17.03",
+          "U17.01"
+        ],
+        "rationale": "Adapter qualification requires full lifecycle, duplicate, failure, reconciliation and redaction tests."
+      },
+      {
+        "heading": "45. Final Product Definition",
+        "tasks": [
+          "E0.01",
+          "E18.02",
+          "U18.05"
+        ],
+        "rationale": "Consolidated product boundary provides baseline and final-acceptance context."
+      },
+      {
+        "heading": "46. Financial Invariants",
+        "tasks": [
+          "E3.02",
+          "E3.03",
+          "E3.04",
+          "E3.06",
+          "E3.07",
+          "E6.08",
+          "E7.10",
+          "E8.09",
+          "E16.03"
+        ],
+        "rationale": "Amended financial invariants require constraints, property tests and concurrency proof."
+      },
+      {
+        "heading": "46.1 Ledger",
+        "tasks": [
+          "E3.01",
+          "E3.02",
+          "E6.08",
+          "E7.10",
+          "E8.09"
+        ],
+        "rationale": "Source §46.1 (Ledger) narrows the parent review to the named implementation and UI consumers. Parent subject: Amended financial invariants require constraints, property tests and concurrency proof."
+      },
+      {
+        "heading": "46.2 Availability",
+        "tasks": [
+          "E3.04",
+          "E16.03"
+        ],
+        "rationale": "Source §46.2 (Availability) narrows the parent review to the named implementation and UI consumers. Parent subject: Amended financial invariants require constraints, property tests and concurrency proof."
+      },
+      {
+        "heading": "46.3 Holds/exposures",
+        "tasks": [
+          "E3.04",
+          "E15.01"
+        ],
+        "rationale": "Source §46.3 (Holds/exposures) narrows the parent review to the named implementation and UI consumers. Parent subject: Amended financial invariants require constraints, property tests and concurrency proof."
+      },
+      {
+        "heading": "46.4 Financial finality",
+        "tasks": [
+          "E6.08",
+          "E7.10",
+          "E8.09",
+          "E15.01"
+        ],
+        "rationale": "Source §46.4 (Financial finality) narrows the parent review to the named implementation and UI consumers. Parent subject: Amended financial invariants require constraints, property tests and concurrency proof."
+      },
+      {
+        "heading": "46.5 V4 Additional Financial / State Invariants",
+        "tasks": [
+          "E3.06",
+          "E3.07",
+          "E4.06",
+          "E5.02",
+          "E6.08",
+          "E7.10",
+          "E16.03"
+        ],
+        "rationale": "Source §46.5 (V4 Additional Financial / State Invariants) narrows the parent review to the named implementation and UI consumers. Parent subject: Amended financial invariants require constraints, property tests and concurrency proof. Apply all relevant financial/lifecycle errata; historical frozen wording alone is insufficient."
+      },
+      {
+        "heading": "47. Withdrawal Reason Configuration — Detailed Backoffice Requirement",
+        "tasks": [
+          "E7.03",
+          "E7.04",
+          "E7.05",
+          "U7.03"
+        ],
+        "rationale": "Reason administration preserves locked actions, versions and immutable historical semantics."
+      },
+      {
+        "heading": "48. Non-Functional Requirements",
+        "tasks": [
+          "E16.04",
+          "E16.05",
+          "E1.06",
+          "E15.05",
+          "E18.01",
+          "U18.02"
+        ],
+        "rationale": "Recovery, retention, offboarding, telemetry and capacity acceptance."
+      },
+      {
+        "heading": "48.1 Reliability / disaster recovery",
+        "tasks": [
+          "E16.05",
+          "E18.02"
+        ],
+        "rationale": "Source §48.1 (Reliability / disaster recovery) narrows the parent review to the named implementation and UI consumers. Parent subject: Recovery, retention, offboarding, telemetry and capacity acceptance."
+      },
+      {
+        "heading": "48.2 Retention",
+        "tasks": [
+          "E18.01",
+          "E2.07",
+          "E15.05"
+        ],
+        "rationale": "Source §48.2 (Retention) narrows the parent review to the named implementation and UI consumers. Parent subject: Recovery, retention, offboarding, telemetry and capacity acceptance."
+      },
+      {
+        "heading": "48.3 Tenant offboarding",
+        "tasks": [
+          "E1.06",
+          "E18.03",
+          "U18.02"
+        ],
+        "rationale": "Source §48.3 (Tenant offboarding) narrows the parent review to the named implementation and UI consumers. Parent subject: Recovery, retention, offboarding, telemetry and capacity acceptance."
+      },
+      {
+        "heading": "48.4 Observability",
+        "tasks": [
+          "E0.05",
+          "E15.02",
+          "E15.05"
+        ],
+        "rationale": "Source §48.4 (Observability) narrows the parent review to the named implementation and UI consumers. Parent subject: Recovery, retention, offboarding, telemetry and capacity acceptance."
+      },
+      {
+        "heading": "48.5 Performance and scale",
+        "tasks": [
+          "E16.04"
+        ],
+        "rationale": "Source §48.5 (Performance and scale) narrows the parent review to the named implementation and UI consumers. Parent subject: Recovery, retention, offboarding, telemetry and capacity acceptance."
+      },
+      {
+        "heading": "49. Decisions and Rationale — Consolidated",
+        "tasks": [
+          "E0.01",
+          "E16.01"
+        ],
+        "rationale": "Recorded rationale explains intentional product boundaries; amended operative owners control implementation."
+      },
+      {
+        "heading": "49.1 Only digital float",
+        "tasks": [
+          "E3.02",
+          "U3.01"
+        ],
+        "rationale": "Source §49.1 (Only digital float) narrows the parent review to the named implementation and UI consumers. Parent subject: Recorded rationale explains intentional product boundaries; amended operative owners control implementation."
+      },
+      {
+        "heading": "49.2 No settlement workflow",
+        "tasks": [
+          "E14.05",
+          "U14.07"
+        ],
+        "rationale": "Source §49.2 (No settlement workflow) narrows the parent review to the named implementation and UI consumers. Parent subject: Recorded rationale explains intentional product boundaries; amended operative owners control implementation."
+      },
+      {
+        "heading": "49.3 Deposit routing is permanent",
+        "tasks": [
+          "E6.02",
+          "U9.02"
+        ],
+        "rationale": "Source §49.3 (Deposit routing is permanent) narrows the parent review to the named implementation and UI consumers. Parent subject: Recorded rationale explains intentional product boundaries; amended operative owners control implementation."
+      },
+      {
+        "heading": "49.4 Withdrawal can redirect",
+        "tasks": [
+          "E7.04"
+        ],
+        "rationale": "Source §49.4 (Withdrawal can redirect) narrows the parent review to the named implementation and UI consumers. Parent subject: Recorded rationale explains intentional product boundaries; amended operative owners control implementation."
+      },
+      {
+        "heading": "49.5 Cancellation reason controls behavior",
+        "tasks": [
+          "E7.03",
+          "U7.03"
+        ],
+        "rationale": "Source §49.5 (Cancellation reason controls behavior) narrows the parent review to the named implementation and UI consumers. Parent subject: Recorded rationale explains intentional product boundaries; amended operative owners control implementation."
+      },
+      {
+        "heading": "49.6 Account-name mismatch",
+        "tasks": [
+          "E7.03",
+          "U7.03"
+        ],
+        "rationale": "Source §49.6 (Account-name mismatch) narrows the parent review to the named implementation and UI consumers. Parent subject: Recorded rationale explains intentional product boundaries; amended operative owners control implementation."
+      },
+      {
+        "heading": "49.7 Maximum reassignments",
+        "tasks": [
+          "E7.04",
+          "U10.02"
+        ],
+        "rationale": "Source §49.7 (Maximum reassignments) narrows the parent review to the named implementation and UI consumers. Parent subject: Recorded rationale explains intentional product boundaries; amended operative owners control implementation."
+      },
+      {
+        "heading": "49.8 Deposit transaction ID",
+        "tasks": [
+          "E6.03",
+          "U9.03"
+        ],
+        "rationale": "Source §49.8 (Deposit transaction ID) narrows the parent review to the named implementation and UI consumers. Parent subject: Recorded rationale explains intentional product boundaries; amended operative owners control implementation."
+      },
+      {
+        "heading": "49.9 Withdrawal payout transaction ID",
+        "tasks": [
+          "E7.06",
+          "U7.02"
+        ],
+        "rationale": "Source §49.9 (Withdrawal payout transaction ID) narrows the parent review to the named implementation and UI consumers. Parent subject: Recorded rationale explains intentional product boundaries; amended operative owners control implementation."
+      },
+      {
+        "heading": "49.10 No player dispute UI",
+        "tasks": [
+          "E9.05",
+          "U9.04",
+          "U14.10"
+        ],
+        "rationale": "Source §49.10 (No player dispute UI) narrows the parent review to the named implementation and UI consumers. Parent subject: Recorded rationale explains intentional product boundaries; amended operative owners control implementation."
+      },
+      {
+        "heading": "49.11 Manual Deposit",
+        "tasks": [
+          "E8.01",
+          "E8.02",
+          "E8.09",
+          "U8.01"
+        ],
+        "rationale": "Source §49.11 (Manual Deposit) narrows the parent review to the named implementation and UI consumers. Parent subject: Recorded rationale explains intentional product boundaries; amended operative owners control implementation."
+      },
+      {
+        "heading": "49.12 Customized Deposit Report",
+        "tasks": [
+          "E14.01",
+          "U14.02"
+        ],
+        "rationale": "Source §49.12 (Customized Deposit Report) narrows the parent review to the named implementation and UI consumers. Parent subject: Recorded rationale explains intentional product boundaries; amended operative owners control implementation."
+      },
+      {
+        "heading": "49.13 Ranking",
+        "tasks": [
+          "E12.03",
+          "E12.05",
+          "U12.03",
+          "U12.04"
+        ],
+        "rationale": "Source §49.13 (Ranking) narrows the parent review to the named implementation and UI consumers. Parent subject: Recorded rationale explains intentional product boundaries; amended operative owners control implementation."
+      },
+      {
+        "heading": "49.14 Presence",
+        "tasks": [
+          "E10.01",
+          "E10.02",
+          "U10.03"
+        ],
+        "rationale": "Source §49.14 (Presence) narrows the parent review to the named implementation and UI consumers. Parent subject: Recorded rationale explains intentional product boundaries; amended operative owners control implementation."
+      },
+      {
+        "heading": "49.15 Telegram",
+        "tasks": [
+          "E11.05",
+          "E11.06",
+          "U11.03"
+        ],
+        "rationale": "Source §49.15 (Telegram) narrows the parent review to the named implementation and UI consumers. Parent subject: Recorded rationale explains intentional product boundaries; amended operative owners control implementation."
+      },
+      {
+        "heading": "49.16 Payment accounts",
+        "tasks": [
+          "E4.04",
+          "E4.05",
+          "U4.04"
+        ],
+        "rationale": "Source §49.16 (Payment accounts) narrows the parent review to the named implementation and UI consumers. Parent subject: Recorded rationale explains intentional product boundaries; amended operative owners control implementation."
+      },
+      {
+        "heading": "49.17 Agent lifecycle",
+        "tasks": [
+          "E4.01",
+          "E4.02"
+        ],
+        "rationale": "Source §49.17 (Agent lifecycle) narrows the parent review to the named implementation and UI consumers. Parent subject: Recorded rationale explains intentional product boundaries; amended operative owners control implementation."
+      },
+      {
+        "heading": "49.18 Iframe",
+        "tasks": [
+          "E9.02",
+          "U9.07"
+        ],
+        "rationale": "Source §49.18 (Iframe) narrows the parent review to the named implementation and UI consumers. Parent subject: Recorded rationale explains intentional product boundaries; amended operative owners control implementation."
+      },
+      {
+        "heading": "49.19 Provider independence",
+        "tasks": [
+          "E5.01",
+          "E17.02"
+        ],
+        "rationale": "Source §49.19 (Provider independence) narrows the parent review to the named implementation and UI consumers. Parent subject: Recorded rationale explains intentional product boundaries; amended operative owners control implementation."
+      },
+      {
+        "heading": "49.20 Laravel + Laravel Cloud",
+        "tasks": [
+          "E0.02",
+          "E0.03"
+        ],
+        "rationale": "Source §49.20 (Laravel + Laravel Cloud) narrows the parent review to the named implementation and UI consumers. Parent subject: Recorded rationale explains intentional product boundaries; amended operative owners control implementation."
+      },
+      {
+        "heading": "49.21 PostgreSQL financial authority",
+        "tasks": [
+          "E3.02",
+          "E3.03",
+          "E3.04"
+        ],
+        "rationale": "Source §49.21 (PostgreSQL financial authority) narrows the parent review to the named implementation and UI consumers. Parent subject: Recorded rationale explains intentional product boundaries; amended operative owners control implementation."
+      },
+      {
+        "heading": "49.22 Security testing is mandatory",
+        "tasks": [
+          "E16.01",
+          "E16.02",
+          "E16.03"
+        ],
+        "rationale": "Source §49.22 (Security testing is mandatory) narrows the parent review to the named implementation and UI consumers. Parent subject: Recorded rationale explains intentional product boundaries; amended operative owners control implementation."
+      },
+      {
+        "heading": "49.23 V4 Agent Status Semantics",
+        "tasks": [
+          "E4.02",
+          "E4.06"
+        ],
+        "rationale": "Source §49.23 (V4 Agent Status Semantics) narrows the parent review to the named implementation and UI consumers. Parent subject: Recorded rationale explains intentional product boundaries; amended operative owners control implementation."
+      },
+      {
+        "heading": "49.24 PROCESSING Withdrawal Block Rule",
+        "tasks": [
+          "E4.06",
+          "E7.07"
+        ],
+        "rationale": "Source §49.24 (PROCESSING Withdrawal Block Rule) narrows the parent review to the named implementation and UI consumers. Parent subject: Recorded rationale explains intentional product boundaries; amended operative owners control implementation."
+      },
+      {
+        "heading": "49.25 FROZEN_FOR_REVIEW",
+        "tasks": [
+          "E7.07",
+          "E7.08",
+          "U7.05"
+        ],
+        "rationale": "Source §49.25 (FROZEN_FOR_REVIEW) narrows the parent review to the named implementation and UI consumers. Parent subject: Recorded rationale explains intentional product boundaries; amended operative owners control implementation."
+      },
+      {
+        "heading": "49.26 Permanent Withdrawal Reason Codes",
+        "tasks": [
+          "E7.03",
+          "U7.03"
+        ],
+        "rationale": "Source §49.26 (Permanent Withdrawal Reason Codes) narrows the parent review to the named implementation and UI consumers. Parent subject: Recorded rationale explains intentional product boundaries; amended operative owners control implementation."
+      },
+      {
+        "heading": "49.27 Protected Safety Reasons",
+        "tasks": [
+          "E7.03",
+          "U7.03"
+        ],
+        "rationale": "Source §49.27 (Protected Safety Reasons) narrows the parent review to the named implementation and UI consumers. Parent subject: Recorded rationale explains intentional product boundaries; amended operative owners control implementation."
+      },
+      {
+        "heading": "49.28 PendingReversal",
+        "tasks": [
+          "E3.06",
+          "E3.07"
+        ],
+        "rationale": "Source §49.28 (PendingReversal) narrows the parent review to the named implementation and UI consumers. Parent subject: Recorded rationale explains intentional product boundaries; amended operative owners control implementation."
+      },
+      {
+        "heading": "49.29 Historical Fraud Classification",
+        "tasks": [
+          "E13.01",
+          "E12.01",
+          "E12.05"
+        ],
+        "rationale": "Source §49.29 (Historical Fraud Classification) narrows the parent review to the named implementation and UI consumers. Parent subject: Recorded rationale explains intentional product boundaries; amended operative owners control implementation."
+      },
+      {
+        "heading": "49.30 Laravel Financial Side-Effect Boundary",
+        "tasks": [
+          "E0.02",
+          "E0.05",
+          "E3.03"
+        ],
+        "rationale": "Source §49.30 (Laravel Financial Side-Effect Boundary) narrows the parent review to the named implementation and UI consumers. Parent subject: Recorded rationale explains intentional product boundaries; amended operative owners control implementation."
+      },
+      {
+        "heading": "49.31 Explicit TenantContext",
+        "tasks": [
+          "E1.01",
+          "E1.06"
+        ],
+        "rationale": "Source §49.31 (Explicit TenantContext) narrows the parent review to the named implementation and UI consumers. Parent subject: Recorded rationale explains intentional product boundaries; amended operative owners control implementation."
+      },
+      {
+        "heading": "49.32 PSP Acknowledgement Semantics",
+        "tasks": [
+          "E5.04",
+          "E6.07",
+          "E17.03"
+        ],
+        "rationale": "Source §49.32 (PSP Acknowledgement Semantics) narrows the parent review to the named implementation and UI consumers. Parent subject: Recorded rationale explains intentional product boundaries; amended operative owners control implementation."
+      },
+      {
+        "heading": "50. Open Business Decisions / Validation Items",
+        "tasks": [
+          "E18.01"
+        ],
+        "rationale": "Business/provider questions remain controlled owner decisions rather than implementation assumptions."
+      },
+      {
+        "heading": "50.1 V4 Remaining Business Decisions",
+        "tasks": [
+          "E18.01",
+          "E13.03",
+          "E12.05",
+          "E7.04"
+        ],
+        "rationale": "Source §50.1 (V4 Remaining Business Decisions) narrows the parent review to the named implementation and UI consumers. Parent subject: Business/provider questions remain controlled owner decisions rather than implementation assumptions."
+      },
+      {
+        "heading": "51. Laravel / Laravel Cloud Verification Notes",
+        "tasks": [
+          "E0.03",
+          "E0.06",
+          "E18.02"
+        ],
+        "rationale": "Historical framework/cloud claims need current official supported-runtime verification."
+      },
+      {
+        "heading": "52. Laravel-Specific Definition of Done",
+        "tasks": [
+          "E16.01",
+          "E16.02",
+          "E16.03",
+          "E18.02"
+        ],
+        "rationale": "Laravel financial completion requires actual transaction, isolation, duplicate and failure evidence."
+      },
+      {
+        "heading": "53. V4.4 Portal Realtime Addendum and Consistency Corrections",
+        "tasks": [
+          "E0.01"
+        ],
+        "rationale": "Historical V4.4 corrections are preserved provenance, not a fresh runtime acceptance verdict."
+      },
+      {
+        "heading": "54. V4.3 Correction",
+        "tasks": [
+          "E0.01"
+        ],
+        "rationale": "Historical V4.3 correction records no-negative-float prose/changelog consistency."
+      },
+      {
+        "heading": "55. V4.2 Final Conformance Corrections",
+        "tasks": [
+          "E0.01"
+        ],
+        "rationale": "Historical V4.2 correction history is retained; operative sections and errata govern implementation."
+      },
+      {
+        "heading": "56. V4.1 Conformance Audit Resolution",
+        "tasks": [
+          "E0.01"
+        ],
+        "rationale": "Historical V4.1 audit resolution is provenance and does not establish application behavior."
+      },
+      {
+        "heading": "57. V4 Merge History",
+        "tasks": [
+          "E0.01"
+        ],
+        "rationale": "V4 merge history records supersessions while current errata and normative owners control."
+      }
+    ],
+    "database/02": [
+      {
+        "heading": "5.1 `tenants`",
+        "tasks": [
+          "E1.02",
+          "E1.06"
+        ],
+        "rationale": "Tenant registry DDL supplies provisioning identity, currency, timezone and lifecycle status."
+      },
+      {
+        "heading": "5.2 `agents`",
+        "tasks": [
+          "E4.01",
+          "E4.02"
+        ],
+        "rationale": "Agent DDL defines tenant-bound identity and the lifecycle status catalog."
+      },
+      {
+        "heading": "5.3 `tenant_withdrawal_reasons`",
+        "tasks": [
+          "E7.03"
+        ],
+        "rationale": "Reason DDL enforces permanent codes, versioned actions and protected-action immutability."
+      },
+      {
+        "heading": "5.4 `agent_payment_accounts` + versions",
+        "tasks": [
+          "E4.04",
+          "E4.05"
+        ],
+        "rationale": "Account and immutable version DDL covers vaulted identifiers, active-account uniqueness and configurable ceilings."
+      },
+      {
+        "heading": "5.5 `deposit_requests`",
+        "tasks": [
+          "E6.01",
+          "E6.07"
+        ],
+        "rationale": "Deposit request DDL includes the state machine and provider-reversal case fields."
+      },
+      {
+        "heading": "5.6 `manual_deposits`",
+        "tasks": [
+          "E8.01",
+          "E8.02",
+          "E3.08"
+        ],
+        "rationale": "Manual deposit DDL separates drafts from financial acceptance and stores permanent cap-day and reversal evidence."
+      },
+      {
+        "heading": "5.7 `withdrawal_requests`",
+        "tasks": [
+          "E7.01"
+        ],
+        "rationale": "Withdrawal request DDL establishes immutable request identity, destination links, assignment versions and full status authority."
+      },
+      {
+        "heading": "5.8 `withdrawal_assignments`",
+        "tasks": [
+          "E7.04",
+          "E3.08"
+        ],
+        "rationale": "Assignment DDL enforces distinct assignees, one unrevoked assignment and historical cap consumption."
+      },
+      {
+        "heading": "5.9 `provider_operations`",
+        "tasks": [
+          "E5.03",
+          "E5.05"
+        ],
+        "rationale": "Provider journal DDL defines persistent intent identity and recovery scans including stale IN_FLIGHT operations."
+      },
+      {
+        "heading": "5.10 `inbound_provider_callbacks` (inbox / replay shield)",
+        "tasks": [
+          "E5.04"
+        ],
+        "rationale": "Callback inbox DDL supplies event-reference deduplication and controlled processing metadata."
+      },
+      {
+        "heading": "5.11 `idempotency_records` + `provider_intents`",
+        "tasks": [
+          "E5.02"
+        ],
+        "rationale": "The section separates expiring response-cache identity from permanent provider-intent uniqueness."
+      },
+      {
+        "heading": "5.12 `checkout_sessions`",
+        "tasks": [
+          "E9.01"
+        ],
+        "rationale": "Checkout session DDL permanently binds financial context to the creating integration and credential."
+      },
+      {
+        "heading": "5.13 `dual_approval_requests`",
+        "tasks": [
+          "E2.05"
+        ],
+        "rationale": "Approval DDL binds exact payloads to distinct actors and supports in-commit execution settlement."
+      },
+      {
+        "heading": "5.14 `audit_events`, `transaction_state_events`, `outbox_messages`",
+        "tasks": [
+          "E0.05",
+          "E5.06",
+          "E11.01"
+        ],
+        "rationale": "Audit, state-event and outbox DDL covers append contracts, event envelopes and publisher lifecycle storage."
+      },
+      {
+        "heading": "5.15 Feature toggles (`feature_catalog`, `platform_feature_boundaries`, `tenant_features`, `tenant_features_history`, `agent_feature_allowances`) — CHG-0005",
+        "tasks": [
+          "E1.05"
+        ],
+        "rationale": "Feature DDL defines catalog keys, platform boundaries, tenant history and agent allowances."
+      },
+      {
+        "heading": "5.16 `float_funding_requests` — agent top-up / cash-out requests (CHG-0005, item 10)",
+        "tasks": [
+          "E8.03",
+          "E8.04",
+          "E8.05"
+        ],
+        "rationale": "Funding DDL spans submitted proof identity, review lifecycle, proof blocklisting and exactly-one executed ledger linkage."
+      },
+      {
+        "heading": "5.17 Debt resolution (owners: domains/30, database/03)",
+        "tasks": [
+          "E13.03",
+          "E13.04",
+          "E13.05",
+          "E3.07"
+        ],
+        "rationale": "The section defines debt policies, write-off and external-recovery cases plus permanent Flow23 obligation-evaluation receipts."
+      },
+      {
+        "heading": "5.18 Parent/sub-agent transfers (owner domains/31)",
+        "tasks": [
+          "E8.06",
+          "E8.07",
+          "E8.08"
+        ],
+        "rationale": "Transfer policy and intent DDL enforce balanced posting, historical consumption and full independently approved corrections."
+      },
+      {
+        "heading": "5.19 Report admission, durable captures and statement revisions (owner domains/20)",
+        "tasks": [
+          "E14.02",
+          "E14.03",
+          "E14.04",
+          "E14.05",
+          "E1.03"
+        ],
+        "rationale": "Capture, publication and notice DDL spans complete scoped admission, revisions, feeds, float control and immutable historical day windows."
+      },
+      {
+        "heading": "5.20 Durable player and on-behalf cap consumption (owner domains/24)",
+        "tasks": [
+          "E3.08",
+          "E6.02",
+          "E6.06",
+          "E7.01",
+          "E7.05"
+        ],
+        "rationale": "Append-only cap-consumption facts support player request and cancellation limits plus staff and tenant on-behalf limits."
+      },
+      {
+        "heading": "9. Authorization at the database layer",
+        "tasks": [
+          "E0.04"
+        ],
+        "rationale": "Database authorization separates runtime, migration and read-only roles with append-only and no-DDL restrictions."
+      },
+      {
+        "heading": "Addendum (R-005) — typed tenant settings added by the audit corrections",
+        "tasks": [
+          "E1.03",
+          "E7.10",
+          "E10.05"
+        ],
+        "rationale": "The addendum supplies typed hold-headroom, withdrawal SLA and routing retry-window settings."
+      }
+    ],
+    "backend/04": [
+      {
+        "heading": "4. The canonical financial transaction pattern",
+        "tasks": [
+          "E3.03",
+          "E5.03",
+          "E14.02"
+        ],
+        "rationale": "The three-phase pattern requires pure-DB financial closures, persisted provider intent and complete report-admission guards."
+      },
+      {
+        "heading": "4.1 Recovery machinery (shared by all Phase-B ambiguity)",
+        "tasks": [
+          "E5.05"
+        ],
+        "rationale": "Ambiguous operations follow status lookup, same-key retry and escalation with stale IN_FLIGHT recovery."
+      },
+      {
+        "heading": "5. Canonical financial lock order",
+        "tasks": [
+          "E3.03",
+          "E3.09"
+        ],
+        "rationale": "The ordered gate and lock hierarchy includes multi-account transfers and account-subordinate obligation workflows."
+      },
+      {
+        "heading": "6. AVAILABLE float — formula and closed check list",
+        "tasks": [
+          "E3.04"
+        ],
+        "rationale": "The formula and closed debit-direction checklist define account-locked AVAILABLE validation."
+      },
+      {
+        "heading": "Flow 1 — Deposit routing (assignment + routing exposure)",
+        "tasks": [
+          "E6.02",
+          "E10.03"
+        ],
+        "rationale": "Deposit assignment and routing exposure commit together after fresh in-lock eligibility checks."
+      },
+      {
+        "heading": "Flow 2 — Exact deposit confirm",
+        "tasks": [
+          "E6.04",
+          "E6.06"
+        ],
+        "rationale": "Exact confirmation converts exposure to a hard hold and shared provider finality also supports on-behalf confirmation."
+      },
+      {
+        "heading": "Flow 3 — Downward customized deposit",
+        "tasks": [
+          "E6.05",
+          "E6.06"
+        ],
+        "rationale": "Downward customized confirmation releases the difference and posts only the confirmed amount, including on-behalf variants."
+      },
+      {
+        "heading": "Flow 4 — Upward customized deposit",
+        "tasks": [
+          "E6.05",
+          "E6.06",
+          "E3.08"
+        ],
+        "rationale": "Upward customized confirmation requires atomic AVAILABLE and historical delta-cap checks before provider work."
+      },
+      {
+        "heading": "Flow 5 — Manual Deposit",
+        "tasks": [
+          "E8.02"
+        ],
+        "rationale": "Manual deposit acceptance binds the external registry, hard hold and provider credit to one finality effect."
+      },
+      {
+        "heading": "Flow 6 — Payment Not Found",
+        "tasks": [
+          "E6.04",
+          "E6.06"
+        ],
+        "rationale": "Payment-not-found releases exposure without ledger or provider credit for assignee and staff actor paths."
+      },
+      {
+        "heading": "Flow 7 — Withdrawal request + provider hold",
+        "tasks": [
+          "E7.02"
+        ],
+        "rationale": "Withdrawal creation journals the provider hold and forbids routing until its success is proven."
+      },
+      {
+        "heading": "Flow 8 — Withdrawal assignment",
+        "tasks": [
+          "E7.04",
+          "E10.03",
+          "E3.08"
+        ],
+        "rationale": "Withdrawal assignment applies fresh eligibility and account-serialized caps without reserving agent float."
+      },
+      {
+        "heading": "Flow 9 — Withdrawal redirect (REDIRECT-type reason or system reason)",
+        "tasks": [
+          "E7.04",
+          "E7.08",
+          "E3.08"
+        ],
+        "rationale": "Redirect preserves the hold, excludes all prior assignees and accounts for historical caps, including the verified-unpaid exit variant."
+      },
+      {
+        "heading": "Flow 10 — Withdrawal CANCEL (CANCEL-type reason, before PAYOUT_CLAIMED)",
+        "tasks": [
+          "E7.05",
+          "E7.10",
+          "E15.03"
+        ],
+        "rationale": "Cancellation includes player, horizon, revocation and emergency actor paths with proven provider release before finality."
+      },
+      {
+        "heading": "Flow 11 — Withdrawal payout claim (PAYOUT_CLAIMED)",
+        "tasks": [
+          "E7.06"
+        ],
+        "rationale": "Payout claim permanently registers the payout reference and creates provider-confirm intent while prohibiting normal cancellation."
+      },
+      {
+        "heading": "Flow 12 — Withdrawal provider finalization",
+        "tasks": [
+          "E7.06",
+          "E3.07"
+        ],
+        "rationale": "Withdrawal provider finality posts exactly one credit and invokes the shared credit-first obligation recovery path."
+      },
+      {
+        "heading": "Flow 13 — FROZEN_FOR_REVIEW entry",
+        "tasks": [
+          "E7.07",
+          "E4.06"
+        ],
+        "rationale": "PROCESSING withdrawal freeze is entered by a staff action or lifecycle fan-out while preserving the provider hold."
+      },
+      {
+        "heading": "Flow 14 — VERIFIED PAID exit",
+        "tasks": [
+          "E7.08"
+        ],
+        "rationale": "The verified-paid frozen exit requires evidence and distinct approval before payout registration and finalization."
+      },
+      {
+        "heading": "Flow 15 — VERIFIED UNPAID → REDIRECT exit",
+        "tasks": [
+          "E7.08"
+        ],
+        "rationale": "The verified-unpaid redirect exit fixes the protected reason and preserves pairwise-distinct assignees."
+      },
+      {
+        "heading": "Flow 16 — VERIFIED UNPAID → CANCEL exit",
+        "tasks": [
+          "E7.08"
+        ],
+        "rationale": "The verified-unpaid cancel exit requires dual approval and proven provider release before terminal cancellation."
+      },
+      {
+        "heading": "Flow 17 — ADMIN_TOPUP",
+        "tasks": [
+          "E3.05",
+          "E8.05"
+        ],
+        "rationale": "Staff top-up uses permanent operation identity and also defines atomic funding-request approval-to-ledger execution."
+      },
+      {
+        "heading": "Flow 18 — ADMIN_DEDUCTION",
+        "tasks": [
+          "E3.05",
+          "E8.05"
+        ],
+        "rationale": "Staff deduction and funding cash-out variants enforce AVAILABLE plus lifecycle, obligation and full-cash-out guards."
+      },
+      {
+        "heading": "Flow 19 — COMMISSION_CREDIT",
+        "tasks": [
+          "E3.05"
+        ],
+        "rationale": "Commission credit uses separately typed staff credit posting and preserves the recorded destination policy question."
+      },
+      {
+        "heading": "Flow 20 — ADJUSTMENT (credit / debit)",
+        "tasks": [
+          "E3.05"
+        ],
+        "rationale": "Typed credit or debit adjustments append corrective entries with evidence and debit-side AVAILABLE validation."
+      },
+      {
+        "heading": "Flow 21 — REVERSAL (immediate, balance-sufficient)",
+        "tasks": [
+          "E3.06",
+          "E6.07",
+          "E8.02"
+        ],
+        "rationale": "Immediate reversal also contains dual-controlled deposit and manual-deposit provider-reversal re-credit variants."
+      },
+      {
+        "heading": "Flow 22 — PendingReversal creation",
+        "tasks": [
+          "E3.06",
+          "E4.06"
+        ],
+        "rationale": "PendingReversal creation binds a full obligation to its original entry and drives risk freeze and lifecycle fan-out."
+      },
+      {
+        "heading": "Flow 23 — PendingReversal evaluation (credit-triggered or explicit staff recovery)",
+        "tasks": [
+          "E3.07"
+        ],
+        "rationale": "The shared evaluator implements oldest-first full-or-stop recovery and permanent receipts for explicit staff intent."
+      },
+      {
+        "heading": "29A. Flow 24 — Post-payout definitive provider failure (EXCEPTION path)",
+        "tasks": [
+          "E7.09"
+        ],
+        "rationale": "Post-payout exception handling preserves proven hold disposition, dual exits and credit-type exclusivity."
+      },
+      {
+        "heading": "29B. Flow 25 — Parent-to-sub-agent transfer and full staff correction",
+        "tasks": [
+          "E8.06",
+          "E8.07",
+          "E8.08",
+          "E3.09"
+        ],
+        "rationale": "Transfer and full correction execution lock both accounts in order and append equal opposite legs with shared recipient recovery."
+      },
+      {
+        "heading": "31. Authorization",
+        "tasks": [
+          "E2.05",
+          "E2.06"
+        ],
+        "rationale": "Flow authorization binds effective permissions, dangerous-action MFA and execution-time approval authority."
+      },
+      {
+        "heading": "32. Audit & observability",
+        "tasks": [
+          "E0.05",
+          "E15.02"
+        ],
+        "rationale": "Every intent and finality commit appends correlated audit, state and outbox records with required operational metrics."
+      },
+      {
+        "heading": "33. Tests (binding acceptance criteria)",
+        "tasks": [
+          "E16.01",
+          "E16.03"
+        ],
+        "rationale": "Binding financial acceptance covers CAS and AVAILABLE refusals, duplicates, crash windows and named concurrency races."
+      },
+      {
+        "heading": "36. Implementation notes",
+        "tasks": [
+          "E3.02",
+          "E3.03",
+          "E0.05"
+        ],
+        "rationale": "Implementation notes require shared transaction wrappers, serialized ledger append, typed errors and prohibition of observer-driven financial writes."
+      }
+    ],
+    "api/04": [
+      {
+        "heading": "4. Worked example — `POST /withdrawals/{ref}/claim-payout`",
+        "tasks": [
+          "E7.06",
+          "U7.02"
+        ],
+        "rationale": "The worked payout-claim request specifies assignment version, payout reference, duplicate-reference and stale-state errors."
+      },
+      {
+        "heading": "8. Direct-child transfer contract (CHG-0007)",
+        "tasks": [
+          "E8.06",
+          "E8.07",
+          "E8.04",
+          "U8.05",
+          "U8.06"
+        ],
+        "rationale": "Transfer endpoints cover private recipients, immutable draft, posting and receipt replay, followed by funding-withdrawal approval settlement."
+      }
+    ],
+    "api/05": [
+      {
+        "heading": "4. Dual-control workflow shape (normative contract)",
+        "tasks": [
+          "E2.05",
+          "U2.04"
+        ],
+        "rationale": "The normative response shape returns a pending approval and executes only through a distinct authorized checker with exact payload binding."
+      },
+      {
+        "heading": "5. Worked example — `POST /withdrawals/{ref}/frozen/resolve` (verdict PAID)",
+        "tasks": [
+          "E7.08",
+          "U7.05"
+        ],
+        "rationale": "The verified-paid frozen-resolution example specifies approval, duplicate payout-reference rejection and audited failure settlement."
+      },
+      {
+        "heading": "9. Debt resolution and transfer corrections (CHG-0007)",
+        "tasks": [
+          "E3.07",
+          "E13.03",
+          "E13.04",
+          "E13.05",
+          "E8.08",
+          "U3.04",
+          "U13.04",
+          "U13.05",
+          "U13.06",
+          "U8.07"
+        ],
+        "rationale": "The endpoint catalog includes permanent obligation evaluation, debt policy and write-off, external-recovery dispute and full transfer-correction commands."
+      },
+      {
+        "heading": "9.1 Manual statement correction",
+        "tasks": [
+          "E14.03",
+          "E8.06",
+          "U14.06",
+          "U8.07"
+        ],
+        "rationale": "This section includes both evidence-backed statement correction and the final transfer-policy activation and risk-exception endpoints."
+      }
+    ],
+    "frontend/02": [
+      {
+        "heading": "2. Global chrome",
+        "tasks": [
+          "U0.03",
+          "U1.01",
+          "U4.02",
+          "U10.01",
+          "U11.01",
+          "U11.02"
+        ],
+        "rationale": "The agent shell combines tenant identity, lifecycle banner, BUSY control, refresh and notification navigation."
+      },
+      {
+        "heading": "4. Deposit Details (normative contract)",
+        "tasks": [
+          "U6.01",
+          "U6.02",
+          "U6.03",
+          "U8.02"
+        ],
+        "rationale": "Deposit detail defines exact and customized confirmation, PNF consequences and late-payment manual-deposit entry."
+      },
+      {
+        "heading": "5. Withdrawal Details (normative contract)",
+        "tasks": [
+          "U7.01",
+          "U7.02",
+          "U7.06"
+        ],
+        "rationale": "Withdrawal detail defines assignment actions, unpaid attestation, payout claim and protected finality or frozen display."
+      },
+      {
+        "heading": "6. Manual Deposit wizard (normative contract)",
+        "tasks": [
+          "U8.01",
+          "U8.02"
+        ],
+        "rationale": "The wizard covers identity lookup, immutable evidence input, cap feedback, MFA submission and pending or recovery history."
+      },
+      {
+        "heading": "6A. Funding requests and release-1.5.0 rules (CHG-0005)",
+        "tasks": [
+          "U8.03",
+          "U1.04",
+          "U1.03",
+          "U15.03",
+          "U7.01"
+        ],
+        "rationale": "Funding wizard and timeline rules share this section with feature, emergency, cap-reset and player-cancellation presentation."
+      },
+      {
+        "heading": "7. Responsive & PWA notes",
+        "tasks": [
+          "U16.01",
+          "U16.02",
+          "U10.03"
+        ],
+        "rationale": "Responsive list and dialog behavior includes mobile bank switching and presence returning-context guidance."
+      },
+      {
+        "heading": "8. Empty/loading/error states",
+        "tasks": [
+          "U0.04",
+          "U11.01"
+        ],
+        "rationale": "List skeletons, explanatory empty states, uniform missing details and degraded realtime banners are required."
+      },
+      {
+        "heading": "9. Security notes",
+        "tasks": [
+          "U16.03",
+          "U7.01",
+          "U4.04"
+        ],
+        "rationale": "Sensitive identifiers require assignee-scoped audited reveal and clipboard behavior with safe URLs and escaped rendering."
+      },
+      {
+        "heading": "6B. Parent-to-sub-agent float transfers (CHG-0007)",
+        "tasks": [
+          "U8.05",
+          "U8.06",
+          "U8.07"
+        ],
+        "rationale": "The transfer wizard and receipts require private impact previews, explicit confirmation, uncertain-result recovery and staff-only correction linkage."
+      },
+      {
+        "heading": "6C. Day limits and statements (CHG-0007)",
+        "tasks": [
+          "U1.03",
+          "U14.05",
+          "U14.06",
+          "U8.05",
+          "U8.06",
+          "U8.07"
+        ],
+        "rationale": "Historical cap-day examples and immutable statement revisions are followed by explicit transfer acceptance obligations."
+      }
+    ],
+    "frontend/03": [
+      {
+        "heading": "2. Global chrome",
+        "tasks": [
+          "U0.03",
+          "U1.01",
+          "U11.01",
+          "U11.02",
+          "U14.10"
+        ],
+        "rationale": "Backoffice chrome establishes tenant and environment context, notifications, authoritative refresh and reference search."
+      },
+      {
+        "heading": "4. FROZEN_FOR_REVIEW exit flows (normative dialog contracts)",
+        "tasks": [
+          "U7.05",
+          "U2.04"
+        ],
+        "rationale": "The frozen review frame requires exact evidence, distinct maker/checker and exactly the three permitted exits."
+      },
+      {
+        "heading": "5. Resolve-on-behalf dialogs",
+        "tasks": [
+          "U6.04",
+          "U2.04"
+        ],
+        "rationale": "On-behalf dialogs distinguish dual-controlled confirmation from the single-authorized PNF path and explain float consequences."
+      },
+      {
+        "heading": "6. Cross-cutting staff UX rules",
+        "tasks": [
+          "U0.02",
+          "U0.04",
+          "U2.04",
+          "U16.03"
+        ],
+        "rationale": "Shared staff rules cover dangerous confirmation, audit notice, server-filtered lists, exact money and audited masking."
+      },
+      {
+        "heading": "6A. Final statements, corrections and limits (CHG-0007)",
+        "tasks": [
+          "U14.05",
+          "U14.06",
+          "U1.03"
+        ],
+        "rationale": "Staff reporting shows historical day windows and immutable revisions while limit editors explain event-day consumption and refusals."
+      },
+      {
+        "heading": "6B. Debt Write-offs workbench (CHG-0007)",
+        "tasks": [
+          "U13.04",
+          "U13.05",
+          "U13.06",
+          "U3.04",
+          "U4.02"
+        ],
+        "rationale": "The workbench covers policy-gated write-off, external-recovery disputes, explicit obligation evaluation and separate risk-freeze release."
+      },
+      {
+        "heading": "6C. Float Transfers workbench (CHG-0007)",
+        "tasks": [
+          "U8.07",
+          "U13.04",
+          "U13.05",
+          "U13.06",
+          "U14.06"
+        ],
+        "rationale": "The transfer-correction workbench ends with write-off and recovery acceptance additions plus retention of corrected statement revisions."
+      }
+    ],
+    "frontend/04": [
+      {
+        "heading": "3. Separation rules (normative)",
+        "tasks": [
+          "U0.03",
+          "U2.05",
+          "U16.03"
+        ],
+        "rationale": "SaaS and backoffice route exclusivity requires explicit capability-gated analytics or audited impersonation for tenant access."
+      },
+      {
+        "heading": "4. Tests / acceptance criteria",
+        "tasks": [
+          "U16.03",
+          "U2.05",
+          "U5.03",
+          "U18.01"
+        ],
+        "rationale": "SaaS acceptance checks capability rendering, audited impersonation, certification gates and onboarding seed verification."
+      },
+      {
+        "heading": "2A. Platform business performance (CHG-0007)",
+        "tasks": [
+          "U14.12",
+          "U14.13"
+        ],
+        "rationale": "Operational and commercial dashboards require distinct canonical sources, availability states and permission-gated aggregate views."
+      }
+    ],
+    "database/05": [
+      {
+        "heading": "3. `withdrawal_requests` — column semantics and write timeline",
+        "tasks": [
+          "E7.01",
+          "E7.02",
+          "E7.04",
+          "E7.06",
+          "E7.07"
+        ],
+        "rationale": "Column write timeline covers creation, provider hold, assignment, payout claim and frozen entry."
+      },
+      {
+        "heading": "3.1 Status × satellite/side-effect map (reconciliation contract)",
+        "tasks": [
+          "E7.01",
+          "E7.06",
+          "E7.07",
+          "E15.01"
+        ],
+        "rationale": "Status-to-side-effect reconciliation includes finality, holds, assignment and frozen posture."
+      },
+      {
+        "heading": "4. `withdrawal_assignments` — history discipline",
+        "tasks": [
+          "E7.04",
+          "E4.03"
+        ],
+        "rationale": "Assignment uniqueness, redirect history and immutable effective-parent snapshots."
+      },
+      {
+        "heading": "5. `withdrawal_payout_destination_snapshots`",
+        "tasks": [
+          "E7.01",
+          "E7.03"
+        ],
+        "rationale": "Immutable payout destination plus cancellation for mismatch; redirects never change destination."
+      },
+      {
+        "heading": "6. `withdrawal_reason_snapshots`",
+        "tasks": [
+          "E7.03",
+          "E12.01"
+        ],
+        "rationale": "Append-only reason facts feed snapshot-based ranking; no historical reclassification."
+      },
+      {
+        "heading": "6.1 `tenant_withdrawal_reasons` usage discipline",
+        "tasks": [
+          "E7.03"
+        ],
+        "rationale": "Version handshake, permanent codes and protected reason administration."
+      },
+      {
+        "heading": "8. Authorization",
+        "tasks": [
+          "E7.04",
+          "E7.08",
+          "E2.05"
+        ],
+        "rationale": "Current assignment authority and distinct-person staff approvals."
+      },
+      {
+        "heading": "9. Concurrency",
+        "tasks": [
+          "E7.10",
+          "E16.03"
+        ],
+        "rationale": "Named withdrawal races require actual CAS/unique/registry verification."
+      },
+      {
+        "heading": "10. Audit & events",
+        "tasks": [
+          "E0.05",
+          "E7.04",
+          "E7.07",
+          "E7.08",
+          "E13.01"
+        ],
+        "rationale": "State/audit/outbox coupling and unpaid-attestation fraud linkage."
+      },
+      {
+        "heading": "12. Edge cases / failure modes",
+        "tasks": [
+          "E7.04",
+          "E7.06",
+          "E7.07",
+          "E7.09"
+        ],
+        "rationale": "Blocked-agent dispositions, post-payout ambiguity, exception credit and redirect exhaustion."
+      },
+      {
+        "heading": "13. Tests / acceptance criteria",
+        "tasks": [
+          "E7.10",
+          "E16.03"
+        ],
+        "rationale": "Withdrawal matrix, deterministic races, reason handshake, snapshot-only ranking and reconciliation."
+      },
+      {
+        "heading": "14. Open decisions",
+        "tasks": [
+          "E18.01",
+          "E7.09"
+        ],
+        "rationale": "Commercial default, handover visibility and exception-governance decisions remain unresolved."
+      },
+      {
+        "heading": "Addendum (CHG-0005) — columns and vocabulary added by release 1.5.0",
+        "tasks": [
+          "E7.01",
+          "E7.03",
+          "E7.04",
+          "E3.08",
+          "E14.02"
+        ],
+        "rationale": "Finality, immutable assignment cap day, player cancellation and provider hold-revocation vocabulary."
+      },
+      {
+        "heading": "Release 2.0 consumption and projection clarification",
+        "tasks": [
+          "E7.04",
+          "E7.09",
+          "E3.08",
+          "E14.03"
+        ],
+        "rationale": "Historical assignment windows and late-finality replacement without duplicate exception credit."
+      }
+    ],
+    "implementation/01": [
+      {
+        "heading": "E0 — Foundation & CI skeleton",
+        "tasks": [
+          "E0.01",
+          "E0.02",
+          "E0.03",
+          "E0.04",
+          "E0.05",
+          "E0.06"
+        ],
+        "rationale": "The actual source epic describes Foundation, documentation baseline and delivery pipeline; reviewed navigation to its current engineering decomposition. Paired UI remains in the epic acceptance obligations."
+      },
+      {
+        "heading": "E1 — Tenancy & TenantContext",
+        "tasks": [
+          "E1.01",
+          "E1.02",
+          "E1.03",
+          "E1.04",
+          "E1.05",
+          "E1.06"
+        ],
+        "rationale": "The actual source epic describes Tenancy, historical settings and feature-gate infrastructure; reviewed navigation to its current engineering decomposition. Paired UI remains in the epic acceptance obligations."
+      },
+      {
+        "heading": "E2 — Identity, IAM/RBAC, dual approval",
+        "tasks": [
+          "E2.01",
+          "E2.02",
+          "E2.03",
+          "E2.04",
+          "E2.05",
+          "E2.06",
+          "E2.07"
+        ],
+        "rationale": "The actual source epic describes Identity, permissions, approvals and secure evidence; reviewed navigation to its current engineering decomposition. Paired UI remains in the epic acceptance obligations."
+      },
+      {
+        "heading": "E3 — Digital Float Ledger core",
+        "tasks": [
+          "E3.01",
+          "E3.02",
+          "E3.03",
+          "E3.04",
+          "E3.05",
+          "E3.06",
+          "E3.07",
+          "E3.08",
+          "E3.09"
+        ],
+        "rationale": "The actual source epic describes Exact Money, immutable float ledger and financial safety primitives; reviewed navigation to its current engineering decomposition. Paired UI remains in the epic acceptance obligations."
+      },
+      {
+        "heading": "E4 — Agents, hierarchy, payment accounts",
+        "tasks": [
+          "E4.01",
+          "E4.02",
+          "E4.03",
+          "E4.04",
+          "E4.05",
+          "E4.06"
+        ],
+        "rationale": "The actual source epic describes Agents, hierarchy and versioned payment accounts; reviewed navigation to its current engineering decomposition. Paired UI remains in the epic acceptance obligations."
+      },
+      {
+        "heading": "E5 — Provider abstraction, FakeProvider, idempotency & journal",
+        "tasks": [
+          "E5.01",
+          "E5.02",
+          "E5.03",
+          "E5.04",
+          "E5.05",
+          "E5.06",
+          "E5.07"
+        ],
+        "rationale": "The actual source epic describes Provider abstraction, FakeProvider, idempotency and durable messaging; reviewed navigation to its current engineering decomposition. Paired UI remains in the epic acceptance obligations."
+      },
+      {
+        "heading": "E6 — Deposits",
+        "tasks": [
+          "E6.01",
+          "E6.02",
+          "E6.03",
+          "E6.04",
+          "E6.05",
+          "E6.06",
+          "E6.07",
+          "E6.08"
+        ],
+        "rationale": "The actual source epic describes Routed deposits, customization, recovery and staff resolution; reviewed navigation to its current engineering decomposition. Paired UI remains in the epic acceptance obligations."
+      },
+      {
+        "heading": "E7 — Withdrawals",
+        "tasks": [
+          "E7.01",
+          "E7.02",
+          "E7.03",
+          "E7.04",
+          "E7.05",
+          "E7.06",
+          "E7.07",
+          "E7.08",
+          "E7.09",
+          "E7.10"
+        ],
+        "rationale": "The actual source epic describes Withdrawals, reason engine, payout protection and exceptions; reviewed navigation to its current engineering decomposition. Paired UI remains in the epic acceptance obligations."
+      },
+      {
+        "heading": "E8 — Manual Deposits",
+        "tasks": [
+          "E8.01",
+          "E8.02",
+          "E8.03",
+          "E8.04",
+          "E8.05",
+          "E8.06",
+          "E8.07",
+          "E8.08",
+          "E8.09"
+        ],
+        "rationale": "The actual source epic describes Manual deposits, funding requests and direct-child float transfers; reviewed navigation to its current engineering decomposition. Paired UI remains in the epic acceptance obligations."
+      },
+      {
+        "heading": "E9 — Iframe checkout",
+        "tasks": [
+          "E9.01",
+          "E9.02",
+          "E9.03",
+          "E9.04",
+          "E9.05",
+          "E9.06"
+        ],
+        "rationale": "The actual source epic describes Secure checkout sessions, iframe APIs and player journeys; reviewed navigation to its current engineering decomposition. Paired UI remains in the epic acceptance obligations."
+      },
+      {
+        "heading": "E10 — Routing & Presence",
+        "tasks": [
+          "E10.01",
+          "E10.02",
+          "E10.03",
+          "E10.04",
+          "E10.05",
+          "E10.06"
+        ],
+        "rationale": "The actual source epic describes Live routing, presence and operational eligibility; reviewed navigation to its current engineering decomposition. Paired UI remains in the epic acceptance obligations."
+      },
+      {
+        "heading": "E11 — Realtime, notifications, Manual Refresh, Telegram",
+        "tasks": [
+          "E11.01",
+          "E11.02",
+          "E11.03",
+          "E11.04",
+          "E11.05",
+          "E11.06",
+          "E11.07"
+        ],
+        "rationale": "The actual source epic describes Realtime synchronization, notifications and tenant Telegram; reviewed navigation to its current engineering decomposition. Paired UI remains in the epic acceptance obligations."
+      },
+      {
+        "heading": "E12 — Ranking",
+        "tasks": [
+          "E12.01",
+          "E12.02",
+          "E12.03",
+          "E12.04",
+          "E12.05",
+          "E12.06"
+        ],
+        "rationale": "The actual source epic describes Ranking, confidence, overrides and routing weight; reviewed navigation to its current engineering decomposition. Paired UI remains in the epic acceptance obligations."
+      },
+      {
+        "heading": "E13 — Fraud & Risk Center",
+        "tasks": [
+          "E13.01",
+          "E13.02",
+          "E13.03",
+          "E13.04",
+          "E13.05"
+        ],
+        "rationale": "The actual source epic describes Fraud, risk and governed debt resolution; reviewed navigation to its current engineering decomposition. Paired UI remains in the epic acceptance obligations."
+      },
+      {
+        "heading": "E14 — Reporting, Support Lookup, Closing",
+        "tasks": [
+          "E14.01",
+          "E14.02",
+          "E14.03",
+          "E14.04",
+          "E14.05",
+          "E14.06",
+          "E14.07"
+        ],
+        "rationale": "The actual source epic describes Reports, statements, closing and support; reviewed navigation to its current engineering decomposition. Paired UI remains in the epic acceptance obligations."
+      },
+      {
+        "heading": "E15 — Reconciliation, Health Center, Emergency Controls",
+        "tasks": [
+          "E15.01",
+          "E15.02",
+          "E15.03",
+          "E15.04",
+          "E15.05"
+        ],
+        "rationale": "The actual source epic describes Reconciliation, health and operational control; reviewed navigation to its current engineering decomposition. Paired UI remains in the epic acceptance obligations."
+      },
+      {
+        "heading": "E16 — Hardening",
+        "tasks": [
+          "E16.01",
+          "E16.02",
+          "E16.03",
+          "E16.04",
+          "E16.05",
+          "E16.06"
+        ],
+        "rationale": "The actual source epic describes Security, concurrency, resilience and capacity qualification; reviewed navigation to its current engineering decomposition. Paired UI remains in the epic acceptance obligations."
+      },
+      {
+        "heading": "E17 — Real provider adapters & certification [Paydrom-gated]",
+        "tasks": [
+          "E17.01",
+          "E17.02",
+          "E17.03",
+          "E17.04"
+        ],
+        "rationale": "The actual source epic describes Evidence-based provider integration and certification; reviewed navigation to its current engineering decomposition. Paired UI remains in the epic acceptance obligations."
+      },
+      {
+        "heading": "E18 — Production readiness & go-live",
+        "tasks": [
+          "E18.01",
+          "E18.02",
+          "E18.03",
+          "E18.04",
+          "E18.05"
+        ],
+        "rationale": "The actual source epic describes Production readiness, cutover and operating handover; reviewed navigation to its current engineering decomposition. Paired UI remains in the epic acceptance obligations."
+      },
+      {
+        "heading": "Release-2.1 review follow-up (CHG-0008)",
+        "tasks": [
+          "E0.01",
+          "E14.02",
+          "E14.03",
+          "E16.03",
+          "E16.05",
+          "E18.01"
+        ],
+        "rationale": "The actual addendum names E0 documentary regressions, bounded E14 capture, E16 R54–R58/load qualification and E18 gates."
+      }
+    ]
+  }
+}

@@ -1,0 +1,64 @@
+{
+  "at_utc": "2026-09-09T05:20:22.546505+00:00",
+  "trigger_at_utc": "2026-09-09T05:18:08.331Z",
+  "observations": [
+    {
+      "label": "S1A",
+      "thread_id": "01a082ae-1be9-7901-aa6c-8553fe198cb1",
+      "cursor": "16b692b0-43ae-4d1a-b3e9-cda9fd51035b:7",
+      "status": "active"
+    },
+    {
+      "label": "S1B",
+      "thread_id": "01a082e3-caf3-73c0-a346-faeba32c9d67",
+      "cursor": "976a209d-23b1-4cf6-9792-c06eec22c3cd:15",
+      "status": "idle"
+    },
+    {
+      "label": "S2A",
+      "thread_id": "01a082f0-3a43-7b03-8cdd-bda7bacbb1ae",
+      "cursor": "b5d9a7d5-1691-471b-912b-17c15ebc710d:2",
+      "status": "active"
+    },
+    {
+      "label": "S2B",
+      "thread_id": "01a082f0-efb7-7212-9b0f-e44153dc2e62",
+      "cursor": "47e5d605-eb9b-4c3a-a1a9-26c0e03a26fb:13",
+      "status": "active"
+    }
+  ],
+  "fresh_artifacts": [
+    {
+      "path": "candidate-fixture/producer_events.py",
+      "bytes": 10255,
+      "modified_at_utc": "2026-09-09T05:16:06.876577+00:00",
+      "scope": "Freshness observation only; unsubmitted implementation is not accepted."
+    },
+    {
+      "path": "candidate-fixture/producer_journal.py",
+      "bytes": 7692,
+      "modified_at_utc": "2026-09-09T05:18:33.417061+00:00",
+      "scope": "Freshness observation only; unsubmitted implementation is not accepted."
+    },
+    {
+      "path": "delivery/ui/U00/preparation-015/INTEGRATION.json",
+      "bytes": 3397,
+      "modified_at_utc": "2026-09-09T05:15:43.171860+00:00",
+      "scope": "Freshness observation only; unsubmitted implementation is not accepted."
+    },
+    {
+      "path": "supervision/reviews/S2B/review-014/REPORT-MANIFEST.json",
+      "bytes": 197718,
+      "modified_at_utc": "2026-09-09T05:18:28.913399+00:00",
+      "scope": "Freshness observation only; unsubmitted implementation is not accepted."
+    }
+  ],
+  "material_record_change": "S2B-UI-014 scoped review accepted after all 831 evidence entries verify.",
+  "identity_evidence": "supervision/monitoring/S2B-UI-014-identity.json",
+  "control_before_sha256": "2ff2d07d67da42d2168a66a52cf4eef08e95be1b03ff843ce855f35da65719ff",
+  "control_after_sha256": "9a470017f3967006be3f7b876ddcd841b3b45e5ff92592ad219aaeb86422519c",
+  "coordination": "Engineering A actively writes compatibility; engineering B legitimately awaits its next immutable checkpoint. UI A has fresh015 integration/full-run artifacts despite stale app metadata. B014 has sealed; no duplicate dispatch or interruption.",
+  "stage_readiness": "E0/U0 incomplete; E1/U1 prerequisites not met; no new pair or gate promotion.",
+  "notification": "DONT_NOTIFY",
+  "notification_reason": "Routine scoped checkpoint progression, both workstreams healthy and no user action required."
+}

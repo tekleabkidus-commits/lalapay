@@ -1,0 +1,39 @@
+{
+  "schema_version": 1,
+  "event": "E0_R2_INDEPENDENT_REVIEW_PASS_AND_U0_REVIEW_SEALED",
+  "at_utc": "2026-09-11T20:36:00.000000Z",
+  "e0": {
+    "acceptance": "FULL_E0_NOT_GRANTED",
+    "result": "PASS_NO_NEW_FINDINGS",
+    "review_sha256": "353fdf18274cbd818ce08905c49740e6b46d04e92f738fb98ce06a4f5d7c713b",
+    "seal": "supervision/reviews/S1B/r51/REVIEW-EVIDENCE-SHA256.json",
+    "index": "supervision/reviews/S1B/REVIEW-INDEX-20260911T2034.json",
+    "assessment": "work/FOUNDATION-EXIT-ASSESSMENT-r2.md",
+    "review": "supervision/reviews/S1B/r51/S1B-REV-051.md",
+    "index_sha256": "e0a17065b5400743699a62d19da1ecc7c1c27e7751039464058a497561aee18b",
+    "seal_sha256": "7775094ea5657e1d9ee71265df64ba12fbb75fc9be34315452155456cbeaf61a",
+    "assessment_sha256": "d26c739ab07427606d91f8715951e0acc8b860947e18577f17fe63347f95e96a",
+    "scope": "Bounded current E0 exit assessment and A63 continuity only"
+  },
+  "u0": {
+    "result": "PASS_SCOPED_NO_CONFIRMED_PRODUCT_FINDING",
+    "review": "supervision/reviews/S2B/review-044/S2B-U0-044.md",
+    "manifest_sha256": "7757df497d8d9347232249367dbce1e21e3c7ed6cf21711b11b842c025bef00e",
+    "review_sha256": "1a5edaf8a0a73973b3deb4cf3f49403f19b469e03ab0d6775dc3b5b9d96f2e0c",
+    "scope": "Independent 044 lifecycle review; synthetic-only limits and P2 repair gates remain open",
+    "manifest_entries": 2933,
+    "acceptance": "FULL_U0_NOT_GRANTED"
+  },
+  "session_observation": {
+    "S1B": "active",
+    "S1A": "active",
+    "S2B": "idle_after_044_sealed",
+    "S2A": "active"
+  },
+  "next_actions": [
+    "Supervisor verify B51 and B044 identities and update CONTROL.json.",
+    "Keep E0 conditional environment/source/owner gates open; do not dispatch E1.",
+    "Continue U0 P2 repair/review work only from existing scope; do not infer backend integration.",
+    "Resume the same hourly failed-runs-only automation for meaningful change detection."
+  ]
+}

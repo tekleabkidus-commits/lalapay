@@ -1,0 +1,11 @@
+#statement-display-examples {container-type:inline-size;}
+#statement-display-examples dt,#statement-display-examples dd {overflow-wrap:anywhere;}
+/* The backoffice sidebar reduces available width before the viewport mobile rule. */
+@container (max-width:620px) {
+ #statement-display-examples .table-frame table,#statement-display-examples .table-frame tbody,#statement-display-examples .table-frame tr,#statement-display-examples .table-frame td {display:block;}
+ #statement-display-examples .table-frame thead {position:absolute;clip-path:inset(50%);inline-size:1px;block-size:1px;overflow:hidden;}
+ #statement-display-examples .table-frame tr {padding:12px 18px;border-block-start:1px solid var(--line);}
+ #statement-display-examples .table-frame td {padding:6px 0;border:0;}
+ #statement-display-examples .card-label {display:block;font-size:.75rem;color:var(--muted);font-weight:650;margin-block-end:3px;}
+ #statement-display-examples caption {display:block;padding:18px;}
+}

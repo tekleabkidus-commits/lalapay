@@ -1,0 +1,220 @@
+--- REQ025/NATIVE-METADATA.md
++++ REQ027/NATIVE-METADATA.md
+@@ -31,4 +31,7 @@
+ | §11 exact resource cleanup/recovery | Fixed nine-resource subset, identity-bound absence receipts, pending failures | Real resolved path/ID/owner checks, stop/remove operations, all client/broker/network/mount/trust cleanup, independent watchdog and persistent next-start reconciliation |
+ | §12 qualification | Unconditional no-material path and inert labels | Exact adopted source, qualified architecture/security/database review, authorized bounded run and all FX01–13 evidence |
+ 
+-Run `python -B candidate-fixture/test_native_metadata.py` for28 tests. Actual executions cover closed plan/launch/resource negatives, phase order/retirement, one-use and token identity, lease replacement and process metadata faults, expiry/audit uncertainty, registered cleanup ordering/partial progress, concurrency/reentry and serialization denial. All effects are inert Python observations. No private material, lease file, native process/service, cryptography, socket, container, database or actual resource deletion was created or performed. Source2.1.0/Kit1.0.1 remain active, r3 NOT_ADOPTED; G004/FX/qualified/full-fixture/E0/UI/hosted gates remain open.
++Run `python -B candidate-fixture/test_native_metadata.py` for32 tests. Actual executions cover closed plan/launch/resource negatives, phase order/retirement, one-use and token identity, lease replacement and process metadata faults, expiry/audit uncertainty, registered cleanup ordering/partial progress, concurrency/reentry and serialization denial. All effects are inert Python observations. No private material, lease file, native process/service, cryptography, socket, container, database or actual resource deletion was created or performed. Source2.1.0/Kit1.0.1 remain active, r3 NOT_ADOPTED; G004/FX/qualified/full-fixture/E0/UI/hosted gates remain open.
++
++
++REQ027 repairs S1B-NAT-025-F01/F02. Native producer audit IDs are reserved before adapter calls; retained/failed append attempts consume their identities and cannot be reused on cleanup/retry. This does not reactivate a failed real journal. ResourceIdentity now validates every nested field's exact builtin type and closed shape before equality, in both sealed-plan records and lease/process/removal observations. The prelaunch lease recheck uses the same validation. Tests cover20 foreign nested-observation cases,10 malformed plan-resource cases, four malformed launch scalars,14 retained audit boundaries across local/ci and a before-retention gap. Custom equality methods are never invoked in the rejection controls; no real resource or kernel behavior is claimed.
+--- REQ025/native_metadata.py
++++ REQ027/native_metadata.py
+@@ -42,6 +42,19 @@
+     run_id: str
+     owner_uid: int
+     path: str | None
++
++
++def _resource_shape(resource):
++    return (type(resource) is ResourceIdentity and _hex(resource.resource_id,32) and _hex(resource.run_id,32)
++            and type(resource.kind) is str and resource.kind in ('lease','native-family','network','tmpfs','trust-context')
++            and type(resource.owner_uid) is int and 1100<=resource.owner_uid<=1106
++            and (resource.path is None or type(resource.path) is str))
++
++
++def _same_resource(observed, expected):
++    # Do not dispatch custom equality on any nested scalar before validating its
++    # exact builtin type. Both observations and sealed plan records are checked.
++    return _resource_shape(observed) and _resource_shape(expected) and observed==expected
+ 
+ 
+ @dataclass(frozen=True, repr=False)
+@@ -97,10 +110,7 @@
+         ids, launch_ids, consumers, expected_resources = set(), set(), set(), []
+         base = f'{self.approved_root}/{self.run_id}'
+         for resource in self.resources:
+-            if (type(resource) is not ResourceIdentity or not _hex(resource.resource_id,32)
+-                    or type(resource.kind) is not str or resource.kind not in ('lease','native-family','network','tmpfs','trust-context')
+-                    or type(resource.run_id) is not str or resource.run_id != self.run_id or type(resource.owner_uid) is not int
+-                    or (resource.path is not None and type(resource.path) is not str)):
++            if not _resource_shape(resource) or resource.run_id != self.run_id:
+                 raise NativeMetadataFailure('RESOURCE_IDENTITY_MISMATCH')
+         for launch in self.launches:
+             if type(launch) is not NativeLaunch or type(launch.consumer) is not str or launch.consumer not in NATIVE:
+@@ -109,11 +119,14 @@
+             p = launch.profile
+             expected = ExpectedBinding(self.plane,namespace,item,self.run_id,CLASSES[(namespace,item)],self.expires_at_unix_ms,self.contract_sha256)
+             if (launch.consumer in consumers or not _hex(launch.launch_id,32) or launch.launch_id in launch_ids
+-                    or type(launch.uid) is not int or launch.uid != uid or launch.phase != phase or launch.profile_kind != kind
+-                    or type(launch.expected) is not ExpectedBinding or launch.expected != expected
+-                    or type(p) is not NativeProfile or p.consumer != launch.consumer
++                    or type(launch.uid) is not int or launch.uid != uid or type(launch.phase) is not str or launch.phase != phase
++                    or type(launch.profile_kind) is not str or launch.profile_kind != kind
++                    or type(launch.expected) is not ExpectedBinding
++                    or any(type(getattr(launch.expected,name)) is not type(getattr(expected,name)) for name in expected.__dataclass_fields__)
++                    or launch.expected != expected
++                    or type(p) is not NativeProfile or type(p.consumer) is not str or p.consumer != launch.consumer
+                     or not all(_hex(v) for v in (p.executable_sha256,p.public_arguments_sha256,p.native_policy_sha256))
+-                    or type(launch.lease) is not ResourceIdentity or type(launch.family) is not ResourceIdentity):
++                    or not _resource_shape(launch.lease) or not _resource_shape(launch.family)):
+                 raise NativeMetadataFailure('NATIVE_BINDING_MISMATCH')
+             path = f'{base}/leases/{launch.consumer.replace(".","-")}/private'
+             if (launch.lease.kind != 'lease' or launch.lease.owner_uid != uid or launch.lease.path != path
+@@ -262,8 +275,10 @@
+             event.update(launch_id=launch.launch_id,consumer=launch.consumer,uid=launch.uid,
+                          reference=launch.expected.reference,class_id=launch.expected.class_id)
+         if resource is not None: event.update(resource_id=resource.resource_id,resource_kind=resource.kind)
++        # A failed or retained-then-raising append consumes its identity, including
++        # when cleanup later resumes after an inert adapter fault.
++        self._sequence += 1
+         self._audit.append_and_sync(event)
+-        self._sequence += 1
+ 
+     def _fail(self):
+         self._revoked, self._status = True,'CLEANUP_PENDING'
+@@ -287,7 +302,7 @@
+ 
+     def _lease(self, observed, launch):
+         if (type(observed) is not LeaseObservation or type(observed.scope) is not str or observed.scope != SCOPE
+-                or type(observed.resource) is not ResourceIdentity or observed.resource != launch.lease
++                or not _same_resource(observed.resource,launch.lease)
+                 or not _positive(observed.device) or not _positive(observed.inode)
+                 or type(observed.owner_uid) is not int or observed.owner_uid != launch.uid
+                 or type(observed.file_mode) is not int or observed.file_mode != 0o400
+@@ -328,7 +343,7 @@
+             process = self._adapter.launch_metadata(launch)
+             p = self._plan
+             if (type(process) is not ProcessObservation or type(process.scope) is not str or process.scope != SCOPE
+-                    or type(process.family) is not ResourceIdentity or process.family != launch.family
++                    or not _same_resource(process.family,launch.family)
+                     or not _positive(process.pid) or process.pid == p.launcher_pid or not _positive(process.start_ticks)
+                     or type(process.uid) is not int or process.uid != launch.uid or type(process.gid) is not int or process.gid != launch.uid
+                     or type(process.parent_pid) is not int or process.parent_pid != p.launcher_pid
+@@ -352,7 +367,7 @@
+         observed = self._adapter.remove_metadata(resource, None if launch is None else self._slots[launch.consumer]['process'],
+                                                  None if launch is None else self._slots[launch.consumer]['lease'])
+         if (type(observed) is not RemovalObservation or type(observed.scope) is not str or observed.scope != SCOPE
+-                or type(observed.resource) is not ResourceIdentity or observed.resource != resource
++                or not _same_resource(observed.resource,resource)
+                 or observed.identity_verified is not True or observed.absent is not True):
+             raise NativeMetadataFailure('RESOURCE_REMOVAL_UNVERIFIED')
+         self._event('resource.remove','INERT_ABSENCE_ACKNOWLEDGED_NO_ACTUAL_REMOVAL',launch,resource)
+--- REQ025/test_native_metadata.py
++++ REQ027/test_native_metadata.py
+@@ -1,5 +1,6 @@
+ """Only inert metadata observations. No files, process launches, cryptography or private material."""
+ import copy
++import json
+ from dataclasses import replace
+ import pickle
+ import threading
+@@ -61,7 +62,10 @@
+ 
+ class NativeMetadataTests(unittest.TestCase):
+     def controller(self,**kwargs):
+-        self.p=plan(); self.audit=InertAudit(); self.adapter=InertAdapter(self.p)
++        self.p=plan()
++        if kwargs.get('plane')=='local':
++            self.p=replace(self.p,plane='local',launches=tuple(replace(x,expected=replace(x.expected,plane='local')) for x in self.p.launches))
++        self.audit=InertAudit(); self.adapter=InertAdapter(self.p)
+         self.now,self.wall,self.phase=100.0,1_000_000,'CERTIFICATE_ISSUE'
+         return NativeMetadataController(self.p,clock=lambda:self.now,wall_clock_ms=lambda:self.wall,
+                                          phase=kwargs.get('phase',lambda:self.phase),audit=kwargs.get('audit',self.audit),
+@@ -347,5 +351,95 @@
+         self.adapter.launch_metadata=lambda launch:replace(original(launch),executable_sha256=EqualToAnything())
+         with self.assertRaises(NativeMetadataFailure):c.launch(launch)
+ 
++    def test_nested_resource_equality_is_never_invoked_on_foreign_observations(self):
++        class Foreign(str):
++            calls=0
++            def __eq__(self,other):Foreign.calls+=1;return True
++            def __ne__(self,other):Foreign.calls+=1;return False
++            __hash__=str.__hash__
++        for surface in ['publish','process','remove','reobserve']:
++            for field in ['resource_id','kind','run_id','owner_uid','path']:
++                c=self.controller();launch=self.p.launches[0];Foreign.calls=0
++                def altered(resource):return replace(resource,**{field:Foreign('INERT-FOREIGN-'+field)})
++                if surface=='publish':
++                    original=self.adapter.publish_metadata
++                    self.adapter.publish_metadata=lambda launch:replace(original(launch),resource=altered(launch.lease))
++                    call=lambda:c.publish(launch)
++                elif surface in ['process','reobserve']:
++                    c.publish(launch)
++                    if surface=='process':
++                        original=self.adapter.launch_metadata
++                        self.adapter.launch_metadata=lambda launch:replace(original(launch),family=altered(launch.family))
++                    else:self.adapter.leases[launch.consumer]=replace(self.adapter.leases[launch.consumer],resource=altered(launch.lease))
++                    call=lambda:c.launch(launch)
++                else:
++                    c.revoke();original=self.adapter.remove_metadata
++                    self.adapter.remove_metadata=lambda resource,process,lease:replace(original(resource,process,lease),resource=altered(resource))
++                    call=c.cleanup
++                with self.subTest(surface=surface,field=field),self.assertRaises(NativeMetadataFailure):call()
++                self.assertEqual(0,Foreign.calls)
++                self.assertEqual('CLEANUP_PENDING',c.status)
++                if surface=='remove':self.assertEqual(set(),c._removed)
++                if surface=='reobserve':self.assertNotIn('launch',[x[0] for x in self.adapter.calls])
++
++    def test_plan_nested_resources_and_launch_scalars_are_exact_builtin_types(self):
++        class Foreign(str):
++            calls=0
++            def __eq__(self,other):Foreign.calls+=1;return True
++            def __ne__(self,other):Foreign.calls+=1;return False
++            __hash__=str.__hash__
++        p=plan()
++        for field in ['resource_id','kind','run_id','owner_uid','path']:
++            for location in ['inventory','launch']:
++                Foreign.calls=0;fake=replace(p.resources[0],**{field:Foreign('INERT-FOREIGN-'+field)})
++                bad=replace(p,resources=(fake,)+p.resources[1:]) if location=='inventory' else replace(p,launches=(replace(p.launches[0],lease=fake),)+p.launches[1:])
++                with self.assertRaises(NativeMetadataFailure):bad.validate()
++                self.assertEqual(0,Foreign.calls)
++        for launch in [replace(p.launches[0],phase=Foreign('INERT-FOREIGN')),
++                       replace(p.launches[0],profile_kind=Foreign('INERT-FOREIGN')),
++                       replace(p.launches[0],profile=replace(p.launches[0].profile,consumer=Foreign('INERT-FOREIGN'))),
++                       replace(p.launches[0],expected=replace(p.launches[0].expected,plane=Foreign('INERT-FOREIGN')))]:
++            Foreign.calls=0
++            with self.assertRaises(NativeMetadataFailure):replace(p,launches=(launch,)+p.launches[1:]).validate()
++            self.assertEqual(0,Foreign.calls)
++
++    def test_uncertain_audit_sequences_never_reuse_ids_at_fourteen_boundaries(self):
++        for plane in ['local','ci']:
++            for boundary in ['publish_pre','publish_post','launch_pre','launch_post','retire_pre','retire_post','cleanup_ack']:
++                c=self.controller(plane=plane);launch=self.p.launches[0]
++                if boundary.startswith(('launch','retire')):c.publish(launch)
++                if boundary.startswith('retire'):c.launch(launch)
++                if boundary=='cleanup_ack':c.revoke()
++                def matches(e):
++                    if boundary=='cleanup_ack':return e['operation']=='native.cleanup'
++                    op='lease.publish' if boundary.startswith('publish') else 'native.launch' if boundary.startswith('launch') else 'resource.remove'
++                    if e['operation']!=op:return False
++                    return (e['outcome'] in {'INERT_PENDING_BEFORE_ADAPTER_NO_MATERIAL','INERT_PENDING_BEFORE_ADAPTER_NO_PROCESS','INERT_REMOVAL_PENDING'}) == boundary.endswith('pre')
++                def fail(e):
++                    if matches(e):raise RuntimeError('inert retained audit uncertainty')
++                self.audit.hook=fail
++                with self.subTest(plane=plane,boundary=boundary),self.assertRaises(NativeMetadataFailure):
++                    if boundary.startswith('publish'):c.publish(launch)
++                    elif boundary.startswith('launch'):c.launch(launch)
++                    elif boundary.startswith('retire'):c.retire(launch)
++                    else:c.cleanup()
++                count=len(self.audit.events);retained=json.dumps(self.audit.events,sort_keys=True);failed_id=self.audit.events[-1]['sequence']
++                self.assertEqual(failed_id,c._sequence)
++                self.audit.hook=None;c.cleanup()
++                self.assertEqual(retained,json.dumps(self.audit.events[:count],sort_keys=True))
++                self.assertTrue(all(e['sequence']>failed_id for e in self.audit.events[count:]))
++                ids=[e['sequence'] for e in self.audit.events]
++                self.assertEqual(sorted(set(ids)),ids)
++                self.assertEqual('INERT_NATIVE_CLEANUP_ACKNOWLEDGED',c.status)
++
++    def test_before_retention_audit_failure_burns_identity_and_leaves_gap(self):
++        c=self.controller();original=self.audit.append_and_sync
++        self.audit.append_and_sync=lambda e:(_ for _ in ()).throw(RuntimeError('inert before retention'))
++        with self.assertRaises(NativeMetadataFailure):c.publish(self.p.launches[0])
++        self.assertEqual(1,c._sequence);self.assertEqual([],self.audit.events)
++        self.audit.append_and_sync=original;c.cleanup()
++        self.assertEqual(2,self.audit.events[0]['sequence'])
++        self.assertEqual(list(range(2,c._sequence+1)),[e['sequence'] for e in self.audit.events])
++
+ 
+ if __name__=='__main__':unittest.main(verbosity=2)

@@ -1,0 +1,92 @@
+--- work/transaction041/test_retained_transaction_initial.py
++++ candidate-fixture/test_retained_transaction.py
+@@ -273,5 +273,89 @@
+             with self.assertRaises(d.RetainedExecutionUnavailable):d.execute_retained_assessment(assessment)
+         self.assertTrue(all(v.startswith('UNAVAILABLE_') for v in metadata(value)['compatibility'].values()))
+ 
++    def test_all_supplied_report_maxima_and_sparse_builtin_maps_retain_every_row(self):
++        value=produced(count=64,reports=True)
++        extra=copy.deepcopy(value['observations']['caller_returns'])
++        for i,row in enumerate(extra):row['report_id']=ident(5000+i);row['stage']='OFFERED_RECEIPT_RETURN'
++        value['observations']['caller_returns']+=extra
++        bindings=json.loads(value['files']['pending.jsonl'].splitlines()[1])['file_identities']
++        for repeat in range(2):
++            for i,name in enumerate(d.FILES):
++                raw=value['files'][name];digest=hashlib.sha256(raw).hexdigest();rid=6000+repeat*6+i
++                value['observations']['file_observations'].append({'report_id':ident(rid),'file':name,'status':'PRESENT_REPORTED',
++                    'identity':bindings[name],'public_file_sha256':digest})
++                value['expectations'].append({'report_id':ident(rid+100),'file':name,'record_count':len(raw.splitlines()),
++                    'tip_sha256':hashlib.sha256(raw.splitlines(True)[-1]).hexdigest(),'public_file_sha256':digest,'independence':'INDEPENDENT_REPORTED'})
++        value['clock']={'status':'SUPPLIED','clock_epoch_id':ident(3),'monotonic_ns':200_000_000_000}
++        reference=metadata(value);self.assertEqual(set(),codes(reference))
++        self.assertEqual((256,256,128,12),tuple(len(reference['supplied_observations'][k]) for k in empty_observations()))
++        self.assertEqual(12,len(reference['supplied_expectations']))
++        def sparse(obj):
++            if type(obj) is dict:
++                new={f'deleted{i}':0 for i in range(64)}
++                for key in list(new):del new[key]
++                for key,item in reversed(list(obj.items())):new[key]=sparse(item)
++                return new
++            if type(obj) is list:return [sparse(x) for x in obj]
++            return obj
++        self.assertEqual(reference,metadata(sparse(value)))
++        for key in empty_observations():
++            bad=copy.deepcopy(value);bad['observations'][key].append(copy.deepcopy(bad['observations'][key][0]))
++            with self.assertRaises(d.RetainedInputInvalid):d.assess_retained(bad)
++        bad=copy.deepcopy(value);bad['expectations'].append(bad['expectations'][0])
++        with self.assertRaises(d.RetainedInputInvalid):d.assess_retained(bad)
++
++    def test_expectation_file_identity_and_nested_foreign_key_boundaries_preflight(self):
++        value=copy.deepcopy(self.reported);bindings=json.loads(value['files']['pending.jsonl'].splitlines()[1])['file_identities']
++        value['observations']['file_observations']=[{'report_id':ident(7000),'file':'membership.jsonl','status':'PRESENT_REPORTED',
++            'identity':bindings['membership.jsonl'],'public_file_sha256':hashlib.sha256(value['files']['membership.jsonl']).hexdigest()}]
++        value['expectations']=[{'report_id':ident(7001),'file':'membership.jsonl','record_count':2,'tip_sha256':None,
++            'public_file_sha256':None,'independence':'UNKNOWN'}]
++        hooks=[]
++        class Key(str):
++            def __hash__(self):hooks.append('hash');return 1
++            def __eq__(self,other):hooks.append('equal');return self is other
++        for path in [('expectations',0),('observations','file_observations',0),('observations','file_observations',0,'identity')]:
++            bad=copy.deepcopy(value);parent=bad
++            for key in path[:-1]:parent=parent[key]
++            old=parent[path[-1]];poison={Key('a'):None,Key('b'):None}
++            for i in range(64):poison['deleted'+str(i)]=0
++            for i in range(64):del poison['deleted'+str(i)]
++            for key,item in list(old.items())[2:]:poison[key]=item
++            parent[path[-1]]=poison;hooks.clear()
++            with self.assertRaises(d.RetainedInputInvalid):d.assess_retained(bad)
++            self.assertEqual([],hooks)
++        bad=copy.deepcopy(value);bad['observations']['file_observations'][0]['identity']['inode']+=1
++        self.assertIn('FILE_IDENTITY_REPORT_DISAGREEMENT',codes(metadata(bad)))
++
++    def test_each_original_run_field_and_all_ack_field_types_reject_or_report_disagreement(self):
++        original_fields=run()
++        for field in original_fields:
++            value=self.sample()
++            def change(p):
++                old=p['original_run'][field]
++                p['original_run'][field]=old+1 if type(old) is int else 'local' if field=='plane' else 'f'*len(old)
++            change_line(value,'journal.jsonl',0,change);meta=metadata(value)
++            self.assertTrue({'INVALID_CLOSED_CANONICAL_RECORD','ORIGINAL_BINDING_CONFLICT'} & codes(meta))
++        hooks=[]
++        class Foreign:
++            def __eq__(self,other):hooks.append('eq');raise AssertionError('FOREIGN_COMPARISON')
++        for field in self.reported['observations']['producer_acknowledgments'][0]['ack']:
++            value=copy.deepcopy(self.reported);value['observations']['producer_acknowledgments'][0]['ack'][field]=Foreign()
++            with self.assertRaises(d.RetainedInputInvalid):d.assess_retained(value)
++            self.assertEqual([],hooks)
++
++    def test_all_resource_families_and_supplied_bytes_do_not_create_registry_or_catalog_ids(self):
++        kernel=Kernel()
++        with kernel.install():
++            owner=t.TransactionCoordinator(ident(1),run(),storage=kernel.storage(),clock=Clock())
++            for i,family in enumerate(t.FAMILIES,1):
++                value=intent(i);value['family']=family;receipt=owner.register_intent(value);owner.confirm_receipt(confirmation(receipt))
++            supplied=payload(kernel.bytes());owner.close()
++        meta=self.assert_pending(supplied)
++        self.assertEqual(set(t.FAMILIES),{r['value']['payload']['family'] for r in file_result(meta,'membership.jsonl')['records']})
++        self.assertNotIn('registry_id',json.dumps(meta));self.assertNotIn('journal_id',json.dumps(meta));self.assertNotIn('catalog_id',json.dumps(meta))
++        self.assertTrue(all(v.startswith('UNAVAILABLE_') for v in meta['compatibility'].values()))
++
+ 
+ if __name__=='__main__':unittest.main(verbosity=2)

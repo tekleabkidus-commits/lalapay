@@ -1,0 +1,203 @@
+{
+  "scope_id": "E2",
+  "source_release": "2.1.0",
+  "playbook_version": "1.0.1",
+  "required_context": [
+    "../../SESSION-CONTRACT.md",
+    "../../REVIEW-AND-FIX-WORKFLOW.md",
+    "../../LIVE-RECORDS-GUIDE.md",
+    "../../CONTINUITY-REGISTER.md",
+    "../../FINDINGS-REGISTER.md",
+    "../../SUGGESTIONS-AND-DECISIONS.md",
+    "SESSION-HANDOFF.md",
+    "../../playbook/engineering/E02/README.md",
+    "../../playbook/engineering/E02/PROMPT.md",
+    "../../playbook/governance/SCOPE-AND-AUTHORITY.md",
+    "../../playbook/governance/SOURCE-GAPS-AND-DECISIONS.md",
+    "../../playbook/governance/DELIVERY-CONTRACT.md",
+    "../../playbook/governance/FINANCIAL-CONTRACT.md",
+    "../../playbook/governance/UI-CONTRACT.md",
+    "../../playbook/governance/CONTRACT-REGISTER.md",
+    "../../playbook/governance/EVIDENCE-AND-TESTING.md",
+    "../E01/SESSION-HANDOFF.md"
+  ],
+  "sources": [
+    {
+      "doc_id": "00-README",
+      "path": "../../playbook/reference/baseline-2.1.0/docs-engineering/00-README-DOCUMENTATION-INDEX.md",
+      "sha256": "bf5702bedc80050efea8d5389b91cc3f76fa4bda9b0650ec0b5d974281d6d364"
+    },
+    {
+      "doc_id": "spec/ERRATA-V4.4",
+      "path": "../../playbook/reference/baseline-2.1.0/docs-engineering/spec/ERRATA-V4.4.md",
+      "sha256": "91c22d6165415c17a5fae8c2a7af5b5536b0fb8fa19c7093e6b71a9186dbd078"
+    },
+    {
+      "doc_id": "spec/agent_payment_platform_authoritative_v4_4_Final",
+      "path": "../../playbook/reference/baseline-2.1.0/docs-engineering/spec/agent_payment_platform_authoritative_v4_4_Final.md",
+      "sha256": "8e0fb04cf37f82dd162fec7af227d3d42d266353ed4eca4024839c40e36f9a54"
+    },
+    {
+      "doc_id": "backend/08",
+      "path": "../../playbook/reference/baseline-2.1.0/docs-engineering/backend/08-AUTHENTICATION-AUTHORIZATION.md",
+      "sha256": "e9c6989c0fdf3e0860608dad065cf9167a24665797c5bf2e4511bb3ce12f0b70"
+    },
+    {
+      "doc_id": "security/03",
+      "path": "../../playbook/reference/baseline-2.1.0/docs-engineering/security/03-IAM-RBAC-SECURITY.md",
+      "sha256": "7d5ee238b500964945ea5479f544eb1628cfb931b2b66371f772dabe318ad6c4"
+    },
+    {
+      "doc_id": "security/13",
+      "path": "../../playbook/reference/baseline-2.1.0/docs-engineering/security/13-DEFAULT-ROLE-TEMPLATES.md",
+      "sha256": "675743724578d8753b150a38a0a3cc4e61c01b74b21a985d0667f631e9454cc3"
+    },
+    {
+      "doc_id": "database/07",
+      "path": "../../playbook/reference/baseline-2.1.0/docs-engineering/database/07-AUTHORIZATION-SCHEMA.md",
+      "sha256": "337d42798b02e21647a930fb083407a8a774614e2ef2d9233e6b0b5ca52cf709"
+    },
+    {
+      "doc_id": "database/02",
+      "path": "../../playbook/reference/baseline-2.1.0/docs-engineering/database/02-FULL-DATABASE-SCHEMA.md",
+      "sha256": "b97fedfad41385770098b8e80602b547bd4644b3872c133503ff1a1a07a6f35d"
+    },
+    {
+      "doc_id": "qa/09",
+      "path": "../../playbook/reference/baseline-2.1.0/docs-engineering/qa/09-SECURITY-TESTS.md",
+      "sha256": "3d778ae1d5058a335ffff77a0c01c074e5985ebd17a2539ece18a44457624191"
+    },
+    {
+      "doc_id": "frontend/09",
+      "path": "../../playbook/reference/baseline-2.1.0/docs-engineering/frontend/09-FRONTEND-SECURITY.md",
+      "sha256": "75f4abbcb115671d28ec82a451b674419dd82a8987d3555857c08b0991450414"
+    },
+    {
+      "doc_id": "backend/09",
+      "path": "../../playbook/reference/baseline-2.1.0/docs-engineering/backend/09-FILE-STORAGE.md",
+      "sha256": "5e3155ac61c54b218cf76bae83db65d1b73597ed55ec949c6996d43cfd31c1af"
+    },
+    {
+      "doc_id": "security/08",
+      "path": "../../playbook/reference/baseline-2.1.0/docs-engineering/security/08-FILE-AND-PII-SECURITY.md",
+      "sha256": "f6f00eba9cbf94c610049763b2bba95bd9905268bc9bc63667fefd22e9a11f95"
+    },
+    {
+      "doc_id": "infrastructure/07",
+      "path": "../../playbook/reference/baseline-2.1.0/docs-engineering/infrastructure/07-OBJECT-STORAGE.md",
+      "sha256": "d4425fca1f5cf46edc828c30ce5758ea35bbac13064f245747f691f01bd29da9"
+    },
+    {
+      "doc_id": "implementation/01",
+      "path": "../../playbook/reference/baseline-2.1.0/docs-engineering/implementation/01-IMPLEMENTATION-ROADMAP.md",
+      "sha256": "cce927a3886121f00d99c6c9629119ca9d3cb86f2e6abbbd4237009cbcaef6d3"
+    },
+    {
+      "doc_id": "api/05",
+      "path": "../../playbook/reference/baseline-2.1.0/docs-engineering/api/05-BACKOFFICE-API.md",
+      "sha256": "d98c8b1a5abd838e28de1637f0c2164e4ab54d618104fca069489d729a511196"
+    },
+    {
+      "doc_id": "backend/04",
+      "path": "../../playbook/reference/baseline-2.1.0/docs-engineering/backend/04-FINANCIAL-TRANSACTION-PATTERNS.md",
+      "sha256": "4bae4a8805bbeec312345726326aff4b311871eee84b729003ed5c04b79becdb"
+    },
+    {
+      "doc_id": "database/05",
+      "path": "../../playbook/reference/baseline-2.1.0/docs-engineering/database/05-WITHDRAWAL-SCHEMA.md",
+      "sha256": "85da89bcc248906661bef637262ff03f3878b1822f372694f583bb1f9ddf175d"
+    },
+    {
+      "doc_id": "backend/07",
+      "path": "../../playbook/reference/baseline-2.1.0/docs-engineering/backend/07-TENANT-CONTEXT.md",
+      "sha256": "2e27f5ad492ed4c31af19cb01f7ce883f067dbe81cc8f9844cb13cc6443919b3"
+    },
+    {
+      "doc_id": "security/01",
+      "path": "../../playbook/reference/baseline-2.1.0/docs-engineering/security/01-SECURITY-ARCHITECTURE.md",
+      "sha256": "a5b6cce198a425e9aec1d8eb776309df1e7dc82cda45a23a0ac4de3cd1e4b786"
+    },
+    {
+      "doc_id": "security/09",
+      "path": "../../playbook/reference/baseline-2.1.0/docs-engineering/security/09-SECRETS-KEY-MANAGEMENT.md",
+      "sha256": "cfdc47ffca1d828732283db5a1c4c5b01ca9467d606d3dea537ac62c8d934f33"
+    },
+    {
+      "doc_id": "backend/03",
+      "path": "../../playbook/reference/baseline-2.1.0/docs-engineering/backend/03-DOMAIN-SERVICES-AND-COMMANDS.md",
+      "sha256": "d6dcff1334628f9a86d44073a7f60a39d147d3144debe6fa835280373c9ef628"
+    },
+    {
+      "doc_id": "domains/01",
+      "path": "../../playbook/reference/baseline-2.1.0/docs-engineering/domains/01-TENANCY.md",
+      "sha256": "4b71e3ae736f1e4bb3d811928182fc3f334be49bccd6f17267bc9697a8500a22"
+    },
+    {
+      "doc_id": "api/09",
+      "path": "../../playbook/reference/baseline-2.1.0/docs-engineering/api/09-ERROR-CATALOG.md",
+      "sha256": "a42c1ce2b9e943f4794ec365a60476b689711afa9aa5fa0aae33ed67c5380557"
+    },
+    {
+      "doc_id": "frontend/08",
+      "path": "../../playbook/reference/baseline-2.1.0/docs-engineering/frontend/08-FRONTEND-STATE-MANAGEMENT.md",
+      "sha256": "bd7b9d3ff37c8d349ca039c741aff17b532d92c564a57b3ad40c558e5d80f11a"
+    },
+    {
+      "doc_id": "api/08",
+      "path": "../../playbook/reference/baseline-2.1.0/docs-engineering/api/08-IDEMPOTENCY-STANDARD.md",
+      "sha256": "b5e4644a16ed65599ee4d43b414cd7ff08b7c7658ea16230424bed58077321c6"
+    },
+    {
+      "doc_id": "implementation/03",
+      "path": "../../playbook/reference/baseline-2.1.0/docs-engineering/implementation/03-DEVELOPMENT-STANDARDS.md",
+      "sha256": "84c7f03dede5a61cc29b6e6d1f60bb7a09093fb63c4074924dfd302b2a890d83"
+    },
+    {
+      "doc_id": "domains/21",
+      "path": "../../playbook/reference/baseline-2.1.0/docs-engineering/domains/21-AUDIT.md",
+      "sha256": "d49556eb04e0ca98407f89dae98683eae3335928f1900c3e19bc662830371ddc"
+    },
+    {
+      "doc_id": "qa/07",
+      "path": "../../playbook/reference/baseline-2.1.0/docs-engineering/qa/07-TENANT-ISOLATION-TESTS.md",
+      "sha256": "053e06fb2577a5893028151755eab36cd28efe354857543ea6461ec7ea43e141"
+    },
+    {
+      "doc_id": "frontend/01",
+      "path": "../../playbook/reference/baseline-2.1.0/docs-engineering/frontend/01-FRONTEND-ARCHITECTURE.md",
+      "sha256": "dc1fcec44f9d36a6fd2d7b7fb1b8625e9aa0d82af2203996edac001fef1b0489"
+    },
+    {
+      "doc_id": "infrastructure/02",
+      "path": "../../playbook/reference/baseline-2.1.0/docs-engineering/infrastructure/02-ENVIRONMENTS.md",
+      "sha256": "913588a9613623aba2dec17272c7d011d94546aae8b156c42c6bfea2224f6cde"
+    },
+    {
+      "doc_id": "backend/05",
+      "path": "../../playbook/reference/baseline-2.1.0/docs-engineering/backend/05-QUEUE-JOBS-AND-OUTBOX.md",
+      "sha256": "938045fd7ed87c7ff17d6d6b5745cc92055fcf28e03ee594f3039e09a7d699aa"
+    },
+    {
+      "doc_id": "domains/29",
+      "path": "../../playbook/reference/baseline-2.1.0/docs-engineering/domains/29-AGENT-FUNDING-REQUESTS.md",
+      "sha256": "b78f75a31a71fbf6ba5dfb73b06b1d7ac10fb0ed4efcb05aed9cd9ac5ca03674"
+    },
+    {
+      "doc_id": "domains/30",
+      "path": "../../playbook/reference/baseline-2.1.0/docs-engineering/domains/30-AGENT-DEBT-WRITE-OFF.md",
+      "sha256": "9eed765cc5c21bb1e0770cf4bec8b4b734d04d5bbb65d9b00a7b03218651dbf9"
+    },
+    {
+      "doc_id": "domains/20",
+      "path": "../../playbook/reference/baseline-2.1.0/docs-engineering/domains/20-REPORTING.md",
+      "sha256": "33f1edf368e45d4eb8efe7458b2cd53f781674816026315f2cc7adedd9b25c2c"
+    },
+    {
+      "doc_id": "qa/12",
+      "path": "../../playbook/reference/baseline-2.1.0/docs-engineering/qa/12-CHAOS-FAILURE-TESTS.md",
+      "sha256": "aeb5ecad8c45311d6a420b23beb2ab61e13c950b473c24dfd1b0b6096df44fb4"
+    }
+  ],
+  "runtime_evidence_supplied": false,
+  "demo_inputs_used": false
+}

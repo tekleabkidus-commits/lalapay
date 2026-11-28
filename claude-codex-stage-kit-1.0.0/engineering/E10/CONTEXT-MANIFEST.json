@@ -1,0 +1,168 @@
+{
+  "scope_id": "E10",
+  "source_release": "2.1.0",
+  "playbook_version": "1.0.0",
+  "required_context": [
+    "../../SESSION-CONTRACT.md",
+    "../../REVIEW-AND-FIX-WORKFLOW.md",
+    "../../LIVE-RECORDS-GUIDE.md",
+    "../../CONTINUITY-REGISTER.md",
+    "../../FINDINGS-REGISTER.md",
+    "../../SUGGESTIONS-AND-DECISIONS.md",
+    "SESSION-HANDOFF.md",
+    "../../playbook/engineering/E10/README.md",
+    "../../playbook/engineering/E10/PROMPT.md",
+    "../../playbook/governance/SCOPE-AND-AUTHORITY.md",
+    "../../playbook/governance/SOURCE-GAPS-AND-DECISIONS.md",
+    "../../playbook/governance/DELIVERY-CONTRACT.md",
+    "../../playbook/governance/FINANCIAL-CONTRACT.md",
+    "../../playbook/governance/UI-CONTRACT.md",
+    "../../playbook/governance/CONTRACT-REGISTER.md",
+    "../../playbook/governance/EVIDENCE-AND-TESTING.md",
+    "../E07/SESSION-HANDOFF.md"
+  ],
+  "sources": [
+    {
+      "doc_id": "00-README",
+      "path": "../../playbook/reference/baseline-2.1.0/docs-engineering/00-README-DOCUMENTATION-INDEX.md",
+      "sha256": "bf5702bedc80050efea8d5389b91cc3f76fa4bda9b0650ec0b5d974281d6d364"
+    },
+    {
+      "doc_id": "spec/ERRATA-V4.4",
+      "path": "../../playbook/reference/baseline-2.1.0/docs-engineering/spec/ERRATA-V4.4.md",
+      "sha256": "91c22d6165415c17a5fae8c2a7af5b5536b0fb8fa19c7093e6b71a9186dbd078"
+    },
+    {
+      "doc_id": "spec/agent_payment_platform_authoritative_v4_4_Final",
+      "path": "../../playbook/reference/baseline-2.1.0/docs-engineering/spec/agent_payment_platform_authoritative_v4_4_Final.md",
+      "sha256": "8e0fb04cf37f82dd162fec7af227d3d42d266353ed4eca4024839c40e36f9a54"
+    },
+    {
+      "doc_id": "domains/12",
+      "path": "../../playbook/reference/baseline-2.1.0/docs-engineering/domains/12-ROUTING.md",
+      "sha256": "3cd3eab10f8048e179f3cfd92f08fa330a169a62bab312229ef1540f1f66002b"
+    },
+    {
+      "doc_id": "domains/13",
+      "path": "../../playbook/reference/baseline-2.1.0/docs-engineering/domains/13-PRESENCE.md",
+      "sha256": "e67b43390e5600d52ce21fed81c49334177601e45f9a84c3d22a1c3528f3a89c"
+    },
+    {
+      "doc_id": "domains/24",
+      "path": "../../playbook/reference/baseline-2.1.0/docs-engineering/domains/24-LIMITS-CAPS-AND-TIME-WINDOWS.md",
+      "sha256": "32aeba72c8e4d7cd68e6279c5ec302dab71586a02d7ecc97e6f99e7ef8396a24"
+    },
+    {
+      "doc_id": "backend/04",
+      "path": "../../playbook/reference/baseline-2.1.0/docs-engineering/backend/04-FINANCIAL-TRANSACTION-PATTERNS.md",
+      "sha256": "4bae4a8805bbeec312345726326aff4b311871eee84b729003ed5c04b79becdb"
+    },
+    {
+      "doc_id": "infrastructure/05",
+      "path": "../../playbook/reference/baseline-2.1.0/docs-engineering/infrastructure/05-REDIS-INFRASTRUCTURE.md",
+      "sha256": "d75185f7a95b57d9a1294cc2b382154d5ebf097409cf1242bf6c8f45a83fcee6"
+    },
+    {
+      "doc_id": "api/04",
+      "path": "../../playbook/reference/baseline-2.1.0/docs-engineering/api/04-AGENT-PORTAL-API.md",
+      "sha256": "e14916b09461de8d0ae703ca269937ef72e8a5142af292dd280a09e919cdeefa"
+    },
+    {
+      "doc_id": "api/05",
+      "path": "../../playbook/reference/baseline-2.1.0/docs-engineering/api/05-BACKOFFICE-API.md",
+      "sha256": "d98c8b1a5abd838e28de1637f0c2164e4ab54d618104fca069489d729a511196"
+    },
+    {
+      "doc_id": "qa/06",
+      "path": "../../playbook/reference/baseline-2.1.0/docs-engineering/qa/06-CONCURRENCY-RACE-TESTS.md",
+      "sha256": "af1586b30fea6ddf1de203d56c6ae4e78acc20df63836f4909d9556f4ba760e6"
+    },
+    {
+      "doc_id": "qa/11",
+      "path": "../../playbook/reference/baseline-2.1.0/docs-engineering/qa/11-LOAD-PERFORMANCE-TESTS.md",
+      "sha256": "26967b7d168351e27a9b88fc72f0bd9847562f1f54d73986b39a404e8bff87c6"
+    },
+    {
+      "doc_id": "backend/07",
+      "path": "../../playbook/reference/baseline-2.1.0/docs-engineering/backend/07-TENANT-CONTEXT.md",
+      "sha256": "2e27f5ad492ed4c31af19cb01f7ce883f067dbe81cc8f9844cb13cc6443919b3"
+    },
+    {
+      "doc_id": "frontend/06",
+      "path": "../../playbook/reference/baseline-2.1.0/docs-engineering/frontend/06-REALTIME-UI-AND-NOTIFICATIONS.md",
+      "sha256": "9b7cabf4cc6c96f2ac1bbbae3f9aa927646b705e9249b51b6a171b865aacde8c"
+    },
+    {
+      "doc_id": "frontend/07",
+      "path": "../../playbook/reference/baseline-2.1.0/docs-engineering/frontend/07-PWA-MOBILE-BEHAVIOR.md",
+      "sha256": "2c4457ff0ba5ccdbdc1f6cdc642832118569ba0f57ea2035b60b357e81e5f4a6"
+    },
+    {
+      "doc_id": "backend/05",
+      "path": "../../playbook/reference/baseline-2.1.0/docs-engineering/backend/05-QUEUE-JOBS-AND-OUTBOX.md",
+      "sha256": "938045fd7ed87c7ff17d6d6b5745cc92055fcf28e03ee594f3039e09a7d699aa"
+    },
+    {
+      "doc_id": "operations/07",
+      "path": "../../playbook/reference/baseline-2.1.0/docs-engineering/operations/07-REDIS-OUTAGE-RUNBOOK.md",
+      "sha256": "bd7a905d31f732c5d1f51e9c8e5b8739bca9313f16cd9f925b99fc6af5f11936"
+    },
+    {
+      "doc_id": "domains/02",
+      "path": "../../playbook/reference/baseline-2.1.0/docs-engineering/domains/02-AGENTS.md",
+      "sha256": "06ca7c76abeb69ee840f87dd0c6e64b4e082067e925f856baa3e9a785cab62f1"
+    },
+    {
+      "doc_id": "domains/04",
+      "path": "../../playbook/reference/baseline-2.1.0/docs-engineering/domains/04-AGENT-PAYMENT-ACCOUNTS.md",
+      "sha256": "d1e565192360fac314db486157e7ce0508086331f9a0575c98fbe705cb891b2c"
+    },
+    {
+      "doc_id": "domains/14",
+      "path": "../../playbook/reference/baseline-2.1.0/docs-engineering/domains/14-RANKING.md",
+      "sha256": "d3b43581a999d92c7ffc4eef7d8763fbf35d59fe68c673d920ed46f697662ee6"
+    },
+    {
+      "doc_id": "security/13",
+      "path": "../../playbook/reference/baseline-2.1.0/docs-engineering/security/13-DEFAULT-ROLE-TEMPLATES.md",
+      "sha256": "675743724578d8753b150a38a0a3cc4e61c01b74b21a985d0667f631e9454cc3"
+    },
+    {
+      "doc_id": "domains/10",
+      "path": "../../playbook/reference/baseline-2.1.0/docs-engineering/domains/10-WITHDRAWALS.md",
+      "sha256": "9810969bb4e8576eb2e906f3c25ec9ec6a02f657dc4fd614dc16a0daf7f05536"
+    },
+    {
+      "doc_id": "domains/07",
+      "path": "../../playbook/reference/baseline-2.1.0/docs-engineering/domains/07-DEPOSITS.md",
+      "sha256": "b04cd303d5bc3328e91d92c85b6c8056f840cb3e685f9473d88a400b9361ab4d"
+    },
+    {
+      "doc_id": "backend/06",
+      "path": "../../playbook/reference/baseline-2.1.0/docs-engineering/backend/06-SCHEDULERS-AND-BACKGROUND-PROCESSES.md",
+      "sha256": "78e2ef9098da174080eae36d47a91a517c7f71f3b817f7882b155a8f0e5ba338"
+    },
+    {
+      "doc_id": "qa/12",
+      "path": "../../playbook/reference/baseline-2.1.0/docs-engineering/qa/12-CHAOS-FAILURE-TESTS.md",
+      "sha256": "aeb5ecad8c45311d6a420b23beb2ab61e13c950b473c24dfd1b0b6096df44fb4"
+    },
+    {
+      "doc_id": "infrastructure/12",
+      "path": "../../playbook/reference/baseline-2.1.0/docs-engineering/infrastructure/12-SCALE-TARGETS.md",
+      "sha256": "92e154cd836a382ab34551dbfdce1c2c98b29db3928aba66dfe80977fa6d9f39"
+    },
+    {
+      "doc_id": "operations/02",
+      "path": "../../playbook/reference/baseline-2.1.0/docs-engineering/operations/02-HEALTH-CENTER.md",
+      "sha256": "b449489de76549b990838ad6ff8ceb5350cb1436939268e1c088c040299e8717"
+    },
+    {
+      "doc_id": "implementation/05",
+      "path": "../../playbook/reference/baseline-2.1.0/docs-engineering/implementation/05-DEFINITION-OF-DONE.md",
+      "sha256": "3038ed40c68b090144c7a799402a6932e50f03c1d1bc45832fff5222008ab2be"
+    }
+  ],
+  "runtime_evidence_supplied": false,
+  "demo_inputs_used": false
+}

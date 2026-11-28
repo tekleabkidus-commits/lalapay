@@ -1,0 +1,298 @@
+--- REQ014/frontend/apps/agent-portal/src/App.tsx
++++ REQ015/frontend/apps/agent-portal/src/App.tsx
+@@ -9,10 +9,13 @@
+ import {foundationCopy} from './foundation-copy';
+ import {collectionCopy} from './collection-copy';
+ import {FoundationInputs} from './FoundationInputs';
++import {DepositExamples} from './DepositExamples';
++import {depositCopy} from './deposit-copy';
++import type {DepositReviewFixture} from './deposit-fixtures';
+ import {CollectionExample} from './CollectionExample';
+ 
+ 
+-export function App({copyPack={},interactionCopyPack={},problemCopy={},stateCopy={},foundationCopyPack,collectionCopyPack}:{copyPack?:Partial<Record<keyof typeof appCopy,string>>;interactionCopyPack?:Partial<Record<keyof typeof interactionCopy,string>>;problemCopy?:ProblemCopyPack;stateCopy?:StateCopyPack;foundationCopyPack?:Partial<Record<keyof typeof foundationCopy,string>>;collectionCopyPack?:Partial<Record<keyof typeof collectionCopy,string>>}){const t=createTranslator(appCopy,copyPack);
++export function App({copyPack={},interactionCopyPack={},problemCopy={},stateCopy={},foundationCopyPack,collectionCopyPack,depositCopyPack,depositFixture}:{copyPack?:Partial<Record<keyof typeof appCopy,string>>;interactionCopyPack?:Partial<Record<keyof typeof interactionCopy,string>>;problemCopy?:ProblemCopyPack;stateCopy?:StateCopyPack;foundationCopyPack?:Partial<Record<keyof typeof foundationCopy,string>>;collectionCopyPack?:Partial<Record<keyof typeof collectionCopy,string>>;depositCopyPack?:Partial<Record<keyof typeof depositCopy,string>>;depositFixture?:DepositReviewFixture}){const t=createTranslator(appCopy,copyPack);
+  const [dialog,setDialog]=useState(false),[drawer,setDrawer]=useState(false),[notice,setNotice]=useState<'updated'|'confirmationInteractionReviewedNoPaymentWasSubmitted'|null>(null),[state,setState]=useState('ready'),[amount,setAmount]=useState('1000.00'),[error,setError]=useState(false),[revision,setRevision]=useState('1');
+  const stateLabels={ready:t('stateReady'),loading:t('stateLoading'),empty:t('stateEmpty'),stale:t('stateStale'),notfound:t('stateNotfound'),denied:t('stateDenied')};
+  const recordRows=[{key:'fixture-1',cells:[<strong>DP-FIXTURE-01</strong>,formatMoney('1000.00','ETB'),<StatusBadge label={t('paymentSubmitted')} tone="warning"/>,<Button onClick={()=>setDialog(true)}>{t('reviewExactAmount')}</Button>]}];
+@@ -30,5 +33,5 @@
+     <Button disabled>{t('financialActionUnavailable')}</Button></div></section>
+   <DangerousDialog reviewedContextId={JSON.stringify(['fixture-deposit-01-preview-1',t('confirmOnlyAfterVerifyingThatThisExact'),t('playerMethod',{player:'•••• 4321',method:t('bankTransfer')}),t('iVerifiedThisExactAmountArrivedIn')])} open={dialog} title={t('confirmTheExactAmount')} consequence={t('confirmOnlyAfterVerifyingThatThisExact')} context={<><p><strong>{formatMoney('1000.00','ETB')}</strong></p><p>{t('playerMethod',{player:'•••• 4321',method:t('bankTransfer')})}</p></>} affirmation={t('iVerifiedThisExactAmountArrivedIn')} auditNotice={t('aLiveConfirmationMustBeAuthorizedAnd')} cancelLabel={t('cancel')} confirmLabel={t('reviewConfirmation')} onClose={()=>setDialog(false)} onConfirm={()=>{setDialog(false);setNotice('confirmationInteractionReviewedNoPaymentWasSubmitted');}}/>
+   <Drawer open={drawer} title={t('notifications')} description={t('contractOnlyNotificationCenterNoRealtimeConnection')} onClose={()=>setDrawer(false)}><Notice title={t('noNewNotifications')}>{t('newAssignmentsAndUpdatesAppearHere')}</Notice></Drawer>
+- <InteractionGallery copyPack={interactionCopyPack} problemCopy={problemCopy} stateCopy={stateCopy}/><FoundationInputs copyPack={foundationCopyPack}/><CollectionExample copyPack={collectionCopyPack}/></AppFrame>;
++ <InteractionGallery copyPack={interactionCopyPack} problemCopy={problemCopy} stateCopy={stateCopy}/><FoundationInputs copyPack={foundationCopyPack}/><CollectionExample copyPack={collectionCopyPack}/><DepositExamples copyPack={depositCopyPack} fixture={depositFixture} problemCopy={problemCopy}/></AppFrame>;
+ }
+
+--- REQ014/frontend/apps/agent-portal/src/deposit-copy.ts
++++ REQ015/frontend/apps/agent-portal/src/deposit-copy.ts
+@@ -0,0 +1,29 @@
++/** English local-gallery copy. No approved tenant language or financial policy. */
++export const depositCopy={
++ heading:'Deposit dialog states',intro:'Supplied local examples show deposit consequences and recovery states. Review controls send no request and move no money.',
++ scenario:'Supplied example',downward:'Downward confirmation',upward:'Upward confirmation',insufficient:'Insufficient available float',cap:'Rejected increase',awaiting:'Awaiting payment',expired:'Expired detail',
++ reference:'Deposit reference',requested:'Requested amount',player:'Masked player',method:'Payment method',bankTransfer:'Bank transfer',
++ submitted:'Payment submitted',awaitingState:'Awaiting payment',expiredState:'Expired',pnfState:'Payment not found',
++ snapshot:'Payment belongs to the account shown at assignment.',
++ exactAction:'Review exact confirmation',customAction:'Review different amount',pnfAction:'Review payment not found',
++ exactTitle:'Confirm exact amount',customTitle:'Confirm different amount',pnfTitle:'Payment not found',
++ exactConsequence:'Confirm only after verifying that the requested {amount} arrived in your account.',
++ downwardConsequence:'Credits {confirmed}; releases {delta} back to Available.',
++ upwardConsequence:'Credits {confirmed}; holds an additional {delta} from Available, currently {available}.',
++ pnfConsequence:'The player will be notified; the payment reference stays recorded.',
++ pendingConsequence:'Current supplied consequences are unavailable for this edited amount. Review a matching projection before confirming.',
++ amount:'Amount received',amountHint:'Enter the exact received amount as decimal text. This example uses supplied consequences and performs no money calculation.',
++ invalidAmount:'Enter a positive decimal amount.',invalidTitle:'Check the received amount',note:'Optional note',noteHint:'Add context for the payment-not-found review.',
++ verifiedExact:'I verified this exact amount arrived in my account.',verifiedCustom:'I verified this received amount arrived in my account.',verifiedPnf:'I verified that no matching payment arrived.',
++ audit:'This local review sends no command or audit event. A live action requires current authorization and an audit record.',cancel:'Cancel',confirm:'Complete local deposit review',
++ result:'The {reference} interaction was reviewed locally. No deposit confirmation or financial action was submitted.',resultLabel:'Deposit review result',
++ available:'Supplied Available',limit:'Supplied limit',bound:'Supplied bound',resets:'Resets at {time}',
++ cashFacts:'Use exact, different-amount or payment-not-found actions only when they match verified cash facts.',
++ rejectedReserve:'The original reserved amount remains unchanged in this rejected example.',
++ support:'If the higher amount was received, contact support with evidence. Do not confirm a false smaller amount, claim no payment, or split the same receipt to evade the cap.',
++ staleTitle:'Current information required',staleBody:'Last received details remain visible. Financial review is unavailable until current information is supplied.',
++ awaitingBody:'Only an awaiting-payment deposit can expire. Confirmation actions are unavailable.',
++ terminalBody:'This deposit is read-only. A terminal routed deposit is never reopened by a late payment.',
++ lateGate:'Any late-payment manual deposit requires separately verified receipt, eligibility and reference-policy approval.',
++ supportDetails:'Support details',localFixture:'Local contract example'
++} as const;
+
+--- REQ014/frontend/apps/agent-portal/src/deposit-fixtures.ts
++++ REQ015/frontend/apps/agent-portal/src/deposit-fixtures.ts
+@@ -0,0 +1,24 @@
++/** Provisional local view fixtures, not generated API DTOs or approved policy. */
++export type DepositReviewFixture=Readonly<{
++ id:string;reference:string;version:string;status:'PAYMENT_SUBMITTED'|'AWAITING_PAYMENT'|'EXPIRED'|'PAYMENT_NOT_FOUND';fresh:boolean;
++ requested:string;confirmed:string;delta:string;available:string;direction:'DOWNWARD'|'UPWARD';currency:string;maskedPlayer:string;timeZone:string;
++ problem?:Readonly<{code:'INSUFFICIENT_AVAILABLE_FLOAT'|'CAP_EXCEEDED';limitKey?:string;bound?:string;windowEndsAt?:string}>;
++}>;
++const base={version:'1',status:'PAYMENT_SUBMITTED',fresh:true,requested:'1000.00',currency:'ETB',maskedPlayer:'•••• 4321',timeZone:'Africa/Addis_Ababa'} as const;
++const down={confirmed:'800.00',delta:'200.00',available:'5000.00',direction:'DOWNWARD'} as const;
++const up={confirmed:'1200.00',delta:'200.00',available:'5000.00',direction:'UPWARD'} as const;
++export const depositFixtures=Object.freeze({
++ downward:Object.freeze({...base,...down,id:'downward',reference:'DP-LOCAL-DOWN'}),
++ upward:Object.freeze({...base,...up,id:'upward',reference:'DP-LOCAL-UP'}),
++ insufficient:Object.freeze({...base,...up,id:'insufficient',reference:'DP-LOCAL-FLOAT',available:'100.00',problem:Object.freeze({code:'INSUFFICIENT_AVAILABLE_FLOAT'} as const)}),
++ cap:Object.freeze({...base,...up,id:'cap',reference:'DP-LOCAL-CAP',problem:Object.freeze({code:'CAP_EXCEEDED',limitKey:'fixture_confirmation_maximum',bound:'1100.00',windowEndsAt:'2026-09-09T21:00:00Z'} as const)}),
++ awaiting:Object.freeze({...base,...down,id:'awaiting',reference:'DP-LOCAL-AWAITING',status:'AWAITING_PAYMENT'} as const),
++ expired:Object.freeze({...base,...down,id:'expired',reference:'DP-LOCAL-EXPIRED',status:'EXPIRED'} as const)
++} satisfies Record<string,DepositReviewFixture>);
++
++/** Only the four declared local states are covered; server CAS/authority remains an integration gate. */
++export type DepositReviewKind='exact'|'custom'|'pnf';
++export const depositReviewActions:Readonly<Record<DepositReviewFixture['status'],readonly DepositReviewKind[]>>=Object.freeze({
++ PAYMENT_SUBMITTED:Object.freeze(['exact','custom','pnf'] as const),
++ AWAITING_PAYMENT:Object.freeze([]),EXPIRED:Object.freeze([]),PAYMENT_NOT_FOUND:Object.freeze([])
++});
+
+--- REQ014/frontend/apps/agent-portal/src/DepositExamples.tsx
++++ REQ015/frontend/apps/agent-portal/src/DepositExamples.tsx
+@@ -0,0 +1,36 @@
++import {useEffect,useId,useRef,useState} from 'react';
++import {Button,ChoiceField,DangerousDialog,AmountField,Field,ErrorSummary,Notice,StatusBadge} from '@lalapay/design-system';
++import {mapProblem,type ProblemCopyPack} from '@lalapay/api-client';
++import {createTranslator,formatMoney,formatTimestamp} from '@lalapay/shared-utils';
++import {depositCopy} from './deposit-copy';
++import {depositFixtures,depositReviewActions,type DepositReviewFixture,type DepositReviewKind as Kind} from './deposit-fixtures';
++export function DepositExamples({copyPack,fixture,problemCopy}:{copyPack?:Partial<Record<keyof typeof depositCopy,string>>;fixture?:DepositReviewFixture;problemCopy?:ProblemCopyPack}){
++ const t=createTranslator(depositCopy,copyPack),[choice,setChoice]=useState<keyof typeof depositFixtures>('downward');const record:DepositReviewFixture=fixture??depositFixtures[choice];
++ const [kind,setKind]=useState<Kind|null>(null),[amount,setAmount]=useState(record.confirmed),[note,setNote]=useState(''),[result,setResult]=useState<string|null>(null);const heading=useRef<HTMLHeadingElement>(null),amountId=useId();
++ useEffect(()=>{setAmount(record.confirmed);setNote('');},[record.reference]);
++ const actions=depositReviewActions[record.status],actionable=actions.length>0;
++ useEffect(()=>{if(kind&&!actionable){setKind(null);queueMicrotask(()=>heading.current?.focus());}},[kind,actionable]);
++ const money=(value:string)=>formatMoney(value,record.currency),validAmount=/^\d+(?:\.\d+)?$/.test(amount)&&!/^0+(?:\.0+)?$/.test(amount);
++ const matches=validAmount&&amount===record.confirmed;
++ const customConsequence=t(record.direction==='DOWNWARD'?'downwardConsequence':'upwardConsequence',{confirmed:money(record.confirmed),delta:money(record.delta),available:money(record.available)});
++ const suppliedConsequence=kind==='pnf'?t('pnfConsequence'):kind==='exact'?t('exactConsequence',{amount:money(record.requested)}):customConsequence;
++ const consequence=kind==='custom'&&!matches?t('pendingConsequence'):suppliedConsequence;
++ const affirmation=t(kind==='pnf'?'verifiedPnf':kind==='exact'?'verifiedExact':'verifiedCustom');
++ const problem=record.problem?mapProblem({code:record.problem.code,correlation_id:'fixture-support-reference'},[],problemCopy):null;
++ const stateLabel=t(record.status==='AWAITING_PAYMENT'?'awaitingState':record.status==='EXPIRED'?'expiredState':record.status==='PAYMENT_NOT_FOUND'?'pnfState':'submitted');
++ return <section id="deposit-dialog-examples" className="panel spaced-panel"><h2 ref={heading} tabIndex={-1}>{t('heading')}</h2><p>{t('intro')}</p>
++  {!fixture&&<ChoiceField label={t('scenario')} value={choice} onChange={value=>setChoice(value as keyof typeof depositFixtures)} options={(Object.keys(depositFixtures) as (keyof typeof depositFixtures)[]).map(value=>({value,label:t(value)}))}/>}
++  <StatusBadge label={stateLabel}/><dl><dt>{t('reference')}</dt><dd>{record.reference}</dd><dt>{t('requested')}</dt><dd>{money(record.requested)}</dd><dt>{t('player')}</dt><dd>{record.maskedPlayer}</dd><dt>{t('method')}</dt><dd>{t('bankTransfer')}</dd></dl><p>{t('snapshot')}</p>
++  {!record.fresh&&<Notice title={t('staleTitle')} tone="warning">{t('staleBody')}</Notice>}
++  {actionable?<><p className="hint">{t('cashFacts')}</p><div className="inline">{actions.map(action=><Button key={action} disabled={!record.fresh} onClick={()=>setKind(action)}>{t(`${action}Action`)}</Button>)}</div></>:<Notice title={stateLabel}>{record.status==='AWAITING_PAYMENT'?t('awaitingBody'):<><p>{t('terminalBody')}</p><p>{t('lateGate')}</p></>}</Notice>}
++  <p role="status" aria-label={t('resultLabel')}>{result?t('result',{reference:result}):''}</p>
++  <DangerousDialog open={kind!==null&&actionable} reviewedContextId={JSON.stringify([record,kind,suppliedConsequence,t('pendingConsequence'),affirmation,t('bankTransfer')])} editableContextId={JSON.stringify([amount,note,consequence])}
++   title={t(kind==='pnf'?'pnfTitle':kind==='exact'?'exactTitle':'customTitle')} consequence={consequence} affirmation={affirmation} auditNotice={t('audit')} cancelLabel={t('cancel')} confirmLabel={t('confirm')} confirmDisabled={!record.fresh||(kind==='custom'&&(!matches||!!problem))}
++   context={<><p><strong>{record.reference} · {money(record.requested)}</strong></p><p>{record.maskedPlayer} · {t('bankTransfer')}</p>
++    {kind==='custom'&&<>{!validAmount&&<ErrorSummary title={t('invalidTitle')} errors={[{id:amountId,text:t('invalidAmount')}]}/>}<AmountField id={amountId} label={t('amount')} hint={t('amountHint')} required value={amount} onChange={event=>setAmount(event.target.value)} error={!validAmount?t('invalidAmount'):problem?.title}/>
++     {problem&&<Notice title={problem.title} tone="warning"><p>{problem.guidance}</p><p>{t('available')}: {money(record.available)}</p>{record.problem?.bound&&<p>{t('bound')}: {money(record.problem.bound)}</p>}{record.problem?.limitKey&&<p>{t('limit')}: {record.problem.limitKey}</p>}{record.problem?.windowEndsAt&&<p>{t('resets',{time:formatTimestamp(record.problem.windowEndsAt,record.timeZone)})}</p>}<p>{t('rejectedReserve')}</p><p>{t('cashFacts')}</p>{record.problem?.code==='CAP_EXCEEDED'&&<p>{t('support')}</p>}<details><summary>{t('supportDetails')}</summary><p>{problem.supportCorrelationId}</p></details></Notice>}</>}
++    {kind==='pnf'&&<Field label={t('note')} hint={t('noteHint')} value={note} onChange={event=>setNote(event.target.value)}/>}{!record.fresh&&<Notice title={t('staleTitle')} tone="warning">{t('staleBody')}</Notice>}
++   </>}
++   onClose={()=>setKind(null)} onConfirm={()=>{if(actionable&&record.fresh&&(kind!=='custom'||(matches&&!problem))){setResult(record.reference);setKind(null);}}}/>
++ </section>;
++}
+
+--- REQ014/frontend/packages/design-system/src/primitives.tsx
++++ REQ015/frontend/packages/design-system/src/primitives.tsx
+@@ -69,23 +69,28 @@
+     <div className="dialog-content"><h2 id={`${id}-title`}>{title}</h2><p id={`${id}-description`}>{description}</p>{children}</div></dialog>;
+ }
+ type DangerousDialogProps = {
+-  reviewedContextId:string;open:boolean;title:string;consequence:string;context:ReactNode;affirmation:string;auditNotice:string;cancelLabel:string;confirmLabel:string;onClose:()=>void;onConfirm:()=>void;severe?:boolean;busy?:boolean;confirmDisabled?:boolean;
++  reviewedContextId:string;editableContextId?:string;open:boolean;title:string;consequence:string;context:ReactNode;affirmation:string;auditNotice:string;cancelLabel:string;confirmLabel:string;onClose:()=>void;onConfirm:()=>void;severe?:boolean;busy?:boolean;confirmDisabled?:boolean;
+ };
+ /**
+  * Stable identity for the exact reviewed intent/preview and its consequences.
+  * Callers change it when amount, recipient, authority, preview or consequences change.
+  * It is not a ReactNode identity, request credential or proof of server authorization.
+  * Replacing the keyed dialog synchronously discards consent and focuses Cancel again.
++ * Optional editableContextId identifies local draft fields. Changes synchronously clear
++ * affirmation while keeping the editor mounted/focused; revisiting an earlier value
++ * never restores its previous consent. External facts still use reviewedContextId.
+  */
+ export function DangerousDialog(props:DangerousDialogProps) {
+   return <ReviewedDangerousDialog key={props.reviewedContextId} {...props}/>;
+ }
+-function ReviewedDangerousDialog({open,title,consequence,context,affirmation,auditNotice,cancelLabel,confirmLabel,onClose,onConfirm,severe=false,busy=false,confirmDisabled=false}:DangerousDialogProps) {
+-  const t=useComponentText();const [affirmed,setAffirmed]=useState(false);const id=useId();
+-  useEffect(()=>{if(!open)setAffirmed(false);},[open]);
++function ReviewedDangerousDialog({open,editableContextId,title,consequence,context,affirmation,auditNotice,cancelLabel,confirmLabel,onClose,onConfirm,severe=false,busy=false,confirmDisabled=false}:DangerousDialogProps) {
++  const t=useComponentText();const [review,setReview]=useState({editableContextId,affirmed:false});const id=useId();
++  if(review.editableContextId!==editableContextId)setReview({editableContextId,affirmed:false});
++  const affirmed=review.editableContextId===editableContextId&&review.affirmed;
++  useEffect(()=>{if(!open)setReview({editableContextId,affirmed:false});},[open]);
+   return <Modal open={open} title={title} description={consequence} onClose={onClose} severe={severe}>
+     <div className="dialog-context">{context}</div><p id={`${id}-consequence`}>{consequence}</p>
+-    <label className="check-label"><input type="checkbox" checked={affirmed} disabled={busy} onChange={e=>setAffirmed(e.target.checked)}/><span>{affirmation}</span></label>
++    <label className="check-label"><input type="checkbox" checked={affirmed} disabled={busy} onChange={e=>setReview({editableContextId,affirmed:e.target.checked})}/><span>{affirmation}</span></label>
+     <p className="hint">{auditNotice}</p>{severe && <p className="hint">{t('severeKeyboard')}</p>}
+     <div className="dialog-actions"><Button data-cancel="true" onClick={onClose} disabled={busy}>{cancelLabel}</Button><Button kind="danger" disabled={!affirmed||busy||confirmDisabled} onClick={()=>{if(affirmed&&!busy&&!confirmDisabled)onConfirm();}} aria-describedby={`${id}-consequence`}>{busy?t('checkingResult'):confirmLabel}</Button></div>
+   </Modal>;
+
+--- REQ014/frontend/packages/design-system/src/TypedConfirmationDialog.tsx
++++ REQ015/frontend/packages/design-system/src/TypedConfirmationDialog.tsx
+@@ -1,14 +1,14 @@
+-import {useEffect,useState,type ComponentProps} from 'react';
+-import {DangerousDialog,Field} from './primitives';
+-
+-type Props=Omit<ComponentProps<typeof DangerousDialog>,'severe'> & {
+- challenge:{label:string;hint:string;expected:string;error:string};
+-};
+-/** Caller-defined challenge; no action, permission, MFA or financial authority is granted by matching text. */
+-export function TypedConfirmationDialog(props:Props){return <ReviewedTypedConfirmation key={JSON.stringify([props.reviewedContextId,props.challenge.expected])} {...props}/>;}
+-function ReviewedTypedConfirmation({challenge,context,confirmDisabled=false,...props}:Props){
+- const [typed,setTyped]=useState('');
+- useEffect(()=>{if(!props.open)setTyped('');},[props.open]);
+- const matches=challenge.expected.trim().length>0&&typed===challenge.expected;
+- return <DangerousDialog {...props} severe confirmDisabled={confirmDisabled||!matches} context={<>{context}<Field label={challenge.label} hint={challenge.hint} required value={typed} disabled={props.busy} error={typed&&!matches?challenge.error:undefined} autoComplete="off" onChange={event=>setTyped(event.target.value)}/></>}/>;
+-}
++import {useEffect,useState,type ComponentProps} from 'react';
++import {DangerousDialog,Field} from './primitives';
++
++type Props=Omit<ComponentProps<typeof DangerousDialog>,'severe'|'editableContextId'> & {
++ challenge:{label:string;hint:string;expected:string;error:string};
++};
++/** Caller-defined challenge; no action, permission, MFA or financial authority is granted by matching text. */
++export function TypedConfirmationDialog(props:Props){return <ReviewedTypedConfirmation key={JSON.stringify([props.reviewedContextId,props.challenge.expected])} {...props}/>;}
++function ReviewedTypedConfirmation({challenge,context,confirmDisabled=false,...props}:Props){
++ const [typed,setTyped]=useState('');
++ useEffect(()=>{if(!props.open)setTyped('');},[props.open]);
++ const matches=challenge.expected.trim().length>0&&typed===challenge.expected;
++ return <DangerousDialog {...props} severe confirmDisabled={confirmDisabled||!matches} context={<>{context}<Field label={challenge.label} hint={challenge.hint} required value={typed} disabled={props.busy} error={typed&&!matches?challenge.error:undefined} autoComplete="off" onChange={event=>setTyped(event.target.value)}/></>}/>;
++}
+
+--- REQ014/frontend/tests/browser/deposit-dialogs.spec.ts
++++ REQ015/frontend/tests/browser/deposit-dialogs.spec.ts
+@@ -0,0 +1,69 @@
++import {test as base,expect} from '@playwright/test';
++import AxeBuilder from '@axe-core/playwright';
++import {undersizedTargets} from './target-audit';
++const url='http://127.0.0.1:4320';
++const twice=(text:string)=>`${text} ${text}`;
++const test=base.extend<{clientErrors:void}>({clientErrors:[async({page},use)=>{
++ const errors:string[]=[];page.on('pageerror',error=>errors.push(error.message));page.on('console',message=>{if(message.type()==='error')errors.push(message.text());});
++ await page.route('**/favicon.ico',route=>route.fulfill({status:204}));await use();expect(errors).toEqual([]);
++},{auto:true}]});
++
++test('exact review uses requested value and current checkbox without changing the deposit',async({page})=>{
++ await page.goto(`${url}/?deposit=upward`);const section=page.locator('#deposit-dialog-examples'),opener=section.getByRole('button',{name:'Review exact confirmation',exact:true});await opener.click();const dialog=page.getByRole('dialog'),confirm=dialog.getByRole('button',{name:'Complete local deposit review',exact:true});
++ await expect(dialog).toHaveAccessibleDescription('Confirm only after verifying that the requested 1,000.00 ETB arrived in your account.');await expect(dialog.getByRole('textbox')).toHaveCount(0);await expect(confirm).toBeDisabled();await dialog.getByRole('checkbox',{name:'I verified this exact amount arrived in my account.',exact:true}).check();await confirm.click();await expect(dialog).not.toBeVisible();await expect(opener).toBeFocused();await expect(section.getByText('Payment submitted',{exact:true})).toBeVisible();await expect(section.getByRole('status')).toContainText('No deposit confirmation or financial action was submitted.');
++});
++
++test('editable confirmation clears consent without losing native draft focus or reviving earlier values',async({page})=>{
++ await page.goto(`${url}/?deposit=downward`);const section=page.locator('#deposit-dialog-examples');await section.getByRole('button',{name:'Review different amount',exact:true}).click();const dialog=page.getByRole('dialog'),amount=dialog.getByRole('textbox',{name:'Amount received',exact:true}),check=dialog.getByRole('checkbox'),confirm=dialog.getByRole('button',{name:'Complete local deposit review',exact:true});
++ await expect(dialog.getByRole('button',{name:'Cancel',exact:true})).toBeFocused();await expect(dialog).toHaveAccessibleDescription('Credits 800.00 ETB; releases 200.00 ETB back to Available.');await check.check();await expect(confirm).toBeEnabled();
++ await amount.fill('900.00');await expect(amount).toBeFocused();await expect(check).not.toBeChecked();await expect(confirm).toBeDisabled();await expect(dialog).toHaveAccessibleDescription(/unavailable for this edited amount/);
++ await amount.fill('800.00');await expect(amount).toBeFocused();await expect(check).not.toBeChecked();await expect(confirm).toBeDisabled();await check.check();await expect(confirm).toBeEnabled();
++ await amount.fill('0.00');await expect(amount).toBeFocused();await expect(amount).toHaveAttribute('aria-invalid','true');await expect(check).not.toBeChecked();await dialog.getByRole('link',{name:'Enter a positive decimal amount.',exact:true}).click();await expect(amount).toBeFocused();await expect(confirm).toBeDisabled();
++ await amount.fill('800.00');await check.check();await confirm.click();await expect(dialog).not.toBeVisible();await expect(section.getByRole('button',{name:'Review different amount',exact:true})).toBeFocused();await expect(section.getByRole('status')).toContainText('No deposit confirmation or financial action was submitted.');
++});
++
++test('supplied upward delta, insufficient float and cap detail never coerce the received draft',async({page})=>{
++ await page.goto(`${url}/?deposit=upward`);const section=page.locator('#deposit-dialog-examples');
++ for(const scenario of ['upward','insufficient','cap']){
++  await page.evaluate(value=>window.dispatchEvent(new CustomEvent('fixture-deposit-update',{detail:{case:value}})),scenario);await section.getByRole('button',{name:'Review different amount',exact:true}).click();const dialog=page.getByRole('dialog'),amount=dialog.getByRole('textbox',{name:'Amount received',exact:true}),confirm=dialog.getByRole('button',{name:'Complete local deposit review',exact:true});
++  await expect(amount).toHaveValue('1200.00');await expect(dialog).toHaveAccessibleDescription(new RegExp(`Credits 1,200.00 ETB; holds an additional 200.00 ETB from Available, currently ${scenario==='insufficient'?'100.00':'5,000.00'} ETB`));await dialog.getByRole('checkbox').check();
++  if(scenario==='upward')await expect(confirm).toBeEnabled();else{
++   await expect(confirm).toBeDisabled();await expect(amount).toHaveAttribute('aria-invalid','true');await expect(dialog.getByText('The original reserved amount remains unchanged in this rejected example.',{exact:true})).toBeVisible();
++   if(scenario==='cap'){await expect(dialog.getByText('Supplied bound: 1,100.00 ETB',{exact:true})).toBeVisible();await expect(dialog.getByText('Supplied limit: fixture_confirmation_maximum',{exact:true})).toBeVisible();await expect(dialog.getByText(/Resets at/)).toContainText('2026');await expect(dialog.getByText(/If the higher amount was received/)).toBeVisible();}
++   await confirm.dispatchEvent('click');await expect(dialog).toBeVisible();await expect(amount).toHaveValue('1200.00');await expect(section.getByRole('status')).toHaveText('');
++  }
++  await page.keyboard.press('Escape');for(const label of ['Review exact confirmation','Review different amount','Review payment not found'])await expect(section.getByRole('button',{name:label,exact:true})).toBeEnabled();await expect(section.getByText('1,000.00 ETB',{exact:true})).toBeVisible();
++ }
++});
++
++test('payment-not-found note edits clear consent and review preserves recorded context',async({page})=>{
++ await page.goto(`${url}/?deposit=downward`);const section=page.locator('#deposit-dialog-examples'),opener=section.getByRole('button',{name:'Review payment not found',exact:true});await opener.click();const dialog=page.getByRole('dialog'),note=dialog.getByRole('textbox',{name:'Optional note',exact:true}),confirm=dialog.getByRole('button',{name:'Complete local deposit review',exact:true});
++ await expect(dialog).toHaveAccessibleDescription('The player will be notified; the payment reference stays recorded.');await dialog.getByRole('checkbox').check();await note.fill('Reviewed the account statement');await expect(note).toBeFocused();await expect(dialog.getByRole('checkbox')).not.toBeChecked();await expect(confirm).toBeDisabled();await dialog.getByRole('checkbox').check();await confirm.click();await expect(dialog).not.toBeVisible();await expect(opener).toBeFocused();await expect(section.getByRole('status')).toContainText('DP-LOCAL-DOWN');await expect(section.getByText('Payment submitted',{exact:true})).toBeVisible();
++});
++
++test('fresh projection and material copy require renewed consent; stale state keeps edited inputs',async({page})=>{
++ await page.goto(`${url}/?deposit=downward`);const section=page.locator('#deposit-dialog-examples');await section.getByRole('button',{name:'Review different amount',exact:true}).click();const dialog=page.getByRole('dialog'),amount=dialog.getByRole('textbox',{name:'Amount received',exact:true});await dialog.getByRole('checkbox').check();
++ await page.evaluate(()=>window.dispatchEvent(new CustomEvent('fixture-deposit-update',{detail:{copy:{heading:'Updated local gallery'}}})));await expect(dialog.getByRole('checkbox')).toBeChecked();
++ await page.evaluate(()=>window.dispatchEvent(new CustomEvent('fixture-deposit-update',{detail:{copy:{downwardConsequence:'Supplied credit {confirmed}, supplied release {delta}.'}}})));await expect(dialog.getByRole('checkbox')).not.toBeChecked();await expect(dialog.getByRole('button',{name:'Cancel',exact:true})).toBeFocused();await expect(amount).toHaveValue('800.00');
++ await amount.fill('900.00');await page.evaluate(()=>window.dispatchEvent(new CustomEvent('fixture-deposit-update',{detail:{patch:{fresh:false,version:'2'}}})));await expect(amount).toHaveValue('900.00');await expect(dialog.getByRole('button',{name:'Complete local deposit review',exact:true})).toBeDisabled();await expect(dialog.getByText('Current information required',{exact:true})).toBeVisible();
++ await page.evaluate(()=>window.dispatchEvent(new CustomEvent('fixture-deposit-update',{detail:{patch:{fresh:true,version:'3',confirmed:'900.00',delta:'100.00'}}})));await expect(amount).toHaveValue('900.00');await expect(dialog.getByRole('checkbox')).not.toBeChecked();await dialog.getByRole('checkbox').check();await expect(dialog.getByRole('button',{name:'Complete local deposit review',exact:true})).toBeEnabled();
++});
++
++test('legal terminal replacement closes review; awaiting detail alone may expire',async({page})=>{
++ await page.goto(`${url}/?deposit=downward`);const section=page.locator('#deposit-dialog-examples');await section.getByRole('button',{name:'Review different amount',exact:true}).click();await page.getByRole('dialog').getByRole('checkbox').check();
++ await page.evaluate(()=>window.dispatchEvent(new CustomEvent('fixture-deposit-update',{detail:{patch:{status:'PAYMENT_NOT_FOUND',version:'2'}}})));await expect(page.getByRole('dialog')).not.toBeVisible();await expect(section.getByRole('heading',{name:'Deposit dialog states',exact:true})).toBeFocused();await expect(section.getByRole('button')).toHaveCount(0);await expect(section.getByRole('status')).toHaveText('');await expect(section.getByText(/A terminal routed deposit is never reopened/)).toBeVisible();
++ await page.evaluate(()=>window.dispatchEvent(new CustomEvent('fixture-deposit-update',{detail:{case:'awaiting'}})));await expect(section.getByRole('button')).toHaveCount(0);await expect(section.getByText('Only an awaiting-payment deposit can expire. Confirmation actions are unavailable.',{exact:true})).toBeVisible();
++ await page.evaluate(()=>window.dispatchEvent(new CustomEvent('fixture-deposit-update',{detail:{patch:{status:'EXPIRED',version:'2'}}})));await expect(section.getByRole('button')).toHaveCount(0);await expect(section.getByText('Expired',{exact:true})).toHaveCount(2);await expect(section.getByText('DP-LOCAL-AWAITING',{exact:true})).toBeVisible();
++});
++
++for(const width of [390,800,1280])test(`deposit dialogs ${width}px support expanded copy, native focus and accessible recovery`,async({page},info)=>{
++ await page.setViewportSize({width,height:900});await page.emulateMedia({reducedMotion:'reduce'});await page.goto(`${url}/?deposit=cap&expanded`);const section=page.locator('#deposit-dialog-examples');
++ for(const [kind,label] of [['custom','Review different amount'],['pnf','Review payment not found']]){
++  const opener=section.getByRole('button',{name:twice(label),exact:true});await opener.click();const dialog=page.getByRole('dialog');await expect(dialog.getByRole('button',{name:twice('Cancel'),exact:true})).toBeFocused();await dialog.getByRole('textbox').fill(kind==='custom'?'1200.00':'Local optional note');
++  expect(await undersizedTargets(page)).toEqual([]);expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);const audit=await new AxeBuilder({page}).withTags(['wcag2a','wcag2aa','wcag21aa']).analyze();expect(audit.violations.filter(v=>v.impact==='serious'||v.impact==='critical')).toEqual([]);
++  await dialog.screenshot({path:info.outputPath(`deposit-${kind}-${width}.png`)});
++  for(let step=0;step<(kind==='custom'?3:2);step++)await page.keyboard.press('Tab');
++  const cancel=dialog.getByRole('button',{name:twice('Cancel'),exact:true});await expect(cancel).toBeFocused();const box=await cancel.boundingBox();expect(box?.y).toBeGreaterThanOrEqual(0);expect((box?.y??0)+(box?.height??0)).toBeLessThanOrEqual(901);
++  await dialog.screenshot({path:info.outputPath(`deposit-${kind}-actions-${width}.png`)});await page.keyboard.press('Escape');await expect(dialog).not.toBeVisible();await expect(opener).toBeFocused();
++ }
++});
+
+--- REQ014/frontend/tests/harness/dialog/DepositHarness.tsx
++++ REQ015/frontend/tests/harness/dialog/DepositHarness.tsx
+@@ -0,0 +1,13 @@
++import {useEffect,useState} from 'react';
++import {App} from '../../../apps/agent-portal/src/App';
++import {depositCopy} from '../../../apps/agent-portal/src/deposit-copy';
++import {depositFixtures,type DepositReviewFixture} from '../../../apps/agent-portal/src/deposit-fixtures';
++type FixtureUpdate={case?:keyof typeof depositFixtures;patch?:Partial<DepositReviewFixture>;copy?:Partial<Record<keyof typeof depositCopy,string>>};
++const expand=()=>Object.fromEntries(Object.entries(depositCopy).map(([key,value])=>[key,`${value} ${value}`]));
++/** Test-only owner-projection replacement; no request, financial transition or authority is simulated by a network service. */
++export function DepositHarness(){
++ const params=new URLSearchParams(location.search),initial=params.get('deposit') as keyof typeof depositFixtures;
++ const [fixture,setFixture]=useState<DepositReviewFixture>(depositFixtures[initial]??depositFixtures.downward),[copy,setCopy]=useState<Partial<Record<keyof typeof depositCopy,string>>>(params.has('expanded')?expand():{});
++ useEffect(()=>{const update=(event:Event)=>{const detail=(event as CustomEvent<FixtureUpdate>).detail;if(detail.case)setFixture(depositFixtures[detail.case]);if(detail.patch)setFixture(value=>({...value,...detail.patch}));if(detail.copy)setCopy(detail.copy);};window.addEventListener('fixture-deposit-update',update);return()=>window.removeEventListener('fixture-deposit-update',update);},[]);
++ return <App depositFixture={fixture} depositCopyPack={copy}/>;
++}
+
+--- REQ014/frontend/tests/harness/dialog/main.tsx
++++ REQ015/frontend/tests/harness/dialog/main.tsx
+@@ -1,3 +1,4 @@
++import {DepositHarness} from './DepositHarness';
+ import {ChildCopyHarness} from './ChildCopyHarness';
+ import {AppCopyHarness} from './AppCopyHarness';
+ import React,{useState} from 'react';
+@@ -18,4 +19,4 @@
+    affirmation="I reviewed this exact context" auditNotice="Synthetic component test; no request is sent." cancelLabel="Cancel" confirmLabel="Confirm current preview" onClose={()=>setOpen(false)} onConfirm={()=>{setConfirmations(n=>n+1);setOpen(false);}}/>
+  </main>;
+ }
+-createRoot(document.getElementById('root')!).render(new URLSearchParams(location.search).has('childcopy')?<React.StrictMode><ChildCopyHarness/></React.StrictMode>:new URLSearchParams(location.search).has('appcopy')?<AppCopyHarness/>:new URLSearchParams(location.search).has('typed')?<TypedHarness/>:new URLSearchParams(location.search).has('collection')?<CollectionRepairHarness/>:<React.StrictMode>{new URLSearchParams(location.search).has('combobox')?<ComboboxHarness/>:<Harness/>}</React.StrictMode>);
++createRoot(document.getElementById('root')!).render(new URLSearchParams(location.search).has('deposit')?<React.StrictMode><DepositHarness/></React.StrictMode>:new URLSearchParams(location.search).has('childcopy')?<React.StrictMode><ChildCopyHarness/></React.StrictMode>:new URLSearchParams(location.search).has('appcopy')?<AppCopyHarness/>:new URLSearchParams(location.search).has('typed')?<TypedHarness/>:new URLSearchParams(location.search).has('collection')?<CollectionRepairHarness/>:<React.StrictMode>{new URLSearchParams(location.search).has('combobox')?<ComboboxHarness/>:<Harness/>}</React.StrictMode>);

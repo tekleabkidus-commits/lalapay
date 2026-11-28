@@ -1,0 +1,23 @@
+--- r31/construction_race.py
++++ r32/exact_retest.py
+@@ -38,8 +38,10 @@
+  clock_release.set()
+  creator.join(timeout=3);caller.join(timeout=3);assert not creator.is_alive() and not caller.is_alive()
+  snapshot=asdict(o.snapshot())
+- assert results=={'create':'returned','teardown_return':None,'teardown':'returned'}
+- assert snapshot['construction']=='INERT_GRAPH_CREATED' and snapshot['phase']=='PRECHECK' and not snapshot['failed'] and len(backend.lines)==0
++ assert results=={'create':'returned','teardown':'CompositionOwnerFailure:COMPOSITION_FAILED_OR_UNCERTAIN'}
++ assert snapshot['construction']=='INERT_GRAPH_CREATED' and snapshot['phase']=='CLEANUP_PENDING' and snapshot['failed'] and len(backend.lines)==0
++ assert all(closed and not pending for _,closed,_,pending in snapshot['channels'])
++ assert o._registry._active is not None and o._registry._pending
+  # Same call made after construction follows the real method and is rejected
+  # because PRECHECK cannot enter orderly teardown.
+  try:o.begin_teardown();raise AssertionError('ordinary PRECHECK teardown accepted')
+@@ -49,5 +51,5 @@
+ 
+ if __name__=='__main__':
+  rows=[reproduce(plane) for plane in ('local','ci')]
+- (R/'construction-race-counterexamples.json').write_text(json.dumps(rows,indent=2)+'\n',encoding='utf-8')
+- print(json.dumps({'both_planes_teardown_silently_noops_when_queued_during_create':True,'ordinary_postcreate_PRECHECK_call_denies':True,'all_workers_completed':True}))
++ (R/'exact-race-retest.json').write_text(json.dumps(rows,indent=2)+'\n',encoding='utf-8')
++ print(json.dumps({'both_planes_queued_teardown_now_denied_and_revoked':True,'ordinary_postcreate_PRECHECK_call_denies':True,'all_workers_completed':True}))

@@ -1,0 +1,205 @@
+--- REQ035/candidate-fixture/registry_records.py
++++ REQ036/candidate-fixture/registry_records.py
+@@ -87,7 +87,8 @@
+     if type(value) is cls:
+         # Preserve values for exact validation without invoking custom deepcopy.
+         return {field.name:getattr(value,field.name) for field in fields(cls)}
+-    if type(value) is not dict or value.keys() != {f.name for f in fields(cls)}:
++    if (type(value) is not dict or any(type(key) is not str for key in value)
++            or value.keys() != {f.name for f in fields(cls)}):
+         raise RegistryFailure('REGISTRY_PAYLOAD_FIELDS_INVALID')
+     return dict(value)
+ 
+@@ -181,7 +182,8 @@
+         if type(kind) is not str: raise RegistryFailure('REGISTRY_KIND_INVALID')
+         if sequence == 1:
+             expected = {'scope':SCOPE,'contract_sha256':CONTRACT_SHA256,'owner_sha256':OWNER_SHA256}
+-            if type(value) is not dict or value.keys()!=expected.keys() or any(type(value[k]) is not str or value[k]!=v for k,v in expected.items()) or kind!='registry.header':
++            if (type(value) is not dict or any(type(key) is not str for key in value) or value.keys()!=expected.keys()
++                    or any(type(value[k]) is not str or value[k]!=v for k,v in expected.items()) or kind!='registry.header'):
+                 raise RegistryFailure('REGISTRY_HEADER_INVALID')
+             return dict(value)
+         if kind == 'run.intent':
+@@ -193,8 +195,10 @@
+             if p['resource_id'] in self.intents or len(self.intents)>=256: raise RegistryFailure('REGISTRY_RESOURCE_REUSE_OR_BOUND')
+             self.intents[p['resource_id']] = p; return p
+         if kind == 'identity.observation':
+-            if type(value) not in (dict,IdentityObservation): raise RegistryFailure('REGISTRY_OBSERVATION_INVALID')
+-            rid = value.get('resource_id') if type(value) is dict else value.resource_id
++            # Validate every key before even looking up resource_id: dict lookup
++            # can invoke a foreign key's custom equality, too.
++            value = _typed_payload(value,IdentityObservation)
++            rid = value['resource_id']
+             if not _hex(rid,32) or rid not in self.intents: raise RegistryFailure('REGISTRY_INTENT_REQUIRED')
+             p = validate_identity(value,self.run,self.intents[rid]); previous = self.observations.setdefault(rid,[])
+             if len(previous)>=8: raise RegistryFailure('REGISTRY_OBSERVATION_BOUND')
+--- REQ035/candidate-fixture/registry_filesystem.py
++++ REQ036/candidate-fixture/registry_filesystem.py
+@@ -20,7 +20,7 @@
+ def _platform_guard():
+     if (sys.platform!='linux' or platform.machine()!='x86_64' or ctypes.sizeof(ctypes.c_long)!=8
+             or ctypes.sizeof(_StatFs64)!=120 or not all(hasattr(os,name) for name in
+-                ('O_NOFOLLOW','O_DIRECTORY','O_CLOEXEC','geteuid','pread'))):
++                ('O_NOFOLLOW','O_DIRECTORY','O_CLOEXEC','O_NONBLOCK','geteuid','pread'))):
+         raise RegistryFailure('REGISTRY_LINUX_ADAPTER_UNAVAILABLE')
+ 
+ 
+@@ -93,13 +93,18 @@
+                 current = child
+             self._root_fd = current
+             self._filesystem = _disk_filesystem(current)
+-            flags = os.O_NOFOLLOW|os.O_CLOEXEC|(os.O_RDWR|os.O_CREAT|os.O_EXCL|os.O_APPEND if create else os.O_RDONLY)
++            flags = os.O_NOFOLLOW|os.O_CLOEXEC|(os.O_RDWR|os.O_CREAT|os.O_EXCL|os.O_APPEND if create else os.O_RDONLY|os.O_NONBLOCK)
+             self._fd = os.open(self._name,flags,0o600,dir_fd=current)
+-            fcntl.flock(self._fd,fcntl.LOCK_EX|fcntl.LOCK_NB)
+             node = os.fstat(self._fd)
+             if (not stat.S_ISREG(node.st_mode) or node.st_uid!=owner_uid or stat.S_IMODE(node.st_mode)!=0o600
+                     or node.st_nlink!=1 or node.st_size>MAX_LOG or create and node.st_size!=0):
+                 raise RegistryFailure('REGISTRY_FILE_IDENTITY_INVALID')
++            # A regular file can be a mount point on a different filesystem.
++            # Probe its own descriptor; parent eligibility is insufficient.
++            self._file_filesystem = _disk_filesystem(self._fd)
++            if node.st_dev!=os.fstat(current).st_dev or self._file_filesystem!=self._filesystem:
++                raise RegistryFailure('REGISTRY_FILE_FILESYSTEM_OR_DEVICE_MISMATCH')
++            fcntl.flock(self._fd,fcntl.LOCK_EX|fcntl.LOCK_NB)
+             self._file_identity = _identity(node); self._size = node.st_size
+             self._check()
+             if create:
+--- REQ035/candidate-fixture/test_resource_registry.py
++++ REQ036/candidate-fixture/test_resource_registry.py
+@@ -1,6 +1,6 @@
+ """Portable registration/replay tests using exclusive memory storage and public synthetic identities."""
+ import copy
+-from dataclasses import replace
++from dataclasses import asdict, replace
+ import hashlib
+ import json
+ import pickle
+@@ -212,6 +212,38 @@
+             self.writer(); self.w.acquisition_intent(intent())
+             with self.assertRaisesRegex(RegistryFailure,'^REGISTRY_WRITE_FAILED_OR_UNCERTAIN$'):self.w.observe_identity(replace(observation(),**{field:Foreign()}))
+ 
++    def test_every_payload_key_rejects_foreign_string_before_equality_and_storage(self):
++        class ForeignKey(str):
++            def __new__(cls,expected):
++                obj=super().__new__(cls,'FOREIGN-'+expected); obj.expected=expected; obj.calls=0; return obj
++            def __hash__(self):return hash(self.expected)
++            def __eq__(self,other):self.calls+=1; return other==self.expected or str.__eq__(self,other)
++            def __ne__(self,other):return not self.__eq__(other)
++            def __deepcopy__(self,memo):return self
++        for kind,value in [('run',run()),('intent',intent()),('identity',observation()),
++                           ('pending',PendingObservation(RUN,'5'*32,'INTERRUPTED_RUN','CLEANUP_PENDING'))]:
++            for field in value.__dataclass_fields__:
++                with self.subTest(kind=kind,field=field):
++                    store=MemoryStorage(); writer=RegistrationWriter(REGISTRY,storage=store)
++                    if kind!='run':writer.register_run(run())
++                    if kind in ('identity','pending'):writer.acquisition_intent(intent())
++                    before=store.files[REGISTRY]; receipts=writer.receipts; key=ForeignKey(field)
++                    payload={key if k==field else k:v for k,v in asdict(value).items()}; key.calls=0
++                    method={'run':writer.register_run,'intent':writer.acquisition_intent,'identity':writer.observe_identity,'pending':writer.record_pending}[kind]
++                    with self.assertRaises(RegistryFailure):method(payload)
++                    self.assertEqual(0,key.calls); self.assertTrue(writer.disabled)
++                    self.assertEqual(before,store.files[REGISTRY]); self.assertEqual(receipts,writer.receipts)
++                    self.assertEqual('VALID_PREFIX_PENDING_UNVERIFIED',replay_records(before,REGISTRY).disposition)
++
++    def test_plain_dictionary_payloads_roundtrip_all_four_kinds(self):
++        store=MemoryStorage(); writer=RegistrationWriter(REGISTRY,storage=store)
++        writer.register_run(asdict(run())); writer.acquisition_intent(asdict(intent()))
++        writer.observe_identity(asdict(observation()))
++        writer.record_pending(asdict(PendingObservation(RUN,'5'*32,'INTERRUPTED_RUN','CLEANUP_PENDING')))
++        self.assertEqual(5,len(writer.receipts)); writer.close()
++        result=inspect_existing_registry(REGISTRY,storage=store)
++        self.assertEqual(5,len(result.safe_records)); self.assertEqual('VALID_PREFIX_PENDING_UNVERIFIED',result.disposition)
++
+     def test_paths_are_lexical_declarations_and_wrong_roots_aliases_are_rejected(self):
+         for path in ('/outside/private',f'/public-fixture/{RUN}/../private',f'/public-fixture/{RUN}//private','C:/private'):
+             self.writer()
+--- REQ035/candidate-fixture/test_registry_filesystem.py
++++ REQ036/candidate-fixture/test_registry_filesystem.py
+@@ -24,7 +24,7 @@
+         for name,ino,uid,mode in [('root',1,0,0o755),('home',2,0,0o755),('registry',3,1100,0o700)]:
+             self.nodes[name]=SimpleNamespace(st_dev=1,st_ino=ino,st_uid=uid,st_mode=stat.S_IFDIR|mode,st_nlink=2,st_size=0,data=b'')
+         self.links[('root','home')]='home'; self.links[('home','registry')]='registry'
+-        constants=dict(O_RDONLY=0,O_RDWR=2,O_CREAT=64,O_EXCL=128,O_APPEND=1024,O_NOFOLLOW=131072,O_DIRECTORY=65536,O_CLOEXEC=524288)
++        constants=dict(O_RDONLY=0,O_RDWR=2,O_CREAT=64,O_EXCL=128,O_APPEND=1024,O_NONBLOCK=2048,O_NOFOLLOW=131072,O_DIRECTORY=65536,O_CLOEXEC=524288)
+         self.os=SimpleNamespace(**constants,open=self.open,fstat=self.fstat,stat=self.stat,fsync=self.fsync,
+             write=self.write,pread=self.pread,close=self.close,getpid=lambda:self.pid,geteuid=lambda:self.uid)
+         self.fcntl=SimpleNamespace(LOCK_EX=2,LOCK_NB=4,flock=self.flock)
+@@ -107,6 +107,57 @@
+             with self.assertRaises(RegistryFailure):k.storage().open_new(REGISTRY)
+             self.assertEqual(b'public\n',k.nodes['file'].data)
+ 
++    def test_existing_fifo_open_is_nonblocking_and_rejected_before_lock(self):
++        k=Kernel()
++        with k.install():k.storage().open_new(REGISTRY).close()
++        k.nodes['file'].st_mode=stat.S_IFIFO|0o600; k.calls=[]
++        ordinary=k.os.open; observed_flags=[]
++        def checked_open(name,flags,mode=None,*,dir_fd=None):
++            if name.startswith('registry-'):
++                # Capture outside the adapter's exception boundary; assertions in
++                # this callback would be swallowed and could give a false pass.
++                observed_flags.append(flags)
++            return ordinary(name,flags,mode,dir_fd=dir_fd)
++        k.os.open=checked_open
++        with k.install():
++            with self.assertRaises(RegistryFailure):k.storage().open_existing(REGISTRY)
++        self.assertEqual(1,len(observed_flags))
++        self.assertTrue(observed_flags[0]&k.os.O_NONBLOCK,'FIFO open would wait before type validation')
++        self.assertFalse(any(c[0]=='flock' for c in k.calls)); self.assertEqual({},k.handles)
++        self.assertEqual(b'',k.nodes['file'].data)
++
++    def test_missing_and_other_nonregular_existing_entries_reject_without_lock_or_read(self):
++        for mode in (None,stat.S_IFDIR,stat.S_IFLNK,stat.S_IFCHR,stat.S_IFBLK,stat.S_IFSOCK):
++            with self.subTest(mode=mode):
++                k=Kernel()
++                if mode is not None:
++                    with k.install():k.storage().open_new(REGISTRY).close()
++                    k.nodes['file'].st_mode=mode|0o600
++                k.calls=[]; reads=[]; k.os.pread=lambda *args:reads.append(args)
++                with k.install():
++                    with self.assertRaises(RegistryFailure):k.storage().open_existing(REGISTRY)
++                self.assertEqual([],reads); self.assertFalse(any(c[0]=='flock' for c in k.calls)); self.assertEqual({},k.handles)
++
++    def test_file_descriptor_is_probed_and_cross_device_or_filesystem_rejects_before_lock(self):
++        for device,file_magic,fail in [(1,0xEF53,False),(77,0xEF53,False),(1,0x58465342,False),
++                                       (1,0x01021994,True),(77,0x01021994,True),(1,0x6969,True),(1,0x794c7630,True)]:
++            with self.subTest(device=device,magic=file_magic):
++                k=Kernel()
++                with k.install():k.storage().open_new(REGISTRY).close()
++                k.nodes['file'].st_dev=device; k.calls=[]; probes=[]
++                def disk(fd):
++                    key=k.handles[fd]; probes.append(key)
++                    if key=='file' and fail:raise RegistryFailure('REGISTRY_LOCAL_DISK_FILESYSTEM_UNVERIFIED')
++                    return file_magic if key=='file' else 0xEF53
++                with k.install(),patch.object(fs,'_disk_filesystem',disk):
++                    if device==1 and file_magic==0xEF53 and not fail:
++                        s=k.storage().open_existing(REGISTRY); self.assertEqual(b'',s.read_bounded(MAX_LOG)); s.close()
++                        self.assertEqual(['registry','file'],probes)
++                    else:
++                        with self.assertRaises(RegistryFailure):k.storage().open_existing(REGISTRY)
++                        self.assertFalse(any(c[0]=='flock' for c in k.calls))
++                self.assertEqual({},k.handles); self.assertEqual(b'',k.nodes['file'].data)
++
+     def test_ancestor_owner_permissions_and_file_metadata_reject(self):
+         for key,field,value in [('home','st_uid',999),('home','st_mode',stat.S_IFDIR|0o777),('registry','st_mode',stat.S_IFDIR|0o755),('registry','st_uid',0)]:
+             k=Kernel(); setattr(k.nodes[key],field,value)
+--- REQ035/candidate-fixture/RESOURCE-REGISTRY.md
++++ REQ036/candidate-fixture/RESOURCE-REGISTRY.md
+@@ -49,3 +49,17 @@
+ Exact commands, platform, exit codes and raw logs are in `evidence/e0/resumed/commands/20260909T070149-fixture-registry-portable-tests-06909f`, `20260909T070918-fixture-registry-filesystem-tests-fbc852`, `20260909T071031-fixture-registry-filesystem-final-2f7e2d` and `20260909T071033-fixture-registry-public-filesystem-32bf93` JSON/log pairs. Commands use `work/run_e0.py`, `-B` and the workspace Python. Relevant cases cover serialized writes/creation contention, unknown types, safe prefix replay, limits, identity changes, read-only recovery, expected-size errors, short/zero/partial/after writes, file/directory sync uncertainty, mode/owner/link/inode drift, PID/UID changes and swallowed reentry. No unchanged full application suite or archive build was repeated.
+ 
+ REQ035 freezes these six candidate files,34 unchanged accepted candidate files,182 unchanged r3 source files, actual validation/preservation/source joins and all15 A38 normal E0 parent/child/Kit appends. E0.01 skips, E0.02 prior311tests/2744assertions, E0.04 actual empty migration FAIL and missing roles/schema/rollback, E0.05 missing DB audit/outbox, E0.06 five blocked lanes and overall FAIL remain separate. All prior findings/failures/source fallbacks/SUP-G001–003/12 UI joins remain visible. Nothing grants full E0, qualified fixture, UI, hosted or source adoption.
++
++## Separate repair checkpoint after independent REQ035 findings
++
++B reproduced three defects despite the original passing author tests:30 foreign dictionary-key substitutions could return receipts for records rejected by the writer's own replay; an existing FIFO could wait inside blocking open before type rejection; and an existing file on a different/unsupported filesystem could be accepted because only its directory descriptor was probed. Those original REQ035 bytes, independent counterexamples and A38/A39 states remain frozen. The earlier schema/storage descriptions state intended controls; this separate repair corrects those three incomplete enforcement paths.
++
++The repaired codec checks every dictionary key is exactly plain str before set comparison or lookup, including the early identity resource-ID lookup and header. The30 public-key regressions now reject with zero custom equality calls, no new bytes/receipt and a disabled writer; valid plain dictionaries for all four public payload kinds still replay. Existing file opens now require O_NONBLOCK, then fstat regular-file/owner/mode/link/size checks before any flock. The actual file descriptor is separately checked by fstatfs; device and filesystem type must match the approved containing directory before locking or reading. Cross-device same-type files also reject. Created-file exclusivity, read-only recovery, retained failures and source/operation gates are unchanged.
++
++Linux [open(2)](https://man7.org/linux/man-pages/man2/open.2.html) documents O_NONBLOCK and its limitations: it prevents the FIFO rendezvous wait; it does not make regular-file/block-device I/O or every filesystem operation bounded. [statfs(2)](https://man7.org/linux/man-pages/man2/statfs.2.html) associates fstatfs with the supplied open descriptor, so a parent probe cannot qualify a file mounted from another filesystem. These repairs are still unqualified on actual Linux; they add no deadline watchdog, hostile-host defense or permission to activate anything.
++
++Actual repair results under evidence/e0/resumed/commands:072130 fixture-registry-key-repair-before-62575d has30 expected regression failures and one plain-dictionary positive method passing;072133 fixture-registry-storage-repair-before-c99784 has7 descriptor-probe/control failures. Its initial FIFO helper incorrectly asserted inside the adapter's caught exception boundary, so that apparent pass is not FIFO evidence. The helper was corrected to capture flags and assert outside the callback;072156 fixture-registry-fifo-repair-before-901587 then failed against unchanged production code as required. The initial helper delta is described here; its full intermediate test-file snapshot was not captured. All original raw failed outputs remain retained, and B's independent bounded blocking-open reproduction is preserved separately.
++
++After the code repair,072254 fixture-registry-key-repair-final-403406 passes23 portable methods and072254 fixture-registry-storage-repair-final-d35031 passes12 simulated methods with no skips. The latter includes the corrected FIFO rejection before lock, the parent/file probe positive control and six mismatched/unsupported descriptor cases. All old uncertainty/replay/contention controls still pass. No actual Linux FIFO/mount/fsync/flock, new public scratch filesystem run, archive build or unchanged full application suite ran for this repair. Independent review/retest remains required before marking these findings closed.
++
++The sealed S1B-REV-035 report identifies P2 S1B-REG-035-F01/F02/F03 and has SHA256 a5638fd1ca497435680bbe4ebd0779386e5b7cc6f669dacd0d7a7fe27e17d10a (index0724). The separate REQ036 repair overlay binds these exact findings. After reading the final report, A added absent-entry and five other nonregular-file controls;072514 fixture-registry-storage-repair-controls-e80664 passes13 final simulated methods. Those cases reject without lock/read and retain all simulated existing nodes. The23-method portable result remains applicable because its tested codec/writer/test bytes have not changed since that run. Final repair evidence is36 distinct focused methods, not a sum of repeated runs; all earlier failing/intermediate outputs remain history.

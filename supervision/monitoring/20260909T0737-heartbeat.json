@@ -1,0 +1,124 @@
+{
+  "at_utc": "2026-09-09T07:42:35.656152+00:00",
+  "heartbeat_trigger_utc": "2026-09-09T07:37:40.082Z",
+  "automation_id": "supervise-lalapay-delivery",
+  "control_before_sha256": "86050fbbbf5ecb09a21b562b9cbd8ef0f4cd4075ed4188f97a43f34a0de8636a",
+  "control_after_sha256": "84cc4ce3f8d5089e03cde93e19837ec85db650352cf1f578207b5881abe53bac",
+  "progress_backup": "supervision/monitoring/PROGRESS-before-20260909T0737.md",
+  "progress_after_sha256": "d44a42c5f1cb8732b306a01400132c596a76b744d5fbca0bdb2964ce513fde6f",
+  "original_open_findings": {
+    "E0": [
+      {
+        "id": "S1B-REG-035-F01",
+        "severity": "P2",
+        "status": "REPAIRED_PENDING_INDEPENDENT_RETEST",
+        "scope": "Exact dictionary key validation before lookup/comparison",
+        "description": "A string-subclass key hashes/compares as an expected key but serializes a foreign name;30 cases are acknowledged by the writer and rejected by its own replay, while custom equality executes.",
+        "repair_criterion": "Require exact builtin string keys and complete field set before key-set comparison,get or keyed lookup,including early identity resource_id lookup; invalid input must fail before append/receipt and valid plain dictionaries/dataclasses remain supported.",
+        "source": "supervision/reviews/S1B/r35/S1B-REV-035.md",
+        "review_identity_evidence": "supervision/monitoring/S1B-REV-035-identity.json",
+        "confirmed_at_utc": "2026-09-09T07:26:27.504263+00:00",
+        "expected_repair_request": "S1A-REQ-036",
+        "scope_limit": "Portable trusted-memory or simulated Linux syscall evidence only; no actual Linux/operational fixture qualification.",
+        "repair_request": "S1A-REQ-036",
+        "repair_identity_evidence": "supervision/monitoring/S1A-REQ-036-identity.json",
+        "author_response": "Immutable036 includes exact key, nonblocking/type, and actual-file filesystem/device repairs with final23+13 focused passes; original failed and false-pass helper history retained."
+      },
+      {
+        "id": "S1B-REG-035-F02",
+        "severity": "P2",
+        "status": "REPAIRED_PENDING_INDEPENDENT_RETEST",
+        "scope": "Existing journal FIFO may block before type rejection",
+        "description": "O_RDONLY existing-file open lacks O_NONBLOCK; FIFO can block before regular-file checks or flock. B reproduces using bounded barrier simulation; no actual Linux FIFO operation.",
+        "repair_criterion": "Acquire an existing untrusted entry through a bounded/nonblocking path, reject nonregular type before locking/reading, preserve no-follow/identity rules; ordinary hardware I/O boundedness remains separate.",
+        "source": "supervision/reviews/S1B/r35/S1B-REV-035.md",
+        "review_identity_evidence": "supervision/monitoring/S1B-REV-035-identity.json",
+        "confirmed_at_utc": "2026-09-09T07:26:27.504263+00:00",
+        "expected_repair_request": "S1A-REQ-036",
+        "scope_limit": "Portable trusted-memory or simulated Linux syscall evidence only; no actual Linux/operational fixture qualification.",
+        "repair_request": "S1A-REQ-036",
+        "repair_identity_evidence": "supervision/monitoring/S1A-REQ-036-identity.json",
+        "author_response": "Immutable036 includes exact key, nonblocking/type, and actual-file filesystem/device repairs with final23+13 focused passes; original failed and false-pass helper history retained."
+      },
+      {
+        "id": "S1B-REG-035-F03",
+        "severity": "P2",
+        "status": "REPAIRED_PENDING_INDEPENDENT_RETEST",
+        "scope": "Filesystem eligibility checks parent but not opened journal",
+        "description": "Protected EXT directory passes while an existing regular journal on a different device has tmpfs/NFS/overlay eligibility. Actual helper directly rejects file but adapter accepts because it probes parent only.",
+        "repair_criterion": "Probe and bind actual opened file descriptor and chosen device/filesystem relationship before readiness/reading/locking as appropriate; preserve unsupported-type rejection and uncertainty retention.",
+        "source": "supervision/reviews/S1B/r35/S1B-REV-035.md",
+        "review_identity_evidence": "supervision/monitoring/S1B-REV-035-identity.json",
+        "confirmed_at_utc": "2026-09-09T07:26:27.504263+00:00",
+        "expected_repair_request": "S1A-REQ-036",
+        "scope_limit": "Portable trusted-memory or simulated Linux syscall evidence only; no actual Linux/operational fixture qualification.",
+        "repair_request": "S1A-REQ-036",
+        "repair_identity_evidence": "supervision/monitoring/S1A-REQ-036-identity.json",
+        "author_response": "Immutable036 includes exact key, nonblocking/type, and actual-file filesystem/device repairs with final23+13 focused passes; original failed and false-pass helper history retained."
+      }
+    ],
+    "U0": [
+      {
+        "id": "S2B-UI-021-F01",
+        "severity": "P3",
+        "status": "REPAIRED_PENDING_INDEPENDENT_RETEST",
+        "scope": "Build-time title substitution in four Vite configs",
+        "description": "Replacement-string processing interprets dollar replacement tokens in catalog text instead of preserving the exact escaped title. Current English defaults and runtime plain-text handling are separate.",
+        "source": "supervision/reviews/S2B/review-021/S2B-UI-021.md",
+        "author_response": "Immutable023 contains literal callback regressions and exact catalog/preflight; original021 and failed histories unchanged. No author-declared closure.",
+        "closure_requires": "Sealed B finding, immutable source-bound repair and independent special-token/exact-title regression disposition.",
+        "reported_at_utc": "2026-09-09T07:12:03.249552+00:00",
+        "reported_source": "Direct S2A relay during20260909T0709 heartbeat; B final report not yet sealed or verified.",
+        "confirmed_at_utc": "2026-09-09T07:24:55.516990+00:00",
+        "review_identity_evidence": "supervision/monitoring/S2B-UI-021-identity.json",
+        "independent_reproduction": "All four actual config hooks fail three literal-token values;24cases12pass12fail, current defaults and separate runtime path pass.",
+        "repair_request": "S2A-REQ-023",
+        "repair_identity_evidence": "supervision/monitoring/S2A-REQ-023-identity.json"
+      },
+      {
+        "id": "S2B-UI-021-F02",
+        "severity": "P3",
+        "status": "REPAIRED_PENDING_INDEPENDENT_RETEST",
+        "scope": "REQ021 frozen test-input packaging",
+        "description": "Exact legacy error-catalog bytes are absent from715-file packet although SOURCE-INPUT pins their hash. B preserves29pass/one ENOENT before separately supplementing immutable020 bytes; no claim that original021 is self-contained.",
+        "source": "supervision/reviews/S2B/review-021/S2B-UI-021.md",
+        "author_response": "Immutable023 contains literal callback regressions and exact catalog/preflight; original021 and failed histories unchanged. No author-declared closure.",
+        "closure_requires": "Sealed B evidence, immutable inclusion/provenance of exact missing dependency and independent isolated-test disposition with supplementation and failures disclosed.",
+        "reported_at_utc": "2026-09-09T07:12:03.249552+00:00",
+        "reported_source": "Direct S2A relay during20260909T0709 heartbeat; B final report not yet sealed or verified.",
+        "confirmed_at_utc": "2026-09-09T07:24:55.516990+00:00",
+        "review_identity_evidence": "supervision/monitoring/S2B-UI-021-identity.json",
+        "independent_reproduction": "Isolated untouched715 packet runs29units successfully and fails one ENOENT; exact required SHA a42c1ce2b9e943f4794ec365a60476b689711afa9aa5fa0aae33ed67c5380557 comes from separately frozen020 supplement before continuation30pass.",
+        "repair_request": "S2A-REQ-023",
+        "repair_identity_evidence": "supervision/monitoring/S2A-REQ-023-identity.json"
+      }
+    ]
+  },
+  "closed_findings": [
+    "S1B-REG-035-F01",
+    "S1B-REG-035-F02",
+    "S1B-REG-035-F03",
+    "S2B-UI-021-F01",
+    "S2B-UI-021-F02"
+  ],
+  "verified_identities": [
+    "supervision/monitoring/S1B-REV-036-identity.json",
+    "supervision/monitoring/S2B-UI-023-identity.json"
+  ],
+  "verified_entries": [
+    31,
+    1093
+  ],
+  "resumption": {
+    "at_utc": "2026-09-09T07:42:35.656152+00:00",
+    "reason": "REQ036 repair turn completed at cursor12 while documented independent catalog/reconciliation contract work remained ready; sent one concrete continuation.",
+    "prior_cursor": "16b692b0-43ae-4d1a-b3e9-cda9fd51035b:12",
+    "new_cursor": "16b692b0-43ae-4d1a-b3e9-cda9fd51035b:13",
+    "new_turn": "01a0851b-7442-7342-bcdf-50795fd9eb40",
+    "evidence": "supervision/monitoring/20260909T0737-heartbeat.json"
+  },
+  "ui_freshness": "024 OnBehalfExamples and copy changed07:39; B starts022 after023. No duplicate UI resume from stale metadata.",
+  "messages_sent": 1,
+  "user_action_required": false,
+  "stage_acceptance": "UNCHANGED_NOT_GRANTED"
+}

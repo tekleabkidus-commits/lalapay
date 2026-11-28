@@ -1,0 +1,200 @@
+{
+  "scope": "Inert memory journal and fake POSIX object only; no real operational open/write/fsync/material",
+  "negative_event_cases": 26,
+  "uncertain_backend_controls": [
+    {
+      "fault": "before",
+      "retained_lengths": [],
+      "backend_calls": 1,
+      "sequence": 0,
+      "terminal": true
+    },
+    {
+      "fault": "after",
+      "retained_lengths": [
+        682
+      ],
+      "backend_calls": 1,
+      "sequence": 0,
+      "terminal": true
+    },
+    {
+      "fault": "partial",
+      "retained_lengths": [
+        31
+      ],
+      "backend_calls": 1,
+      "sequence": 0,
+      "terminal": true
+    }
+  ],
+  "concurrency": {
+    "threads": 8,
+    "records": 64,
+    "global_sequences": "1..64",
+    "one_bounded_JSONL_line_each": true
+  },
+  "uint64_last_sequence_then_exhaustion": true,
+  "mocked_constructor_cases": [
+    {
+      "fault": null,
+      "opens": [
+        {
+          "path": "C:\\Users\\Kidus\\Documents\\ChatGPT\\Lapay\\supervision\\reviews\\S1B\\r22\\empty-metadata-directory",
+          "flags": 7,
+          "mode": null,
+          "dir_fd": null
+        },
+        {
+          "path": "audit-dddddddddddddddddddddddddddddddd.jsonl",
+          "flags": 124,
+          "mode": 384,
+          "dir_fd": 41
+        }
+      ],
+      "fsyncs": [
+        42,
+        41,
+        42
+      ],
+      "close_attempts": [
+        42,
+        41
+      ]
+    },
+    {
+      "fault": "directory_mode",
+      "opens": [
+        {
+          "path": "C:\\Users\\Kidus\\Documents\\ChatGPT\\Lapay\\supervision\\reviews\\S1B\\r22\\empty-metadata-directory",
+          "flags": 7,
+          "mode": null,
+          "dir_fd": null
+        }
+      ],
+      "fsyncs": [],
+      "close_attempts": [
+        41
+      ]
+    },
+    {
+      "fault": "directory_owner",
+      "opens": [
+        {
+          "path": "C:\\Users\\Kidus\\Documents\\ChatGPT\\Lapay\\supervision\\reviews\\S1B\\r22\\empty-metadata-directory",
+          "flags": 7,
+          "mode": null,
+          "dir_fd": null
+        }
+      ],
+      "fsyncs": [],
+      "close_attempts": [
+        41
+      ]
+    },
+    {
+      "fault": "file_mode",
+      "opens": [
+        {
+          "path": "C:\\Users\\Kidus\\Documents\\ChatGPT\\Lapay\\supervision\\reviews\\S1B\\r22\\empty-metadata-directory",
+          "flags": 7,
+          "mode": null,
+          "dir_fd": null
+        },
+        {
+          "path": "audit-dddddddddddddddddddddddddddddddd.jsonl",
+          "flags": 124,
+          "mode": 384,
+          "dir_fd": 41
+        }
+      ],
+      "fsyncs": [],
+      "close_attempts": [
+        42,
+        41
+      ]
+    },
+    {
+      "fault": "file_links",
+      "opens": [
+        {
+          "path": "C:\\Users\\Kidus\\Documents\\ChatGPT\\Lapay\\supervision\\reviews\\S1B\\r22\\empty-metadata-directory",
+          "flags": 7,
+          "mode": null,
+          "dir_fd": null
+        },
+        {
+          "path": "audit-dddddddddddddddddddddddddddddddd.jsonl",
+          "flags": 124,
+          "mode": 384,
+          "dir_fd": 41
+        }
+      ],
+      "fsyncs": [],
+      "close_attempts": [
+        42,
+        41
+      ]
+    },
+    {
+      "fault": "file_sync",
+      "opens": [
+        {
+          "path": "C:\\Users\\Kidus\\Documents\\ChatGPT\\Lapay\\supervision\\reviews\\S1B\\r22\\empty-metadata-directory",
+          "flags": 7,
+          "mode": null,
+          "dir_fd": null
+        },
+        {
+          "path": "audit-dddddddddddddddddddddddddddddddd.jsonl",
+          "flags": 124,
+          "mode": 384,
+          "dir_fd": 41
+        }
+      ],
+      "fsyncs": [
+        42
+      ],
+      "close_attempts": [
+        42,
+        41
+      ]
+    },
+    {
+      "fault": "directory_sync",
+      "opens": [
+        {
+          "path": "C:\\Users\\Kidus\\Documents\\ChatGPT\\Lapay\\supervision\\reviews\\S1B\\r22\\empty-metadata-directory",
+          "flags": 7,
+          "mode": null,
+          "dir_fd": null
+        },
+        {
+          "path": "audit-dddddddddddddddddddddddddddddddd.jsonl",
+          "flags": 124,
+          "mode": 384,
+          "dir_fd": 41
+        }
+      ],
+      "fsyncs": [
+        42,
+        41
+      ],
+      "close_attempts": [
+        42,
+        41
+      ]
+    }
+  ],
+  "mocked_partial_write": "3-byte suffix retained; backend terminal; no retry",
+  "failure_callback_reentry": {
+    "journal_disabled": true,
+    "backend_calls": 1,
+    "callback_calls": 1,
+    "callback_entered": true,
+    "original_call_returned": false,
+    "thread_alive_after_bounded_join": true,
+    "result": "Deadlock: callback invoked while non-reentrant journal lock is held"
+  },
+  "finding": "S1B-AUD-022-F01"
+}

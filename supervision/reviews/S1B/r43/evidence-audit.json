@@ -1,0 +1,201 @@
+{
+  "two_command_input_log_joins": [
+    {
+      "receipt": "evidence/e0/resumed/commands/20260909T182738-watchdog043-unchanged042-reproduction-cf58ae.json",
+      "log": "evidence/e0/resumed/commands/20260909T182738-watchdog043-unchanged042-reproduction-cf58ae.log",
+      "exit_code": 0,
+      "outcome": "DEFECT_REPRODUCED_NOT_CANDIDATE_PASS",
+      "test_input": "work/watchdog043/reproduce042.py",
+      "test_sha256": "fb418c0b253c6ca1f2f55dd36c2533f53a2f419d115961de2f170b3763fc060b",
+      "code_input": "supervision/requests/S1A/S1A-REQ-042/candidate-fixture/watchdog_controller.py",
+      "code_sha256": "7ed87dcd7e70be6c3d65ee2a45b342cab29db8413979ffcaa3b005248b919967",
+      "argv": [
+        "C:/Users/Kidus/Documents/ChatGPT/Lapay/work/.venv/Scripts/python.exe",
+        "-B",
+        "reproduce042.py"
+      ],
+      "cwd": "C:\\Users\\Kidus\\Documents\\ChatGPT\\Lapay\\work\\watchdog043",
+      "platform": "Windows-11-10.0.26200-SP0",
+      "raw_log_sha256": "57a9e23fa3acb652a0acea14be5fa959bd9b948d0f8b5ccc8670730065f4a272"
+    },
+    {
+      "receipt": "evidence/e0/resumed/commands/20260909T182845-watchdog043-final-repair-017646.json",
+      "log": "evidence/e0/resumed/commands/20260909T182845-watchdog043-final-repair-017646.log",
+      "exit_code": 0,
+      "outcome": "PASS_37_METHODS",
+      "test_input": "candidate-fixture/test_watchdog_controller.py",
+      "test_sha256": "a7758f3a2bf3291a91a53bda05e104f834a6ccb7fa5f12da4cce6ed730d46a9f",
+      "code_input": "candidate-fixture/watchdog_controller.py",
+      "code_sha256": "64f3429f77b5c035c984a98882377d0f337baced6559736df494351747fe55fd",
+      "argv": [
+        "C:/Users/Kidus/Documents/ChatGPT/Lapay/work/.venv/Scripts/python.exe",
+        "-B",
+        "test_watchdog_controller.py"
+      ],
+      "cwd": "C:\\Users\\Kidus\\Documents\\ChatGPT\\Lapay\\candidate-fixture",
+      "platform": "Windows-11-10.0.26200-SP0",
+      "raw_log_sha256": "476b2f6f7e12eb5b9da0ac5148d4c28b63257dd0235c47f7ca63818f332c8f62"
+    }
+  ],
+  "exact_single_phase_token_addition": true,
+  "initial34_methods_unchanged_in_final37": true,
+  "three_exact_diffs": [
+    {
+      "file": "watchdog_controller.py",
+      "before_sha256": "7ed87dcd7e70be6c3d65ee2a45b342cab29db8413979ffcaa3b005248b919967",
+      "after_sha256": "64f3429f77b5c035c984a98882377d0f337baced6559736df494351747fe55fd",
+      "author_diff_sha256": "c0cafc202a1a3b907cb34e5bf5e2cd54d04244808c1b44d1ff6caacd9db02c75"
+    },
+    {
+      "file": "test_watchdog_controller.py",
+      "before_sha256": "b96764b10b078daf5fef0053351ef324da34c2741aa477122d73666040cb430b",
+      "after_sha256": "a7758f3a2bf3291a91a53bda05e104f834a6ccb7fa5f12da4cce6ed730d46a9f",
+      "author_diff_sha256": "6f7aa3d9fc44f7e8fafbede8b01628e980d3071ebf37c3957e9e9a531181331a"
+    },
+    {
+      "file": "WATCHDOG-CONTROLLER.md",
+      "before_sha256": "ad41b8eb9751d221d648034bde3adba45ae9c2642d6fef3e74a9f4d47666c608",
+      "after_sha256": "2df2a9c12e9a8d0933f8e94ba5cd4451318801f133cd1763a1c005be7a666d9a",
+      "author_diff_sha256": "46e52cdba739ca002873bf728f455ffeecfe123ce65c46631fbb1a9c35dd971f"
+    }
+  ],
+  "author_unchanged042_reproduction_matches_B18_failures_and4_snapshots": true,
+  "all15_A53_prefixes": [
+    {
+      "path": "delivery/engineering/E00/EXECUTION.md",
+      "A53_prefix_bytes": 253472,
+      "A53_prefix_sha256": "15ff486641a11fec86948c7d060d2415ec6219ea366f12153ad23a961ea515f0"
+    },
+    {
+      "path": "claude-codex-stage-kit-1.0.1/CONTINUITY-REGISTER.md",
+      "A53_prefix_bytes": 281754,
+      "A53_prefix_sha256": "a0e8ebccbb3a0a949c836c6ccea1a5536258b2bb16e47ceaaabac55a7f508da9"
+    },
+    {
+      "path": "claude-codex-stage-kit-1.0.1/engineering/E00/SESSION-HANDOFF.md",
+      "A53_prefix_bytes": 258667,
+      "A53_prefix_sha256": "a820e31738b55cf3f4f5773893a5e1879f8920a2a6523e11ceba0c9ade4b95c8"
+    },
+    {
+      "path": "delivery/engineering/E00/E0.01/EXECUTION.md",
+      "A53_prefix_bytes": 228117,
+      "A53_prefix_sha256": "f87523569b9d58e9e1b7e99ac8f1529ba9a42ecb60319c3f69465d3b7bb43ef3"
+    },
+    {
+      "path": "claude-codex-stage-kit-1.0.1/engineering/E00/E0.01/SESSION-HANDOFF.md",
+      "A53_prefix_bytes": 239246,
+      "A53_prefix_sha256": "0a3bbc2433b815fea5d465e337a40973fac023893bbe941767ff11061fd2f846"
+    },
+    {
+      "path": "delivery/engineering/E00/E0.02/EXECUTION.md",
+      "A53_prefix_bytes": 229259,
+      "A53_prefix_sha256": "db8f3a825d2c5fd633ec0dadc034dc0aab7f8eed635b6aa28f850559acca6e8d"
+    },
+    {
+      "path": "claude-codex-stage-kit-1.0.1/engineering/E00/E0.02/SESSION-HANDOFF.md",
+      "A53_prefix_bytes": 229116,
+      "A53_prefix_sha256": "ca14e75eca87b16880a9d3cf401f87dc26ba975ebf9dc28d0b3cccc30b73d33d"
+    },
+    {
+      "path": "delivery/engineering/E00/E0.03/EXECUTION.md",
+      "A53_prefix_bytes": 235733,
+      "A53_prefix_sha256": "2e0c4c8c576fb8b1b6f97fbb08a98892a94199709e35e5957a44560d14322e5a"
+    },
+    {
+      "path": "claude-codex-stage-kit-1.0.1/engineering/E00/E0.03/SESSION-HANDOFF.md",
+      "A53_prefix_bytes": 231644,
+      "A53_prefix_sha256": "b8806d446d5e93863ff906da218f1f5808b92acc55c0859cf0d4943b3b847e88"
+    },
+    {
+      "path": "delivery/engineering/E00/E0.04/EXECUTION.md",
+      "A53_prefix_bytes": 229964,
+      "A53_prefix_sha256": "f77c3b86f8eb6f53edb9eb0b6a47b3e571fdfe37dbc106a674ba3f51f232458c"
+    },
+    {
+      "path": "claude-codex-stage-kit-1.0.1/engineering/E00/E0.04/SESSION-HANDOFF.md",
+      "A53_prefix_bytes": 231162,
+      "A53_prefix_sha256": "fae4958fa73c720d2436deff61948c848671fc3f37534c23bc856acb570e431e"
+    },
+    {
+      "path": "delivery/engineering/E00/E0.05/EXECUTION.md",
+      "A53_prefix_bytes": 223331,
+      "A53_prefix_sha256": "e9a5fb6aa5eb37d3805920456d7e7c016a89deaefed5df8e663640d66c796e7e"
+    },
+    {
+      "path": "claude-codex-stage-kit-1.0.1/engineering/E00/E0.05/SESSION-HANDOFF.md",
+      "A53_prefix_bytes": 224515,
+      "A53_prefix_sha256": "92edbfd89990500820249b290e4f62f5daaec97fa2160f11b8205157e0c11110"
+    },
+    {
+      "path": "delivery/engineering/E00/E0.06/EXECUTION.md",
+      "A53_prefix_bytes": 230621,
+      "A53_prefix_sha256": "dae3c0545ec428277b2ad4a7d1533495a66d00c04a275b116f67c29d9bb1ba14"
+    },
+    {
+      "path": "claude-codex-stage-kit-1.0.1/engineering/E00/E0.06/SESSION-HANDOFF.md",
+      "A53_prefix_bytes": 231717,
+      "A53_prefix_sha256": "ac931d15eda3e61884a49cd3d78680c80da8ab3a3a94f0ef9672da48c7650522"
+    }
+  ],
+  "five_actual_source_body_joins": [
+    {
+      "section": "7",
+      "actual_heading": "Bounded local/CI PostgreSQL fixture contract (CHG-0009)",
+      "bytes": 2866,
+      "body_sha256": "88b9d02b9195859ad1767bac61832efd246fad141083f88e8d8e639474b67090"
+    },
+    {
+      "section": "9.2",
+      "actual_heading": "Root bootstrap, audit and plaintext lifetime",
+      "bytes": 5350,
+      "body_sha256": "f2ba079632475b874b9fb170f081ad0c11729534825feac69e026142eb834384"
+    },
+    {
+      "section": "10",
+      "actual_heading": "Bootstrap, TLS and role separation",
+      "bytes": 5219,
+      "body_sha256": "4af7451c81d7a0089947b893b3ba821b2125a32458933e243441bc93cf1d053d"
+    },
+    {
+      "section": "11",
+      "actual_heading": "Expiry, interruption and cleanup",
+      "bytes": 2444,
+      "body_sha256": "79a3f17b4ede33af930a6995e668fdc1977ec91c3b2b6b21b66d15362257505d"
+    },
+    {
+      "section": "12",
+      "actual_heading": "Qualification phases and required evidence",
+      "bytes": 5126,
+      "body_sha256": "7b369d52aa11e0a8d3b837a09bfdf001ec116633d6c062228b736d8dac5fdf6a"
+    }
+  ],
+  "source_protocol_registry_controller_phases_agree": [
+    "PRECHECK",
+    "AUDIT_READY",
+    "ROOT_READY",
+    "CERTIFICATE_ISSUE",
+    "INITDB",
+    "TLS_START",
+    "TLS_VERIFIED",
+    "PROVISION",
+    "TEST",
+    "TEARDOWN",
+    "CLEANUP_PENDING"
+  ],
+  "r42_evidence_preserved": 29,
+  "r42_B_copies_preserved": 237,
+  "frozen042_members_preserved": 274,
+  "supplemental_postfreeze_inputs": [
+    {
+      "original_path": "work/watchdog043/verify_frozen043.py",
+      "copied_file": "verify_frozen043.py",
+      "sha256": "3d2c5108398ddd3a3c31e68446298676ee4baeefe74e75e9bdce819a121ec196"
+    },
+    {
+      "original_path": "evidence/e0/resumed/watchdog043-freeze-verification.json",
+      "copied_file": "watchdog043-freeze-verification.json",
+      "sha256": "860f81a54c368fc73dc2ad2308eb91cebbb025b32f1c14ea9a018fcdf4cd2404"
+    }
+  ],
+  "scope": "Bounded phase repair provenance; original defects retained. No old original scratch read, new scratch/writer, host/Linux/resource/operational qualification or broad original/archive sweep."
+}

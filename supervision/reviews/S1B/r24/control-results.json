@@ -1,0 +1,61 @@
+{
+  "orderly_admin_cleanup_controls": [
+    {
+      "plane": "local",
+      "orderly_start": "PROVISION",
+      "orderly_admin_channel_allowed": true,
+      "cleanup_after_clock_failure": true
+    },
+    {
+      "plane": "local",
+      "orderly_start": "TEST",
+      "orderly_admin_channel_allowed": true,
+      "cleanup_after_clock_failure": true
+    },
+    {
+      "plane": "ci",
+      "orderly_start": "PROVISION",
+      "orderly_admin_channel_allowed": true,
+      "cleanup_after_clock_failure": true
+    },
+    {
+      "plane": "ci",
+      "orderly_start": "TEST",
+      "orderly_admin_channel_allowed": true,
+      "cleanup_after_clock_failure": true
+    }
+  ],
+  "terminal_clock_faults": [
+    "mono-bool",
+    "mono-nan",
+    "mono-inf",
+    "mono-overflow",
+    "mono-backward",
+    "exact-expiry",
+    "wall-bool",
+    "wall-backward",
+    "wall-float",
+    "clock-divergence"
+  ],
+  "effect_failures": [
+    {
+      "kind": "leave",
+      "terminal": true,
+      "no_acknowledgment_retained": true
+    },
+    {
+      "kind": "enter",
+      "terminal": true,
+      "no_acknowledgment_retained": true
+    },
+    {
+      "kind": "destroy",
+      "terminal": true,
+      "no_acknowledgment_retained": true
+    }
+  ],
+  "concurrent_registry_attempts": 16,
+  "successful_claims": 1,
+  "old_run_reuse_denied": true,
+  "all_workers_completed": true
+}

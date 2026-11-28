@@ -1,0 +1,335 @@
+{
+  "records": [
+    {
+      "unitId": "SRC072-U0048",
+      "docId": "frontend/03",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/frontend/03-TENANT-BACKOFFICE-UX.md",
+      "fileSha256": "ce28d3ade44f8b56a9caf0c86117e2d9d78b2ce8f10a334f1817b192d12d9285",
+      "startLine": 100,
+      "endLine": 100,
+      "text": "The report page shows each day's persisted historical timezone and UTC boundaries, **OPEN | CLOSING | FINAL**, revision, publication timestamp and download action. OPEN/Closing data is provisional and cannot be presented as a final statement. If completeness is uncertain, explain “Still closing” and link the support/ops case; do not offer “force final.” Final artifacts contain saved canonical rows and totals. Pagination and exports pin one revision. A correction publishes a new revision with supersedes link and durable notice; retain and label the old revision rather than overwriting it. Authorized staff follow the correction owner in `api/02 §8`/`api/03`, with evidence, reason and audit. Corrections change reporting, never execute a second wallet operation.",
+      "textSha256": "36d144bf1a1963b5ce05adc0d40624f476c219883df575853fbfd42809ca569e"
+    },
+    {
+      "unitId": "SRC072-U0049",
+      "docId": "frontend/03",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/frontend/03-TENANT-BACKOFFICE-UX.md",
+      "fileSha256": "ce28d3ade44f8b56a9caf0c86117e2d9d78b2ce8f10a334f1817b192d12d9285",
+      "startLine": 102,
+      "endLine": 102,
+      "text": "Use the shared five-withdrawal fixture in `domains/20`: five requests ×2,000, four completed, one cancelled ⇒ requested 10,000 if viewing creation-based requests; confirmed 8,000 and cancelled 2,000 if all terminal events fall in the selected finality window. The request and completion days need not match. Exceptional provider-unfinalized agent credits have their own field and label. A zero-activity FINAL day has a valid empty artifact and zero-valued totals; “not available” is different from zero.",
+      "textSha256": "f629375ef026be45792bc3bcb2a1037288419de2275a91db619af513fd6acd09"
+    },
+    {
+      "unitId": "SRC077-U0035",
+      "docId": "frontend/08",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/frontend/08-FRONTEND-STATE-MANAGEMENT.md",
+      "fileSha256": "bd7b9d3ff37c8d349ca039c741aff17b532d92c564a57b3ad40c558e5d80f11a",
+      "startLine": 76,
+      "endLine": 76,
+      "text": "Cache FINAL statements by tenant + day/report kind + revision (and cursor), not just day. Store their immutable header/row/totals payload as received; live transaction resources must not mutate a saved statement projection. Latest-revision metadata has a separate invalidatable key and surfaces a correction notice. Unavailable/stale metric envelopes retain their availability flags; never coerce null to zero.",
+      "textSha256": "9f3beca4c7494a1b84946fe874cd2efecf308ecf67093ebeeda1a8f42f618463"
+    },
+    {
+      "unitId": "SRC079-U0027",
+      "docId": "frontend/10",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/frontend/10-FRONTEND-ACCESSIBILITY-RESPONSIVENESS.md",
+      "fileSha256": "69e0317322e786cf836d838fdd48f6d4a8a690c4f589a5300b4aae54b2d773af",
+      "startLine": 60,
+      "endLine": 60,
+      "text": "Transfer confirmations announce the permitted recipient identity, parent debit and own resulting availability, gross recipient credit, and safe recovery warning as one understandable consequence. Accessible labels must obey the same privacy boundary as visible text: exact child debt, recovery and resulting child balances are available only to the recipient and authorized staff (`frontend/02 §6B`). Write-off confirmation explicitly announces that access and float do not change. OPEN/CLOSING/FINAL, written-off/recovered and NOT_CONFIGURED/zero/stale use words, not color alone. Revision notices are keyboard reachable and link both saved versions. Test these dialogs and notices with keyboard and screen reader, including mobile full-screen sheets; technical preview tokens and lock names never appear in user copy.",
+      "textSha256": "443ec541ebcad9348f7251c46e436d62a420f7ae938ab8f6fae3f47edd36b47d"
+    },
+    {
+      "unitId": "SRC058-U0032",
+      "docId": "domains/20",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/domains/20-REPORTING.md",
+      "fileSha256": "33f1edf368e45d4eb8efe7458b2cd53f781674816026315f2cc7adedd9b25c2c",
+      "startLine": 57,
+      "endLine": 57,
+      "text": "| `OPEN` | Window has not ended; any served preview is provisional | `closed: false` |",
+      "textSha256": "218dd153f34f8d5481ea4bd6bd6729f1b4d7753499a85b476db3e63aae667288"
+    },
+    {
+      "unitId": "SRC058-U0033",
+      "docId": "domains/20",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/domains/20-REPORTING.md",
+      "fileSha256": "33f1edf368e45d4eb8efe7458b2cd53f781674816026315f2cc7adedd9b25c2c",
+      "startLine": 58,
+      "endLine": 58,
+      "text": "| `CLOSING` | Window ended; awaiting a drained capture with `H >= window.to`, verification or publication | `closed: false` |",
+      "textSha256": "42f6ec36d4fbc6d221453600d0c14dd5ede1662752b78a0e93bbba134d2d7ca5"
+    },
+    {
+      "unitId": "SRC058-U0034",
+      "docId": "domains/20",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/domains/20-REPORTING.md",
+      "fileSha256": "33f1edf368e45d4eb8efe7458b2cd53f781674816026315f2cc7adedd9b25c2c",
+      "startLine": 59,
+      "endLine": 59,
+      "text": "| `FINAL` | Complete canonical content published as an immutable revision | `closed: true` |",
+      "textSha256": "fb902bdf88577761907aa555393c8a26d295fe0f43ea29e90e2051e7c1091350"
+    },
+    {
+      "unitId": "SRC058-U0035",
+      "docId": "domains/20",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/domains/20-REPORTING.md",
+      "fileSha256": "33f1edf368e45d4eb8efe7458b2cd53f781674816026315f2cc7adedd9b25c2c",
+      "startLine": 61,
+      "endLine": 61,
+      "text": "If a lock cannot drain, history is missing, a capture is incomplete, or count/digest checks fail, remain CLOSING with an operations alert and a safe status reason. Elapsed grace does not turn CLOSING into FINAL. Scheduled and on-demand generation use the identical protocol; duplicate work converges through DB uniqueness. Previews are captured snapshots with `snapshot_id` and bound pages, not mixtures of successive live reads. An unavailable preview returns empty rows with `preview_available:false`, never misleading zero totals; totals/digest are null until a capture exists.",
+      "textSha256": "ae93b7b553d8cd36b9207a7da835f7338b066985f9575d0acdc2a0cb7793d423"
+    },
+    {
+      "unitId": "SRC058-U0037",
+      "docId": "domains/20",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/domains/20-REPORTING.md",
+      "fileSha256": "33f1edf368e45d4eb8efe7458b2cd53f781674816026315f2cc7adedd9b25c2c",
+      "startLine": 65,
+      "endLine": 65,
+      "text": "Persist **canonical serialized header and every projected row**, ordered deterministically, totals, schema/canonicalization version, digest, capture ID and scope (`tenant_id`, credential lineage where public, day, revision). Row IDs and `source_max_ledger_id` are audit aids only. Never reconstruct a published revision by joining its IDs to mutable source. The canonical allowlist excludes `provider_reversal_status` and all review/risk/staff/PII fields. Live status and webhook views may change after terminal state: a Flow-24 re-confirm can change `provider_finality: NONE → FINALIZED` and `resource_version`. That must not mutate an old revision or an existing feed snapshot.",
+      "textSha256": "149f173f42dbec0aed7e9ad10c557544e4b443f56df92bf4af764ba7fcd2bcc2"
+    },
+    {
+      "unitId": "SRC058-U0038",
+      "docId": "domains/20",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/domains/20-REPORTING.md",
+      "fileSha256": "33f1edf368e45d4eb8efe7458b2cd53f781674816026315f2cc7adedd9b25c2c",
+      "startLine": 67,
+      "endLine": 67,
+      "text": "Revision 1 is the first FINAL publication. A proven correction to a published projection creates revision N+1, with `supersedes_revision`, reason, timestamp and immutable notice; all prior content remains downloadable. An authorized reporting service publishes the replacement only after verifying source evidence and totals. For a confirmed post-terminal finality update the affected original finality day's scoped statement is automatically queued for a replacement; `finalized_at` does not move. Manual data-error corrections require independently approved evidence under `reports.statements.correct`, with no balance mutation from reporting. An OPEN publication record exists for each known lineage/day before its first capture (created on first terminal event or zero-day generation, and backfilled during migration). Any eligible post-terminal source update queues a correction request against that record even if no FINAL revision exists yet; its source version lets the capture mark only the changes it actually included. Capture and correction request carry the affected scope; a request arriving after a capture is retained for the next revision. No lost update between capture and publication is allowed.",
+      "textSha256": "4b3c1680de10f009671090a2f9bf495084db601386f3bc75f66f9c0707ed72e1"
+    },
+    {
+      "unitId": "SRC058-U0039",
+      "docId": "domains/20",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/domains/20-REPORTING.md",
+      "fileSha256": "33f1edf368e45d4eb8efe7458b2cd53f781674816026315f2cc7adedd9b25c2c",
+      "startLine": 69,
+      "endLine": 69,
+      "text": "`GET /v2/statement-notices` is the durable discovery path (`api/02 §8.3`); notifications are optional accelerators, never the only correction channel. Consumers deduplicate notices, fetch all pages of the specified revision, verify the digest, then **replace** the previous day's contribution atomically. They must not append both revisions or use a notice to credit/debit a player wallet. Later ledger adjustments retain their own posting day; corrections to a statement describe evidence, not a second financial posting.",
+      "textSha256": "c3a843c10d48dee2184d88a704ebe1c9aec11292d876a1357b1118a379ccfbbe"
+    },
+    {
+      "unitId": "SRC058-U0048",
+      "docId": "domains/20",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/domains/20-REPORTING.md",
+      "fileSha256": "33f1edf368e45d4eb8efe7458b2cd53f781674816026315f2cc7adedd9b25c2c",
+      "startLine": 83,
+      "endLine": 83,
+      "text": "A narrower authenticated scope does not establish materialized coverage for a different lineage, filter or day. `safe_through` is a tenant admission floor; `report_captures` scope, range, source versions and complete contents establish that capture's coverage. A historical query must capture its entire requested scope or reuse a matching complete retained capture; its lower bound is never silently raised to the tenant's latest checkpoint. Verified empty coverage is a zero result; missing coverage is unavailable.",
+      "textSha256": "5f3e78d9138bec13a895b0a137fd4a33b5e407afabbf9829431a81b04f08aac5"
+    },
+    {
+      "unitId": "SRC058-U0053",
+      "docId": "domains/20",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/domains/20-REPORTING.md",
+      "fileSha256": "33f1edf368e45d4eb8efe7458b2cd53f781674816026315f2cc7adedd9b25c2c",
+      "startLine": 93,
+      "endLine": 93,
+      "text": "**Failure and enablement.** A size rejection uses the existing feed `VALIDATION_FAILED` response with safe range-narrowing guidance; transient admission/cancellation failure uses `SERVICE_UNAVAILABLE` plus `Retry-After` (`api/02`). Daily work remains CLOSING with an alert; an existing FINAL revision remains available while its correction is pending. Final canonicalization, hashing, export assembly and repeated downloads use committed contents outside the gate. Capture enablement and each scale-tier promotion require configured row/byte limits and measured largest-supported-day/feed tests satisfying both writer-wait and capture budgets under concurrent financial load. If an indivisible day cannot fit, that tier's final-publication support is not ready; reducing returned rows is not a remedy. These are proposed acceptance requirements, not runtime results.",
+      "textSha256": "66c01c5f422bc2ab40b05d942aae5a4d0b5a5dbba5c93bf60557c01d9695f2c5"
+    },
+    {
+      "unitId": "SRC008-U0047",
+      "docId": "api/02",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/api/02-PROVIDER-PUBLIC-API.md",
+      "fileSha256": "3fc0ab0b2fb103033d8ec43c3f3fc94caeab1b580f29fe834fa4057b57170163",
+      "startLine": 96,
+      "endLine": 96,
+      "text": "Day means the stored historical tenant window, resolved from effective `tenant_settings_history` and persisted as `statement_day_windows`; echo its timezone and UTC bounds. Do not use current tenant timezone to reinterpret an earlier day. Query parameters: `revision` (positive integer; omit for latest published revision), `cursor`, `limit` (100 default/200 maximum). All pages bind scope/day/revision/capture; a page cannot switch to a newer revision after another has been published.",
+      "textSha256": "d4240c0afea6e764d5a16a0d63b0c9044a3209a93bb7dfbd18e9ef96089f4ad0"
+    },
+    {
+      "unitId": "SRC008-U0049",
+      "docId": "api/02",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/api/02-PROVIDER-PUBLIC-API.md",
+      "fileSha256": "3fc0ab0b2fb103033d8ec43c3f3fc94caeab1b580f29fe834fa4057b57170163",
+      "startLine": 100,
+      "endLine": 100,
+      "text": "`DailyStatement` is `{schema_version:2,canonicalization:\"RFC8785\",day,timezone,window:{from,to},currency,state,closed,revision,supersedes_revision,row_count,totals,rows,digest,generated_at,preview_available,correction_notice,meta}`. State is OPEN/CLOSING/FINAL; closed is exactly `(state == FINAL)` for compatibility. FINAL has revision>=1, row_count/totals/digest present and non-null. For OPEN/CLOSING, revision/supersedes_revision are null; a captured preview has provisional totals/digest and `preview_available:true`. With no complete preview, use `preview_available:false`, row_count/totals/digest null and rows[] — unavailable is not zero. `correction_notice` is null for initial publication, otherwise §8.3 shape. `meta` includes next_cursor, has_more, snapshot_id and for provisional snapshots expires_at. Page row length is distinct from whole-artifact row_count.",
+      "textSha256": "d17853fb48026f7100eba7fee2763cc45b26f71b723ced2c69f18acb44e56414"
+    },
+    {
+      "unitId": "SRC008-U0050",
+      "docId": "api/02",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/api/02-PROVIDER-PUBLIC-API.md",
+      "fileSha256": "3fc0ab0b2fb103033d8ec43c3f3fc94caeab1b580f29fe834fa4057b57170163",
+      "startLine": 102,
+      "endLine": 102,
+      "text": "All totals are **for rows whose finality is in this statement's window**, even the field named requested_amount. They are not a same-day request-creation report. The exact totals shape is:",
+      "textSha256": "485a3152c02e9e680b0afd57d9fd6665312c8a3a5e34399179a3a1695f97d4f7"
+    },
+    {
+      "unitId": "SRC008-U0057",
+      "docId": "api/02",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/api/02-PROVIDER-PUBLIC-API.md",
+      "fileSha256": "3fc0ab0b2fb103033d8ec43c3f3fc94caeab1b580f29fe834fa4057b57170163",
+      "startLine": 110,
+      "endLine": 110,
+      "text": "| withdrawals.count / requested_amount | All terminal withdrawal rows / their requested amount |",
+      "textSha256": "acf6741c48f6c153f8f6d1440b853347e8c0cb0a01ec72c36532df434d74698a"
+    },
+    {
+      "unitId": "SRC008-U0058",
+      "docId": "api/02",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/api/02-PROVIDER-PUBLIC-API.md",
+      "fileSha256": "3fc0ab0b2fb103033d8ec43c3f3fc94caeab1b580f29fe834fa4057b57170163",
+      "startLine": 111,
+      "endLine": 111,
+      "text": "| withdrawals.confirmed_count / confirmed_amount | Projection CONFIRMED, **including exception credits**; use withdrawal amount |",
+      "textSha256": "3a867382f84cdd9a92df2445cc7015f00cd2acb3b008e07e587fcf52ab23f0d8"
+    },
+    {
+      "unitId": "SRC008-U0059",
+      "docId": "api/02",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/api/02-PROVIDER-PUBLIC-API.md",
+      "fileSha256": "3fc0ab0b2fb103033d8ec43c3f3fc94caeab1b580f29fe834fa4057b57170163",
+      "startLine": 112,
+      "endLine": 112,
+      "text": "| withdrawals.confirmed_provider_finalized_count / confirmed_provider_finalized_amount | Confirmed rows with provider_finality FINALIZED — proven wallet-finalized subset |",
+      "textSha256": "ff1ef7c8633c3872ece6696b334a090be034c01deb60ef6035b568b27cafc499"
+    },
+    {
+      "unitId": "SRC008-U0060",
+      "docId": "api/02",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/api/02-PROVIDER-PUBLIC-API.md",
+      "fileSha256": "3fc0ab0b2fb103033d8ec43c3f3fc94caeab1b580f29fe834fa4057b57170163",
+      "startLine": 113,
+      "endLine": 113,
+      "text": "| withdrawals.confirmed_provider_unfinalized_count / confirmed_provider_unfinalized_amount | Confirmed rows with provider_finality NONE — exception subset; never label wallet-finalized |",
+      "textSha256": "314539073f28f3f86056076c4143c2765843d0dd75e36ed745b7e2c9f286ea0f"
+    },
+    {
+      "unitId": "SRC008-U0061",
+      "docId": "api/02",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/api/02-PROVIDER-PUBLIC-API.md",
+      "fileSha256": "3fc0ab0b2fb103033d8ec43c3f3fc94caeab1b580f29fe834fa4057b57170163",
+      "startLine": 114,
+      "endLine": 114,
+      "text": "| withdrawals.cancelled_count / cancelled_amount | CANCELLED rows and their requested amounts |",
+      "textSha256": "af281601fe507a98489a71171a555870bf7739dc6516746722bf0f5c961ae390"
+    },
+    {
+      "unitId": "SRC008-U0062",
+      "docId": "api/02",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/api/02-PROVIDER-PUBLIC-API.md",
+      "fileSha256": "3fc0ab0b2fb103033d8ec43c3f3fc94caeab1b580f29fe834fa4057b57170163",
+      "startLine": 115,
+      "endLine": 115,
+      "text": "| withdrawals.failed_count / failed_amount | FAILED rows and their requested amounts |",
+      "textSha256": "4c32f226bd0390ade23e8ad8fa416f48bb502527e656753069c6fd4e878b041d"
+    },
+    {
+      "unitId": "SRC008-U0063",
+      "docId": "api/02",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/api/02-PROVIDER-PUBLIC-API.md",
+      "fileSha256": "3fc0ab0b2fb103033d8ec43c3f3fc94caeab1b580f29fe834fa4057b57170163",
+      "startLine": 117,
+      "endLine": 117,
+      "text": "Counts are nonnegative integers; amounts are exact currency-scale strings. Deposits count = confirmed_count + not_confirmed_count. Withdrawal count = confirmed_count + cancelled_count + failed_count; confirmed count/amount each equals finalized plus unfinalized subset. Withdrawal requested_amount = confirmed_amount + cancelled_amount + failed_amount. Deposits requested total need not equal confirmed total because customization and failed requests exist.",
+      "textSha256": "6b79ef0f307364477f64e5cf3b64572c66458f22fbee3666c88dfedf2b60e90f"
+    },
+    {
+      "unitId": "SRC008-U0064",
+      "docId": "api/02",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/api/02-PROVIDER-PUBLIC-API.md",
+      "fileSha256": "3fc0ab0b2fb103033d8ec43c3f3fc94caeab1b580f29fe834fa4057b57170163",
+      "startLine": 119,
+      "endLine": 119,
+      "text": "**Shared fixture `five-withdrawals-final-v2.json` (external integration/fixtures):** five 2,000-birr withdrawals all terminal that day, four confirmed with FINALIZED and one cancelled. row_count5; requested_amount10,000; confirmed_amount8,000; provider-finalized amount8,000; cancelled_amount2,000; counts5/4/1. Their creation dates may differ from the statement day. Fixture `zero-activity-final-v2.json`: a fully checked day with no entitled terminal rows is FINAL, row_count0, all counts0, all money `\"0.00\"` for ETB, rows[], and a valid digest over the empty statement content. It is not 404, missing data, or “not configured.” The third fixture adds customized deposit and exception credit for the distinct bases.",
+      "textSha256": "b68c59ec2915b121b0fe6eaa410d38e99c6ff052a2711e05350daceaa9c1f88c"
+    },
+    {
+      "unitId": "SRC008-U0066",
+      "docId": "api/02",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/api/02-PROVIDER-PUBLIC-API.md",
+      "fileSha256": "3fc0ab0b2fb103033d8ec43c3f3fc94caeab1b580f29fe834fa4057b57170163",
+      "startLine": 123,
+      "endLine": 123,
+      "text": "Before window end state OPEN. After end state CLOSING until the `domains/20 §2.9` gate drains and an atomic capture with H>=window.to is verified and published. Failure stays CLOSING with ops alert/status reason; no elapsed grace or row-ID maximum establishes completeness. For an already FINAL day undergoing correction, continue serving the existing FINAL revision, mark correction pending in response metadata, and publish the replacement only when verified. Each daily capture covers one complete lineage/day (or the separate tenant-control/day), with all relevant historical source-version corrections. Oversize or cancellation leaves the day CLOSING, or the old FINAL revision available with correction pending; a day is never silently split into independently final fragments. A largest supported day that cannot meet the qualified capture budgets prevents publication enablement for that tier.",
+      "textSha256": "671cfacb53b01329e598c7adfaa69a93eada135a3ed26c89b7a063f661577ee4"
+    },
+    {
+      "unitId": "SRC008-U0070",
+      "docId": "api/02",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/api/02-PROVIDER-PUBLIC-API.md",
+      "fileSha256": "3fc0ab0b2fb103033d8ec43c3f3fc94caeab1b580f29fe834fa4057b57170163",
+      "startLine": 131,
+      "endLine": 131,
+      "text": "Every published revision is immutable. A new revision supersedes, never rewrites; same scope/day/revision always gives identical rows/totals/digest. Nightly artifact verification hashes stored bytes and independently recalculates totals. Source comparison recognizes explained later mutations and schedules correction; unexplained differences are M1. `source_max_ledger_id` is an audit aid only. Scheduled/on-demand publication converge by DB uniqueness. Retain all issued revisions and notices for at least the existing 400-day availability and applicable financial retention; historical revision request outside retained availability is RESOURCE_NOT_FOUND, future day VALIDATION_FAILED.",
+      "textSha256": "c6cde1fd2fde1ee5c14fdd21741b5d60c9af61386cf9a293a91b1313afc07102"
+    },
+    {
+      "unitId": "SRC008-U0072",
+      "docId": "api/02",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/api/02-PROVIDER-PUBLIC-API.md",
+      "fileSha256": "3fc0ab0b2fb103033d8ec43c3f3fc94caeab1b580f29fe834fa4057b57170163",
+      "startLine": 135,
+      "endLine": 135,
+      "text": "`GET /v2/statement-notices?cursor=<opaque>&limit=<n>` (same feature, auth, lineage, rate/error envelope; default100/max200) returns `{data:[StatementNotice],meta:{next_cursor,has_more}}`. Notice shape: `{notice_id,day,revision,supersedes_revision,digest,published_at,reason}`; only replacement revisions (revision>=2), safe reason text without PII. Notices persist atomically with publication, ordered by a per-lineage publication sequence protected by a publication lock; a sequence allocated before commit alone is not a safe cursor. Cursor is lineage-bound and exclusive-after; response always returns the last scanned position, even with has_more:false, so it can be polled later. Starting without cursor enumerates all retained notices; retained cursor expiry returns VALIDATION_FAILED and requires rescan/dedup. Rotation inherits the same lineage.",
+      "textSha256": "ee58f85d5a4e5a61644cd3617ae58912b3cffa69dab93c6bdcf3328af75c519e"
+    },
+    {
+      "unitId": "SRC008-U0073",
+      "docId": "api/02",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/api/02-PROVIDER-PUBLIC-API.md",
+      "fileSha256": "3fc0ab0b2fb103033d8ec43c3f3fc94caeab1b580f29fe834fa4057b57170163",
+      "startLine": 137,
+      "endLine": 137,
+      "text": "Consumers persist notice_id and fetched revision/digest. Fetch the specific revision, finish all pages, verify digest/totals, then transactionally remove the previous contribution and replace it with the new complete day. A repeated notice/revision is a no-op. If already on a newer revision, retain the older notice as processed without downgrading. A gap in revision sequence requires retrieving the latest and its chain; it never justifies appending both amounts. Notices never instruct a wallet credit/debit. Optional UI alerts/webhooks cannot replace this pull contract.",
+      "textSha256": "2d154b9e011f5a287ebcdefae406dce3641501f1fe9fb7354261b9d933021550"
+    },
+    {
+      "unitId": "SRC008-U0074",
+      "docId": "api/02",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/api/02-PROVIDER-PUBLIC-API.md",
+      "fileSha256": "3fc0ab0b2fb103033d8ec43c3f3fc94caeab1b580f29fe834fa4057b57170163",
+      "startLine": 139,
+      "endLine": 139,
+      "text": "Example: revision1 has a 2,000-birr exception credit with NONE. The provider later proves finalization. Revision1 remains NONE; revision2 supersedes it with FINALIZED and adjusted subset totals, while total confirmed stays2,000. The consumer replaces that row's classification; no second 2,000-birr credit occurs. A separate deposit-provider-reversal case leaves provider_reversal_status outside both revisions' row shape.",
+      "textSha256": "d4feb6b2d11da11e4a7e033ad1c5bc166eca57e20f599d329d2ca8f502738801"
+    },
+    {
+      "unitId": "SRC008-U0076",
+      "docId": "api/02",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/api/02-PROVIDER-PUBLIC-API.md",
+      "fileSha256": "3fc0ab0b2fb103033d8ec43c3f3fc94caeab1b580f29fe834fa4057b57170163",
+      "startLine": 143,
+      "endLine": 143,
+      "text": "`tenant_reconciliation_feed` gates all three v2 read endpoints. OFF gives FEATURE_DISABLED uniformly, while capture/publication/notices continue so re-enablement exposes preserved revisions. ACTIVE provider credential dependency unchanged. A by-revision lookup checks tenant+lineage before lookup; another scope is uniformly RESOURCE_NOT_FOUND.",
+      "textSha256": "b08be54fc62cdedcd188c03f3577e570b4becbe5e007bd5f7b1eec6eb777c3ff"
+    },
+    {
+      "unitId": "SRC008-U0077",
+      "docId": "api/02",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/api/02-PROVIDER-PUBLIC-API.md",
+      "fileSha256": "3fc0ab0b2fb103033d8ec43c3f3fc94caeab1b580f29fe834fa4057b57170163",
+      "startLine": 145,
+      "endLine": 145,
+      "text": "The player statement excludes agent-float transfers and obligation write-offs. Tenant float control (`domains/26`) covers all agent ledgers and may include manual deposits/other credential lineages. Never assert one credential's statement equals whole-tenant provider or float totals without scope/source bridge reconciliation.",
+      "textSha256": "6cfea6c9eaf46e061237e881ebfae65c8d36f485229eb2ae4b2623753413e267"
+    },
+    {
+      "unitId": "SRC011-U0066",
+      "docId": "api/05",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/api/05-BACKOFFICE-API.md",
+      "fileSha256": "d98c8b1a5abd838e28de1637f0c2164e4ab54d618104fca069489d729a511196",
+      "startLine": 104,
+      "endLine": 104,
+      "text": "`POST /backoffice/v1/statements/{publication_id}/corrections` accepts `{revision,source_type,source_ref,source_version,reason,evidence_refs}` with `reports.statements.correct`, MFA and Idempotency-Key; it returns the existing202 dual approval envelope. The independent checker authorizes recapture from corrected authoritative records, never arbitrary replacement rows. Automatic proven source corrections use the service path and durable source-version dedup instead. Operation state and resulting revision are read from the statement publication; a prior FINAL revision remains available while replacement is pending. Permissions, lineage/scope and revision are rechecked at execution.",
+      "textSha256": "c295cd3293c354ac60e744bd99454c8aa82d7306d9a6e946a6ca3ff63103dd10"
+    },
+    {
+      "unitId": "SRC125-U0023",
+      "docId": "security/03",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/security/03-IAM-RBAC-SECURITY.md",
+      "fileSha256": "7d5ee238b500964945ea5479f544eb1628cfb931b2b66371f772dabe318ad6c4",
+      "startLine": 53,
+      "endLine": 53,
+      "text": "- **Reports/audit/support:** `reports.<id>.view`, **`reports.<id>.export`**, `audit.view_<category>`, `support_lookup.view`, `support_lookup.view_sensitive`",
+      "textSha256": "23025ac3381e048dd7e6a178cac56462a4c87657ffbbd4919d2f35e3a2f8e882"
+    }
+  ],
+  "boundary": "Four bounded frontend display aspects with complete registered owner context, no new source facts."
+}

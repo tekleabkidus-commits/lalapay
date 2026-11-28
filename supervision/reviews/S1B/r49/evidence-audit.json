@@ -1,0 +1,1319 @@
+{
+  "at_utc": "2026-09-10T15:20:58.986588+00:00",
+  "status": "PASS_EVIDENCE_AUDIT",
+  "author_commands": [
+    {
+      "run": "20260909T213602-initial-dependency-audit-1cf48d",
+      "exit_code": 0,
+      "input_count": 819,
+      "different_from_final": [
+        "application/docs/governance/secret-contract-source-pins.json",
+        "application/tooling/ci/README.md",
+        "application/tooling/ci/foundation-ci.proposed.yml",
+        "application/tooling/ci/run_foundation.py",
+        "application/tooling/ci/test_run_foundation.py",
+        "application/tooling/security/README.md",
+        "application/tooling/security/install_gitleaks.py",
+        "application/tooling/security/scan_gates.py",
+        "application/tooling/security/scan_policy.py",
+        "application/tooling/security/test_scan_policy.py",
+        "application/tooling/security/toolchain.json"
+      ],
+      "final_input_identity": false,
+      "helper_sha256": "9c3a99112a3190c2f92a3bca9ec9274937e7b4847766795c5a2bb1ba3a49dfe5",
+      "extra_inputs": [
+        {
+          "path": "work/.venv/Scripts/python.exe",
+          "bytes": 255320,
+          "sha256": "97c3228a59dcc05a771ab4eeec8126ce3f36ebb53616b479adc9f2c8050a9e84"
+        }
+      ],
+      "raw_log_sha256": "9a3a00e2a91ceb945c0d0b9f6afcf5b0431ae7c1c6f993a4e5fe6c2edee0154a",
+      "log_tail": "{\"lane\": \"dependency_audit\", \"status\": \"COMMAND_PASSED\", \"report\": \"C:\\\\Users\\\\Kidus\\\\Documents\\\\ChatGPT\\\\Lapay\\\\work\\\\scans\\\\executions\\\\20260909T213604-dependency_audit-94566e\\\\run.json\"}\r\n"
+    },
+    {
+      "run": "20260909T213732-secret-scan-after-capture-repair-d3eb50",
+      "exit_code": 1,
+      "input_count": 819,
+      "different_from_final": [
+        "application/docs/governance/secret-contract-source-pins.json",
+        "application/tooling/ci/README.md",
+        "application/tooling/ci/foundation-ci.proposed.yml",
+        "application/tooling/ci/run_foundation.py",
+        "application/tooling/ci/test_run_foundation.py",
+        "application/tooling/security/README.md",
+        "application/tooling/security/install_gitleaks.py",
+        "application/tooling/security/scan_gates.py",
+        "application/tooling/security/scan_policy.py",
+        "application/tooling/security/test_scan_policy.py",
+        "application/tooling/security/toolchain.json"
+      ],
+      "final_input_identity": false,
+      "helper_sha256": "2f288b993bfb97a2c8a58d22bf06bb46f2dcd14459ffe23a083a24cff1fd025c",
+      "extra_inputs": [
+        {
+          "path": "work/.venv/Scripts/python.exe",
+          "bytes": 255320,
+          "sha256": "97c3228a59dcc05a771ab4eeec8126ce3f36ebb53616b479adc9f2c8050a9e84"
+        }
+      ],
+      "raw_log_sha256": "473c06dfb7bbe75d084d5747ea751b7468f227ca6b974dfb16d5a6a13aa348b2",
+      "log_tail": "{\"lane\": \"secret_scan\", \"status\": \"FAIL\", \"report\": \"C:\\\\Users\\\\Kidus\\\\Documents\\\\ChatGPT\\\\Lapay\\\\work\\\\scans\\\\executions\\\\20260909T213734-secret_scan-99b5be\\\\run.json\"}\r\n"
+    },
+    {
+      "run": "20260910T145030-scan-policy-controls-bcc82e",
+      "exit_code": 0,
+      "input_count": 820,
+      "different_from_final": [
+        "application/tooling/ci/README.md",
+        "application/tooling/ci/foundation-ci.proposed.yml",
+        "application/tooling/ci/run_foundation.py",
+        "application/tooling/ci/test_run_foundation.py",
+        "application/tooling/security/README.md",
+        "application/tooling/security/install_gitleaks.py",
+        "application/tooling/security/scan_gates.py",
+        "application/tooling/security/scan_policy.py",
+        "application/tooling/security/test_scan_policy.py",
+        "application/tooling/security/toolchain.json"
+      ],
+      "final_input_identity": false,
+      "helper_sha256": "2f288b993bfb97a2c8a58d22bf06bb46f2dcd14459ffe23a083a24cff1fd025c",
+      "extra_inputs": [
+        {
+          "path": "work/.venv/Scripts/python.exe",
+          "bytes": 255320,
+          "sha256": "97c3228a59dcc05a771ab4eeec8126ce3f36ebb53616b479adc9f2c8050a9e84"
+        }
+      ],
+      "raw_log_sha256": "55bd314f287cb1e552d6d1f2437ba493cee755c70f510efed335da5033a0fbd4",
+      "log_tail": "test_every_reported_severity_blocks_without_an_exception (test_scan_policy.ScanPolicyTests.test_every_reported_severity_blocks_without_an_exception) ... ok\r\ntest_failure_and_missing_scope_block_the_aggregate (test_scan_policy.ScanPolicyTests.test_failure_and_missing_scope_block_the_aggregate) ... ok\r\ntest_ignored_abandoned_and_unreachable_composer_data_cannot_be_clean (test_scan_policy.ScanPolicyTests.test_ignored_abandoned_and_unreachable_composer_data_cannot_be_clean) ... ok\r\ntest_missing_malformed_or_inconsistent_results_fail_closed (test_scan_policy.ScanPolicyTests.test_missing_malformed_or_inconsistent_results_fail_closed) ... ok\r\ntest_missing_scanner_is_a_failure_with_no_fake_findings (test_scan_policy.ScanPolicyTests.test_missing_scanner_is_a_failure_with_no_fake_findings) ... ok\r\ntest_secret_exit_and_required_location_integrity (test_scan_policy.ScanPolicyTests.test_secret_exit_and_required_location_integrity) ... ok\r\ntest_secret_projection_drops_matched_values_and_arbitrary_context (test_scan_policy.ScanPolicyTests.test_secret_projection_drops_matched_values_and_arbitrary_context) ... ok\r\ntest_source_partitions_include_environment_files_and_only_exclude_generated_roots (test_scan_policy.ScanPolicyTests.test_source_partitions_include_environment_files_and_only_exclude_generated_roots) ... ok\r\ntest_valid_actual_schemas_can_pass (test_scan_policy.ScanPolicyTests.test_valid_actual_schemas_can_pass) ... ok\r\n\r\n----------------------------------------------------------------------\r\nRan 9 tests in 0.018s\r\n\r\nOK\r\n"
+    },
+    {
+      "run": "20260910T145225-foundation-runner-controls-0898da",
+      "exit_code": 0,
+      "input_count": 820,
+      "different_from_final": [
+        "application/tooling/ci/README.md",
+        "application/tooling/ci/foundation-ci.proposed.yml",
+        "application/tooling/ci/run_foundation.py",
+        "application/tooling/ci/test_run_foundation.py",
+        "application/tooling/security/README.md",
+        "application/tooling/security/install_gitleaks.py",
+        "application/tooling/security/scan_gates.py",
+        "application/tooling/security/scan_policy.py",
+        "application/tooling/security/test_scan_policy.py",
+        "application/tooling/security/toolchain.json"
+      ],
+      "final_input_identity": false,
+      "helper_sha256": "2f288b993bfb97a2c8a58d22bf06bb46f2dcd14459ffe23a083a24cff1fd025c",
+      "extra_inputs": [
+        {
+          "path": "work/.venv/Scripts/python.exe",
+          "bytes": 255320,
+          "sha256": "97c3228a59dcc05a771ab4eeec8126ce3f36ebb53616b479adc9f2c8050a9e84"
+        }
+      ],
+      "raw_log_sha256": "67910479643052a3e040321a101fc1b1d558acd9000381e86c5f62d09f43dd32",
+      "log_tail": "migrations_and_no_success_placeholders) ... ok\r\ntest_input_mutation_blocks_even_if_commands_return_zero (test_run_foundation.FoundationRunnerTests.test_input_mutation_blocks_even_if_commands_return_zero) ... ok\r\ntest_missing_executable_is_structured_failure (test_run_foundation.FoundationRunnerTests.test_missing_executable_is_structured_failure) ... ok\r\ntest_nested_scanner_blocks_propagate_and_incomplete_reports_fail (test_run_foundation.FoundationRunnerTests.test_nested_scanner_blocks_propagate_and_incomplete_reports_fail) ... ok\r\ntest_only_configured_root_phpstan_cache_is_generated (test_run_foundation.FoundationRunnerTests.test_only_configured_root_phpstan_cache_is_generated) ... ok\r\ntest_protected_evidence_destination_and_incomplete_plan_reject (test_run_foundation.FoundationRunnerTests.test_protected_evidence_destination_and_incomplete_plan_reject) ... ok\r\ntest_raw_log_bytes_preserve_crlf_unicode_and_non_utf8 (test_run_foundation.FoundationRunnerTests.test_raw_log_bytes_preserve_crlf_unicode_and_non_utf8) ... ok\r\ntest_snapshot_excludes_secrets_and_generated_dependencies (test_run_foundation.FoundationRunnerTests.test_snapshot_excludes_secrets_and_generated_dependencies) ... ok\r\ntest_success_does_not_conceal_failed_or_missing_postgres_lane (test_run_foundation.FoundationRunnerTests.test_success_does_not_conceal_failed_or_missing_postgres_lane) ... ok\r\ntest_synthetic_all_commands_pass_is_not_stage_acceptance (test_run_foundation.FoundationRunnerTests.test_synthetic_all_commands_pass_is_not_stage_acceptance) ... ok\r\ntest_timeout_is_failure_with_available_raw_output (test_run_foundation.FoundationRunnerTests.test_timeout_is_failure_with_available_raw_output) ... ok\r\n\r\n----------------------------------------------------------------------\r\nRan 14 tests in 4.344s\r\n\r\nOK\r\n"
+    },
+    {
+      "run": "20260910T145317-real-scanner-controls-ff46a6",
+      "exit_code": 0,
+      "input_count": 820,
+      "different_from_final": [
+        "application/tooling/ci/README.md",
+        "application/tooling/ci/foundation-ci.proposed.yml",
+        "application/tooling/ci/run_foundation.py",
+        "application/tooling/ci/test_run_foundation.py",
+        "application/tooling/security/README.md",
+        "application/tooling/security/install_gitleaks.py",
+        "application/tooling/security/scan_gates.py",
+        "application/tooling/security/scan_policy.py",
+        "application/tooling/security/test_scan_policy.py",
+        "application/tooling/security/toolchain.json"
+      ],
+      "final_input_identity": false,
+      "helper_sha256": "2f288b993bfb97a2c8a58d22bf06bb46f2dcd14459ffe23a083a24cff1fd025c",
+      "extra_inputs": [
+        {
+          "path": "work/.venv/Scripts/python.exe",
+          "bytes": 255320,
+          "sha256": "97c3228a59dcc05a771ab4eeec8126ce3f36ebb53616b479adc9f2c8050a9e84"
+        },
+        {
+          "path": "work/scans/run_controls.py",
+          "bytes": 3132,
+          "sha256": "e89c1ad7b84d31fb348b1a90d8947ce350a328b3098d90010646d7d2143b3ccf"
+        }
+      ],
+      "raw_log_sha256": "34707302fe1a2f009b9a2805a31db8aeb2b513b9717cd7f87a31823992142327",
+      "log_tail": "{\"report\": \"C:\\\\Users\\\\Kidus\\\\Documents\\\\ChatGPT\\\\Lapay\\\\work\\\\scans\\\\controls\\\\20260910T145319-ab4ae9\\\\controls.json\", \"results\": [{\"name\": \"seeded-secret-enforcement\", \"status\": \"COMMAND_PASSED\"}, {\"name\": \"seeded-dependency-enforcement\", \"status\": \"COMMAND_PASSED\"}, {\"name\": \"actual-git-controls\", \"status\": \"COMMAND_PASSED\"}]}\r\n"
+    },
+    {
+      "run": "20260910T145602-final-policy-controls-384384",
+      "exit_code": 0,
+      "input_count": 823,
+      "different_from_final": [
+        "application/tooling/ci/run_foundation.py",
+        "application/tooling/ci/test_run_foundation.py",
+        "application/tooling/security/README.md",
+        "application/tooling/security/scan_policy.py",
+        "application/tooling/security/test_scan_policy.py"
+      ],
+      "final_input_identity": false,
+      "helper_sha256": "2f288b993bfb97a2c8a58d22bf06bb46f2dcd14459ffe23a083a24cff1fd025c",
+      "extra_inputs": [
+        {
+          "path": "work/.venv/Scripts/python.exe",
+          "bytes": 255320,
+          "sha256": "97c3228a59dcc05a771ab4eeec8126ce3f36ebb53616b479adc9f2c8050a9e84"
+        }
+      ],
+      "raw_log_sha256": "631c84540e8d2701bc84fb334dfd55613a4e1bde72e771306f9b15ef2f74084a",
+      "log_tail": "test_every_reported_severity_blocks_without_an_exception (test_scan_policy.ScanPolicyTests.test_every_reported_severity_blocks_without_an_exception) ... ok\r\ntest_failure_and_missing_scope_block_the_aggregate (test_scan_policy.ScanPolicyTests.test_failure_and_missing_scope_block_the_aggregate) ... ok\r\ntest_ignored_abandoned_and_unreachable_composer_data_cannot_be_clean (test_scan_policy.ScanPolicyTests.test_ignored_abandoned_and_unreachable_composer_data_cannot_be_clean) ... ok\r\ntest_missing_malformed_or_inconsistent_results_fail_closed (test_scan_policy.ScanPolicyTests.test_missing_malformed_or_inconsistent_results_fail_closed) ... ok\r\ntest_missing_scanner_is_a_failure_with_no_fake_findings (test_scan_policy.ScanPolicyTests.test_missing_scanner_is_a_failure_with_no_fake_findings) ... ok\r\ntest_secret_exit_and_required_location_integrity (test_scan_policy.ScanPolicyTests.test_secret_exit_and_required_location_integrity) ... ok\r\ntest_secret_projection_drops_matched_values_and_arbitrary_context (test_scan_policy.ScanPolicyTests.test_secret_projection_drops_matched_values_and_arbitrary_context) ... ok\r\ntest_source_partitions_include_environment_files_and_only_exclude_generated_roots (test_scan_policy.ScanPolicyTests.test_source_partitions_include_environment_files_and_only_exclude_generated_roots) ... ok\r\ntest_valid_actual_schemas_can_pass (test_scan_policy.ScanPolicyTests.test_valid_actual_schemas_can_pass) ... ok\r\n\r\n----------------------------------------------------------------------\r\nRan 9 tests in 0.040s\r\n\r\nOK\r\n"
+    },
+    {
+      "run": "20260910T145607-pinned-installer-existing-verification-cfc4e0",
+      "exit_code": 0,
+      "input_count": 823,
+      "different_from_final": [
+        "application/tooling/ci/run_foundation.py",
+        "application/tooling/ci/test_run_foundation.py",
+        "application/tooling/security/README.md",
+        "application/tooling/security/scan_policy.py",
+        "application/tooling/security/test_scan_policy.py"
+      ],
+      "final_input_identity": false,
+      "helper_sha256": "2f288b993bfb97a2c8a58d22bf06bb46f2dcd14459ffe23a083a24cff1fd025c",
+      "extra_inputs": [
+        {
+          "path": "work/.venv/Scripts/python.exe",
+          "bytes": 255320,
+          "sha256": "97c3228a59dcc05a771ab4eeec8126ce3f36ebb53616b479adc9f2c8050a9e84"
+        }
+      ],
+      "raw_log_sha256": "5bba84493d8800ef0b45b2c244ae9fea2ad24c1ff9564b05167ffe174eba6438",
+      "log_tail": "{\"status\": \"VERIFIED_EXISTING\", \"sha256\": \"17157e2ee8b76fc8b1d8bee607a250e34b8a8023c8bc81822d4b5ee4d78fcb7c\"}\r\n"
+    },
+    {
+      "run": "20260910T145622-integrated-foundation-4a7132",
+      "exit_code": 1,
+      "input_count": 823,
+      "different_from_final": [
+        "application/tooling/ci/run_foundation.py",
+        "application/tooling/ci/test_run_foundation.py",
+        "application/tooling/security/README.md",
+        "application/tooling/security/scan_policy.py",
+        "application/tooling/security/test_scan_policy.py"
+      ],
+      "final_input_identity": false,
+      "helper_sha256": "2f288b993bfb97a2c8a58d22bf06bb46f2dcd14459ffe23a083a24cff1fd025c",
+      "extra_inputs": [
+        {
+          "path": "work/.venv/Scripts/python.exe",
+          "bytes": 255320,
+          "sha256": "97c3228a59dcc05a771ab4eeec8126ce3f36ebb53616b479adc9f2c8050a9e84"
+        }
+      ],
+      "raw_log_sha256": "03fbb0f816900d9e3aed7e786e0bb0678d828c258c27feb4b15b449f5275b8e3",
+      "log_tail": "{\"exit_code\": 1, \"report\": \"C:\\\\Users\\\\Kidus\\\\Documents\\\\ChatGPT\\\\Lapay\\\\evidence\\\\e0\\\\scans-ci\\\\20260910T145624-9d227ab0\\\\run.json\"}\r\n"
+    },
+    {
+      "run": "20260910T145911-final-malformed-policy-controls-295841",
+      "exit_code": 0,
+      "input_count": 823,
+      "different_from_final": [
+        "application/tooling/security/README.md"
+      ],
+      "final_input_identity": false,
+      "helper_sha256": "2f288b993bfb97a2c8a58d22bf06bb46f2dcd14459ffe23a083a24cff1fd025c",
+      "extra_inputs": [
+        {
+          "path": "work/.venv/Scripts/python.exe",
+          "bytes": 255320,
+          "sha256": "97c3228a59dcc05a771ab4eeec8126ce3f36ebb53616b479adc9f2c8050a9e84"
+        }
+      ],
+      "raw_log_sha256": "a16969429bf4ac1a7e4b5136f8672a6c590ef017d169095f0f0f3032b96e3186",
+      "log_tail": "test_every_reported_severity_blocks_without_an_exception (test_scan_policy.ScanPolicyTests.test_every_reported_severity_blocks_without_an_exception) ... ok\r\ntest_explicit_fetch_error_or_absent_location_cannot_pass (test_scan_policy.ScanPolicyTests.test_explicit_fetch_error_or_absent_location_cannot_pass) ... ok\r\ntest_failure_and_missing_scope_block_the_aggregate (test_scan_policy.ScanPolicyTests.test_failure_and_missing_scope_block_the_aggregate) ... ok\r\ntest_ignored_abandoned_and_unreachable_composer_data_cannot_be_clean (test_scan_policy.ScanPolicyTests.test_ignored_abandoned_and_unreachable_composer_data_cannot_be_clean) ... ok\r\ntest_missing_malformed_or_inconsistent_results_fail_closed (test_scan_policy.ScanPolicyTests.test_missing_malformed_or_inconsistent_results_fail_closed) ... ok\r\ntest_missing_scanner_is_a_failure_with_no_fake_findings (test_scan_policy.ScanPolicyTests.test_missing_scanner_is_a_failure_with_no_fake_findings) ... ok\r\ntest_secret_exit_and_required_location_integrity (test_scan_policy.ScanPolicyTests.test_secret_exit_and_required_location_integrity) ... ok\r\ntest_secret_projection_drops_matched_values_and_arbitrary_context (test_scan_policy.ScanPolicyTests.test_secret_projection_drops_matched_values_and_arbitrary_context) ... ok\r\ntest_source_partitions_include_environment_files_and_only_exclude_generated_roots (test_scan_policy.ScanPolicyTests.test_source_partitions_include_environment_files_and_only_exclude_generated_roots) ... ok\r\ntest_valid_actual_schemas_can_pass (test_scan_policy.ScanPolicyTests.test_valid_actual_schemas_can_pass) ... ok\r\n\r\n----------------------------------------------------------------------\r\nRan 10 tests in 0.015s\r\n\r\nOK\r\n"
+    },
+    {
+      "run": "20260910T145915-final-nested-runner-controls-b3cb43",
+      "exit_code": 0,
+      "input_count": 823,
+      "different_from_final": [
+        "application/tooling/security/README.md"
+      ],
+      "final_input_identity": false,
+      "helper_sha256": "2f288b993bfb97a2c8a58d22bf06bb46f2dcd14459ffe23a083a24cff1fd025c",
+      "extra_inputs": [
+        {
+          "path": "work/.venv/Scripts/python.exe",
+          "bytes": 255320,
+          "sha256": "97c3228a59dcc05a771ab4eeec8126ce3f36ebb53616b479adc9f2c8050a9e84"
+        }
+      ],
+      "raw_log_sha256": "06a1c86e3f852fe0a42ed7e1ab6e5295c32d66c7332e0febb321fc406318645f",
+      "log_tail": "migrations_and_no_success_placeholders) ... ok\r\ntest_input_mutation_blocks_even_if_commands_return_zero (test_run_foundation.FoundationRunnerTests.test_input_mutation_blocks_even_if_commands_return_zero) ... ok\r\ntest_missing_executable_is_structured_failure (test_run_foundation.FoundationRunnerTests.test_missing_executable_is_structured_failure) ... ok\r\ntest_nested_scanner_blocks_propagate_and_incomplete_reports_fail (test_run_foundation.FoundationRunnerTests.test_nested_scanner_blocks_propagate_and_incomplete_reports_fail) ... ok\r\ntest_only_configured_root_phpstan_cache_is_generated (test_run_foundation.FoundationRunnerTests.test_only_configured_root_phpstan_cache_is_generated) ... ok\r\ntest_protected_evidence_destination_and_incomplete_plan_reject (test_run_foundation.FoundationRunnerTests.test_protected_evidence_destination_and_incomplete_plan_reject) ... ok\r\ntest_raw_log_bytes_preserve_crlf_unicode_and_non_utf8 (test_run_foundation.FoundationRunnerTests.test_raw_log_bytes_preserve_crlf_unicode_and_non_utf8) ... ok\r\ntest_snapshot_excludes_secrets_and_generated_dependencies (test_run_foundation.FoundationRunnerTests.test_snapshot_excludes_secrets_and_generated_dependencies) ... ok\r\ntest_success_does_not_conceal_failed_or_missing_postgres_lane (test_run_foundation.FoundationRunnerTests.test_success_does_not_conceal_failed_or_missing_postgres_lane) ... ok\r\ntest_synthetic_all_commands_pass_is_not_stage_acceptance (test_run_foundation.FoundationRunnerTests.test_synthetic_all_commands_pass_is_not_stage_acceptance) ... ok\r\ntest_timeout_is_failure_with_available_raw_output (test_run_foundation.FoundationRunnerTests.test_timeout_is_failure_with_available_raw_output) ... ok\r\n\r\n----------------------------------------------------------------------\r\nRan 14 tests in 3.402s\r\n\r\nOK\r\n"
+    },
+    {
+      "run": "20260910T145959-final-source-secret-scan-cc9a26",
+      "exit_code": 2,
+      "input_count": 823,
+      "different_from_final": [
+        "application/tooling/security/README.md"
+      ],
+      "final_input_identity": false,
+      "helper_sha256": "2f288b993bfb97a2c8a58d22bf06bb46f2dcd14459ffe23a083a24cff1fd025c",
+      "extra_inputs": [
+        {
+          "path": "work/.venv/Scripts/python.exe",
+          "bytes": 255320,
+          "sha256": "97c3228a59dcc05a771ab4eeec8126ce3f36ebb53616b479adc9f2c8050a9e84"
+        }
+      ],
+      "raw_log_sha256": "98ebc2c46a8489fcd1fae35aa5e423dffbec6a41aa4fc75691f9235110c50fae",
+      "log_tail": "{\"lane\": \"secret_scan\", \"status\": \"BLOCKED\", \"report\": \"C:\\\\Users\\\\Kidus\\\\Documents\\\\ChatGPT\\\\Lapay\\\\work\\\\scans\\\\executions\\\\20260910T150000-secret_scan-202da3\\\\run.json\"}\r\n"
+    },
+    {
+      "run": "20260910T150009-final-saved-output-interpretation-8b36d5",
+      "exit_code": 0,
+      "input_count": 823,
+      "different_from_final": [
+        "application/tooling/security/README.md"
+      ],
+      "final_input_identity": false,
+      "helper_sha256": "2f288b993bfb97a2c8a58d22bf06bb46f2dcd14459ffe23a083a24cff1fd025c",
+      "extra_inputs": [
+        {
+          "path": "work/.venv/Scripts/python.exe",
+          "bytes": 255320,
+          "sha256": "97c3228a59dcc05a771ab4eeec8126ce3f36ebb53616b479adc9f2c8050a9e84"
+        },
+        {
+          "path": "work/scans/final_validation.py",
+          "bytes": 1758,
+          "sha256": "fa679eae309185c367ea8dcec998c2c6e632abfde3d513e9a77024a913044dcd"
+        }
+      ],
+      "raw_log_sha256": "91f09f18cc8bcf25defcf53d3709624892c8266d5a2c6879d24d1e9ac6093a84",
+      "log_tail": "{\"status\": \"PASS\", \"checks\": 4}\r\n"
+    },
+    {
+      "run": "20260910T150606-final-mapping-source-scan-f82f65",
+      "exit_code": 2,
+      "input_count": 823,
+      "different_from_final": [],
+      "final_input_identity": true,
+      "helper_sha256": "2f288b993bfb97a2c8a58d22bf06bb46f2dcd14459ffe23a083a24cff1fd025c",
+      "extra_inputs": [
+        {
+          "path": "work/.venv/Scripts/python.exe",
+          "bytes": 255320,
+          "sha256": "97c3228a59dcc05a771ab4eeec8126ce3f36ebb53616b479adc9f2c8050a9e84"
+        }
+      ],
+      "raw_log_sha256": "baebbe6bcad73b3bd732049bc4bd190d4c70adea75f1edac929baa5f8e5bd057",
+      "log_tail": "{\"lane\": \"secret_scan\", \"status\": \"BLOCKED\", \"report\": \"C:\\\\Users\\\\Kidus\\\\Documents\\\\ChatGPT\\\\Lapay\\\\work\\\\scans\\\\executions\\\\20260910T150607-secret_scan-4c58da\\\\run.json\"}\r\n"
+    }
+  ],
+  "verified_input_joins": 10682,
+  "blobs": 276,
+  "run_input_blobs": 261,
+  "prior_handoff_blobs": 15,
+  "helper_versions": [
+    "9c3a99112a3190c2f92a3bca9ec9274937e7b4847766795c5a2bb1ba3a49dfe5",
+    "2f288b993bfb97a2c8a58d22bf06bb46f2dcd14459ffe23a083a24cff1fd025c"
+  ],
+  "pre_scanner_failure_retained": true,
+  "approved_source_joins": [
+    {
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/security/12-SECURE-SDLC.md",
+      "bytes": 3955,
+      "sha256": "39416375cf3ff3904bbef2d9f7c75700046b3c64e796cb77bf2bad9a3a192462",
+      "approved_inventory_and_live_source_join": true
+    },
+    {
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/security/09-SECRETS-KEY-MANAGEMENT.md",
+      "bytes": 3498,
+      "sha256": "cfdc47ffca1d828732283db5a1c4c5b01ca9467d606d3dea537ac62c8d934f33",
+      "approved_inventory_and_live_source_join": true
+    },
+    {
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/infrastructure/11-DEPLOYMENT-ROLLBACK.md",
+      "bytes": 4649,
+      "sha256": "395316145f466bbb4f0beaafab1aeed9926423f9bd3a5c04b8e2620a350bd604",
+      "approved_inventory_and_live_source_join": true
+    },
+    {
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/frontend/09-FRONTEND-SECURITY.md",
+      "bytes": 5602,
+      "sha256": "75f4abbcb115671d28ec82a451b674419dd82a8987d3555857c08b0991450414",
+      "approved_inventory_and_live_source_join": true
+    },
+    {
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/backend/02-LARAVEL-MODULE-STRUCTURE.md",
+      "bytes": 9071,
+      "sha256": "de44e99b1edb71ea9aea5cd381bcf78b5ef950f5d11a0cfa5d245f722be5b781",
+      "approved_inventory_and_live_source_join": true
+    },
+    {
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/database/11-MIGRATION-STANDARDS.md",
+      "bytes": 13031,
+      "sha256": "d0dda38179738a89c7aa52991080e738b308acfda5610572db277778d5d1aa9f",
+      "approved_inventory_and_live_source_join": true
+    }
+  ],
+  "public_checksum_values_preserved": 5,
+  "old048_frozen_preserved": 1245,
+  "r48_evidence_preserved": 39,
+  "all15_A60_prefixes_single_A61": true,
+  "accepted048_reconciled_once": true,
+  "integrated_status": "BLOCKED",
+  "integrated_php_tests": 373,
+  "integrated_php_assertions": 3917,
+  "nested_documentary_result": "PASS_WITH_SKIPS",
+  "post_integrated_delta": [
+    "application/tooling/ci/run_foundation.py",
+    "application/tooling/ci/test_run_foundation.py",
+    "application/tooling/security/README.md",
+    "application/tooling/security/scan_policy.py",
+    "application/tooling/security/test_scan_policy.py"
+  ],
+  "install_metadata_and_actual_saved_advisories": [
+    {
+      "execution": "work/scans/executions/20260909T213604-dependency_audit-94566e",
+      "composer_packages": 102,
+      "npm_installed_metadata": 61,
+      "saved_actual_advisories": {
+        "composer-audit": {
+          "status": "COMMAND_PASSED",
+          "findings": [],
+          "abandoned_count": 0,
+          "ignored_advisory_groups": 0,
+          "policy": "All findings block here; no signed low-severity exception supplied; ignored findings are never clean."
+        },
+        "npm-audit": {
+          "status": "COMMAND_PASSED",
+          "counts": {
+            "info": 0,
+            "low": 0,
+            "moderate": 0,
+            "high": 0,
+            "critical": 0,
+            "total": 0
+          },
+          "dependency_count": 94,
+          "findings": [],
+          "policy": "No audit fix or exception; all findings block pending owner disposition."
+        }
+      }
+    },
+    {
+      "execution": "evidence/e0/scans-ci/20260910T145624-9d227ab0/scans/20260910T145643-dependency_audit-b273bb",
+      "composer_packages": 102,
+      "npm_installed_metadata": 61,
+      "saved_actual_advisories": {
+        "composer-audit": {
+          "status": "COMMAND_PASSED",
+          "findings": [],
+          "abandoned_count": 0,
+          "ignored_advisory_groups": 0,
+          "policy": "All findings block here; no signed low-severity exception supplied; ignored findings are never clean."
+        },
+        "npm-audit": {
+          "status": "COMMAND_PASSED",
+          "counts": {
+            "info": 0,
+            "low": 0,
+            "moderate": 0,
+            "high": 0,
+            "critical": 0,
+            "total": 0
+          },
+          "dependency_count": 94,
+          "findings": [],
+          "policy": "No audit fix or exception; all findings block pending owner disposition."
+        }
+      }
+    }
+  ],
+  "current_vendor_identity_join": 7804,
+  "frozen_frontend_files": 156,
+  "scanner_subprocess_records": [
+    {
+      "path": "work/scans/executions/20260909T213604-dependency_audit-94566e/composer-audit.command.json",
+      "exit_code": 0,
+      "private": false
+    },
+    {
+      "path": "work/scans/executions/20260909T213604-dependency_audit-94566e/composer-install.command.json",
+      "exit_code": 0,
+      "private": false
+    },
+    {
+      "path": "work/scans/executions/20260909T213604-dependency_audit-94566e/composer-lock-validation.command.json",
+      "exit_code": 0,
+      "private": false
+    },
+    {
+      "path": "work/scans/executions/20260909T213604-dependency_audit-94566e/npm-audit.command.json",
+      "exit_code": 0,
+      "private": false
+    },
+    {
+      "path": "work/scans/executions/20260909T213604-dependency_audit-94566e/npm-ci.command.json",
+      "exit_code": 0,
+      "private": false
+    },
+    {
+      "path": "work/scans/executions/20260909T213604-dependency_audit-94566e/version-composer.command.json",
+      "exit_code": 0,
+      "private": false
+    },
+    {
+      "path": "work/scans/executions/20260909T213604-dependency_audit-94566e/version-node.command.json",
+      "exit_code": 0,
+      "private": false
+    },
+    {
+      "path": "work/scans/executions/20260909T213604-dependency_audit-94566e/version-npm.command.json",
+      "exit_code": 0,
+      "private": false
+    },
+    {
+      "path": "work/scans/executions/20260909T213734-secret_scan-99b5be/artifact-0.command.json",
+      "exit_code": 0,
+      "private": true
+    },
+    {
+      "path": "work/scans/executions/20260909T213734-secret_scan-99b5be/artifact-1.command.json",
+      "exit_code": 0,
+      "private": true
+    },
+    {
+      "path": "work/scans/executions/20260909T213734-secret_scan-99b5be/artifact-2.command.json",
+      "exit_code": 0,
+      "private": true
+    },
+    {
+      "path": "work/scans/executions/20260909T213734-secret_scan-99b5be/artifact-3.command.json",
+      "exit_code": 0,
+      "private": true
+    },
+    {
+      "path": "work/scans/executions/20260909T213734-secret_scan-99b5be/git-head.command.json",
+      "exit_code": 128,
+      "private": false
+    },
+    {
+      "path": "work/scans/executions/20260909T213734-secret_scan-99b5be/gitleaks-version.command.json",
+      "exit_code": 0,
+      "private": false
+    },
+    {
+      "path": "work/scans/executions/20260909T213734-secret_scan-99b5be/source-0.command.json",
+      "exit_code": 0,
+      "private": true
+    },
+    {
+      "path": "work/scans/executions/20260909T213734-secret_scan-99b5be/source-1.command.json",
+      "exit_code": 0,
+      "private": true
+    },
+    {
+      "path": "work/scans/executions/20260909T213734-secret_scan-99b5be/source-10.command.json",
+      "exit_code": 0,
+      "private": true
+    },
+    {
+      "path": "work/scans/executions/20260909T213734-secret_scan-99b5be/source-11.command.json",
+      "exit_code": 20,
+      "private": true
+    },
+    {
+      "path": "work/scans/executions/20260909T213734-secret_scan-99b5be/source-12.command.json",
+      "exit_code": 0,
+      "private": true
+    },
+    {
+      "path": "work/scans/executions/20260909T213734-secret_scan-99b5be/source-13.command.json",
+      "exit_code": 0,
+      "private": true
+    },
+    {
+      "path": "work/scans/executions/20260909T213734-secret_scan-99b5be/source-14.command.json",
+      "exit_code": 0,
+      "private": true
+    },
+    {
+      "path": "work/scans/executions/20260909T213734-secret_scan-99b5be/source-15.command.json",
+      "exit_code": 0,
+      "private": true
+    },
+    {
+      "path": "work/scans/executions/20260909T213734-secret_scan-99b5be/source-16.command.json",
+      "exit_code": 0,
+      "private": true
+    },
+    {
+      "path": "work/scans/executions/20260909T213734-secret_scan-99b5be/source-17.command.json",
+      "exit_code": 0,
+      "private": true
+    },
+    {
+      "path": "work/scans/executions/20260909T213734-secret_scan-99b5be/source-18.command.json",
+      "exit_code": 0,
+      "private": true
+    },
+    {
+      "path": "work/scans/executions/20260909T213734-secret_scan-99b5be/source-19.command.json",
+      "exit_code": 0,
+      "private": true
+    },
+    {
+      "path": "work/scans/executions/20260909T213734-secret_scan-99b5be/source-2.command.json",
+      "exit_code": 0,
+      "private": true
+    },
+    {
+      "path": "work/scans/executions/20260909T213734-secret_scan-99b5be/source-20.command.json",
+      "exit_code": 0,
+      "private": true
+    },
+    {
+      "path": "work/scans/executions/20260909T213734-secret_scan-99b5be/source-21.command.json",
+      "exit_code": 0,
+      "private": true
+    },
+    {
+      "path": "work/scans/executions/20260909T213734-secret_scan-99b5be/source-3.command.json",
+      "exit_code": 0,
+      "private": true
+    },
+    {
+      "path": "work/scans/executions/20260909T213734-secret_scan-99b5be/source-4.command.json",
+      "exit_code": 0,
+      "private": true
+    },
+    {
+      "path": "work/scans/executions/20260909T213734-secret_scan-99b5be/source-5.command.json",
+      "exit_code": 0,
+      "private": true
+    },
+    {
+      "path": "work/scans/executions/20260909T213734-secret_scan-99b5be/source-6.command.json",
+      "exit_code": 0,
+      "private": true
+    },
+    {
+      "path": "work/scans/executions/20260909T213734-secret_scan-99b5be/source-7.command.json",
+      "exit_code": 0,
+      "private": true
+    },
+    {
+      "path": "work/scans/executions/20260909T213734-secret_scan-99b5be/source-8.command.json",
+      "exit_code": 0,
+      "private": true
+    },
+    {
+      "path": "work/scans/executions/20260909T213734-secret_scan-99b5be/source-9.command.json",
+      "exit_code": 0,
+      "private": true
+    },
+    {
+      "path": "work/scans/executions/20260910T150000-secret_scan-202da3/artifact-0.command.json",
+      "exit_code": 0,
+      "private": true
+    },
+    {
+      "path": "work/scans/executions/20260910T150000-secret_scan-202da3/artifact-1.command.json",
+      "exit_code": 0,
+      "private": true
+    },
+    {
+      "path": "work/scans/executions/20260910T150000-secret_scan-202da3/artifact-2.command.json",
+      "exit_code": 0,
+      "private": true
+    },
+    {
+      "path": "work/scans/executions/20260910T150000-secret_scan-202da3/artifact-3.command.json",
+      "exit_code": 0,
+      "private": true
+    },
+    {
+      "path": "work/scans/executions/20260910T150000-secret_scan-202da3/git-head.command.json",
+      "exit_code": 128,
+      "private": false
+    },
+    {
+      "path": "work/scans/executions/20260910T150000-secret_scan-202da3/gitleaks-version.command.json",
+      "exit_code": 0,
+      "private": false
+    },
+    {
+      "path": "work/scans/executions/20260910T150000-secret_scan-202da3/public-pin-positive-control.command.json",
+      "exit_code": 0,
+      "private": true
+    },
+    {
+      "path": "work/scans/executions/20260910T150000-secret_scan-202da3/source-0.command.json",
+      "exit_code": 0,
+      "private": true
+    },
+    {
+      "path": "work/scans/executions/20260910T150000-secret_scan-202da3/source-1.command.json",
+      "exit_code": 0,
+      "private": true
+    },
+    {
+      "path": "work/scans/executions/20260910T150000-secret_scan-202da3/source-10.command.json",
+      "exit_code": 0,
+      "private": true
+    },
+    {
+      "path": "work/scans/executions/20260910T150000-secret_scan-202da3/source-11.command.json",
+      "exit_code": 0,
+      "private": true
+    },
+    {
+      "path": "work/scans/executions/20260910T150000-secret_scan-202da3/source-12.command.json",
+      "exit_code": 0,
+      "private": true
+    },
+    {
+      "path": "work/scans/executions/20260910T150000-secret_scan-202da3/source-13.command.json",
+      "exit_code": 0,
+      "private": true
+    },
+    {
+      "path": "work/scans/executions/20260910T150000-secret_scan-202da3/source-14.command.json",
+      "exit_code": 0,
+      "private": true
+    },
+    {
+      "path": "work/scans/executions/20260910T150000-secret_scan-202da3/source-15.command.json",
+      "exit_code": 0,
+      "private": true
+    },
+    {
+      "path": "work/scans/executions/20260910T150000-secret_scan-202da3/source-16.command.json",
+      "exit_code": 0,
+      "private": true
+    },
+    {
+      "path": "work/scans/executions/20260910T150000-secret_scan-202da3/source-17.command.json",
+      "exit_code": 0,
+      "private": true
+    },
+    {
+      "path": "work/scans/executions/20260910T150000-secret_scan-202da3/source-18.command.json",
+      "exit_code": 0,
+      "private": true
+    },
+    {
+      "path": "work/scans/executions/20260910T150000-secret_scan-202da3/source-19.command.json",
+      "exit_code": 0,
+      "private": true
+    },
+    {
+      "path": "work/scans/executions/20260910T150000-secret_scan-202da3/source-2.command.json",
+      "exit_code": 0,
+      "private": true
+    },
+    {
+      "path": "work/scans/executions/20260910T150000-secret_scan-202da3/source-20.command.json",
+      "exit_code": 0,
+      "private": true
+    },
+    {
+      "path": "work/scans/executions/20260910T150000-secret_scan-202da3/source-21.command.json",
+      "exit_code": 0,
+      "private": true
+    },
+    {
+      "path": "work/scans/executions/20260910T150000-secret_scan-202da3/source-3.command.json",
+      "exit_code": 0,
+      "private": true
+    },
+    {
+      "path": "work/scans/executions/20260910T150000-secret_scan-202da3/source-4.command.json",
+      "exit_code": 0,
+      "private": true
+    },
+    {
+      "path": "work/scans/executions/20260910T150000-secret_scan-202da3/source-5.command.json",
+      "exit_code": 0,
+      "private": true
+    },
+    {
+      "path": "work/scans/executions/20260910T150000-secret_scan-202da3/source-6.command.json",
+      "exit_code": 0,
+      "private": true
+    },
+    {
+      "path": "work/scans/executions/20260910T150000-secret_scan-202da3/source-7.command.json",
+      "exit_code": 0,
+      "private": true
+    },
+    {
+      "path": "work/scans/executions/20260910T150000-secret_scan-202da3/source-8.command.json",
+      "exit_code": 0,
+      "private": true
+    },
+    {
+      "path": "work/scans/executions/20260910T150000-secret_scan-202da3/source-9.command.json",
+      "exit_code": 0,
+      "private": true
+    },
+    {
+      "path": "work/scans/executions/20260910T150000-secret_scan-202da3/synthetic-secret-negative-control.command.json",
+      "exit_code": 20,
+      "private": true
+    },
+    {
+      "path": "work/scans/executions/20260910T150607-secret_scan-4c58da/artifact-0.command.json",
+      "exit_code": 0,
+      "private": true
+    },
+    {
+      "path": "work/scans/executions/20260910T150607-secret_scan-4c58da/artifact-1.command.json",
+      "exit_code": 0,
+      "private": true
+    },
+    {
+      "path": "work/scans/executions/20260910T150607-secret_scan-4c58da/artifact-2.command.json",
+      "exit_code": 0,
+      "private": true
+    },
+    {
+      "path": "work/scans/executions/20260910T150607-secret_scan-4c58da/artifact-3.command.json",
+      "exit_code": 0,
+      "private": true
+    },
+    {
+      "path": "work/scans/executions/20260910T150607-secret_scan-4c58da/git-head.command.json",
+      "exit_code": 128,
+      "private": false
+    },
+    {
+      "path": "work/scans/executions/20260910T150607-secret_scan-4c58da/gitleaks-version.command.json",
+      "exit_code": 0,
+      "private": false
+    },
+    {
+      "path": "work/scans/executions/20260910T150607-secret_scan-4c58da/public-pin-positive-control.command.json",
+      "exit_code": 0,
+      "private": true
+    },
+    {
+      "path": "work/scans/executions/20260910T150607-secret_scan-4c58da/source-0.command.json",
+      "exit_code": 0,
+      "private": true
+    },
+    {
+      "path": "work/scans/executions/20260910T150607-secret_scan-4c58da/source-1.command.json",
+      "exit_code": 0,
+      "private": true
+    },
+    {
+      "path": "work/scans/executions/20260910T150607-secret_scan-4c58da/source-10.command.json",
+      "exit_code": 0,
+      "private": true
+    },
+    {
+      "path": "work/scans/executions/20260910T150607-secret_scan-4c58da/source-11.command.json",
+      "exit_code": 0,
+      "private": true
+    },
+    {
+      "path": "work/scans/executions/20260910T150607-secret_scan-4c58da/source-12.command.json",
+      "exit_code": 0,
+      "private": true
+    },
+    {
+      "path": "work/scans/executions/20260910T150607-secret_scan-4c58da/source-13.command.json",
+      "exit_code": 0,
+      "private": true
+    },
+    {
+      "path": "work/scans/executions/20260910T150607-secret_scan-4c58da/source-14.command.json",
+      "exit_code": 0,
+      "private": true
+    },
+    {
+      "path": "work/scans/executions/20260910T150607-secret_scan-4c58da/source-15.command.json",
+      "exit_code": 0,
+      "private": true
+    },
+    {
+      "path": "work/scans/executions/20260910T150607-secret_scan-4c58da/source-16.command.json",
+      "exit_code": 0,
+      "private": true
+    },
+    {
+      "path": "work/scans/executions/20260910T150607-secret_scan-4c58da/source-17.command.json",
+      "exit_code": 0,
+      "private": true
+    },
+    {
+      "path": "work/scans/executions/20260910T150607-secret_scan-4c58da/source-18.command.json",
+      "exit_code": 0,
+      "private": true
+    },
+    {
+      "path": "work/scans/executions/20260910T150607-secret_scan-4c58da/source-19.command.json",
+      "exit_code": 0,
+      "private": true
+    },
+    {
+      "path": "work/scans/executions/20260910T150607-secret_scan-4c58da/source-2.command.json",
+      "exit_code": 0,
+      "private": true
+    },
+    {
+      "path": "work/scans/executions/20260910T150607-secret_scan-4c58da/source-20.command.json",
+      "exit_code": 0,
+      "private": true
+    },
+    {
+      "path": "work/scans/executions/20260910T150607-secret_scan-4c58da/source-21.command.json",
+      "exit_code": 0,
+      "private": true
+    },
+    {
+      "path": "work/scans/executions/20260910T150607-secret_scan-4c58da/source-3.command.json",
+      "exit_code": 0,
+      "private": true
+    },
+    {
+      "path": "work/scans/executions/20260910T150607-secret_scan-4c58da/source-4.command.json",
+      "exit_code": 0,
+      "private": true
+    },
+    {
+      "path": "work/scans/executions/20260910T150607-secret_scan-4c58da/source-5.command.json",
+      "exit_code": 0,
+      "private": true
+    },
+    {
+      "path": "work/scans/executions/20260910T150607-secret_scan-4c58da/source-6.command.json",
+      "exit_code": 0,
+      "private": true
+    },
+    {
+      "path": "work/scans/executions/20260910T150607-secret_scan-4c58da/source-7.command.json",
+      "exit_code": 0,
+      "private": true
+    },
+    {
+      "path": "work/scans/executions/20260910T150607-secret_scan-4c58da/source-8.command.json",
+      "exit_code": 0,
+      "private": true
+    },
+    {
+      "path": "work/scans/executions/20260910T150607-secret_scan-4c58da/source-9.command.json",
+      "exit_code": 0,
+      "private": true
+    },
+    {
+      "path": "work/scans/executions/20260910T150607-secret_scan-4c58da/synthetic-secret-negative-control.command.json",
+      "exit_code": 20,
+      "private": true
+    },
+    {
+      "path": "work/scans/controls/20260910T145319-ab4ae9/fixture-add-negative.command.json",
+      "exit_code": 0,
+      "private": false
+    },
+    {
+      "path": "work/scans/controls/20260910T145319-ab4ae9/fixture-add.command.json",
+      "exit_code": 0,
+      "private": false
+    },
+    {
+      "path": "work/scans/controls/20260910T145319-ab4ae9/fixture-commit-negative.command.json",
+      "exit_code": 0,
+      "private": false
+    },
+    {
+      "path": "work/scans/controls/20260910T145319-ab4ae9/fixture-commit.command.json",
+      "exit_code": 0,
+      "private": false
+    },
+    {
+      "path": "work/scans/controls/20260910T145319-ab4ae9/fixture-email.command.json",
+      "exit_code": 0,
+      "private": false
+    },
+    {
+      "path": "work/scans/controls/20260910T145319-ab4ae9/fixture-head.command.json",
+      "exit_code": 0,
+      "private": false
+    },
+    {
+      "path": "work/scans/controls/20260910T145319-ab4ae9/fixture-init.command.json",
+      "exit_code": 0,
+      "private": false
+    },
+    {
+      "path": "work/scans/controls/20260910T145319-ab4ae9/fixture-name.command.json",
+      "exit_code": 0,
+      "private": false
+    },
+    {
+      "path": "work/scans/controls/20260910T145319-ab4ae9/gitleaks-version.command.json",
+      "exit_code": 0,
+      "private": false
+    },
+    {
+      "path": "work/scans/controls/20260910T145319-ab4ae9/public-pin-positive-control.command.json",
+      "exit_code": 0,
+      "private": true
+    },
+    {
+      "path": "work/scans/controls/20260910T145319-ab4ae9/synthetic-advisory-lock.command.json",
+      "exit_code": 0,
+      "private": false
+    },
+    {
+      "path": "work/scans/controls/20260910T145319-ab4ae9/synthetic-advisory-negative-control.command.json",
+      "exit_code": 1,
+      "private": false
+    },
+    {
+      "path": "work/scans/controls/20260910T145319-ab4ae9/synthetic-secret-negative-control.command.json",
+      "exit_code": 20,
+      "private": true
+    },
+    {
+      "path": "work/scans/controls/20260910T145319-ab4ae9/version-composer.command.json",
+      "exit_code": 0,
+      "private": false
+    },
+    {
+      "path": "work/scans/controls/20260910T145319-ab4ae9/version-node.command.json",
+      "exit_code": 0,
+      "private": false
+    },
+    {
+      "path": "work/scans/controls/20260910T145319-ab4ae9/version-npm.command.json",
+      "exit_code": 0,
+      "private": false
+    },
+    {
+      "path": "work/scans/controls/20260910T145319-ab4ae9/version-php.command.json",
+      "exit_code": 0,
+      "private": false
+    },
+    {
+      "path": "work/scans/controls/20260910T145319-ab4ae9/git-clean/git-diff-base.command.json",
+      "exit_code": 0,
+      "private": false
+    },
+    {
+      "path": "work/scans/controls/20260910T145319-ab4ae9/git-clean/git-diff-input.command.json",
+      "exit_code": 0,
+      "private": true
+    },
+    {
+      "path": "work/scans/controls/20260910T145319-ab4ae9/git-clean/git-diff-paths.command.json",
+      "exit_code": 0,
+      "private": true
+    },
+    {
+      "path": "work/scans/controls/20260910T145319-ab4ae9/git-clean/git-head.command.json",
+      "exit_code": 0,
+      "private": false
+    },
+    {
+      "path": "work/scans/controls/20260910T145319-ab4ae9/git-clean/git-history-paths.command.json",
+      "exit_code": 0,
+      "private": true
+    },
+    {
+      "path": "work/scans/controls/20260910T145319-ab4ae9/git-clean/repository-history.command.json",
+      "exit_code": 0,
+      "private": true
+    },
+    {
+      "path": "work/scans/controls/20260910T145319-ab4ae9/git-diff-negative/diff-scan.command.json",
+      "exit_code": 20,
+      "private": true
+    },
+    {
+      "path": "work/scans/controls/20260910T145319-ab4ae9/git-diff-negative/git-diff-base.command.json",
+      "exit_code": 0,
+      "private": false
+    },
+    {
+      "path": "work/scans/controls/20260910T145319-ab4ae9/git-diff-negative/git-diff-input.command.json",
+      "exit_code": 0,
+      "private": true
+    },
+    {
+      "path": "work/scans/controls/20260910T145319-ab4ae9/git-diff-negative/git-diff-paths.command.json",
+      "exit_code": 0,
+      "private": true
+    },
+    {
+      "path": "work/scans/controls/20260910T145319-ab4ae9/git-diff-negative/git-head.command.json",
+      "exit_code": 0,
+      "private": false
+    },
+    {
+      "path": "work/scans/controls/20260910T145319-ab4ae9/git-diff-negative/git-history-paths.command.json",
+      "exit_code": 0,
+      "private": true
+    },
+    {
+      "path": "work/scans/controls/20260910T145319-ab4ae9/git-diff-negative/repository-history.command.json",
+      "exit_code": 0,
+      "private": true
+    },
+    {
+      "path": "work/scans/controls/20260910T145319-ab4ae9/git-history-negative/diff-scan.command.json",
+      "exit_code": 20,
+      "private": true
+    },
+    {
+      "path": "work/scans/controls/20260910T145319-ab4ae9/git-history-negative/git-diff-base.command.json",
+      "exit_code": 0,
+      "private": false
+    },
+    {
+      "path": "work/scans/controls/20260910T145319-ab4ae9/git-history-negative/git-diff-input.command.json",
+      "exit_code": 0,
+      "private": true
+    },
+    {
+      "path": "work/scans/controls/20260910T145319-ab4ae9/git-history-negative/git-diff-paths.command.json",
+      "exit_code": 0,
+      "private": true
+    },
+    {
+      "path": "work/scans/controls/20260910T145319-ab4ae9/git-history-negative/git-head.command.json",
+      "exit_code": 0,
+      "private": false
+    },
+    {
+      "path": "work/scans/controls/20260910T145319-ab4ae9/git-history-negative/git-history-paths.command.json",
+      "exit_code": 0,
+      "private": true
+    },
+    {
+      "path": "work/scans/controls/20260910T145319-ab4ae9/git-history-negative/repository-history.command.json",
+      "exit_code": 20,
+      "private": true
+    },
+    {
+      "path": "evidence/e0/scans-ci/20260910T145624-9d227ab0/scans/20260910T145643-dependency_audit-b273bb/composer-audit.command.json",
+      "exit_code": 0,
+      "private": false
+    },
+    {
+      "path": "evidence/e0/scans-ci/20260910T145624-9d227ab0/scans/20260910T145643-dependency_audit-b273bb/composer-install.command.json",
+      "exit_code": 0,
+      "private": false
+    },
+    {
+      "path": "evidence/e0/scans-ci/20260910T145624-9d227ab0/scans/20260910T145643-dependency_audit-b273bb/composer-lock-validation.command.json",
+      "exit_code": 0,
+      "private": false
+    },
+    {
+      "path": "evidence/e0/scans-ci/20260910T145624-9d227ab0/scans/20260910T145643-dependency_audit-b273bb/npm-audit.command.json",
+      "exit_code": 0,
+      "private": false
+    },
+    {
+      "path": "evidence/e0/scans-ci/20260910T145624-9d227ab0/scans/20260910T145643-dependency_audit-b273bb/npm-ci.command.json",
+      "exit_code": 0,
+      "private": false
+    },
+    {
+      "path": "evidence/e0/scans-ci/20260910T145624-9d227ab0/scans/20260910T145643-dependency_audit-b273bb/synthetic-advisory-lock.command.json",
+      "exit_code": 0,
+      "private": false
+    },
+    {
+      "path": "evidence/e0/scans-ci/20260910T145624-9d227ab0/scans/20260910T145643-dependency_audit-b273bb/synthetic-advisory-negative-control.command.json",
+      "exit_code": 1,
+      "private": false
+    },
+    {
+      "path": "evidence/e0/scans-ci/20260910T145624-9d227ab0/scans/20260910T145643-dependency_audit-b273bb/version-composer.command.json",
+      "exit_code": 0,
+      "private": false
+    },
+    {
+      "path": "evidence/e0/scans-ci/20260910T145624-9d227ab0/scans/20260910T145643-dependency_audit-b273bb/version-node.command.json",
+      "exit_code": 0,
+      "private": false
+    },
+    {
+      "path": "evidence/e0/scans-ci/20260910T145624-9d227ab0/scans/20260910T145643-dependency_audit-b273bb/version-npm.command.json",
+      "exit_code": 0,
+      "private": false
+    },
+    {
+      "path": "evidence/e0/scans-ci/20260910T145624-9d227ab0/scans/20260910T145643-dependency_audit-b273bb/version-php.command.json",
+      "exit_code": 0,
+      "private": false
+    },
+    {
+      "path": "evidence/e0/scans-ci/20260910T145624-9d227ab0/scans/20260910T145745-secret_scan-74768a/artifact-0.command.json",
+      "exit_code": 0,
+      "private": true
+    },
+    {
+      "path": "evidence/e0/scans-ci/20260910T145624-9d227ab0/scans/20260910T145745-secret_scan-74768a/artifact-1.command.json",
+      "exit_code": 0,
+      "private": true
+    },
+    {
+      "path": "evidence/e0/scans-ci/20260910T145624-9d227ab0/scans/20260910T145745-secret_scan-74768a/artifact-2.command.json",
+      "exit_code": 0,
+      "private": true
+    },
+    {
+      "path": "evidence/e0/scans-ci/20260910T145624-9d227ab0/scans/20260910T145745-secret_scan-74768a/artifact-3.command.json",
+      "exit_code": 0,
+      "private": true
+    },
+    {
+      "path": "evidence/e0/scans-ci/20260910T145624-9d227ab0/scans/20260910T145745-secret_scan-74768a/git-head.command.json",
+      "exit_code": 128,
+      "private": false
+    },
+    {
+      "path": "evidence/e0/scans-ci/20260910T145624-9d227ab0/scans/20260910T145745-secret_scan-74768a/gitleaks-version.command.json",
+      "exit_code": 0,
+      "private": false
+    },
+    {
+      "path": "evidence/e0/scans-ci/20260910T145624-9d227ab0/scans/20260910T145745-secret_scan-74768a/public-pin-positive-control.command.json",
+      "exit_code": 0,
+      "private": true
+    },
+    {
+      "path": "evidence/e0/scans-ci/20260910T145624-9d227ab0/scans/20260910T145745-secret_scan-74768a/source-0.command.json",
+      "exit_code": 0,
+      "private": true
+    },
+    {
+      "path": "evidence/e0/scans-ci/20260910T145624-9d227ab0/scans/20260910T145745-secret_scan-74768a/source-1.command.json",
+      "exit_code": 0,
+      "private": true
+    },
+    {
+      "path": "evidence/e0/scans-ci/20260910T145624-9d227ab0/scans/20260910T145745-secret_scan-74768a/source-10.command.json",
+      "exit_code": 0,
+      "private": true
+    },
+    {
+      "path": "evidence/e0/scans-ci/20260910T145624-9d227ab0/scans/20260910T145745-secret_scan-74768a/source-11.command.json",
+      "exit_code": 0,
+      "private": true
+    },
+    {
+      "path": "evidence/e0/scans-ci/20260910T145624-9d227ab0/scans/20260910T145745-secret_scan-74768a/source-12.command.json",
+      "exit_code": 0,
+      "private": true
+    },
+    {
+      "path": "evidence/e0/scans-ci/20260910T145624-9d227ab0/scans/20260910T145745-secret_scan-74768a/source-13.command.json",
+      "exit_code": 0,
+      "private": true
+    },
+    {
+      "path": "evidence/e0/scans-ci/20260910T145624-9d227ab0/scans/20260910T145745-secret_scan-74768a/source-14.command.json",
+      "exit_code": 0,
+      "private": true
+    },
+    {
+      "path": "evidence/e0/scans-ci/20260910T145624-9d227ab0/scans/20260910T145745-secret_scan-74768a/source-15.command.json",
+      "exit_code": 0,
+      "private": true
+    },
+    {
+      "path": "evidence/e0/scans-ci/20260910T145624-9d227ab0/scans/20260910T145745-secret_scan-74768a/source-16.command.json",
+      "exit_code": 0,
+      "private": true
+    },
+    {
+      "path": "evidence/e0/scans-ci/20260910T145624-9d227ab0/scans/20260910T145745-secret_scan-74768a/source-17.command.json",
+      "exit_code": 0,
+      "private": true
+    },
+    {
+      "path": "evidence/e0/scans-ci/20260910T145624-9d227ab0/scans/20260910T145745-secret_scan-74768a/source-18.command.json",
+      "exit_code": 0,
+      "private": true
+    },
+    {
+      "path": "evidence/e0/scans-ci/20260910T145624-9d227ab0/scans/20260910T145745-secret_scan-74768a/source-19.command.json",
+      "exit_code": 0,
+      "private": true
+    },
+    {
+      "path": "evidence/e0/scans-ci/20260910T145624-9d227ab0/scans/20260910T145745-secret_scan-74768a/source-2.command.json",
+      "exit_code": 0,
+      "private": true
+    },
+    {
+      "path": "evidence/e0/scans-ci/20260910T145624-9d227ab0/scans/20260910T145745-secret_scan-74768a/source-20.command.json",
+      "exit_code": 0,
+      "private": true
+    },
+    {
+      "path": "evidence/e0/scans-ci/20260910T145624-9d227ab0/scans/20260910T145745-secret_scan-74768a/source-21.command.json",
+      "exit_code": 0,
+      "private": true
+    },
+    {
+      "path": "evidence/e0/scans-ci/20260910T145624-9d227ab0/scans/20260910T145745-secret_scan-74768a/source-3.command.json",
+      "exit_code": 0,
+      "private": true
+    },
+    {
+      "path": "evidence/e0/scans-ci/20260910T145624-9d227ab0/scans/20260910T145745-secret_scan-74768a/source-4.command.json",
+      "exit_code": 0,
+      "private": true
+    },
+    {
+      "path": "evidence/e0/scans-ci/20260910T145624-9d227ab0/scans/20260910T145745-secret_scan-74768a/source-5.command.json",
+      "exit_code": 0,
+      "private": true
+    },
+    {
+      "path": "evidence/e0/scans-ci/20260910T145624-9d227ab0/scans/20260910T145745-secret_scan-74768a/source-6.command.json",
+      "exit_code": 0,
+      "private": true
+    },
+    {
+      "path": "evidence/e0/scans-ci/20260910T145624-9d227ab0/scans/20260910T145745-secret_scan-74768a/source-7.command.json",
+      "exit_code": 0,
+      "private": true
+    },
+    {
+      "path": "evidence/e0/scans-ci/20260910T145624-9d227ab0/scans/20260910T145745-secret_scan-74768a/source-8.command.json",
+      "exit_code": 0,
+      "private": true
+    },
+    {
+      "path": "evidence/e0/scans-ci/20260910T145624-9d227ab0/scans/20260910T145745-secret_scan-74768a/source-9.command.json",
+      "exit_code": 0,
+      "private": true
+    },
+    {
+      "path": "evidence/e0/scans-ci/20260910T145624-9d227ab0/scans/20260910T145745-secret_scan-74768a/synthetic-secret-negative-control.command.json",
+      "exit_code": 20,
+      "private": true
+    }
+  ],
+  "selected_safe_files": 846,
+  "new_zip_byte_comparisons": 1922,
+  "new_zip_sha256": "6962e1475b3e3c9192b52a695cf972f45217453105fcfa6f1732b1c6d55ee8dd",
+  "scope": "Provenance/preservation only; SCN049-F01 remains OPEN."
+}

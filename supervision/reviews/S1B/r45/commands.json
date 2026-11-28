@@ -1,0 +1,68 @@
+[
+  {
+    "label": "full-regression",
+    "started_at_utc": "2026-09-09T19:50:33.759952+00:00",
+    "argv": [
+      "C:/Users/Kidus/AppData/Local/Microsoft/WinGet/Packages/PHP.PHP.8.3_Microsoft.Winget.Source_8wekyb3d8bbwe/php.exe",
+      "vendor/phpunit/phpunit/phpunit",
+      "--cache-directory",
+      "../cache/phpunit",
+      "--log-junit",
+      "../logs/full-regression.xml"
+    ],
+    "cwd": "C:\\Users\\Kidus\\Documents\\ChatGPT\\Lapay\\supervision\\reviews\\S1B\\r45\\application",
+    "exit_code": 2,
+    "raw_log_sha256": "f6be971d5e4b3c915cdd8edc7ee10a5a9f6d8344436f48eeaa4bb639eab964c1",
+    "copied_application_inputs_changed": []
+  },
+  {
+    "label": "full-regression-runtime-corrected",
+    "started_at_utc": "2026-09-09T19:52:26.034735+00:00",
+    "argv": [
+      "C:/Users/Kidus/AppData/Local/Microsoft/WinGet/Packages/PHP.PHP.8.3_Microsoft.Winget.Source_8wekyb3d8bbwe/php.exe",
+      "vendor/phpunit/phpunit/phpunit",
+      "--cache-directory",
+      "../cache/phpunit",
+      "--log-junit",
+      "../logs/full-regression-runtime-corrected.xml",
+      "--display-warnings"
+    ],
+    "cwd": "C:\\Users\\Kidus\\Documents\\ChatGPT\\Lapay\\supervision\\reviews\\S1B\\r45\\application",
+    "exit_code": 0,
+    "raw_log_sha256": "d56efb8d81b520ad7e625bc81c79113b880c647bac1367701035b51af7dae515",
+    "copied_application_inputs_changed": []
+  },
+  {
+    "label": "independent-boundaries",
+    "started_at_utc": "2026-09-09T19:54:20.548590+00:00",
+    "argv": [
+      "C:/Users/Kidus/AppData/Local/Microsoft/WinGet/Packages/PHP.PHP.8.3_Microsoft.Winget.Source_8wekyb3d8bbwe/php.exe",
+      "vendor/phpunit/phpunit/phpunit",
+      "../probes/BoundaryIndependentTest.php",
+      "--cache-directory",
+      "../cache/phpunit",
+      "--log-junit",
+      "../logs/independent-boundaries.xml",
+      "--display-warnings"
+    ],
+    "cwd": "C:\\Users\\Kidus\\Documents\\ChatGPT\\Lapay\\supervision\\reviews\\S1B\\r45\\application",
+    "exit_code": 1,
+    "raw_log_sha256": "0715b4dd86aa671d6044fb605f17d979e6676de9f703740bf00796d8cc8a2771",
+    "copied_application_inputs_changed": []
+  },
+  {
+    "label": "evidence-audit",
+    "started_at_utc": "2026-09-09T19:58:33.132484+00:00",
+    "argv": [
+      "C:/Python314/python.exe",
+      "-X",
+      "utf8",
+      "-B",
+      "../evidence_audit.py"
+    ],
+    "cwd": "C:\\Users\\Kidus\\Documents\\ChatGPT\\Lapay\\supervision\\reviews\\S1B\\r45\\application",
+    "exit_code": 0,
+    "raw_log_sha256": "8e200693d2b41a10cc90acb035b00249bb5847d48ec3d7853831e289bbdaf5b5",
+    "copied_application_inputs_changed": []
+  }
+]

@@ -1,0 +1,453 @@
+{
+  "review": "S1B-E001-007",
+  "errors": [],
+  "root_cases": [
+    {
+      "case": "default",
+      "pass": true,
+      "report": "C:\\Users\\Kidus\\Documents\\ChatGPT\\Lapay\\supervision\\reviews\\S1B\\r7\\runs\\default\\20260909T013641Z-606b0d682a03481bbe6772f85c0b1b51\\run.json",
+      "result": "PASS_WITH_SKIPS",
+      "tests": [
+        null,
+        23,
+        3
+      ],
+      "git": {
+        "branch": "main",
+        "branch_exit_code": 0,
+        "head": "UNAVAILABLE",
+        "head_exit_code": 128,
+        "dirty_status": "?? .github/\n?? application/",
+        "dirty_status_exit_code": 0,
+        "status": "PARTIAL"
+      }
+    },
+    {
+      "case": "git-unavailable",
+      "pass": true,
+      "report": "C:\\Users\\Kidus\\Documents\\ChatGPT\\Lapay\\supervision\\reviews\\S1B\\r7\\runs\\git-unavailable\\20260909T013650Z-39726422f2ef4a6ebec1d5d619027ea8\\run.json",
+      "result": "PASS_WITH_SKIPS",
+      "tests": [
+        null,
+        23,
+        3
+      ],
+      "git": {
+        "branch": "UNAVAILABLE",
+        "branch_exit_code": null,
+        "head": "UNAVAILABLE",
+        "head_exit_code": null,
+        "dirty_status": "UNAVAILABLE",
+        "dirty_status_exit_code": null,
+        "status": "UNAVAILABLE",
+        "error_type": "FileNotFoundError",
+        "reason": "[WinError 2] The system cannot find the file specified"
+      }
+    }
+  ],
+  "orchestration_cases": [
+    {
+      "test": "test_failing_mandatory_suite_cannot_be_hidden_by_passing_extra",
+      "runs": [
+        {
+          "path": "C:\\Users\\Kidus\\Documents\\ChatGPT\\Lapay\\supervision\\reviews\\S1B\\r7\\cases\\c-040e3752\\runs\\20260909T013554Z-eb007e61d374487aa3d8c07ed424c349\\run.json",
+          "result": "FAIL",
+          "failures": [
+            "acceptance-01"
+          ],
+          "tests": [
+            {
+              "label": "frozen-verifier",
+              "tests": null,
+              "status": "PASS",
+              "mandatory": null,
+              "hash": null
+            },
+            {
+              "label": "frozen-regressions",
+              "tests": 23,
+              "status": "PASS",
+              "mandatory": null,
+              "hash": null
+            },
+            {
+              "label": "acceptance-01",
+              "tests": 3,
+              "status": "FAIL",
+              "mandatory": true,
+              "hash": "6e8963657182ce63c3613cc09feaefa115ce18b9773aeae64b1bb443b07101ec"
+            },
+            {
+              "label": "acceptance-02",
+              "tests": 1,
+              "status": "PASS",
+              "mandatory": false,
+              "hash": "0ca5e467a04016e5e56173ed93d420a9c8e064416ac8d67899c3896c860bc178"
+            }
+          ],
+          "source_preservation": {
+            "status": "PASS",
+            "changed_files": [],
+            "files_before": 172,
+            "files_after": 172
+          }
+        }
+      ]
+    },
+    {
+      "test": "test_zero_test_mandatory_cannot_be_hidden_by_passing_extra",
+      "runs": [
+        {
+          "path": "C:\\Users\\Kidus\\Documents\\ChatGPT\\Lapay\\supervision\\reviews\\S1B\\r7\\cases\\c-1bdb9fe6\\runs\\20260909T013637Z-8a51809fd45d481d8ae78ad40659262e\\run.json",
+          "result": "FAIL",
+          "failures": [
+            "acceptance-01",
+            "acceptance-01-no-tests"
+          ],
+          "tests": [
+            {
+              "label": "frozen-verifier",
+              "tests": null,
+              "status": "PASS",
+              "mandatory": null,
+              "hash": null
+            },
+            {
+              "label": "frozen-regressions",
+              "tests": 23,
+              "status": "PASS",
+              "mandatory": null,
+              "hash": null
+            },
+            {
+              "label": "acceptance-01",
+              "tests": null,
+              "status": "FAIL",
+              "mandatory": true,
+              "hash": "e0ba8b72f361b6f4f71dc78a0b7a570475bdd44e176caad604ba134208475403"
+            },
+            {
+              "label": "acceptance-02",
+              "tests": 1,
+              "status": "PASS",
+              "mandatory": false,
+              "hash": "0ca5e467a04016e5e56173ed93d420a9c8e064416ac8d67899c3896c860bc178"
+            }
+          ],
+          "source_preservation": {
+            "status": "PASS",
+            "changed_files": [],
+            "files_before": 172,
+            "files_after": 172
+          }
+        }
+      ]
+    },
+    {
+      "test": "test_two_extras_and_repeated_mandatory_execute_required_suite_once",
+      "runs": [
+        {
+          "path": "C:\\Users\\Kidus\\Documents\\ChatGPT\\Lapay\\supervision\\reviews\\S1B\\r7\\cases\\c-3a2d1d6b\\runs\\20260909T013619Z-7e055c7c75834227ac04eae2f3227001\\run.json",
+          "result": "PASS_WITH_SKIPS",
+          "failures": [],
+          "tests": [
+            {
+              "label": "frozen-verifier",
+              "tests": null,
+              "status": "PASS",
+              "mandatory": null,
+              "hash": null
+            },
+            {
+              "label": "frozen-regressions",
+              "tests": 23,
+              "status": "PASS",
+              "mandatory": null,
+              "hash": null
+            },
+            {
+              "label": "acceptance-01",
+              "tests": 3,
+              "status": "PASS",
+              "mandatory": true,
+              "hash": "4ca661d19bb0858e1449e972f42d37d684380cdce07add0df3e6c3e56a63c35f"
+            },
+            {
+              "label": "acceptance-02",
+              "tests": 1,
+              "status": "PASS",
+              "mandatory": false,
+              "hash": "0ca5e467a04016e5e56173ed93d420a9c8e064416ac8d67899c3896c860bc178"
+            },
+            {
+              "label": "acceptance-03",
+              "tests": 1,
+              "status": "PASS",
+              "mandatory": false,
+              "hash": "0ca5e467a04016e5e56173ed93d420a9c8e064416ac8d67899c3896c860bc178"
+            }
+          ],
+          "source_preservation": {
+            "status": "PASS",
+            "changed_files": [],
+            "files_before": 172,
+            "files_after": 172
+          }
+        }
+      ]
+    },
+    {
+      "test": "test_zero_test_extra_fails_after_mandatory_suite_passes",
+      "runs": [
+        {
+          "path": "C:\\Users\\Kidus\\Documents\\ChatGPT\\Lapay\\supervision\\reviews\\S1B\\r7\\cases\\c-795b5949\\runs\\20260909T013628Z-accf3d5d0abe403fa7ee120893d68d1c\\run.json",
+          "result": "FAIL",
+          "failures": [
+            "acceptance-02-no-tests"
+          ],
+          "tests": [
+            {
+              "label": "frozen-verifier",
+              "tests": null,
+              "status": "PASS",
+              "mandatory": null,
+              "hash": null
+            },
+            {
+              "label": "frozen-regressions",
+              "tests": 23,
+              "status": "PASS",
+              "mandatory": null,
+              "hash": null
+            },
+            {
+              "label": "acceptance-01",
+              "tests": 3,
+              "status": "PASS",
+              "mandatory": true,
+              "hash": "4ca661d19bb0858e1449e972f42d37d684380cdce07add0df3e6c3e56a63c35f"
+            },
+            {
+              "label": "acceptance-02",
+              "tests": null,
+              "status": "FAIL",
+              "mandatory": false,
+              "hash": "e0ba8b72f361b6f4f71dc78a0b7a570475bdd44e176caad604ba134208475403"
+            }
+          ],
+          "source_preservation": {
+            "status": "PASS",
+            "changed_files": [],
+            "files_before": 172,
+            "files_after": 172
+          }
+        }
+      ]
+    },
+    {
+      "test": "test_passing_extra_retains_actual_three_mandatory_acceptance_tests",
+      "runs": [
+        {
+          "path": "C:\\Users\\Kidus\\Documents\\ChatGPT\\Lapay\\supervision\\reviews\\S1B\\r7\\cases\\c-829998f2\\runs\\20260909T013610Z-3d78dca497a54c038d7a06742f3a5965\\run.json",
+          "result": "PASS_WITH_SKIPS",
+          "failures": [],
+          "tests": [
+            {
+              "label": "frozen-verifier",
+              "tests": null,
+              "status": "PASS",
+              "mandatory": null,
+              "hash": null
+            },
+            {
+              "label": "frozen-regressions",
+              "tests": 23,
+              "status": "PASS",
+              "mandatory": null,
+              "hash": null
+            },
+            {
+              "label": "acceptance-01",
+              "tests": 3,
+              "status": "PASS",
+              "mandatory": true,
+              "hash": "4ca661d19bb0858e1449e972f42d37d684380cdce07add0df3e6c3e56a63c35f"
+            },
+            {
+              "label": "acceptance-02",
+              "tests": 1,
+              "status": "PASS",
+              "mandatory": false,
+              "hash": "0ca5e467a04016e5e56173ed93d420a9c8e064416ac8d67899c3896c860bc178"
+            }
+          ],
+          "source_preservation": {
+            "status": "PASS",
+            "changed_files": [],
+            "files_before": 172,
+            "files_after": 172
+          }
+        }
+      ]
+    },
+    {
+      "test": "test_duplicate_extra_and_explicit_mandatory_paths_are_deduplicated",
+      "runs": []
+    },
+    {
+      "test": "test_unexpected_git_failure_remains_inside_report_lifecycle",
+      "runs": [
+        {
+          "path": "C:\\Users\\Kidus\\Documents\\ChatGPT\\Lapay\\supervision\\reviews\\S1B\\r7\\cases\\c-bde04ad6\\runs\\20260909T013628Z-94cf5c86a69a44cfb065538c0824dc4d\\run.json",
+          "result": "FAIL",
+          "failures": [
+            "RuntimeError: Injected identity failure"
+          ],
+          "tests": [],
+          "source_preservation": {
+            "status": "PASS",
+            "changed_files": [],
+            "files_before": 172,
+            "files_after": 172
+          }
+        }
+      ]
+    },
+    {
+      "test": "test_missing_git_still_writes_structured_unavailable_identity_report",
+      "runs": [
+        {
+          "path": "C:\\Users\\Kidus\\Documents\\ChatGPT\\Lapay\\supervision\\reviews\\S1B\\r7\\cases\\c-ca04abc7\\runs\\20260909T013602Z-22a5f89e18bb458db9b832b6455189cd\\run.json",
+          "result": "PASS_WITH_SKIPS",
+          "failures": [],
+          "tests": [
+            {
+              "label": "frozen-verifier",
+              "tests": null,
+              "status": "PASS",
+              "mandatory": null,
+              "hash": null
+            },
+            {
+              "label": "frozen-regressions",
+              "tests": 23,
+              "status": "PASS",
+              "mandatory": null,
+              "hash": null
+            },
+            {
+              "label": "acceptance-01",
+              "tests": 3,
+              "status": "PASS",
+              "mandatory": true,
+              "hash": "4ca661d19bb0858e1449e972f42d37d684380cdce07add0df3e6c3e56a63c35f"
+            }
+          ],
+          "source_preservation": {
+            "status": "PASS",
+            "changed_files": [],
+            "files_before": 172,
+            "files_after": 172
+          }
+        }
+      ]
+    },
+    {
+      "test": "test_failed_extra_fails_lane_after_required_suite_passes",
+      "runs": [
+        {
+          "path": "C:\\Users\\Kidus\\Documents\\ChatGPT\\Lapay\\supervision\\reviews\\S1B\\r7\\cases\\c-ccab9e0a\\runs\\20260909T013546Z-667b1366a90c44e49c7bb30c10806760\\run.json",
+          "result": "FAIL",
+          "failures": [
+            "acceptance-02"
+          ],
+          "tests": [
+            {
+              "label": "frozen-verifier",
+              "tests": null,
+              "status": "PASS",
+              "mandatory": null,
+              "hash": null
+            },
+            {
+              "label": "frozen-regressions",
+              "tests": 23,
+              "status": "PASS",
+              "mandatory": null,
+              "hash": null
+            },
+            {
+              "label": "acceptance-01",
+              "tests": 3,
+              "status": "PASS",
+              "mandatory": true,
+              "hash": "4ca661d19bb0858e1449e972f42d37d684380cdce07add0df3e6c3e56a63c35f"
+            },
+            {
+              "label": "acceptance-02",
+              "tests": 1,
+              "status": "FAIL",
+              "mandatory": false,
+              "hash": "60ba38b9055147b49683957622bf57ef7278cb30983550d1eb0f19da212b5c1d"
+            }
+          ],
+          "source_preservation": {
+            "status": "PASS",
+            "changed_files": [],
+            "files_before": 172,
+            "files_after": 172
+          }
+        }
+      ]
+    },
+    {
+      "test": "test_actual_missing_git_path_still_preserves_complete_report",
+      "runs": [
+        {
+          "path": "C:\\Users\\Kidus\\Documents\\ChatGPT\\Lapay\\supervision\\reviews\\S1B\\r7\\cases\\c-d3db4efb\\runs\\20260909T013538Z-0269be7eca7d4aa7afb57785463e1736\\run.json",
+          "result": "PASS_WITH_SKIPS",
+          "failures": [],
+          "tests": [
+            {
+              "label": "frozen-verifier",
+              "tests": null,
+              "status": "PASS",
+              "mandatory": null,
+              "hash": null
+            },
+            {
+              "label": "frozen-regressions",
+              "tests": 23,
+              "status": "PASS",
+              "mandatory": null,
+              "hash": null
+            },
+            {
+              "label": "acceptance-01",
+              "tests": 3,
+              "status": "PASS",
+              "mandatory": true,
+              "hash": "4ca661d19bb0858e1449e972f42d37d684380cdce07add0df3e6c3e56a63c35f"
+            }
+          ],
+          "source_preservation": {
+            "status": "PASS",
+            "changed_files": [],
+            "files_before": 172,
+            "files_after": 172
+          }
+        }
+      ]
+    }
+  ],
+  "stability": {
+    "isolated_source_unchanged": true,
+    "snapshot_unchanged": true,
+    "selected_originals_unchanged": true,
+    "source_archive_unchanged": true
+  },
+  "historical_2_0_comparison": "NOT_RUN",
+  "remote_ci": "NOT_RUN",
+  "application_tests": "NOT_RUN",
+  "isolated_temp": "C:\\Users\\Kidus\\Documents\\ChatGPT\\Lapay\\supervision\\reviews\\S1B\\r7\\t"
+}

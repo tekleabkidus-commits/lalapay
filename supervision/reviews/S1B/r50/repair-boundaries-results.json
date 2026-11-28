@@ -1,0 +1,107 @@
+{
+  "status": "PASS",
+  "checks": 28,
+  "actual_native_streams": [
+    {
+      "status": "FAIL",
+      "finding_count": 1,
+      "findings": [
+        {
+          "rule_id": "github-pat",
+          "file": "<stdin>",
+          "line": 1,
+          "location_fingerprint": "acba976bd25bc4afdc46350266dc1fdb0716cb268dd58cb60eec13f414324f79",
+          "location_kind": "STDIN_STREAM_LINE",
+          "stream_sha256": "6ef566a4ef2c952aed3388df02956b3f5560eb04926f0e647af045766199dd6d"
+        }
+      ],
+      "scanner_started": true,
+      "scanner_exit_code": 20
+    },
+    {
+      "status": "FAIL",
+      "finding_count": 1,
+      "findings": [
+        {
+          "rule_id": "github-pat",
+          "file": "<stdin>",
+          "line": 1,
+          "location_fingerprint": "da09f735a624580a75d3acde39f06d9c1eb1d57d220ebf68aa92d7d471696988",
+          "location_kind": "STDIN_STREAM_LINE",
+          "stream_sha256": "1a93439f2cb3bc6e8c3c28053f63543c9f8fb50bf5052da542c574f99b3e7d1a"
+        }
+      ],
+      "scanner_started": true,
+      "scanner_exit_code": 20
+    },
+    {
+      "status": "FAIL",
+      "finding_count": 1,
+      "findings": [
+        {
+          "rule_id": "github-pat",
+          "file": "<stdin>",
+          "line": 2,
+          "location_fingerprint": "d96315efe8fac063ef249219126cf8857c75019853db1ded79871a56f0ee0a61",
+          "location_kind": "STDIN_STREAM_LINE",
+          "stream_sha256": "3ceeadbca99a8aa8ee7205f959e4867b214fd03715cc939b02482644fcb6da8f"
+        }
+      ],
+      "scanner_started": true,
+      "scanner_exit_code": 20
+    }
+  ],
+  "precommand_denials": [
+    {
+      "case": "file-parent-empty-native",
+      "result": {
+        "name": "denial",
+        "status": "FAIL",
+        "reason": "Unauthorized/unavailable ignore state; no clean scan",
+        "scanner_started": false,
+        "ignore_policy_failed": true
+      }
+    },
+    {
+      "case": "directory-native",
+      "result": {
+        "name": "denial",
+        "status": "FAIL",
+        "reason": "Unauthorized/unavailable ignore state; no clean scan",
+        "scanner_started": false,
+        "ignore_policy_failed": true
+      }
+    },
+    {
+      "case": "controlled-directory",
+      "result": {
+        "name": "denial",
+        "status": "FAIL",
+        "reason": "Unauthorized/unavailable ignore state; no clean scan",
+        "scanner_started": false,
+        "ignore_policy_failed": true
+      }
+    },
+    {
+      "case": "controlled-nonempty",
+      "result": {
+        "name": "denial",
+        "status": "FAIL",
+        "reason": "Unauthorized/unavailable ignore state; no clean scan",
+        "scanner_started": false,
+        "ignore_policy_failed": true
+      }
+    }
+  ],
+  "simulated_postcheck": {
+    "name": "postcheck",
+    "status": "FAIL",
+    "finding_count": 0,
+    "findings": [],
+    "scanner_started": true,
+    "scanner_exit_code": 0,
+    "reason": "Unauthorized/unavailable ignore state; no clean scan",
+    "ignore_policy_failed": true
+  },
+  "scope": "Three actual pinned scanner streams; deterministic invalid-context/proof controls; real filesystem preconditions; simulated post-command mutation. No hostile concurrent-filesystem claim."
+}

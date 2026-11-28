@@ -1,0 +1,1141 @@
+{
+  "schemaVersion": 1,
+  "inventoryPath": "delivery/ui/U00/U0.01/inventory-agent-backoffice.json",
+  "inventorySha256": "ea4ede17d1ea01ea06c4851c06d3abcec060990bcd7f9222e5fcb1c4a84b478a",
+  "screens": [
+    {
+      "screenId": "UIINV-AG-028",
+      "title": "Funding Request wizard",
+      "fields": 8,
+      "actions": 1
+    },
+    {
+      "screenId": "UIINV-AG-029",
+      "title": "Funding history / timeline / withdraw",
+      "fields": 5,
+      "actions": 2
+    },
+    {
+      "screenId": "UIINV-BO-019",
+      "title": "Funding Requests queue",
+      "fields": 9,
+      "actions": 5
+    }
+  ],
+  "fields": [
+    {
+      "screenId": "UIINV-AG-028",
+      "inventoryFieldName": "effective kind",
+      "presentationMode": "CURRENT_EFFECTIVE_ENTRY_PROJECTION",
+      "sourceConstraint": "Render TOPUP or CASHOUT only when its current boundary/tenant/dependency/agent allowance projection permits entry. OFF hides the wizard, not existing request history/review; stale entry refetches after FEATURE_DISABLED. An effective key is not lifecycle/MFA/ownership approval.",
+      "sourceUnitIds": [
+        "SRC071-U0052",
+        "SRC067-U0013",
+        "SRC067-U0047",
+        "SRC066-U0027",
+        "SRC066-U0033"
+      ],
+      "originalInventoryField": {
+        "name": "effective kind",
+        "sourceRef": {
+          "path": "implementation-playbook-1.0.0/reference/baseline-2.1.0/docs-engineering/frontend/02-AGENT-PORTAL-UX.md",
+          "section": "6A. Funding requests and release-1.5.0 rules (CHG-0005)",
+          "lineStart": 86,
+          "lineEnd": 86
+        },
+        "projectionStatus": "SOURCE_CONCEPT_ONLY;exact generated DTO field/type/nullability unratified"
+      },
+      "sharedSourceUnits": [
+        "SRC015-U0009",
+        "SRC015-U0011"
+      ]
+    },
+    {
+      "screenId": "UIINV-AG-028",
+      "inventoryFieldName": "string-money amount",
+      "presentationMode": "REVIEWED_STRING_MONEY_INPUT",
+      "sourceConstraint": "Keep currency-scale money as a string and show configured per-kind min/max validation. The exact reviewed amount is immutable after submission. Cash-out AVAILABLE check in the wizard is advisory, not a submission guard; server execution applies current locked balance/obligation/lifecycle/full-cashout guards. No browser arithmetic or float reservation.",
+      "sourceUnitIds": [
+        "SRC067-U0011",
+        "SRC067-U0013",
+        "SRC067-U0015",
+        "SRC067-U0031",
+        "SRC010-U0036"
+      ],
+      "originalInventoryField": {
+        "name": "string-money amount",
+        "sourceRef": {
+          "path": "implementation-playbook-1.0.0/reference/baseline-2.1.0/docs-engineering/frontend/02-AGENT-PORTAL-UX.md",
+          "section": "6A. Funding requests and release-1.5.0 rules (CHG-0005)",
+          "lineStart": 86,
+          "lineEnd": 86
+        },
+        "projectionStatus": "SOURCE_CONCEPT_ONLY;exact generated DTO field/type/nullability unratified"
+      },
+      "sharedSourceUnits": [
+        "SRC015-U0009",
+        "SRC015-U0011"
+      ]
+    },
+    {
+      "screenId": "UIINV-AG-028",
+      "inventoryFieldName": "bank/transfer ref",
+      "presentationMode": "REVIEWED_INPUT_THEN_IMMUTABLE",
+      "sourceConstraint": "Show the bank/transfer reference as reviewed context in the sealed kind/amount/currency/bank-reference/proof-digest tuple. A later change requires withdrawal and a new request; no edit command or inferred bank settlement. Exact required/null/normalization DTO rules remain unratified.",
+      "sourceUnitIds": [
+        "SRC067-U0011",
+        "SRC067-U0037",
+        "SRC067-U0074",
+        "SRC071-U0052"
+      ],
+      "originalInventoryField": {
+        "name": "bank/transfer ref",
+        "sourceRef": {
+          "path": "implementation-playbook-1.0.0/reference/baseline-2.1.0/docs-engineering/frontend/02-AGENT-PORTAL-UX.md",
+          "section": "6A. Funding requests and release-1.5.0 rules (CHG-0005)",
+          "lineStart": 86,
+          "lineEnd": 86
+        },
+        "projectionStatus": "SOURCE_CONCEPT_ONLY;exact generated DTO field/type/nullability unratified"
+      },
+      "sharedSourceUnits": [
+        "SRC015-U0009",
+        "SRC015-U0011"
+      ]
+    },
+    {
+      "screenId": "UIINV-AG-028",
+      "inventoryFieldName": "proof_upload_id PRIVATE",
+      "presentationMode": "PRIVATE_COMMAND_METADATA_NOT_RENDERED",
+      "sourceConstraint": "Keep the tenant/entity-bound upload identity inside private DTO intent plumbing. Supplied upload must complete before submission; no local file choice, public object key or guessed ID proves completion/ownership. Proof optionality follows applicable configuration; no attached upload is needed for permitted proofless submission.",
+      "sourceUnitIds": [
+        "SRC010-U0036",
+        "SRC067-U0011",
+        "SRC067-U0074",
+        "SRC025-U0027",
+        "SRC071-U0052"
+      ],
+      "originalInventoryField": {
+        "name": "proof_upload_id PRIVATE",
+        "sourceRef": {
+          "path": "implementation-playbook-1.0.0/reference/baseline-2.1.0/docs-engineering/frontend/02-AGENT-PORTAL-UX.md",
+          "section": "6A. Funding requests and release-1.5.0 rules (CHG-0005)",
+          "lineStart": 86,
+          "lineEnd": 86
+        },
+        "projectionStatus": "SOURCE_CONCEPT_ONLY;exact generated DTO field/type/nullability unratified"
+      },
+      "sharedSourceUnits": [
+        "SRC015-U0009",
+        "SRC015-U0011"
+      ]
+    },
+    {
+      "screenId": "UIINV-AG-028",
+      "inventoryFieldName": "persisted digest PRIVATE",
+      "presentationMode": "PRIVATE_COMMAND_METADATA_NOT_RENDERED",
+      "sourceConstraint": "Use the authoritative tenant-owned file-row digest computed synchronously over persisted immutable bytes; never client-asserted digest or scan-produced replacement. Canonical null only for configured proofless submission. Digest/hash remains private; scan may still be pending after completed upload.",
+      "sourceUnitIds": [
+        "SRC067-U0011",
+        "SRC067-U0074",
+        "SRC025-U0027",
+        "SRC025-U0028"
+      ],
+      "originalInventoryField": {
+        "name": "persisted digest PRIVATE",
+        "sourceRef": {
+          "path": "implementation-playbook-1.0.0/reference/baseline-2.1.0/docs-engineering/frontend/02-AGENT-PORTAL-UX.md",
+          "section": "6A. Funding requests and release-1.5.0 rules (CHG-0005)",
+          "lineStart": 86,
+          "lineEnd": 86
+        },
+        "projectionStatus": "SOURCE_CONCEPT_ONLY;exact generated DTO field/type/nullability unratified"
+      },
+      "sharedSourceUnits": [
+        "SRC015-U0009",
+        "SRC015-U0011"
+      ]
+    },
+    {
+      "screenId": "UIINV-AG-028",
+      "inventoryFieldName": "scan-pending badge",
+      "presentationMode": "AUTHORITATIVE_FILE_STATE",
+      "sourceConstraint": "Show processing while a supplied completed upload awaits scan. Pending scan gates finance review/serve, not submission. Only AVAILABLE is servable with separate entity authorization; quarantine automatically rejects/blocklists. A clean scan does not establish reuse eligibility, permission or approval.",
+      "sourceUnitIds": [
+        "SRC071-U0052",
+        "SRC025-U0027",
+        "SRC025-U0030",
+        "SRC067-U0034",
+        "SRC067-U0035",
+        "SRC067-U0073"
+      ],
+      "originalInventoryField": {
+        "name": "scan-pending badge",
+        "sourceRef": {
+          "path": "implementation-playbook-1.0.0/reference/baseline-2.1.0/docs-engineering/frontend/02-AGENT-PORTAL-UX.md",
+          "section": "6A. Funding requests and release-1.5.0 rules (CHG-0005)",
+          "lineStart": 86,
+          "lineEnd": 86
+        },
+        "projectionStatus": "SOURCE_CONCEPT_ONLY;exact generated DTO field/type/nullability unratified"
+      },
+      "sharedSourceUnits": [
+        "SRC015-U0009",
+        "SRC015-U0011"
+      ]
+    },
+    {
+      "screenId": "UIINV-AG-028",
+      "inventoryFieldName": "exact review payload",
+      "presentationMode": "PUBLIC_CONSEQUENCE_SUMMARY_PRIVATE_SEAL",
+      "sourceConstraint": "Review the exact visible kind, amount/currency, bank reference and permitted attachment/absence context before MFA. Private upload ID/digest/payload hash/version/intent key are not product copy. Keep reviewed identity stable through step-up; changes invalidate the reviewed intent. Submitted tuple is immutable; no synthetic success or balance delta.",
+      "sourceUnitIds": [
+        "SRC071-U0052",
+        "SRC067-U0011",
+        "SRC067-U0037",
+        "SRC067-U0040"
+      ],
+      "originalInventoryField": {
+        "name": "exact review payload",
+        "sourceRef": {
+          "path": "implementation-playbook-1.0.0/reference/baseline-2.1.0/docs-engineering/frontend/02-AGENT-PORTAL-UX.md",
+          "section": "6A. Funding requests and release-1.5.0 rules (CHG-0005)",
+          "lineStart": 86,
+          "lineEnd": 86
+        },
+        "projectionStatus": "SOURCE_CONCEPT_ONLY;exact generated DTO field/type/nullability unratified"
+      },
+      "sharedSourceUnits": [
+        "SRC015-U0009",
+        "SRC015-U0011"
+      ]
+    },
+    {
+      "screenId": "UIINV-AG-028",
+      "inventoryFieldName": "MFA",
+      "presentationMode": "CURRENT_STEP_UP_REQUIRED",
+      "sourceConstraint": "Agent submission requires current MFA step-up bound to the unchanged reviewed intent and same idempotency key. A local completed dialog is not authentication. Changed identity/context or lost current authority requires current owner reconciliation; never bypass with a new key.",
+      "sourceUnitIds": [
+        "SRC010-U0036",
+        "SRC067-U0020",
+        "SRC015-U0039"
+      ],
+      "originalInventoryField": {
+        "name": "MFA",
+        "sourceRef": {
+          "path": "implementation-playbook-1.0.0/reference/baseline-2.1.0/docs-engineering/frontend/02-AGENT-PORTAL-UX.md",
+          "section": "6A. Funding requests and release-1.5.0 rules (CHG-0005)",
+          "lineStart": 86,
+          "lineEnd": 86
+        },
+        "projectionStatus": "SOURCE_CONCEPT_ONLY;exact generated DTO field/type/nullability unratified"
+      },
+      "sharedSourceUnits": [
+        "SRC015-U0009",
+        "SRC015-U0011"
+      ]
+    },
+    {
+      "screenId": "UIINV-AG-029",
+      "inventoryFieldName": "kind",
+      "presentationMode": "IMMUTABLE_REQUEST_PROJECTION",
+      "sourceConstraint": "Render the own request kind from current authorized history even if its entry feature is now OFF. One-open scope is per agent per kind; it is not a single global funding slot. Kind cannot be edited after submission.",
+      "sourceUnitIds": [
+        "SRC010-U0036",
+        "SRC067-U0012",
+        "SRC067-U0037",
+        "SRC067-U0047"
+      ],
+      "originalInventoryField": {
+        "name": "kind",
+        "sourceRef": {
+          "path": "implementation-playbook-1.0.0/reference/baseline-2.1.0/docs-engineering/frontend/02-AGENT-PORTAL-UX.md",
+          "section": "6A. Funding requests and release-1.5.0 rules (CHG-0005)",
+          "lineStart": 86,
+          "lineEnd": 86
+        },
+        "projectionStatus": "SOURCE_CONCEPT_ONLY;exact generated DTO field/type/nullability unratified"
+      },
+      "sharedSourceUnits": [
+        "SRC015-U0009",
+        "SRC015-U0011"
+      ]
+    },
+    {
+      "screenId": "UIINV-AG-029",
+      "inventoryFieldName": "status timeline",
+      "presentationMode": "AUTHORITATIVE_LIFECYCLE_HISTORY",
+      "sourceConstraint": "Render actual source transitions. APPROVED denotes dual pending; single-approver execution goes UNDER_REVIEW to EXECUTED in one commit. Linked approval expiry returns APPROVED to UNDER_REVIEW with unchanged SLA. WITHDRAWN/REJECTED are terminal; never show float movement until EXECUTED and the authoritative agent.float_changed update. SLA breach alone changes no state.",
+      "sourceUnitIds": [
+        "SRC067-U0017",
+        "SRC067-U0025",
+        "SRC067-U0027",
+        "SRC067-U0040",
+        "SRC071-U0052"
+      ],
+      "originalInventoryField": {
+        "name": "status timeline",
+        "sourceRef": {
+          "path": "implementation-playbook-1.0.0/reference/baseline-2.1.0/docs-engineering/frontend/02-AGENT-PORTAL-UX.md",
+          "section": "6A. Funding requests and release-1.5.0 rules (CHG-0005)",
+          "lineStart": 86,
+          "lineEnd": 86
+        },
+        "projectionStatus": "SOURCE_CONCEPT_ONLY;exact generated DTO field/type/nullability unratified"
+      },
+      "sharedSourceUnits": [
+        "SRC015-U0009",
+        "SRC015-U0011"
+      ]
+    },
+    {
+      "screenId": "UIINV-AG-029",
+      "inventoryFieldName": "reviewer reason",
+      "presentationMode": "PERMITTED_SERVER_REASON",
+      "sourceConstraint": "For REJECTED display the authorized reviewer reason with the server resubmission flag. Render safe escaped text; reason never authorizes a retry, same-proof reuse or payment. Private evidence IDs and storage URLs remain private.",
+      "sourceUnitIds": [
+        "SRC071-U0052",
+        "SRC067-U0023",
+        "SRC067-U0035"
+      ],
+      "originalInventoryField": {
+        "name": "reviewer reason",
+        "sourceRef": {
+          "path": "implementation-playbook-1.0.0/reference/baseline-2.1.0/docs-engineering/frontend/02-AGENT-PORTAL-UX.md",
+          "section": "6A. Funding requests and release-1.5.0 rules (CHG-0005)",
+          "lineStart": 86,
+          "lineEnd": 86
+        },
+        "projectionStatus": "SOURCE_CONCEPT_ONLY;exact generated DTO field/type/nullability unratified"
+      },
+      "sharedSourceUnits": [
+        "SRC015-U0009",
+        "SRC015-U0011"
+      ]
+    },
+    {
+      "screenId": "UIINV-AG-029",
+      "inventoryFieldName": "rejection_resubmittable",
+      "presentationMode": "SERVER_OWNED_REUSE_GUIDANCE",
+      "sourceConstraint": "Render the explicit server flag as may resubmit with same proof or cannot use again. False is enforced tenant-wide by blocklist, including any agent; true is not a new submission grant and all prior reuse states/current guards still apply. Cross-agent reuse signals and deposit digest matches are server-owned; do not calculate eligibility from local history.",
+      "sourceUnitIds": [
+        "SRC071-U0052",
+        "SRC067-U0035",
+        "SRC067-U0057"
+      ],
+      "originalInventoryField": {
+        "name": "rejection_resubmittable",
+        "sourceRef": {
+          "path": "implementation-playbook-1.0.0/reference/baseline-2.1.0/docs-engineering/frontend/02-AGENT-PORTAL-UX.md",
+          "section": "6A. Funding requests and release-1.5.0 rules (CHG-0005)",
+          "lineStart": 86,
+          "lineEnd": 86
+        },
+        "projectionStatus": "SOURCE_CONCEPT_ONLY;exact generated DTO field/type/nullability unratified"
+      },
+      "sharedSourceUnits": [
+        "SRC015-U0009",
+        "SRC015-U0011"
+      ]
+    },
+    {
+      "screenId": "UIINV-AG-029",
+      "inventoryFieldName": "withdraw eligibility",
+      "presentationMode": "CURRENT_OWN_REQUEST_ACTION_PROJECTION",
+      "sourceConstraint": "Offer withdrawal only under current own-agent authorization for SUBMITTED/UNDER_REVIEW/APPROVED. Current request CAS and atomic linked-approval settlement determine the winning outcome. This is no ledger reversal; EXECUTED cannot be withdrawn, and a stale button cannot cancel a completed execution.",
+      "sourceUnitIds": [
+        "SRC010-U0036",
+        "SRC067-U0022",
+        "SRC067-U0027",
+        "SRC067-U0073"
+      ],
+      "originalInventoryField": {
+        "name": "withdraw eligibility",
+        "sourceRef": {
+          "path": "implementation-playbook-1.0.0/reference/baseline-2.1.0/docs-engineering/frontend/02-AGENT-PORTAL-UX.md",
+          "section": "6A. Funding requests and release-1.5.0 rules (CHG-0005)",
+          "lineStart": 86,
+          "lineEnd": 86
+        },
+        "projectionStatus": "SOURCE_CONCEPT_ONLY;exact generated DTO field/type/nullability unratified"
+      },
+      "sharedSourceUnits": [
+        "SRC015-U0009",
+        "SRC015-U0011"
+      ]
+    },
+    {
+      "screenId": "UIINV-BO-019",
+      "inventoryFieldName": "review SLA",
+      "presentationMode": "SERVER_DEADLINE_COUNTDOWN",
+      "sourceConstraint": "Display the submission-snapshotted review_sla_at deadline; interim setting is four hours pending DEC-022. Later setting changes affect new requests only; approval expiry does not reset SLA. Countdown/breach alerts do not expire or transition the request. Actual clock/realtime projection remains unbound.",
+      "sourceUnitIds": [
+        "SRC067-U0014",
+        "SRC067-U0025",
+        "SRC067-U0027",
+        "SRC072-U0030",
+        "SRC067-U0069"
+      ],
+      "originalInventoryField": {
+        "name": "review SLA",
+        "sourceRef": {
+          "path": "implementation-playbook-1.0.0/reference/baseline-2.1.0/docs-engineering/frontend/03-TENANT-BACKOFFICE-UX.md",
+          "section": "3. Page catalog",
+          "lineStart": 66,
+          "lineEnd": 66
+        },
+        "projectionStatus": "SOURCE_CONCEPT_ONLY;exact generated DTO field/type/nullability unratified"
+      },
+      "sharedSourceUnits": [
+        "SRC015-U0009",
+        "SRC015-U0011"
+      ]
+    },
+    {
+      "screenId": "UIINV-BO-019",
+      "inventoryFieldName": "queue order",
+      "presentationMode": "PERMITTED_SERVER_ORDER",
+      "sourceConstraint": "Render current permitted finance queue ordered by review_sla_at with source status/kind/agent filters. Feature OFF does not hide or strand existing reviewable/approvable rows. Pagination, sorting ties and exact query/DTO contracts remain open.",
+      "sourceUnitIds": [
+        "SRC011-U0026",
+        "SRC067-U0041",
+        "SRC067-U0047"
+      ],
+      "originalInventoryField": {
+        "name": "queue order",
+        "sourceRef": {
+          "path": "implementation-playbook-1.0.0/reference/baseline-2.1.0/docs-engineering/frontend/03-TENANT-BACKOFFICE-UX.md",
+          "section": "3. Page catalog",
+          "lineStart": 66,
+          "lineEnd": 66
+        },
+        "projectionStatus": "SOURCE_CONCEPT_ONLY;exact generated DTO field/type/nullability unratified"
+      },
+      "sharedSourceUnits": [
+        "SRC015-U0009",
+        "SRC015-U0011"
+      ]
+    },
+    {
+      "screenId": "UIINV-BO-019",
+      "inventoryFieldName": "kind",
+      "presentationMode": "IMMUTABLE_REQUEST_PROJECTION",
+      "sourceConstraint": "Render TOPUP/CASHOUT from the immutable request. Kind selects the reviewed Flow17/18 consequence and cash-out separation-of-duties guards; it cannot be changed by a finance selector. Staff-keyed top-up/deduction is a separate workflow and not supplied here.",
+      "sourceUnitIds": [
+        "SRC067-U0009",
+        "SRC067-U0029",
+        "SRC067-U0030",
+        "SRC067-U0037"
+      ],
+      "originalInventoryField": {
+        "name": "kind",
+        "sourceRef": {
+          "path": "implementation-playbook-1.0.0/reference/baseline-2.1.0/docs-engineering/frontend/03-TENANT-BACKOFFICE-UX.md",
+          "section": "3. Page catalog",
+          "lineStart": 66,
+          "lineEnd": 66
+        },
+        "projectionStatus": "SOURCE_CONCEPT_ONLY;exact generated DTO field/type/nullability unratified"
+      },
+      "sharedSourceUnits": [
+        "SRC015-U0009",
+        "SRC015-U0011"
+      ]
+    },
+    {
+      "screenId": "UIINV-BO-019",
+      "inventoryFieldName": "agent",
+      "presentationMode": "CURRENT_AUTHORIZED_ENTITY_CONTEXT",
+      "sourceConstraint": "Render the permitted requesting agent in tenant scope, distinct from staff reviewer/approvers. Current lifecycle is rechecked at execution: request path refuses BLOCKED/RISK_FROZEN; SUSPENDED cash-out and discretionary top-up follow source matrix. Agent identity never counts as a staff approver.",
+      "sourceUnitIds": [
+        "SRC040-U0021",
+        "SRC040-U0032",
+        "SRC067-U0030",
+        "SRC067-U0049"
+      ],
+      "originalInventoryField": {
+        "name": "agent",
+        "sourceRef": {
+          "path": "implementation-playbook-1.0.0/reference/baseline-2.1.0/docs-engineering/frontend/03-TENANT-BACKOFFICE-UX.md",
+          "section": "3. Page catalog",
+          "lineStart": 66,
+          "lineEnd": 66
+        },
+        "projectionStatus": "SOURCE_CONCEPT_ONLY;exact generated DTO field/type/nullability unratified"
+      },
+      "sharedSourceUnits": [
+        "SRC015-U0009",
+        "SRC015-U0011"
+      ]
+    },
+    {
+      "screenId": "UIINV-BO-019",
+      "inventoryFieldName": "status",
+      "presentationMode": "AUTHORITATIVE_REQUEST_AND_APPROVAL_STATE",
+      "sourceConstraint": "Keep request status separate from linked approval status. APPROVED request is not posted float; withdrawal/reject settle pending or unexecuted APPROVED approval to REJECTED, expiry settles PENDING to EXPIRED. No invented CANCELLED/PENDING_APPROVAL approval-table value. Failed execution keeps prior request state for retry or rejection.",
+      "sourceUnitIds": [
+        "SRC067-U0027",
+        "SRC067-U0031",
+        "SRC067-U0073"
+      ],
+      "originalInventoryField": {
+        "name": "status",
+        "sourceRef": {
+          "path": "implementation-playbook-1.0.0/reference/baseline-2.1.0/docs-engineering/frontend/03-TENANT-BACKOFFICE-UX.md",
+          "section": "3. Page catalog",
+          "lineStart": 66,
+          "lineEnd": 66
+        },
+        "projectionStatus": "SOURCE_CONCEPT_ONLY;exact generated DTO field/type/nullability unratified"
+      },
+      "sharedSourceUnits": [
+        "SRC015-U0009",
+        "SRC015-U0011"
+      ]
+    },
+    {
+      "screenId": "UIINV-BO-019",
+      "inventoryFieldName": "proof scan state",
+      "presentationMode": "AUTHORITATIVE_FILE_STATE",
+      "sourceConstraint": "Show pending/available/quarantined as authorized state. Finance review requires AVAILABLE when proof supplied; configured proofless request skips a nonexistent file-state guard. Proof serving still needs entity permission and auditable short-lived URL issuance; no approval by scan status alone.",
+      "sourceUnitIds": [
+        "SRC067-U0034",
+        "SRC067-U0074",
+        "SRC025-U0027",
+        "SRC025-U0030",
+        "SRC025-U0032"
+      ],
+      "originalInventoryField": {
+        "name": "proof scan state",
+        "sourceRef": {
+          "path": "implementation-playbook-1.0.0/reference/baseline-2.1.0/docs-engineering/frontend/03-TENANT-BACKOFFICE-UX.md",
+          "section": "3. Page catalog",
+          "lineStart": 66,
+          "lineEnd": 66
+        },
+        "projectionStatus": "SOURCE_CONCEPT_ONLY;exact generated DTO field/type/nullability unratified"
+      },
+      "sharedSourceUnits": [
+        "SRC015-U0009",
+        "SRC015-U0011"
+      ]
+    },
+    {
+      "screenId": "UIINV-BO-019",
+      "inventoryFieldName": "digest reuse flag",
+      "presentationMode": "PERMITTED_SERVER_SIGNAL_CONTEXT",
+      "sourceConstraint": "Show server digest-match flag and authorized prior request/outcome context; do not expose raw digest or infer a permission from it. Blocklist and live/executed uniqueness are server-enforced. Cross-agent reuse escalates S22; deposit-proof equality is S23 flag-only. Amount on proof is human-reviewed, never OCR truth.",
+      "sourceUnitIds": [
+        "SRC067-U0035",
+        "SRC067-U0036",
+        "SRC067-U0038"
+      ],
+      "originalInventoryField": {
+        "name": "digest reuse flag",
+        "sourceRef": {
+          "path": "implementation-playbook-1.0.0/reference/baseline-2.1.0/docs-engineering/frontend/03-TENANT-BACKOFFICE-UX.md",
+          "section": "3. Page catalog",
+          "lineStart": 66,
+          "lineEnd": 66
+        },
+        "projectionStatus": "SOURCE_CONCEPT_ONLY;exact generated DTO field/type/nullability unratified"
+      },
+      "sharedSourceUnits": [
+        "SRC015-U0009",
+        "SRC015-U0011"
+      ]
+    },
+    {
+      "screenId": "UIINV-BO-019",
+      "inventoryFieldName": "AVAILABLE impact",
+      "presentationMode": "SERVER_OWNED_REVIEW_CONSEQUENCE",
+      "sourceConstraint": "Show the resulting AVAILABLE impact line required by the finance review owner, using a ratified server consequence projection when available. Do not compute it locally, reserve float, or update balance on first approval. Locked execution rechecks all cash-out guards; only EXECUTED and authoritative balance updates establish the resulting balance.",
+      "sourceUnitIds": [
+        "SRC072-U0030",
+        "SRC067-U0015",
+        "SRC067-U0029",
+        "SRC067-U0031",
+        "SRC067-U0040"
+      ],
+      "originalInventoryField": {
+        "name": "AVAILABLE impact",
+        "sourceRef": {
+          "path": "implementation-playbook-1.0.0/reference/baseline-2.1.0/docs-engineering/frontend/03-TENANT-BACKOFFICE-UX.md",
+          "section": "3. Page catalog",
+          "lineStart": 66,
+          "lineEnd": 66
+        },
+        "projectionStatus": "SOURCE_CONCEPT_ONLY;exact generated DTO field/type/nullability unratified"
+      },
+      "sharedSourceUnits": [
+        "SRC015-U0009",
+        "SRC015-U0011"
+      ]
+    },
+    {
+      "screenId": "UIINV-BO-019",
+      "inventoryFieldName": "dual inbox",
+      "presentationMode": "LINKED_CURRENT_APPROVAL_PROJECTION",
+      "sourceConstraint": "Surface linked pending approval and current eligible distinct people. Interim every cash-out is dual; top-up thresholds follow configured D-50.9/DEC-022. Requester is never approver and cash-out reviewer cannot approve. Expiry/reject/withdraw atomically settle linked state; no late approval resurrection. Exact pending shape and action projection remain owner contracts.",
+      "sourceUnitIds": [
+        "SRC011-U0026",
+        "SRC067-U0030",
+        "SRC067-U0027",
+        "SRC067-U0073"
+      ],
+      "originalInventoryField": {
+        "name": "dual inbox",
+        "sourceRef": {
+          "path": "implementation-playbook-1.0.0/reference/baseline-2.1.0/docs-engineering/frontend/03-TENANT-BACKOFFICE-UX.md",
+          "section": "3. Page catalog",
+          "lineStart": 66,
+          "lineEnd": 66
+        },
+        "projectionStatus": "SOURCE_CONCEPT_ONLY;exact generated DTO field/type/nullability unratified"
+      },
+      "sharedSourceUnits": [
+        "SRC015-U0009",
+        "SRC015-U0011"
+      ]
+    }
+  ],
+  "actions": [
+    {
+      "screenId": "UIINV-AG-028",
+      "bindingKey": "funding-submit",
+      "sourceAuthority": "Own agent realm; current effective kind feature and funding_requests.create allowance plus MFA, not a staff role grant.",
+      "currentPreconditions": "ACTIVE, or SUSPENDED CASHOUT only; no agent emergency stop; per-kind configured amount bounds; one open SUBMITTED/UNDER_REVIEW/APPROVED per agent per kind. Complete attached upload/authoritative digest, or configured proofless canonical null. Current server blocklist/reuse/dependency checks; exact reviewed intent and mandatory key. AVAILABLE in wizard is advisory, not a submission prerequisite.",
+      "authoritativeOutcome": "Create SUBMITTED workflow row, seal immutable tuple and snapshot SLA. No ledger row, hold/reservation/exposure/routing change. Scan pending may continue; quarantined proof auto-rejects with enforced blocklist.",
+      "uncertainty": "Unknown response retains exact intent/key and reconciles own current request; no assumed rollback, automatic new request or synthetic float change. Changed submitted tuple requires withdrawal plus newly reviewed request.",
+      "sourceUnitIds": [
+        "SRC010-U0036",
+        "SRC071-U0052",
+        "SRC067-U0011",
+        "SRC067-U0012",
+        "SRC067-U0013",
+        "SRC067-U0014",
+        "SRC067-U0015",
+        "SRC067-U0020",
+        "SRC067-U0035",
+        "SRC067-U0047",
+        "SRC067-U0074",
+        "SRC040-U0031",
+        "SRC061-U0027"
+      ],
+      "originalInventoryAction": {
+        "name": "funding submit",
+        "bindingKey": "funding-submit",
+        "sourceRef": {
+          "path": "implementation-playbook-1.0.0/reference/baseline-2.1.0/docs-engineering/frontend/02-AGENT-PORTAL-UX.md",
+          "section": "6A. Funding requests and release-1.5.0 rules (CHG-0005)",
+          "lineStart": 86,
+          "lineEnd": 86
+        },
+        "apiSourceRef": {
+          "path": "implementation-playbook-1.0.0/reference/baseline-2.1.0/docs-engineering/api/04-AGENT-PORTAL-API.md",
+          "section": "3. Mutations (command bindings; all carry mandatory idempotency keys where flagged in `api/08 §3`)",
+          "lineStart": 53,
+          "lineEnd": 53
+        },
+        "route": "POST /agent/v1/funding-requests",
+        "permission": "funding_requests.create; kind effective feature/allowance;MFA;one open request/kind;policy proof rule",
+        "permissionSourceRefs": [
+          {
+            "path": "implementation-playbook-1.0.0/reference/baseline-2.1.0/docs-engineering/security/03-IAM-RBAC-SECURITY.md",
+            "section": "7. Agent-side authorization",
+            "lineStart": 80,
+            "lineEnd": 82
+          },
+          {
+            "path": "implementation-playbook-1.0.0/reference/baseline-2.1.0/docs-engineering/security/13-DEFAULT-ROLE-TEMPLATES.md",
+            "section": "4. Matrix (normative interim default)",
+            "lineStart": 108,
+            "lineEnd": 108
+          }
+        ],
+        "contractStatus": "SOURCE_ROUTE_PARTIAL_DTO_UNRATIFIED",
+        "dto": {
+          "status": "UNRATIFIED",
+          "sourceDescription": "| **Funding requests (CHG-0005, `domains/29 §7`; features `agent_topup_requests`/`agent_cashout_requests` via allowance `funding_requests.create`):** `POST /agent/v1/funding-requests` (body: `kind`, `amount` string money, `agent_bank_ref`, `proof_upload_id`; mandatory idempotency key; MFA step-up) · `POST /agent/v1/funding-requests/{ref}/withdraw` (SUBMITTED/UNDER_REVIEW/APPROVED, CAS and linked-approval settlement) · `GET /agent/v1/funding-requests[/{ref}]` (own rows, status timeline) | SubmitFundingRequest / WithdrawFundingRequest — **workflow rows, no flow**; the money moves only when finance executes Flow 17/18 (`api/05 §3`). Errors: `FEATURE_DISABLED`, `VALIDATION_FAILED` (unmet allowance/dependency), `INVALID_STATE_TRANSITION` (an open request of that kind exists — `ux_ffr_one_open_per_agent_kind`), `SERVICE_UNAVAILABLE` (agent-scoped emergency stop, `domains/23 §3.1`), `VALIDATION_FAILED` with `fields.amount` (amount outside the per-key `tenant_features.config` bounds `min_amount`/`max_amount` for that kind, `domains/28 §7`) |"
+        },
+        "disabledBehavior": "No live binding;financial/unknown-authority actions disabled;fixture-only illustration permitted"
+      },
+      "sourceRouteRaw": "POST /agent/v1/funding-requests",
+      "originalPermissionRaw": "funding_requests.create; kind effective feature/allowance;MFA;one open request/kind;policy proof rule",
+      "sharedSourceUnits": [
+        "SRC015-U0009",
+        "SRC015-U0011"
+      ]
+    },
+    {
+      "screenId": "UIINV-AG-029",
+      "bindingKey": "funding-read",
+      "sourceAuthority": "Current own-agent authorization in tenant/session scope; no staff funding_requests.view grant inferred.",
+      "currentPreconditions": "Read own rows only through the authenticated owner. Entry toggle OFF does not erase existing requests. A public reference is not authorization; exact read projection/current lifecycle details require Auth/API contract.",
+      "authoritativeOutcome": "Authoritative own history/timeline/reason/reuse/withdrawal context. No financial action, unrestricted Files URL or balance update inferred from status.",
+      "uncertainty": "On lost scope/session or unknown/stale response discard unsafe context and refetch under current owner authority; never enumerate another agent or render prior-session data.",
+      "sourceUnitIds": [
+        "SRC010-U0036",
+        "SRC067-U0040",
+        "SRC067-U0047",
+        "SRC015-U0011"
+      ],
+      "originalInventoryAction": {
+        "name": "funding read",
+        "bindingKey": "funding-read",
+        "sourceRef": {
+          "path": "implementation-playbook-1.0.0/reference/baseline-2.1.0/docs-engineering/frontend/02-AGENT-PORTAL-UX.md",
+          "section": "6A. Funding requests and release-1.5.0 rules (CHG-0005)",
+          "lineStart": 86,
+          "lineEnd": 86
+        },
+        "apiSourceRef": {
+          "path": "implementation-playbook-1.0.0/reference/baseline-2.1.0/docs-engineering/api/04-AGENT-PORTAL-API.md",
+          "section": "3. Mutations (command bindings; all carry mandatory idempotency keys where flagged in `api/08 §3`)",
+          "lineStart": 53,
+          "lineEnd": 53
+        },
+        "route": "GET /agent/v1/funding-requests[/{ref}]",
+        "permission": "Own agent; current lifecycle/assignment; self scope; no staff permission; own requesting agent",
+        "permissionSourceRefs": [
+          {
+            "path": "implementation-playbook-1.0.0/reference/baseline-2.1.0/docs-engineering/security/03-IAM-RBAC-SECURITY.md",
+            "section": "7. Agent-side authorization",
+            "lineStart": 80,
+            "lineEnd": 82
+          },
+          {
+            "path": "implementation-playbook-1.0.0/reference/baseline-2.1.0/docs-engineering/security/13-DEFAULT-ROLE-TEMPLATES.md",
+            "section": "4. Matrix (normative interim default)",
+            "lineStart": 108,
+            "lineEnd": 108
+          }
+        ],
+        "contractStatus": "SOURCE_ROUTE_PARTIAL_DTO_UNRATIFIED",
+        "dto": {
+          "status": "UNRATIFIED",
+          "sourceDescription": "| **Funding requests (CHG-0005, `domains/29 §7`; features `agent_topup_requests`/`agent_cashout_requests` via allowance `funding_requests.create`):** `POST /agent/v1/funding-requests` (body: `kind`, `amount` string money, `agent_bank_ref`, `proof_upload_id`; mandatory idempotency key; MFA step-up) · `POST /agent/v1/funding-requests/{ref}/withdraw` (SUBMITTED/UNDER_REVIEW/APPROVED, CAS and linked-approval settlement) · `GET /agent/v1/funding-requests[/{ref}]` (own rows, status timeline) | SubmitFundingRequest / WithdrawFundingRequest — **workflow rows, no flow**; the money moves only when finance executes Flow 17/18 (`api/05 §3`). Errors: `FEATURE_DISABLED`, `VALIDATION_FAILED` (unmet allowance/dependency), `INVALID_STATE_TRANSITION` (an open request of that kind exists — `ux_ffr_one_open_per_agent_kind`), `SERVICE_UNAVAILABLE` (agent-scoped emergency stop, `domains/23 §3.1`), `VALIDATION_FAILED` with `fields.amount` (amount outside the per-key `tenant_features.config` bounds `min_amount`/`max_amount` for that kind, `domains/28 §7`) |"
+        },
+        "disabledBehavior": "No live binding;financial/unknown-authority actions disabled;fixture-only illustration permitted"
+      },
+      "sourceRouteRaw": "GET /agent/v1/funding-requests[/{ref}]",
+      "originalPermissionRaw": "Own agent; current lifecycle/assignment; self scope; no staff permission; own requesting agent",
+      "sharedSourceUnits": [
+        "SRC015-U0009",
+        "SRC015-U0011"
+      ]
+    },
+    {
+      "screenId": "UIINV-AG-029",
+      "bindingKey": "funding-withdraw",
+      "sourceAuthority": "Own requesting agent under current authorization; no staff permission or financial reversal.",
+      "currentPreconditions": "Current own SUBMITTED/UNDER_REVIEW/APPROVED request, request-row CAS and ordered atomic linked approval settlement. Do not derive permission solely from status; current server wins concurrent execute/reject/expiry.",
+      "authoritativeOutcome": "Request WITHDRAWN; pending or unexecuted APPROVED linked approval becomes REJECTED with typed REQUEST_WITHDRAWN audit reason; proof retained/reviewer notified. No balance release because request reserved no float.",
+      "uncertainty": "Reconcile original request and linked approval after unknown outcome or conflict. Never claim cancellation if execute won, replay changed intent, or invent CANCELLED approval status.",
+      "sourceUnitIds": [
+        "SRC010-U0036",
+        "SRC067-U0022",
+        "SRC067-U0027",
+        "SRC067-U0073",
+        "SRC067-U0015"
+      ],
+      "originalInventoryAction": {
+        "name": "funding withdraw",
+        "bindingKey": "funding-withdraw",
+        "sourceRef": {
+          "path": "implementation-playbook-1.0.0/reference/baseline-2.1.0/docs-engineering/frontend/02-AGENT-PORTAL-UX.md",
+          "section": "6A. Funding requests and release-1.5.0 rules (CHG-0005)",
+          "lineStart": 86,
+          "lineEnd": 86
+        },
+        "apiSourceRef": {
+          "path": "implementation-playbook-1.0.0/reference/baseline-2.1.0/docs-engineering/api/04-AGENT-PORTAL-API.md",
+          "section": "3. Mutations (command bindings; all carry mandatory idempotency keys where flagged in `api/08 §3`)",
+          "lineStart": 53,
+          "lineEnd": 53
+        },
+        "route": "POST /agent/v1/funding-requests/{ref}/withdraw",
+        "permission": "Own agent; current lifecycle/assignment; self scope; no staff permission; own SUBMITTED/UNDER_REVIEW/APPROVED;CAS and linked approval settlement",
+        "permissionSourceRefs": [
+          {
+            "path": "implementation-playbook-1.0.0/reference/baseline-2.1.0/docs-engineering/security/03-IAM-RBAC-SECURITY.md",
+            "section": "7. Agent-side authorization",
+            "lineStart": 80,
+            "lineEnd": 82
+          },
+          {
+            "path": "implementation-playbook-1.0.0/reference/baseline-2.1.0/docs-engineering/security/13-DEFAULT-ROLE-TEMPLATES.md",
+            "section": "4. Matrix (normative interim default)",
+            "lineStart": 108,
+            "lineEnd": 108
+          }
+        ],
+        "contractStatus": "SOURCE_ROUTE_PARTIAL_DTO_UNRATIFIED",
+        "dto": {
+          "status": "UNRATIFIED",
+          "sourceDescription": "| **Funding requests (CHG-0005, `domains/29 §7`; features `agent_topup_requests`/`agent_cashout_requests` via allowance `funding_requests.create`):** `POST /agent/v1/funding-requests` (body: `kind`, `amount` string money, `agent_bank_ref`, `proof_upload_id`; mandatory idempotency key; MFA step-up) · `POST /agent/v1/funding-requests/{ref}/withdraw` (SUBMITTED/UNDER_REVIEW/APPROVED, CAS and linked-approval settlement) · `GET /agent/v1/funding-requests[/{ref}]` (own rows, status timeline) | SubmitFundingRequest / WithdrawFundingRequest — **workflow rows, no flow**; the money moves only when finance executes Flow 17/18 (`api/05 §3`). Errors: `FEATURE_DISABLED`, `VALIDATION_FAILED` (unmet allowance/dependency), `INVALID_STATE_TRANSITION` (an open request of that kind exists — `ux_ffr_one_open_per_agent_kind`), `SERVICE_UNAVAILABLE` (agent-scoped emergency stop, `domains/23 §3.1`), `VALIDATION_FAILED` with `fields.amount` (amount outside the per-key `tenant_features.config` bounds `min_amount`/`max_amount` for that kind, `domains/28 §7`) |"
+        },
+        "disabledBehavior": "No live binding;financial/unknown-authority actions disabled;fixture-only illustration permitted"
+      },
+      "sourceRouteRaw": "POST /agent/v1/funding-requests/{ref}/withdraw",
+      "originalPermissionRaw": "Own agent; current lifecycle/assignment; self scope; no staff permission; own SUBMITTED/UNDER_REVIEW/APPROVED;CAS and linked approval settlement",
+      "sharedSourceUnits": [
+        "SRC015-U0009",
+        "SRC015-U0011"
+      ]
+    },
+    {
+      "screenId": "UIINV-BO-019",
+      "bindingKey": "funding-queue",
+      "sourceAuthority": "Current staff funding_requests.view in tenant scope; raw template membership is not effective authority.",
+      "currentPreconditions": "Current policy/boundary/DENY/session check and authorized status/kind/agent filters; existing review continues when entry feature OFF. Listing is not proof-view, review or approval permission.",
+      "authoritativeOutcome": "Permitted finance queue in review_sla_at order with source status context, never optimistic float change. Exact response/filter pagination DTO remains open.",
+      "uncertainty": "Invalidate/refetch under current scope on drift or unknown read; hide inaccessible detail rather than enumerate capabilities or reuse old-session rows.",
+      "sourceUnitIds": [
+        "SRC011-U0026",
+        "SRC067-U0041",
+        "SRC067-U0047",
+        "SRC067-U0049",
+        "SRC015-U0011",
+        "SRC015-U0038"
+      ],
+      "originalInventoryAction": {
+        "name": "funding queue",
+        "bindingKey": "funding-queue",
+        "sourceRef": {
+          "path": "implementation-playbook-1.0.0/reference/baseline-2.1.0/docs-engineering/frontend/03-TENANT-BACKOFFICE-UX.md",
+          "section": "3. Page catalog",
+          "lineStart": 66,
+          "lineEnd": 66
+        },
+        "apiSourceRef": {
+          "path": "implementation-playbook-1.0.0/reference/baseline-2.1.0/docs-engineering/api/05-BACKOFFICE-API.md",
+          "section": "3. Mutation catalog (permission → command)",
+          "lineStart": 43,
+          "lineEnd": 43
+        },
+        "route": "GET /funding-requests?status&kind&agent",
+        "permission": "funding_requests.view",
+        "permissionSourceRefs": [
+          {
+            "path": "implementation-playbook-1.0.0/reference/baseline-2.1.0/docs-engineering/security/03-IAM-RBAC-SECURITY.md",
+            "section": "3. Permission catalog",
+            "lineStart": 39,
+            "lineEnd": 62
+          },
+          {
+            "path": "implementation-playbook-1.0.0/reference/baseline-2.1.0/docs-engineering/security/13-DEFAULT-ROLE-TEMPLATES.md",
+            "section": "4. Matrix (normative interim default)",
+            "lineStart": 48,
+            "lineEnd": 106
+          },
+          {
+            "path": "implementation-playbook-1.0.0/reference/baseline-2.1.0/docs-engineering/security/13-DEFAULT-ROLE-TEMPLATES.md",
+            "section": "12. Extension template matrix (CHG-0007; canonical meanings → security/03 §14)",
+            "lineStart": 157,
+            "lineEnd": 177
+          }
+        ],
+        "contractStatus": "SOURCE_ROUTE_PARTIAL_DTO_UNRATIFIED",
+        "dto": {
+          "status": "UNRATIFIED",
+          "sourceDescription": "| **Funding requests** (CHG-0005, `domains/29 §7`) | `GET /funding-requests?status&kind&agent` (`funding_requests.view`; finance queue order = `review_sla_at`) · `POST /funding-requests/{ref}/claim-review` (`funding_requests.review`; SUBMITTED → UNDER_REVIEW, CAS) · `POST /funding-requests/{ref}/reject` (`funding_requests.review`; reason mandatory) · `POST /funding-requests/{ref}/approve` (`funding_requests.approve`, MFA; body: `{decision_reason, evidence_refs?}`; executes **Flow 17** (top-up) / **Flow 18** (cash-out, actor-path guards) in the commit that marks EXECUTED — or, where D-50.9/DEC-022 requires dual control, returns the §4 pending-approval shape and the second approver's `POST /approvals/{id}/approve` executes it; the requesting agent is never an approver; reviewer ≠ approver on cash-outs) |"
+        },
+        "disabledBehavior": "No live binding;financial/unknown-authority actions disabled;fixture-only illustration permitted"
+      },
+      "sourceRouteRaw": "GET /funding-requests?status&kind&agent",
+      "originalPermissionRaw": "funding_requests.view",
+      "sharedSourceUnits": [
+        "SRC015-U0009",
+        "SRC015-U0011"
+      ]
+    },
+    {
+      "screenId": "UIINV-BO-019",
+      "bindingKey": "funding-claim",
+      "sourceAuthority": "Current staff funding_requests.review, distinct from approval and agent allowance.",
+      "currentPreconditions": "SUBMITTED request; source scan-gated finance review when proof exists, configured proofless exception; current authorized CAS owner. Claim does not grant approval, and the cash-out reviewer is excluded from approving that request.",
+      "authoritativeOutcome": "SUBMITTED to UNDER_REVIEW records reviewer identity. No ledger effect; no reservation or permission escalation.",
+      "uncertainty": "On conflict/unknown outcome reconcile same request/reviewer state before any new staff intent. Never silently claim on behalf of another person or make a failed claim appear successful.",
+      "sourceUnitIds": [
+        "SRC011-U0026",
+        "SRC067-U0021",
+        "SRC067-U0034",
+        "SRC067-U0074",
+        "SRC067-U0015"
+      ],
+      "originalInventoryAction": {
+        "name": "funding claim",
+        "bindingKey": "funding-claim",
+        "sourceRef": {
+          "path": "implementation-playbook-1.0.0/reference/baseline-2.1.0/docs-engineering/frontend/03-TENANT-BACKOFFICE-UX.md",
+          "section": "3. Page catalog",
+          "lineStart": 66,
+          "lineEnd": 66
+        },
+        "apiSourceRef": {
+          "path": "implementation-playbook-1.0.0/reference/baseline-2.1.0/docs-engineering/api/05-BACKOFFICE-API.md",
+          "section": "3. Mutation catalog (permission → command)",
+          "lineStart": 43,
+          "lineEnd": 43
+        },
+        "route": "POST /funding-requests/{ref}/claim-review",
+        "permission": "funding_requests.review;SUBMITTED→UNDER_REVIEW;CAS",
+        "permissionSourceRefs": [
+          {
+            "path": "implementation-playbook-1.0.0/reference/baseline-2.1.0/docs-engineering/security/03-IAM-RBAC-SECURITY.md",
+            "section": "3. Permission catalog",
+            "lineStart": 39,
+            "lineEnd": 62
+          },
+          {
+            "path": "implementation-playbook-1.0.0/reference/baseline-2.1.0/docs-engineering/security/13-DEFAULT-ROLE-TEMPLATES.md",
+            "section": "4. Matrix (normative interim default)",
+            "lineStart": 48,
+            "lineEnd": 106
+          },
+          {
+            "path": "implementation-playbook-1.0.0/reference/baseline-2.1.0/docs-engineering/security/13-DEFAULT-ROLE-TEMPLATES.md",
+            "section": "12. Extension template matrix (CHG-0007; canonical meanings → security/03 §14)",
+            "lineStart": 157,
+            "lineEnd": 177
+          }
+        ],
+        "contractStatus": "SOURCE_ROUTE_PARTIAL_DTO_UNRATIFIED",
+        "dto": {
+          "status": "UNRATIFIED",
+          "sourceDescription": "| **Funding requests** (CHG-0005, `domains/29 §7`) | `GET /funding-requests?status&kind&agent` (`funding_requests.view`; finance queue order = `review_sla_at`) · `POST /funding-requests/{ref}/claim-review` (`funding_requests.review`; SUBMITTED → UNDER_REVIEW, CAS) · `POST /funding-requests/{ref}/reject` (`funding_requests.review`; reason mandatory) · `POST /funding-requests/{ref}/approve` (`funding_requests.approve`, MFA; body: `{decision_reason, evidence_refs?}`; executes **Flow 17** (top-up) / **Flow 18** (cash-out, actor-path guards) in the commit that marks EXECUTED — or, where D-50.9/DEC-022 requires dual control, returns the §4 pending-approval shape and the second approver's `POST /approvals/{id}/approve` executes it; the requesting agent is never an approver; reviewer ≠ approver on cash-outs) |"
+        },
+        "disabledBehavior": "No live binding;financial/unknown-authority actions disabled;fixture-only illustration permitted"
+      },
+      "sourceRouteRaw": "POST /funding-requests/{ref}/claim-review",
+      "originalPermissionRaw": "funding_requests.review;SUBMITTED→UNDER_REVIEW;CAS",
+      "sharedSourceUnits": [
+        "SRC015-U0009",
+        "SRC015-U0011"
+      ]
+    },
+    {
+      "screenId": "UIINV-BO-019",
+      "bindingKey": "funding-proof",
+      "sourceAuthority": "Exact per-action route/permission/allowed-action mapping remains CONTRACT_REQUIRED; source requires referencing-entity authorization for each read.",
+      "currentPreconditions": "Supplied proof AVAILABLE and current tenant/entity permission with auditable short-lived signed GET issuance. No key knowledge, digest flag, list/view permission or clean scan independently grants access. Proofless request has no file to view.",
+      "authoritativeOutcome": "Authorized scanned evidence view only when real Files contract exists; no OCR truth or automatic approval. Original null route is retained and live control stays disabled.",
+      "uncertainty": "Expired URL/lost permission/file quarantine or session change requires fresh authorized resolution; never reuse another entity URL or show private URLs in logs/storage. Outage preserves review state without fabricated evidence.",
+      "sourceUnitIds": [
+        "SRC072-U0030",
+        "SRC025-U0025",
+        "SRC025-U0027",
+        "SRC025-U0030",
+        "SRC025-U0031",
+        "SRC025-U0032",
+        "SRC025-U0046",
+        "SRC067-U0036",
+        "SRC067-U0074"
+      ],
+      "originalInventoryAction": {
+        "name": "funding proof",
+        "bindingKey": "funding-proof",
+        "sourceRef": {
+          "path": "implementation-playbook-1.0.0/reference/baseline-2.1.0/docs-engineering/frontend/03-TENANT-BACKOFFICE-UX.md",
+          "section": "3. Page catalog",
+          "lineStart": 66,
+          "lineEnd": 66
+        },
+        "apiSourceRef": null,
+        "route": null,
+        "permission": "CONTRACT_REQUIRED: exact per-action permission/allowed-action mapping",
+        "permissionSourceRefs": [
+          {
+            "path": "implementation-playbook-1.0.0/reference/baseline-2.1.0/docs-engineering/security/03-IAM-RBAC-SECURITY.md",
+            "section": "3. Permission catalog",
+            "lineStart": 39,
+            "lineEnd": 62
+          },
+          {
+            "path": "implementation-playbook-1.0.0/reference/baseline-2.1.0/docs-engineering/security/13-DEFAULT-ROLE-TEMPLATES.md",
+            "section": "4. Matrix (normative interim default)",
+            "lineStart": 48,
+            "lineEnd": 106
+          },
+          {
+            "path": "implementation-playbook-1.0.0/reference/baseline-2.1.0/docs-engineering/security/13-DEFAULT-ROLE-TEMPLATES.md",
+            "section": "12. Extension template matrix (CHG-0007; canonical meanings → security/03 §14)",
+            "lineStart": 157,
+            "lineEnd": 177
+          }
+        ],
+        "contractStatus": "CONTRACT_REQUIRED_ROUTE_DTO",
+        "dto": {
+          "status": "UNRATIFIED",
+          "sourceDescription": null
+        },
+        "disabledBehavior": "No live binding;financial/unknown-authority actions disabled;fixture-only illustration permitted"
+      },
+      "sourceRouteRaw": null,
+      "originalPermissionRaw": "CONTRACT_REQUIRED: exact per-action permission/allowed-action mapping",
+      "sharedSourceUnits": [
+        "SRC015-U0009",
+        "SRC015-U0011"
+      ]
+    },
+    {
+      "screenId": "UIINV-BO-019",
+      "bindingKey": "funding-approve",
+      "sourceAuthority": "Current staff funding_requests.approve and MFA; requester never eligible, cash-out reviewer excluded; two distinct eligible people where dual applies. This permission implies request-specific money movement only, not general agents.topup_balance/deduct_balance.",
+      "currentPreconditions": "Decision reason and applicable evidence requirements; source current request status, immutable payload-hash match, AVAILABLE supplied proof or allowed no-proof. Single path UNDER_REVIEW; dual first approval may start SUBMITTED/UNDER_REVIEW then APPROVED. Current lifecycle and locked Flow18 zero outstanding, full-cashout policy and AVAILABLE guards at execution. Interim all cash-outs dual; top-up threshold configured. Feature OFF alone does not block existing approval.",
+      "authoritativeOutcome": "Single approval executes Flow17/18 and marks EXECUTED in the same ledger/audit/outbox commit; dual first returns pending shape, second eligible linked approval executes. Permanent FFR operation reference/unique entry prevents replay. Guard failure leaves UNDER_REVIEW/APPROVED retryable or rejectable, never partial/queued posting. Cash-out bank payment stays outside platform.",
+      "uncertainty": "Unknown outcome reconciles original request/linked approval/permanent ledger identity; same unchanged intent/key only under owner protocol. Never mark executed locally, replay stale/expired/rejected approval, synthesize balance or issue a new money command to repair uncertainty.",
+      "sourceUnitIds": [
+        "SRC011-U0026",
+        "SRC067-U0024",
+        "SRC067-U0026",
+        "SRC067-U0027",
+        "SRC067-U0029",
+        "SRC067-U0030",
+        "SRC067-U0031",
+        "SRC067-U0037",
+        "SRC067-U0047",
+        "SRC067-U0049",
+        "SRC067-U0073",
+        "SRC067-U0074",
+        "SRC040-U0032"
+      ],
+      "originalInventoryAction": {
+        "name": "funding approve",
+        "bindingKey": "funding-approve",
+        "sourceRef": {
+          "path": "implementation-playbook-1.0.0/reference/baseline-2.1.0/docs-engineering/frontend/03-TENANT-BACKOFFICE-UX.md",
+          "section": "3. Page catalog",
+          "lineStart": 66,
+          "lineEnd": 66
+        },
+        "apiSourceRef": {
+          "path": "implementation-playbook-1.0.0/reference/baseline-2.1.0/docs-engineering/api/05-BACKOFFICE-API.md",
+          "section": "3. Mutation catalog (permission → command)",
+          "lineStart": 43,
+          "lineEnd": 43
+        },
+        "route": "POST /funding-requests/{ref}/approve",
+        "permission": "funding_requests.approve;MFA;requester excluded;cashout reviewer excluded;mandatory dual cashout;conditional other dual",
+        "permissionSourceRefs": [
+          {
+            "path": "implementation-playbook-1.0.0/reference/baseline-2.1.0/docs-engineering/security/03-IAM-RBAC-SECURITY.md",
+            "section": "3. Permission catalog",
+            "lineStart": 39,
+            "lineEnd": 62
+          },
+          {
+            "path": "implementation-playbook-1.0.0/reference/baseline-2.1.0/docs-engineering/security/13-DEFAULT-ROLE-TEMPLATES.md",
+            "section": "4. Matrix (normative interim default)",
+            "lineStart": 48,
+            "lineEnd": 106
+          },
+          {
+            "path": "implementation-playbook-1.0.0/reference/baseline-2.1.0/docs-engineering/security/13-DEFAULT-ROLE-TEMPLATES.md",
+            "section": "12. Extension template matrix (CHG-0007; canonical meanings → security/03 §14)",
+            "lineStart": 157,
+            "lineEnd": 177
+          }
+        ],
+        "contractStatus": "SOURCE_ROUTE_PARTIAL_DTO_UNRATIFIED",
+        "dto": {
+          "status": "UNRATIFIED",
+          "sourceDescription": "| **Funding requests** (CHG-0005, `domains/29 §7`) | `GET /funding-requests?status&kind&agent` (`funding_requests.view`; finance queue order = `review_sla_at`) · `POST /funding-requests/{ref}/claim-review` (`funding_requests.review`; SUBMITTED → UNDER_REVIEW, CAS) · `POST /funding-requests/{ref}/reject` (`funding_requests.review`; reason mandatory) · `POST /funding-requests/{ref}/approve` (`funding_requests.approve`, MFA; body: `{decision_reason, evidence_refs?}`; executes **Flow 17** (top-up) / **Flow 18** (cash-out, actor-path guards) in the commit that marks EXECUTED — or, where D-50.9/DEC-022 requires dual control, returns the §4 pending-approval shape and the second approver's `POST /approvals/{id}/approve` executes it; the requesting agent is never an approver; reviewer ≠ approver on cash-outs) |"
+        },
+        "disabledBehavior": "No live binding;financial/unknown-authority actions disabled;fixture-only illustration permitted"
+      },
+      "sourceRouteRaw": "POST /funding-requests/{ref}/approve",
+      "originalPermissionRaw": "funding_requests.approve;MFA;requester excluded;cashout reviewer excluded;mandatory dual cashout;conditional other dual",
+      "sharedSourceUnits": [
+        "SRC015-U0009",
+        "SRC015-U0011"
+      ]
+    },
+    {
+      "screenId": "UIINV-BO-019",
+      "bindingKey": "funding-reject",
+      "sourceAuthority": "Current staff funding_requests.review; rejection is separate from money-moving approval authority.",
+      "currentPreconditions": "Current SUBMITTED/UNDER_REVIEW/APPROVED, mandatory decision reason and rejection_resubmittable flag. Blocked/unpayable/stale requests remain rejectable. Current CAS and linked approval/proof advisory-lock protocol; false flag enforces blocklist. Do not require a clean proof to make quarantine/unpayable rejection impossible.",
+      "authoritativeOutcome": "Request REJECTED; pending/unexecuted APPROVED linked approval atomically REJECTED with typed reason. Non-resubmittable digest becomes tenant-wide blocked. No ledger movement or deletion; proof/history remain.",
+      "uncertainty": "Reconcile same request/approval after race or unknown result; preserve reason/intent without automatic new rejection or blocklist guess. Late second approval cannot execute a settled non-pending approval.",
+      "sourceUnitIds": [
+        "SRC011-U0026",
+        "SRC067-U0023",
+        "SRC067-U0027",
+        "SRC067-U0035",
+        "SRC067-U0073"
+      ],
+      "originalInventoryAction": {
+        "name": "funding reject",
+        "bindingKey": "funding-reject",
+        "sourceRef": {
+          "path": "implementation-playbook-1.0.0/reference/baseline-2.1.0/docs-engineering/frontend/03-TENANT-BACKOFFICE-UX.md",
+          "section": "3. Page catalog",
+          "lineStart": 66,
+          "lineEnd": 66
+        },
+        "apiSourceRef": {
+          "path": "implementation-playbook-1.0.0/reference/baseline-2.1.0/docs-engineering/api/05-BACKOFFICE-API.md",
+          "section": "3. Mutation catalog (permission → command)",
+          "lineStart": 43,
+          "lineEnd": 43
+        },
+        "route": "POST /funding-requests/{ref}/reject",
+        "permission": "funding_requests.review;reason mandatory",
+        "permissionSourceRefs": [
+          {
+            "path": "implementation-playbook-1.0.0/reference/baseline-2.1.0/docs-engineering/security/03-IAM-RBAC-SECURITY.md",
+            "section": "3. Permission catalog",
+            "lineStart": 39,
+            "lineEnd": 62
+          },
+          {
+            "path": "implementation-playbook-1.0.0/reference/baseline-2.1.0/docs-engineering/security/13-DEFAULT-ROLE-TEMPLATES.md",
+            "section": "4. Matrix (normative interim default)",
+            "lineStart": 48,
+            "lineEnd": 106
+          },
+          {
+            "path": "implementation-playbook-1.0.0/reference/baseline-2.1.0/docs-engineering/security/13-DEFAULT-ROLE-TEMPLATES.md",
+            "section": "12. Extension template matrix (CHG-0007; canonical meanings → security/03 §14)",
+            "lineStart": 157,
+            "lineEnd": 177
+          }
+        ],
+        "contractStatus": "SOURCE_ROUTE_PARTIAL_DTO_UNRATIFIED",
+        "dto": {
+          "status": "UNRATIFIED",
+          "sourceDescription": "| **Funding requests** (CHG-0005, `domains/29 §7`) | `GET /funding-requests?status&kind&agent` (`funding_requests.view`; finance queue order = `review_sla_at`) · `POST /funding-requests/{ref}/claim-review` (`funding_requests.review`; SUBMITTED → UNDER_REVIEW, CAS) · `POST /funding-requests/{ref}/reject` (`funding_requests.review`; reason mandatory) · `POST /funding-requests/{ref}/approve` (`funding_requests.approve`, MFA; body: `{decision_reason, evidence_refs?}`; executes **Flow 17** (top-up) / **Flow 18** (cash-out, actor-path guards) in the commit that marks EXECUTED — or, where D-50.9/DEC-022 requires dual control, returns the §4 pending-approval shape and the second approver's `POST /approvals/{id}/approve` executes it; the requesting agent is never an approver; reviewer ≠ approver on cash-outs) |"
+        },
+        "disabledBehavior": "No live binding;financial/unknown-authority actions disabled;fixture-only illustration permitted"
+      },
+      "sourceRouteRaw": "POST /funding-requests/{ref}/reject",
+      "originalPermissionRaw": "funding_requests.review;reason mandatory",
+      "sharedSourceUnits": [
+        "SRC015-U0009",
+        "SRC015-U0011"
+      ]
+    }
+  ],
+  "sharedConstraints": [
+    "Current server truth, private command metadata, exact reviewed intent and same-key step-up follow inherited full frontend08/09 contexts and U0.01 privacy rules. No optimistic financial success or client money arithmetic.",
+    "Current tenant/session/boundary/DENY/permission/allowance/lifecycle/MFA/SoD/policy/Files guards require real owner contracts; default role names are not grants.",
+    "All113 captured contexts and303 inherited identities are evidence, not whole-unit acceptance. Current037 journeys and036 software remain unchanged."
+  ],
+  "planningPrivacyRules": {
+    "path": "implementation-playbook-1.0.1/ui/U00/U0.01/PROMPT.md",
+    "sha256": "972d1d11b64893b0ed10f3940df8087dd101f2318a8db82588e5c7db715da659",
+    "lines": [
+      {
+        "line": 65,
+        "text": "- Capture field provenance for: application and audience|screen and dialog ID|source requirement ID|entry point and back navigation|state family|permission and feature dependencies|contract owner|design/integration/enablement status. Public references are navigation identifiers; internal IDs, lock names, preview tokens and policy hashes are never product copy."
+      },
+      {
+        "line": 67,
+        "text": "- The screen-specific actor, action and permission contract below overrides the work-package audience summary. Mixed-audience work packages never authorize shared mutations. Concurrency/intent/preview tokens stay private in api-client DTOs; public configuration and statement revisions remain visible only as required by their owners."
+      }
+    ]
+  },
+  "stageAcceptance": "NOT_GRANTED"
+}

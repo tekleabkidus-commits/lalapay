@@ -1,0 +1,55 @@
+{
+  "at_utc": "2026-09-09T06:00:42.996058+00:00",
+  "trigger_at_utc": "2026-09-09T05:59:38.875Z",
+  "control_before_sha256": "a3c7c1a6319b95f713f0bd3ef0da6b3bb7c6112aa30582487aa26dbf3f2a4c45",
+  "control_after_sha256": "8ec4afeb8bcd622655ecf24dcb601f8e8df40bf23d908069f1ee8f8c56284e77",
+  "observations": [
+    {
+      "label": "S1A",
+      "cursor": "16b692b0-43ae-4d1a-b3e9-cda9fd51035b:7",
+      "status": "active"
+    },
+    {
+      "label": "S1B",
+      "cursor": "976a209d-23b1-4cf6-9792-c06eec22c3cd:18",
+      "status": "idle"
+    },
+    {
+      "label": "S2A",
+      "cursor": "b5d9a7d5-1691-471b-912b-17c15ebc710d:2",
+      "status": "active"
+    },
+    {
+      "label": "S2B",
+      "cursor": "47e5d605-eb9b-4c3a-a1a9-26c0e03a26fb:16",
+      "status": "idle"
+    }
+  ],
+  "fresh_artifacts": [
+    {
+      "path": "candidate-fixture/COMPOSITION-OWNER.md",
+      "modified_at_utc": "2026-09-09T05:58:26.135516+00:00",
+      "is_directory": false
+    },
+    {
+      "path": "claude-codex-stage-kit-1.0.1/engineering/E00/SESSION-HANDOFF.md",
+      "modified_at_utc": "2026-09-09T06:00:00.392517+00:00",
+      "is_directory": false
+    },
+    {
+      "path": "delivery/ui/U00/preparation-017/CAPTURE-NARRATIVE.md",
+      "modified_at_utc": "2026-09-09T06:00:17.699505+00:00",
+      "is_directory": false
+    },
+    {
+      "path": "delivery/ui/U00/preparation-017/20260909T055549Z",
+      "modified_at_utc": "2026-09-09T06:00:17.864480+00:00",
+      "is_directory": true
+    }
+  ],
+  "interpretation": "All four task snapshots obtained. Both A tasks show fresh work; engineering A32 handoff and REQ031 directory are being captured, without a submitted request at the initial observation. UI017 has fresh capture/full-run artifacts. Both B tasks legitimately wait for the next sealed request.",
+  "actions": "No interruption, duplicate routing, tests, release or stage acceptance. Saved monitoring evidence; await direct immutable checkpoint delivery.",
+  "source_release": "2.1.0",
+  "stage_acceptance": "NOT_GRANTED",
+  "notification": "DONT_NOTIFY"
+}

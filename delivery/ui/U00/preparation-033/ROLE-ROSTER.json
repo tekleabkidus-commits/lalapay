@@ -1,0 +1,211 @@
+{
+  "schemaVersion": 1,
+  "actors": [
+    {
+      "actor": "OWN",
+      "template": "Tenant Owner",
+      "rawIntent": "full tenant authority within the boundary; the only template holding every dangerous tenant permission",
+      "realm": "tenant",
+      "source": {
+        "unitId": "SRC135-U0013",
+        "line": 31,
+        "rawLine": "| `OWN` | Tenant Owner | full tenant authority within the boundary; the only template holding every dangerous tenant permission |",
+        "sourceSha256": "675743724578d8753b150a38a0a3cc4e61c01b74b21a985d0667f631e9454cc3"
+      },
+      "implementation": "OPEN",
+      "integration": "NOT_GRANTED",
+      "verification": "SOURCE_MAPPING_ONLY",
+      "enablement": "NOT_GRANTED",
+      "coverage": "ACTOR_IDENTIFIED_NOT_EXHAUSTIVE_JOURNEYS"
+    },
+    {
+      "actor": "ADM",
+      "template": "Tenant Admin",
+      "rawIntent": "administers people, configuration, integrations; **never moves money**",
+      "realm": "tenant",
+      "source": {
+        "unitId": "SRC135-U0014",
+        "line": 32,
+        "rawLine": "| `ADM` | Tenant Admin | administers people, configuration, integrations; **never moves money** |",
+        "sourceSha256": "675743724578d8753b150a38a0a3cc4e61c01b74b21a985d0667f631e9454cc3"
+      },
+      "implementation": "OPEN",
+      "integration": "NOT_GRANTED",
+      "verification": "SOURCE_MAPPING_ONLY",
+      "enablement": "NOT_GRANTED",
+      "coverage": "ACTOR_IDENTIFIED_NOT_EXHAUSTIVE_JOURNEYS"
+    },
+    {
+      "actor": "FIN",
+      "template": "Finance Manager",
+      "rawIntent": "funds/de-funds float, corrections, commission, financial reports",
+      "realm": "tenant",
+      "source": {
+        "unitId": "SRC135-U0015",
+        "line": 33,
+        "rawLine": "| `FIN` | Finance Manager | funds/de-funds float, corrections, commission, financial reports |",
+        "sourceSha256": "675743724578d8753b150a38a0a3cc4e61c01b74b21a985d0667f631e9454cc3"
+      },
+      "implementation": "OPEN",
+      "integration": "NOT_GRANTED",
+      "verification": "SOURCE_MAPPING_ONLY",
+      "enablement": "NOT_GRANTED",
+      "coverage": "ACTOR_IDENTIFIED_NOT_EXHAUSTIVE_JOURNEYS"
+    },
+    {
+      "actor": "AGM",
+      "template": "Agent Manager",
+      "rawIntent": "agent operations: onboarding, accounts, limits, routing/presence/ranking operations",
+      "realm": "tenant",
+      "source": {
+        "unitId": "SRC135-U0016",
+        "line": 34,
+        "rawLine": "| `AGM` | Agent Manager | agent operations: onboarding, accounts, limits, routing/presence/ranking operations |",
+        "sourceSha256": "675743724578d8753b150a38a0a3cc4e61c01b74b21a985d0667f631e9454cc3"
+      },
+      "implementation": "OPEN",
+      "integration": "NOT_GRANTED",
+      "verification": "SOURCE_MAPPING_ONLY",
+      "enablement": "NOT_GRANTED",
+      "coverage": "ACTOR_IDENTIFIED_NOT_EXHAUSTIVE_JOURNEYS"
+    },
+    {
+      "actor": "RSK",
+      "template": "Risk/Fraud Manager",
+      "rawIntent": "fraud, lifecycle restriction, reversals/obligations, frozen and exception verdicts, reason policy",
+      "realm": "tenant",
+      "source": {
+        "unitId": "SRC135-U0017",
+        "line": 35,
+        "rawLine": "| `RSK` | Risk/Fraud Manager | fraud, lifecycle restriction, reversals/obligations, frozen and exception verdicts, reason policy |",
+        "sourceSha256": "675743724578d8753b150a38a0a3cc4e61c01b74b21a985d0667f631e9454cc3"
+      },
+      "implementation": "OPEN",
+      "integration": "NOT_GRANTED",
+      "verification": "SOURCE_MAPPING_ONLY",
+      "enablement": "NOT_GRANTED",
+      "coverage": "ACTOR_IDENTIFIED_NOT_EXHAUSTIVE_JOURNEYS"
+    },
+    {
+      "actor": "SUP",
+      "template": "Support",
+      "rawIntent": "investigation, support lookup, player-caused cancellations, PNF on behalf, freezes",
+      "realm": "tenant",
+      "source": {
+        "unitId": "SRC135-U0018",
+        "line": 36,
+        "rawLine": "| `SUP` | Support | investigation, support lookup, player-caused cancellations, PNF on behalf, freezes |",
+        "sourceSha256": "675743724578d8753b150a38a0a3cc4e61c01b74b21a985d0667f631e9454cc3"
+      },
+      "implementation": "OPEN",
+      "integration": "NOT_GRANTED",
+      "verification": "SOURCE_MAPPING_ONLY",
+      "enablement": "NOT_GRANTED",
+      "coverage": "ACTOR_IDENTIFIED_NOT_EXHAUSTIVE_JOURNEYS"
+    },
+    {
+      "actor": "RPT",
+      "template": "Reporting User",
+      "rawIntent": "reports and exports, masked views only",
+      "realm": "tenant",
+      "source": {
+        "unitId": "SRC135-U0019",
+        "line": 37,
+        "rawLine": "| `RPT` | Reporting User | reports and exports, masked views only |",
+        "sourceSha256": "675743724578d8753b150a38a0a3cc4e61c01b74b21a985d0667f631e9454cc3"
+      },
+      "implementation": "OPEN",
+      "integration": "NOT_GRANTED",
+      "verification": "SOURCE_MAPPING_ONLY",
+      "enablement": "NOT_GRANTED",
+      "coverage": "ACTOR_IDENTIFIED_NOT_EXHAUSTIVE_JOURNEYS"
+    },
+    {
+      "actor": "RO",
+      "template": "Read Only",
+      "rawIntent": "every non-sensitive `*.view`, nothing else",
+      "realm": "tenant",
+      "source": {
+        "unitId": "SRC135-U0020",
+        "line": 38,
+        "rawLine": "| `RO` | Read Only | every non-sensitive `*.view`, nothing else |",
+        "sourceSha256": "675743724578d8753b150a38a0a3cc4e61c01b74b21a985d0667f631e9454cc3"
+      },
+      "implementation": "OPEN",
+      "integration": "NOT_GRANTED",
+      "verification": "SOURCE_MAPPING_ONLY",
+      "enablement": "NOT_GRANTED",
+      "coverage": "ACTOR_IDENTIFIED_NOT_EXHAUSTIVE_JOURNEYS"
+    },
+    {
+      "actor": "AGT",
+      "template": "Agent",
+      "rawIntent": "agent realm; portal capability is assignment/lifecycle-derived; optional `manual_deposits.create`",
+      "realm": "agent",
+      "source": {
+        "unitId": "SRC135-U0021",
+        "line": 39,
+        "rawLine": "| `AGT` | Agent | agent realm; portal capability is assignment/lifecycle-derived; optional `manual_deposits.create` |",
+        "sourceSha256": "675743724578d8753b150a38a0a3cc4e61c01b74b21a985d0667f631e9454cc3"
+      },
+      "implementation": "OPEN",
+      "integration": "NOT_GRANTED",
+      "verification": "SOURCE_MAPPING_ONLY",
+      "enablement": "NOT_GRANTED",
+      "coverage": "ACTOR_IDENTIFIED_NOT_EXHAUSTIVE_JOURNEYS"
+    },
+    {
+      "actor": "SUB",
+      "template": "Sub-Agent",
+      "rawIntent": "as Agent without `manual_deposits.create` by default (hierarchy gives no implicit permission; optional direct transfers require `domains/31` gates)",
+      "realm": "agent",
+      "source": {
+        "unitId": "SRC135-U0022",
+        "line": 40,
+        "rawLine": "| `SUB` | Sub-Agent | as Agent without `manual_deposits.create` by default (hierarchy gives no implicit permission; optional direct transfers require `domains/31` gates) |",
+        "sourceSha256": "675743724578d8753b150a38a0a3cc4e61c01b74b21a985d0667f631e9454cc3"
+      },
+      "implementation": "OPEN",
+      "integration": "NOT_GRANTED",
+      "verification": "SOURCE_MAPPING_ONLY",
+      "enablement": "NOT_GRANTED",
+      "coverage": "ACTOR_IDENTIFIED_NOT_EXHAUSTIVE_JOURNEYS"
+    },
+    {
+      "actor": "SAAS",
+      "template": null,
+      "title": "SaaS operator provisioned per person",
+      "realm": "saas",
+      "sourceUnitIds": [
+        "SRC073-U0004",
+        "SRC073-U0007",
+        "SRC125-U0030"
+      ],
+      "qualification": "Not a tenant template; no inherited tenant permission or public-reference authentication",
+      "implementation": "OPEN",
+      "integration": "NOT_GRANTED",
+      "verification": "SOURCE_MAPPING_ONLY",
+      "enablement": "NOT_GRANTED",
+      "coverage": "ACTOR_IDENTIFIED_NOT_EXHAUSTIVE_JOURNEYS"
+    },
+    {
+      "actor": "PLAYER",
+      "template": null,
+      "title": "Checkout player bound to an authorized session",
+      "realm": "player-session",
+      "sourceUnitIds": [
+        "SRC074-U0004",
+        "SRC056-U0009"
+      ],
+      "qualification": "Not a tenant template; no inherited tenant permission or public-reference authentication",
+      "implementation": "OPEN",
+      "integration": "NOT_GRANTED",
+      "verification": "SOURCE_MAPPING_ONLY",
+      "enablement": "NOT_GRANTED",
+      "coverage": "ACTOR_IDENTIFIED_NOT_EXHAUSTIVE_JOURNEYS"
+    }
+  ],
+  "completeActorBaselineOnly": true,
+  "exhaustiveJourneys": false,
+  "stageAcceptance": "NOT_GRANTED"
+}

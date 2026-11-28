@@ -1,0 +1,251 @@
+SRC010-U0015 | implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/api/04-AGENT-PORTAL-API.md:30-30
+| `GET /agent/v1/withdrawal-reasons` | active reasons with `{id, code, version, label, category, action}` (`domains/11 §6.1`) |
+
+SRC010-U0029 | implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/api/04-AGENT-PORTAL-API.md:46-46
+| `POST /agent/v1/withdrawals/{ref}/start-processing` | StartProcessingWithdrawal (body: assignment_version) |
+
+SRC010-U0030 | implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/api/04-AGENT-PORTAL-API.md:47-47
+| `POST /agent/v1/withdrawals/{ref}/report-issue` | Redirect/CancelWithdrawalWithReason → 9/10 (body: reason_id+reason_version+assignment_version+`agent_confirmed_unpaid` when PROCESSING — absent ⇒ `UNPAID_CONFIRMATION_REQUIRED`) |
+
+SRC010-U0031 | implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/api/04-AGENT-PORTAL-API.md:48-48
+| `POST /agent/v1/withdrawals/{ref}/claim-payout` | ClaimPayout → 11 (§4 worked example) |
+
+SRC010-U0038 | implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/api/04-AGENT-PORTAL-API.md:57-57
+**Auth:** agent session; assignee binding checked in Policy, re-guarded in-flow. **Idempotency:** mandatory key. **Request:** `{"assignment_version": 3, "payout_reference": "TB-99120044", "proof_upload_id": null}`. **Responses:** `200` withdrawal resource (status `PAYOUT_CLAIMED`, new resource_version); `409 STALE_ASSIGNMENT_VERSION` / `INVALID_STATE_TRANSITION` (auto-refetch contract); `409 EXTERNAL_REFERENCE_ALREADY_USED` (hard inline, `frontend/02 §5`); `422 VALIDATION_FAILED` (format). **Audit:** in-flow (Flow 11). **Rate:** agent profile + sustained-ceiling. **Security:** reference registered in the unified registry inside the transaction; no trust in any client state.
+
+SRC015-U0019 | implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/api/09-ERROR-CATALOG.md:49-49
+| `REASON_CONFIGURATION_CHANGED` | 409 | after refresh | re-fetch reasons; re-confirm shown action (`domains/11 §6`) | A |
+
+SRC015-U0021 | implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/api/09-ERROR-CATALOG.md:51-51
+| `UNPAID_CONFIRMATION_REQUIRED` | 422 | with input | show §16.16 dialog; require explicit confirmation (`domains/10 §7`) | A |
+
+SRC015-U0027 | implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/api/09-ERROR-CATALOG.md:59-59
+| `EXTERNAL_REFERENCE_ALREADY_USED` | 409 | no | reference rejected; correct or contact support | S |
+
+SRC048-U0038 | implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/domains/10-WITHDRAWALS.md:92-92
+- **Actor:** assigned agent opens/accepts the request (explicit "Start processing" action in the portal — an auditable intent marker; UI in `frontend/02`).
+
+SRC048-U0039 | implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/domains/10-WITHDRAWALS.md:93-93
+- **Validation:** actor = current assignee; submitted `assignment_version` matches.
+
+SRC048-U0040 | implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/domains/10-WITHDRAWALS.md:94-94
+- **CAS:** `AGENT_ASSIGNED` + version. Pure state transition; no financial effect; state event + realtime.
+
+SRC048-U0041 | implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/domains/10-WITHDRAWALS.md:95-95
+- **Errors:** `STALE_ASSIGNMENT_VERSION` (agent acting on a revoked assignment — UI auto-refreshes the record), `INVALID_STATE_TRANSITION`.
+
+SRC048-U0042 | implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/domains/10-WITHDRAWALS.md:96-96
+- **Performance:** the agent-attributed completion timer runs from assignment (redirect re-anchors it; freeze ends it — §9.5).
+
+SRC048-U0044 | implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/domains/10-WITHDRAWALS.md:100-100
+- **Actor:** assigned agent selecting a tenant reason whose configured action is REDIRECT (agent never chooses cancel-vs-redirect directly — Spec §16.7); or system (`AGENT_UNAVAILABLE_SYSTEM` on lifecycle change while only AGENT_ASSIGNED — Spec §3.6, §39.22); or staff via VERIFIED-UNPAID exit (§8.3).
+
+SRC048-U0045 | implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/domains/10-WITHDRAWALS.md:101-101
+- **Input:** `reason_id + reason_version` (+ mandatory unpaid confirmation when status is PROCESSING — §7).
+
+SRC048-U0046 | implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/domains/10-WITHDRAWALS.md:102-102
+- **Validation & mechanics:** Flow 9. Reason-version handshake (`409 REASON_CONFIGURATION_CHANGED` on mismatch — `domains/11 §6`); assignment-version guard; reason snapshot written; version++; prior assignee added to exclusion set (`ux_assignee_once` enforces pairwise distinctness); next eligible agent excluding **all** prior assignees; provider hold, destination, and internal reference unchanged (Spec §16.9).
+
+SRC048-U0047 | implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/domains/10-WITHDRAWALS.md:103-103
+- **Exhaustion:** `redirect_count ≥ max_reassignments` (snapshotted at creation; SaaS default 2 ⇒ max 3 distinct assignees) or no eligible replacement ⇒ system converts to `ROUTING_EXHAUSTED → CANCEL` inside the same decision (Flow 9 tail; Spec §16.10, §16.19). Never bounced to a prior agent.
+
+SRC048-U0048 | implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/domains/10-WITHDRAWALS.md:104-104
+- **Events:** `withdrawal.redirected` (old agent's UI removes the card; new agent notified). Handover context: new assignee may see redirect count and, if tenant policy permits, high-level prior reason categories; full detail staff-only (Spec §16.20 — visibility default is OPEN BUSINESS DECISION ODR/Spec §50.1.5).
+
+SRC048-U0049 | implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/domains/10-WITHDRAWALS.md:105-105
+- **Ranking:** per the snapshot's `performance_impact` (AGENT_CAUSED reasons may penalize the *redirecting* agent; the new assignee's timer starts at the new assignment timestamp).
+
+SRC048-U0050 | implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/domains/10-WITHDRAWALS.md:107-107
+### 6.5 Cancel from `AGENT_ASSIGNED` / `PROCESSING` (CANCEL-type reason)
+
+SRC048-U0051 | implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/domains/10-WITHDRAWALS.md:109-109
+- **Actor:** assigned agent via CANCEL-configured reason (including the protected destination-safety reasons `ACCOUNT_NAME_MISMATCH_WITH_DEPOSIT`, `INVALID_ACCOUNT_NUMBER`, `ACCOUNT_NOT_FOUND` — actions SaaS-locked, `domains/11 §7`); or staff with `withdrawals.cancel` under the same guards; or system (`ROUTING_EXHAUSTED`, `HOLD_HORIZON_SYSTEM`, `PROVIDER_HOLD_REVOKED_SYSTEM` — the latter two from `PLAYER_BALANCE_HELD`/`AGENT_ASSIGNED` only); or **player** (feature `player_withdrawal_cancel`, `domains/27` — `PLAYER_BALANCE_HELD`/`AGENT_ASSIGNED` only, reason `PLAYER_CANCELLED_SYSTEM`); or staff VERIFIED-UNPAID exit (§8.4). Emergency-policy cancellation before payout follows configured policy (Spec §21) but **never** touches FROZEN_FOR_REVIEW (§8.6).
+
+SRC048-U0052 | implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/domains/10-WITHDRAWALS.md:110-110
+- **Mechanics:** Flow 10. Reason handshake + version guard + §7 unpaid confirmation from PROCESSING; `CANCEL_PENDING` → provider release/refund → `PROVIDER_RELEASE_PENDING` → `CANCELLED` only on **proven** release/refund finality (Spec §16.13). DEBIT_AND_REFUND adapters without refund idempotency or refund status lookup have cancellation unavailable — withdrawals disabled for that adapter by default posture (Spec §26.9; exception governance is OPEN BUSINESS DECISION ODR/Spec §50.1.6).
+
+SRC048-U0053 | implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/domains/10-WITHDRAWALS.md:111-111
+- **Effects:** agent float unchanged; player hold restored; reason snapshot preserved; player creates a new request if they want to retry — the old withdrawal is never edited/reused (Spec §16.8, §16.2).
+
+SRC048-U0057 | implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/domains/10-WITHDRAWALS.md:117-117
+- **Actor:** assigned agent, after sending money externally, entering the **mandatory** payout transaction reference (optional proof per tenant config later — toggle: `domains/28 §3` key `withdrawal_payout_proof_required`, with the amount threshold snapshotted on the withdrawal at creation per `domains/28 §5.2`).
+
+SRC048-U0058 | implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/domains/10-WITHDRAWALS.md:118-118
+- **Validation:** version guard; reference passes the unified registry insert (`EXTERNAL_REFERENCE_ALREADY_USED` on duplicate ⇒ rejection + fraud signal — a reused payout reference is a primary false-claim indicator, Spec §40.2).
+
+SRC048-U0059 | implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/domains/10-WITHDRAWALS.md:119-119
+- **Mechanics:** Flow 11. Single pure-DB commit; ProviderOperation `confirmWithdrawal` intent created.
+
+SRC048-U0060 | implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/domains/10-WITHDRAWALS.md:120-120
+- **From this commit:** normal cancellation and reassignment are prohibited; a stale previously-assigned agent cannot act; only provider finalization or the tightly controlled staff exception/recovery resolves it (Spec §16.6). Every cancel/redirect handler's CAS excludes this state — the lock is structural, not advisory.
+
+SRC048-U0061 | implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/domains/10-WITHDRAWALS.md:121-121
+- **Events:** `withdrawal.payout_claimed` (player still sees "Processing"; staff dashboards update).
+
+SRC048-U0072 | implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/domains/10-WITHDRAWALS.md:139-139
+Before any destructive transition from PROCESSING selected by an ACTIVE/SUSPENDED assigned agent, the UI must display verbatim-equivalent copy:
+
+SRC048-U0073 | implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/domains/10-WITHDRAWALS.md:141-141
+> Have you already sent money for this withdrawal? If yes, do not cancel or redirect. Enter the payout transaction reference instead.
+
+SRC048-U0074 | implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/domains/10-WITHDRAWALS.md:143-143
+Proceeding requires explicit confirmation that no payout was sent; the confirmation is snapshotted as `agent_confirmed_unpaid = true` on the request and in the reason snapshot. This is **evidence, not proof** — it does not eliminate double-payout risk; it creates an audit fact for later dispute/fraud analysis. The backend rejects PROCESSING cancel/redirect submissions lacking the confirmation flag (`DUAL_APPROVAL_REQUIRED` is *not* the right error here; it is a validation error `UNPAID_CONFIRMATION_REQUIRED`, catalogued in `api/09`). Frontend spec: `frontend/02`.
+
+SRC049-U0010 | implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/domains/11-WITHDRAWAL-REASON-ENGINE.md:26-26
+## 3. Definitions
+
+SRC049-U0011 | implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/domains/11-WITHDRAWAL-REASON-ENGINE.md:28-28
+- **Reason**: a `tenant_withdrawal_reasons` row: `code, display_label, category, action ∈ {CANCEL, REDIRECT}, performance_impact ∈ {NONE, NEGATIVE}, active, version, protected_by_saas, sort_order`.
+
+SRC049-U0012 | implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/domains/11-WITHDRAWAL-REASON-ENGINE.md:29-29
+- **Category**: reporting/attribution class — recommended vocabulary `PLAYER_DETAILS, AGENT, EXTERNAL, SYSTEM` (extensible per tenant; category never overrides `performance_impact` for scoring).
+
+SRC049-U0013 | implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/domains/11-WITHDRAWAL-REASON-ENGINE.md:30-30
+- **Snapshot**: the immutable `withdrawal_reason_snapshots` row written at use time.
+
+SRC049-U0014 | implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/domains/11-WITHDRAWAL-REASON-ENGINE.md:31-31
+- **Protected reason**: `protected_by_saas = true`; SaaS-provisioned; action locked.
+
+SRC049-U0015 | implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/domains/11-WITHDRAWAL-REASON-ENGINE.md:33-33
+## 4. Lifecycle rules (normative)
+
+SRC049-U0016 | implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/domains/11-WITHDRAWAL-REASON-ENGINE.md:35-35
+*Source requirement: Spec §16.17.*
+
+SRC049-U0017 | implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/domains/11-WITHDRAWAL-REASON-ENGINE.md:37-37
+1. `UNIQUE (tenant_id, code)` is unconditional and permanent (DB: `ux_withdrawal_reason_code`).
+
+SRC049-U0018 | implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/domains/11-WITHDRAWAL-REASON-ENGINE.md:38-38
+2. `code` is immutable from creation and **never reused** — trigger-assisted (`database/02 §5.3`); a "deleted then recreated" code is impossible: disabled reasons are **reactivated**, not recreated.
+
+SRC049-U0019 | implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/domains/11-WITHDRAWAL-REASON-ENGINE.md:39-39
+3. Reactivation increments `version`.
+
+SRC049-U0020 | implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/domains/11-WITHDRAWAL-REASON-ENGINE.md:40-40
+4. Any change to `action`, `performance_impact`, `active`, or other behavior-affecting configuration increments `version`. Label/description/sort edits: label changes are behavior-visible to agents ⇒ increment version; pure `sort_order` changes do not (they cannot change an outcome). This is the one interpretation this document fixes beyond the spec text; it is conservative in the safe direction.
+
+SRC049-U0021 | implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/domains/11-WITHDRAWAL-REASON-ENGINE.md:41-41
+5. Used reasons are never hard-deleted (soft `active=false` only).
+
+SRC049-U0022 | implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/domains/11-WITHDRAWAL-REASON-ENGINE.md:42-42
+6. Every version change is a dangerous-action audit event; changing `action`/`performance_impact` on tenant-created reasons requires MFA re-auth (Spec §16.18 last rule; permission `withdrawal_reasons.configure_action` / `…configure_performance_impact` are dangerous permissions, Spec §5.6).
+
+SRC049-U0023 | implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/domains/11-WITHDRAWAL-REASON-ENGINE.md:44-44
+## 5. Provisioning
+
+SRC049-U0024 | implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/domains/11-WITHDRAWAL-REASON-ENGINE.md:46-46
+On tenant creation, SaaS seeds: the five protected reasons (§7) plus editable default templates (Spec §16.7, §47's example table — `AGENT_UNABLE_TO_PROCESS → REDIRECT/AGENT/NEGATIVE`, method-unavailable and network-outage templates). Tenants may then create/edit/reorder/activate per their permission set (`withdrawal_reasons.view/create/edit/activate_deactivate/reorder/configure_action/configure_performance_impact` — Spec §16.11).
+
+SRC049-U0025 | implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/domains/11-WITHDRAWAL-REASON-ENGINE.md:48-48
+## 6. The submission handshake (normative)
+
+SRC049-U0026 | implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/domains/11-WITHDRAWAL-REASON-ENGINE.md:50-50
+*Source requirement: Spec §16.17.6–9, §39.24.*
+
+SRC049-U0027 | implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/domains/11-WITHDRAWAL-REASON-ENGINE.md:52-64
+```text
+1. Agent UI fetches active reasons: {id, code, version, label, category, action,
+   performance_impact, requires_unpaid_confirmation?}   ← action shown to agent
+2. Agent selects reason; UI displays the resulting action ("This will CANCEL / 
+   REDIRECT the withdrawal") before submission.
+3. Submission carries: reason_id + reason_version (+ assignment_version, + 
+   agent_confirmed_unpaid when from PROCESSING).
+4. Server, inside the transition transaction (Flows 9/10), loads the reason and
+   validates: active = true AND version = submitted version.
+5. Mismatch ⇒ 409 REASON_CONFIGURATION_CHANGED. No transition occurs.
+6. UI on 409: re-fetches reasons, re-displays the (possibly changed) action,
+   requires explicit re-confirmation. Never auto-resubmits.
+```
+
+SRC049-U0028 | implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/domains/11-WITHDRAWAL-REASON-ENGINE.md:66-66
+The handshake closes the mid-action reconfiguration race: an agent can never trigger an action they weren't shown. Validation is *inside* the transition's DB transaction so a config change committing between fetch and submit is always caught.
+
+SRC049-U0029 | implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/domains/11-WITHDRAWAL-REASON-ENGINE.md:68-68
+## 7. SaaS-protected reasons (normative set)
+
+SRC049-U0030 | implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/domains/11-WITHDRAWAL-REASON-ENGINE.md:70-70
+*Source requirement: Spec §16.18, §16.3, §49.6, §49.27, V4.4 corrections §53.4–6.*
+
+SRC049-U0031 | implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/domains/11-WITHDRAWAL-REASON-ENGINE.md:72-72
+| Code | Action (locked) | Default category | Default impact |
+
+SRC049-U0032 | implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/domains/11-WITHDRAWAL-REASON-ENGINE.md:73-73
+|---|---|---|---|
+
+SRC049-U0033 | implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/domains/11-WITHDRAWAL-REASON-ENGINE.md:74-74
+| `ACCOUNT_NAME_MISMATCH_WITH_DEPOSIT` | CANCEL | PLAYER_DETAILS | NONE |
+
+SRC049-U0034 | implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/domains/11-WITHDRAWAL-REASON-ENGINE.md:75-75
+| `INVALID_ACCOUNT_NUMBER` | CANCEL | PLAYER_DETAILS | NONE |
+
+SRC049-U0035 | implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/domains/11-WITHDRAWAL-REASON-ENGINE.md:76-76
+| `ACCOUNT_NOT_FOUND` | CANCEL | PLAYER_DETAILS | NONE |
+
+SRC049-U0036 | implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/domains/11-WITHDRAWAL-REASON-ENGINE.md:77-77
+| `ROUTING_EXHAUSTED` (system-selected only) | CANCEL | SYSTEM | NONE |
+
+SRC049-U0037 | implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/domains/11-WITHDRAWAL-REASON-ENGINE.md:78-78
+| `AGENT_UNAVAILABLE_SYSTEM` (system/staff-exit only) | REDIRECT | SYSTEM | NONE |
+
+SRC049-U0038 | implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/domains/11-WITHDRAWAL-REASON-ENGINE.md:80-80
+Rules: tenants may customize display text/translations/descriptions but never the action (trigger-assisted lock + app policy; UI renders action read-only — Spec §47.11); tenants can view but not delete/deactivate them; the two system reasons are not agent-selectable (server rejects agent submissions carrying them). Rationale: a withdrawal already identified as destination-unsafe must not be re-routable to another agent through tenant misconfiguration (Spec §49.27); `ACCOUNT_NAME_MISMATCH_WITH_DEPOSIT` is locked to CANCEL — V4.4 explicitly corrected earlier wording that implied configurability (Spec §53.4).
+
+SRC049-U0078 | implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/domains/11-WITHDRAWAL-REASON-ENGINE.md:152-152
+## Addendum (R-005) — protected system reason `HOLD_HORIZON_SYSTEM`
+
+SRC049-U0079 | implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/domains/11-WITHDRAWAL-REASON-ENGINE.md:154-154
+SaaS-protected, action-locked **CANCEL**, system-actor-only, zero performance impact: used by the hold-horizon scheduler for PLAYER_BALANCE_HELD/AGENT_ASSIGNED cancellations while the provider hold is provably live (`domains/10 §12A`; `backend/04 §29A` context). Joins `ROUTING_EXHAUSTED` as the second system CANCEL reason. Seeded with the Spec §16.18 protected set.
+
+SRC049-U0080 | implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/domains/11-WITHDRAWAL-REASON-ENGINE.md:157-157
+## Addendum (CHG-0005) — protected system reasons `PLAYER_CANCELLED_SYSTEM` and `PROVIDER_HOLD_REVOKED_SYSTEM`
+
+SRC049-U0081 | implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/domains/11-WITHDRAWAL-REASON-ENGINE.md:159-159
+Two further SaaS-protected reasons join the §7 set (seeded with it; every §7 rule applies — action locked, undeletable, tenants may only relabel/translate):
+
+SRC049-U0082 | implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/domains/11-WITHDRAWAL-REASON-ENGINE.md:161-161
+| Code | Action (locked) | Default category | Default impact | Selectable by |
+
+SRC049-U0083 | implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/domains/11-WITHDRAWAL-REASON-ENGINE.md:162-162
+|---|---|---|---|---|
+
+SRC049-U0084 | implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/domains/11-WITHDRAWAL-REASON-ENGINE.md:163-163
+| `PLAYER_CANCELLED_SYSTEM` | CANCEL | PLAYER_DETAILS | NONE | **player only**, exclusively through feature `player_withdrawal_cancel` (`domains/27 §4`; Flow 10 player actor path) — server rejects agent/staff submissions carrying it |
+
+SRC049-U0085 | implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/domains/11-WITHDRAWAL-REASON-ENGINE.md:164-164
+| `PROVIDER_HOLD_REVOKED_SYSTEM` | CANCEL | SYSTEM | NONE | **system only** — the hold-revocation disposition for `PLAYER_BALANCE_HELD`/`AGENT_ASSIGNED` (`domains/25 §5`) |
+
+SRC070-U0014 | implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/frontend/01-FRONTEND-ARCHITECTURE.md:46-46
+1. **No financial truth client-side** (Spec §29.4): amounts, states, eligibility all render server data; client computes nothing money-relevant except display formatting via shared decimal utils (no float math — parity with §30.10).
+
+SRC070-U0015 | implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/frontend/01-FRONTEND-ARCHITECTURE.md:47-47
+2. **Versions on every action:** components carry `resource_version`/`assignment_version`/`reason_version` from the last fetch into every mutation (`frontend/08 §5`); 409s auto-refetch (error-envelope `resource_version`, `api/09 §1`).
+
+SRC070-U0020 | implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/frontend/01-FRONTEND-ARCHITECTURE.md:52-52
+7. **i18n** runtime in shared-utils; all copy keyed; tenant language packs.
+
+SRC071-U0042 | implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/frontend/02-AGENT-PORTAL-UX.md:69-69
+**Data:** reference, status timeline, amount, method, payout destination card (unmasked to the current assignee only — reveal component, audited; holder name + match guidance where tenant enforces `domains/10 §9.2`), assignment_version (internal; drives actions), redirect-count context per tenant handover policy (`domains/10 §6.4`), reason picker data (live reasons with versions + shown action, `domains/11 §6`).
+
+SRC071-U0044 | implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/frontend/02-AGENT-PORTAL-UX.md:72-72
+- `AGENT_ASSIGNED`: **Start processing** · **Report issue** (reason picker → shows resulting CANCEL/REDIRECT before submit).
+
+SRC071-U0045 | implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/frontend/02-AGENT-PORTAL-UX.md:73-73
+- `PROCESSING`: **Enter payout reference** (→ claim) · **Report issue** — destructive picks from PROCESSING interpose the §16.16 dialog verbatim-equivalent (`domains/10 §7`): *"Have you already sent money for this withdrawal? If yes, do not cancel or redirect. Enter the payout transaction reference instead."* with explicit "I have NOT sent money" confirmation required to proceed.
+
+SRC071-U0046 | implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/frontend/02-AGENT-PORTAL-UX.md:74-74
+- `PAYOUT_CLAIMED`+ / `FROZEN_FOR_REVIEW`: read-only ("being finalized" / generic locked card; frozen shows no investigation detail to the agent beyond locked status).
+
+SRC071-U0047 | implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/frontend/02-AGENT-PORTAL-UX.md:76-76
+**Claim dialog:** payout reference input (mandatory; method-format hint), optional proof, "reference must be the real transaction ID — duplicates are rejected" notice; `EXTERNAL_REFERENCE_ALREADY_USED` renders as a hard inline error with support guidance.
+
+SRC071-U0048 | implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/frontend/02-AGENT-PORTAL-UX.md:78-78
+**Reason picker:** grouped by category; each row shows label + resulting action chip; on 409 `REASON_CONFIGURATION_CHANGED`: re-fetch, re-render, explicit re-confirmation (never auto-resubmit — `domains/11 §6.6`).
+
+SRC079-U0013 | implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/frontend/10-FRONTEND-ACCESSIBILITY-RESPONSIVENESS.md:32-32
+Every input labeled (visible label; placeholder never a label); required/format hints programmatically associated (`aria-describedby`); error messaging inline + summary block on submit-fail with links to fields; catalog-code error copy (`api/09`) written in plain language per code; the consequence lines in financial dialogs (`frontend/02 §4–5`) are part of the accessible name/description of the confirm control (screen-reader users hear what they're confirming).
+
+SRC079-U0019 | implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/frontend/10-FRONTEND-ACCESSIBILITY-RESPONSIVENESS.md:44-44
+Token breakpoints (mobile <640 / tablet <1024 / desktop); **content-parity rule:** no capability exists only at one breakpoint — mobile collapses layout (tables→cards, sidebars→tabs/sheets), never removes actions; dialogs→full-screen sheets on mobile; density toggle on staff tables (desktop); iframe fluid within embed constraints (`frontend/05 §6`); orientation tolerated everywhere (no portrait-locking of function).
+
+SRC079-U0021 | implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/frontend/10-FRONTEND-ACCESSIBILITY-RESPONSIVENESS.md:48-48
+Layouts tolerate 1.5–2× string expansion; numerals/dates via shared-utils locale formatting (money stays decimal-string sourced); RTL readiness deferred but not precluded (logical CSS properties from day one — cheap now, painful later).

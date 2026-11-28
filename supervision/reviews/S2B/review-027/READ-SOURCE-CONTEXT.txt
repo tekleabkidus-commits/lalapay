@@ -1,0 +1,559 @@
+SRC074-U0004 frontend/05 13-14
+**Classification:** NORMATIVE for screen inventory, copy contracts, and resume semantics. Session/security model: `domains/18` (the authority for everything trust-related); this document is the experience over that model. Inherits `frontend/01 §4` cross-cutting rules; bundle-budget + polling cadence per `frontend/01 §2` / `domains/17 §4`.
+**Source requirements:** Spec §28 (iframe), §12 (deposit UX points), §13.5 (customized display), §16.1–16.2, §33 player-visible states; master prompt §7.10.
+
+SRC012-U0004 api/06 13-14
+**Classification:** NORMATIVE endpoint catalog for the `iframe` surface. Conventions `api/01`; authority model `domains/18` (this catalog implements it); UI consumer `frontend/05`.
+**Source requirements:** Spec §28, §12/§13/§16 player actions, §20.1 caps; `domains/17 §4` polling decision.
+
+SRC012-U0005 api/06 16-16
+---
+
+SRC012-U0006 api/06 18-18
+## 1. Purpose
+
+SRC012-U0007 api/06 20-20
+The minimal player-context API: bootstrap a session, create/advance a transaction within it, and poll status — with every request authenticated by the session token and every parameter validated against the session row.
+
+SRC012-U0008 api/06 22-22
+## 2. Authentication
+
+SRC012-U0009 api/06 24-24
+`Authorization: Bearer <session_token>` (opaque, hashed at rest; header not cookie — `frontend/09 §4`); invalid/expired/revoked ⇒ `SESSION_INVALID`; strict per-session + per-IP throttles; Origin validation as hardening (`domains/18 §4`).
+
+SRC012-U0010 api/06 26-26
+## 3. Endpoint catalog
+
+SRC012-U0011 api/06 28-28
+| Endpoint | Purpose / contract points |
+
+SRC012-U0012 api/06 29-29
+|---|---|
+
+SRC012-U0013 api/06 30-30
+| `GET /checkout/v1/session` | bootstrap: direction, amount policy, methods (maintenance-flagged), branding/theme refs, locale, expiry; drives `frontend/05 §2` |
+
+SRC012-U0014 api/06 31-31
+| `POST /checkout/v1/deposits` | create deposit within session (amount ⊆ policy; method ⊆ allowlist; caps §20.1 ⇒ friendly `LIMIT_EXCEEDED`); mandatory idempotency key; consumes session (`domains/18 §2` one-session-one-transaction); routing outcome in response or via first poll (`NO_AGENT_AVAILABLE` as state) |
+
+SRC012-U0015 api/06 32-32
+| `GET /checkout/v1/transaction` | the poll: player-safe projection of the bound transaction (state, snapshot payment card for deposits, countdown timestamps server-computed, terminal outcomes incl. requested/credited pair) — cadence guidance via `Retry-After`-style hint header |
+
+SRC012-U0016 api/06 33-33
+| `POST /checkout/v1/deposits/submit-payment` | external reference (+ optional `proof_upload_id`); duplicate ⇒ `EXTERNAL_REFERENCE_ALREADY_USED` inline (stays AWAITING, `domains/07 §5.4`); CAS-guarded vs expiry |
+
+SRC012-U0017 api/06 34-34
+| `POST /checkout/v1/uploads` | proof upload intent → signed-URL flow (Files pipeline; size/type server-verified; scan async — submission never blocks on scan) |
+
+SRC012-U0018 api/06 35-35
+| `POST /checkout/v1/withdrawals` | create within session: destination + holder (format per method), explicit `destination_confirmed: true` required (the `frontend/05 §4` contract step); mandatory key; consumes session; hold outcome via poll (`HOLD_FAILED` terminal projection) |
+
+SRC012-U0019 api/06 36-36
+| `GET /checkout/v1/support-context` | tenant support links + the transaction public ref for quoting |
+
+SRC012-U0020 api/06 37-37
+| `POST /checkout/v1/withdrawals/cancel` | **player-initiated cancel** (CHG-0005; feature `player_withdrawal_cancel`, `domains/27`): session bearer bound to the withdrawal the session created; mandatory idempotency key; `resource_version` per `api/01 §4`; legal only while the projection carries `cancellable: true` (server truth = `domains/27 §3` window; Flow 10 player actor path); responses: 202-style pending (`CANCEL_PENDING` projection), `INVALID_STATE_TRANSITION` (lost the race to "start processing" — player copy "being processed"), `LIMIT_EXCEEDED` (`player_withdrawal_cancels_per_day`), `FEATURE_DISABLED`, `SESSION_INVALID`; iframe-profile ceiling 5/hour per session (`security/06 §3`) |
+
+SRC012-U0021 api/06 39-39
+Nothing else exists: no player identity endpoints, no history, no lists — one session, one transaction, its status, and (since 1.5.0) its player-initiated cancel while cancellable (deliberate minimality; the betting site owns the player relationship).
+
+SRC012-U0022 api/06 41-41
+## 4. Projection rules (restated binding)
+
+SRC012-U0023 api/06 43-43
+Responses draw exclusively from the `domains/18 §6` player-visible allowlist; FROZEN_FOR_REVIEW / RECOVERY_PENDING project as `PROCESSING`; cancellation reasons project category-level player-safe copy keys (`frontend/05 §4` — incl. `player_cancelled` and `provider_cancelled`, CHG-0005); the withdrawal projection carries an explicit `cancellable: true|false` field (`domains/27 §7`) so the UI never infers legality; no internal identifiers, agent identity (beyond the deposit payment snapshot), or staff data ever.
+
+SRC012-U0024 api/06 45-45
+## 5. Errors
+
+SRC012-U0025 api/06 47-47
+`SESSION_INVALID`, `VALIDATION_FAILED` (+fields), `LIMIT_EXCEEDED` (with `limit_key`/`window_ends_at`, `api/09 §3.2`), `FEATURE_DISABLED` (cancel endpoint), `EXTERNAL_REFERENCE_ALREADY_USED`, `NO_AGENT_AVAILABLE` (as state), `PROVIDER_UNAVAILABLE`, `INVALID_STATE_TRANSITION` (resume desync ⇒ client re-polls), 429. Tamper-pattern rejections increment the S-counter without distinctive responses (`domains/18 §3`).
+
+SRC012-U0026 api/06 49-49
+## 6. Tests / acceptance criteria
+
+SRC012-U0027 api/06 51-51
+Session matrix (valid/expired/revoked/consumed); tamper matrix (every non-authoritative input contradiction); one-session-one-transaction; caps/limits; duplicate-ref; destination-confirmation requirement; projection allowlist audit (generated against `domains/18` constants); poll-hint behavior; throttle tests. Acceptance: OpenAPI parity; `frontend/05` builds with zero out-of-catalog calls; the static "renders only session+transaction data" audit passes against this catalog.
+
+SRC012-U0028 api/06 53-53
+## 7. Dependencies
+
+SRC012-U0029 api/06 55-55
+`api/01/08/09`, `domains/07/08/10/18`, `frontend/05`, `backend/09` (Files), `security/06`.
+
+SRC056-U0004 domains/18 12-13
+**Classification:** NORMATIVE. Normative owner of: checkout-session lifecycle and authority rules, origin/embedding policy, and the postMessage protocol. Table: `database/02 §5.12`. UX over this model: `frontend/05`. Browser-security hardening details: `frontend/09` + `security/07`.
+**Source requirements:** Spec §6, §28 (all), §37A.6, §30.9 (intents); `backend/07 §5` derivation row.
+
+SRC056-U0007 domains/18 19-19
+Let tenants embed checkout anywhere their sites run while the platform trusts none of it: the browser context, URL, origin header, and parent page are all untrusted inputs — the server-created session row is the only financial context authority (Spec §28.1).
+
+SRC056-U0008 domains/18 21-21
+## 2. Session lifecycle (normative)
+
+SRC056-U0009 domains/18 23-38
+```text
+Tenant/provider backend → server-to-server CREATE SESSION
+  (credential-authenticated; tenant derived from credential — never payload;
+   inputs: player provider-id, direction, amount policy, method allowlist,
+   locale; provider intent bound where applicable — provider_intents Kind-2)
+→ session row: ACTIVE, token minted (opaque, high-entropy, stored HASHED),
+  expires_at (short; direction-tuned defaults)
+→ tenant embeds iframe URL carrying the token
+→ iframe API calls authenticate by token → session row → TenantContext
+→ CONSUMED on transaction creation (one session : one transaction intent);
+  EXPIRED by sweep; REVOKED by tenant/staff/emergency action
+Post-consumption: the bound transaction's status remains viewable through the
+session's status-view mode until session end-of-life; after that, status-view
+requires a fresh session or the tenant's own UI (interpretation fixed here —
+transactions never become publicly pollable by ref alone).
+```
+
+SRC056-U0010 domains/18 40-40
+Rules: amount/method/player are session-bound — client submissions must fall inside session policy (violations: `VALIDATION_FAILED` + tamper counter); one-session-one-transaction (a second create on a CONSUMED session ⇒ 409; new business attempt = new session); token never appears in logs (hashed at rest, redacted in transit logging).
+
+SRC056-U0011 domains/18 42-42
+## 3. Authority rules (normative, the anti-tamper core)
+
+SRC056-U0012 domains/18 44-44
+Never authoritative: URL/query params, Origin/Referer beyond the §4 gate, postMessage content, hidden fields, client-computed amounts, localStorage anything. Always recomputed server-side from the session row + live transaction state: tenant, player, allowed methods, amount bounds, current step legality. A request whose parameters contradict the session is rejected and counted (S-telemetry on rates); nothing "corrects" toward client claims.
+
+SRC056-U0013 domains/18 46-46
+## 4. Origin & embedding policy
+
+SRC056-U0014 domains/18 48-48
+Per-tenant `iframe_allowed_origins` (SaaS-managed, Spec §6): enforced two ways — CSP `frame-ancestors` on iframe responses built from the tenant's list, and Origin-header validation on session-scoped API calls (hardening layers; the session token remains the authenticator — origin checks reduce abuse surface, they don't grant trust). Non-embedded direct open is allowed only if tenant policy permits (config; default deny → blank interstitial). All other apps ship deny-framing (`frontend/01 §2` CSP split).
+
+SRC056-U0015 domains/18 50-50
+## 5. Rate limiting & abuse
+
+SRC056-U0016 domains/18 52-52
+Strict per-session and per-IP throttles on the iframe surface (`backend/02 §6` profile; values in `security/06`); session-creation rate ceilings per credential; enumeration hardening: session tokens unguessable, transaction refs viewable only through their session (uniform 404 otherwise); proof-upload constraints (size/type/scan pipeline via Files module).
+
+SRC056-U0017 domains/18 54-54
+## 6. Status-view mode
+
+SRC056-U0018 domains/18 56-56
+Read-only rendering of a bound transaction's player-safe state (the `frontend/05` state screens) for: post-consumption session lifetime, and reload/resume. Exposes only player-visible fields (no agent identity beyond the snapshot's payment details on deposits, no internal states — frozen/recovery render as Processing per `domains/10 §8.2`).
+
+SRC056-U0019 domains/18 58-58
+## 7. postMessage protocol (normative)
+
+SRC056-U0020 domains/18 60-65
+```text
+iframe → parent:  checkout.ready {height} · checkout.resize {height}
+                  · checkout.state {status: player-visible enum}
+                  · checkout.close {reason: completed|cancelled|error}
+parent → iframe:  (nothing trusted; optional checkout.focus hint tolerated)
+```
+
+SRC056-U0021 domains/18 67-67
+Rules: iframe posts only to the session's matched embedding origin (exact targetOrigin, never `*`); inbound messages are hints at most — no state, no data, no commands accepted; payloads carry no PII/amounts beyond the coarse status enum; protocol versioned in the ready event.
+
+SRC056-U0022 domains/18 69-69
+## 8. Failure modes
+
+SRC056-U0023 domains/18 71-71
+Session store latency ⇒ iframe fails closed (loading → error, no cached trust); origin-list misconfig ⇒ embed blocked loudly (operator-visible error page + tenant health note); emergency controls ⇒ new sessions refused per scope while live transactions continue their state machines (Spec §21 boundary).
+
+SRC056-U0024 domains/18 73-73
+## 9. Observability
+
+SRC056-U0025 domains/18 75-75
+Session funnel (created→consumed→terminal), tamper-rejection counters (S), origin-block counts, token-auth failures, resume rates, per-tenant embed health.
+
+SRC056-U0026 domains/18 77-77
+## 10. Tests / acceptance criteria
+
+SRC056-U0027 domains/18 79-79
+`qa/09`+`qa/07`: tamper matrix (every §3 non-authoritative input contradicting session ⇒ reject+count); one-session-one-transaction; consumed/expired/revoked behaviors; origin matrix (allowed/disallowed embed, API-origin mismatch); token hashing (no plaintext at rest/logs — scans); postMessage targetOrigin discipline + inbound-ignore proof; status-view field-exposure audit (player-visible allowlist); throttle behavior. Acceptance: derivation row (`backend/07 §5`) holds — no code path reads tenant from anything but the session; `frontend/05` renders exclusively from session+transaction APIs (its static audit).
+
+SRC056-U0028 domains/18 81-81
+## 11. Dependencies / implementation notes
+
+SRC056-U0029 domains/18 83-83
+`database/02 §5.12`, `backend/07 §5`, `api/06`, `frontend/05/09`, `security/06/07`, `domains/07/10` (player-visible state maps). Implementation: `CheckoutSessionGuard` middleware owns token→session→context; the player-visible field allowlists are shared constants with `frontend/05` (generated types).
+
+SRC070-U0009 frontend/01 24-36
+```text
+apps/
+  agent-portal/     React+TS, responsive PWA          — auth:agent surface
+  backoffice/       React+TS desktop-first responsive — auth:tenant_user surface
+  saas-admin/       React+TS                          — auth:saas_user surface
+  iframe-checkout/  React+TS, ultra-light bundle      — session-token surface
+packages/
+  design-system/    tokens, primitives, composite components, a11y baked in
+  api-client/       typed client generated from API contracts (api/03–06),
+                    error-catalog types (api/09), money/decimal types
+  realtime-client/  connection mgr, envelope types, sync protocol (frontend/06)
+  shared-utils/     formatting (money/date/masking), i18n runtime
+```
+
+SRC070-U0010 frontend/01 38-38
+**Decision: four separate applications (separate bundles, separate deployments) in one monorepo with shared packages** — not one app with route boundaries. Rationale: (a) hard auth-model separation — a bundle can only mishandle credentials it contains; the iframe bundle contains no staff/agent auth code at all; (b) blast-radius: a backoffice deploy cannot break player checkout; (c) payload: iframe-checkout must stay small on hostile mobile networks and must not ship dashboard dependencies; (d) CSP/embedding: iframe ships frame-ancestors-driven policy, the other three ship deny-framing (`frontend/09`) — irreconcilable in one app. Shared *packages* (not shared *runtime*) give consistency without coupling.
+
+SRC070-U0011 frontend/01 40-40
+## 3. Deployment boundaries
+
+SRC070-U0012 frontend/01 42-42
+Separate build artifacts and hostnames per app (`app.{platform}`, `office.{tenant-domain}`, `admin.{platform}`, `checkout.{platform}` + tenant path/branding); versioned static assets; iframe-checkout versioning is backward-tolerant within a session's lifetime (a session started on vN must complete if vN+1 deploys — asset retention window). Env/config injection at build+runtime per `infrastructure/02`; no secrets in any bundle ever.
+
+SRC070-U0013 frontend/01 44-44
+## 4. Cross-cutting rules (normative for all four apps)
+
+SRC070-U0014 frontend/01 46-46
+1. **No financial truth client-side** (Spec §29.4): amounts, states, eligibility all render server data; client computes nothing money-relevant except display formatting via shared decimal utils (no float math — parity with §30.10).
+
+SRC070-U0015 frontend/01 47-47
+2. **Versions on every action:** components carry `resource_version`/`assignment_version`/`reason_version` from the last fetch into every mutation (`frontend/08 §5`); 409s auto-refetch (error-envelope `resource_version`, `api/09 §1`).
+
+SRC070-U0016 frontend/01 48-48
+3. **Idempotency keys** minted per user intent at the interaction layer (`frontend/08 §6`).
+
+SRC070-U0017 frontend/01 49-49
+4. **Error handling** switches on catalog `code` only; localized copy per code; correlation_id surfaced in support-facing error details.
+
+SRC070-U0018 frontend/01 50-50
+5. **Masking by default:** unmasked sensitive renders only behind explicit permissioned reveal components (audited server-side).
+
+SRC070-U0019 frontend/01 51-51
+6. **A11y + responsiveness** per `frontend/10` are design-system-level defaults, not per-app afterthoughts.
+
+SRC070-U0020 frontend/01 52-52
+7. **i18n** runtime in shared-utils; all copy keyed; tenant language packs.
+
+SRC074-U0007 frontend/05 20-20
+Carry a player through cash deposit/withdrawal inside a betting site's iframe: minimal, branded, resilient to reloads and app-switching, honest about states, and structurally incapable of asserting anything financial the session doesn't.
+
+SRC074-U0008 frontend/05 22-22
+## 2. Global behavior
+
+SRC074-U0009 frontend/05 24-24
+Tenant branding via session-derived theme; language per session/tenant; server-state polling cadence tightens during active waits (submitted/processing) and relaxes on terminal; every screen is a pure render of session+transaction state — reload/resume lands on the correct screen always (§5); support screen reachable from every state (tenant links + the transaction public ref for quoting); amounts always rendered from server strings.
+
+SRC077-U0011 frontend/08 26-26
+| **Server state** | transactions, float numbers, accounts, reasons, ranks | server-state cache (query library) keyed by resource | never mutated locally; changes only via invalidate→re-fetch; TTL+event-driven; **the only source for decision-relevant renders** |
+
+SRC077-U0012 frontend/08 27-27
+| **Local UI state** | open drawers, table filters, tabs | component/app store | free-form; never derived financial meaning |
+
+SRC077-U0013 frontend/08 28-28
+| **Session state** | identity, permissions snapshot, tenant branding | app bootstrap cache | refreshed on auth events; permission snapshot is render-hinting only — server enforces (`frontend/01 §5`) |
+
+SRC077-U0014 frontend/08 29-29
+| **Realtime state** | connection status, last-sync ts, pending invalidations | realtime-client | per `frontend/06 §2` |
+
+SRC077-U0015 frontend/08 30-30
+| **Cached reference data** | methods, reason lists (+versions), labels | server-state cache, longer TTL | version-bearing; 409s force refresh (`domains/11 §6`) |
+
+SRC077-U0016 frontend/08 31-31
+| **Form drafts** | manual-deposit wizard, config editors | in-memory (+ optional sessionStorage for non-sensitive fields only) | sensitive fields (refs, identifiers) never persisted; cleared on submit/expiry; drafts are inputs, never displayed as truth |
+
+SRC078-U0013 frontend/09 39-39
+## 4. Tokens, sessions, CSRF
+
+SRC078-U0014 frontend/09 41-41
+Session cookies HttpOnly+Secure+SameSite=Lax (staff/agent apps) — JS never reads credentials; **nothing secret in localStorage/sessionStorage ever** (list of banned keys patterns + the automated storage scan, `frontend/08 §8`); CSRF via framework XSRF-cookie pairing on all state-changing calls (api-client attaches automatically); iframe surface authenticates by session token in the Authorization header (not cookies — third-party-cookie independence, `domains/18 §2`) making CSRF structurally inapplicable there; session-expiry UX: proactive warning before idle timeout on staff apps, silent-to-login on expiry with draft-hygiene purge (`frontend/08 §7`), never a token-refresh loop that masks revocation (`backend/08 §2` revocability rationale).
+
+SRC078-U0015 frontend/09 43-43
+## 5. Clickjacking & UI redressing
+
+SRC078-U0016 frontend/09 45-45
+Deny-framing on the three non-iframe apps (CSP + XFO fallback); iframe-checkout accepts framing only per tenant list; inside-iframe redressing (hostile parent overlaying our iframe) is mitigated by: confirmation steps carrying amount/destination visibly adjacent to the action (context re-statement pattern — an overlaid button still commits only what the session allows, `domains/18 §3` recomputation being the real guard).
+
+SRC078-U0017 frontend/09 47-47
+## 6. Dangerous-action confirmation pattern (normative)
+
+SRC078-U0018 frontend/09 49-49
+Design-system `<DangerousDialog>`: consequence-first copy (what will happen, sourced from domain-doc semantics), context re-statement (amount/target inline), explicit affirmation (checkbox or type-to-confirm on the severe tier — block, reversal, emergency, frozen exits), audit notice line, no default-focused confirm button (focus lands on cancel), no Enter-key submit on severe tier. Which actions take which tier: severe = the `security/03` dual/MFA classes; standard = other mutations with irreversible effect.
+
+SRC078-U0019 frontend/09 51-51
+## 7. Data-at-rest & leakage hygiene
+
+SRC078-U0020 frontend/09 53-53
+No PII/financial values in: URLs (route params are public refs only), document titles, browser history state, console logs (prod log-stripping), error reports (client telemetry redacts payloads — correlation_id only), clipboard beyond the sanctioned copy affordances (`frontend/02 §9`), or any persistent storage (§4 + `frontend/07 §9` scan). Print styles mask by default.
+
+SRC079-U0004 frontend/10 13-14
+**Classification:** NORMATIVE for all four apps; implemented at the design-system layer (`frontend/01 §5`) so compliance is the default, not per-feature effort. Target: WCAG 2.1 AA on staff apps and iframe-checkout; agent portal AA with the mobile-operational patterns below.
+**Source requirements:** master prompt §7.13; `frontend/01 §4.6`.
+
+SRC079-U0005 frontend/10 16-16
+---
+
+SRC079-U0006 frontend/10 18-18
+## 1. Purpose
+
+SRC079-U0007 frontend/10 20-20
+Make every surface operable by keyboard and assistive tech, legible under real-world conditions (sunlight, cheap screens, shaky networks), and honest in its responsive behavior — with the rules living in the component layer where they can't be forgotten.
+
+SRC079-U0008 frontend/10 22-22
+## 2. Keyboard & focus (normative)
+
+SRC079-U0009 frontend/10 24-24
+Full keyboard operability: every interactive element reachable/actionable (Tab order = visual order; roving tabindex in composite widgets); visible focus indicators always (never `outline: none` without replacement — lint); dialogs/drawers trap focus, restore to invoker on close, Esc closes (except severe-tier DangerousDialog where Esc = cancel explicitly announced); skip-to-content links on staff apps; keyboard shortcuts (if any) discoverable + remappable-later architecture, never overriding AT keys.
+
+SRC079-U0010 frontend/10 26-26
+## 3. Semantics & ARIA
+
+SRC079-U0011 frontend/10 28-28
+Native elements first (button/a/input/select) — ARIA only where composites require (tables with sort state, tabs, comboboxes per APG patterns from the design system); landmark structure per app shell (header/nav/main); status badges carry text, never color-only meaning; live regions: realtime list updates announce politely (debounced summaries — "2 new assignments", not per-event chatter), Manual Refresh outcome announced, form errors `role=alert`; icons decorative-by-default with labeled exceptions.
+
+SRC079-U0012 frontend/10 30-30
+## 4. Forms & errors
+
+SRC079-U0013 frontend/10 32-32
+Every input labeled (visible label; placeholder never a label); required/format hints programmatically associated (`aria-describedby`); error messaging inline + summary block on submit-fail with links to fields; catalog-code error copy (`api/09`) written in plain language per code; the consequence lines in financial dialogs (`frontend/02 §4–5`) are part of the accessible name/description of the confirm control (screen-reader users hear what they're confirming).
+
+SRC079-U0014 frontend/10 34-34
+## 5. Contrast, color, motion
+
+SRC079-U0015 frontend/10 36-36
+AA contrast enforced in design tokens (automated token audit); state colors paired with icons/text; dark-mode tokens same rules; `prefers-reduced-motion` respected globally (spinners→progress text, no essential-info-in-animation — countdowns render numerically); no flashing content.
+
+SRC079-U0016 frontend/10 38-38
+## 6. Touch & mobile ergonomics
+
+SRC079-U0017 frontend/10 40-40
+Touch targets ≥ 44×44px with spacing (token-enforced on interactive primitives); destructive actions never edge-adjacent to primary ones on mobile layouts; swipe gestures always have button equivalents; long lists: virtualized with correct AT row semantics; pull-to-refresh mirrors the Refresh button (same reconciliation, `frontend/06 §4`).
+
+SRC079-U0018 frontend/10 42-42
+## 7. Responsive strategy (normative)
+
+SRC079-U0019 frontend/10 44-44
+Token breakpoints (mobile <640 / tablet <1024 / desktop); **content-parity rule:** no capability exists only at one breakpoint — mobile collapses layout (tables→cards, sidebars→tabs/sheets), never removes actions; dialogs→full-screen sheets on mobile; density toggle on staff tables (desktop); iframe fluid within embed constraints (`frontend/05 §6`); orientation tolerated everywhere (no portrait-locking of function).
+
+SRC079-U0020 frontend/10 46-46
+## 8. Localization interplay
+
+SRC079-U0021 frontend/10 48-48
+Layouts tolerate 1.5–2× string expansion; numerals/dates via shared-utils locale formatting (money stays decimal-string sourced); RTL readiness deferred but not precluded (logical CSS properties from day one — cheap now, painful later).
+
+SRC055-U0014 domains/17 53-53
+## 4. Channels & authorization (normative)
+
+SRC055-U0015 domains/17 55-62
+```text
+private-tenant.{tenant}.agent.{agent}     agent's own resources + presence acks
+private-tenant.{tenant}.staff             backoffice operational stream (perm-filtered
+                                          event families at subscription and each delivery)
+private-tenant.{tenant}.staff.health      health/alert stream
+private-saas.health                       SaaS platform stream (SaaS realm)
+presence-tenant.{tenant}.agents           presence fan-in channel (domains/13)
+```
+
+SRC055-U0016 domains/17 64-64
+Authorization callback verifies: session realm, subscriber tenant == channel tenant (hard fail + S-event on mismatch — `security/04 §3.7`), agent id match for agent channels, staff permission families for staff channels, revalidated per event at delivery (including revocation/deny/boundary changes). Subscription alone never authorizes all future payloads. Iframe clients get **no broadcast channel** in V1 — checkout state uses polling/refresh on the session API (simpler auth surface; sufficient cadence; interpretation fixed here, revisit only with a session-scoped channel design).
+
+SRC055-U0017 domains/17 66-66
+## 5. Delivery semantics contract (what clients must assume)
+
+SRC055-U0018 domains/17 68-68
+At-least-once (dedup on event_id), unordered (order via resource_version), lossy across disconnects (gaps possible) — therefore the reconnect protocol below is mandatory, and **any** decision-relevant render re-fetches authority (`frontend/06` implements; Spec §11A.5).
+
+SRC076-U0008 frontend/07 22-22
+## 2. Scope decision (normative)
+
+SRC076-U0009 frontend/07 24-24
+PWA = agent-portal only. Backoffice/SaaS admin: responsive, no service worker beyond trivial asset caching (staff work on desktops/laptops; install adds update-lag risk for dangerous surfaces with no payoff). Iframe: no service worker at all (embedded context; caching adds tamper/staleness surface for zero benefit).
+
+SRC076-U0010 frontend/07 26-26
+## 3. Service-worker caching boundary (normative)
+
+SRC076-U0011 frontend/07 28-33
+```text
+CACHED (cache-first, versioned):  app shell, JS/CSS bundles, fonts, icons,
+                                  static branding assets
+NETWORK-ONLY (never cached):      every /api response, /sync/state, auth,
+                                  uploads, signed URLs
+```
+
+SRC076-U0012 frontend/07 35-35
+No API response is ever served from SW cache — financial data staleness must come only from the visible, timestamped in-memory cache (`frontend/08`), never invisibly from a worker. Navigation requests: network-first with shell fallback (offline shell renders the §5 posture). This boundary is a lint/audit rule on the SW config.
+
+SRC076-U0015 frontend/07 41-41
+## 5. Offline posture (normative)
+
+SRC076-U0016 frontend/07 43-43
+The portal is **online-first with honest degradation**, never offline-capable for actions: offline ⇒ read-only shell with last in-memory data stamped stale (`frontend/06 §6` full-API-unreachable mode), all mutations disabled with "reconnect to act" messaging, reconnect auto-runs the sync protocol. **No queued-offline financial actions, ever** — a queued confirm/claim replayed later is a stale-intent hazard the CAS layer would reject anyway; we don't build the footgun (interpretation fixed here).
+
+SRC076-U0017 frontend/07 45-45
+## 6. App/bank-switching behavior
+
+SRC076-U0018 frontend/07 47-47
+Backgrounding (visibility hidden) during own in-flight work: presence extended grace holds work context (`domains/13 §5`, incl. its new-routing exclusion); on return: visibility handler triggers immediate /sync/state reconciliation + returning-context banner ("still processing WD-…", `frontend/02 §7`); timers re-derive from server timestamps on return (never locally elapsed — background throttling makes local timers lie). OS-killed app on return = cold start into resume (state from server; nothing lost by design).
+
+SRC076-U0019 frontend/07 49-49
+## 7. Platform quirks register
+
+SRC076-U0020 frontend/07 51-51
+- **iOS Safari/PWA:** no reliable Web Push below supported iOS versions — feature-detect; Telegram/in-app carry criticals regardless (`domains/17 §7`); storage eviction tolerated (nothing critical persisted); 100vh/safe-area handling in design-system.
+
+SRC076-U0021 frontend/07 52-52
+- **Android WebView contexts** (portal opened inside another app): install unavailable, push unavailable — degrade silently; all function intact.
+
+SRC076-U0022 frontend/07 53-53
+- **Keyboard handling:** inputs scroll-into-view above keyboard; numeric/tel input modes on amount/reference fields; no fixed-position action bars hidden behind keyboards (design-system pattern).
+
+SRC076-U0023 frontend/07 54-54
+- **Background throttling:** heartbeats pause when hidden by OS policy — presence grace absorbs (`domains/13`); no wake-lock requests (battery respect).
+
+SRC074-U0011 frontend/05 28-32
+```text
+Loading → Method Selection → Amount → Routing → Payment Instructions
+→ TX ID Entry (+ optional proof) → Payment Submitted (waiting)
+→ Confirmed | Payment Not Found | Expired | Error/NoAgent
+```
+
+SRC045-U0028 domains/07 64-64
+- **Failure:** all candidates exhausted ⇒ CAS `CREATED → NO_AGENT_AVAILABLE`, player-facing "try again later," Health metric + threshold alert (Spec §12.12). No queueing/waitlist in V1 (Spec §49.13: OPEN BUSINESS DECISION ODR/Spec §50.6 on retry UX guidance only; the state model is closed).
+
+SRC045-U0029 domains/07 65-65
+- **Events:** `deposit.assigned` → agent realtime + Telegram; player UI renders account + countdown.
+
+SRC045-U0030 domains/07 67-67
+### 5.3 `AWAITING_PAYMENT → EXPIRED` — expiry worker
+
+SRC045-U0031 domains/07 69-69
+- **Actor:** system timer (scheduler scanning `ix_deposit_expiry`).
+
+SRC045-U0032 domains/07 70-70
+- **Mechanics:** CAS on `AWAITING_PAYMENT` where `now() ≥ expiry_at`; release exposure (conservative release permitted — increase-only, `backend/04 §5`); terminal EXPIRED; events (`deposit.expired` → player UI + agent card removal).
+
+SRC045-U0033 domains/07 71-71
+- **The race that matters (Spec §12.6, §39.5):** expiry worker vs player submission both CAS on `AWAITING_PAYMENT` — exactly one wins. A submission that lands first flips to PAYMENT_SUBMITTED and **stops expiry entirely**: submitted deposits never auto-expire; they must end in agent/staff/system explicit resolution (PNF, confirm, or provider-failure) — money may already have moved (Spec §12.6 rule, §49.11).
+
+SRC045-U0034 domains/07 72-72
+- **Late payment after expiry** (player paid anyway): terminal state stands; recovery is agent-verified via Manual Deposit referencing the expired deposit (`domains/09 §7`; Spec §14.3, §39.6).
+
+SRC045-U0035 domains/07 74-74
+### 5.4 `AWAITING_PAYMENT → PAYMENT_SUBMITTED`
+
+SRC045-U0036 domains/07 76-76
+- **Actor:** player (iframe).
+
+SRC045-U0037 domains/07 77-77
+- **Input:** external transaction reference (mandatory), optional proof upload (private object storage, malware-scanned, size/type-validated — `backend/09`; toggle: `domains/28 §3` key `deposit_proof_upload`, D-50.6 retrofit — OFF hides the field, never blocks submission).
+
+SRC045-U0038 domains/07 78-78
+- **Validation:** CAS `AWAITING_PAYMENT`; reference syntax per method rules; **registry insert** `usage_type=DEPOSIT_SUBMISSION` (`database/03 §7`) — duplicate ⇒ `EXTERNAL_REFERENCE_ALREADY_USED`, submission rejected, fraud signal (Spec §12.8); the deposit stays AWAITING_PAYMENT and the player may correct the reference until expiry.
+
+SRC045-U0039 domains/07 79-79
+- **Effects:** SLA timer for agent action starts (tenant-configured; breach ⇒ escalating notifications + staff alert + Health visibility — Spec §12.9; SLA breach never auto-confirms and never auto-PNFs).
+
+SRC045-U0040 domains/07 80-80
+- **Events:** `deposit.payment_submitted` → agent action UI activates.
+
+SRC045-U0041 domains/07 82-82
+### 5.5 `PAYMENT_SUBMITTED → PROVIDER_CREDIT_PENDING → …` — confirmation (Flows 2–4)
+
+SRC045-U0042 domains/07 84-84
+- **Actor:** assigned agent (portal), choosing CONFIRM EXACT / CONFIRM DIFFERENT (customized, `domains/08`); or staff resolve-on-behalf (§7).
+
+SRC045-U0043 domains/07 85-85
+- **Handoff summary (mechanics in `backend/04`):** exposure→hard-hold swap (+ atomic AVAILABLE re-check for upward delta), ProviderOperation intent, provider `creditPlayer`, finality CAS to CONFIRMED (exactly one `DEPOSIT_DEBIT`) / FAILED_PROVIDER (hold released) / RECOVERY_PENDING (hold retained, §4.1 recovery machinery).
+
+SRC045-U0077 domains/07 142-142
+`qa/04`: full legal/illegal transition matrix incl. absence-of-redirect fuzz. `qa/05`: exactly-one-DEPOSIT_DEBIT property; no-credit-without-hold property; PNF-no-ledger property. `qa/06`: §11 race set. Scenario: §13 list end-to-end; resolve-on-behalf dual-control enforcement; PSP-mode callback finality with replay. E2E: create→assign→pay→confirm; expiry path; PNF path.
+
+SRC045-U0078 domains/07 144-144
+## 16. Acceptance criteria
+
+SRC045-U0079 domains/07 146-146
+Every §4 transition bound to its flow; snapshot immutability proven (edit attempts + render checks); never-redirect asserted by fuzz; Spec §46.4 invariants (no credit without hold-committed path; PNF moves nothing) trace to tests; SLA machinery configurable and alert-verified.
+
+SRC045-U0080 domains/07 148-148
+## 17. Open decisions
+
+SRC045-U0081 domains/07 150-150
+ODR refs: retry-UX guidance after NO_AGENT_AVAILABLE (§50.6); on-behalf caps (§50.1.4); terminal-failed reference reuse policy default (§12.8 policy hook).
+
+SRC074-U0012 frontend/05 34-34
+- **Loading:** session validation; invalid/expired session → terminal error screen with "return to site" (postMessage close event per `domains/18 §7`).
+
+SRC074-U0013 frontend/05 35-35
+- **Method Selection:** enabled deposit methods (session-filtered), maintenance-flagged methods shown disabled with notice.
+
+SRC074-U0014 frontend/05 36-36
+- **Amount:** bound by session amount policy + method limits; decimal input with currency; player-side caps violations render friendly limits copy.
+
+SRC074-U0015 frontend/05 37-37
+- **Routing:** brief spinner state; outcome branches: assigned → instructions; `NO_AGENT_AVAILABLE` → dedicated screen ("no agents available right now — try again shortly"; retry creates a *new* request; ODR §50.6 retry-guidance hook).
+
+SRC074-U0016 frontend/05 38-38
+- **Payment Instructions:** the snapshot card — method, account holder, account identifier (full — the player must pay it), amount, **countdown timer** prominent, "details won't change for this payment" assurance (Spec §12.5), copy-buttons for identifier/amount, "I have paid" CTA → TX entry.
+
+SRC074-U0017 frontend/05 39-39
+- **TX ID Entry:** mandatory reference input (method format hints), optional proof upload (size/type client-checks; failures keep submission valid — proof optional, `domains/07 §13`); duplicate-reference rejection renders inline ("this transaction ID was already used — check the ID"; stays on entry until expiry).
+
+SRC074-U0018 frontend/05 40-40
+- **Payment Submitted:** waiting state — "the agent is confirming your payment", elapsed indicator, no countdown (submission stops expiry, `domains/07 §5.3`); polling tight.
+
+SRC074-U0019 frontend/05 41-41
+- **Confirmed:** success + credited amount; customized case renders "requested {R} / credited {C}" with method note (`domains/08 §5`).
+
+SRC074-U0020 frontend/05 42-42
+- **Payment Not Found:** guidance copy (re-check payment, contact support with ref); terminal.
+
+SRC074-U0021 frontend/05 43-43
+- **Expired:** window-passed copy; "if you already paid, contact support" (late-payment recovery is agent/support-side, `domains/09 §7`); new-request CTA.
+
+SRC074-U0022 frontend/05 44-44
+- **Error states:** provider-unavailable (circuit) → try-later; generic error → correlation-tagged support copy.
+
+SRC047-U0022 domains/09 47-47
+5. **Reason code** (mandatory) + free-text note; **related deposit** optional-or-mandatory per tenant config; when linked, the related deposit must belong to the same tenant+player and be in EXPIRED or PAYMENT_NOT_FOUND (linkage to live/confirmed deposits rejected — prevents double-crediting a deposit that can still confirm normally). *This eligibility list is this document's fixed interpretation; widen only via ODR.*
+
+SRC047-U0026 domains/09 54-54
+## 7. Late-payment recovery pattern (primary use case)
+
+SRC047-U0027 domains/09 56-56
+*Spec §14.3, §39.6:* routed deposit EXPIRED/PNF → player actually paid → agent verifies receipt on their real account → creates manual deposit linked to the dead deposit with reason LATE_PAYMENT → player credited. The dead deposit's terminal state never changes (append-only history); support lookup shows both records linked. The routed deposit's submitted reference (if any) and the manual deposit's reference are distinct registry entries unless policy-mediated reuse applies (`database/03 §7.2` supersede path — the common case: the player's real bank ref was already submitted on the expired deposit; tenant policy decides whether the same ref may back the manual deposit; default **allow via supersede with fraud signal**, since it is the genuinely same payment. Flagged as the default this document fixes; ODR if the owner disagrees).
+
+SRC047-U0034 domains/09 68-68
+## 10. Authorization
+
+SRC047-U0035 domains/09 70-70
+`manual_deposits.create` (dangerous permission ⇒ MFA re-auth per session policy), granted per-agent within tenant toggle; staff view/report permissions; staff cannot create manual deposits on behalf of agents in V1 (no such path exists; support recourse is tenant procedure — keeps the "agent verifies receipt" semantic honest).
+
+SRC074-U0024 frontend/05 48-52
+```text
+Loading → Method → Destination → Holder Name → Confirm Destination
+→ Provider Hold (spinner) → Waiting Assignment → Processing
+→ Confirmed | Cancelled | Error
+```
+
+SRC074-U0025 frontend/05 54-54
+- **Destination + Holder:** per-method destination input (format validation), holder name field (matching guidance where tenant enforces, `domains/10 §9.2`); source prefill per ODR §50.4 hook when provider supplies it.
+
+SRC074-U0026 frontend/05 55-55
+- **Confirm Destination:** full review + **"details cannot be changed after this step — wrong details will cancel the withdrawal"** contract copy (Spec §16.2); explicit confirm.
+
+SRC074-U0027 frontend/05 56-56
+- **Provider Hold:** spinner; `HOLD_FAILED` → dedicated error (balance/provider message class, retry-new-request).
+
+SRC074-U0028 frontend/05 57-57
+- **Waiting Assignment / Processing:** single progressive screen family — status line ("finding an agent" → "your withdrawal is being processed"), elapsed time, calm-copy; **FROZEN_FOR_REVIEW and RECOVERY_PENDING render as the same generic Processing** (Spec §16.15 player-facing rule) — no investigation language ever.
+
+SRC074-U0029 frontend/05 58-58
+- **Confirmed:** paid confirmation + destination masked echo.
+
+SRC074-U0030 frontend/05 59-59
+- **Cancel button (CHG-0005, feature `player_withdrawal_cancel`, `domains/27 §7`):** `NORMATIVE:` rendered only while the projection carries `cancellable: true` (never inferred from status); a confirmation step states "your balance will be released back to your account"; on `INVALID_STATE_TRANSITION` the copy is "your withdrawal is being processed"; on `LIMIT_EXCEEDED` the copy names the reset time from `window_ends_at`; on `FEATURE_DISABLED` the button disappears and the projection is re-fetched. After cancel the pending → cancelled sequence renders with copy key `player_cancelled`; provider-initiated cancellation renders `provider_cancelled` (`domains/25 §5`).
+
+SRC074-U0031 frontend/05 60-60
+- **Cancelled:** reason *category-level* player-safe copy (destination-issue → "the payout details couldn't be used — start a new withdrawal with corrected details"; system/agent-side → neutral "couldn't be completed; funds returned"), funds-returned assurance post-release finality.
+
+SRC074-U0032 frontend/05 62-62
+## 5. Resume & lifecycle resilience (normative)
+
+SRC074-U0033 frontend/05 64-64
+Reload, parent-page navigation return, or app-switch return → session lookup → render current state screen directly (no step replay); in-progress inputs (amount, destination form) restore from server-held draft where the API persists them or restart the step cleanly — never from client storage (`frontend/08 §2` draft rules; iframe stores nothing sensitive); back-button within iframe is state-safe (terminal states are one-way); expired *session* with a live *transaction* → status-view mode via transaction public-ref lookup within origin rules (`domains/18 §6`).
+
+SRC074-U0035 frontend/05 68-68
+Fluid layout for narrow embeds; parent-frame height negotiation via postMessage protocol (`domains/18 §7`); touch-first inputs; WebView quirks (in-app browsers) covered in `frontend/07 §5`.
+
+SRC074-U0037 frontend/05 72-72
+Screen-flow E2E both directions incl. every terminal; resume matrix (reload at every screen ⇒ correct render); duplicate-ref and no-agent branches; customized display cases; generic-Processing assertion for frozen/recovery fixtures; destination-immutability copy present at confirm; bundle-size budget; postMessage protocol contract tests. Acceptance: no screen renders data not derivable from session+transaction APIs (static audit), all copy keys localized.
+
+SRC074-U0039 frontend/05 76-76
+`domains/18` (authority), `api/06`, `domains/07/08/10`, `frontend/01/07/09/10`.

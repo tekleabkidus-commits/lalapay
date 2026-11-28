@@ -1,0 +1,668 @@
+# U3 source list — Float, ledger and obligations
+
+**Planning library 1.0.0 · source baseline 2.1.0 · 2026-09-07 · status: PLANNED / NOT IMPLEMENTED.**
+
+Workstream: UI/UX and frontend delivery.
+
+Every source section below belongs to this stage review queue. Full source text is available in the linked guide; classify applicability at substage level before acceptance.
+
+## frontend/02
+
+[Full source guide](../../reference/source-guides/frontend-02.md)
+
+- SRC071-S001: Document preamble and metadata
+- SRC071-S002: FRONTEND 02 — AGENT PORTAL UX
+- SRC071-S003: Every screen of the agent PWA: purpose, data, actions, realtime, and the financial action dialogs
+- SRC071-S004: 1. Purpose
+- SRC071-S005: 2. Global chrome
+- SRC071-S006: 3. Screen inventory
+- SRC071-S007: 4. Deposit Details (normative contract)
+- SRC071-S008: 5. Withdrawal Details (normative contract)
+- SRC071-S009: 6. Manual Deposit wizard (normative contract)
+- SRC071-S010: 6A. Funding requests and release-1.5.0 rules (CHG-0005)
+- SRC071-S011: 7. Responsive & PWA notes
+- SRC071-S012: 8. Empty/loading/error states
+- SRC071-S013: 9. Security notes
+- SRC071-S014: 10. Tests / acceptance criteria
+- SRC071-S015: 11. Dependencies
+- SRC071-S016: 6B. Parent-to-sub-agent float transfers (CHG-0007)
+- SRC071-S017: 6C. Day limits and statements (CHG-0007)
+
+## frontend/03
+
+[Full source guide](../../reference/source-guides/frontend-03.md)
+
+- SRC072-S001: Document preamble and metadata
+- SRC072-S002: FRONTEND 03 — TENANT BACKOFFICE UX
+- SRC072-S003: The tenant staff application: menu catalog, page contracts, and the dual-control/dangerous-action surfaces
+- SRC072-S004: 1. Purpose
+- SRC072-S005: 2. Global chrome
+- SRC072-S006: 3. Page catalog
+- SRC072-S007: 4. FROZEN_FOR_REVIEW exit flows (normative dialog contracts)
+- SRC072-S008: 5. Resolve-on-behalf dialogs
+- SRC072-S009: 6. Cross-cutting staff UX rules
+- SRC072-S010: 7. Tests / acceptance criteria
+- SRC072-S011: 8. Dependencies
+- SRC072-S012: 6A. Final statements, corrections and limits (CHG-0007)
+- SRC072-S013: 6B. Debt Write-offs workbench (CHG-0007)
+- SRC072-S014: 6C. Float Transfers workbench (CHG-0007)
+
+## domains/05
+
+[Full source guide](../../reference/source-guides/domains-05.md)
+
+- SRC043-S001: Document preamble and metadata
+- SRC043-S002: DOMAINS 05 — DIGITAL FLOAT / LEDGER
+- SRC043-S003: Business semantics of the agent float ledger and the four balance concepts
+- SRC043-S004: 1. Purpose
+- SRC043-S005: 2. Scope / Non-goals
+- SRC043-S006: 3. Definitions — the four numbers (normative)
+- SRC043-S007: 4. Prepaid model boundaries (locked decisions, restated for implementers)
+- SRC043-S008: 5. Top-up operational flow (business wrapper around Flow 17)
+- SRC043-S009: 6. Entry-type catalog (normative)
+- SRC043-S010: 6.1 `DEPOSIT_DEBIT`
+- SRC043-S011: 6.2 `WITHDRAWAL_CREDIT`
+- SRC043-S012: 6.3 `MANUAL_DEPOSIT_DEBIT`
+- SRC043-S013: 6.4 `ADMIN_TOPUP`
+- SRC043-S014: 6.5 `ADMIN_DEDUCTION`
+- SRC043-S015: 6.6 `COMMISSION_CREDIT`
+- SRC043-S016: 6.7 `ADJUSTMENT_CREDIT` / `ADJUSTMENT_DEBIT`
+- SRC043-S017: 6.8 `REVERSAL`
+- SRC043-S018: 6.9 `WITHDRAWAL_EXCEPTION_CREDIT`
+- SRC043-S019: 6.10 `TRANSFER_OUT` / `TRANSFER_IN` (CHG-0007)
+- SRC043-S020: 7. Ledger reading rules (normative for all consumers)
+- SRC043-S021: 8. Authorization summary
+- SRC043-S022: 9. Errors
+- SRC043-S023: 10. Concurrency & idempotency
+- SRC043-S024: 11. Audit & observability
+- SRC043-S025: 12. Edge cases
+- SRC043-S026: 13. Failure modes
+- SRC043-S027: 14. Tests
+- SRC043-S028: 15. Acceptance criteria
+- SRC043-S029: 16. Open decisions
+- SRC043-S030: 17. Dependencies / implementation notes
+
+## domains/06
+
+[Full source guide](../../reference/source-guides/domains-06.md)
+
+- SRC044-S001: Document preamble and metadata
+- SRC044-S002: DOMAINS 06 — PENDING REVERSALS
+- SRC044-S003: Deferred full-amount reversal obligations under the no-negative-float invariant
+- SRC044-S004: 1. Purpose
+- SRC044-S005: 2. Scope / Non-goals
+- SRC044-S006: 3. Definitions
+- SRC044-S007: 4. Why this design (decision record)
+- SRC044-S008: 5. Creation
+- SRC044-S009: 6. Evaluation (auto-posting)
+- SRC044-S010: 7. Starvation, aging, recourse
+- SRC044-S011: 8. Staff surfaces
+- SRC044-S012: 9. Authorization
+- SRC044-S013: 10. Errors
+- SRC044-S014: 11. Concurrency & idempotency
+- SRC044-S015: 12. Audit & observability
+- SRC044-S016: 13. Edge cases
+- SRC044-S017: 14. Failure modes
+- SRC044-S018: 15. Tests
+- SRC044-S019: 16. Acceptance criteria
+- SRC044-S020: 17. Open decisions
+- SRC044-S021: 18. Dependencies
+- SRC044-S022: 19. Implementation notes
+
+## backend/11
+
+[Full source guide](../../reference/source-guides/backend-11.md)
+
+- SRC027-S001: Document preamble and metadata
+- SRC027-S002: BACKEND 11 — MONEY: SCALE, ROUNDING, AND THE MONEY VALUE OBJECT
+- SRC027-S003: The one arithmetic contract for every amount in the platform
+- SRC027-S004: 1. Purpose
+- SRC027-S005: 2. Scope / Non-goals
+- SRC027-S006: 3. Currency scale
+- SRC027-S007: 3.1 Catalog (SaaS-owned)
+- SRC027-S008: 3.2 Column scale vs currency scale
+- SRC027-S009: 4. `Money` value object (normative contract)
+- SRC027-S010: 5. Rounding rules (normative)
+- SRC027-S011: 6. Wire exactness (amends `api/01 §2` and the OpenAPI `Money` schema)
+- SRC027-S012: 7. Adapter scale fidelity (amends `domains/19 §9` item 8)
+- SRC027-S013: 8. Display
+- SRC027-S014: 9. Errors / Observability
+- SRC027-S015: 10. Tests / acceptance criteria
+- SRC027-S016: 11. Open decisions
+- SRC027-S017: 12. Dependencies
+
+## api/04
+
+[Full source guide](../../reference/source-guides/api-04.md)
+
+- SRC010-S001: Document preamble and metadata
+- SRC010-S002: API 04 — AGENT PORTAL API
+- SRC010-S003: The `agent` surface: everything the portal calls
+- SRC010-S004: 1. Purpose
+- SRC010-S005: 2. Reads
+- SRC010-S006: 3. Mutations (command bindings; all carry mandatory idempotency keys where flagged in `api/08 §3`)
+- SRC010-S007: 4. Worked example — `POST /withdrawals/{ref}/claim-payout`
+- SRC010-S008: 5. Cross-cutting
+- SRC010-S009: 6. Tests / acceptance criteria
+- SRC010-S010: 7. Dependencies
+- SRC010-S011: 8. Direct-child transfer contract (CHG-0007)
+
+## api/05
+
+[Full source guide](../../reference/source-guides/api-05.md)
+
+- SRC011-S001: Document preamble and metadata
+- SRC011-S002: API 05 — BACKOFFICE API
+- SRC011-S003: The `backoffice` surface: tenant staff operations, configuration, and the dual-control endpoints
+- SRC011-S004: 1. Purpose
+- SRC011-S005: 2. Operational reads (compact)
+- SRC011-S006: 3. Mutation catalog (permission → command)
+- SRC011-S007: 4. Dual-control workflow shape (normative contract)
+- SRC011-S008: 5. Worked example — `POST /withdrawals/{ref}/frozen/resolve` (verdict PAID)
+- SRC011-S009: 6. Cross-cutting
+- SRC011-S010: 7. Tests / acceptance criteria
+- SRC011-S011: 8. Dependencies
+- SRC011-S012: 9. Debt resolution and transfer corrections (CHG-0007)
+- SRC011-S013: 9.1 Manual statement correction
+
+## security/05
+
+[Full source guide](../../reference/source-guides/security-05.md)
+
+- SRC127-S001: Document preamble and metadata
+- SRC127-S002: SECURITY 05 — FINANCIAL SECURITY
+- SRC127-S003: Attack catalog → controls → required tests for every money-threatening scenario
+- SRC127-S004: 1. Purpose
+- SRC127-S005: 2. Attack catalog
+- SRC127-S006: A1 — Double deposit credit
+- SRC127-S007: A2 — Over-reserved / phantom float
+- SRC127-S008: A3 — Duplicate manual deposit / same-money-twice
+- SRC127-S009: A4 — Fake withdrawal payout claim
+- SRC127-S010: A5 — Duplicate withdrawal payout (two agents pay one player)
+- SRC127-S011: A6 — Release-after-payout (player refunded though paid)
+- SRC127-S012: A7 — Callback forgery / replay
+- SRC127-S013: A8 — Provider timeout exploitation
+- SRC127-S014: A9 — Queue/duplication artifacts
+- SRC127-S015: A10 — Staff abuse: balance manipulation
+- SRC127-S016: A11 — Staff abuse: resolve-on-behalf & frozen exits
+- SRC127-S017: A12 — Permission escalation to financial capability
+- SRC127-S018: A13 — Ledger tampering / history rewrite
+- SRC127-S019: A14 — PendingReversal gaming
+- SRC127-S020: A15 — Iframe/client-side money manipulation
+- SRC127-S021: A16 — Cross-tenant financial access
+- SRC127-S022: A17 — Reconciliation blind spots
+- SRC127-S023: A18 — Player cancel storms / cancel-vs-payout races (CHG-0005)
+- SRC127-S024: A19 — Forged / replayed provider reversal or hold revocation (CHG-0005)
+- SRC127-S025: A20 — Emergency agent-stop bypass (CHG-0005)
+- SRC127-S026: A21 — Cap boundary gaming (CHG-0005)
+- SRC127-S027: A22 — Funding-request abuse (CHG-0005, `domains/29`)
+- SRC127-S028: A23 — Reconciliation feed as an oracle (CHG-0007, `api/02 §7–§8`)
+- SRC127-S029: 3. Control-depth principle (normative)
+- SRC127-S030: 4. Fraud-analytics coupling
+- SRC127-S031: 5. Tests / acceptance criteria
+- SRC127-S032: 6. Dependencies
+- SRC127-S033: Release 2.0 adversarial extensions
+
+## domains/30
+
+[Full source guide](../../reference/source-guides/domains-30.md)
+
+- SRC068-S001: Document preamble and metadata
+- SRC068-S002: DOMAINS 30 — AGENT DEBT WRITE-OFF
+- SRC068-S003: Resolve an unrecoverable obligation without changing float or erasing history
+- SRC068-S004: 1. Purpose and example
+- SRC068-S005: 2. Enablement and unresolved commercial policy
+- SRC068-S006: 3. Case model and lifecycle
+- SRC068-S007: 4. Permissions and approvals
+- SRC068-S008: 5. Atomic execution and recovery race
+- SRC068-S009: 6. Restrictions and reporting
+- SRC068-S010: 7. Money arrives after write-off
+- SRC068-S011: 8. API, audit, errors, and acceptance
+
+## security/03
+
+[Full source guide](../../reference/source-guides/security-03.md)
+
+- SRC125-S001: Document preamble and metadata
+- SRC125-S002: SECURITY 03 — IAM / RBAC SECURITY
+- SRC125-S003: Permission model, catalog, dangerous actions, dual control, MFA step-up, caches
+- SRC125-S004: 1. Purpose
+- SRC125-S005: 2. The model (normative)
+- SRC125-S006: 3. Permission catalog
+- SRC125-S007: 4. Self-escalation protections (normative)
+- SRC125-S008: 5. Dangerous-permission regime
+- SRC125-S009: 6. Dual control (maker/checker)
+- SRC125-S010: 7. Agent-side authorization
+- SRC125-S011: 8. Permission caches & invalidation
+- SRC125-S012: 9. Authorization testing matrix (binding)
+- SRC125-S013: 10. Observability
+- SRC125-S014: 11. Edge cases / failure modes
+- SRC125-S015: 12. Tests / acceptance criteria
+- SRC125-S016: 13. Dependencies / implementation notes
+- SRC125-S017: 14. Canonical 2.0 permission extensions (CHG-0007)
+- SRC125-S018: 14.1 Statement correction and transfer-policy approval
+
+## spec/agent_payment_platform_authoritative_v4_4_Final
+
+[Full source guide](../../reference/source-guides/spec-agent-payment-platform-authoritative-v4-4-final.md)
+
+- SRC139-S001: Document preamble and metadata
+- SRC139-S002: Multi-Tenant Betting Agent Payment Platform — Authoritative V4.4 Specification
+- SRC139-S003: 1. Executive Summary
+- SRC139-S004: 2. Product Principles
+- SRC139-S005: 2.1 Single-purpose product
+- SRC139-S006: 2.2 Financial truth is immutable
+- SRC139-S007: 2.3 Provider independence
+- SRC139-S008: 2.4 Tenant isolation
+- SRC139-S009: 2.5 Real-time eligibility, scheduled performance
+- SRC139-S010: 2.6 Existing transactions preserve history
+- SRC139-S011: 3. Multi-Tenant Hierarchy
+- SRC139-S012: 3.1 SaaS Owner
+- SRC139-S013: 3.2 SaaS Admin
+- SRC139-S014: 3.3 Tenant
+- SRC139-S015: 3.4 Agent and sub-agent
+- SRC139-S016: 3.5 Authoritative Agent Lifecycle — V4
+- SRC139-S017: PENDING
+- SRC139-S018: ACTIVE
+- SRC139-S019: SUSPENDED
+- SRC139-S020: BLOCKED
+- SRC139-S021: RISK_FROZEN
+- SRC139-S022: Status transition permissions
+- SRC139-S023: 3.6 Agent Status × Transaction Disposition Matrix
+- SRC139-S024: 4. Tenant White-Label Customization
+- SRC139-S025: 4.1 Branding
+- SRC139-S026: 4.2 Currency
+- SRC139-S027: 5. Roles and Permissions
+- SRC139-S028: 5.1 Permission philosophy
+- SRC139-S029: 5.2 Default role templates
+- SRC139-S030: 5.3 User-specific overrides
+- SRC139-S031: 5.4 Permission categories
+- SRC139-S032: Deposits
+- SRC139-S033: Customized deposits
+- SRC139-S034: Manual deposits
+- SRC139-S035: Withdrawals
+- SRC139-S036: Agents
+- SRC139-S037: Agent payment accounts
+- SRC139-S038: Ranking
+- SRC139-S039: Routing
+- SRC139-S040: Fraud
+- SRC139-S041: Reports
+- SRC139-S042: API / integrations
+- SRC139-S043: Telegram
+- SRC139-S044: Tenant branding/settings
+- SRC139-S045: Audit
+- SRC139-S046: 5.5 Permission precedence and anti-escalation rules
+- SRC139-S047: 5.6 Dangerous permissions
+- SRC139-S048: 6. Protected Iframe Administration
+- SRC139-S049: 6.1 Who may edit
+- SRC139-S050: 6.2 Iframe V1 only
+- SRC139-S051: 6.3 Iframe security design
+- SRC139-S052: 7. Payment Methods
+- SRC139-S053: 8. Agent Digital Float
+- SRC139-S054: 8.1 Only one balance type
+- SRC139-S055: 8.2 Balance movement
+- SRC139-S056: 8.3 Prepayment model
+- SRC139-S057: 8.4 Top-up / deduction
+- SRC139-S058: 8.5 Negative balance
+- SRC139-S059: 9. Agent Payment Accounts
+- SRC139-S060: 9.1 Stored vs active
+- SRC139-S061: 9.2 Agent capabilities
+- SRC139-S062: 9.3 Approval mode
+- SRC139-S063: 9.4 Historical account snapshot
+- SRC139-S064: 9.5 Editing account identifiers
+- SRC139-S065: 9.6 Soft removal
+- SRC139-S066: 10. Agent Telegram Notification Linking
+- SRC139-S067: 10.1 Secure linking
+- SRC139-S068: 10.2 Secondary Telegram accounts
+- SRC139-S069: 10.3 Personal notifications
+- SRC139-S070: 10.4 Telegram is not transaction authority
+- SRC139-S071: 11. Agent Presence, Activity, and Availability
+- SRC139-S072: 11.1 Presence signals
+- SRC139-S073: 11.2 Presence states
+- SRC139-S074: Presence/Lifecycle naming
+- SRC139-S075: 11.3 SaaS default timing
+- SRC139-S076: 11.4 Browser/session loss
+- SRC139-S077: 11.5 Mobile processing grace
+- SRC139-S078: 11.6 Screen-time reporting
+- SRC139-S079: 11A. Agent Portal Real-Time Updates and Manual Refresh
+- SRC139-S080: 11A.1 Automatic realtime updates
+- SRC139-S081: 11A.2 Multi-tab/device synchronization
+- SRC139-S082: 11A.3 Realtime is never financial authority
+- SRC139-S083: 11A.4 Manual Refresh
+- SRC139-S084: 11A.5 Realtime disconnection behavior
+- SRC139-S085: 11A.6 Notification channels
+- SRC139-S086: 11A.7 Critical assignment notifications
+- SRC139-S087: 11A.8 Implementation architecture
+- SRC139-S088: 11A.9 Agent-Facing Definition of Done — Realtime and Refresh
+- SRC139-S089: 12. Deposit Flow
+- SRC139-S090: 12.1 Deposit initiation
+- SRC139-S091: 12.2 Agent eligibility
+- SRC139-S092: 12.3 Digital-float availability model
+- SRC139-S093: 12.4 Routing exposure and assignment
+- SRC139-S094: 12.5 Deposit payment-account snapshot
+- SRC139-S095: 12.6 Request expiry
+- SRC139-S096: 12.7 Mandatory external transaction ID
+- SRC139-S097: 12.8 Unified external-reference registry
+- SRC139-S098: 12.9 Agent actionable request
+- SRC139-S099: 12.10 Safe financial posting order
+- SRC139-S100: 12.11 Agent-action SLA after payment submission
+- SRC139-S101: 12.12 Deposit no-agent behavior
+- SRC139-S102: 12.13 Resolve-on-Behalf — V4 Mandatory Control
+- SRC139-S103: Confirm / Customized Confirm on behalf
+- SRC139-S104: Payment Not Found on behalf
+- SRC139-S105: 13. Customized Deposits
+- SRC139-S106: 13.1 Financial treatment
+- SRC139-S107: Downward customization
+- SRC139-S108: Upward customization
+- SRC139-S109: 13.2 Customized Deposit Report
+- SRC139-S110: 13.3 Fraud monitoring
+- SRC139-S111: 14. Payment Not Found
+- SRC139-S112: 15. Manual Agent Deposit
+- SRC139-S113: 15.1 Purpose
+- SRC139-S114: 15.2 Tenant and agent control
+- SRC139-S115: 15.3 Required fields
+- SRC139-S116: 15.4 Safe posting flow
+- SRC139-S117: 15.5 Performance exclusion
+- SRC139-S118: 15.6 Manual Deposit Report
+- SRC139-S119: 16. Withdrawal Flow
+- SRC139-S120: 16.1 Provider wallet authority and hold
+- SRC139-S121: 16.2 Player payout destination
+- SRC139-S122: 16.3 Name/account matching
+- SRC139-S123: 16.4 Withdrawal routing
+- SRC139-S124: 16.5 Agent workflow
+- SRC139-S125: 16.6 PAYOUT_CLAIMED lock
+- SRC139-S126: 16.7 Tenant-configurable withdrawal cancellation/reassignment reasons
+- SRC139-S127: 16.8 CANCEL-type reason behavior
+- SRC139-S128: 16.9 REDIRECT-type reason behavior
+- SRC139-S129: 16.10 Maximum withdrawal reassignments
+- SRC139-S130: 16.11 Cancellation reason permissions
+- SRC139-S131: 16.12 Agent-performance effect of withdrawal reasons
+- SRC139-S132: 16.13 Withdrawal routing exhaustion
+- SRC139-S133: 16.14 Provider confirmation ambiguity after agent has paid
+- SRC139-S134: 16.15 FROZEN_FOR_REVIEW — Authoritative V4
+- SRC139-S135: Entry
+- SRC139-S136: During freeze
+- SRC139-S137: Exits
+- SRC139-S138: VERIFIED PAID
+- SRC139-S139: VERIFIED UNPAID → REDIRECT
+- SRC139-S140: VERIFIED UNPAID → CANCEL
+- SRC139-S141: Performance
+- SRC139-S142: 16.16 PROCESSING Cancel/Redirect Safety Guard
+- SRC139-S143: 16.17 Withdrawal Reason Versioning and Permanent Codes
+- SRC139-S144: 16.18 SaaS-Protected Withdrawal Reasons
+- SRC139-S145: 16.19 Redirect Candidate Exclusion
+- SRC139-S146: 16.20 Redirect Handover Context
+- SRC139-S147: 16.21 Cherry-Picking Detection Without Historical Reclassification
+- SRC139-S148: 17. Routing Engine
+- SRC139-S149: 17.1 Two-stage model
+- SRC139-S150: 17.2 Deposit routing
+- SRC139-S151: Deposit reassignment rule
+- SRC139-S152: 17.3 Withdrawal routing
+- SRC139-S153: 17.4 Weighted routing
+- SRC139-S154: 17.5 Workload
+- SRC139-S155: 17.6 Real-time presence vs scheduled ranking
+- SRC139-S156: 17.7 Routing concurrency and assignment version
+- SRC139-S157: 18. Performance Ranking
+- SRC139-S158: 18.1 Separate performance domains
+- SRC139-S159: 18.2 Published ranking schedule
+- SRC139-S160: 18.3 Inheritance
+- SRC139-S161: 18.4 Ranking score vs live routing weight
+- SRC139-S162: 18.5 Manual override
+- SRC139-S163: 18.6 Scoring inputs at scale
+- SRC139-S164: 18.7 Confidence/probation
+- SRC139-S165: 18.8 Anti-gaming
+- SRC139-S166: 18.9 Ranking simulation
+- SRC139-S167: 18.10 `ranking.run_now` and Overrides
+- SRC139-S168: 19. Agent and Sub-Agent Hierarchy
+- SRC139-S169: 19.1 Structure
+- SRC139-S170: 19.2 Reparenting
+- SRC139-S171: 19.3 Cycle prevention
+- SRC139-S172: 20. Transaction Limits
+- SRC139-S173: 20.1 Player-side request limits
+- SRC139-S174: 21. Emergency Controls
+- SRC139-S175: 22. Fraud & Risk Center
+- SRC139-S176: 22.1 Core agent fraud signals
+- SRC139-S177: 22.2 Core player fraud/abuse signals
+- SRC139-S178: 22.3 Staff/admin risk signals
+- SRC139-S179: 22.4 Cross-tenant analytics
+- SRC139-S180: 23. Reports
+- SRC139-S181: 23.1 Main Deposit Report rule
+- SRC139-S182: 23.2 Closing report
+- SRC139-S183: 24. Commission
+- SRC139-S184: 25. Support Lookup
+- SRC139-S185: 26. Provider Integration Architecture
+- SRC139-S186: 26.1 Goal
+- SRC139-S187: 26.2 Integration patterns
+- SRC139-S188: Pattern A — Provider implements our standard contract
+- SRC139-S189: Pattern B — Adapter integration
+- SRC139-S190: Pattern C — PSP callback/orchestrator integration
+- SRC139-S191: 26.3 Canonical provider capabilities
+- SRC139-S192: 26.4 Capability matrix
+- SRC139-S193: 26.5 Withdrawal modes
+- SRC139-S194: RESERVE_CONFIRM_RELEASE
+- SRC139-S195: DEBIT_AND_REFUND
+- SRC139-S196: PSP_CALLBACK
+- SRC139-S197: 26.6 Provider degradation policy
+- SRC139-S198: 26.7 Status Lookup Visibility
+- SRC139-S199: 26.8 PSP Callback Acknowledgement Semantics
+- SRC139-S200: FINANCIAL_FINALITY
+- SRC139-S201: RECEIVED_ONLY
+- SRC139-S202: 26.9 DEBIT_AND_REFUND Safe Cancellation Requirement
+- SRC139-S203: 27. Paydrom / PSP Integration Strategy
+- SRC139-S204: 27.1 Desired V1 model
+- SRC139-S205: 27.2 Questions requiring Paydrom confirmation
+- SRC139-S206: 27.3 Do not build assumptions
+- SRC139-S207: 28. Iframe Checkout Flow
+- SRC139-S208: 28.1 Checkout session creation
+- SRC139-S209: 28.2 Deposit iframe
+- SRC139-S210: 28.3 Withdrawal iframe
+- SRC139-S211: 28.4 Iframe security
+- SRC139-S212: 28.5 Resume behavior
+- SRC139-S213: 28.6 postMessage events
+- SRC139-S214: 29. Technology, Laravel, and Laravel Cloud Standards
+- SRC139-S215: 29.1 Locked technology direction
+- SRC139-S216: 29.2 Why Laravel is acceptable for this financial platform
+- SRC139-S217: 29.3 Mandatory modular-monolith structure
+- SRC139-S218: 29.4 PostgreSQL remains authoritative
+- SRC139-S219: 29.5 Redis role
+- SRC139-S220: 29.6 Laravel queues / Laravel Cloud queues
+- SRC139-S221: 29.7 Laravel Cloud deployment architecture
+- SRC139-S222: 29.8 Laravel Cloud scaling
+- SRC139-S223: 29.9 Laravel Octane / long-lived runtimes
+- SRC139-S224: 29.10 API standards
+- SRC139-S225: 29.11 Dependency/package policy
+- SRC139-S226: 29.12 Pure-DB Financial Transaction Rule
+- SRC139-S227: 29.13 Explicit TenantContext Standard
+- SRC139-S228: 29.14 Canonical Financial Lock Order
+- SRC139-S229: 29.15 Deployment / Migration Safety
+- SRC139-S230: 30. API Reliability
+- SRC139-S231: 30.1 Idempotency
+- SRC139-S232: 30.2 Provider operation journal
+- SRC139-S233: 30.3 Pending/recovery states
+- SRC139-S234: 30.4 Transactional outbox/inbox
+- SRC139-S235: 30.5 Circuit breaker
+- SRC139-S236: 30.6 Webhook/callback delivery
+- SRC139-S237: 30.7 External API errors
+- SRC139-S238: 30.8 Versioning
+- SRC139-S239: 30.9 Permanent Finality Dedup vs Expiring Response Cache
+- SRC139-S240: Expiring response/idempotency convenience
+- SRC139-S241: Permanent financial dedup/finality protection
+- SRC139-S242: 30.10 Monetary Wire Format
+- SRC139-S243: 31. API / Developer Portal
+- SRC139-S244: 31.1 Integration onboarding wizard
+- SRC139-S245: 31.2 Sandbox scenarios
+- SRC139-S246: 32. Provider/Integration Backoffice
+- SRC139-S247: 33. Transaction State Models
+- SRC139-S248: 33.1 Deposit
+- SRC139-S249: 33.2 Manual Deposit
+- SRC139-S250: 33.3 Withdrawal
+- SRC139-S251: 33.4 Compare-and-set transition rule
+- SRC139-S252: 34. Reconciliation
+- SRC139-S253: 34.1 Agent ledger identity
+- SRC139-S254: 34.2 Hold/exposure hygiene
+- SRC139-S255: 34.3 Provider-side reconciliation
+- SRC139-S256: 34.4 Closing report
+- SRC139-S257: 35. Audit Logging
+- SRC139-S258: 36. System Health Center
+- SRC139-S259: 37. Security Requirements
+- SRC139-S260: 37.1 Authentication
+- SRC139-S261: 37.2 Authorization
+- SRC139-S262: 37.3 Secrets
+- SRC139-S263: 37.4 Financial concurrency
+- SRC139-S264: 37.5 Proof storage
+- SRC139-S265: 37.6 Rate limiting
+- SRC139-S266: 37.7 PII/account data minimization
+- SRC139-S267: 37.8 Iframe/browser security
+- SRC139-S268: 37.9 Provider/callback security
+- SRC139-S269: 37.10 Time authority
+- SRC139-S270: 37A. Application Security and Penetration-Testing Program
+- SRC139-S271: 37A.1 Highest-risk attack classes for this platform
+- SRC139-S272: 37A.2 BOLA / IDOR / tenant isolation
+- SRC139-S273: 37A.3 Client parameter manipulation
+- SRC139-S274: 37A.4 Mass-assignment safety
+- SRC139-S275: 37A.5 SQL injection
+- SRC139-S276: 37A.6 XSS
+- SRC139-S277: 37A.7 CSRF / browser sessions
+- SRC139-S278: 37A.8 Authentication attacks
+- SRC139-S279: 37A.9 Permission escalation
+- SRC139-S280: 37A.10 Provider callback/webhook attacks
+- SRC139-S281: 37A.11 SSRF
+- SRC139-S282: 37A.12 File/proof security
+- SRC139-S283: 37A.13 Infrastructure exposure
+- SRC139-S284: 37A.14 DDoS / resource exhaustion
+- SRC139-S285: 37A.15 Financial concurrency attacks
+- SRC139-S286: 37A.16 Security tools used defensively
+- SRC139-S287: 37A.17 Secure development pipeline
+- SRC139-S288: 37A.18 Production penetration testing
+- SRC139-S289: 37A.19 Bug bounty / vulnerability disclosure
+- SRC139-S290: 37A.20 Security evidence
+- SRC139-S291: 37A.21 Cross-Tenant Existence Response Uniformity
+- SRC139-S292: 38. Data Model — Core Entities
+- SRC139-S293: Platform/Tenant
+- SRC139-S294: Authorization
+- SRC139-S295: Player
+- SRC139-S296: Agent
+- SRC139-S297: Finance
+- SRC139-S298: Deposit
+- SRC139-S299: Withdrawal
+- SRC139-S300: Provider Integration
+- SRC139-S301: Iframe
+- SRC139-S302: Risk/Audit
+- SRC139-S303: 38.1 Snapshot-at-transaction-time rule
+- SRC139-S304: 38.2 Agent float ledger
+- SRC139-S305: 38.3 Closed ledger entry types
+- SRC139-S306: 38.4 PendingReversal
+- SRC139-S307: Evaluation trigger
+- SRC139-S308: Starvation
+- SRC139-S309: 38.5 Closed List of AVAILABLE-Float Checks
+- SRC139-S310: 38.6 PII Snapshot Retention and Crypto-Erasure
+- SRC139-S311: 39. Important Edge Cases
+- SRC139-S312: 39.1 Agent float 500, deposit request 1,000
+- SRC139-S313: 39.2 Player requests 1,000 but pays 500
+- SRC139-S314: 39.3 Player requests 1,000 but agent says 500 dishonestly
+- SRC139-S315: 39.4 Player never pays
+- SRC139-S316: 39.5 Player pays at the exact expiry boundary
+- SRC139-S317: 39.6 Agent changes/deactivates bank account
+- SRC139-S318: 39.7 Deposit agent goes offline
+- SRC139-S319: 39.8 Provider credit times out
+- SRC139-S320: 39.9 Upward customized deposit exceeds available float
+- SRC139-S321: 39.10 Manual deposit competes with pending deposit exposure
+- SRC139-S322: 39.11 Wrong withdrawal bank/account number
+- SRC139-S323: 39.12 Withdrawal account-name mismatch with required deposit/account identity
+- SRC139-S324: 39.13 Agent cannot process withdrawal
+- SRC139-S325: 39.14 Withdrawal redirect exhaustion
+- SRC139-S326: 39.15 Old withdrawal agent acts after redirect
+- SRC139-S327: 39.16 Agent already paid then attempts cancel
+- SRC139-S328: 39.17 Provider confirm times out after payout
+- SRC139-S329: 39.18 Agent/sub-agent reparented mid-transaction
+- SRC139-S330: 39.19 Payment method disabled globally/tenant-wide
+- SRC139-S331: 39.20 Redis/presence outage
+- SRC139-S332: 39.21 Agent blocked while withdrawal is PROCESSING
+- SRC139-S333: 39.22 Agent blocked while withdrawal is only AGENT_ASSIGNED
+- SRC139-S334: 39.23 Agent blocked with paid deposit PAYMENT_SUBMITTED
+- SRC139-S335: 39.24 Reason configuration changes while agent acts
+- SRC139-S336: 39.25 Pending reversal larger than current balance
+- SRC139-S337: 39.26 PSP callback 2xx means receipt only
+- SRC139-S338: 39.27 Credential rotated and provider retries same intent
+- SRC139-S339: 39.28 Foreign tenant ID vs nonexistent ID
+- SRC139-S340: 40. Critical Design Risks and Required Controls
+- SRC139-S341: 40.1 Credit-before-debit value creation
+- SRC139-S342: 40.2 False withdrawal confirmation
+- SRC139-S343: 40.3 Wrong withdrawal destination
+- SRC139-S344: 40.4 Cancellation after payout
+- SRC139-S345: 40.5 Withdrawal liquidity intentionally unknown
+- SRC139-S346: 40.6 Deposit reassignment
+- SRC139-S347: 40.7 Provider timeout ambiguity
+- SRC139-S348: 40.8 Manual Deposit abuse
+- SRC139-S349: 40.9 Customized Deposit abuse
+- SRC139-S350: 40.10 Ranking gaming
+- SRC139-S351: 40.11 Presence gaming
+- SRC139-S352: 40.12 Permission escalation
+- SRC139-S353: 40.13 Payment-account switching race
+- SRC139-S354: 40.14 External reference reuse
+- SRC139-S355: 40.15 Cross-origin iframe/browser restrictions
+- SRC139-S356: 40.16 Recovery-state accumulation
+- SRC139-S357: 41. Items Explicitly Not in V1
+- SRC139-S358: 42. Recommended Delivery Modules
+- SRC139-S359: Phase 1 — Financial core
+- SRC139-S360: Phase 2 — Routing/operations
+- SRC139-S361: Phase 3 — Integration
+- SRC139-S362: Phase 4 — Intelligence/reporting
+- SRC139-S363: 43. Definition of Done — Financial Transaction
+- SRC139-S364: 44. Definition of Done — Provider Adapter
+- SRC139-S365: 45. Final Product Definition
+- SRC139-S366: 46. Financial Invariants
+- SRC139-S367: 46.1 Ledger
+- SRC139-S368: 46.2 Availability
+- SRC139-S369: 46.3 Holds/exposures
+- SRC139-S370: 46.4 Financial finality
+- SRC139-S371: 46.5 V4 Additional Financial / State Invariants
+- SRC139-S372: 47. Withdrawal Reason Configuration — Detailed Backoffice Requirement
+- SRC139-S373: 48. Non-Functional Requirements
+- SRC139-S374: 48.1 Reliability / disaster recovery
+- SRC139-S375: 48.2 Retention
+- SRC139-S376: 48.3 Tenant offboarding
+- SRC139-S377: 48.4 Observability
+- SRC139-S378: 48.5 Performance and scale
+- SRC139-S379: 49. Decisions and Rationale — Consolidated
+- SRC139-S380: 49.1 Only digital float
+- SRC139-S381: 49.2 No settlement workflow
+- SRC139-S382: 49.3 Deposit routing is permanent
+- SRC139-S383: 49.4 Withdrawal can redirect
+- SRC139-S384: 49.5 Cancellation reason controls behavior
+- SRC139-S385: 49.6 Account-name mismatch
+- SRC139-S386: 49.7 Maximum reassignments
+- SRC139-S387: 49.8 Deposit transaction ID
+- SRC139-S388: 49.9 Withdrawal payout transaction ID
+- SRC139-S389: 49.10 No player dispute UI
+- SRC139-S390: 49.11 Manual Deposit
+- SRC139-S391: 49.12 Customized Deposit Report
+- SRC139-S392: 49.13 Ranking
+- SRC139-S393: 49.14 Presence
+- SRC139-S394: 49.15 Telegram
+- SRC139-S395: 49.16 Payment accounts
+- SRC139-S396: 49.17 Agent lifecycle
+- SRC139-S397: 49.18 Iframe
+- SRC139-S398: 49.19 Provider independence
+- SRC139-S399: 49.20 Laravel + Laravel Cloud
+- SRC139-S400: 49.21 PostgreSQL financial authority
+- SRC139-S401: 49.22 Security testing is mandatory
+- SRC139-S402: 49.23 V4 Agent Status Semantics
+- SRC139-S403: 49.24 PROCESSING Withdrawal Block Rule
+- SRC139-S404: 49.25 FROZEN_FOR_REVIEW
+- SRC139-S405: 49.26 Permanent Withdrawal Reason Codes
+- SRC139-S406: 49.27 Protected Safety Reasons
+- SRC139-S407: 49.28 PendingReversal
+- SRC139-S408: 49.29 Historical Fraud Classification
+- SRC139-S409: 49.30 Laravel Financial Side-Effect Boundary
+- SRC139-S410: 49.31 Explicit TenantContext
+- SRC139-S411: 49.32 PSP Acknowledgement Semantics
+- SRC139-S412: 50. Open Business Decisions / Validation Items
+- SRC139-S413: 50.1 V4 Remaining Business Decisions
+- SRC139-S414: 51. Laravel / Laravel Cloud Verification Notes
+- SRC139-S415: 52. Laravel-Specific Definition of Done
+- SRC139-S416: 53. V4.4 Portal Realtime Addendum and Consistency Corrections
+- SRC139-S417: 54. V4.3 Correction
+- SRC139-S418: 55. V4.2 Final Conformance Corrections
+- SRC139-S419: 56. V4.1 Conformance Audit Resolution
+- SRC139-S420: 57. V4 Merge History

@@ -1,0 +1,263 @@
+{
+  "artifact_kind": "candidate contract projection, not runtime policy",
+  "owner": "security/09 sections7-13",
+  "owner_sha256": "f93a72344cb6e1f51a39379e73e273cb74552ef81d1df46d113519da1273a43e",
+  "status": "NOT_ADOPTED",
+  "library_release": "3.0.0",
+  "security_version": "2.0.0",
+  "change_ref": "CHG-0009",
+  "planes": [
+    "local",
+    "ci"
+  ],
+  "run_id_pattern": "[0-9a-f]{32}",
+  "reference_format": "secret://<plane>/<namespace>/<run_id>/<item>",
+  "max_run_seconds": 1800,
+  "renewal": false,
+  "binding_tuples": [
+    {
+      "namespace": "database-app-rw",
+      "item": "password",
+      "consumer": "db.runtime",
+      "uid": 1105,
+      "phase": "TEST"
+    },
+    {
+      "namespace": "database-app-migrate",
+      "item": "password",
+      "consumer": "db.migrate",
+      "uid": 1104,
+      "phase": "PROVISION"
+    },
+    {
+      "namespace": "database-app-migrate",
+      "item": "password",
+      "consumer": "db.migrate",
+      "uid": 1104,
+      "phase": "TEST"
+    },
+    {
+      "namespace": "database-app-ro",
+      "item": "password",
+      "consumer": "db.readonly",
+      "uid": 1106,
+      "phase": "TEST"
+    },
+    {
+      "namespace": "database-bootstrap",
+      "item": "password",
+      "consumer": "db.initdb",
+      "uid": 1102,
+      "phase": "INITDB"
+    },
+    {
+      "namespace": "database-bootstrap",
+      "item": "password",
+      "consumer": "db.provision",
+      "uid": 1103,
+      "phase": "PROVISION"
+    },
+    {
+      "namespace": "database-bootstrap",
+      "item": "password",
+      "consumer": "db.provision",
+      "uid": 1103,
+      "phase": "TEARDOWN"
+    },
+    {
+      "namespace": "database-role-verifier",
+      "item": "app_rw",
+      "consumer": "db.provision",
+      "uid": 1103,
+      "phase": "PROVISION"
+    },
+    {
+      "namespace": "database-role-verifier",
+      "item": "app_migrate",
+      "consumer": "db.provision",
+      "uid": 1103,
+      "phase": "PROVISION"
+    },
+    {
+      "namespace": "database-role-verifier",
+      "item": "app_ro",
+      "consumer": "db.provision",
+      "uid": 1103,
+      "phase": "PROVISION"
+    },
+    {
+      "namespace": "database-tls-server",
+      "item": "private-key",
+      "consumer": "tls.server",
+      "uid": 1102,
+      "phase": "TLS_START"
+    },
+    {
+      "namespace": "database-tls-issuer",
+      "item": "private-key",
+      "consumer": "tls.issuer",
+      "uid": 1101,
+      "phase": "CERTIFICATE_ISSUE"
+    }
+  ],
+  "tls": {
+    "issuer": "separate per-run test CA",
+    "server_keys_per_run": 1,
+    "issuer_keys_per_run": 1,
+    "client_keys_per_run": 0,
+    "algorithm": "RSA-3072/SHA-256",
+    "san": "pg-<run_id>.fixture.invalid",
+    "min_protocol": "TLS1.2",
+    "client_sslmode": "verify-full",
+    "gssencmode": "disable",
+    "public_trust": false,
+    "probe_before_client_credentials": true,
+    "key_delivery": "single audited resolver; protected tmpfs lease"
+  },
+  "store": {
+    "persistent_secret_backing": false,
+    "transport": "pathname AF_UNIX/SOCK_SEQPACKET; one persistent launch-bound connection, sequential request/reply exchanges",
+    "peer_checks": [
+      "per-message SCM_CREDENTIALS PID/UID/GID",
+      "launch-held pidfd",
+      "start-time",
+      "registered lineage",
+      "phase",
+      "no privileged credentials"
+    ],
+    "required_no_swap_core_trace": true,
+    "audit_before_release_fsync": true,
+    "bootstrap_audit_dependency": "host-side secret-free append-only file; no DB dependency"
+  },
+  "lifecycle": {
+    "destroy_cluster_for_revocation": true,
+    "terminate_existing_sessions": true,
+    "cleanup_pending_disables": true,
+    "restart_requires_new_run": true,
+    "no_external_egress": true
+  },
+  "gates": {
+    "SUP-G004-A": "OPEN",
+    "SUP-G004-B": "OPEN",
+    "SUP-G004-C": "OPEN"
+  },
+  "qualified_approvals": [],
+  "runtime_results": {
+    "FX01": "BLOCKED/NOT_RUN",
+    "FX02": "BLOCKED/NOT_RUN",
+    "FX03": "BLOCKED/NOT_RUN",
+    "FX04": "BLOCKED/NOT_RUN",
+    "FX05": "BLOCKED/NOT_RUN",
+    "FX06": "BLOCKED/NOT_RUN",
+    "FX07": "BLOCKED/NOT_RUN",
+    "FX08": "BLOCKED/NOT_RUN",
+    "FX09": "BLOCKED/NOT_RUN",
+    "FX10": "BLOCKED/NOT_RUN",
+    "FX11": "BLOCKED/NOT_RUN",
+    "FX12": "BLOCKED/NOT_RUN",
+    "FX13": "BLOCKED/NOT_RUN"
+  },
+  "candidate_revision": "r3",
+  "request_protocol": {
+    "version": 1,
+    "max_packet_bytes": 4096,
+    "requests_per_connection": 64,
+    "socket": "SOCK_SEQPACKET",
+    "receive": "recvmsg",
+    "SO_PASSCRED": true,
+    "credential_records": 1,
+    "reject_flags": [
+      "MSG_TRUNC",
+      "MSG_CTRUNC"
+    ],
+    "reject_ancillary": [
+      "SCM_RIGHTS",
+      "missing credentials",
+      "duplicate credentials",
+      "unknown ancillary"
+    ],
+    "sender_basis": "kernel per-message SCM_CREDENTIALS; never connection-only SO_PEERCRED",
+    "match_launch_pidfd_ids": true,
+    "drop_client_capabilities": true,
+    "reject_descriptor_export": true,
+    "prevent_unauthorized_response_read": true,
+    "client_send_api": "send/write only; sendmsg/sendmmsg denied",
+    "runtime_status": "BLOCKED/NOT_RUN",
+    "max_response_bytes": 16384,
+    "one_in_flight": true,
+    "sequence_start": 1,
+    "sequence_step": 1,
+    "replacement_connection": false,
+    "exchange_timeout_seconds": 5,
+    "connection_failure": "close channel and tear down fixture; no replacement"
+  },
+  "encryption": {
+    "algorithm": "AES-256-GCM",
+    "key_bits": 256,
+    "nonce_bits": 96,
+    "tag_bits": 128,
+    "provider": "OpenSSL3 EVP; exact binary/provider pending qualified implementation",
+    "store_plaintext_fallback": false,
+    "root_namespace": "fixture-store-root",
+    "root_item": "encryption-key",
+    "root_consumer": "store.crypto",
+    "root_uid": 1100,
+    "root_external_read": false,
+    "root_persistent": false,
+    "root_lease": false,
+    "root_generate_phase": "ROOT_READY",
+    "bootstrap_audit_depends_on_store_or_db": false,
+    "nonce_strategy": "serialized96-bit monotone counter reserved before encryption; never reset/reuse",
+    "max_encryption_attempts": 32,
+    "max_objects": 32,
+    "max_plaintext_bytes": 8192,
+    "max_record_bytes": 16384,
+    "aad_fields": [
+      "LPFXENC1",
+      "length-prefixed reference",
+      "length-prefixed class",
+      "32-byte run_id",
+      "uint64 object_version",
+      "uint64 expires_at_unix_ms",
+      "32-byte contract_sha256"
+    ],
+    "object_version": 1,
+    "tag_verified_before_release": true,
+    "audit_before_release": true,
+    "root_object_teardown": true,
+    "runtime_status": "BLOCKED/NOT_RUN",
+    "class_ids": {
+      "passwords_and_verifiers": "postgresql-connection-credential",
+      "server_key": "postgresql-fixture-tls-server-key",
+      "issuer_key": "postgresql-fixture-tls-issuer-key",
+      "internal_root": "fixture-store-root-encryption-key"
+    }
+  },
+  "source_disposition": {
+    "Q01": "SUP-010 no exemption; encrypted-store proposal authored, qualified conformance pending",
+    "F01": "Per-request sender and separate descriptor/response custody, pending retest"
+  },
+  "consumer_profiles": {
+    "socket_consumers": [
+      "db.provision",
+      "db.migrate",
+      "db.runtime",
+      "db.readonly"
+    ],
+    "native_lease_consumers": [
+      "db.initdb",
+      "tls.server",
+      "tls.issuer"
+    ],
+    "socket_grants": 9,
+    "native_lease_grants": 3,
+    "native_broker_fd": false,
+    "native_blanket_fork_exec_ban": false,
+    "native_pinned_launch_profile_required": true,
+    "lease_authorization": "broker internal lease.publish plus sealed exact launch record; no fabricated socket sender",
+    "lease_launch_audit_before_publish": true,
+    "lease_launch_identity_failure": "remove lease and terminate native tree; fixture teardown",
+    "root_lease": false,
+    "runtime_status": "BLOCKED/NOT_RUN"
+  }
+}

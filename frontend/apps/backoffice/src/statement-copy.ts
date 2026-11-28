@@ -1,0 +1,19 @@
+/** English local component-gallery copy; no tenant language or backend contract. */
+export const statementCopy={
+ heading:'Statement display examples',intro:'Supplied local snapshots show publication and correction states. No statement is fetched, published or downloaded.',
+ scenario:'Statement example',open:'Open preview',closing:'Still closing',unavailable:'Unavailable statement',final:'Saved final statement',corrected:'Corrected final statement',zero:'Verified zero day',missingPage:'Unavailable next page',
+ openState:'Open',closingState:'Closing',finalState:'Final',unavailableState:'Unavailable',
+ openBody:'This window is still open. Any displayed data is provisional.',closingBody:'The day has ended; we are checking that all entries are included.',
+ unavailableBody:'Statement data is unavailable. Missing data is not a zero result.',provisional:'Provisional captured preview',noPreview:'A complete preview is unavailable. Counts and amounts are not known.',
+ date:'Statement day',zone:'Historical timezone',window:'Stored UTC window',basis:'Amount and time basis',basisText:'All amounts describe terminal withdrawals in this stored finality window, including their requested amounts. Their request-creation days may differ.',
+ revision:'Selected revision',published:'Published at',rows:'Whole statement rows',requested:'Requested amount',confirmed:'Confirmed amount',cancelled:'Cancelled amount',finalized:'Confirmed with provider finality',unfinalized:'Confirmed without provider finality',
+ table:'Saved statement rows',reference:'Reference',requestedColumn:'Requested',confirmedColumn:'Confirmed',status:'Outcome',provider:'Confirmation finality',confirmedState:'Confirmed',cancelledState:'Cancelled',providerFinalized:'Finalized',providerUnfinalized:'Not finalized',providerNotApplicable:'Not applicable',
+ noActivity:'No activity',zeroBody:'This is a verified empty Final statement with supplied zero counts and amounts.',
+ correctionTitle:'A corrected statement is available',correctionBody:'Revision {newer} is available. Your selected saved revision stays displayed until you choose another.',reason:'Correction reason',correctionReason:'Provider finality evidence changed for a previously confirmed withdrawal.',reasonUnavailable:'Correction details need a fresh authorized read.',
+ viewRevision:'View revision {revision}',supersedes:'Supersedes revision {revision}',pendingTitle:'Correction pending',pendingBody:'The existing Final revision remains available while a replacement is checked.',
+ page:'Page {page} of {pages}',previous:'Previous saved page',next:'Next saved page',pageUnavailable:'This saved page is unavailable',pageUnavailableBody:'The selected revision is still pinned. No page from another revision will replace the missing data.',
+ download:'Download selected revision',downloadGate:'Downloads require the report permission and a secure file bound to the selected revision.',refresh:'Refresh statement',refreshGate:'Refresh needs the authenticated report contract. These local snapshots send no read or financial command.',
+ staleTitle:'Last received information',staleBody:'The saved revision remains visible. Current publication information needs a fresh authorized read.',offlineTitle:'API connection unavailable',offlineBody:'Saved in-memory content remains visible. No command is queued or replayed.',
+ removedTitle:'Statement unavailable',removedBody:'This report is unavailable in the current access scope.',loading:'Preparing the supplied statement snapshot',
+ retained:'Retained saved revisions',selection:'Selected revision {revision}.',previewPage:'Preview page {page} of {pages}',previewTable:'Provisional preview rows',emptyValue:'Unavailable',supportCase:'Open support or operations case',supportGate:'A support or operations case link requires a supplied case reference and authorized destination.'
+} as const;

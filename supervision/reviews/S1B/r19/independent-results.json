@@ -1,0 +1,192 @@
+{
+  "scope": "Inert byte/state/audit controls only; no kernel/socket/crypto/store/material/DB actions",
+  "parser_negative_cases": 64,
+  "authorization_matrix_cases": 616,
+  "allowed_grants": 18,
+  "audit_completion_faults": [
+    {
+      "fault": "exchange_deadline",
+      "raised": "AUDIT_DELAY_OR_PHASE_SEALED",
+      "closed": true,
+      "next_sequence": 1,
+      "returned_value": false,
+      "failure_callbacks": [
+        "AUDIT_DELAY_OR_PHASE_SEALED"
+      ],
+      "audit_events": [
+        {
+          "run_id": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+          "consumer": "db.runtime",
+          "pid": 8001,
+          "uid": 1105,
+          "phase": "TEST",
+          "reference": "secret://ci/database-app-rw/bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb/password",
+          "sequence": 1,
+          "correlation_id": "B.control-1",
+          "class": "postgresql-connection-credential",
+          "observed_monotonic": 100.0,
+          "operation": "read",
+          "outcome": "METADATA_VALIDATED_NO_STORE_ACCESS"
+        },
+        {
+          "run_id": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+          "consumer": "db.runtime",
+          "pid": 8001,
+          "uid": 1105,
+          "phase": "TEST",
+          "reference": "secret://ci/database-app-rw/bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb/password",
+          "sequence": 1,
+          "correlation_id": "B.control-1",
+          "class": "postgresql-connection-credential",
+          "observed_monotonic": 100.0,
+          "operation": "read",
+          "outcome": "INERT_EXCHANGE_COMPLETED_NO_MATERIAL_ISSUANCE"
+        }
+      ],
+      "result": "Failed exchange retains an INERT_EXCHANGE_COMPLETED audit outcome"
+    },
+    {
+      "fault": "run_deadline",
+      "raised": "RUN_EXPIRED_OR_CLOCK_INVALID",
+      "closed": true,
+      "next_sequence": 1,
+      "returned_value": false,
+      "failure_callbacks": [
+        "RUN_EXPIRED_OR_CLOCK_INVALID"
+      ],
+      "audit_events": [
+        {
+          "run_id": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+          "consumer": "db.runtime",
+          "pid": 8001,
+          "uid": 1105,
+          "phase": "TEST",
+          "reference": "secret://ci/database-app-rw/bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb/password",
+          "sequence": 1,
+          "correlation_id": "B.control-1",
+          "class": "postgresql-connection-credential",
+          "observed_monotonic": 100.0,
+          "operation": "read",
+          "outcome": "METADATA_VALIDATED_NO_STORE_ACCESS"
+        },
+        {
+          "run_id": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+          "consumer": "db.runtime",
+          "pid": 8001,
+          "uid": 1105,
+          "phase": "TEST",
+          "reference": "secret://ci/database-app-rw/bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb/password",
+          "sequence": 1,
+          "correlation_id": "B.control-1",
+          "class": "postgresql-connection-credential",
+          "observed_monotonic": 100.0,
+          "operation": "read",
+          "outcome": "INERT_EXCHANGE_COMPLETED_NO_MATERIAL_ISSUANCE"
+        }
+      ],
+      "result": "Failed exchange retains an INERT_EXCHANGE_COMPLETED audit outcome"
+    },
+    {
+      "fault": "phase_sealed",
+      "raised": "AUDIT_DELAY_OR_PHASE_SEALED",
+      "closed": true,
+      "next_sequence": 1,
+      "returned_value": false,
+      "failure_callbacks": [
+        "AUDIT_DELAY_OR_PHASE_SEALED"
+      ],
+      "audit_events": [
+        {
+          "run_id": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+          "consumer": "db.runtime",
+          "pid": 8001,
+          "uid": 1105,
+          "phase": "TEST",
+          "reference": "secret://ci/database-app-rw/bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb/password",
+          "sequence": 1,
+          "correlation_id": "B.control-1",
+          "class": "postgresql-connection-credential",
+          "observed_monotonic": 100.0,
+          "operation": "read",
+          "outcome": "METADATA_VALIDATED_NO_STORE_ACCESS"
+        },
+        {
+          "run_id": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+          "consumer": "db.runtime",
+          "pid": 8001,
+          "uid": 1105,
+          "phase": "TEST",
+          "reference": "secret://ci/database-app-rw/bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb/password",
+          "sequence": 1,
+          "correlation_id": "B.control-1",
+          "class": "postgresql-connection-credential",
+          "observed_monotonic": 100.0,
+          "operation": "read",
+          "outcome": "INERT_EXCHANGE_COMPLETED_NO_MATERIAL_ISSUANCE"
+        }
+      ],
+      "result": "Failed exchange retains an INERT_EXCHANGE_COMPLETED audit outcome"
+    },
+    {
+      "fault": "append_then_raise",
+      "raised": "AUDIT_UNAVAILABLE",
+      "closed": true,
+      "next_sequence": 1,
+      "returned_value": false,
+      "failure_callbacks": [
+        "AUDIT_UNAVAILABLE"
+      ],
+      "audit_events": [
+        {
+          "run_id": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+          "consumer": "db.runtime",
+          "pid": 8001,
+          "uid": 1105,
+          "phase": "TEST",
+          "reference": "secret://ci/database-app-rw/bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb/password",
+          "sequence": 1,
+          "correlation_id": "B.control-1",
+          "class": "postgresql-connection-credential",
+          "observed_monotonic": 100.0,
+          "operation": "read",
+          "outcome": "METADATA_VALIDATED_NO_STORE_ACCESS"
+        },
+        {
+          "run_id": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+          "consumer": "db.runtime",
+          "pid": 8001,
+          "uid": 1105,
+          "phase": "TEST",
+          "reference": "secret://ci/database-app-rw/bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb/password",
+          "sequence": 1,
+          "correlation_id": "B.control-1",
+          "class": "postgresql-connection-credential",
+          "observed_monotonic": 100.0,
+          "operation": "read",
+          "outcome": "INERT_EXCHANGE_COMPLETED_NO_MATERIAL_ISSUANCE"
+        }
+      ],
+      "result": "Failed exchange retains an INERT_EXCHANGE_COMPLETED audit outcome"
+    }
+  ],
+  "nonrepresentable_clock_faults": [
+    {
+      "entry": "begin",
+      "invalid_clock": "integer10**400",
+      "exception": "OverflowError",
+      "closed_after_fault": false,
+      "failure_callback_count": 0,
+      "continued_after_clock_recovery": true,
+      "returned_inert_value_on_recovery": false
+    },
+    {
+      "entry": "finish",
+      "invalid_clock": "integer10**400",
+      "exception": "OverflowError",
+      "closed_after_fault": false,
+      "failure_callback_count": 0,
+      "continued_after_clock_recovery": true,
+      "returned_inert_value_on_recovery": true
+    }
+  ]
+}

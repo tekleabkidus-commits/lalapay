@@ -1,0 +1,1747 @@
+{
+  "created_at_utc": "2026-09-09T04:04:35.778644+00:00",
+  "records": [
+    {
+      "path": "delivery/ui/U00/EXECUTION.md",
+      "REQ009_prefix_preserved": true,
+      "append_bytes": 5880,
+      "sha256": "6148a3bed950199844e6876bd2581d8c2c8bc32600d50b330167fc562c40d159"
+    },
+    {
+      "path": "claude-codex-stage-kit-1.0.1/ui/U00/SESSION-HANDOFF.md",
+      "REQ009_prefix_preserved": true,
+      "append_bytes": 5880,
+      "sha256": "006d1cd0b91e15bfbc97c1005ad6c1e0109a3102f25b7aae81c80723cd605a30"
+    },
+    {
+      "path": "delivery/ui/U00/U0.01/EXECUTION.md",
+      "REQ009_prefix_preserved": true,
+      "append_bytes": 5898,
+      "sha256": "c0d3e841bd810cb5e569d7be74fb5a4e8f6ff59c683d781cf43f3d5cfbe61d97"
+    },
+    {
+      "path": "claude-codex-stage-kit-1.0.1/ui/U00/U0.01/SESSION-HANDOFF.md",
+      "REQ009_prefix_preserved": true,
+      "append_bytes": 5898,
+      "sha256": "b888988c55ea492389ebf5391e4d45c4a4f103e6acc68aad27ed8e8dd089fa22"
+    },
+    {
+      "path": "delivery/ui/U00/U0.02/EXECUTION.md",
+      "REQ009_prefix_preserved": true,
+      "append_bytes": 5923,
+      "sha256": "e9d656dfcddee9a08252f2cff57da33a5053616c50dcf7beb40443341bbd5b09"
+    },
+    {
+      "path": "claude-codex-stage-kit-1.0.1/ui/U00/U0.02/SESSION-HANDOFF.md",
+      "REQ009_prefix_preserved": true,
+      "append_bytes": 5923,
+      "sha256": "632c084e384b97baf7acbf8a72e8451eebaf1a548fc6419bff8218334400849b"
+    },
+    {
+      "path": "delivery/ui/U00/U0.03/EXECUTION.md",
+      "REQ009_prefix_preserved": true,
+      "append_bytes": 5964,
+      "sha256": "188bbafccfabc2b5780af120a14d0e34f0a121d1c296906d9b6cda57b00fc972"
+    },
+    {
+      "path": "claude-codex-stage-kit-1.0.1/ui/U00/U0.03/SESSION-HANDOFF.md",
+      "REQ009_prefix_preserved": true,
+      "append_bytes": 5964,
+      "sha256": "2b9541d9ec57d9abacb12eed3ba1550dafbf3ee754b9ddb79ef6cbb80d5d874b"
+    },
+    {
+      "path": "delivery/ui/U00/U0.04/EXECUTION.md",
+      "REQ009_prefix_preserved": true,
+      "append_bytes": 5942,
+      "sha256": "aa1a53d3e8921d79d801658bf3b7eb0e3046cbc3fe9b730f9ae92e4b7ef56db9"
+    },
+    {
+      "path": "claude-codex-stage-kit-1.0.1/ui/U00/U0.04/SESSION-HANDOFF.md",
+      "REQ009_prefix_preserved": true,
+      "append_bytes": 5942,
+      "sha256": "cf954506db388d61bcbfad1c4efcc70c2427586178c383766fcc6076c5e523b1"
+    }
+  ],
+  "paired_appends": 5,
+  "source_aspect_checks": [
+    {
+      "unit": "SRC070-U0020",
+      "doc": "frontend/01",
+      "lines": [
+        52,
+        52
+      ],
+      "bounded_aspect": "103 existing presentation keys across backoffice, SaaS administration and checkout, with explicit caller pack props and unchanged default English.",
+      "gap": "Agent legacy copy, API-client/helper copy and real tenant pack delivery/approval remain open.",
+      "source_text_interpretation": "CONSISTENT_BOUNDED_ASPECT_ONLY"
+    },
+    {
+      "unit": "SRC079-U0019",
+      "doc": "frontend/10",
+      "lines": [
+        44,
+        44
+      ],
+      "bounded_aspect": "Actual three application components exercise identical controls at390/800/1280 under doubled caller copy.",
+      "gap": "Other application capability inventories, orientation/device and live checkout embed constraints remain open.",
+      "source_text_interpretation": "CONSISTENT_BOUNDED_ASPECT_ONLY"
+    },
+    {
+      "unit": "SRC079-U0021",
+      "doc": "frontend/10",
+      "lines": [
+        48,
+        48
+      ],
+      "bounded_aspect": "Double-length caller app/shared-component strings exercised without changing decimal-string metric values.",
+      "gap": "Actual approved translations, tenant locale/timezone configuration and all remaining copy remain open.",
+      "source_text_interpretation": "CONSISTENT_BOUNDED_ASPECT_ONLY"
+    }
+  ],
+  "frontend_input_count": 86,
+  "frontend_delta_count": 12,
+  "dependencies_and_collection_unchanged": true,
+  "producer_runs": [
+    {
+      "run": "prototype-20260909T035159Z",
+      "inputs": 87,
+      "command_exits": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "browser_stats": {
+        "startTime": "2026-09-09T03:52:21.795Z",
+        "duration": 23095.578,
+        "expected": 10,
+        "skipped": 0,
+        "unexpected": 0,
+        "flaky": 0
+      }
+    },
+    {
+      "run": "20260909T035349Z",
+      "inputs": 86,
+      "command_exits": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "browser_stats": {
+        "startTime": "2026-09-09T03:54:06.861Z",
+        "duration": 138926.69900000002,
+        "expected": 70,
+        "skipped": 0,
+        "unexpected": 0,
+        "flaky": 0
+      }
+    }
+  ],
+  "integration_prototype_inputs_verified": [
+    "apps/backoffice/src/App.tsx",
+    "apps/backoffice/src/app-copy.ts",
+    "apps/backoffice/src/main.tsx",
+    "apps/saas-admin/src/App.tsx",
+    "apps/saas-admin/src/app-copy.ts",
+    "apps/saas-admin/src/main.tsx",
+    "apps/iframe-checkout/src/App.tsx",
+    "apps/iframe-checkout/src/app-copy.ts",
+    "apps/iframe-checkout/src/main.tsx",
+    "tests/harness/dialog/AppCopyHarness.tsx",
+    "tests/harness/dialog/main.tsx"
+  ],
+  "canonical_test_additions": "Open expanded-dialog axe/overflow/screenshots and revised final case title; exact diff preserved",
+  "extraction": {
+    "checks": [
+      {
+        "app": "backoffice",
+        "keys": 46,
+        "extractions": 46,
+        "all_source_kinds_lines_texts_verified": true,
+        "catalog_values_unchanged": true,
+        "all_translation_keys_valid_and_used": true
+      },
+      {
+        "app": "saas-admin",
+        "keys": 34,
+        "extractions": 35,
+        "all_source_kinds_lines_texts_verified": true,
+        "catalog_values_unchanged": true,
+        "all_translation_keys_valid_and_used": true
+      },
+      {
+        "app": "iframe-checkout",
+        "keys": 23,
+        "extractions": 24,
+        "all_source_kinds_lines_texts_verified": true,
+        "catalog_values_unchanged": true,
+        "all_translation_keys_valid_and_used": true
+      }
+    ],
+    "keys": 103,
+    "extractions": 105,
+    "producer_generator_executed": false
+  },
+  "independent_default_browser": {
+    "startTime": "2026-09-09T03:59:45.506Z",
+    "duration": 134153.337,
+    "expected": 70,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  },
+  "independent_probes": {
+    "stats": {
+      "startTime": "2026-09-09T04:02:13.001Z",
+      "duration": 12712.128,
+      "expected": 7,
+      "skipped": 0,
+      "unexpected": 0,
+      "flaky": 0
+    },
+    "tests": [
+      {
+        "test": "backoffice default built text, controls and local states equal frozen009",
+        "status": "passed",
+        "observations": [
+          {
+            "name": "old-new-state-snapshots",
+            "data": [
+              [
+                {
+                  "text": "Skip to content\nL\nLalaPay\n\nTENANT BACKOFFICE\n\nReview workbench\nHistory pattern\n\nU0 \u00b7 Contract fixtures\n\nTenant backoffice\nU0 \u00b7 Contract fixtures\n\nFOUNDATION REVIEW / TENANT STAFF\n\nConsequences before confirmation\n\nA focused review pattern for sensitive staff actions, with explicit context and safe cancellation.\n\nContract review\nLocal component review\nNo staff session, permission or approved loss policy is active. These components do not execute an action.\n\nSEVERE CONFIRMATION PATTERN\n\nDebt write-off review\n\nThe confirmation must explain the effect on the obligation and distinguish it from recovery or a float credit.\n\nAccess and float do not change\nWriting off debt does not record recovered money and does not automatically unblock the agent.\nReview severe confirmation\n\nAuthority and approval\nPermission and current MFA\n\nServer authorization required for the exact command.\n\nDistinct maker and checker\n\nApprovals must bind the sealed payload.\n\nApproved policy\n\nRequired before the mechanism can be enabled.\n\nNot enabled\nHistory and density\nUse compact rows\nObligation display states \u00b7 fixture\nDISPOSITION\tMEANING\tFLOAT EFFECT\n\nWritten off\tPolicy-approved loss resolution\tNo float change\n\nRecovered\tSeparately verified external receipt\tNo float credit\nTyped confirmation examples\n\nBlock, reversal and emergency controls require stronger confirmation. These local examples exercise that interaction without an authenticated action or policy.\n\nBlock example\nReversal example\nEmergency example",
+                  "controls": [
+                    {
+                      "tag": "A",
+                      "text": "Skip to content",
+                      "ariaLabel": null,
+                      "href": "#main",
+                      "value": null,
+                      "options": null
+                    },
+                    {
+                      "tag": "A",
+                      "text": "LLalaPay",
+                      "ariaLabel": "LalaPay home",
+                      "href": "/",
+                      "value": null,
+                      "options": null
+                    },
+                    {
+                      "tag": "A",
+                      "text": "Review workbench",
+                      "ariaLabel": null,
+                      "href": "#review",
+                      "value": null,
+                      "options": null
+                    },
+                    {
+                      "tag": "A",
+                      "text": "History pattern",
+                      "ariaLabel": null,
+                      "href": "#history",
+                      "value": null,
+                      "options": null
+                    },
+                    {
+                      "tag": "BUTTON",
+                      "text": "Review severe confirmation",
+                      "ariaLabel": null,
+                      "href": null,
+                      "disabled": false,
+                      "value": null,
+                      "options": null
+                    },
+                    {
+                      "tag": "BUTTON",
+                      "text": "Use compact rows",
+                      "ariaLabel": null,
+                      "href": null,
+                      "disabled": false,
+                      "value": null,
+                      "options": null
+                    },
+                    {
+                      "tag": "INPUT",
+                      "text": "",
+                      "ariaLabel": null,
+                      "href": null,
+                      "disabled": false,
+                      "value": "on",
+                      "options": null
+                    },
+                    {
+                      "tag": "BUTTON",
+                      "text": "Cancel",
+                      "ariaLabel": null,
+                      "href": null,
+                      "disabled": false,
+                      "value": null,
+                      "options": null
+                    },
+                    {
+                      "tag": "BUTTON",
+                      "text": "Review affirmation",
+                      "ariaLabel": null,
+                      "href": null,
+                      "disabled": true,
+                      "value": null,
+                      "options": null
+                    },
+                    {
+                      "tag": "BUTTON",
+                      "text": "Block example",
+                      "ariaLabel": null,
+                      "href": null,
+                      "disabled": false,
+                      "value": null,
+                      "options": null
+                    },
+                    {
+                      "tag": "BUTTON",
+                      "text": "Reversal example",
+                      "ariaLabel": null,
+                      "href": null,
+                      "disabled": false,
+                      "value": null,
+                      "options": null
+                    },
+                    {
+                      "tag": "BUTTON",
+                      "text": "Emergency example",
+                      "ariaLabel": null,
+                      "href": null,
+                      "disabled": false,
+                      "value": null,
+                      "options": null
+                    }
+                  ]
+                },
+                {
+                  "text": "Skip to content\nL\nLalaPay\n\nTENANT BACKOFFICE\n\nReview workbench\nHistory pattern\n\nU0 \u00b7 Contract fixtures\n\nTenant backoffice\nU0 \u00b7 Contract fixtures\n\nFOUNDATION REVIEW / TENANT STAFF\n\nConsequences before confirmation\n\nA focused review pattern for sensitive staff actions, with explicit context and safe cancellation.\n\nContract review\nLocal component review\nNo staff session, permission or approved loss policy is active. These components do not execute an action.\n\nSEVERE CONFIRMATION PATTERN\n\nDebt write-off review\n\nThe confirmation must explain the effect on the obligation and distinguish it from recovery or a float credit.\n\nAccess and float do not change\nWriting off debt does not record recovered money and does not automatically unblock the agent.\nReview severe confirmation\n\nAuthority and approval\nPermission and current MFA\n\nServer authorization required for the exact command.\n\nDistinct maker and checker\n\nApprovals must bind the sealed payload.\n\nApproved policy\n\nRequired before the mechanism can be enabled.\n\nNot enabled\nHistory and density\nUse comfortable rows\nObligation display states \u00b7 fixture\nDISPOSITION\tMEANING\tFLOAT EFFECT\n\nWritten off\tPolicy-approved loss resolution\tNo float change\n\nRecovered\tSeparately verified external receipt\tNo float credit\nTyped confirmation examples\n\nBlock, reversal and emergency controls require stronger confirmation. These local examples exercise that interaction without an authenticated action or policy.\n\nBlock example\nReversal example\nEmergency example",
+                  "controls": [
+                    {
+                      "tag": "A",
+                      "text": "Skip to content",
+                      "ariaLabel": null,
+                      "href": "#main",
+                      "value": null,
+                      "options": null
+                    },
+                    {
+                      "tag": "A",
+                      "text": "LLalaPay",
+                      "ariaLabel": "LalaPay home",
+                      "href": "/",
+                      "value": null,
+                      "options": null
+                    },
+                    {
+                      "tag": "A",
+                      "text": "Review workbench",
+                      "ariaLabel": null,
+                      "href": "#review",
+                      "value": null,
+                      "options": null
+                    },
+                    {
+                      "tag": "A",
+                      "text": "History pattern",
+                      "ariaLabel": null,
+                      "href": "#history",
+                      "value": null,
+                      "options": null
+                    },
+                    {
+                      "tag": "BUTTON",
+                      "text": "Review severe confirmation",
+                      "ariaLabel": null,
+                      "href": null,
+                      "disabled": false,
+                      "value": null,
+                      "options": null
+                    },
+                    {
+                      "tag": "BUTTON",
+                      "text": "Use comfortable rows",
+                      "ariaLabel": null,
+                      "href": null,
+                      "disabled": false,
+                      "value": null,
+                      "options": null
+                    },
+                    {
+                      "tag": "INPUT",
+                      "text": "",
+                      "ariaLabel": null,
+                      "href": null,
+                      "disabled": false,
+                      "value": "on",
+                      "options": null
+                    },
+                    {
+                      "tag": "BUTTON",
+                      "text": "Cancel",
+                      "ariaLabel": null,
+                      "href": null,
+                      "disabled": false,
+                      "value": null,
+                      "options": null
+                    },
+                    {
+                      "tag": "BUTTON",
+                      "text": "Review affirmation",
+                      "ariaLabel": null,
+                      "href": null,
+                      "disabled": true,
+                      "value": null,
+                      "options": null
+                    },
+                    {
+                      "tag": "BUTTON",
+                      "text": "Block example",
+                      "ariaLabel": null,
+                      "href": null,
+                      "disabled": false,
+                      "value": null,
+                      "options": null
+                    },
+                    {
+                      "tag": "BUTTON",
+                      "text": "Reversal example",
+                      "ariaLabel": null,
+                      "href": null,
+                      "disabled": false,
+                      "value": null,
+                      "options": null
+                    },
+                    {
+                      "tag": "BUTTON",
+                      "text": "Emergency example",
+                      "ariaLabel": null,
+                      "href": null,
+                      "disabled": false,
+                      "value": null,
+                      "options": null
+                    }
+                  ]
+                },
+                {
+                  "text": "Skip to content\nL\nLalaPay\n\nTENANT BACKOFFICE\n\nReview workbench\nHistory pattern\n\nU0 \u00b7 Contract fixtures\n\nTenant backoffice\nU0 \u00b7 Contract fixtures\n\nFOUNDATION REVIEW / TENANT STAFF\n\nConsequences before confirmation\n\nA focused review pattern for sensitive staff actions, with explicit context and safe cancellation.\n\nContract review\nLocal component review\nNo staff session, permission or approved loss policy is active. These components do not execute an action.\n\nSEVERE CONFIRMATION PATTERN\n\nDebt write-off review\n\nThe confirmation must explain the effect on the obligation and distinguish it from recovery or a float credit.\n\nAccess and float do not change\nWriting off debt does not record recovered money and does not automatically unblock the agent.\nReview severe confirmation\n\nAuthority and approval\nPermission and current MFA\n\nServer authorization required for the exact command.\n\nDistinct maker and checker\n\nApprovals must bind the sealed payload.\n\nApproved policy\n\nRequired before the mechanism can be enabled.\n\nNot enabled\nHistory and density\nUse comfortable rows\nObligation display states \u00b7 fixture\nDISPOSITION\tMEANING\tFLOAT EFFECT\n\nWritten off\tPolicy-approved loss resolution\tNo float change\n\nRecovered\tSeparately verified external receipt\tNo float credit\nReview full debt write-off\n\nThis resolves the selected obligation as written off. It does not recover money, change float or unblock the agent.\n\nSelected obligation \u00b7 Contract-only example\n\nThis resolves the selected obligation as written off. It does not recover money, change float or unblock the agent.\n\nI understand that access and float do not change\n\nA live request requires approved policy, current MFA, distinct approval and an immutable audit record.\n\nEscape cancels. Use Space to activate a focused button; Enter will not confirm.\n\nCancel\nReview affirmation\nTyped confirmation examples\n\nBlock, reversal and emergency controls require stronger confirmation. These local examples exercise that interaction without an authenticated action or policy.\n\nBlock example\nReversal example\nEmergency example",
+                  "controls": [
+                    {
+                      "tag": "A",
+                      "text": "Skip to content",
+                      "ariaLabel": null,
+                      "href": "#main",
+                      "value": null,
+                      "options": null
+                    },
+                    {
+                      "tag": "A",
+                      "text": "LLalaPay",
+                      "ariaLabel": "LalaPay home",
+                      "href": "/",
+                      "value": null,
+                      "options": null
+                    },
+                    {
+                      "tag": "A",
+                      "text": "Review workbench",
+                      "ariaLabel": null,
+                      "href": "#review",
+                      "value": null,
+                      "options": null
+                    },
+                    {
+                      "tag": "A",
+                      "text": "History pattern",
+                      "ariaLabel": null,
+                      "href": "#history",
+                      "value": null,
+                      "options": null
+                    },
+                    {
+                      "tag": "BUTTON",
+                      "text": "Review severe confirmation",
+                      "ariaLabel": null,
+                      "href": null,
+                      "disabled": false,
+                      "value": null,
+                      "options": null
+                    },
+                    {
+                      "tag": "BUTTON",
+                      "text": "Use comfortable rows",
+                      "ariaLabel": null,
+                      "href": null,
+                      "disabled": false,
+                      "value": null,
+                      "options": null
+                    },
+                    {
+                      "tag": "INPUT",
+                      "text": "",
+                      "ariaLabel": null,
+                      "href": null,
+                      "disabled": false,
+                      "value": "on",
+                      "options": null
+                    },
+                    {
+                      "tag": "BUTTON",
+                      "text": "Cancel",
+                      "ariaLabel": null,
+                      "href": null,
+                      "disabled": false,
+                      "value": null,
+                      "options": null
+                    },
+                    {
+                      "tag": "BUTTON",
+                      "text": "Review affirmation",
+                      "ariaLabel": null,
+                      "href": null,
+                      "disabled": true,
+                      "value": null,
+                      "options": null
+                    },
+                    {
+                      "tag": "BUTTON",
+                      "text": "Block example",
+                      "ariaLabel": null,
+                      "href": null,
+                      "disabled": false,
+                      "value": null,
+                      "options": null
+                    },
+                    {
+                      "tag": "BUTTON",
+                      "text": "Reversal example",
+                      "ariaLabel": null,
+                      "href": null,
+                      "disabled": false,
+                      "value": null,
+                      "options": null
+                    },
+                    {
+                      "tag": "BUTTON",
+                      "text": "Emergency example",
+                      "ariaLabel": null,
+                      "href": null,
+                      "disabled": false,
+                      "value": null,
+                      "options": null
+                    }
+                  ]
+                },
+                {
+                  "text": "Skip to content\nL\nLalaPay\n\nTENANT BACKOFFICE\n\nReview workbench\nHistory pattern\n\nU0 \u00b7 Contract fixtures\n\nTenant backoffice\nU0 \u00b7 Contract fixtures\n\nFOUNDATION REVIEW / TENANT STAFF\n\nConsequences before confirmation\n\nA focused review pattern for sensitive staff actions, with explicit context and safe cancellation.\n\nContract review\nLocal component review\nNo staff session, permission or approved loss policy is active. These components do not execute an action.\n\nSEVERE CONFIRMATION PATTERN\n\nDebt write-off review\n\nThe confirmation must explain the effect on the obligation and distinguish it from recovery or a float credit.\n\nAccess and float do not change\nWriting off debt does not record recovered money and does not automatically unblock the agent.\nReview severe confirmation\n\nConfirmation interaction reviewed. No approval or write-off was created.\n\nAuthority and approval\nPermission and current MFA\n\nServer authorization required for the exact command.\n\nDistinct maker and checker\n\nApprovals must bind the sealed payload.\n\nApproved policy\n\nRequired before the mechanism can be enabled.\n\nNot enabled\nHistory and density\nUse comfortable rows\nObligation display states \u00b7 fixture\nDISPOSITION\tMEANING\tFLOAT EFFECT\n\nWritten off\tPolicy-approved loss resolution\tNo float change\n\nRecovered\tSeparately verified external receipt\tNo float credit\nTyped confirmation examples\n\nBlock, reversal and emergency controls require stronger confirmation. These local examples exercise that interaction without an authenticated action or policy.\n\nBlock example\nReversal example\nEmergency example",
+                  "controls": [
+                    {
+                      "tag": "A",
+                      "text": "Skip to content",
+                      "ariaLabel": null,
+                      "href": "#main",
+                      "value": null,
+                      "options": null
+                    },
+                    {
+                      "tag": "A",
+                      "text": "LLalaPay",
+                      "ariaLabel": "LalaPay home",
+                      "href": "/",
+                      "value": null,
+                      "options": null
+                    },
+                    {
+                      "tag": "A",
+                      "text": "Review workbench",
+                      "ariaLabel": null,
+                      "href": "#review",
+                      "value": null,
+                      "options": null
+                    },
+                    {
+                      "tag": "A",
+                      "text": "History pattern",
+                      "ariaLabel": null,
+                      "href": "#history",
+                      "value": null,
+                      "options": null
+                    },
+                    {
+                      "tag": "BUTTON",
+                      "text": "Review severe confirmation",
+                      "ariaLabel": null,
+                      "href": null,
+                      "disabled": false,
+                      "value": null,
+                      "options": null
+                    },
+                    {
+                      "tag": "BUTTON",
+                      "text": "Use comfortable rows",
+                      "ariaLabel": null,
+                      "href": null,
+                      "disabled": false,
+                      "value": null,
+                      "options": null
+                    },
+                    {
+                      "tag": "INPUT",
+                      "text": "",
+                      "ariaLabel": null,
+                      "href": null,
+                      "disabled": false,
+                      "value": "on",
+                      "options": null
+                    },
+                    {
+                      "tag": "BUTTON",
+                      "text": "Cancel",
+                      "ariaLabel": null,
+                      "href": null,
+                      "disabled": false,
+                      "value": null,
+                      "options": null
+                    },
+                    {
+                      "tag": "BUTTON",
+                      "text": "Review affirmation",
+                      "ariaLabel": null,
+                      "href": null,
+                      "disabled": true,
+                      "value": null,
+                      "options": null
+                    },
+                    {
+                      "tag": "BUTTON",
+                      "text": "Block example",
+                      "ariaLabel": null,
+                      "href": null,
+                      "disabled": false,
+                      "value": null,
+                      "options": null
+                    },
+                    {
+                      "tag": "BUTTON",
+                      "text": "Reversal example",
+                      "ariaLabel": null,
+                      "href": null,
+                      "disabled": false,
+                      "value": null,
+                      "options": null
+                    },
+                    {
+                      "tag": "BUTTON",
+                      "text": "Emergency example",
+                      "ariaLabel": null,
+                      "href": null,
+                      "disabled": false,
+                      "value": null,
+                      "options": null
+                    }
+                  ]
+                }
+              ],
+              [
+                {
+                  "text": "Skip to content\nL\nLalaPay\n\nTENANT BACKOFFICE\n\nReview workbench\nHistory pattern\n\nU0 \u00b7 Contract fixtures\n\nTenant backoffice\nU0 \u00b7 Contract fixtures\n\nFOUNDATION REVIEW / TENANT STAFF\n\nConsequences before confirmation\n\nA focused review pattern for sensitive staff actions, with explicit context and safe cancellation.\n\nContract review\nLocal component review\nNo staff session, permission or approved loss policy is active. These components do not execute an action.\n\nSEVERE CONFIRMATION PATTERN\n\nDebt write-off review\n\nThe confirmation must explain the effect on the obligation and distinguish it from recovery or a float credit.\n\nAccess and float do not change\nWriting off debt does not record recovered money and does not automatically unblock the agent.\nReview severe confirmation\n\nAuthority and approval\nPermission and current MFA\n\nServer authorization required for the exact command.\n\nDistinct maker and checker\n\nApprovals must bind the sealed payload.\n\nApproved policy\n\nRequired before the mechanism can be enabled.\n\nNot enabled\nHistory and density\nUse compact rows\nObligation display states \u00b7 fixture\nDISPOSITION\tMEANING\tFLOAT EFFECT\n\nWritten off\tPolicy-approved loss resolution\tNo float change\n\nRecovered\tSeparately verified external receipt\tNo float credit\nTyped confirmation examples\n\nBlock, reversal and emergency controls require stronger confirmation. These local examples exercise that interaction without an authenticated action or policy.\n\nBlock example\nReversal example\nEmergency example",
+                  "controls": [
+                    {
+                      "tag": "A",
+                      "text": "Skip to content",
+                      "ariaLabel": null,
+                      "href": "#main",
+                      "value": null,
+                      "options": null
+                    },
+                    {
+                      "tag": "A",
+                      "text": "LLalaPay",
+                      "ariaLabel": "LalaPay home",
+                      "href": "/",
+                      "value": null,
+                      "options": null
+                    },
+                    {
+                      "tag": "A",
+                      "text": "Review workbench",
+                      "ariaLabel": null,
+                      "href": "#review",
+                      "value": null,
+                      "options": null
+                    },
+                    {
+                      "tag": "A",
+                      "text": "History pattern",
+                      "ariaLabel": null,
+                      "href": "#history",
+                      "value": null,
+                      "options": null
+                    },
+                    {
+                      "tag": "BUTTON",
+                      "text": "Review severe confirmation",
+                      "ariaLabel": null,
+                      "href": null,
+                      "disabled": false,
+                      "value": null,
+                      "options": null
+                    },
+                    {
+                      "tag": "BUTTON",
+                      "text": "Use compact rows",
+                      "ariaLabel": null,
+                      "href": null,
+                      "disabled": false,
+                      "value": null,
+                      "options": null
+                    },
+                    {
+                      "tag": "INPUT",
+                      "text": "",
+                      "ariaLabel": null,
+                      "href": null,
+                      "disabled": false,
+                      "value": "on",
+                      "options": null
+                    },
+                    {
+                      "tag": "BUTTON",
+                      "text": "Cancel",
+                      "ariaLabel": null,
+                      "href": null,
+                      "disabled": false,
+                      "value": null,
+                      "options": null
+                    },
+                    {
+                      "tag": "BUTTON",
+                      "text": "Review affirmation",
+                      "ariaLabel": null,
+                      "href": null,
+                      "disabled": true,
+                      "value": null,
+                      "options": null
+                    },
+                    {
+                      "tag": "BUTTON",
+                      "text": "Block example",
+                      "ariaLabel": null,
+                      "href": null,
+                      "disabled": false,
+                      "value": null,
+                      "options": null
+                    },
+                    {
+                      "tag": "BUTTON",
+                      "text": "Reversal example",
+                      "ariaLabel": null,
+                      "href": null,
+                      "disabled": false,
+                      "value": null,
+                      "options": null
+                    },
+                    {
+                      "tag": "BUTTON",
+                      "text": "Emergency example",
+                      "ariaLabel": null,
+                      "href": null,
+                      "disabled": false,
+                      "value": null,
+                      "options": null
+                    }
+                  ]
+                },
+                {
+                  "text": "Skip to content\nL\nLalaPay\n\nTENANT BACKOFFICE\n\nReview workbench\nHistory pattern\n\nU0 \u00b7 Contract fixtures\n\nTenant backoffice\nU0 \u00b7 Contract fixtures\n\nFOUNDATION REVIEW / TENANT STAFF\n\nConsequences before confirmation\n\nA focused review pattern for sensitive staff actions, with explicit context and safe cancellation.\n\nContract review\nLocal component review\nNo staff session, permission or approved loss policy is active. These components do not execute an action.\n\nSEVERE CONFIRMATION PATTERN\n\nDebt write-off review\n\nThe confirmation must explain the effect on the obligation and distinguish it from recovery or a float credit.\n\nAccess and float do not change\nWriting off debt does not record recovered money and does not automatically unblock the agent.\nReview severe confirmation\n\nAuthority and approval\nPermission and current MFA\n\nServer authorization required for the exact command.\n\nDistinct maker and checker\n\nApprovals must bind the sealed payload.\n\nApproved policy\n\nRequired before the mechanism can be enabled.\n\nNot enabled\nHistory and density\nUse comfortable rows\nObligation display states \u00b7 fixture\nDISPOSITION\tMEANING\tFLOAT EFFECT\n\nWritten off\tPolicy-approved loss resolution\tNo float change\n\nRecovered\tSeparately verified external receipt\tNo float credit\nTyped confirmation examples\n\nBlock, reversal and emergency controls require stronger confirmation. These local examples exercise that interaction without an authenticated action or policy.\n\nBlock example\nReversal example\nEmergency example",
+                  "controls": [
+                    {
+                      "tag": "A",
+                      "text": "Skip to content",
+                      "ariaLabel": null,
+                      "href": "#main",
+                      "value": null,
+                      "options": null
+                    },
+                    {
+                      "tag": "A",
+                      "text": "LLalaPay",
+                      "ariaLabel": "LalaPay home",
+                      "href": "/",
+                      "value": null,
+                      "options": null
+                    },
+                    {
+                      "tag": "A",
+                      "text": "Review workbench",
+                      "ariaLabel": null,
+                      "href": "#review",
+                      "value": null,
+                      "options": null
+                    },
+                    {
+                      "tag": "A",
+                      "text": "History pattern",
+                      "ariaLabel": null,
+                      "href": "#history",
+                      "value": null,
+                      "options": null
+                    },
+                    {
+                      "tag": "BUTTON",
+                      "text": "Review severe confirmation",
+                      "ariaLabel": null,
+                      "href": null,
+                      "disabled": false,
+                      "value": null,
+                      "options": null
+                    },
+                    {
+                      "tag": "BUTTON",
+                      "text": "Use comfortable rows",
+                      "ariaLabel": null,
+                      "href": null,
+                      "disabled": false,
+                      "value": null,
+                      "options": null
+                    },
+                    {
+                      "tag": "INPUT",
+                      "text": "",
+                      "ariaLabel": null,
+                      "href": null,
+                      "disabled": false,
+                      "value": "on",
+                      "options": null
+                    },
+                    {
+                      "tag": "BUTTON",
+                      "text": "Cancel",
+                      "ariaLabel": null,
+                      "href": null,
+                      "disabled": false,
+                      "value": null,
+                      "options": null
+                    },
+                    {
+                      "tag": "BUTTON",
+                      "text": "Review affirmation",
+                      "ariaLabel": null,
+                      "href": null,
+                      "disabled": true,
+                      "value": null,
+                      "options": null
+                    },
+                    {
+                      "tag": "BUTTON",
+                      "text": "Block example",
+                      "ariaLabel": null,
+                      "href": null,
+                      "disabled": false,
+                      "value": null,
+                      "options": null
+                    },
+                    {
+                      "tag": "BUTTON",
+                      "text": "Reversal example",
+                      "ariaLabel": null,
+                      "href": null,
+                      "disabled": false,
+                      "value": null,
+                      "options": null
+                    },
+                    {
+                      "tag": "BUTTON",
+                      "text": "Emergency example",
+                      "ariaLabel": null,
+                      "href": null,
+                      "disabled": false,
+                      "value": null,
+                      "options": null
+                    }
+                  ]
+                },
+                {
+                  "text": "Skip to content\nL\nLalaPay\n\nTENANT BACKOFFICE\n\nReview workbench\nHistory pattern\n\nU0 \u00b7 Contract fixtures\n\nTenant backoffice\nU0 \u00b7 Contract fixtures\n\nFOUNDATION REVIEW / TENANT STAFF\n\nConsequences before confirmation\n\nA focused review pattern for sensitive staff actions, with explicit context and safe cancellation.\n\nContract review\nLocal component review\nNo staff session, permission or approved loss policy is active. These components do not execute an action.\n\nSEVERE CONFIRMATION PATTERN\n\nDebt write-off review\n\nThe confirmation must explain the effect on the obligation and distinguish it from recovery or a float credit.\n\nAccess and float do not change\nWriting off debt does not record recovered money and does not automatically unblock the agent.\nReview severe confirmation\n\nAuthority and approval\nPermission and current MFA\n\nServer authorization required for the exact command.\n\nDistinct maker and checker\n\nApprovals must bind the sealed payload.\n\nApproved policy\n\nRequired before the mechanism can be enabled.\n\nNot enabled\nHistory and density\nUse comfortable rows\nObligation display states \u00b7 fixture\nDISPOSITION\tMEANING\tFLOAT EFFECT\n\nWritten off\tPolicy-approved loss resolution\tNo float change\n\nRecovered\tSeparately verified external receipt\tNo float credit\nReview full debt write-off\n\nThis resolves the selected obligation as written off. It does not recover money, change float or unblock the agent.\n\nSelected obligation \u00b7 Contract-only example\n\nThis resolves the selected obligation as written off. It does not recover money, change float or unblock the agent.\n\nI understand that access and float do not change\n\nA live request requires approved policy, current MFA, distinct approval and an immutable audit record.\n\nEscape cancels. Use Space to activate a focused button; Enter will not confirm.\n\nCancel\nReview affirmation\nTyped confirmation examples\n\nBlock, reversal and emergency controls require stronger confirmation. These local examples exercise that interaction without an authenticated action or policy.\n\nBlock example\nReversal example\nEmergency example",
+                  "controls": [
+                    {
+                      "tag": "A",
+                      "text": "Skip to content",
+                      "ariaLabel": null,
+                      "href": "#main",
+                      "value": null,
+                      "options": null
+                    },
+                    {
+                      "tag": "A",
+                      "text": "LLalaPay",
+                      "ariaLabel": "LalaPay home",
+                      "href": "/",
+                      "value": null,
+                      "options": null
+                    },
+                    {
+                      "tag": "A",
+                      "text": "Review workbench",
+                      "ariaLabel": null,
+                      "href": "#review",
+                      "value": null,
+                      "options": null
+                    },
+                    {
+                      "tag": "A",
+                      "text": "History pattern",
+                      "ariaLabel": null,
+                      "href": "#history",
+                      "value": null,
+                      "options": null
+                    },
+                    {
+                      "tag": "BUTTON",
+                      "text": "Review severe confirmation",
+                      "ariaLabel": null,
+                      "href": null,
+                      "disabled": false,
+                      "value": null,
+                      "options": null
+                    },
+                    {
+                      "tag": "BUTTON",
+                      "text": "Use comfortable rows",
+                      "ariaLabel": null,
+                      "href": null,
+                      "disabled": false,
+                      "value": null,
+                      "options": null
+                    },
+                    {
+                      "tag": "INPUT",
+                      "text": "",
+                      "ariaLabel": null,
+                      "href": null,
+                      "disabled": false,
+                      "value": "on",
+                      "options": null
+                    },
+                    {
+                      "tag": "BUTTON",
+                      "text": "Cancel",
+                      "ariaLabel": null,
+                      "href": null,
+                      "disabled": false,
+                      "value": null,
+                      "options": null
+                    },
+                    {
+                      "tag": "BUTTON",
+                      "text": "Review affirmation",
+                      "ariaLabel": null,
+                      "href": null,
+                      "disabled": true,
+                      "value": null,
+                      "options": null
+                    },
+                    {
+                      "tag": "BUTTON",
+                      "text": "Block example",
+                      "ariaLabel": null,
+                      "href": null,
+                      "disabled": false,
+                      "value": null,
+                      "options": null
+                    },
+                    {
+                      "tag": "BUTTON",
+                      "text": "Reversal example",
+                      "ariaLabel": null,
+                      "href": null,
+                      "disabled": false,
+                      "value": null,
+                      "options": null
+                    },
+                    {
+                      "tag": "BUTTON",
+                      "text": "Emergency example",
+                      "ariaLabel": null,
+                      "href": null,
+                      "disabled": false,
+                      "value": null,
+                      "options": null
+                    }
+                  ]
+                },
+                {
+                  "text": "Skip to content\nL\nLalaPay\n\nTENANT BACKOFFICE\n\nReview workbench\nHistory pattern\n\nU0 \u00b7 Contract fixtures\n\nTenant backoffice\nU0 \u00b7 Contract fixtures\n\nFOUNDATION REVIEW / TENANT STAFF\n\nConsequences before confirmation\n\nA focused review pattern for sensitive staff actions, with explicit context and safe cancellation.\n\nContract review\nLocal component review\nNo staff session, permission or approved loss policy is active. These components do not execute an action.\n\nSEVERE CONFIRMATION PATTERN\n\nDebt write-off review\n\nThe confirmation must explain the effect on the obligation and distinguish it from recovery or a float credit.\n\nAccess and float do not change\nWriting off debt does not record recovered money and does not automatically unblock the agent.\nReview severe confirmation\n\nConfirmation interaction reviewed. No approval or write-off was created.\n\nAuthority and approval\nPermission and current MFA\n\nServer authorization required for the exact command.\n\nDistinct maker and checker\n\nApprovals must bind the sealed payload.\n\nApproved policy\n\nRequired before the mechanism can be enabled.\n\nNot enabled\nHistory and density\nUse comfortable rows\nObligation display states \u00b7 fixture\nDISPOSITION\tMEANING\tFLOAT EFFECT\n\nWritten off\tPolicy-approved loss resolution\tNo float change\n\nRecovered\tSeparately verified external receipt\tNo float credit\nTyped confirmation examples\n\nBlock, reversal and emergency controls require stronger confirmation. These local examples exercise that interaction without an authenticated action or policy.\n\nBlock example\nReversal example\nEmergency example",
+                  "controls": [
+                    {
+                      "tag": "A",
+                      "text": "Skip to content",
+                      "ariaLabel": null,
+                      "href": "#main",
+                      "value": null,
+                      "options": null
+                    },
+                    {
+                      "tag": "A",
+                      "text": "LLalaPay",
+                      "ariaLabel": "LalaPay home",
+                      "href": "/",
+                      "value": null,
+                      "options": null
+                    },
+                    {
+                      "tag": "A",
+                      "text": "Review workbench",
+                      "ariaLabel": null,
+                      "href": "#review",
+                      "value": null,
+                      "options": null
+                    },
+                    {
+                      "tag": "A",
+                      "text": "History pattern",
+                      "ariaLabel": null,
+                      "href": "#history",
+                      "value": null,
+                      "options": null
+                    },
+                    {
+                      "tag": "BUTTON",
+                      "text": "Review severe confirmation",
+                      "ariaLabel": null,
+                      "href": null,
+                      "disabled": false,
+                      "value": null,
+                      "options": null
+                    },
+                    {
+                      "tag": "BUTTON",
+                      "text": "Use comfortable rows",
+                      "ariaLabel": null,
+                      "href": null,
+                      "disabled": false,
+                      "value": null,
+                      "options": null
+                    },
+                    {
+                      "tag": "INPUT",
+                      "text": "",
+                      "ariaLabel": null,
+                      "href": null,
+                      "disabled": false,
+                      "value": "on",
+                      "options": null
+                    },
+                    {
+                      "tag": "BUTTON",
+                      "text": "Cancel",
+                      "ariaLabel": null,
+                      "href": null,
+                      "disabled": false,
+                      "value": null,
+                      "options": null
+                    },
+                    {
+                      "tag": "BUTTON",
+                      "text": "Review affirmation",
+                      "ariaLabel": null,
+                      "href": null,
+                      "disabled": true,
+                      "value": null,
+                      "options": null
+                    },
+                    {
+                      "tag": "BUTTON",
+                      "text": "Block example",
+                      "ariaLabel": null,
+                      "href": null,
+                      "disabled": false,
+                      "value": null,
+                      "options": null
+                    },
+                    {
+                      "tag": "BUTTON",
+                      "text": "Reversal example",
+                      "ariaLabel": null,
+                      "href": null,
+                      "disabled": false,
+                      "value": null,
+                      "options": null
+                    },
+                    {
+                      "tag": "BUTTON",
+                      "text": "Emergency example",
+                      "ariaLabel": null,
+                      "href": null,
+                      "disabled": false,
+                      "value": null,
+                      "options": null
+                    }
+                  ]
+                }
+              ]
+            ]
+          },
+          {
+            "name": "console-errors",
+            "data": []
+          }
+        ]
+      },
+      {
+        "test": "saas-admin default built text, controls and local states equal frozen009",
+        "status": "passed",
+        "observations": [
+          {
+            "name": "old-new-state-snapshots",
+            "data": [
+              [
+                {
+                  "text": "Skip to content\nL\nLalaPay\n\nSAAS ADMINISTRATION\n\nMetric availability\nPlatform boundaries\n\nU0 \u00b7 Contract fixtures\n\nSaaS administration\nU0 \u00b7 Contract fixtures\n\nFOUNDATION REVIEW / PLATFORM OPERATIONS\n\nAvailability is part of the number\n\nKeep operational and commercial projections separate, with their source, basis and freshness visible.\n\nRefresh fixture\nLocal component review\nNo SaaS identity, cross-tenant data source or billing service is connected.\n\nCommercial revenue\n\nNot configured\n\nCommercial source has not been configured\n\nTrue zero \u00b7 fixture\n\n0.00 ETB\n\nRead-only source projection \u00b7 ETB only\n\nStale projection \u00b7 fixture\n\n1,000.00 ETB\n\nNo aggregation or currency conversion\n\nStale\n\nIllustrative saved observation\n\nMetric availability contract\nAVAILABILITY\tVALUE BEHAVIOR\tSOURCE CONTEXT\n\nAvailable\tRender the supplied value\tInclude source and as-of\n\nNot configured\tRender no number\tExplain missing commercial source\n\nUnavailable\tRender no number\tExplain the unavailable source\nSeparate operational scope\n\nTenant business users do not gain technical iframe or provider configuration rights through this application. Each live destination requires the exact SaaS permission and server projection.\n\nSource requirements remain open\nNo pricing system, cross-currency total or calculated health score is introduced by these components.",
+                  "controls": [
+                    {
+                      "tag": "A",
+                      "text": "Skip to content",
+                      "ariaLabel": null,
+                      "href": "#main",
+                      "value": null,
+                      "options": null
+                    },
+                    {
+                      "tag": "A",
+                      "text": "LLalaPay",
+                      "ariaLabel": "LalaPay home",
+                      "href": "/",
+                      "value": null,
+                      "options": null
+                    },
+                    {
+                      "tag": "A",
+                      "text": "Metric availability",
+                      "ariaLabel": null,
+                      "href": "#availability",
+                      "value": null,
+                      "options": null
+                    },
+                    {
+                      "tag": "A",
+                      "text": "Platform boundaries",
+                      "ariaLabel": null,
+                      "href": "#boundaries",
+                      "value": null,
+                      "options": null
+                    },
+                    {
+                      "tag": "BUTTON",
+                      "text": "Refresh fixture",
+                      "ariaLabel": null,
+                      "href": null,
+                      "disabled": false,
+                      "value": null,
+                      "options": null
+                    }
+                  ]
+                },
+                {
+                  "text": "Skip to content\nL\nLalaPay\n\nSAAS ADMINISTRATION\n\nMetric availability\nPlatform boundaries\n\nU0 \u00b7 Contract fixtures\n\nSaaS administration\nU0 \u00b7 Contract fixtures\n\nFOUNDATION REVIEW / PLATFORM OPERATIONS\n\nAvailability is part of the number\n\nKeep operational and commercial projections separate, with their source, basis and freshness visible.\n\nRefresh fixture\nLocal component review\nNo SaaS identity, cross-tenant data source or billing service is connected.\n\nFixture reviewed. No data source was queried.\n\nCommercial revenue\n\nNot configured\n\nCommercial source has not been configured\n\nTrue zero \u00b7 fixture\n\n0.00 ETB\n\nRead-only source projection \u00b7 ETB only\n\nStale projection \u00b7 fixture\n\n1,000.00 ETB\n\nNo aggregation or currency conversion\n\nStale\n\nIllustrative saved observation\n\nMetric availability contract\nAVAILABILITY\tVALUE BEHAVIOR\tSOURCE CONTEXT\n\nAvailable\tRender the supplied value\tInclude source and as-of\n\nNot configured\tRender no number\tExplain missing commercial source\n\nUnavailable\tRender no number\tExplain the unavailable source\nSeparate operational scope\n\nTenant business users do not gain technical iframe or provider configuration rights through this application. Each live destination requires the exact SaaS permission and server projection.\n\nSource requirements remain open\nNo pricing system, cross-currency total or calculated health score is introduced by these components.",
+                  "controls": [
+                    {
+                      "tag": "A",
+                      "text": "Skip to content",
+                      "ariaLabel": null,
+                      "href": "#main",
+                      "value": null,
+                      "options": null
+                    },
+                    {
+                      "tag": "A",
+                      "text": "LLalaPay",
+                      "ariaLabel": "LalaPay home",
+                      "href": "/",
+                      "value": null,
+                      "options": null
+                    },
+                    {
+                      "tag": "A",
+                      "text": "Metric availability",
+                      "ariaLabel": null,
+                      "href": "#availability",
+                      "value": null,
+                      "options": null
+                    },
+                    {
+                      "tag": "A",
+                      "text": "Platform boundaries",
+                      "ariaLabel": null,
+                      "href": "#boundaries",
+                      "value": null,
+                      "options": null
+                    },
+                    {
+                      "tag": "BUTTON",
+                      "text": "Refresh fixture",
+                      "ariaLabel": null,
+                      "href": null,
+                      "disabled": false,
+                      "value": null,
+                      "options": null
+                    }
+                  ]
+                }
+              ],
+              [
+                {
+                  "text": "Skip to content\nL\nLalaPay\n\nSAAS ADMINISTRATION\n\nMetric availability\nPlatform boundaries\n\nU0 \u00b7 Contract fixtures\n\nSaaS administration\nU0 \u00b7 Contract fixtures\n\nFOUNDATION REVIEW / PLATFORM OPERATIONS\n\nAvailability is part of the number\n\nKeep operational and commercial projections separate, with their source, basis and freshness visible.\n\nRefresh fixture\nLocal component review\nNo SaaS identity, cross-tenant data source or billing service is connected.\n\nCommercial revenue\n\nNot configured\n\nCommercial source has not been configured\n\nTrue zero \u00b7 fixture\n\n0.00 ETB\n\nRead-only source projection \u00b7 ETB only\n\nStale projection \u00b7 fixture\n\n1,000.00 ETB\n\nNo aggregation or currency conversion\n\nStale\n\nIllustrative saved observation\n\nMetric availability contract\nAVAILABILITY\tVALUE BEHAVIOR\tSOURCE CONTEXT\n\nAvailable\tRender the supplied value\tInclude source and as-of\n\nNot configured\tRender no number\tExplain missing commercial source\n\nUnavailable\tRender no number\tExplain the unavailable source\nSeparate operational scope\n\nTenant business users do not gain technical iframe or provider configuration rights through this application. Each live destination requires the exact SaaS permission and server projection.\n\nSource requirements remain open\nNo pricing system, cross-currency total or calculated health score is introduced by these components.",
+                  "controls": [
+                    {
+                      "tag": "A",
+                      "text": "Skip to content",
+                      "ariaLabel": null,
+                      "href": "#main",
+                      "value": null,
+                      "options": null
+                    },
+                    {
+                      "tag": "A",
+                      "text": "LLalaPay",
+                      "ariaLabel": "LalaPay home",
+                      "href": "/",
+                      "value": null,
+                      "options": null
+                    },
+                    {
+                      "tag": "A",
+                      "text": "Metric availability",
+                      "ariaLabel": null,
+                      "href": "#availability",
+                      "value": null,
+                      "options": null
+                    },
+                    {
+                      "tag": "A",
+                      "text": "Platform boundaries",
+                      "ariaLabel": null,
+                      "href": "#boundaries",
+                      "value": null,
+                      "options": null
+                    },
+                    {
+                      "tag": "BUTTON",
+                      "text": "Refresh fixture",
+                      "ariaLabel": null,
+                      "href": null,
+                      "disabled": false,
+                      "value": null,
+                      "options": null
+                    }
+                  ]
+                },
+                {
+                  "text": "Skip to content\nL\nLalaPay\n\nSAAS ADMINISTRATION\n\nMetric availability\nPlatform boundaries\n\nU0 \u00b7 Contract fixtures\n\nSaaS administration\nU0 \u00b7 Contract fixtures\n\nFOUNDATION REVIEW / PLATFORM OPERATIONS\n\nAvailability is part of the number\n\nKeep operational and commercial projections separate, with their source, basis and freshness visible.\n\nRefresh fixture\nLocal component review\nNo SaaS identity, cross-tenant data source or billing service is connected.\n\nFixture reviewed. No data source was queried.\n\nCommercial revenue\n\nNot configured\n\nCommercial source has not been configured\n\nTrue zero \u00b7 fixture\n\n0.00 ETB\n\nRead-only source projection \u00b7 ETB only\n\nStale projection \u00b7 fixture\n\n1,000.00 ETB\n\nNo aggregation or currency conversion\n\nStale\n\nIllustrative saved observation\n\nMetric availability contract\nAVAILABILITY\tVALUE BEHAVIOR\tSOURCE CONTEXT\n\nAvailable\tRender the supplied value\tInclude source and as-of\n\nNot configured\tRender no number\tExplain missing commercial source\n\nUnavailable\tRender no number\tExplain the unavailable source\nSeparate operational scope\n\nTenant business users do not gain technical iframe or provider configuration rights through this application. Each live destination requires the exact SaaS permission and server projection.\n\nSource requirements remain open\nNo pricing system, cross-currency total or calculated health score is introduced by these components.",
+                  "controls": [
+                    {
+                      "tag": "A",
+                      "text": "Skip to content",
+                      "ariaLabel": null,
+                      "href": "#main",
+                      "value": null,
+                      "options": null
+                    },
+                    {
+                      "tag": "A",
+                      "text": "LLalaPay",
+                      "ariaLabel": "LalaPay home",
+                      "href": "/",
+                      "value": null,
+                      "options": null
+                    },
+                    {
+                      "tag": "A",
+                      "text": "Metric availability",
+                      "ariaLabel": null,
+                      "href": "#availability",
+                      "value": null,
+                      "options": null
+                    },
+                    {
+                      "tag": "A",
+                      "text": "Platform boundaries",
+                      "ariaLabel": null,
+                      "href": "#boundaries",
+                      "value": null,
+                      "options": null
+                    },
+                    {
+                      "tag": "BUTTON",
+                      "text": "Refresh fixture",
+                      "ariaLabel": null,
+                      "href": null,
+                      "disabled": false,
+                      "value": null,
+                      "options": null
+                    }
+                  ]
+                }
+              ]
+            ]
+          },
+          {
+            "name": "console-errors",
+            "data": []
+          }
+        ]
+      },
+      {
+        "test": "iframe-checkout default built text, controls and local states equal frozen009",
+        "status": "passed",
+        "observations": [
+          {
+            "name": "old-new-state-snapshots",
+            "data": [
+              [
+                {
+                  "text": "Skip to content\nL\nLalaPay\nCheckout preview\n\nCHECKOUT FOUNDATION REVIEW\n\nYour payment, clearly explained\n\nThis isolated shell waits for a valid checkout session before displaying payment details.\n\nContract-only review\nNo checkout credential, payment or parent-page connection is active.\nReview session state\nLoading session\nSession ended\nConnection unavailable\nRecord unavailable\nLoading checkout session\u2026\nContinue\n\nPayment details and allowed actions come from the checkout session.\n\nU0 \u00b7 Isolated checkout artifact",
+                  "controls": [
+                    {
+                      "tag": "A",
+                      "text": "Skip to content",
+                      "ariaLabel": null,
+                      "href": "#main",
+                      "value": null,
+                      "options": null
+                    },
+                    {
+                      "tag": "SELECT",
+                      "text": "Loading sessionSession endedConnection unavailableRecord unavailable",
+                      "ariaLabel": null,
+                      "href": null,
+                      "disabled": false,
+                      "value": "loading",
+                      "options": [
+                        {
+                          "value": "loading",
+                          "text": "Loading session"
+                        },
+                        {
+                          "value": "expired",
+                          "text": "Session ended"
+                        },
+                        {
+                          "value": "offline",
+                          "text": "Connection unavailable"
+                        },
+                        {
+                          "value": "notfound",
+                          "text": "Record unavailable"
+                        }
+                      ]
+                    },
+                    {
+                      "tag": "BUTTON",
+                      "text": "Continue",
+                      "ariaLabel": null,
+                      "href": null,
+                      "disabled": true,
+                      "value": null,
+                      "options": null
+                    }
+                  ]
+                },
+                {
+                  "text": "Skip to content\nL\nLalaPay\nCheckout preview\n\nCHECKOUT FOUNDATION REVIEW\n\nYour payment, clearly explained\n\nThis isolated shell waits for a valid checkout session before displaying payment details.\n\nContract-only review\nNo checkout credential, payment or parent-page connection is active.\nReview session state\nLoading session\nSession ended\nConnection unavailable\nRecord unavailable\nThis checkout session has ended\nReturn to the site to start a fresh authorized session. A payment already submitted can continue to be processed.\nContinue\n\nPayment details and allowed actions come from the checkout session.\n\nU0 \u00b7 Isolated checkout artifact",
+                  "controls": [
+                    {
+                      "tag": "A",
+                      "text": "Skip to content",
+                      "ariaLabel": null,
+                      "href": "#main",
+                      "value": null,
+                      "options": null
+                    },
+                    {
+                      "tag": "SELECT",
+                      "text": "Loading sessionSession endedConnection unavailableRecord unavailable",
+                      "ariaLabel": null,
+                      "href": null,
+                      "disabled": false,
+                      "value": "expired",
+                      "options": [
+                        {
+                          "value": "loading",
+                          "text": "Loading session"
+                        },
+                        {
+                          "value": "expired",
+                          "text": "Session ended"
+                        },
+                        {
+                          "value": "offline",
+                          "text": "Connection unavailable"
+                        },
+                        {
+                          "value": "notfound",
+                          "text": "Record unavailable"
+                        }
+                      ]
+                    },
+                    {
+                      "tag": "BUTTON",
+                      "text": "Continue",
+                      "ariaLabel": null,
+                      "href": null,
+                      "disabled": true,
+                      "value": null,
+                      "options": null
+                    }
+                  ]
+                },
+                {
+                  "text": "Skip to content\nL\nLalaPay\nCheckout preview\n\nCHECKOUT FOUNDATION REVIEW\n\nYour payment, clearly explained\n\nThis isolated shell waits for a valid checkout session before displaying payment details.\n\nContract-only review\nNo checkout credential, payment or parent-page connection is active.\nReview session state\nLoading session\nSession ended\nConnection unavailable\nRecord unavailable\nConnection unavailable\nReconnect to check the latest status. No payment action has been queued.\nContinue\n\nPayment details and allowed actions come from the checkout session.\n\nU0 \u00b7 Isolated checkout artifact",
+                  "controls": [
+                    {
+                      "tag": "A",
+                      "text": "Skip to content",
+                      "ariaLabel": null,
+                      "href": "#main",
+                      "value": null,
+                      "options": null
+                    },
+                    {
+                      "tag": "SELECT",
+                      "text": "Loading sessionSession endedConnection unavailableRecord unavailable",
+                      "ariaLabel": null,
+                      "href": null,
+                      "disabled": false,
+                      "value": "offline",
+                      "options": [
+                        {
+                          "value": "loading",
+                          "text": "Loading session"
+                        },
+                        {
+                          "value": "expired",
+                          "text": "Session ended"
+                        },
+                        {
+                          "value": "offline",
+                          "text": "Connection unavailable"
+                        },
+                        {
+                          "value": "notfound",
+                          "text": "Record unavailable"
+                        }
+                      ]
+                    },
+                    {
+                      "tag": "BUTTON",
+                      "text": "Continue",
+                      "ariaLabel": null,
+                      "href": null,
+                      "disabled": true,
+                      "value": null,
+                      "options": null
+                    }
+                  ]
+                },
+                {
+                  "text": "Skip to content\nL\nLalaPay\nCheckout preview\n\nCHECKOUT FOUNDATION REVIEW\n\nYour payment, clearly explained\n\nThis isolated shell waits for a valid checkout session before displaying payment details.\n\nContract-only review\nNo checkout credential, payment or parent-page connection is active.\nReview session state\nLoading session\nSession ended\nConnection unavailable\nRecord unavailable\nThis record is unavailable\nReturn to the site for help with this checkout.\nContinue\n\nPayment details and allowed actions come from the checkout session.\n\nU0 \u00b7 Isolated checkout artifact",
+                  "controls": [
+                    {
+                      "tag": "A",
+                      "text": "Skip to content",
+                      "ariaLabel": null,
+                      "href": "#main",
+                      "value": null,
+                      "options": null
+                    },
+                    {
+                      "tag": "SELECT",
+                      "text": "Loading sessionSession endedConnection unavailableRecord unavailable",
+                      "ariaLabel": null,
+                      "href": null,
+                      "disabled": false,
+                      "value": "notfound",
+                      "options": [
+                        {
+                          "value": "loading",
+                          "text": "Loading session"
+                        },
+                        {
+                          "value": "expired",
+                          "text": "Session ended"
+                        },
+                        {
+                          "value": "offline",
+                          "text": "Connection unavailable"
+                        },
+                        {
+                          "value": "notfound",
+                          "text": "Record unavailable"
+                        }
+                      ]
+                    },
+                    {
+                      "tag": "BUTTON",
+                      "text": "Continue",
+                      "ariaLabel": null,
+                      "href": null,
+                      "disabled": true,
+                      "value": null,
+                      "options": null
+                    }
+                  ]
+                }
+              ],
+              [
+                {
+                  "text": "Skip to content\nL\nLalaPay\nCheckout preview\n\nCHECKOUT FOUNDATION REVIEW\n\nYour payment, clearly explained\n\nThis isolated shell waits for a valid checkout session before displaying payment details.\n\nContract-only review\nNo checkout credential, payment or parent-page connection is active.\nReview session state\nLoading session\nSession ended\nConnection unavailable\nRecord unavailable\nLoading checkout session\u2026\nContinue\n\nPayment details and allowed actions come from the checkout session.\n\nU0 \u00b7 Isolated checkout artifact",
+                  "controls": [
+                    {
+                      "tag": "A",
+                      "text": "Skip to content",
+                      "ariaLabel": null,
+                      "href": "#main",
+                      "value": null,
+                      "options": null
+                    },
+                    {
+                      "tag": "SELECT",
+                      "text": "Loading sessionSession endedConnection unavailableRecord unavailable",
+                      "ariaLabel": null,
+                      "href": null,
+                      "disabled": false,
+                      "value": "loading",
+                      "options": [
+                        {
+                          "value": "loading",
+                          "text": "Loading session"
+                        },
+                        {
+                          "value": "expired",
+                          "text": "Session ended"
+                        },
+                        {
+                          "value": "offline",
+                          "text": "Connection unavailable"
+                        },
+                        {
+                          "value": "notfound",
+                          "text": "Record unavailable"
+                        }
+                      ]
+                    },
+                    {
+                      "tag": "BUTTON",
+                      "text": "Continue",
+                      "ariaLabel": null,
+                      "href": null,
+                      "disabled": true,
+                      "value": null,
+                      "options": null
+                    }
+                  ]
+                },
+                {
+                  "text": "Skip to content\nL\nLalaPay\nCheckout preview\n\nCHECKOUT FOUNDATION REVIEW\n\nYour payment, clearly explained\n\nThis isolated shell waits for a valid checkout session before displaying payment details.\n\nContract-only review\nNo checkout credential, payment or parent-page connection is active.\nReview session state\nLoading session\nSession ended\nConnection unavailable\nRecord unavailable\nThis checkout session has ended\nReturn to the site to start a fresh authorized session. A payment already submitted can continue to be processed.\nContinue\n\nPayment details and allowed actions come from the checkout session.\n\nU0 \u00b7 Isolated checkout artifact",
+                  "controls": [
+                    {
+                      "tag": "A",
+                      "text": "Skip to content",
+                      "ariaLabel": null,
+                      "href": "#main",
+                      "value": null,
+                      "options": null
+                    },
+                    {
+                      "tag": "SELECT",
+                      "text": "Loading sessionSession endedConnection unavailableRecord unavailable",
+                      "ariaLabel": null,
+                      "href": null,
+                      "disabled": false,
+                      "value": "expired",
+                      "options": [
+                        {
+                          "value": "loading",
+                          "text": "Loading session"
+                        },
+                        {
+                          "value": "expired",
+                          "text": "Session ended"
+                        },
+                        {
+                          "value": "offline",
+                          "text": "Connection unavailable"
+                        },
+                        {
+                          "value": "notfound",
+                          "text": "Record unavailable"
+                        }
+                      ]
+                    },
+                    {
+                      "tag": "BUTTON",
+                      "text": "Continue",
+                      "ariaLabel": null,
+                      "href": null,
+                      "disabled": true,
+                      "value": null,
+                      "options": null
+                    }
+                  ]
+                },
+                {
+                  "text": "Skip to content\nL\nLalaPay\nCheckout preview\n\nCHECKOUT FOUNDATION REVIEW\n\nYour payment, clearly explained\n\nThis isolated shell waits for a valid checkout session before displaying payment details.\n\nContract-only review\nNo checkout credential, payment or parent-page connection is active.\nReview session state\nLoading session\nSession ended\nConnection unavailable\nRecord unavailable\nConnection unavailable\nReconnect to check the latest status. No payment action has been queued.\nContinue\n\nPayment details and allowed actions come from the checkout session.\n\nU0 \u00b7 Isolated checkout artifact",
+                  "controls": [
+                    {
+                      "tag": "A",
+                      "text": "Skip to content",
+                      "ariaLabel": null,
+                      "href": "#main",
+                      "value": null,
+                      "options": null
+                    },
+                    {
+                      "tag": "SELECT",
+                      "text": "Loading sessionSession endedConnection unavailableRecord unavailable",
+                      "ariaLabel": null,
+                      "href": null,
+                      "disabled": false,
+                      "value": "offline",
+                      "options": [
+                        {
+                          "value": "loading",
+                          "text": "Loading session"
+                        },
+                        {
+                          "value": "expired",
+                          "text": "Session ended"
+                        },
+                        {
+                          "value": "offline",
+                          "text": "Connection unavailable"
+                        },
+                        {
+                          "value": "notfound",
+                          "text": "Record unavailable"
+                        }
+                      ]
+                    },
+                    {
+                      "tag": "BUTTON",
+                      "text": "Continue",
+                      "ariaLabel": null,
+                      "href": null,
+                      "disabled": true,
+                      "value": null,
+                      "options": null
+                    }
+                  ]
+                },
+                {
+                  "text": "Skip to content\nL\nLalaPay\nCheckout preview\n\nCHECKOUT FOUNDATION REVIEW\n\nYour payment, clearly explained\n\nThis isolated shell waits for a valid checkout session before displaying payment details.\n\nContract-only review\nNo checkout credential, payment or parent-page connection is active.\nReview session state\nLoading session\nSession ended\nConnection unavailable\nRecord unavailable\nThis record is unavailable\nReturn to the site for help with this checkout.\nContinue\n\nPayment details and allowed actions come from the checkout session.\n\nU0 \u00b7 Isolated checkout artifact",
+                  "controls": [
+                    {
+                      "tag": "A",
+                      "text": "Skip to content",
+                      "ariaLabel": null,
+                      "href": "#main",
+                      "value": null,
+                      "options": null
+                    },
+                    {
+                      "tag": "SELECT",
+                      "text": "Loading sessionSession endedConnection unavailableRecord unavailable",
+                      "ariaLabel": null,
+                      "href": null,
+                      "disabled": false,
+                      "value": "notfound",
+                      "options": [
+                        {
+                          "value": "loading",
+                          "text": "Loading session"
+                        },
+                        {
+                          "value": "expired",
+                          "text": "Session ended"
+                        },
+                        {
+                          "value": "offline",
+                          "text": "Connection unavailable"
+                        },
+                        {
+                          "value": "notfound",
+                          "text": "Record unavailable"
+                        }
+                      ]
+                    },
+                    {
+                      "tag": "BUTTON",
+                      "text": "Continue",
+                      "ariaLabel": null,
+                      "href": null,
+                      "disabled": true,
+                      "value": null,
+                      "options": null
+                    }
+                  ]
+                }
+              ]
+            ]
+          },
+          {
+            "name": "console-errors",
+            "data": []
+          }
+        ]
+      },
+      {
+        "test": "changing only displayed consequence clears consent and restoring default clears it again",
+        "status": "passed",
+        "observations": [
+          {
+            "name": "console-errors",
+            "data": []
+          }
+        ]
+      },
+      {
+        "test": "changing only displayed context clears consent and restoring default clears it again",
+        "status": "passed",
+        "observations": [
+          {
+            "name": "console-errors",
+            "data": []
+          }
+        ]
+      },
+      {
+        "test": "changing only displayed affirmation clears consent and restoring default clears it again",
+        "status": "passed",
+        "observations": [
+          {
+            "name": "console-errors",
+            "data": []
+          }
+        ]
+      },
+      {
+        "test": "unrelated presentation labels and an equal-value fresh pack preserve valid consent and focus",
+        "status": "passed",
+        "observations": []
+      }
+    ]
+  },
+  "prior_B008_and_B009_records": "Verified current closure/pass hashes now included additively in all ten records",
+  "stage_acceptance": "NOT_GRANTED",
+  "prior_192_fact_review": "UNCHANGED_NOT_RERUN"
+}

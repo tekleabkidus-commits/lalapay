@@ -1,0 +1,19 @@
+--- first/fallback.spec.ts
++++ second/fallback.spec.ts
+@@ -4,7 +4,7 @@
+ const update=(page:Page,detail:unknown)=>page.evaluate(detail=>window.dispatchEvent(new CustomEvent('b-withdrawal',{detail})),detail);
+ const section=(page:Page)=>page.locator('#withdrawal-dialog-examples'),dialog=(page:Page)=>page.getByRole('dialog'),confirm=(page:Page)=>dialog(page).getByRole('button',{name:'Complete local withdrawal review',exact:true});
+ async function open(page:Page,kind:'issue'|'claim'){await section(page).getByRole('button',{name:kind==='issue'?'Review report issue':'Review payout reference',exact:true}).click();if(kind==='issue')await dialog(page).getByRole('radio',{name:'Agent unable to process Redirect withdrawal',exact:true}).check();else await dialog(page).getByRole('textbox',{name:'Payout transaction reference',exact:true}).fill('TX-B-017/A');}
+-for(const kind of ['issue','claim'] as const)test(`${kind}: actual empty and blank copy fallback resets only material method changes`,async({page},info)=>{
++for(const kind of ['issue','claim'] as const)test(`${kind}: actual empty fallback and explicit blank method reset only material changes`,async({page},info)=>{
+  await page.goto(url);await open(page,kind);const field=dialog(page).getByRole('textbox'),check=dialog(page).getByRole('checkbox');await field.fill('B018 / ባንክ-001');const rows=[];
+  for(const fallback of [{},{bank:''},{bank:'Bank transfer'}]){
+   for(const copy of [{bank:'Current payment method'},fallback]){
+@@ -12,6 +12,6 @@
+   }
+  }
+  await check.check();await field.focus();
+- for(const copy of [{},{bank:''},{bank:'Bank transfer',resultLabel:'Current result label'},{}]){await update(page,{copy});await expect(check).toBeChecked();await expect(confirm(page)).toBeEnabled();await expect(field).toBeFocused();await expect(field).toHaveValue('B018 / ባንክ-001');rows.push({copy,preserved:true});}
++ for(const copy of [{},{bank:'Bank transfer',resultLabel:'Current result label'},{}]){await update(page,{copy});await expect(check).toBeChecked();await expect(confirm(page)).toBeEnabled();await expect(field).toBeFocused();await expect(field).toHaveValue('B018 / ባንክ-001');rows.push({copy,preserved:true});}
+  await confirm(page).click();await expect(dialog(page)).not.toBeVisible();await expect(section(page).getByRole('button',{name:kind==='issue'?'Review report issue':'Review payout reference',exact:true})).toBeFocused();await expect(section(page).getByRole('status')).toContainText('was reviewed locally');await info.attach('fallback-observations',{body:JSON.stringify(rows),contentType:'application/json'});
+ });

@@ -1,0 +1,59 @@
+{
+  "sourceRelease": "2.1.0",
+  "planningRelease": "1.0.1",
+  "registerInputs": [
+    {
+      "path": "implementation-playbook-1.0.1/registers/SOURCE-UNITS.csv",
+      "sha256": "fc8487a03a9c4e16ef534fd8d5457fd2d4444fa5b0b9c88b84b1579b2e965117"
+    },
+    {
+      "path": "implementation-playbook-1.0.1/registers/SOURCE-DOCUMENTS.csv",
+      "sha256": "664bac2c58d793d984a80633a2990818ffe29e0a7c44ee8c24ad4f71e9058145"
+    }
+  ],
+  "unitAspects": [
+    {
+      "unitId": "SRC070-U0020",
+      "docId": "frontend/01",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/frontend/01-FRONTEND-ARCHITECTURE.md",
+      "fileSha256": "dc1fcec44f9d36a6fd2d7b7fb1b8625e9aa0d82af2203996edac001fef1b0489",
+      "startLine": 52,
+      "endLine": 52,
+      "text": "7. **i18n** runtime in shared-utils; all copy keyed; tenant language packs.",
+      "textSha256": "8bb9ce51acdda12d54a064f7d52d590c33f2302b5a4994a2cb0e1ba034ed13fe",
+      "boundedPreparationAspect": "120 agent root/gallery presentation keys, including18existing names and102new keys, with optional caller packs and explicit revision/masked-player/method interpolation.",
+      "remainingOwnedGap": "API/helper copy, static shell metadata, remaining child pack adapters and approved tenant localization remain open.",
+      "wholeUnitAcceptance": "NOT_CLAIMED",
+      "semanticQueueMutation": "NONE"
+    },
+    {
+      "unitId": "SRC079-U0019",
+      "docId": "frontend/10",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/frontend/10-FRONTEND-ACCESSIBILITY-RESPONSIVENESS.md",
+      "fileSha256": "69e0317322e786cf836d838fdd48f6d4a8a690c4f589a5300b4aae54b2d773af",
+      "startLine": 44,
+      "endLine": 44,
+      "text": "Token breakpoints (mobile <640 / tablet <1024 / desktop); **content-parity rule:** no capability exists only at one breakpoint \u2014 mobile collapses layout (tables\u2192cards, sidebars\u2192tabs/sheets), never removes actions; dialogs\u2192full-screen sheets on mobile; density toggle on staff tables (desktop); iframe fluid within embed constraints (`frontend/05 \u00a76`); orientation tolerated everywhere (no portrait-locking of function).",
+      "textSha256": "82c9162e139cb0193955a9e6b401701c06e5406e6e1da4aeb1d87903cf82aa31",
+      "boundedPreparationAspect": "Actual agent App with doubled root/gallery/shared labels exercises the same paged controls, tabs, form, drawer, confirmation and local states at390/800/1280.",
+      "remainingOwnedGap": "Full application inventories, orientation/device and real financial journeys remain open.",
+      "wholeUnitAcceptance": "NOT_CLAIMED",
+      "semanticQueueMutation": "NONE"
+    },
+    {
+      "unitId": "SRC079-U0021",
+      "docId": "frontend/10",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/frontend/10-FRONTEND-ACCESSIBILITY-RESPONSIVENESS.md",
+      "fileSha256": "69e0317322e786cf836d838fdd48f6d4a8a690c4f589a5300b4aae54b2d773af",
+      "startLine": 48,
+      "endLine": 48,
+      "text": "Layouts tolerate 1.5\u20132\u00d7 string expansion; numerals/dates via shared-utils locale formatting (money stays decimal-string sourced); RTL readiness deferred but not precluded (logical CSS properties from day one \u2014 cheap now, painful later).",
+      "textSha256": "ecc3d022f4134dcd0234b65051f2c1b15f89ca7639901b0d18f477790f005075",
+      "boundedPreparationAspect": "Nested string expansion preserves source decimal/reference values, masked data and local state transitions; default English remains unchanged.",
+      "remainingOwnedGap": "Approved translations, actual locale/timezone delivery and remaining copy interfaces remain open.",
+      "wholeUnitAcceptance": "NOT_CLAIMED",
+      "semanticQueueMutation": "NONE"
+    }
+  ],
+  "status": "BOUNDED_PREPARATION_PENDING_INDEPENDENT_REVIEW"
+}

@@ -1,0 +1,11 @@
+# Application document-title preparation
+
+Each app owns one new `appCopy.documentTitle` key. The default text exactly preserves its previous HTML title: LalaPay with Agent portal, Tenant backoffice, SaaS administration or Checkout. The app-local Vite config imports that same constant with an explicit `.ts` extension and supplies escaped text to the HTML title placeholder. Four initial HTML documents therefore use the same source key as their runtime app.
+
+The nonvisual DocumentTitle helper assigns `document.title` in a React effect. It does not insert markup, remount the app, change focus or participate in financial reviewed-context identity. Each actual app renders the helper with its current translated title. Existing translator nullish fallback is preserved, including its handling of empty strings; approval and validation of real tenant pack content remain an owner responsibility.
+
+Four browser cases read each built HTML response and verify its default title/absence of placeholder, load the built app, then exercise the actual app in the copy harness. Title-only changes include angle-bracket/ampersand text and a real return to the default via the dedicated title event. Agent and backoffice dialog affirmation/enabled confirmation/focus remain intact; SaaS refreshed notice and checkout selected expired state/focus remain intact. Runtime text is not interpreted as a title child element.
+
+These checks establish current local metadata behavior. They do not deliver a tenant language pack, select language/direction, change `lang=en`, establish locale authority, test actual screen-reader announcements or claim whole-app WCAG conformance. Build escaping is implemented defensively for the app-owned catalog; no external copy service or backend call is added. Existing four-app build boundaries remain; no new dependency or root CI configuration changes.
+
+The first prototype passed with four Vite warnings about extensionless config imports. The second changes only those four imports to explicit `.ts`, already supported by the existing tsconfig, and passes with empty build stderr. Neither warning history nor prototype input identity is overwritten. Final canonical verification is a separate run.

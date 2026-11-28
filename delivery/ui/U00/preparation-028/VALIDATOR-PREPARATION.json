@@ -1,0 +1,153 @@
+{
+  "baseScriptSha256": "7b66bee27cfae8fb7935b7ff8a94894cefde112ef5d0f16047119d1220c04108",
+  "preparedScriptSha256": "c3e4d6d7b96c297aba37c4f5f697b2412a8b1d2db5ee3abf0c6782d0b5c3487e",
+  "replacements": [
+    {
+      "old": "authored checkout facts",
+      "new": "authored agent/staff facts",
+      "matches": 1
+    },
+    {
+      "old": "('025',U0/'preparation-025',['FACT-LEDGER.json','CURRENT-REPRESENTATION.json','NAVIGATION-DISCREPANCY.json'])]",
+      "new": "('025',U0/'preparation-025',['FACT-LEDGER.json','CURRENT-REPRESENTATION.json','NAVIGATION-DISCREPANCY.json']),('027',U0/'preparation-027',['FACT-LEDGER.json','CURRENT-REPRESENTATION.json','NAVIGATION-DISCREPANCY.json'])]",
+      "matches": 1
+    },
+    {
+      "old": "U0/'preparation-025/CURRENT-REPRESENTATION.json'",
+      "new": "U0/'preparation-027/CURRENT-REPRESENTATION.json'",
+      "matches": 1
+    },
+    {
+      "old": "len(priorFacts)==636",
+      "new": "len(priorFacts)==689",
+      "matches": 1
+    },
+    {
+      "old": "len(oldNamed)==113",
+      "new": "len(oldNamed)==128",
+      "matches": 1
+    },
+    {
+      "old": "len(facts)==15 and sum(map(len,facts.values()))==53",
+      "new": "len(facts)==12 and sum(map(len,facts.values()))==74",
+      "matches": 1
+    },
+    {
+      "old": "src['docId']=='frontend/05'",
+      "new": "src['docId'] in ['frontend/02','frontend/03']",
+      "matches": 1
+    },
+    {
+      "old": "config['unitGroups'][str(int(uid[-4:]))]",
+      "new": "config['unitGroups'][uid]",
+      "matches": 1
+    },
+    {
+      "old": "'surface':'iframe-checkout','role':'Player in a valid server-created checkout session bound to one transaction; public reference and origin alone never confer authority'",
+      "new": "'surface':'agent-portal' if src['docId']=='frontend/02' else 'tenant-backoffice','role':'Authenticated agent with current assignment/lifecycle/allowance and feature guards' if src['docId']=='frontend/02' else 'Authenticated tenant staff within current canonical permissions and tenant scope'",
+      "matches": 1
+    },
+    {
+      "old": "assigned checkout UI/engineering integration owners",
+      "new": "assigned agent/backoffice UI/engineering integration owners",
+      "matches": 1
+    },
+    {
+      "old": "UISEM-027-",
+      "new": "UISEM-028-",
+      "matches": 1
+    },
+    {
+      "old": "len(ledger)==53",
+      "new": "len(ledger)==74",
+      "matches": 1
+    },
+    {
+      "old": "for f in ledger})==53",
+      "new": "for f in ledger})==74",
+      "matches": 1
+    },
+    {
+      "old": "historical025Representation",
+      "new": "historical027Representation",
+      "matches": 1
+    },
+    {
+      "old": "historical025Combined",
+      "new": "historical027Combined",
+      "matches": 1
+    },
+    {
+      "old": "new027",
+      "new": "new028",
+      "matches": 3
+    },
+    {
+      "old": "_025_AND_OR_027",
+      "new": "_025_027_AND_OR_028",
+      "matches": 1
+    },
+    {
+      "old": "_025_OR_027",
+      "new": "_025_027_OR_028",
+      "matches": 1
+    },
+    {
+      "old": "for r in combined)==15",
+      "new": "for r in combined)==12",
+      "matches": 1
+    },
+    {
+      "old": "53 individually authored facts across15 remaining checkout units only",
+      "new": "74 individually authored facts across12 remaining agent/staff units only",
+      "matches": 1
+    },
+    {
+      "old": "'priorFacts':636",
+      "new": "'priorFacts':689",
+      "matches": 1
+    },
+    {
+      "old": "'facts':53,'units':15",
+      "new": "'facts':74,'units':12",
+      "matches": 1
+    },
+    {
+      "old": "'facts':689,'units':208,'namedFactUnits':128,'unitsWithoutNamedFacts':80",
+      "new": "'facts':763,'units':208,'namedFactUnits':140,'unitsWithoutNamedFacts':68",
+      "matches": 1
+    },
+    {
+      "old": "for r in selection)==0",
+      "new": "for r in selection)==5",
+      "matches": 1
+    },
+    {
+      "old": "'selectedUnits':15,'outsideOriginal967':0,'insideOriginal967':15",
+      "new": "'selectedUnits':12,'outsideOriginal967':5,'insideOriginal967':7",
+      "matches": 1
+    },
+    {
+      "old": "original208surface units contain all15",
+      "new": "original208surface units contain all12",
+      "matches": 1
+    },
+    {
+      "old": "All15 are already in the queue",
+      "new": "Five selected units lie outside967 but inside208; seven lie inside967",
+      "matches": 1
+    },
+    {
+      "old": "'facts':53,'newUnits':15,'priorFactsPreserved':636",
+      "new": "'facts':74,'newUnits':12,'priorFactsPreserved':689",
+      "matches": 1
+    },
+    {
+      "old": "'facts':53,'newUnits':15,'combinedFacts':689,'combinedNamedUnits':128,'unitsWithoutNamedFacts':80",
+      "new": "'facts':74,'newUnits':12,'combinedFacts':763,'combinedNamedUnits':140,'unitsWithoutNamedFacts':68",
+      "matches": 1
+    }
+  ],
+  "additionalEdits": "Explicit per-doc role/surface, full-unit group keys, owner groups, proposed remainder audit/input checks and runner archive inputs",
+  "softwareMutation": false
+}

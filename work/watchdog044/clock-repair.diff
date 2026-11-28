@@ -1,0 +1,12 @@
+--- work/watchdog044/watchdog_journal_initial.py
++++ candidate-fixture/watchdog_journal.py
+@@ -135,7 +135,8 @@
+     def _clock(self):
+         p=_obj(self._clock_callback(),('epoch_id','monotonic_ns','unix_ms'))
+         clock={'epoch_id':_hex(p['epoch_id'],32),'monotonic_ns':_int(p['monotonic_ns']),'unix_ms':_int(p['unix_ms'])}
+-        if clock['epoch_id']!=self._run['clock_epoch_id'] or clock['monotonic_ns']<self._run['started_monotonic_ns']:raise ValueError()
++        if (clock['epoch_id']!=self._run['clock_epoch_id'] or clock['monotonic_ns']<self._run['started_monotonic_ns']
++            or clock['unix_ms']<self._run['started_unix_ms']):raise ValueError()
+         if self._last_clock is not None and (clock['monotonic_ns']<self._last_clock['monotonic_ns'] or clock['unix_ms']<self._last_clock['unix_ms']):raise ValueError()
+         self._last_clock=clock;self._event('clock.reported',clock);self._available()
+         return clock

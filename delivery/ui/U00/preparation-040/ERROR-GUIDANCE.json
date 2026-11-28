@@ -1,0 +1,35 @@
+{
+  "records": [
+    {
+      "code": "FORBIDDEN",
+      "unit": "SRC015-U0038",
+      "guidance": "Safe permission/capability refusal without enumeration; no template/previous button grants. Uniform unauthorized-to-know404 is separate.",
+      "sourceRaw": "| `FORBIDDEN` | 403 | no | permission denied; no capability enumeration in detail | S |",
+      "httpStatusRaw": "403",
+      "retryabilityRaw": "no",
+      "qualification": "Three selected shared catalog guidance rows, not exhaustive metric endpoint errors. Availability envelope states are not HTTP codes; actual source/transport failure mapping remains a backend contract."
+    },
+    {
+      "code": "VALIDATION_FAILED",
+      "unit": "SRC015-U0048",
+      "guidance": "Selected generic safe fields-map input guidance; exact metric filter-validation fields and endpoint error sets remain unratified. Do not fabricate accepted ranges or defaults.",
+      "sourceRaw": "| `VALIDATION_FAILED` | 422 | with input | `fields` map drives inline errors | – |",
+      "httpStatusRaw": "422",
+      "retryabilityRaw": "with input",
+      "qualification": "Three selected shared catalog guidance rows, not exhaustive metric endpoint errors. Availability envelope states are not HTTP codes; actual source/transport failure mapping remains a backend contract."
+    },
+    {
+      "code": "SERVICE_UNAVAILABLE",
+      "unit": "SRC015-U0059",
+      "guidance": "Selected generic maintenance/unavailable transport guidance, not an assertion that every missing metric source returns503. Metric envelope NOT_CONFIGURED/UNAVAILABLE/STALE meanings remain distinct.",
+      "sourceRaw": "| `SERVICE_UNAVAILABLE` | 503 | later | generic maintenance/emergency control | P |",
+      "httpStatusRaw": "503",
+      "retryabilityRaw": "later",
+      "qualification": "Three selected shared catalog guidance rows, not exhaustive metric endpoint errors. Availability envelope states are not HTTP codes; actual source/transport failure mapping remains a backend contract."
+    }
+  ],
+  "uniform404Unit": "SRC015-U0011",
+  "envelopeUnit": "SRC015-U0009",
+  "qualification": "Three selected shared catalog guidance rows, not exhaustive metric endpoint errors. Availability envelope states are not HTTP codes; actual source/transport failure mapping remains a backend contract.",
+  "stageAcceptance": "NOT_GRANTED"
+}

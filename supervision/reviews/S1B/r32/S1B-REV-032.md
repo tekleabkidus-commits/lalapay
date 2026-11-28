@@ -1,0 +1,19 @@
+# S1B-REV-032 — queued teardown repair
+
+Disposition: **PASS**, closing **S1B-OWN-031-F01** within the disabled composition-owner scope. All current repair findings retain scoped closures. This is no source adoption, runtime authority or actual teardown qualification.
+
+Verified34-file overlay SHA256 `e7455d7786127f7bc19f75d419985eaaa6d4a8c5e0989bbc0379493383c6d31d` over all241 immutable REQ031 base members. Only composition_owner.py, test_composition_owner.py and its appended documentation note change. The other28 candidate files and182 source members remain identical. All15 A33 handoffs preserve exact REQ031 prefixes. The failed-before regression, intermediate23-method pass and final24-method pass remain retained, with verified raw-log hashes.
+
+The implementation now resolves and invokes `_run.begin_teardown()` inside the dispatched lambda. The owner lock and graph checks therefore govern the component lookup and actual operation. There is no success no-op fallback.
+
+B replayed the exact original local/CI construction interleaving and passive dispatch observation from r31. The original script is retained verbatim, with its SHA256; the retest's expectation/output-label changes are recorded in a separate patch. In both cases create succeeds, queued teardown now raises COMPOSITION_FAILED_OR_UNCERTAIN, the owner reaches CLEANUP_PENDING, every channel closes with no pending response, and the registry claim stays active/pending. No audit record is fabricated. The formerly silent normal return is gone. All workers finish.
+
+Four additional queued-construction controls pass: pre-claim clock failure and post-claim Channel-construction failure on each plane. Both queued calls reject GRAPH_UNAVAILABLE. A pre-claim failure leaves NOT_CREATED with no registry claim; post-claim partial construction leaves its existing claim pending and closes the two constructed channels. Nothing is replaced or inferred cleaned.
+
+Four pre-create/positive controls preserve explicit rejection before a graph exists, followed by legitimate PROVISION/TEST orderly teardown and administration exchange in both planes. Two further controls queue teardown behind a real PROVISION-to-TEST transition; after the lock is released, teardown executes against TEST, reaches live TEARDOWN and permits its administration exchange. Thus the fix preserves valid serialized behavior rather than unconditionally rejecting queued calls.
+
+All24 focused owner methods pass without skips, retaining the earlier failure/reentry/native-subset/full-cleanup constraints. B's exact and additional probes all pass; no B setup correction or failed B attempt occurred. Retests use inert metadata dependencies, barriers and Python threads only. Full cleanup and material/runtime methods remain unavailable, and a native subset receipt still cannot produce whole-run DESTROYED.
+
+At sealing,241 base members,34 overlay members,31 copied code files and182 copied source members remain stable. Original r31 indexed evidence, including the original counterexamples and protected-original/archive preservation proof, remains unchanged. REVIEW-EVIDENCE-SHA256.json binds scripts, raw logs, receipts and retest outputs; copied trees are separately bound in input-audit.json/copied-inputs.json. No A file was modified. No unchanged full application/source suite, archive creation or new protected-original sweep was needed for this narrow fix.
+
+No material, cryptography, actual filesystem audit/fsync/lease, native process/service, socket, container, database or resource deletion occurred. Source2.1.0/bounded Kit1.0.1 remain active; candidate3.0.0-r3 NOT ADOPTED. G004-A/B/C, FX01–13, actual qualified reviewers/implementation/runtime/run authority, SUP-G001–003 and incomplete E0/UI/hosted gates remain OPEN. Next: a separately bounded immutable complete-resource/recovery contract checkpoint, with persistent ownership, watchdog and operational cleanup evidence still outstanding.

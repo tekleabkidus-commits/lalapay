@@ -1,0 +1,404 @@
+--- REQ006/frontend/apps/agent-portal/src/collection-copy.ts
++++ REQ007/frontend/apps/agent-portal/src/collection-copy.ts
+@@ -0,0 +1,14 @@
++/** English preparation copy; tenant language packs remain an owner/integration obligation. */
++export const collectionCopy={
++ title:'Large collection review',intro:'Review 10,000 synthetic examples in retained windows of 1,000 rows. All controls act locally; no server request or financial action is available.',
++ filterLabel:'Example reference filter',filterHint:'Match a reference such as EX-00001. Applying this local filter replaces the retained window.',filterAction:'Apply local filter',
++ previousWindow:'Previous retained window',nextWindow:'Next retained window',longCopy:'Expand example copy',shortCopy:'Restore example copy',unknownTotal:'Show unknown total',knownTotal:'Show supplied total',
++ stateLabel:'Collection data state',state_ready:'Ready',state_loading:'Loading',state_error:'Error',state_stale:'Stale',
++ caption:'Synthetic example collection',reference:'Reference',descriptionHeading:'Description',stateHeading:'State',actions:'Actions',
++ description:'Example details',longDescription:'A longer example description that wraps across multiple lines as the available space changes.',rowState:'Read-only example',
++ open:'Review {reference}',opened:'Opened local details for {reference}. No server request was made.',unavailable:'Financial action unavailable',
++ viewMode:'Collection view',scrolling:'Scrolling view',pages:'Paged view',previous:'Previous page',next:'Next page',
++ jumpLabel:'Row in retained window',jumpHint:'Choose a row from 1 to the number of loaded rows. Paged view also gives access to every loaded row.',jumpAction:'Go to row',invalidJump:'Enter a whole row number within the loaded window.',
++ invalidJumpTitle:'Check the row number',loading:'Loading examples…',empty:'No examples match this filter.',error:'Examples could not be loaded.',stale:'These examples are stale. Financial actions remain unavailable.',retry:'Refresh local collection',refreshed:'Local collection refreshed. No server request was made.',
++ range:'Rows {first}–{last} of {total}',unknownRange:'Rows {first}–{last}; total unknown',resultLabel:'Collection review result'
++};
+
+--- REQ006/frontend/apps/agent-portal/src/CollectionExample.tsx
++++ REQ007/frontend/apps/agent-portal/src/CollectionExample.tsx
+@@ -0,0 +1,25 @@
++import {useMemo,useState} from 'react';
++import {Button,ChoiceField,Field,VirtualizedTable,type CollectionRow} from '@lalapay/design-system';
++import {createTranslator} from '@lalapay/shared-utils';
++import {collectionCopy} from './collection-copy';
++
++/** Synthetic records computed on demand. Only one 1,000-row window is retained; no IO or financial action. */
++export function CollectionExample(){
++ const [query,setQuery]=useState(''),[filter,setFilter]=useState(''),[windowStart,setWindowStart]=useState(0),[expanded,setExpanded]=useState(false),[unknown,setUnknown]=useState(false);
++ const [state,setState]=useState<'ready'|'loading'|'error'|'stale'>('ready'),[detail,setDetail]=useState('');
++ const t=useMemo(()=>createTranslator(Object.fromEntries(Object.entries(collectionCopy).map(([key,value])=>[key,expanded?`${value} ${value}`:value]))),[expanded]);
++ const window=useMemo(()=>{
++  const keys:number[]=[];let total=0;
++  for(let index=1;index<=10000;index++)if(`EX-${String(index).padStart(5,'0')}`.toLowerCase().includes(filter.toLowerCase())){if(total>=windowStart&&keys.length<1000)keys.push(index);total++;}
++  return {keys,total};
++ },[windowStart,filter]);
++ const rows:CollectionRow[]=useMemo(()=>window.keys.map(index=>({key:`example-${index}`,cells:[<strong>{`EX-${String(index).padStart(5,'0')}`}</strong>,t(index%7===0?'longDescription':'description'),t('rowState'),<div className="inline"><Button onClick={()=>setDetail(t('opened',{reference:`EX-${String(index).padStart(5,'0')}`}))}>{t('open',{reference:`EX-${String(index).padStart(5,'0')}`})}</Button><Button disabled>{t('unavailable')}</Button></div>]})),[window,t]);
++ return <section id="large-collection"><h2>{t('title')}</h2><div className="panel"><p>{t('intro')}</p>
++  <form className="inline" onSubmit={event=>{event.preventDefault();setFilter(query);setWindowStart(0);}}><Field label={t('filterLabel')} hint={t('filterHint')} value={query} onChange={event=>setQuery(event.target.value)}/><Button type="submit">{t('filterAction')}</Button></form>
++  <div className="inline"><Button disabled={!windowStart} onClick={()=>setWindowStart(Math.max(0,windowStart-1000))}>{t('previousWindow')}</Button><Button disabled={windowStart+1000>=window.total} onClick={()=>setWindowStart(windowStart+1000)}>{t('nextWindow')}</Button><Button onClick={()=>setExpanded(!expanded)}>{t(expanded?'shortCopy':'longCopy')}</Button><Button onClick={()=>setUnknown(!unknown)}>{t(unknown?'knownTotal':'unknownTotal')}</Button></div>
++  <ChoiceField label={t('stateLabel')} value={state} onChange={value=>setState(value as typeof state)} options={(['ready','loading','error','stale'] as const).map(value=>({value,label:t(`state_${value}`)}))}/>
++  <VirtualizedTable caption={t('caption')} windowKey={JSON.stringify([filter,windowStart])} columns={[t('reference'),t('descriptionHeading'),t('stateHeading'),t('actions')]} rows={rows} totalRows={unknown?null:window.total} startIndex={windowStart} state={state} onRetry={()=>{setState('ready');setDetail(t('refreshed'));}}
++   text={{viewMode:t('viewMode'),scrolling:t('scrolling'),pages:t('pages'),previous:t('previous'),next:t('next'),jumpLabel:t('jumpLabel'),jumpHint:t('jumpHint'),jumpAction:t('jumpAction'),invalidJump:t('invalidJump'),invalidJumpTitle:t('invalidJumpTitle'),loading:t('loading'),empty:t('empty'),error:t('error'),stale:t('stale'),retry:t('retry'),range:(first,last,total)=>t(total===null?'unknownRange':'range',{first:String(first),last:String(last),total:String(total)})}}/>
++  <p role="status" aria-label={t('resultLabel')}>{detail}</p>
++ </div></section>;
++}
+
+--- REQ006/frontend/apps/agent-portal/src/main.tsx
++++ REQ007/frontend/apps/agent-portal/src/main.tsx
+@@ -1,29 +1,30 @@
+-import React, {useState} from 'react';
+-import {createRoot} from 'react-dom/client';
+-import {AppFrame,Button,ChoiceField,DangerousDialog,AmountField,Field,ErrorSummary,MaskedValue,Metric,Notice,ResponsiveTable,RevisionNotice,Skeleton,StatusBadge,Tabs,Timeline,UploadRow,Drawer} from '@lalapay/design-system';
+-import {createTranslator,formatMoney} from '@lalapay/shared-utils';
+-import '@lalapay/design-system/styles.css';
+-import {InteractionGallery} from './InteractionGallery';
+-import {FoundationInputs} from './FoundationInputs';
+-
+-const t=createTranslator({app:'Agent portal',environment:'U0 · Contract fixtures',eyebrow:'Foundation review / Agent workspace',title:'A clear view of every action',lead:'Review the shared components, financial confirmations and recovery states used across the agent workspace.',components:'Components',dialogs:'Financial dialogs',states:'Data states',refresh:'Refresh fixture',updated:'Fixture refreshed. No server request was made.',empty:'No matching assignments',emptyBody:'There are no assignments in this fixture. Your filters remain selected.',stale:'Connection unavailable',staleBody:'Last known information is shown. Reconnect before taking an action.',notfound:'This record is unavailable',notfoundBody:'Check the reference or return to your assignments.',denied:'Your access has changed',deniedBody:'The previous record has been cleared. Sign in again to continue.'});
+-function App(){
+- const [dialog,setDialog]=useState(false),[drawer,setDrawer]=useState(false),[notice,setNotice]=useState(''),[state,setState]=useState('ready'),[amount,setAmount]=useState('1000.00'),[error,setError]=useState(false),[revision,setRevision]=useState('1');
+- const recordRows=[{key:'fixture-1',cells:[<strong>DP-FIXTURE-01</strong>,formatMoney('1000.00','ETB'),<StatusBadge label="Payment submitted" tone="warning"/>,<Button onClick={()=>setDialog(true)}>Review exact amount</Button>]}];
+- return <AppFrame appName={t('app')} environmentLabel={t('environment')} nav={<><a href="#components" aria-current="page">{t('components')}</a><a href="#financial-dialogs">{t('dialogs')}</a><a href="#data-states">{t('states')}</a></>}>
+-  <div className="page-heading"><div><p className="eyebrow">{t('eyebrow')}</p><h1>{t('title')}</h1><p className="lead">{t('lead')}</p></div><Button onClick={()=>setNotice(t('updated'))}>{t('refresh')}</Button></div>
+-  <Notice title="Local component review"><p>All records are contract-only fixtures. No identity, permission, payment, upload or provider connection is active.</p></Notice>
+-  <p className="hint" role="status">{notice}</p>
+-  <div className="grid grid--three"><Metric label="Available float" amount={null} currency="ETB" state="UNAVAILABLE" basis="Awaiting an authoritative account projection"/><Metric label="True zero · display fixture" amount="0.00" currency="ETB" state="AVAILABLE" basis="A supplied zero remains a zero"/><Metric label="Statement revision" amount={null} currency="ETB" state="UNAVAILABLE" basis={`Viewing saved revision ${revision}`}/></div>
+-  <section id="components"><div className="section-heading"><h2>Shared components</h2><span className="micro">Visible labels · exact decimal display</span></div>
+-  <Tabs label="Component examples" items={[{id:'forms',label:'Forms & validation',content:<div className="grid"><div className="panel"><h3>Payment information</h3>{error&&<ErrorSummary title="Review the amount" errors={[{id:'amount',text:'Use a decimal amount, for example 1000.00.'}]}/>}<AmountField id="amount" label="Amount (ETB)" hint="Exact decimal text. No financial calculation is performed." value={amount} onChange={e=>{setAmount(e.target.value);setError(false);}} error={error?'Enter a decimal amount.':undefined}/><ChoiceField label="Payment method" value="fixture-bank" options={[{value:'fixture-bank',label:'Bank transfer · fixture'}]} onChange={()=>{}}/><Button onClick={()=>setError(!/^\d+(\.\d+)?$/.test(amount))}>Check input format</Button></div><div className="panel"><h3>Proof and protected data</h3><p className="hint">Attached proof must finish uploading before funding submission. Scan status has its own review gate.</p><UploadRow filename="Funding proof · fixture" state="SCAN_PENDING"/><MaskedValue masked="•••• 1234" label="Reveal account"/><p className="hint">Reveal needs the authorized server projection and audit contract.</p><Button onClick={()=>setDrawer(true)}>Open notification drawer</Button></div></div>},{id:'status',label:'Status & history',content:<div className="grid"><div className="panel"><h3>Statement publication</h3><div className="inline"><StatusBadge label="Open"/><StatusBadge label="Closing" tone="warning"/><StatusBadge label="Final" tone="positive"/></div><p className="hint">The day has ended; we are checking that all entries are included.</p><RevisionNotice current="1" newer="2" onViewCurrent={()=>setRevision('1')} onViewNewer={()=>setRevision('2')}/></div><div className="panel"><h3>Funding request timeline</h3><Timeline label="Funding request fixture" entries={[{label:'Submitted',detail:'The request has been recorded.'},{label:'Under review',detail:'Finance review is pending. Float has not changed.'}]}/><div className="inline"><StatusBadge label="Written off"/><StatusBadge label="Recovered" tone="positive"/></div></div></div>}]} />
+-  </section>
+-  <section id="financial-dialogs"><div className="section-heading"><h2>Financial confirmation</h2><span className="micro">frontend/02 §4 · fixture</span></div><ResponsiveTable caption="Deposit review" columns={['Reference','Requested amount','Status','Action']} rows={recordRows}/></section>
+-  <section id="data-states"><div className="section-heading"><h2>Data and recovery states</h2></div><div className="panel"><ChoiceField label="Review data state" value={state} options={['ready','loading','empty','stale','notfound','denied'].map(value=>({value,label:value}))} onChange={setState}/>
+-    {state==='loading'?<Skeleton label="Loading authorized information…"/>:state==='empty'?<Notice title={t('empty')}>{t('emptyBody')}</Notice>:state==='stale'?<Notice title={t('stale')} tone="warning">{t('staleBody')}</Notice>:state==='notfound'?<Notice title={t('notfound')}>{t('notfoundBody')}</Notice>:state==='denied'?<Notice title={t('denied')}>{t('deniedBody')}</Notice>:<Notice title="Ready for review">This fixture contains no authenticated financial data.</Notice>}
+-    <Button disabled>Financial action unavailable</Button></div></section>
+-  <DangerousDialog reviewedContextId="fixture-deposit-01-preview-1" open={dialog} title="Confirm the exact amount" consequence="Confirm only after verifying that this exact amount arrived in your account." context={<><p><strong>{formatMoney('1000.00','ETB')}</strong></p><p>Player •••• 4321 · Bank transfer</p></>} affirmation="I verified this exact amount arrived in my account" auditNotice="A live confirmation must be authorized and recorded in the audit trail. This review sends no command." cancelLabel="Cancel" confirmLabel="Review confirmation" onClose={()=>setDialog(false)} onConfirm={()=>{setDialog(false);setNotice('Confirmation interaction reviewed. No payment was submitted.');}}/>
+-  <Drawer open={drawer} title="Notifications" description="Contract-only notification center. No realtime connection is active." onClose={()=>setDrawer(false)}><Notice title="No new notifications">New assignments and updates appear here.</Notice></Drawer>
+- <InteractionGallery/><FoundationInputs/></AppFrame>;
+-}
+-createRoot(document.getElementById('root')!).render(<React.StrictMode><App/></React.StrictMode>);
++import React, {useState} from 'react';
++import {createRoot} from 'react-dom/client';
++import {AppFrame,Button,ChoiceField,DangerousDialog,AmountField,Field,ErrorSummary,MaskedValue,Metric,Notice,ResponsiveTable,RevisionNotice,Skeleton,StatusBadge,Tabs,Timeline,UploadRow,Drawer} from '@lalapay/design-system';
++import {createTranslator,formatMoney} from '@lalapay/shared-utils';
++import '@lalapay/design-system/styles.css';
++import {InteractionGallery} from './InteractionGallery';
++import {FoundationInputs} from './FoundationInputs';
++import {CollectionExample} from './CollectionExample';
++
++const t=createTranslator({app:'Agent portal',environment:'U0 · Contract fixtures',eyebrow:'Foundation review / Agent workspace',title:'A clear view of every action',lead:'Review the shared components, financial confirmations and recovery states used across the agent workspace.',components:'Components',dialogs:'Financial dialogs',states:'Data states',refresh:'Refresh fixture',updated:'Fixture refreshed. No server request was made.',empty:'No matching assignments',emptyBody:'There are no assignments in this fixture. Your filters remain selected.',stale:'Connection unavailable',staleBody:'Last known information is shown. Reconnect before taking an action.',notfound:'This record is unavailable',notfoundBody:'Check the reference or return to your assignments.',denied:'Your access has changed',deniedBody:'The previous record has been cleared. Sign in again to continue.'});
++function App(){
++ const [dialog,setDialog]=useState(false),[drawer,setDrawer]=useState(false),[notice,setNotice]=useState(''),[state,setState]=useState('ready'),[amount,setAmount]=useState('1000.00'),[error,setError]=useState(false),[revision,setRevision]=useState('1');
++ const recordRows=[{key:'fixture-1',cells:[<strong>DP-FIXTURE-01</strong>,formatMoney('1000.00','ETB'),<StatusBadge label="Payment submitted" tone="warning"/>,<Button onClick={()=>setDialog(true)}>Review exact amount</Button>]}];
++ return <AppFrame appName={t('app')} environmentLabel={t('environment')} nav={<><a href="#components" aria-current="page">{t('components')}</a><a href="#financial-dialogs">{t('dialogs')}</a><a href="#data-states">{t('states')}</a></>}>
++  <div className="page-heading"><div><p className="eyebrow">{t('eyebrow')}</p><h1>{t('title')}</h1><p className="lead">{t('lead')}</p></div><Button onClick={()=>setNotice(t('updated'))}>{t('refresh')}</Button></div>
++  <Notice title="Local component review"><p>All records are contract-only fixtures. No identity, permission, payment, upload or provider connection is active.</p></Notice>
++  <p className="hint" role="status">{notice}</p>
++  <div className="grid grid--three"><Metric label="Available float" amount={null} currency="ETB" state="UNAVAILABLE" basis="Awaiting an authoritative account projection"/><Metric label="True zero · display fixture" amount="0.00" currency="ETB" state="AVAILABLE" basis="A supplied zero remains a zero"/><Metric label="Statement revision" amount={null} currency="ETB" state="UNAVAILABLE" basis={`Viewing saved revision ${revision}`}/></div>
++  <section id="components"><div className="section-heading"><h2>Shared components</h2><span className="micro">Visible labels · exact decimal display</span></div>
++  <Tabs label="Component examples" items={[{id:'forms',label:'Forms & validation',content:<div className="grid"><div className="panel"><h3>Payment information</h3>{error&&<ErrorSummary title="Review the amount" errors={[{id:'amount',text:'Use a decimal amount, for example 1000.00.'}]}/>}<AmountField id="amount" label="Amount (ETB)" hint="Exact decimal text. No financial calculation is performed." value={amount} onChange={e=>{setAmount(e.target.value);setError(false);}} error={error?'Enter a decimal amount.':undefined}/><ChoiceField label="Payment method" value="fixture-bank" options={[{value:'fixture-bank',label:'Bank transfer · fixture'}]} onChange={()=>{}}/><Button onClick={()=>setError(!/^\d+(\.\d+)?$/.test(amount))}>Check input format</Button></div><div className="panel"><h3>Proof and protected data</h3><p className="hint">Attached proof must finish uploading before funding submission. Scan status has its own review gate.</p><UploadRow filename="Funding proof · fixture" state="SCAN_PENDING"/><MaskedValue masked="•••• 1234" label="Reveal account"/><p className="hint">Reveal needs the authorized server projection and audit contract.</p><Button onClick={()=>setDrawer(true)}>Open notification drawer</Button></div></div>},{id:'status',label:'Status & history',content:<div className="grid"><div className="panel"><h3>Statement publication</h3><div className="inline"><StatusBadge label="Open"/><StatusBadge label="Closing" tone="warning"/><StatusBadge label="Final" tone="positive"/></div><p className="hint">The day has ended; we are checking that all entries are included.</p><RevisionNotice current="1" newer="2" onViewCurrent={()=>setRevision('1')} onViewNewer={()=>setRevision('2')}/></div><div className="panel"><h3>Funding request timeline</h3><Timeline label="Funding request fixture" entries={[{label:'Submitted',detail:'The request has been recorded.'},{label:'Under review',detail:'Finance review is pending. Float has not changed.'}]}/><div className="inline"><StatusBadge label="Written off"/><StatusBadge label="Recovered" tone="positive"/></div></div></div>}]} />
++  </section>
++  <section id="financial-dialogs"><div className="section-heading"><h2>Financial confirmation</h2><span className="micro">frontend/02 §4 · fixture</span></div><ResponsiveTable caption="Deposit review" columns={['Reference','Requested amount','Status','Action']} rows={recordRows}/></section>
++  <section id="data-states"><div className="section-heading"><h2>Data and recovery states</h2></div><div className="panel"><ChoiceField label="Review data state" value={state} options={['ready','loading','empty','stale','notfound','denied'].map(value=>({value,label:value}))} onChange={setState}/>
++    {state==='loading'?<Skeleton label="Loading authorized information…"/>:state==='empty'?<Notice title={t('empty')}>{t('emptyBody')}</Notice>:state==='stale'?<Notice title={t('stale')} tone="warning">{t('staleBody')}</Notice>:state==='notfound'?<Notice title={t('notfound')}>{t('notfoundBody')}</Notice>:state==='denied'?<Notice title={t('denied')}>{t('deniedBody')}</Notice>:<Notice title="Ready for review">This fixture contains no authenticated financial data.</Notice>}
++    <Button disabled>Financial action unavailable</Button></div></section>
++  <DangerousDialog reviewedContextId="fixture-deposit-01-preview-1" open={dialog} title="Confirm the exact amount" consequence="Confirm only after verifying that this exact amount arrived in your account." context={<><p><strong>{formatMoney('1000.00','ETB')}</strong></p><p>Player •••• 4321 · Bank transfer</p></>} affirmation="I verified this exact amount arrived in my account" auditNotice="A live confirmation must be authorized and recorded in the audit trail. This review sends no command." cancelLabel="Cancel" confirmLabel="Review confirmation" onClose={()=>setDialog(false)} onConfirm={()=>{setDialog(false);setNotice('Confirmation interaction reviewed. No payment was submitted.');}}/>
++  <Drawer open={drawer} title="Notifications" description="Contract-only notification center. No realtime connection is active." onClose={()=>setDrawer(false)}><Notice title="No new notifications">New assignments and updates appear here.</Notice></Drawer>
++ <InteractionGallery/><FoundationInputs/><CollectionExample/></AppFrame>;
++}
++createRoot(document.getElementById('root')!).render(<React.StrictMode><App/></React.StrictMode>);
+
+--- REQ006/frontend/package-lock.json
++++ REQ007/frontend/package-lock.json
+@@ -455,6 +455,33 @@
+       "integrity": "sha512-2j9bGt5Jh8hj+vPtgzPtl72j0yRxHAyumoo6TNfAjsLB04UtpSvPbPcDcBMxz7n+9CYB0c1GxQFxYRg2jimqGw==",
+       "dev": true,
+       "license": "MIT"
++    },
++    "node_modules/@tanstack/react-virtual": {
++      "version": "3.14.11",
++      "resolved": "https://registry.npmjs.org/@tanstack/react-virtual/-/react-virtual-3.14.11.tgz",
++      "integrity": "sha512-SStWf8bYdTgAquYqG4Pi2+d1XimQKoCIJ94H3jsm0D6UA0yqffvWuvUzrrQ4idewFWq8BSPpahnmLVosJIAs6g==",
++      "license": "MIT",
++      "dependencies": {
++        "@tanstack/virtual-core": "3.17.9"
++      },
++      "funding": {
++        "type": "github",
++        "url": "https://github.com/sponsors/tannerlinsley"
++      },
++      "peerDependencies": {
++        "react": "^16.8.0 || ^17.0.0 || ^18.0.0 || ^19.0.0",
++        "react-dom": "^16.8.0 || ^17.0.0 || ^18.0.0 || ^19.0.0"
++      }
++    },
++    "node_modules/@tanstack/virtual-core": {
++      "version": "3.17.9",
++      "resolved": "https://registry.npmjs.org/@tanstack/virtual-core/-/virtual-core-3.17.9.tgz",
++      "integrity": "sha512-M8Bzy7CCMvUjRiuoHVH9mRjyUVczRs8v8RcUEphLFGc445ZP4KQ15Y1sLqhQqJi/HgGJrxfCHnEnIX0x9mVrBg==",
++      "license": "MIT",
++      "funding": {
++        "type": "github",
++        "url": "https://github.com/sponsors/tannerlinsley"
++      }
+     },
+     "node_modules/@types/chai": {
+       "version": "5.2.3",
+@@ -1387,6 +1414,7 @@
+       "version": "0.0.0",
+       "dependencies": {
+         "@lalapay/shared-utils": "0.0.0",
++        "@tanstack/react-virtual": "3.14.11",
+         "react": "19.2.8"
+       }
+     },
+
+--- REQ006/frontend/packages/design-system/package.json
++++ REQ007/frontend/packages/design-system/package.json
+@@ -8,7 +8,8 @@
+     "./styles.css": "./src/styles.css"
+   },
+   "dependencies": {
+-    "react": "19.2.8",
+-    "@lalapay/shared-utils": "0.0.0"
++    "@lalapay/shared-utils": "0.0.0",
++    "@tanstack/react-virtual": "3.14.11",
++    "react": "19.2.8"
+   }
+ }
+
+--- REQ006/frontend/packages/design-system/src/index.ts
++++ REQ007/frontend/packages/design-system/src/index.ts
+@@ -1,2 +1,3 @@
+-export * from './primitives';
+-export * from './SearchableCombobox';
++export * from './primitives';
++export * from './SearchableCombobox';
++export * from './VirtualizedTable';
+
+--- REQ006/frontend/packages/design-system/src/virtualized-table.css
++++ REQ007/frontend/packages/design-system/src/virtualized-table.css
+@@ -0,0 +1,30 @@
++@layer tokens, reset, components;
++@layer components {
++ .virtual-collection {margin-block-start:24px;min-inline-size:0;}
++ .collection-controls {display:flex;flex-wrap:wrap;gap:20px;align-items:start;margin-block-end:12px;}
++ .collection-controls fieldset {border:1px solid var(--line);border-radius:8px;margin:0;padding:12px;min-inline-size:0;}
++ .collection-controls label {display:flex;gap:8px;align-items:center;min-block-size:var(--target);}
++ .collection-controls input[type=radio] {inline-size:var(--target);block-size:var(--target);margin:0;flex-shrink:0;}
++ .collection-controls form {display:flex;gap:12px;align-items:end;flex-wrap:wrap;}
++ .collection-controls form .field {margin:0;max-inline-size:25rem;}
++ .collection-viewport {border:1px solid var(--line);border-radius:8px;overflow:auto;position:relative;background:var(--surface);margin-block:12px;overflow-anchor:none;}
++ .collection-viewport--scrolling {block-size:32rem;max-block-size:75dvh;}
++ .collection-viewport--pages {max-block-size:70dvh;}
++ .collection-header {background:var(--canvas);}
++ .collection-body {position:relative;}
++ .collection-row {display:grid;grid-template-columns:repeat(var(--collection-columns),minmax(0,1fr));border-block-end:1px solid var(--line);}
++ .collection-row>[role=cell],.collection-row>[role=columnheader] {padding:16px;min-inline-size:0;overflow-wrap:anywhere;}
++ .collection-row>[role=columnheader] {font-weight:650;}
++ .collection-row:focus {outline:3px solid var(--focus);outline-offset:-3px;}
++ .collection-card-label {display:none;}
++ .collection-stale {background:var(--warning-bg);color:var(--warning);padding:12px;}
++ .collection-pagination {margin-block:16px;}
++ @media(min-width:1024px){[data-density=compact] .collection-row>[role=cell] {padding-block:8px;}}
++ @media(max-width:639px){
++  .collection-header {position:absolute;clip-path:inset(50%);inline-size:1px;block-size:1px;overflow:hidden;}
++  .collection-row {display:block;padding:12px;}
++  .collection-row>[role=cell] {padding:6px;}
++  .collection-card-label {display:block;font-weight:650;color:var(--muted);margin-block-end:4px;}
++  .collection-row .button {inline-size:100%;}
++ }
++}
+
+--- REQ006/frontend/packages/design-system/src/VirtualizedTable.tsx
++++ REQ007/frontend/packages/design-system/src/VirtualizedTable.tsx
+@@ -0,0 +1,93 @@
++import {useCallback,useId,useLayoutEffect,useRef,useState,type CSSProperties,type ReactNode} from 'react';
++import {defaultRangeExtractor,useVirtualizer,type Range} from '@tanstack/react-virtual';
++import {Button,ErrorSummary,Field} from './primitives';
++import './virtualized-table.css';
++
++export interface CollectionRow {key:string;cells:readonly ReactNode[]}
++export interface VirtualizedTableText {
++ viewMode:string; scrolling:string; pages:string; previous:string; next:string;
++ jumpLabel:string; jumpHint:string; jumpAction:string; invalidJump:string; invalidJumpTitle:string;
++ loading:string; empty:string; error:string; stale:string; retry:string;
++ range:(first:number,last:number,total:number|null)=>string;
++}
++export interface VirtualizedTableProps {
++ caption:string; columns:readonly string[]; rows:readonly CollectionRow[];
++ /** Caller-owned query/window identity; changing it discards measured sizes and resets local paging. */
++ windowKey:string;
++ /** Total data rows from the owner, excluding the header; null means unknown. */
++ totalRows:number|null;
++ /** Zero-based absolute position of the first row in this supplied contiguous window. */
++ startIndex?:number;
++ state:'ready'|'loading'|'error'|'stale';
++ text:VirtualizedTableText; onRetry:()=>void;
++}
++
++/** Presentation of one caller-owned retained window. No fetching, filtering, sorting or authority inference. */
++export function VirtualizedTable({caption,columns,rows,windowKey,totalRows,startIndex=0,state,text,onRetry}:VirtualizedTableProps){
++ const id=useId(),viewport=useRef<HTMLDivElement>(null),rowElements=useRef(new Map<string,HTMLDivElement>());
++ const [mode,setMode]=useState<'scrolling'|'pages'>('scrolling'),[page,setPage]=useState(0),[jump,setJump]=useState(''),[jumpError,setJumpError]=useState(false);
++ const [focusedKey,setFocusedKey]=useState<string|null>(null),[target,setTarget]=useState<string|null>(null);
++ const visibleRows=state==='loading'||state==='error'?[]:rows;
++ const count=visibleRows.length,pageSize=25,pageCount=Math.max(1,Math.ceil(count/pageSize)),currentPage=Math.min(page,pageCount-1);
++ const focusedIndex=visibleRows.findIndex(row=>row.key===focusedKey),targetIndex=visibleRows.findIndex(row=>row.key===target);
++ const getItemKey=useCallback((index:number)=>visibleRows[index].key,[visibleRows]);
++ const rangeExtractor=useCallback((range:Range)=>Array.from(new Set([...defaultRangeExtractor(range),...([focusedIndex,targetIndex].filter(index=>index>=0))])).sort((a,b)=>a-b),[focusedIndex,targetIndex]);
++ const virtualizer=useVirtualizer({count,getScrollElement:()=>viewport.current,estimateSize:()=>240,overscan:3,getItemKey,rangeExtractor,enabled:mode==='scrolling'&&count>0});
++ const items=virtualizer.getVirtualItems();
++ // A replaced retained window must not accumulate measurements or detached element references.
++ useLayoutEffect(()=>{virtualizer.measure();virtualizer.measureElement(null);virtualizer.scrollToOffset(0);setPage(0);setTarget(null);setJumpError(false);},[virtualizer,windowKey]);
++ useLayoutEffect(()=>{virtualizer.measureElement(null);},[virtualizer,rows]);
++ // Width changes invalidate off-screen estimates. Mounted row size changes are measured by ResizeObserver.
++ useLayoutEffect(()=>{
++  const element=viewport.current;if(!element)return;
++  let width=element.clientWidth;
++  const observer=new ResizeObserver(()=>{if(element.clientWidth!==width){width=element.clientWidth;virtualizer.measure();}});
++  observer.observe(element);return()=>observer.disconnect();
++ },[virtualizer]);
++ useLayoutEffect(()=>{
++  if(focusedKey!==null&&focusedIndex<0){viewport.current?.focus();setFocusedKey(null);}
++  if(target!==null&&targetIndex<0)setTarget(null);
++ },[focusedKey,focusedIndex,target,targetIndex]);
++ useLayoutEffect(()=>{
++  if(target===null||targetIndex<0)return;
++  if(mode==='scrolling')virtualizer.scrollToIndex(targetIndex,{align:'start',behavior:'auto'});
++  const element=rowElements.current.get(target);
++  if(element){element.focus({preventScroll:true});if(mode==='pages')element.scrollIntoView({block:'nearest'});setTarget(null);}
++ },[target,targetIndex,mode,currentPage,virtualizer,items]);
++ const first=mode==='pages'?currentPage*pageSize:virtualizer.range?.startIndex??0;
++ const last=mode==='pages'?Math.min(count,first+pageSize)-1:virtualizer.range?.endIndex??-1;
++ const shown=mode==='pages'?visibleRows.slice(first,first+pageSize).map((row,index)=>({row,index:first+index,top:undefined})):items.map(item=>({row:visibleRows[item.index],index:item.index,top:item.start}));
++ function go(){
++  const number=/^\d+$/.test(jump)?Number(jump):NaN;
++  if(!Number.isSafeInteger(number)||number<1||number>count){setJumpError(true);return;}
++  setJumpError(false);setPage(Math.floor((number-1)/pageSize));setTarget(visibleRows[number-1].key);
++ }
++ return <section className="virtual-collection" aria-labelledby={`${id}-caption`}>
++  <h3 id={`${id}-caption`}>{caption}</h3>
++  <div className="collection-controls">
++   <fieldset><legend>{text.viewMode}</legend>{(['scrolling','pages'] as const).map(value=><label key={value}><input type="radio" name={`${id}-mode`} checked={mode===value} onChange={()=>{setPage(Math.floor(first/pageSize));setMode(value);setTarget(null);}}/>{text[value]}</label>)}</fieldset>
++   <form onSubmit={event=>{event.preventDefault();go();}}>
++    <div>{jumpError&&<ErrorSummary title={text.invalidJumpTitle} errors={[{id:`${id}-jump`,text:text.invalidJump}]}/>}<Field id={`${id}-jump`} label={text.jumpLabel} hint={text.jumpHint} error={jumpError?text.invalidJump:undefined} inputMode="numeric" value={jump} onChange={event=>setJump(event.target.value)} disabled={!count}/></div><Button type="submit" disabled={!count}>{text.jumpAction}</Button>
++   </form>
++  </div>
++  <p role="status" aria-live="polite">{state==='loading'?text.loading:state==='error'?text.error:count?text.range(startIndex+first+1,startIndex+last+1,totalRows):text.empty}</p>
++  {state==='stale'&&<p className="collection-stale" role="status">{text.stale}</p>}
++  {(state==='error'||state==='stale')&&<Button onClick={onRetry}>{text.retry}</Button>}
++  <div role="region" aria-label={caption}>
++   <div role="table" aria-label={caption} aria-colcount={columns.length} aria-rowcount={totalRows===null?-1:totalRows+1} aria-busy={state==='loading'} style={{'--collection-columns':columns.length} as CSSProperties}>
++    <div role="rowgroup" className="collection-header"><div role="row" aria-rowindex={1} className="collection-row">{columns.map((column,index)=><div role="columnheader" key={index}>{column}</div>)}</div></div>
++    <div ref={viewport} className={`collection-viewport collection-viewport--${mode}`} tabIndex={0} role="rowgroup">
++    <div role="presentation" className="collection-body" style={mode==='scrolling'?{height:virtualizer.getTotalSize()}:undefined}>
++     {shown.map(({row,index,top})=><div key={row.key} data-index={index} data-row-key={row.key} role="row" aria-rowindex={startIndex+index+2} tabIndex={-1}
++      ref={element=>{if(element)rowElements.current.set(row.key,element);else rowElements.current.delete(row.key);if(mode==='scrolling')virtualizer.measureElement(element);}}
++      onFocusCapture={()=>setFocusedKey(row.key)} onBlurCapture={event=>{if(!event.currentTarget.contains(event.relatedTarget))setFocusedKey(null);}}
++      className="collection-row" style={top===undefined?undefined:{position:'absolute',insetBlockStart:top,inlineSize:'100%'}}>
++      {row.cells.map((cell,column)=><div role="cell" key={column}><span className="collection-card-label" aria-hidden="true">{columns[column]}</span>{cell}</div>)}
++     </div>)}
++    </div>
++    </div>
++   </div>
++  </div>
++  {mode==='pages'&&<div className="inline collection-pagination"><Button disabled={currentPage===0||!count} onClick={()=>setPage(currentPage-1)}>{text.previous}</Button><Button disabled={currentPage===pageCount-1||!count} onClick={()=>setPage(currentPage+1)}>{text.next}</Button></div>}
++ </section>;
++}
+
+--- REQ006/frontend/tests/browser/foundations.spec.ts
++++ REQ007/frontend/tests/browser/foundations.spec.ts
+@@ -7,6 +7,8 @@
+    await page.setViewportSize({width:1280,height:900});const response=await page.goto(`http://127.0.0.1:${4310+index}`);
+    expect(response?.headers()['content-security-policy']).toContain("frame-ancestors 'none'");
+    if(app!=='iframe-checkout')expect(response?.headers()['x-frame-options']).toBe('DENY');
++   // Compare the same full page of rows; virtual overscan varies with measured row height.
++   if(app==='agent-portal')await page.locator('#large-collection').getByRole('radio',{name:'Paged view',exact:true}).check();
+    const controlNames=()=>page.locator(interactiveTargets).evaluateAll(nodes=>nodes.map(n=>n.getAttribute('aria-label')||n.getAttribute('id')||n.textContent));
+    const desktopControls=await controlNames();await page.setViewportSize({width,height:900});expect(await controlNames()).toEqual(desktopControls);
+    await expect(page.locator('h1')).toBeVisible();
+@@ -44,7 +46,7 @@
+ test('tabs keyboard, errors associated, revision pinned, recovery states and refresh announcement',async({page})=>{
+  await page.goto('http://127.0.0.1:4310');await page.getByRole('textbox',{name:'Amount (ETB)'}).fill('not-a-number');await page.getByRole('button',{name:'Check input format'}).click();await expect(page.locator('#amount')).toHaveAttribute('aria-invalid','true');
+  await page.getByRole('tab',{name:'Forms & validation'}).focus();await page.keyboard.press('ArrowRight');await expect(page.getByRole('tab',{name:'Status & history'})).toBeFocused();await expect(page.getByText('Viewing saved revision 1')).toBeVisible();await page.getByRole('button',{name:'View revision 2'}).click();await expect(page.getByText('Viewing saved revision 2')).toBeVisible();
+- for(const value of ['loading','empty','stale','notfound','denied','ready']){await page.getByLabel('Review data state').selectOption(value);await expect(page.getByRole('button',{name:'Financial action unavailable'})).toBeDisabled();}
++ for(const value of ['loading','empty','stale','notfound','denied','ready']){await page.getByLabel('Review data state').selectOption(value);await expect(page.locator('#data-states').getByRole('button',{name:'Financial action unavailable'})).toBeDisabled();}
+  await page.getByRole('button',{name:'Refresh fixture'}).click();await expect(page.getByText('Fixture refreshed. No server request was made.')).toBeVisible();
+ });
+ test('U0.04 visible uncertainty/MFA/conflict fixtures never show payment success or replay on refresh',async({page})=>{
+
+--- REQ006/frontend/tests/browser/large-collection.spec.ts
++++ REQ007/frontend/tests/browser/large-collection.spec.ts
+@@ -0,0 +1,71 @@
++import {test,expect} from '@playwright/test';
++import AxeBuilder from '@axe-core/playwright';
++import {undersizedTargets} from './target-audit';
++
++test('large collection bounds mounted rows, jumps by keyboard and preserves focused off-screen rows',async({page})=>{
++ await page.goto('http://127.0.0.1:4310');const section=page.locator('#large-collection'),table=section.getByRole('table'),viewport=section.locator('.collection-viewport');
++ await expect(table).toHaveAttribute('aria-rowcount','10001');expect(await table.getByRole('row').count()).toBeLessThan(40);
++ await section.getByRole('textbox',{name:'Row in retained window'}).fill('1000');await page.keyboard.press('Enter');
++ const last=table.locator('[data-row-key="example-1000"]');await expect(last).toBeFocused();await expect(last).toHaveAttribute('aria-rowindex','1001');
++ await viewport.evaluate(element=>{element.scrollTop=0;});await expect(table.locator('[data-row-key="example-1"]')).toBeVisible();
++ await expect(last).toBeFocused();expect(await table.getByRole('row').count()).toBeLessThan(40);
++ await section.getByRole('button',{name:'Next retained window',exact:true}).dispatchEvent('click');
++ await expect(viewport).toBeFocused();await expect(table.locator('[data-row-key="example-1000"]')).toHaveCount(0);
++ await expect(table.locator('[data-row-key="example-1001"]')).toHaveAttribute('aria-rowindex','1002');
++});
++
++test('paged view exposes every loaded row through ordinary controls and keeps absolute positions',async({page})=>{
++ await page.goto('http://127.0.0.1:4310');const section=page.locator('#large-collection'),table=section.getByRole('table');
++ await section.getByRole('radio',{name:'Paged view',exact:true}).check();await expect(table.getByRole('row')).toHaveCount(26);
++ const next=section.getByRole('button',{name:'Next page',exact:true});await next.focus();await page.keyboard.press('Enter');
++ await expect(next).toBeFocused();await expect(table.locator('[data-row-key="example-26"]')).toHaveAttribute('aria-rowindex','27');
++ await section.getByRole('textbox',{name:'Row in retained window'}).fill('999');await page.keyboard.press('Enter');
++ await expect(table.locator('[data-row-key="example-999"]')).toBeFocused();await page.keyboard.press('Tab');
++ await expect(section.getByRole('button',{name:'Review EX-00999',exact:true})).toBeFocused();await page.keyboard.press('Enter');await expect(section.getByRole('status',{name:'Collection review result'})).toContainText('Opened local details for EX-00999');
++ await expect(next).toBeDisabled();await expect(table.locator('[data-row-key="example-1000"]')).toHaveAttribute('aria-rowindex','1001');
++});
++
++test('collection filters replace supplied rows; unavailable states, unknown total and row errors stay explicit',async({page})=>{
++ await page.goto('http://127.0.0.1:4310');const section=page.locator('#large-collection'),table=section.getByRole('table');
++ await section.getByRole('button',{name:'Show unknown total'}).click();await expect(table).toHaveAttribute('aria-rowcount','-1');await expect(section.getByText(/total unknown/)).toBeVisible();
++ const jump=section.getByRole('textbox',{name:'Row in retained window'});await jump.fill('1001');await page.keyboard.press('Enter');await expect(jump).toHaveAttribute('aria-invalid','true');await expect(jump).toHaveAccessibleDescription(/Enter a whole row number within the loaded window/);
++ await section.getByRole('link',{name:'Enter a whole row number within the loaded window.'}).click();await expect(jump).toBeFocused();
++ for(const state of ['loading','error','stale']){
++  await section.getByLabel('Collection data state').selectOption(state);
++  if(state==='loading'||state==='error')await expect(table.locator('[data-row-key]')).toHaveCount(0);
++  else expect(await table.locator('[data-row-key]').count()).toBeGreaterThan(0);
++  const axe=await new AxeBuilder({page}).include('#large-collection').withTags(['wcag2a','wcag2aa','wcag21aa']).analyze();expect(axe.violations.filter(v=>v.impact==='serious'||v.impact==='critical')).toEqual([]);
++ }
++ await section.getByRole('button',{name:'Refresh local collection'}).click();await expect(section.getByLabel('Collection data state')).toHaveValue('ready');
++ await section.getByRole('textbox',{name:'Example reference filter'}).fill('EX-09999');await section.getByRole('button',{name:'Apply local filter'}).click();
++ await expect(table.locator('[data-row-key]')).toHaveCount(1);await expect(table.locator('[data-row-key="example-9999"]')).toHaveAttribute('aria-rowindex','2');
++ await section.getByRole('textbox',{name:'Example reference filter'}).fill('no matching reference');await section.getByRole('button',{name:'Apply local filter'}).click();
++ await expect(section.getByText('No examples match this filter.',{exact:true})).toBeVisible();await expect(table.locator('[data-row-key]')).toHaveCount(0);
++});
++
++test('collection remeasures on resize and supports native keyboard scrolling without row overlap',async({page})=>{
++ const errors:string[]=[];page.on('pageerror',error=>errors.push(error.message));
++ await page.goto('http://127.0.0.1:4310');const section=page.locator('#large-collection'),viewport=section.locator('.collection-viewport');
++ await section.getByRole('button',{name:'Expand example copy',exact:true}).click();
++ for(const width of [1280,390,800]){
++  await page.setViewportSize({width,height:900});await section.getByRole('textbox',{name:/Row in retained window/}).fill('77');await section.getByRole('button',{name:/Go to row/}).click();
++  await expect(section.locator('[data-row-key="example-77"]')).toBeFocused();
++  await expect.poll(async()=>section.locator('[data-row-key]').evaluateAll(rows=>rows.every((row,index)=>index===0||rows[index-1].getBoundingClientRect().bottom<=row.getBoundingClientRect().top+1))).toBe(true);
++  await viewport.focus();const before=await viewport.evaluate(element=>element.scrollTop);await page.keyboard.press('PageDown');await expect.poll(async()=>viewport.evaluate(element=>element.scrollTop)).toBeGreaterThan(before);
++ }
++ expect(errors).toEqual([]);
++});
++
++for(const width of [390,800,1280])test(`large collection ${width}px: expanded variable rows, parity, keyboard, targets and axe`,async({page},testInfo)=>{
++ await page.setViewportSize({width,height:900});await page.emulateMedia({reducedMotion:'reduce'});await page.goto('http://127.0.0.1:4310');const section=page.locator('#large-collection');
++ await section.getByRole('button',{name:'Expand example copy',exact:true}).click();
++ await section.getByRole('textbox',{name:/Row in retained window/}).fill('7');await section.getByRole('button',{name:/Go to row/}).click();
++ await expect(section.locator('[data-row-key="example-7"]')).toBeFocused();
++ await expect.poll(async()=>section.locator('[data-row-key]').evaluateAll(rows=>rows.every((row,index)=>index===0||rows[index-1].getBoundingClientRect().bottom<=row.getBoundingClientRect().top+1))).toBe(true);
++ expect(await undersizedTargets(page)).toEqual([]);expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
++ await expect(section.locator('[data-row-key="example-7"]').getByRole('button',{name:/Financial action unavailable/})).toBeDisabled();
++ const axe=await new AxeBuilder({page}).withTags(['wcag2a','wcag2aa','wcag21aa']).analyze();expect(axe.violations.filter(v=>v.impact==='serious'||v.impact==='critical')).toEqual([]);
++ expect(await page.locator('.skip-link').evaluate(element=>element.getBoundingClientRect().bottom)).toBeLessThan(0);
++ await section.screenshot({path:testInfo.outputPath(`collection-${width}.png`)});
++ await section.locator('.collection-viewport').screenshot({path:testInfo.outputPath(`collection-viewport-${width}.png`)});
++});

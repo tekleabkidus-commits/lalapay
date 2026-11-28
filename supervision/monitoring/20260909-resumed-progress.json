@@ -1,0 +1,42 @@
+{
+  "at_utc": "2026-09-09T01:35:39.487800+00:00",
+  "source": "Direct resumed A/B checkpoint messages and lead-read saved reports; compact task snapshots remained stale",
+  "observed_reports": [
+    {
+      "path": "supervision/reviews/S1B/S1B-REV-005.md",
+      "sha256": "069950f5c2325dd0da1f87d81fd18b64b7af903d1caaffd8ee1a5b531e0882b9"
+    },
+    {
+      "path": "supervision/reviews/S1B/req-003/e001/S1B-E001-003.md",
+      "sha256": "83e2a0faed6915323fb7ad5305658067e141fe93224eb2cffd32f198c20790f0"
+    },
+    {
+      "path": "supervision/reviews/S1B/req-003/e002-runtime/S1B-E002-RUN-003.md",
+      "sha256": "99c542977a285754634661af58a7bb27ef7ec69c795ee798bce368e1a47e2993"
+    },
+    {
+      "path": "supervision/reviews/S1B/req-003/e002-guards/S1B-E002-SEM-003.md",
+      "sha256": "2cb722fcb8e69ae1896affee2b94feb3282dfa78ccf9164c22bd0737d98ca08c"
+    },
+    {
+      "path": "supervision/reviews/S2B/handoff-002/S2B-HANDOFF-002.md",
+      "sha256": "bec43b07305d4634e2d26a35736ab44edcdd4f2a1e2f52146bf824504326ca14"
+    }
+  ],
+  "lead_identity_checks": [
+    "supervision/monitoring/S1A-REQ-007-identity.json",
+    "supervision/monitoring/S2A-REQ-001-identity.json"
+  ],
+  "application_open_findings": [
+    "S1B-E001-003-F01",
+    "S1B-E001-003-F02",
+    "S1B-E002-RUN-003-F01",
+    "S1B-E002-SEM-003-F01",
+    "S1B-E002-SEM-003-F02",
+    "S1B-E002-SEM-003-F03"
+  ],
+  "progress": "Both implementers submitted new checkpoints; both reviewers have new saved review artifacts or isolated checkpoint copies. No missed-period monitoring claim.",
+  "actual_reviewer_runtime": "S1B copied 713 application files, installed 102 lock-matched packages offline; clean snapshot failed until two required directories were created, then 172 tests/2269 assertions, PHPStan8 and production scans passed. Adversarial 13-case scanner suite found five misses in three findings, with eight passing controls.",
+  "acceptance": "Reference scope only accepted under SUP-007; no application, stage or project acceptance",
+  "duplicate_messages_sent": false
+}

@@ -1,0 +1,36 @@
+{
+  "at_utc": "2026-09-09T20:02:05.645463+00:00",
+  "previous_index": {
+    "path": "REVIEW-INDEX-20260909T1935.json",
+    "sha256": "af2ea55c8b17cbb03226db2843132f2fdd055fc8efe56894d44135fa796b4c3b"
+  },
+  "reports_and_evidence": [
+    {
+      "path": "r45/S1B-REV-045.md",
+      "sha256": "5e276cbb46310177ac956659cd6863962725842d489c4470cd0305f3cca831e5"
+    },
+    {
+      "path": "r45/REVIEW-EVIDENCE-SHA256.json",
+      "sha256": "adcc95c1f8afbfd47ec49cc2fc31c4f953c5b38bdb0b7724b08d8459a77a5a4e"
+    }
+  ],
+  "disposition": "REPAIR_REQUIRED",
+  "open_current_repair_findings": [
+    {
+      "id": "APP045-F01",
+      "priority": 2,
+      "status": "OPEN",
+      "summary": "Raw message/context delivered through standard post-format Laravel MessageLogged event on default and emergency channels."
+    },
+    {
+      "id": "APP045-F02",
+      "priority": 2,
+      "status": "OPEN",
+      "summary": "Frozen packet omits public .env.example; unchanged inventory test skips8 assertions with2 warnings and exit0."
+    }
+  ],
+  "r44_acceptance": "SCOPED_NO_EFFECT_PREPARATION_RECONCILED_A57",
+  "source_adoption": "NOT_GRANTED",
+  "SUP-G004": "A/B/C OPEN",
+  "stage_acceptance": "NOT_GRANTED"
+}

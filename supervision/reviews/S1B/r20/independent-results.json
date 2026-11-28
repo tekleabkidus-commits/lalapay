@@ -1,0 +1,277 @@
+{
+  "scope": "Exact original inert counterexample helpers; no socket/store/material/kernel/fsync/runtime evidence",
+  "four_retained_event_faults": [
+    {
+      "fault": "exchange_deadline",
+      "reason": "AUDIT_DELAY_OR_PHASE_SEALED",
+      "closed": true,
+      "no_sequence_advance": true,
+      "audit_events": [
+        {
+          "run_id": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+          "consumer": "db.runtime",
+          "pid": 8001,
+          "uid": 1105,
+          "phase": "TEST",
+          "reference": "secret://ci/database-app-rw/bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb/password",
+          "sequence": 1,
+          "correlation_id": "B.control-1",
+          "class": "postgresql-connection-credential",
+          "observed_monotonic": 100.0,
+          "operation": "read",
+          "outcome": "METADATA_VALIDATED_NO_STORE_ACCESS"
+        },
+        {
+          "run_id": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+          "consumer": "db.runtime",
+          "pid": 8001,
+          "uid": 1105,
+          "phase": "TEST",
+          "reference": "secret://ci/database-app-rw/bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb/password",
+          "sequence": 1,
+          "correlation_id": "B.control-1",
+          "class": "postgresql-connection-credential",
+          "observed_monotonic": 100.0,
+          "operation": "read",
+          "outcome": "INERT_RESPONSE_VALIDATED_PENDING_FINAL_CHECKS_NO_ISSUANCE"
+        }
+      ]
+    },
+    {
+      "fault": "run_deadline",
+      "reason": "RUN_EXPIRED_OR_CLOCK_INVALID",
+      "closed": true,
+      "no_sequence_advance": true,
+      "audit_events": [
+        {
+          "run_id": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+          "consumer": "db.runtime",
+          "pid": 8001,
+          "uid": 1105,
+          "phase": "TEST",
+          "reference": "secret://ci/database-app-rw/bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb/password",
+          "sequence": 1,
+          "correlation_id": "B.control-1",
+          "class": "postgresql-connection-credential",
+          "observed_monotonic": 100.0,
+          "operation": "read",
+          "outcome": "METADATA_VALIDATED_NO_STORE_ACCESS"
+        },
+        {
+          "run_id": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+          "consumer": "db.runtime",
+          "pid": 8001,
+          "uid": 1105,
+          "phase": "TEST",
+          "reference": "secret://ci/database-app-rw/bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb/password",
+          "sequence": 1,
+          "correlation_id": "B.control-1",
+          "class": "postgresql-connection-credential",
+          "observed_monotonic": 100.0,
+          "operation": "read",
+          "outcome": "INERT_RESPONSE_VALIDATED_PENDING_FINAL_CHECKS_NO_ISSUANCE"
+        }
+      ]
+    },
+    {
+      "fault": "phase_sealed",
+      "reason": "AUDIT_DELAY_OR_PHASE_SEALED",
+      "closed": true,
+      "no_sequence_advance": true,
+      "audit_events": [
+        {
+          "run_id": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+          "consumer": "db.runtime",
+          "pid": 8001,
+          "uid": 1105,
+          "phase": "TEST",
+          "reference": "secret://ci/database-app-rw/bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb/password",
+          "sequence": 1,
+          "correlation_id": "B.control-1",
+          "class": "postgresql-connection-credential",
+          "observed_monotonic": 100.0,
+          "operation": "read",
+          "outcome": "METADATA_VALIDATED_NO_STORE_ACCESS"
+        },
+        {
+          "run_id": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+          "consumer": "db.runtime",
+          "pid": 8001,
+          "uid": 1105,
+          "phase": "TEST",
+          "reference": "secret://ci/database-app-rw/bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb/password",
+          "sequence": 1,
+          "correlation_id": "B.control-1",
+          "class": "postgresql-connection-credential",
+          "observed_monotonic": 100.0,
+          "operation": "read",
+          "outcome": "INERT_RESPONSE_VALIDATED_PENDING_FINAL_CHECKS_NO_ISSUANCE"
+        }
+      ]
+    },
+    {
+      "fault": "append_then_raise",
+      "reason": "AUDIT_UNAVAILABLE",
+      "closed": true,
+      "no_sequence_advance": true,
+      "audit_events": [
+        {
+          "run_id": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+          "consumer": "db.runtime",
+          "pid": 8001,
+          "uid": 1105,
+          "phase": "TEST",
+          "reference": "secret://ci/database-app-rw/bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb/password",
+          "sequence": 1,
+          "correlation_id": "B.control-1",
+          "class": "postgresql-connection-credential",
+          "observed_monotonic": 100.0,
+          "operation": "read",
+          "outcome": "METADATA_VALIDATED_NO_STORE_ACCESS"
+        },
+        {
+          "run_id": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+          "consumer": "db.runtime",
+          "pid": 8001,
+          "uid": 1105,
+          "phase": "TEST",
+          "reference": "secret://ci/database-app-rw/bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb/password",
+          "sequence": 1,
+          "correlation_id": "B.control-1",
+          "class": "postgresql-connection-credential",
+          "observed_monotonic": 100.0,
+          "operation": "read",
+          "outcome": "INERT_RESPONSE_VALIDATED_PENDING_FINAL_CHECKS_NO_ISSUANCE"
+        }
+      ]
+    }
+  ],
+  "clock_faults": [
+    {
+      "entry": "begin",
+      "clock": "original_huge",
+      "fixed_error": "RUN_EXPIRED_OR_CLOCK_INVALID",
+      "terminal_after_recovery": true,
+      "failure_callbacks": 1
+    },
+    {
+      "entry": "begin",
+      "clock": "negative_huge",
+      "fixed_error": "RUN_EXPIRED_OR_CLOCK_INVALID",
+      "terminal_after_recovery": true,
+      "failure_callbacks": 1
+    },
+    {
+      "entry": "begin",
+      "clock": "infinity",
+      "fixed_error": "RUN_EXPIRED_OR_CLOCK_INVALID",
+      "terminal_after_recovery": true,
+      "failure_callbacks": 1
+    },
+    {
+      "entry": "begin",
+      "clock": "negative_infinity",
+      "fixed_error": "RUN_EXPIRED_OR_CLOCK_INVALID",
+      "terminal_after_recovery": true,
+      "failure_callbacks": 1
+    },
+    {
+      "entry": "begin",
+      "clock": "nan",
+      "fixed_error": "RUN_EXPIRED_OR_CLOCK_INVALID",
+      "terminal_after_recovery": true,
+      "failure_callbacks": 1
+    },
+    {
+      "entry": "begin",
+      "clock": "bool",
+      "fixed_error": "RUN_EXPIRED_OR_CLOCK_INVALID",
+      "terminal_after_recovery": true,
+      "failure_callbacks": 1
+    },
+    {
+      "entry": "begin",
+      "clock": "none",
+      "fixed_error": "RUN_EXPIRED_OR_CLOCK_INVALID",
+      "terminal_after_recovery": true,
+      "failure_callbacks": 1
+    },
+    {
+      "entry": "begin",
+      "clock": "reversal",
+      "fixed_error": "RUN_EXPIRED_OR_CLOCK_INVALID",
+      "terminal_after_recovery": true,
+      "failure_callbacks": 1
+    },
+    {
+      "entry": "finish",
+      "clock": "original_huge",
+      "fixed_error": "RUN_EXPIRED_OR_CLOCK_INVALID",
+      "terminal_after_recovery": true,
+      "failure_callbacks": 1
+    },
+    {
+      "entry": "finish",
+      "clock": "negative_huge",
+      "fixed_error": "RUN_EXPIRED_OR_CLOCK_INVALID",
+      "terminal_after_recovery": true,
+      "failure_callbacks": 1
+    },
+    {
+      "entry": "finish",
+      "clock": "infinity",
+      "fixed_error": "RUN_EXPIRED_OR_CLOCK_INVALID",
+      "terminal_after_recovery": true,
+      "failure_callbacks": 1
+    },
+    {
+      "entry": "finish",
+      "clock": "negative_infinity",
+      "fixed_error": "RUN_EXPIRED_OR_CLOCK_INVALID",
+      "terminal_after_recovery": true,
+      "failure_callbacks": 1
+    },
+    {
+      "entry": "finish",
+      "clock": "nan",
+      "fixed_error": "RUN_EXPIRED_OR_CLOCK_INVALID",
+      "terminal_after_recovery": true,
+      "failure_callbacks": 1
+    },
+    {
+      "entry": "finish",
+      "clock": "bool",
+      "fixed_error": "RUN_EXPIRED_OR_CLOCK_INVALID",
+      "terminal_after_recovery": true,
+      "failure_callbacks": 1
+    },
+    {
+      "entry": "finish",
+      "clock": "none",
+      "fixed_error": "RUN_EXPIRED_OR_CLOCK_INVALID",
+      "terminal_after_recovery": true,
+      "failure_callbacks": 1
+    },
+    {
+      "entry": "finish",
+      "clock": "reversal",
+      "fixed_error": "RUN_EXPIRED_OR_CLOCK_INVALID",
+      "terminal_after_recovery": true,
+      "failure_callbacks": 1
+    }
+  ],
+  "invalid_launches": [
+    "INVALID_LAUNCH",
+    "INVALID_LAUNCH",
+    "INVALID_LAUNCH",
+    "INVALID_LAUNCH",
+    "INVALID_LAUNCH",
+    "INVALID_LAUNCH",
+    "INVALID_LAUNCH"
+  ],
+  "successful_inert_exchanges": 139,
+  "closure": [
+    "S1B-FXP-019-F01",
+    "S1B-FXP-019-F02"
+  ]
+}

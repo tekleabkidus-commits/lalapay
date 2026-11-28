@@ -1,0 +1,101 @@
+--- work/watchdog042/test_watchdog_controller_initial.py
++++ candidate-fixture/test_watchdog_controller.py
+@@ -356,5 +356,98 @@
+         for value in (None,out,{'state':'DESTROYED'}):
+             with self.assertRaises(w.WatchdogExecutionUnavailable):c.execute(value)
+ 
++    def test_each_action_reply_failure_boundary(self):
++        expected=['enter-admin-only-teardown','audited-admin-disable-logins-and-terminate-sessions']+FAILURE_ACTIONS
++        for position in range(11):
++            for outcome in ('lost','PARTIAL_REPORTED','FAILED_REPORTED','wrong-id'):
++                s=Seams()
++                def action(raw):
++                    s.requests.append(raw);reply=dict(intent_id=hashlib.sha256(raw).hexdigest(),outcome='ACK_REPORTED')
++                    if len(s.requests)==position+1:
++                        if outcome=='lost':s.produced.append(reply);raise OSError('lost')
++                        if outcome=='wrong-id':reply['intent_id']='0'*64
++                        else:reply['outcome']=outcome
++                    return reply
++                c=w.WatchdogController(s.run,s.inv,observations=s.read,test_actions=action)
++                for _ in range(position+1):out=c.step(orderly=True)
++                self.assertEqual([json.loads(r)['action'] for r in s.requests],expected[:position+1])
++                self.assertPending(out);self.assertEqual(data(out)['progress_blocked'],position>=2)
++                self.assertNotIn(expected[position],data(out)['reported_obligations'])
++                if position<2:
++                    out=c.step(orderly=True);self.assertEqual(json.loads(s.requests[-1])['action'],'revoke-all-access')
++                else:
++                    original=out.metadata
++                    for _ in range(3):self.assertEqual(c.step().metadata,original)
++                self.assertEqual(sum(json.loads(r)['action']==expected[position] for r in s.requests),1)
++
++    def test_each_post_ack_observer_failure_boundary(self):
++        expected=['enter-admin-only-teardown','audited-admin-disable-logins-and-terminate-sessions']+FAILURE_ACTIONS
++        for position in range(11):
++            s=Seams()
++            def read_hook(x):
++                if x.reads==2*(position+1):raise OSError('observer disappeared')
++            s.read_hook=read_hook;c=s.controller()
++            for _ in range(position+1):out=c.step(orderly=True)
++            self.assertPending(out);self.assertTrue(data(out)['progress_blocked'])
++            self.assertIn(expected[position],data(out)['reported_obligations'])
++            self.assertEqual([json.loads(r)['action'] for r in s.requests],expected[:position+1])
++            before=len(s.requests);c.step();self.assertEqual(len(s.requests),before)
++
++    def test_each_family_checked_at_its_actual_action(self):
++        first_action=[0,0,2,3,0,0,4,5,7,7,6,7,8]
++        for index,position in enumerate(first_action):
++            s=Seams();s.obs['health']['host']='FAILED';s.obs['resources'][index]['public_identity_sha256']='f'*64
++            c=s.controller()
++            for _ in range(position+1):out=c.step()
++            self.assertPending(out);self.assertTrue(data(out)['progress_blocked'])
++            self.assertEqual([json.loads(r)['action'] for r in s.requests],FAILURE_ACTIONS[:position])
++            self.assertIn('TARGET_IDENTITY_UNCERTAIN',data(out)['failures'])
++
++    def test_epoch_or_renewal_after_callback_keeps_original(self):
++        for kind in ('epoch','renewal'):
++            s=Seams()
++            def mutate(x):
++                if kind=='epoch':x.obs['clock']['epoch_id']=ident(88)
++                else:
++                    x.obs['original_run']['started_monotonic_ns']+=1000000
++                    x.obs['original_run']['deadline_monotonic_ns']+=1000000
++                    x.obs['original_run']['started_unix_ms']+=1;x.obs['original_run']['expires_at_unix_ms']+=1
++            s.action_hook=mutate;c=s.controller();out=c.step(orderly=True)
++            self.assertPending(out);self.assertEqual(data(out)['original_run'],run())
++            self.assertEqual(len(s.requests),1);self.assertIn('enter-admin-only-teardown',data(out)['reported_obligations'])
++            self.assertIn('CLOCK_EPOCH_CHANGED' if kind=='epoch' else 'ORIGINAL_RUN_CHANGED',data(out)['failures'])
++
++    def test_lifetime_bounds_and_representation_are_not_renewal(self):
++        for duration in (0,-1,1800000000001):
++            r=run();r['deadline_monotonic_ns']=r['started_monotonic_ns']+duration
++            with self.assertRaises(w.WatchdogFailure):w.WatchdogController(r,inventory())
++        for bad in (-1,2**63,True,1.0):
++            r=run();r['started_unix_ms']=bad
++            with self.assertRaises(w.WatchdogFailure):w.WatchdogController(r,inventory())
++        r=run();r['expires_at_unix_ms']-=2
++        with self.assertRaises(w.WatchdogFailure):w.WatchdogController(r,inventory())
++        r=run();r['expires_at_unix_ms']-=1;s=Seams(r);s.obs['clock']['monotonic_ns']=r['deadline_monotonic_ns']
++        out=s.controller().step();self.assertPending(out);self.assertIn('ORIGINAL_DEADLINE_REACHED',data(out)['failures'])
++
++    def test_queued_success_steps_are_serial_without_duplicate_intents(self):
++        s=Seams();s.obs['health']['host']='FAILED';c=s.controller();results=[];errors=[];start=threading.Event()
++        def worker():
++            try:
++                if not start.wait(3):raise RuntimeError('test start timeout')
++                results.append(c.step())
++            except BaseException as exc:errors.append(type(exc).__name__)
++        workers=[threading.Thread(target=worker) for _ in range(12)]
++        try:
++            for worker_thread in workers:worker_thread.start()
++            start.set()
++        finally:
++            start.set()
++            for worker_thread in workers:
++                if worker_thread.ident is not None:worker_thread.join(3)
++        self.assertEqual(errors,[]);self.assertTrue(all(not t.is_alive() for t in workers));self.assertEqual(len(results),12)
++        self.assertEqual([json.loads(r)['action'] for r in s.requests],FAILURE_ACTIONS)
++        self.assertEqual(len(set(s.requests)),9)
++        for out in results:self.assertPending(out)
++
+ 
+ if __name__=='__main__':unittest.main(verbosity=2)

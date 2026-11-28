@@ -1,0 +1,1832 @@
+{
+  "created_at_utc": "2026-09-09T09:06:08.338034+00:00",
+  "result": "PASS_SCOPED",
+  "closed_findings": [
+    "S2B-UI-024-F01 P2"
+  ],
+  "new_findings": [],
+  "request_files": 755,
+  "frontend_inputs": 119,
+  "frontend_delta": [
+    {
+      "path": "frontend/apps/backoffice/src/OnBehalfExamples.tsx",
+      "state": "CHANGED",
+      "old_sha256": "c62eb0a697d40aa71a215e28308c779c45fa51ae2e717b070a438d3f2e116337",
+      "sha256": "164ee81ba3b6647cfe359103967b70c9ab54e1b6356815f92540689b25d28d9f"
+    },
+    {
+      "path": "frontend/tests/browser/on-behalf-copy-repair.spec.ts",
+      "state": "ADDED",
+      "old_sha256": null,
+      "sha256": "7d851b42ed35caf0b9018450822e781ea58ca17b8dc4023a30f6c47d9c32ba5f"
+    }
+  ],
+  "built_artifacts": 16,
+  "unchanged_artifacts": 13,
+  "software_identities": 135,
+  "source_context_units": 92,
+  "unchanged024_source_units": 89,
+  "added_consent_units": [
+    "SRC077-U0023",
+    "SRC077-U0026",
+    "SRC078-U0018"
+  ],
+  "bounded_aspects": 20,
+  "records": [
+    {
+      "path": "delivery/ui/U00/EXECUTION.md",
+      "REQ025_prefix_preserved": true,
+      "append_bytes": 7097,
+      "sha256": "c087bcb1d317e8a34fe0db4be3906108ba83452d7fbaa1902865373aebb8e05b"
+    },
+    {
+      "path": "claude-codex-stage-kit-1.0.1/ui/U00/SESSION-HANDOFF.md",
+      "REQ025_prefix_preserved": true,
+      "append_bytes": 7097,
+      "sha256": "0b030f0d0d130a4a17bd0d75c4211435a944f7710b5e9d8e74d251c0714cecc8"
+    },
+    {
+      "path": "delivery/ui/U00/U0.01/EXECUTION.md",
+      "REQ025_prefix_preserved": true,
+      "append_bytes": 7171,
+      "sha256": "e31798a7a53fddd2da94cfbb27e1cba8be3901de610b358814d434182c88eea7"
+    },
+    {
+      "path": "claude-codex-stage-kit-1.0.1/ui/U00/U0.01/SESSION-HANDOFF.md",
+      "REQ025_prefix_preserved": true,
+      "append_bytes": 7171,
+      "sha256": "f66de9c357e2c85c04f1a70dc696e0308336dc3bdb3ab5f57e1cea82370437e8"
+    },
+    {
+      "path": "delivery/ui/U00/U0.02/EXECUTION.md",
+      "REQ025_prefix_preserved": true,
+      "append_bytes": 7183,
+      "sha256": "cd87ec1806ec480f3b410729f2dd9f138a992f86f201e054d581578b9f40c386"
+    },
+    {
+      "path": "claude-codex-stage-kit-1.0.1/ui/U00/U0.02/SESSION-HANDOFF.md",
+      "REQ025_prefix_preserved": true,
+      "append_bytes": 7183,
+      "sha256": "b10317f8654bbc965e1e4a6ee390e53ed5e24cd77dfc6ceb24c417fadbc1f9b6"
+    },
+    {
+      "path": "delivery/ui/U00/U0.03/EXECUTION.md",
+      "REQ025_prefix_preserved": true,
+      "append_bytes": 7118,
+      "sha256": "1a15f62b088c2674fca1008de3534ecc0c70687b9a9060822ca0db0026f45d60"
+    },
+    {
+      "path": "claude-codex-stage-kit-1.0.1/ui/U00/U0.03/SESSION-HANDOFF.md",
+      "REQ025_prefix_preserved": true,
+      "append_bytes": 7118,
+      "sha256": "74476685b629e13c243c6c2a0595f70aff26443d71d17504b5cd8c16ae8724a6"
+    },
+    {
+      "path": "delivery/ui/U00/U0.04/EXECUTION.md",
+      "REQ025_prefix_preserved": true,
+      "append_bytes": 7185,
+      "sha256": "98cfd4db78888791a64c5e344d3f9eaa720f24c07e75fd4c74aaf7ea8ca4524e"
+    },
+    {
+      "path": "claude-codex-stage-kit-1.0.1/ui/U00/U0.04/SESSION-HANDOFF.md",
+      "REQ025_prefix_preserved": true,
+      "append_bytes": 7185,
+      "sha256": "f6f097557f4d1729eb60a6658c66fed8cfa72ea4644c0aa3c44f20b0e5782879"
+    }
+  ],
+  "paired_appends": 5,
+  "B024_disposition": {
+    "reportPath": "supervision/reviews/S2B/review-024/S2B-UI-024.md",
+    "reportSha256": "526aacd3ccb3c362eb18be6cc4dc1b838214523b5c7d4a0534bae1fa7abe5167",
+    "manifestPath": "supervision/reviews/S2B/review-024/REPORT-MANIFEST.json",
+    "manifestSha256": "61b7d8db03d4eca18db95a1a787c4b81bd9497d8c92c373391d4e2806e817ae7",
+    "verifiedFiles": 1232,
+    "disposition": "CHANGES_REQUESTED_ONE_P2_REPAIRED_LOCALLY_PENDING_B026_RETEST",
+    "confidence": "high",
+    "findingId": "S2B-UI-024-F01",
+    "findingScope": "Seven displayed action/regime titles retain prior consent on14change/true-default-restoration transitions. Native custom/dual reproduction confirms. A-confirmed confirmation-label/audit-notice cases and026fix are outside B024verdict.",
+    "evidence": "Independent clean install66unit146browser/allchecks,134software identitiesmatch;90material/edit resets48checker negatives andscope/permission/cashprecision controls pass.89source-context17aspects, producer3prototype119inputhistories and118inputcanonical, tenrecords two-stageprefixes, B022351/B0231093 verified.",
+    "history": "Original15probes8pass5truefail2reviewer Notice-selectorerrors; correctednotice-only2truefail. All17page/console/nonGETattachments empty. First2Bverifier bookkeepingassertions failed; exact originals/raw retained, thirdPASS. Priorreports ZERO_MISMATCHES.",
+    "qualification": "Complete supplied checker only; inaccessible-evidence rejectionOPEN. PNF notesoptional, frontend encouragement/domainAPI requirementqualified. No authenticated hash/session/MFA/Files/approval/provider/financial operation or AT/device/copy/deployed qualification. User allgood visualdirectiononly,4870untouched; noHEAD/U0NOT_GRANTED.",
+    "AReview": "Full final report read andall1232entries verified; confirmed seven-title defect mapped to exact current-copy repair. No B report edits or premature independent closure."
+  },
+  "capture_attempts": {
+    "failedAttempt": {
+      "scriptPath": "capture-first-attempt.py",
+      "scriptSha256": "5b55bb58e32b8ca28e5e6a472546407c73658aa1bba573a4550d8cc392418992",
+      "failure": "AssertionError at len(ri)==120; both archived runs119, all input bytes match. Existing original024playwright.repair.config.ts was rewritten in isolation, not a new file.",
+      "toolTranscriptExcerpt": "capture-checkpoint.py line22: ri=json.loads((run/INPUT-MANIFEST.json).read_text());assert len(ri)==120 and all(...); AssertionError. Shell then reported026 capture failed; inspect before retry.",
+      "rawProcessStream": "NOT_SEPARATELY_CAPTURED; tool transcript excerpt only",
+      "mutationBeforeFailure": "Copied final119input archives; no dist move, handoff append or request directory creation."
+    },
+    "preexistingConfigSha256": "16942b25ad2e30cc361a13ccfc6e41a087a81fac81fd06f61a6c8a343e69451e",
+    "targetedArchives": [
+      {
+        "run": "baseline-20260909T083819Z",
+        "count": 119,
+        "configSha256": "2e0b2666f2c0a25c1daae4941d6fc92e4fb3682d9f016082ce041de845e3e006",
+        "allArchivesMatch": true
+      },
+      {
+        "run": "fixed-20260909T084014Z",
+        "count": 119,
+        "configSha256": "2e0b2666f2c0a25c1daae4941d6fc92e4fb3682d9f016082ce041de845e3e006",
+        "allArchivesMatch": true
+      }
+    ],
+    "verifiedUnchangedRecords": [
+      {
+        "path": "delivery/ui/U00/EXECUTION.md",
+        "sha256": "a5eecf09100241c816e6c5a9a06b3c5857372c72eb2574a29eae527dff4b2915"
+      },
+      {
+        "path": "claude-codex-stage-kit-1.0.1/ui/U00/SESSION-HANDOFF.md",
+        "sha256": "41a0ff712a562f87562ea9f2544915e14bc4fe33d8f95b874a5eba4409b5de91"
+      },
+      {
+        "path": "delivery/ui/U00/U0.01/EXECUTION.md",
+        "sha256": "e974affdcb13b51600b3d575c00d6b6faacddcbff254690cee4e6a2f1f1cbd5d"
+      },
+      {
+        "path": "claude-codex-stage-kit-1.0.1/ui/U00/U0.01/SESSION-HANDOFF.md",
+        "sha256": "334f27d19ac88a99a3be8a678b5a391ec1972fb99f538380c4585070893b1f47"
+      },
+      {
+        "path": "delivery/ui/U00/U0.02/EXECUTION.md",
+        "sha256": "b7243225cb627fc4f89a6d9ce6324dbf387b90144889dc53cd666014eb1fa9fb"
+      },
+      {
+        "path": "claude-codex-stage-kit-1.0.1/ui/U00/U0.02/SESSION-HANDOFF.md",
+        "sha256": "2ecb458142827c8a6141ba93139538ce238839637f1d6e3c68eb423b8e626dbb"
+      },
+      {
+        "path": "delivery/ui/U00/U0.03/EXECUTION.md",
+        "sha256": "ce0c8c1a947b876a69992a20e4bb505e00e163e1157ae7bf60103af1b89dd0a9"
+      },
+      {
+        "path": "claude-codex-stage-kit-1.0.1/ui/U00/U0.03/SESSION-HANDOFF.md",
+        "sha256": "77f4d27ec6ca2b16f4b1f7d4fc33dfbb23b5351b5e0cdd8557482344c873a248"
+      },
+      {
+        "path": "delivery/ui/U00/U0.04/EXECUTION.md",
+        "sha256": "03a386df0ed7abf3fdbe7a76af5849de277a0d8b5eef464d112a5606d091592e"
+      },
+      {
+        "path": "claude-codex-stage-kit-1.0.1/ui/U00/U0.04/SESSION-HANDOFF.md",
+        "sha256": "e06fce38425ad31b2870e3302a182c7e162bb33960fe3d16b949c0f36d840c78"
+      }
+    ],
+    "requestAbsent": true,
+    "distBackupAbsent": true,
+    "correctedScriptSha256": "8a06dc8e8f5298214a93e1d9e0170ead9a450791c915d7f1c1d032d07694fc50",
+    "softwareChanged": "NONE"
+  },
+  "producer_runs": [
+    {
+      "name": "baseline-20260909T083819Z",
+      "input_count": 119,
+      "command_exits": [
+        0,
+        0,
+        1
+      ],
+      "browser_stats": {
+        "startTime": "2026-09-09T08:38:26.726Z",
+        "duration": 54229.763,
+        "expected": 0,
+        "skipped": 0,
+        "unexpected": 9,
+        "flaky": 0
+      }
+    },
+    {
+      "name": "fixed-20260909T084014Z",
+      "input_count": 119,
+      "command_exits": [
+        0,
+        0,
+        0
+      ],
+      "browser_stats": {
+        "startTime": "2026-09-09T08:40:21.294Z",
+        "duration": 14940.613000000001,
+        "expected": 9,
+        "skipped": 0,
+        "unexpected": 0,
+        "flaky": 0
+      }
+    },
+    {
+      "name": "20260909T084126Z",
+      "input_count": 119,
+      "command_exits": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "browser_stats": {
+        "startTime": "2026-09-09T08:41:38.032Z",
+        "duration": 291010.56,
+        "expected": 155,
+        "skipped": 0,
+        "unexpected": 0,
+        "flaky": 0
+      }
+    }
+  ],
+  "producer_baseline_failures": [
+    {
+      "title": "on behalf current exactTitle changes and reverts invalidate consent while equal unused and outside copy preserve drafts",
+      "status": "failed",
+      "errors": [
+        "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).not.\u001b[22mtoBeChecked\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator:  getByRole('dialog').getByRole('checkbox')\nExpected: not checked\nReceived: checked\nTimeout:  3000ms\n\nCall log:\n\u001b[2m  - Expect \"not toBeChecked\" getByRole('dialog').getByRole('checkbox') with timeout 3000ms\u001b[22m\n\u001b[2m  - waiting for getByRole('dialog').getByRole('checkbox')\u001b[22m\n\u001b[2m    10 \u00d7 locator resolved to <input type=\"checkbox\"/>\u001b[22m\n\u001b[2m       - unexpected value \"checked\"\u001b[22m\n\n\n  23 |   else if(key==='complete')await expect(dialog.getByRole('button',{name:expected,exact:true})).toBeVisible();\n  24 |   else await expect(dialog.getByText(expected,{exact:true})).toBeVisible();\n> 25 |   await expect(box).not.toBeChecked();await expect(cancel).toBeFocused();\n     |                         ^\n  26 |   currentComplete=key==='complete'?expected:onBehalfCopy.complete;await expect(dialog.getByRole('button',{name:currentComplete,exact:true})).toBeDisabled();\n  27 |   expect(await dialog.getByRole('textbox').evaluateAll(elements=>elements.map(element=>(element as HTMLInputElement).value))).toEqual(originalFields);\n  28 |   await box.check();await editor.focus();await update(page,copy);await expect(box).toBeChecked();await expect(editor).toBeFocused();\n    at C:\\Users\\Kidus\\Documents\\ChatGPT\\Lapay\\frontend\\.verification\\consent-repair-026-baseline-20260909T083819Z\\frontend\\tests\\browser\\on-behalf-copy-repair.spec.ts:25:25"
+      ],
+      "attachments": []
+    },
+    {
+      "title": "on behalf current customTitle changes and reverts invalidate consent while equal unused and outside copy preserve drafts",
+      "status": "failed",
+      "errors": [
+        "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).not.\u001b[22mtoBeChecked\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator:  getByRole('dialog').getByRole('checkbox')\nExpected: not checked\nReceived: checked\nTimeout:  3000ms\n\nCall log:\n\u001b[2m  - Expect \"not toBeChecked\" getByRole('dialog').getByRole('checkbox') with timeout 3000ms\u001b[22m\n\u001b[2m  - waiting for getByRole('dialog').getByRole('checkbox')\u001b[22m\n\u001b[2m    10 \u00d7 locator resolved to <input type=\"checkbox\"/>\u001b[22m\n\u001b[2m       - unexpected value \"checked\"\u001b[22m\n\n\n  23 |   else if(key==='complete')await expect(dialog.getByRole('button',{name:expected,exact:true})).toBeVisible();\n  24 |   else await expect(dialog.getByText(expected,{exact:true})).toBeVisible();\n> 25 |   await expect(box).not.toBeChecked();await expect(cancel).toBeFocused();\n     |                         ^\n  26 |   currentComplete=key==='complete'?expected:onBehalfCopy.complete;await expect(dialog.getByRole('button',{name:currentComplete,exact:true})).toBeDisabled();\n  27 |   expect(await dialog.getByRole('textbox').evaluateAll(elements=>elements.map(element=>(element as HTMLInputElement).value))).toEqual(originalFields);\n  28 |   await box.check();await editor.focus();await update(page,copy);await expect(box).toBeChecked();await expect(editor).toBeFocused();\n    at C:\\Users\\Kidus\\Documents\\ChatGPT\\Lapay\\frontend\\.verification\\consent-repair-026-baseline-20260909T083819Z\\frontend\\tests\\browser\\on-behalf-copy-repair.spec.ts:25:25"
+      ],
+      "attachments": []
+    },
+    {
+      "title": "on behalf current pnfTitle changes and reverts invalidate consent while equal unused and outside copy preserve drafts",
+      "status": "failed",
+      "errors": [
+        "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).not.\u001b[22mtoBeChecked\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator:  getByRole('dialog').getByRole('checkbox')\nExpected: not checked\nReceived: checked\nTimeout:  3000ms\n\nCall log:\n\u001b[2m  - Expect \"not toBeChecked\" getByRole('dialog').getByRole('checkbox') with timeout 3000ms\u001b[22m\n\u001b[2m  - waiting for getByRole('dialog').getByRole('checkbox')\u001b[22m\n\u001b[2m    10 \u00d7 locator resolved to <input type=\"checkbox\"/>\u001b[22m\n\u001b[2m       - unexpected value \"checked\"\u001b[22m\n\n\n  23 |   else if(key==='complete')await expect(dialog.getByRole('button',{name:expected,exact:true})).toBeVisible();\n  24 |   else await expect(dialog.getByText(expected,{exact:true})).toBeVisible();\n> 25 |   await expect(box).not.toBeChecked();await expect(cancel).toBeFocused();\n     |                         ^\n  26 |   currentComplete=key==='complete'?expected:onBehalfCopy.complete;await expect(dialog.getByRole('button',{name:currentComplete,exact:true})).toBeDisabled();\n  27 |   expect(await dialog.getByRole('textbox').evaluateAll(elements=>elements.map(element=>(element as HTMLInputElement).value))).toEqual(originalFields);\n  28 |   await box.check();await editor.focus();await update(page,copy);await expect(box).toBeChecked();await expect(editor).toBeFocused();\n    at C:\\Users\\Kidus\\Documents\\ChatGPT\\Lapay\\frontend\\.verification\\consent-repair-026-baseline-20260909T083819Z\\frontend\\tests\\browser\\on-behalf-copy-repair.spec.ts:25:25"
+      ],
+      "attachments": []
+    },
+    {
+      "title": "on behalf current approveTitle changes and reverts invalidate consent while equal unused and outside copy preserve drafts",
+      "status": "failed",
+      "errors": [
+        "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).not.\u001b[22mtoBeChecked\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator:  getByRole('dialog').getByRole('checkbox')\nExpected: not checked\nReceived: checked\nTimeout:  3000ms\n\nCall log:\n\u001b[2m  - Expect \"not toBeChecked\" getByRole('dialog').getByRole('checkbox') with timeout 3000ms\u001b[22m\n\u001b[2m  - waiting for getByRole('dialog').getByRole('checkbox')\u001b[22m\n\u001b[2m    10 \u00d7 locator resolved to <input type=\"checkbox\"/>\u001b[22m\n\u001b[2m       - unexpected value \"checked\"\u001b[22m\n\n\n  23 |   else if(key==='complete')await expect(dialog.getByRole('button',{name:expected,exact:true})).toBeVisible();\n  24 |   else await expect(dialog.getByText(expected,{exact:true})).toBeVisible();\n> 25 |   await expect(box).not.toBeChecked();await expect(cancel).toBeFocused();\n     |                         ^\n  26 |   currentComplete=key==='complete'?expected:onBehalfCopy.complete;await expect(dialog.getByRole('button',{name:currentComplete,exact:true})).toBeDisabled();\n  27 |   expect(await dialog.getByRole('textbox').evaluateAll(elements=>elements.map(element=>(element as HTMLInputElement).value))).toEqual(originalFields);\n  28 |   await box.check();await editor.focus();await update(page,copy);await expect(box).toBeChecked();await expect(editor).toBeFocused();\n    at C:\\Users\\Kidus\\Documents\\ChatGPT\\Lapay\\frontend\\.verification\\consent-repair-026-baseline-20260909T083819Z\\frontend\\tests\\browser\\on-behalf-copy-repair.spec.ts:25:25"
+      ],
+      "attachments": []
+    },
+    {
+      "title": "on behalf current rejectTitle changes and reverts invalidate consent while equal unused and outside copy preserve drafts",
+      "status": "failed",
+      "errors": [
+        "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).not.\u001b[22mtoBeChecked\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator:  getByRole('dialog').getByRole('checkbox')\nExpected: not checked\nReceived: checked\nTimeout:  3000ms\n\nCall log:\n\u001b[2m  - Expect \"not toBeChecked\" getByRole('dialog').getByRole('checkbox') with timeout 3000ms\u001b[22m\n\u001b[2m  - waiting for getByRole('dialog').getByRole('checkbox')\u001b[22m\n\u001b[2m    10 \u00d7 locator resolved to <input type=\"checkbox\"/>\u001b[22m\n\u001b[2m       - unexpected value \"checked\"\u001b[22m\n\n\n  23 |   else if(key==='complete')await expect(dialog.getByRole('button',{name:expected,exact:true})).toBeVisible();\n  24 |   else await expect(dialog.getByText(expected,{exact:true})).toBeVisible();\n> 25 |   await expect(box).not.toBeChecked();await expect(cancel).toBeFocused();\n     |                         ^\n  26 |   currentComplete=key==='complete'?expected:onBehalfCopy.complete;await expect(dialog.getByRole('button',{name:currentComplete,exact:true})).toBeDisabled();\n  27 |   expect(await dialog.getByRole('textbox').evaluateAll(elements=>elements.map(element=>(element as HTMLInputElement).value))).toEqual(originalFields);\n  28 |   await box.check();await editor.focus();await update(page,copy);await expect(box).toBeChecked();await expect(editor).toBeFocused();\n    at C:\\Users\\Kidus\\Documents\\ChatGPT\\Lapay\\frontend\\.verification\\consent-repair-026-baseline-20260909T083819Z\\frontend\\tests\\browser\\on-behalf-copy-repair.spec.ts:25:25"
+      ],
+      "attachments": []
+    },
+    {
+      "title": "on behalf current dualTitle changes and reverts invalidate consent while equal unused and outside copy preserve drafts",
+      "status": "failed",
+      "errors": [
+        "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).not.\u001b[22mtoBeChecked\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator:  getByRole('dialog').getByRole('checkbox')\nExpected: not checked\nReceived: checked\nTimeout:  3000ms\n\nCall log:\n\u001b[2m  - Expect \"not toBeChecked\" getByRole('dialog').getByRole('checkbox') with timeout 3000ms\u001b[22m\n\u001b[2m  - waiting for getByRole('dialog').getByRole('checkbox')\u001b[22m\n\u001b[2m    10 \u00d7 locator resolved to <input type=\"checkbox\"/>\u001b[22m\n\u001b[2m       - unexpected value \"checked\"\u001b[22m\n\n\n  23 |   else if(key==='complete')await expect(dialog.getByRole('button',{name:expected,exact:true})).toBeVisible();\n  24 |   else await expect(dialog.getByText(expected,{exact:true})).toBeVisible();\n> 25 |   await expect(box).not.toBeChecked();await expect(cancel).toBeFocused();\n     |                         ^\n  26 |   currentComplete=key==='complete'?expected:onBehalfCopy.complete;await expect(dialog.getByRole('button',{name:currentComplete,exact:true})).toBeDisabled();\n  27 |   expect(await dialog.getByRole('textbox').evaluateAll(elements=>elements.map(element=>(element as HTMLInputElement).value))).toEqual(originalFields);\n  28 |   await box.check();await editor.focus();await update(page,copy);await expect(box).toBeChecked();await expect(editor).toBeFocused();\n    at C:\\Users\\Kidus\\Documents\\ChatGPT\\Lapay\\frontend\\.verification\\consent-repair-026-baseline-20260909T083819Z\\frontend\\tests\\browser\\on-behalf-copy-repair.spec.ts:25:25"
+      ],
+      "attachments": []
+    },
+    {
+      "title": "on behalf current singleTitle changes and reverts invalidate consent while equal unused and outside copy preserve drafts",
+      "status": "failed",
+      "errors": [
+        "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).not.\u001b[22mtoBeChecked\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator:  getByRole('dialog').getByRole('checkbox')\nExpected: not checked\nReceived: checked\nTimeout:  3000ms\n\nCall log:\n\u001b[2m  - Expect \"not toBeChecked\" getByRole('dialog').getByRole('checkbox') with timeout 3000ms\u001b[22m\n\u001b[2m  - waiting for getByRole('dialog').getByRole('checkbox')\u001b[22m\n\u001b[2m    10 \u00d7 locator resolved to <input type=\"checkbox\"/>\u001b[22m\n\u001b[2m       - unexpected value \"checked\"\u001b[22m\n\n\n  23 |   else if(key==='complete')await expect(dialog.getByRole('button',{name:expected,exact:true})).toBeVisible();\n  24 |   else await expect(dialog.getByText(expected,{exact:true})).toBeVisible();\n> 25 |   await expect(box).not.toBeChecked();await expect(cancel).toBeFocused();\n     |                         ^\n  26 |   currentComplete=key==='complete'?expected:onBehalfCopy.complete;await expect(dialog.getByRole('button',{name:currentComplete,exact:true})).toBeDisabled();\n  27 |   expect(await dialog.getByRole('textbox').evaluateAll(elements=>elements.map(element=>(element as HTMLInputElement).value))).toEqual(originalFields);\n  28 |   await box.check();await editor.focus();await update(page,copy);await expect(box).toBeChecked();await expect(editor).toBeFocused();\n    at C:\\Users\\Kidus\\Documents\\ChatGPT\\Lapay\\frontend\\.verification\\consent-repair-026-baseline-20260909T083819Z\\frontend\\tests\\browser\\on-behalf-copy-repair.spec.ts:25:25"
+      ],
+      "attachments": []
+    },
+    {
+      "title": "on behalf current complete changes and reverts invalidate consent while equal unused and outside copy preserve drafts",
+      "status": "failed",
+      "errors": [
+        "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).not.\u001b[22mtoBeChecked\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator:  getByRole('dialog').getByRole('checkbox')\nExpected: not checked\nReceived: checked\nTimeout:  3000ms\n\nCall log:\n\u001b[2m  - Expect \"not toBeChecked\" getByRole('dialog').getByRole('checkbox') with timeout 3000ms\u001b[22m\n\u001b[2m  - waiting for getByRole('dialog').getByRole('checkbox')\u001b[22m\n\u001b[2m    10 \u00d7 locator resolved to <input type=\"checkbox\"/>\u001b[22m\n\u001b[2m       - unexpected value \"checked\"\u001b[22m\n\n\n  23 |   else if(key==='complete')await expect(dialog.getByRole('button',{name:expected,exact:true})).toBeVisible();\n  24 |   else await expect(dialog.getByText(expected,{exact:true})).toBeVisible();\n> 25 |   await expect(box).not.toBeChecked();await expect(cancel).toBeFocused();\n     |                         ^\n  26 |   currentComplete=key==='complete'?expected:onBehalfCopy.complete;await expect(dialog.getByRole('button',{name:currentComplete,exact:true})).toBeDisabled();\n  27 |   expect(await dialog.getByRole('textbox').evaluateAll(elements=>elements.map(element=>(element as HTMLInputElement).value))).toEqual(originalFields);\n  28 |   await box.check();await editor.focus();await update(page,copy);await expect(box).toBeChecked();await expect(editor).toBeFocused();\n    at C:\\Users\\Kidus\\Documents\\ChatGPT\\Lapay\\frontend\\.verification\\consent-repair-026-baseline-20260909T083819Z\\frontend\\tests\\browser\\on-behalf-copy-repair.spec.ts:25:25"
+      ],
+      "attachments": []
+    },
+    {
+      "title": "on behalf current audit changes and reverts invalidate consent while equal unused and outside copy preserve drafts",
+      "status": "failed",
+      "errors": [
+        "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).not.\u001b[22mtoBeChecked\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator:  getByRole('dialog').getByRole('checkbox')\nExpected: not checked\nReceived: checked\nTimeout:  3000ms\n\nCall log:\n\u001b[2m  - Expect \"not toBeChecked\" getByRole('dialog').getByRole('checkbox') with timeout 3000ms\u001b[22m\n\u001b[2m  - waiting for getByRole('dialog').getByRole('checkbox')\u001b[22m\n\u001b[2m    10 \u00d7 locator resolved to <input type=\"checkbox\"/>\u001b[22m\n\u001b[2m       - unexpected value \"checked\"\u001b[22m\n\n\n  23 |   else if(key==='complete')await expect(dialog.getByRole('button',{name:expected,exact:true})).toBeVisible();\n  24 |   else await expect(dialog.getByText(expected,{exact:true})).toBeVisible();\n> 25 |   await expect(box).not.toBeChecked();await expect(cancel).toBeFocused();\n     |                         ^\n  26 |   currentComplete=key==='complete'?expected:onBehalfCopy.complete;await expect(dialog.getByRole('button',{name:currentComplete,exact:true})).toBeDisabled();\n  27 |   expect(await dialog.getByRole('textbox').evaluateAll(elements=>elements.map(element=>(element as HTMLInputElement).value))).toEqual(originalFields);\n  28 |   await box.check();await editor.focus();await update(page,copy);await expect(box).toBeChecked();await expect(editor).toBeFocused();\n    at C:\\Users\\Kidus\\Documents\\ChatGPT\\Lapay\\frontend\\.verification\\consent-repair-026-baseline-20260909T083819Z\\frontend\\tests\\browser\\on-behalf-copy-repair.spec.ts:25:25"
+      ],
+      "attachments": []
+    }
+  ],
+  "producer_fixed_copy_checks": {
+    "cases": 9,
+    "fresh_change_restore_resets": 18,
+    "equal_packs": 18,
+    "outside_unused": 9
+  },
+  "independent_browser": {
+    "startTime": "2026-09-09T08:56:33.369Z",
+    "duration": 244317.835,
+    "expected": 155,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  },
+  "independent_probes": [
+    {
+      "run": "independent-probes",
+      "stats": {
+        "startTime": "2026-09-09T08:57:55.177Z",
+        "duration": 41738.678,
+        "expected": 13,
+        "skipped": 0,
+        "unexpected": 0,
+        "flaky": 0
+      },
+      "tests": [
+        {
+          "title": "exact: reviewed content and draft changes reset consent, current harmless copy preserves it",
+          "status": "passed",
+          "errors": [],
+          "attachments": [
+            {
+              "name": "material-edits",
+              "sha256": "59bb4528481d563c1a3ad644cba8253fa8281e7108a4d09bf96fe1b38ba3e643",
+              "value": [
+                {
+                  "copy": {
+                    "reference": "B current reviewed text"
+                  },
+                  "reset": true
+                },
+                {
+                  "copy": {},
+                  "reset": true
+                },
+                {
+                  "copy": {
+                    "requested": "B current reviewed text"
+                  },
+                  "reset": true
+                },
+                {
+                  "copy": {},
+                  "reset": true
+                },
+                {
+                  "copy": {
+                    "agent": "B current reviewed text"
+                  },
+                  "reset": true
+                },
+                {
+                  "copy": {},
+                  "reset": true
+                },
+                {
+                  "copy": {
+                    "bankTransfer": "B current reviewed text"
+                  },
+                  "reset": true
+                },
+                {
+                  "copy": {},
+                  "reset": true
+                },
+                {
+                  "copy": {
+                    "evidence": "B current reviewed text"
+                  },
+                  "reset": true
+                },
+                {
+                  "copy": {},
+                  "reset": true
+                },
+                {
+                  "copy": {
+                    "notesHint": "B current reviewed text"
+                  },
+                  "reset": true
+                },
+                {
+                  "copy": {},
+                  "reset": true
+                },
+                {
+                  "copy": {
+                    "confirmAffirmation": "B current reviewed text"
+                  },
+                  "reset": true
+                },
+                {
+                  "copy": {},
+                  "reset": true
+                },
+                {
+                  "copy": {
+                    "exactConsequence": "B current reviewed text"
+                  },
+                  "reset": true
+                },
+                {
+                  "copy": {},
+                  "reset": true
+                },
+                {
+                  "edit": "B024 reviewed evidence revised",
+                  "reset": true
+                },
+                {
+                  "edit": "B024 reviewed evidence",
+                  "reset": true
+                }
+              ]
+            },
+            {
+              "name": "console-and-mutations",
+              "sha256": "b35cd0a9afa7f3ee66017cd61a7a781a427a8c683203715111d050e8dd407cb5",
+              "value": {
+                "errors": [],
+                "requests": []
+              }
+            }
+          ]
+        },
+        {
+          "title": "custom: reviewed content and draft changes reset consent, current harmless copy preserves it",
+          "status": "passed",
+          "errors": [],
+          "attachments": [
+            {
+              "name": "material-edits",
+              "sha256": "d7a5c1a7a55937b99889c33c264cf122ec95c7aeaf93bdbdff44142409dbb61c",
+              "value": [
+                {
+                  "copy": {
+                    "reference": "B current reviewed text"
+                  },
+                  "reset": true
+                },
+                {
+                  "copy": {},
+                  "reset": true
+                },
+                {
+                  "copy": {
+                    "requested": "B current reviewed text"
+                  },
+                  "reset": true
+                },
+                {
+                  "copy": {},
+                  "reset": true
+                },
+                {
+                  "copy": {
+                    "agent": "B current reviewed text"
+                  },
+                  "reset": true
+                },
+                {
+                  "copy": {},
+                  "reset": true
+                },
+                {
+                  "copy": {
+                    "bankTransfer": "B current reviewed text"
+                  },
+                  "reset": true
+                },
+                {
+                  "copy": {},
+                  "reset": true
+                },
+                {
+                  "copy": {
+                    "evidence": "B current reviewed text"
+                  },
+                  "reset": true
+                },
+                {
+                  "copy": {},
+                  "reset": true
+                },
+                {
+                  "copy": {
+                    "notesHint": "B current reviewed text"
+                  },
+                  "reset": true
+                },
+                {
+                  "copy": {},
+                  "reset": true
+                },
+                {
+                  "copy": {
+                    "confirmAffirmation": "B current reviewed text"
+                  },
+                  "reset": true
+                },
+                {
+                  "copy": {},
+                  "reset": true
+                },
+                {
+                  "copy": {
+                    "upwardConsequence": "B current reviewed text"
+                  },
+                  "reset": true
+                },
+                {
+                  "copy": {},
+                  "reset": true
+                },
+                {
+                  "edit": "2500.00 revised",
+                  "reset": true
+                },
+                {
+                  "edit": "2500.00",
+                  "reset": true
+                }
+              ]
+            },
+            {
+              "name": "console-and-mutations",
+              "sha256": "b35cd0a9afa7f3ee66017cd61a7a781a427a8c683203715111d050e8dd407cb5",
+              "value": {
+                "errors": [],
+                "requests": []
+              }
+            }
+          ]
+        },
+        {
+          "title": "pnf: reviewed content and draft changes reset consent, current harmless copy preserves it",
+          "status": "passed",
+          "errors": [],
+          "attachments": [
+            {
+              "name": "material-edits",
+              "sha256": "178718e6a8d38582eb7d057b9fbef7b914dc662209e8247c152750e305339de1",
+              "value": [
+                {
+                  "copy": {
+                    "reference": "B current reviewed text"
+                  },
+                  "reset": true
+                },
+                {
+                  "copy": {},
+                  "reset": true
+                },
+                {
+                  "copy": {
+                    "requested": "B current reviewed text"
+                  },
+                  "reset": true
+                },
+                {
+                  "copy": {},
+                  "reset": true
+                },
+                {
+                  "copy": {
+                    "agent": "B current reviewed text"
+                  },
+                  "reset": true
+                },
+                {
+                  "copy": {},
+                  "reset": true
+                },
+                {
+                  "copy": {
+                    "bankTransfer": "B current reviewed text"
+                  },
+                  "reset": true
+                },
+                {
+                  "copy": {},
+                  "reset": true
+                },
+                {
+                  "copy": {
+                    "evidence": "B current reviewed text"
+                  },
+                  "reset": true
+                },
+                {
+                  "copy": {},
+                  "reset": true
+                },
+                {
+                  "copy": {
+                    "notesHint": "B current reviewed text"
+                  },
+                  "reset": true
+                },
+                {
+                  "copy": {},
+                  "reset": true
+                },
+                {
+                  "copy": {
+                    "pnfAffirmation": "B current reviewed text"
+                  },
+                  "reset": true
+                },
+                {
+                  "copy": {},
+                  "reset": true
+                },
+                {
+                  "copy": {
+                    "pnfConsequence": "B current reviewed text"
+                  },
+                  "reset": true
+                },
+                {
+                  "copy": {},
+                  "reset": true
+                },
+                {
+                  "edit": "B024 reviewed evidence revised",
+                  "reset": true
+                },
+                {
+                  "edit": "B024 reviewed evidence",
+                  "reset": true
+                }
+              ]
+            },
+            {
+              "name": "console-and-mutations",
+              "sha256": "b35cd0a9afa7f3ee66017cd61a7a781a427a8c683203715111d050e8dd407cb5",
+              "value": {
+                "errors": [],
+                "requests": []
+              }
+            }
+          ]
+        },
+        {
+          "title": "approve: reviewed content and draft changes reset consent, current harmless copy preserves it",
+          "status": "passed",
+          "errors": [],
+          "attachments": [
+            {
+              "name": "material-edits",
+              "sha256": "4e37a8eb9650127ab0677d62f1c70beeeb89af94bfca8c75d0e092bb7cf09ddd",
+              "value": [
+                {
+                  "copy": {
+                    "reference": "B current reviewed text"
+                  },
+                  "reset": true
+                },
+                {
+                  "copy": {},
+                  "reset": true
+                },
+                {
+                  "copy": {
+                    "requested": "B current reviewed text"
+                  },
+                  "reset": true
+                },
+                {
+                  "copy": {},
+                  "reset": true
+                },
+                {
+                  "copy": {
+                    "agent": "B current reviewed text"
+                  },
+                  "reset": true
+                },
+                {
+                  "copy": {},
+                  "reset": true
+                },
+                {
+                  "copy": {
+                    "bankTransfer": "B current reviewed text"
+                  },
+                  "reset": true
+                },
+                {
+                  "copy": {},
+                  "reset": true
+                },
+                {
+                  "copy": {
+                    "evidence": "B current reviewed text"
+                  },
+                  "reset": true
+                },
+                {
+                  "copy": {},
+                  "reset": true
+                },
+                {
+                  "copy": {
+                    "sealedReason": "B current reviewed text"
+                  },
+                  "reset": true
+                },
+                {
+                  "copy": {},
+                  "reset": true
+                },
+                {
+                  "copy": {
+                    "checkerAffirmation": "B current reviewed text"
+                  },
+                  "reset": true
+                },
+                {
+                  "copy": {},
+                  "reset": true
+                },
+                {
+                  "copy": {
+                    "upwardConsequence": "B current reviewed text"
+                  },
+                  "reset": true
+                },
+                {
+                  "copy": {},
+                  "reset": true
+                },
+                {
+                  "edit": "B024 independent decision revised",
+                  "reset": true
+                },
+                {
+                  "edit": "B024 independent decision",
+                  "reset": true
+                }
+              ]
+            },
+            {
+              "name": "console-and-mutations",
+              "sha256": "b35cd0a9afa7f3ee66017cd61a7a781a427a8c683203715111d050e8dd407cb5",
+              "value": {
+                "errors": [],
+                "requests": []
+              }
+            }
+          ]
+        },
+        {
+          "title": "reject: reviewed content and draft changes reset consent, current harmless copy preserves it",
+          "status": "passed",
+          "errors": [],
+          "attachments": [
+            {
+              "name": "material-edits",
+              "sha256": "cf319fb6698647235450dc916da028a2bae5a92e3ccc06162930d2ef2d506914",
+              "value": [
+                {
+                  "copy": {
+                    "reference": "B current reviewed text"
+                  },
+                  "reset": true
+                },
+                {
+                  "copy": {},
+                  "reset": true
+                },
+                {
+                  "copy": {
+                    "requested": "B current reviewed text"
+                  },
+                  "reset": true
+                },
+                {
+                  "copy": {},
+                  "reset": true
+                },
+                {
+                  "copy": {
+                    "agent": "B current reviewed text"
+                  },
+                  "reset": true
+                },
+                {
+                  "copy": {},
+                  "reset": true
+                },
+                {
+                  "copy": {
+                    "bankTransfer": "B current reviewed text"
+                  },
+                  "reset": true
+                },
+                {
+                  "copy": {},
+                  "reset": true
+                },
+                {
+                  "copy": {
+                    "evidence": "B current reviewed text"
+                  },
+                  "reset": true
+                },
+                {
+                  "copy": {},
+                  "reset": true
+                },
+                {
+                  "copy": {
+                    "sealedReason": "B current reviewed text"
+                  },
+                  "reset": true
+                },
+                {
+                  "copy": {},
+                  "reset": true
+                },
+                {
+                  "copy": {
+                    "checkerAffirmation": "B current reviewed text"
+                  },
+                  "reset": true
+                },
+                {
+                  "copy": {},
+                  "reset": true
+                },
+                {
+                  "copy": {
+                    "rejectConsequence": "B current reviewed text"
+                  },
+                  "reset": true
+                },
+                {
+                  "copy": {},
+                  "reset": true
+                },
+                {
+                  "edit": "B024 independent decision revised",
+                  "reset": true
+                },
+                {
+                  "edit": "B024 independent decision",
+                  "reset": true
+                }
+              ]
+            },
+            {
+              "name": "console-and-mutations",
+              "sha256": "b35cd0a9afa7f3ee66017cd61a7a781a427a8c683203715111d050e8dd407cb5",
+              "value": {
+                "errors": [],
+                "requests": []
+              }
+            }
+          ]
+        },
+        {
+          "title": "exact: changed and restored exactTitle invalidates prior affirmation",
+          "status": "passed",
+          "errors": [],
+          "attachments": [
+            {
+              "name": "review-heading-transitions",
+              "sha256": "c6125e55c87459996209b996a6d7ab9f8138dc678bd60462f7c22f4901a4c2fc",
+              "value": [
+                {
+                  "key": "exactTitle",
+                  "copy": {
+                    "exactTitle": "Current authorization and decision wording"
+                  },
+                  "checked": false,
+                  "disabled": true,
+                  "focus": "Cancel"
+                },
+                {
+                  "key": "exactTitle",
+                  "copy": {},
+                  "checked": false,
+                  "disabled": true,
+                  "focus": "Cancel"
+                }
+              ]
+            },
+            {
+              "name": "console-and-mutations",
+              "sha256": "b35cd0a9afa7f3ee66017cd61a7a781a427a8c683203715111d050e8dd407cb5",
+              "value": {
+                "errors": [],
+                "requests": []
+              }
+            }
+          ]
+        },
+        {
+          "title": "custom: changed and restored customTitle invalidates prior affirmation",
+          "status": "passed",
+          "errors": [],
+          "attachments": [
+            {
+              "name": "review-heading-transitions",
+              "sha256": "64d65a7ac8edfea78e0b26db6886f8ede2301263db1d377fdd231082b5bafcac",
+              "value": [
+                {
+                  "key": "customTitle",
+                  "copy": {
+                    "customTitle": "Current authorization and decision wording"
+                  },
+                  "checked": false,
+                  "disabled": true,
+                  "focus": "Cancel"
+                },
+                {
+                  "key": "customTitle",
+                  "copy": {},
+                  "checked": false,
+                  "disabled": true,
+                  "focus": "Cancel"
+                }
+              ]
+            },
+            {
+              "name": "console-and-mutations",
+              "sha256": "b35cd0a9afa7f3ee66017cd61a7a781a427a8c683203715111d050e8dd407cb5",
+              "value": {
+                "errors": [],
+                "requests": []
+              }
+            }
+          ]
+        },
+        {
+          "title": "pnf: changed and restored pnfTitle invalidates prior affirmation",
+          "status": "passed",
+          "errors": [],
+          "attachments": [
+            {
+              "name": "review-heading-transitions",
+              "sha256": "1ec75831e2ae24bfc96daae189d7b12413f46bdd50f444414d00fdb058db2c71",
+              "value": [
+                {
+                  "key": "pnfTitle",
+                  "copy": {
+                    "pnfTitle": "Current authorization and decision wording"
+                  },
+                  "checked": false,
+                  "disabled": true,
+                  "focus": "Cancel"
+                },
+                {
+                  "key": "pnfTitle",
+                  "copy": {},
+                  "checked": false,
+                  "disabled": true,
+                  "focus": "Cancel"
+                }
+              ]
+            },
+            {
+              "name": "console-and-mutations",
+              "sha256": "b35cd0a9afa7f3ee66017cd61a7a781a427a8c683203715111d050e8dd407cb5",
+              "value": {
+                "errors": [],
+                "requests": []
+              }
+            }
+          ]
+        },
+        {
+          "title": "approve: changed and restored approveTitle invalidates prior affirmation",
+          "status": "passed",
+          "errors": [],
+          "attachments": [
+            {
+              "name": "review-heading-transitions",
+              "sha256": "9f926ac10f8962df49827a91f794d0e344848d6597eccb069009713bf8f5af98",
+              "value": [
+                {
+                  "key": "approveTitle",
+                  "copy": {
+                    "approveTitle": "Current authorization and decision wording"
+                  },
+                  "checked": false,
+                  "disabled": true,
+                  "focus": "Cancel"
+                },
+                {
+                  "key": "approveTitle",
+                  "copy": {},
+                  "checked": false,
+                  "disabled": true,
+                  "focus": "Cancel"
+                }
+              ]
+            },
+            {
+              "name": "console-and-mutations",
+              "sha256": "b35cd0a9afa7f3ee66017cd61a7a781a427a8c683203715111d050e8dd407cb5",
+              "value": {
+                "errors": [],
+                "requests": []
+              }
+            }
+          ]
+        },
+        {
+          "title": "reject: changed and restored rejectTitle invalidates prior affirmation",
+          "status": "passed",
+          "errors": [],
+          "attachments": [
+            {
+              "name": "review-heading-transitions",
+              "sha256": "7d81bcfa4569320379c28f9c2ee898115348846879816a646ce1891aeefe665e",
+              "value": [
+                {
+                  "key": "rejectTitle",
+                  "copy": {
+                    "rejectTitle": "Current authorization and decision wording"
+                  },
+                  "checked": false,
+                  "disabled": true,
+                  "focus": "Cancel"
+                },
+                {
+                  "key": "rejectTitle",
+                  "copy": {},
+                  "checked": false,
+                  "disabled": true,
+                  "focus": "Cancel"
+                }
+              ]
+            },
+            {
+              "name": "console-and-mutations",
+              "sha256": "b35cd0a9afa7f3ee66017cd61a7a781a427a8c683203715111d050e8dd407cb5",
+              "value": {
+                "errors": [],
+                "requests": []
+              }
+            }
+          ]
+        },
+        {
+          "title": "open checker reviews hard-block authority, sealed identity, evidence and closed-status changes",
+          "status": "passed",
+          "errors": [],
+          "attachments": [
+            {
+              "name": "checker-guards",
+              "sha256": "6427359145ac087fb64a1d4e7d529a8142d34327a106bf2fcb45e4895ee82f31",
+              "value": [
+                {
+                  "kind": "approve",
+                  "patch": {
+                    "approval": {
+                      "reference": ""
+                    }
+                  },
+                  "blocked": true
+                },
+                {
+                  "kind": "approve",
+                  "patch": {
+                    "approval": {
+                      "initiatorReference": " "
+                    }
+                  },
+                  "blocked": true
+                },
+                {
+                  "kind": "approve",
+                  "patch": {
+                    "approval": {
+                      "viewerReference": ""
+                    }
+                  },
+                  "blocked": true
+                },
+                {
+                  "kind": "approve",
+                  "patch": {
+                    "approval": {
+                      "viewerReference": "staff-local-maker"
+                    }
+                  },
+                  "blocked": true
+                },
+                {
+                  "kind": "approve",
+                  "patch": {
+                    "approval": {
+                      "payloadMatches": false
+                    }
+                  },
+                  "blocked": true
+                },
+                {
+                  "kind": "approve",
+                  "patch": {
+                    "approval": {
+                      "subjectVersion": "B-private-version"
+                    }
+                  },
+                  "blocked": true
+                },
+                {
+                  "kind": "approve",
+                  "patch": {
+                    "approval": {
+                      "status": "EXPIRED"
+                    }
+                  },
+                  "blocked": true
+                },
+                {
+                  "kind": "approve",
+                  "patch": {
+                    "approval": {
+                      "status": "REJECTED"
+                    }
+                  },
+                  "blocked": true
+                },
+                {
+                  "kind": "approve",
+                  "patch": {
+                    "approval": {
+                      "status": "EXECUTED"
+                    }
+                  },
+                  "blocked": true
+                },
+                {
+                  "kind": "approve",
+                  "patch": {
+                    "payload": {
+                      "depositReference": "DP-OTHER"
+                    }
+                  },
+                  "blocked": true
+                },
+                {
+                  "kind": "approve",
+                  "patch": {
+                    "payload": {
+                      "requested": "2000.01"
+                    }
+                  },
+                  "blocked": true
+                },
+                {
+                  "kind": "approve",
+                  "patch": {
+                    "payload": {
+                      "confirmed": "9999.00"
+                    }
+                  },
+                  "blocked": true
+                },
+                {
+                  "kind": "approve",
+                  "patch": {
+                    "payload": {
+                      "currency": "USD"
+                    }
+                  },
+                  "blocked": true
+                },
+                {
+                  "kind": "approve",
+                  "patch": {
+                    "payload": {
+                      "agentReference": "AG-OTHER"
+                    }
+                  },
+                  "blocked": true
+                },
+                {
+                  "kind": "approve",
+                  "patch": {
+                    "payload": {
+                      "evidenceRefs": []
+                    }
+                  },
+                  "blocked": true
+                },
+                {
+                  "kind": "approve",
+                  "patch": {
+                    "payload": {
+                      "evidenceRefs": [
+                        "unavailable-evidence"
+                      ]
+                    }
+                  },
+                  "blocked": true
+                },
+                {
+                  "kind": "approve",
+                  "patch": {
+                    "payload": {
+                      "notes": " "
+                    }
+                  },
+                  "blocked": true
+                },
+                {
+                  "kind": "approve",
+                  "patch": {
+                    "payload": {
+                      "reason": " "
+                    }
+                  },
+                  "blocked": true
+                },
+                {
+                  "kind": "approve",
+                  "patch": {
+                    "patch": {
+                      "fresh": false
+                    }
+                  },
+                  "blocked": true
+                },
+                {
+                  "kind": "approve",
+                  "patch": {
+                    "patch": {
+                      "mfaCurrent": false
+                    }
+                  },
+                  "blocked": true
+                },
+                {
+                  "kind": "approve",
+                  "patch": {
+                    "patch": {
+                      "evidenceOutcome": "inconclusive"
+                    }
+                  },
+                  "blocked": true
+                },
+                {
+                  "kind": "approve",
+                  "patch": {
+                    "patch": {
+                      "evidence": []
+                    }
+                  },
+                  "blocked": true
+                },
+                {
+                  "kind": "approve",
+                  "patch": {
+                    "patch": {
+                      "verifiedReceived": "1500.00"
+                    }
+                  },
+                  "blocked": true
+                },
+                {
+                  "kind": "approve",
+                  "patch": {
+                    "patch": {
+                      "version": "B-private-version"
+                    }
+                  },
+                  "blocked": true
+                },
+                {
+                  "kind": "reject",
+                  "patch": {
+                    "approval": {
+                      "reference": ""
+                    }
+                  },
+                  "blocked": true
+                },
+                {
+                  "kind": "reject",
+                  "patch": {
+                    "approval": {
+                      "initiatorReference": " "
+                    }
+                  },
+                  "blocked": true
+                },
+                {
+                  "kind": "reject",
+                  "patch": {
+                    "approval": {
+                      "viewerReference": ""
+                    }
+                  },
+                  "blocked": true
+                },
+                {
+                  "kind": "reject",
+                  "patch": {
+                    "approval": {
+                      "viewerReference": "staff-local-maker"
+                    }
+                  },
+                  "blocked": true
+                },
+                {
+                  "kind": "reject",
+                  "patch": {
+                    "approval": {
+                      "payloadMatches": false
+                    }
+                  },
+                  "blocked": true
+                },
+                {
+                  "kind": "reject",
+                  "patch": {
+                    "approval": {
+                      "subjectVersion": "B-private-version"
+                    }
+                  },
+                  "blocked": true
+                },
+                {
+                  "kind": "reject",
+                  "patch": {
+                    "approval": {
+                      "status": "EXPIRED"
+                    }
+                  },
+                  "blocked": true
+                },
+                {
+                  "kind": "reject",
+                  "patch": {
+                    "approval": {
+                      "status": "REJECTED"
+                    }
+                  },
+                  "blocked": true
+                },
+                {
+                  "kind": "reject",
+                  "patch": {
+                    "approval": {
+                      "status": "EXECUTED"
+                    }
+                  },
+                  "blocked": true
+                },
+                {
+                  "kind": "reject",
+                  "patch": {
+                    "payload": {
+                      "depositReference": "DP-OTHER"
+                    }
+                  },
+                  "blocked": true
+                },
+                {
+                  "kind": "reject",
+                  "patch": {
+                    "payload": {
+                      "requested": "2000.01"
+                    }
+                  },
+                  "blocked": true
+                },
+                {
+                  "kind": "reject",
+                  "patch": {
+                    "payload": {
+                      "confirmed": "9999.00"
+                    }
+                  },
+                  "blocked": true
+                },
+                {
+                  "kind": "reject",
+                  "patch": {
+                    "payload": {
+                      "currency": "USD"
+                    }
+                  },
+                  "blocked": true
+                },
+                {
+                  "kind": "reject",
+                  "patch": {
+                    "payload": {
+                      "agentReference": "AG-OTHER"
+                    }
+                  },
+                  "blocked": true
+                },
+                {
+                  "kind": "reject",
+                  "patch": {
+                    "payload": {
+                      "evidenceRefs": []
+                    }
+                  },
+                  "blocked": true
+                },
+                {
+                  "kind": "reject",
+                  "patch": {
+                    "payload": {
+                      "evidenceRefs": [
+                        "unavailable-evidence"
+                      ]
+                    }
+                  },
+                  "blocked": true
+                },
+                {
+                  "kind": "reject",
+                  "patch": {
+                    "payload": {
+                      "notes": " "
+                    }
+                  },
+                  "blocked": true
+                },
+                {
+                  "kind": "reject",
+                  "patch": {
+                    "payload": {
+                      "reason": " "
+                    }
+                  },
+                  "blocked": true
+                },
+                {
+                  "kind": "reject",
+                  "patch": {
+                    "patch": {
+                      "fresh": false
+                    }
+                  },
+                  "blocked": true
+                },
+                {
+                  "kind": "reject",
+                  "patch": {
+                    "patch": {
+                      "mfaCurrent": false
+                    }
+                  },
+                  "blocked": true
+                },
+                {
+                  "kind": "reject",
+                  "patch": {
+                    "patch": {
+                      "evidenceOutcome": "inconclusive"
+                    }
+                  },
+                  "blocked": true
+                },
+                {
+                  "kind": "reject",
+                  "patch": {
+                    "patch": {
+                      "evidence": []
+                    }
+                  },
+                  "blocked": true
+                },
+                {
+                  "kind": "reject",
+                  "patch": {
+                    "patch": {
+                      "verifiedReceived": "1500.00"
+                    }
+                  },
+                  "blocked": true
+                },
+                {
+                  "kind": "reject",
+                  "patch": {
+                    "patch": {
+                      "version": "B-private-version"
+                    }
+                  },
+                  "blocked": true
+                }
+              ]
+            },
+            {
+              "name": "console-and-mutations",
+              "sha256": "b35cd0a9afa7f3ee66017cd61a7a781a427a8c683203715111d050e8dd407cb5",
+              "value": {
+                "errors": [],
+                "requests": []
+              }
+            }
+          ]
+        },
+        {
+          "title": "case and permission removal purge scope while complete cap rejection stays independent from PNF",
+          "status": "passed",
+          "errors": [],
+          "attachments": [
+            {
+              "name": "permission-combinations",
+              "sha256": "abee7d1b907284aa508f80e4a3121ed7e4401065429b8071bfdf6c22102f9908",
+              "value": [
+                {
+                  "confirm": false,
+                  "pnf": false
+                },
+                {
+                  "confirm": true,
+                  "pnf": false
+                },
+                {
+                  "confirm": false,
+                  "pnf": true
+                },
+                {
+                  "confirm": true,
+                  "pnf": true
+                }
+              ]
+            },
+            {
+              "name": "console-and-mutations",
+              "sha256": "b35cd0a9afa7f3ee66017cd61a7a781a427a8c683203715111d050e8dd407cb5",
+              "value": {
+                "errors": [],
+                "requests": []
+              }
+            }
+          ]
+        },
+        {
+          "title": "only the supplied exact cash string permits confirmation and large strings retain precision",
+          "status": "passed",
+          "errors": [],
+          "attachments": [
+            {
+              "name": "cash-matches",
+              "sha256": "b85919d8f0d0b1a372fc51313413822e549d761214cb11021f753783f4f2dcf7",
+              "value": [
+                {
+                  "kind": "exact",
+                  "enabled": false
+                },
+                {
+                  "kind": "pnf",
+                  "enabled": false
+                },
+                {
+                  "kind": "custom",
+                  "amount": "1500.00",
+                  "enabled": false
+                },
+                {
+                  "kind": "custom",
+                  "amount": "2000.00",
+                  "enabled": false
+                },
+                {
+                  "kind": "custom",
+                  "amount": "2500.00",
+                  "enabled": true
+                }
+              ]
+            },
+            {
+              "name": "console-and-mutations",
+              "sha256": "b35cd0a9afa7f3ee66017cd61a7a781a427a8c683203715111d050e8dd407cb5",
+              "value": {
+                "errors": [],
+                "requests": []
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "run": "independent-probes-notice-02",
+      "stats": {
+        "startTime": "2026-09-09T08:59:00.792Z",
+        "duration": 5383.201999999999,
+        "expected": 2,
+        "skipped": 0,
+        "unexpected": 0,
+        "flaky": 0
+      },
+      "tests": [
+        {
+          "title": "custom: changed and restored dualTitle invalidates prior affirmation",
+          "status": "passed",
+          "errors": [],
+          "attachments": [
+            {
+              "name": "review-heading-transitions",
+              "sha256": "cb3c599121afc9261e0ff64e51b6f7bdd4b1b8662140090b728e3086deba87df",
+              "value": [
+                {
+                  "key": "dualTitle",
+                  "copy": {
+                    "dualTitle": "Current authorization and decision wording"
+                  },
+                  "checked": false,
+                  "disabled": true,
+                  "focus": "Cancel"
+                },
+                {
+                  "key": "dualTitle",
+                  "copy": {},
+                  "checked": false,
+                  "disabled": true,
+                  "focus": "Cancel"
+                }
+              ]
+            },
+            {
+              "name": "console-and-mutations",
+              "sha256": "b35cd0a9afa7f3ee66017cd61a7a781a427a8c683203715111d050e8dd407cb5",
+              "value": {
+                "errors": [],
+                "requests": []
+              }
+            }
+          ]
+        },
+        {
+          "title": "pnf: changed and restored singleTitle invalidates prior affirmation",
+          "status": "passed",
+          "errors": [],
+          "attachments": [
+            {
+              "name": "review-heading-transitions",
+              "sha256": "5dc7136863cc5cd6288e6f4c37469f210ebf69e0d055c589a876991c5fbfb404",
+              "value": [
+                {
+                  "key": "singleTitle",
+                  "copy": {
+                    "singleTitle": "Current authorization and decision wording"
+                  },
+                  "checked": false,
+                  "disabled": true,
+                  "focus": "Cancel"
+                },
+                {
+                  "key": "singleTitle",
+                  "copy": {},
+                  "checked": false,
+                  "disabled": true,
+                  "focus": "Cancel"
+                }
+              ]
+            },
+            {
+              "name": "console-and-mutations",
+              "sha256": "b35cd0a9afa7f3ee66017cd61a7a781a427a8c683203715111d050e8dd407cb5",
+              "value": {
+                "errors": [],
+                "requests": []
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "independent_counts": {
+    "material_and_edit_resets": 90,
+    "checker_guards": 48,
+    "recorded_title_states": 14
+  },
+  "native": [
+    {
+      "control": "B change approval heading",
+      "body": "Review customized confirmation on behalf\n\nThis confirms the real received amount 2,500.00 ETB and requires the supplied additional float 500.00 ETB. The agent\u2019s float is debited by 2,500.00 ETB and the player is credited 2,500.00 ETB through authorized execution and provider finality. Evidence must show the agent received the money.\n\nDeposit reference\nDP-LOCAL-STAFF-24\nRequested amount\n2,000.00 ETB\nAssigned agent\nAG-LOCAL-24\nPayment method\nBank transfer\nSupplied evidence\nSupplied deposit account evidence\n\nThese are local evidence labels. No file is uploaded or opened by this example.\n\nCurrent independent authorization requirements\nExact and customized confirmation use a distinct maker and checker. This local review does not create an approval or execute a debit.\nActual received amount *\n\nEnter the real received amount. Supplied local review amounts: 2,000.00 ETB; 1,500.00 ETB; 2,500.00 ETB.\n\nEvidence notes *\n\nDescribe how the reviewed evidence supports this resolution.\n\nResolution reason *\n\nRecord why staff need to resolve this submitted deposit.\n\nConfirmed amount in the supplied review\n2,500.00 ETB\nSupplied exposure or additional-float difference\n500.00 ETB\nSupplied available float\n3,000.00 ETB\nConfigured on-behalf maximum\n5,000.00 ETB\nSupplied staff and tenant daily headroom\n7,500.00 ETB\nSupplied reset window ends\nSep 10, 2026, 12:00 AM\n\nOn-behalf confirmation consumes the full confirmed amount at successful execution on the staff and tenant day. A proposal or approval consumes nothing.\n\nKeep the real received amount. Do not use a false lower amount, payment-not-found claim or split manual deposit to bypass a cap.\n\nThis confirms the real received amount 2,500.00 ETB and requires the supplied additional float 500.00 ETB. The agent\u2019s float is debited by 2,500.00 ETB and the player is credited 2,500.00 ETB through authorized execution and provider finality. Evidence must show the agent received the money.\n\nI reviewed the evidence proving the agent received this exact amount.\n\nA live staff action requires an immutable audit record. This local example sends no command.\n\nCancel\nComplete local on-behalf review\nB test-only review controls\nB change approval headingB change dialog titleB change reviewed methodB restore default copy",
+      "checked": false,
+      "disabled": true,
+      "drafts": [
+        {
+          "label": "Actual received amount *",
+          "value": "2500.00"
+        },
+        {
+          "label": "Evidence notes *",
+          "value": "B026 native evidence"
+        },
+        {
+          "label": "Resolution reason *",
+          "value": "B026 native reason"
+        }
+      ],
+      "focus": "Cancel",
+      "title": "Review customized confirmation on behalf"
+    },
+    {
+      "control": "B restore default copy",
+      "body": "Review customized confirmation on behalf\n\nThis confirms the real received amount 2,500.00 ETB and requires the supplied additional float 500.00 ETB. The agent\u2019s float is debited by 2,500.00 ETB and the player is credited 2,500.00 ETB through authorized execution and provider finality. Evidence must show the agent received the money.\n\nDeposit reference\nDP-LOCAL-STAFF-24\nRequested amount\n2,000.00 ETB\nAssigned agent\nAG-LOCAL-24\nPayment method\nBank transfer\nSupplied evidence\nSupplied deposit account evidence\n\nThese are local evidence labels. No file is uploaded or opened by this example.\n\nIndependent approval is required\nExact and customized confirmation use a distinct maker and checker. This local review does not create an approval or execute a debit.\nActual received amount *\n\nEnter the real received amount. Supplied local review amounts: 2,000.00 ETB; 1,500.00 ETB; 2,500.00 ETB.\n\nEvidence notes *\n\nDescribe how the reviewed evidence supports this resolution.\n\nResolution reason *\n\nRecord why staff need to resolve this submitted deposit.\n\nConfirmed amount in the supplied review\n2,500.00 ETB\nSupplied exposure or additional-float difference\n500.00 ETB\nSupplied available float\n3,000.00 ETB\nConfigured on-behalf maximum\n5,000.00 ETB\nSupplied staff and tenant daily headroom\n7,500.00 ETB\nSupplied reset window ends\nSep 10, 2026, 12:00 AM\n\nOn-behalf confirmation consumes the full confirmed amount at successful execution on the staff and tenant day. A proposal or approval consumes nothing.\n\nKeep the real received amount. Do not use a false lower amount, payment-not-found claim or split manual deposit to bypass a cap.\n\nThis confirms the real received amount 2,500.00 ETB and requires the supplied additional float 500.00 ETB. The agent\u2019s float is debited by 2,500.00 ETB and the player is credited 2,500.00 ETB through authorized execution and provider finality. Evidence must show the agent received the money.\n\nI reviewed the evidence proving the agent received this exact amount.\n\nA live staff action requires an immutable audit record. This local example sends no command.\n\nCancel\nComplete local on-behalf review\nB test-only review controls\nB change approval headingB change dialog titleB change reviewed methodB restore default copy",
+      "checked": false,
+      "disabled": true,
+      "drafts": [
+        {
+          "label": "Actual received amount *",
+          "value": "2500.00"
+        },
+        {
+          "label": "Evidence notes *",
+          "value": "B026 native evidence"
+        },
+        {
+          "label": "Resolution reason *",
+          "value": "B026 native reason"
+        }
+      ],
+      "focus": "Cancel",
+      "title": "Review customized confirmation on behalf"
+    },
+    {
+      "control": "B change dialog title",
+      "body": "Current customized deposit review\n\nThis confirms the real received amount 2,500.00 ETB and requires the supplied additional float 500.00 ETB. The agent\u2019s float is debited by 2,500.00 ETB and the player is credited 2,500.00 ETB through authorized execution and provider finality. Evidence must show the agent received the money.\n\nDeposit reference\nDP-LOCAL-STAFF-24\nRequested amount\n2,000.00 ETB\nAssigned agent\nAG-LOCAL-24\nPayment method\nBank transfer\nSupplied evidence\nSupplied deposit account evidence\n\nThese are local evidence labels. No file is uploaded or opened by this example.\n\nIndependent approval is required\nExact and customized confirmation use a distinct maker and checker. This local review does not create an approval or execute a debit.\nActual received amount *\n\nEnter the real received amount. Supplied local review amounts: 2,000.00 ETB; 1,500.00 ETB; 2,500.00 ETB.\n\nEvidence notes *\n\nDescribe how the reviewed evidence supports this resolution.\n\nResolution reason *\n\nRecord why staff need to resolve this submitted deposit.\n\nConfirmed amount in the supplied review\n2,500.00 ETB\nSupplied exposure or additional-float difference\n500.00 ETB\nSupplied available float\n3,000.00 ETB\nConfigured on-behalf maximum\n5,000.00 ETB\nSupplied staff and tenant daily headroom\n7,500.00 ETB\nSupplied reset window ends\nSep 10, 2026, 12:00 AM\n\nOn-behalf confirmation consumes the full confirmed amount at successful execution on the staff and tenant day. A proposal or approval consumes nothing.\n\nKeep the real received amount. Do not use a false lower amount, payment-not-found claim or split manual deposit to bypass a cap.\n\nThis confirms the real received amount 2,500.00 ETB and requires the supplied additional float 500.00 ETB. The agent\u2019s float is debited by 2,500.00 ETB and the player is credited 2,500.00 ETB through authorized execution and provider finality. Evidence must show the agent received the money.\n\nI reviewed the evidence proving the agent received this exact amount.\n\nA live staff action requires an immutable audit record. This local example sends no command.\n\nCancel\nComplete local on-behalf review\nB test-only review controls\nB change approval headingB change dialog titleB change reviewed methodB restore default copy",
+      "checked": false,
+      "disabled": true,
+      "drafts": [
+        {
+          "label": "Actual received amount *",
+          "value": "2500.00"
+        },
+        {
+          "label": "Evidence notes *",
+          "value": "B026 native evidence"
+        },
+        {
+          "label": "Resolution reason *",
+          "value": "B026 native reason"
+        }
+      ],
+      "focus": "Cancel",
+      "title": "Current customized deposit review"
+    },
+    {
+      "control": "B restore default copy",
+      "body": "Review customized confirmation on behalf\n\nThis confirms the real received amount 2,500.00 ETB and requires the supplied additional float 500.00 ETB. The agent\u2019s float is debited by 2,500.00 ETB and the player is credited 2,500.00 ETB through authorized execution and provider finality. Evidence must show the agent received the money.\n\nDeposit reference\nDP-LOCAL-STAFF-24\nRequested amount\n2,000.00 ETB\nAssigned agent\nAG-LOCAL-24\nPayment method\nBank transfer\nSupplied evidence\nSupplied deposit account evidence\n\nThese are local evidence labels. No file is uploaded or opened by this example.\n\nIndependent approval is required\nExact and customized confirmation use a distinct maker and checker. This local review does not create an approval or execute a debit.\nActual received amount *\n\nEnter the real received amount. Supplied local review amounts: 2,000.00 ETB; 1,500.00 ETB; 2,500.00 ETB.\n\nEvidence notes *\n\nDescribe how the reviewed evidence supports this resolution.\n\nResolution reason *\n\nRecord why staff need to resolve this submitted deposit.\n\nConfirmed amount in the supplied review\n2,500.00 ETB\nSupplied exposure or additional-float difference\n500.00 ETB\nSupplied available float\n3,000.00 ETB\nConfigured on-behalf maximum\n5,000.00 ETB\nSupplied staff and tenant daily headroom\n7,500.00 ETB\nSupplied reset window ends\nSep 10, 2026, 12:00 AM\n\nOn-behalf confirmation consumes the full confirmed amount at successful execution on the staff and tenant day. A proposal or approval consumes nothing.\n\nKeep the real received amount. Do not use a false lower amount, payment-not-found claim or split manual deposit to bypass a cap.\n\nThis confirms the real received amount 2,500.00 ETB and requires the supplied additional float 500.00 ETB. The agent\u2019s float is debited by 2,500.00 ETB and the player is credited 2,500.00 ETB through authorized execution and provider finality. Evidence must show the agent received the money.\n\nI reviewed the evidence proving the agent received this exact amount.\n\nA live staff action requires an immutable audit record. This local example sends no command.\n\nCancel\nComplete local on-behalf review\nB test-only review controls\nB change approval headingB change dialog titleB change reviewed methodB restore default copy",
+      "checked": false,
+      "disabled": true,
+      "drafts": [
+        {
+          "label": "Actual received amount *",
+          "value": "2500.00"
+        },
+        {
+          "label": "Evidence notes *",
+          "value": "B026 native evidence"
+        },
+        {
+          "label": "Resolution reason *",
+          "value": "B026 native reason"
+        }
+      ],
+      "focus": "Cancel",
+      "title": "Review customized confirmation on behalf"
+    },
+    {
+      "control": "B change reviewed method",
+      "body": "Review customized confirmation on behalf\n\nThis confirms the real received amount 2,500.00 ETB and requires the supplied additional float 500.00 ETB. The agent\u2019s float is debited by 2,500.00 ETB and the player is credited 2,500.00 ETB through authorized execution and provider finality. Evidence must show the agent received the money.\n\nDeposit reference\nDP-LOCAL-STAFF-24\nRequested amount\n2,000.00 ETB\nAssigned agent\nAG-LOCAL-24\nPayment method\nCurrent reviewed transfer method\nSupplied evidence\nSupplied deposit account evidence\n\nThese are local evidence labels. No file is uploaded or opened by this example.\n\nIndependent approval is required\nExact and customized confirmation use a distinct maker and checker. This local review does not create an approval or execute a debit.\nActual received amount *\n\nEnter the real received amount. Supplied local review amounts: 2,000.00 ETB; 1,500.00 ETB; 2,500.00 ETB.\n\nEvidence notes *\n\nDescribe how the reviewed evidence supports this resolution.\n\nResolution reason *\n\nRecord why staff need to resolve this submitted deposit.\n\nConfirmed amount in the supplied review\n2,500.00 ETB\nSupplied exposure or additional-float difference\n500.00 ETB\nSupplied available float\n3,000.00 ETB\nConfigured on-behalf maximum\n5,000.00 ETB\nSupplied staff and tenant daily headroom\n7,500.00 ETB\nSupplied reset window ends\nSep 10, 2026, 12:00 AM\n\nOn-behalf confirmation consumes the full confirmed amount at successful execution on the staff and tenant day. A proposal or approval consumes nothing.\n\nKeep the real received amount. Do not use a false lower amount, payment-not-found claim or split manual deposit to bypass a cap.\n\nThis confirms the real received amount 2,500.00 ETB and requires the supplied additional float 500.00 ETB. The agent\u2019s float is debited by 2,500.00 ETB and the player is credited 2,500.00 ETB through authorized execution and provider finality. Evidence must show the agent received the money.\n\nI reviewed the evidence proving the agent received this exact amount.\n\nA live staff action requires an immutable audit record. This local example sends no command.\n\nCancel\nComplete local on-behalf review\nB test-only review controls\nB change approval headingB change dialog titleB change reviewed methodB restore default copy",
+      "checked": false,
+      "disabled": true,
+      "drafts": [
+        {
+          "label": "Actual received amount *",
+          "value": "2500.00"
+        },
+        {
+          "label": "Evidence notes *",
+          "value": "B026 native evidence"
+        },
+        {
+          "label": "Resolution reason *",
+          "value": "B026 native reason"
+        }
+      ],
+      "focus": "Cancel",
+      "title": "Review customized confirmation on behalf"
+    }
+  ],
+  "native_completion": {
+    "dialogs": 0,
+    "focus": "Confirm customized on behalf",
+    "text": "On-behalf deposit reviews\n\nReview the supplied deposit and evidence before a staff resolution.\n\nPayment submitted\nDeposit reference\nDP-LOCAL-STAFF-24\nRequested amount\n2,000.00 ETB\nAssigned agent\nAG-LOCAL-24\nPayment method\nCurrent reviewed transfer method\nResolve the submitted deposit explicitly\nThe assigned agent is unavailable.\nSupplied evidence\nSupplied deposit account evidence\n\nThese are local evidence labels. No file is uploaded or opened by this example.\n\nConfirm exact on behalf\nConfirm customized on behalf\nPayment not found on behalf\n\nReviewed confirmation proposal for DP-LOCAL-STAFF-24. No approval, deposit resolution or financial action was submitted."
+  },
+  "prior025_source_ledger": "UNCHANGED_NOT_REREVIEWED; B025 final source pass is separate from historical pending capture label",
+  "scope_limits": [
+    "PNF frontend03 encourages evidence, while normative domain07/API05 require it; local gating retains both wordings, no qualified-owner closure of the join.",
+    "Confirmation uses mandatory shared-frame notes/reason; optional PNF notes add no new required reason policy.",
+    "Evidence outcome and verified received amount are supplied local flags, not real proof or Files admission.",
+    "Custom NONE/downward/upward/delta/caps are supplied values, never client calculations; 12invalid/unsupported inputs are UI-only checks.",
+    "Complete supplied checker payloads only; rejection of incomplete/inaccessible evidence is an open owner integration. Cap-blocked complete proposal rejection is separate from approval.",
+    "Supplied approval expiry display does not compute authority or automatically expire deposits; current owner status is the local gate.",
+    "App-specific examples, no new shared interactive primitive, backend action or U0 acceptance.",
+    "B024 seven displayed title defects are repaired locally; confirmation label/audit notice receive the same material-context treatment. Independent026 closure remains separate. No finance/domain/permission/evidence policy change."
+  ],
+  "stage_acceptance": "NOT_GRANTED"
+}

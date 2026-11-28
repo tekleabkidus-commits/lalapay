@@ -1,0 +1,44 @@
+{
+  "session": "DOCS-1.0.1-20260908",
+  "timestamp_utc": "2026-09-08T20:59:24.411188+00:00",
+  "agent": "Codex root; read-only source/preservation subagents",
+  "findings_source": "reviews/claude/LalaPay-Playbook-and-StageKit-1.0.0-Review-Findings.md",
+  "source_scope": "Frozen 2.1.0 unchanged; derived Playbook and Stage Kit corrections only",
+  "results": {
+    "F-001": "VERIFIED_FIXED for mapping mechanism, complete spec routing and selected normative mappings; unreviewed fallback is explicitly reported",
+    "F-002": "IMPLEMENTED_PENDING_KIT_VALIDATION: intersection-only parent context",
+    "F-003": "CLARIFIED: 1244 instances/1042 texts; 204 repeated UI floor instances; 265 paired scope templates",
+    "F-004": "VERIFIED_FIXED: global source authorities on 265 Playbook descriptions and prompts"
+  },
+  "mapping_audit": {
+    "explicit_rules": 483,
+    "mapped_documents": 10,
+    "spec_sections": 420,
+    "spec_units": 3174,
+    "spec_task_queues": 314,
+    "normative_spec_section_level": 515,
+    "normative_spec_fallback": 1752,
+    "independent_codex_check": "All 368 explicit specification rules, 52 inherited headings, 3174 units and 38 destination reading lists checked; no mismatch found. This is Codex subagent review, not Claude re-review or owner acceptance."
+  },
+  "correction_regressions": "8 passed; command logs retained including earlier failures/warnings",
+  "prior_failures": [
+    {
+      "check": "authoring syntax",
+      "outcome": "FAILED initially on an unescaped prose apostrophe; fixed and syntax retested"
+    },
+    {
+      "check": "PowerShell edit command",
+      "outcome": "FAILED before Python execution due quoting; intended edit applied through apply_patch and syntax retested"
+    },
+    {
+      "check": "initial correction tests",
+      "outcome": "7 passed with an unclosed-file ResourceWarning; files now closed and 8 tests pass without warning"
+    },
+    {
+      "check": "initial Playbook validation",
+      "outcome": "FAILED: 38 stage kickoff prompts lacked direct global source references; fixed in generator; subsequent 15 checks passed"
+    }
+  ],
+  "preservation": "Original 1.0.0 roots/archives, 2.1.0 source, old E0 evidence and review inputs byte-unchanged. 268 kit live files transferred exactly; all ten CSV stable-ID sets and live fields retained; 12418 source units unchanged.",
+  "unrun": "No current Claude re-review, owner acceptance, E0 application tests, deployment or provider operations supplied/performed at this documentation checkpoint. Actual prior-release 2.0.0 comparison NOT_RUN."
+}

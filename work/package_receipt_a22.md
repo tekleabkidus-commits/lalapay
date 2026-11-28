@@ -1,0 +1,5 @@
+## A22 delivery receipt — 2026-09-09T04:00:10 UTC capture
+
+Sealed additive companion: outputs/LalaPay-1.0.1-Live-Handoffs-and-Validation-20260909T040010.zip, SHA256 c6c0f11d998f3f64fdc1d5cd59cd9d86ff922271823a7aff96b81f53a2a00d0a,110,287,843 bytes/7,512 members. Its matching JSON receipt and .zip.sha256 identify the exact capture through A22.8,725 indexed review-evidence entries match their recorded hashes. All268 live records preserve the approved archive (255 identical,13 exact-prefix appends); all3,463 protected originals and both1.0.1/source2.1.0 archive hashes are unchanged. ZIP CRC and every captured member were verified. Earlier companions remain intact.
+
+This receipt is appended after sealing and is consequently outside that capture; no E0 behavior/status is changed. REQ022 journal review is pending, prior reported repair findings are scoped closed, and the A22 next-session action/gates remain current. Continue from the live workspace after this receipt; never extract an older archive over these records.

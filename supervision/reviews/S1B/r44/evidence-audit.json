@@ -1,0 +1,206 @@
+{
+  "three_command_input_log_joins": [
+    {
+      "receipt": "evidence/e0/resumed/commands/20260909T184923-watchdog044-initial-8a0b35.json",
+      "log": "evidence/e0/resumed/commands/20260909T184923-watchdog044-initial-8a0b35.log",
+      "exit_code": 0,
+      "outcome": "PASS",
+      "test_methods": 22,
+      "test_input": "work/watchdog044/test_watchdog_journal_initial.py",
+      "test_sha256": "20d2bd117882040394c0de1297ff5fb9344e533e10af705c9c92c5695d81470d",
+      "code_input": "work/watchdog044/watchdog_journal_initial.py",
+      "code_sha256": "b3332bf8de0286f0e51d0d374133b9b785cd1514112b353899bd823ae535f95d",
+      "actual_controller_input": "candidate-fixture/watchdog_controller.py",
+      "actual_controller_sha256": "64f3429f77b5c035c984a98882377d0f337baced6559736df494351747fe55fd",
+      "test_seams_input": "candidate-fixture/test_watchdog_controller.py",
+      "test_seams_sha256": "a7758f3a2bf3291a91a53bda05e104f834a6ccb7fa5f12da4cce6ed730d46a9f",
+      "argv": [
+        "C:/Users/Kidus/Documents/ChatGPT/Lapay/work/.venv/Scripts/python.exe",
+        "-B",
+        "test_watchdog_journal.py"
+      ],
+      "raw_log_sha256": "25b45288ec61c50451d99f50f975f4030fb5af4599824e747d0eafd1dd117beb"
+    },
+    {
+      "receipt": "evidence/e0/resumed/commands/20260909T185051-watchdog044-expanded-before-clock-fix-756361.json",
+      "log": "evidence/e0/resumed/commands/20260909T185051-watchdog044-expanded-before-clock-fix-756361.log",
+      "exit_code": 1,
+      "outcome": "FAIL_ONE_CONFIRMED_INITIAL_WALL_CLOCK_BOUNDARY",
+      "test_methods": 26,
+      "test_input": "work/watchdog044/test_watchdog_journal_pre_clock_fix.py",
+      "test_sha256": "d3c65783438a91a91120e9d8cb340f24527b2aab65bc54710344693699ca308d",
+      "code_input": "work/watchdog044/watchdog_journal_initial.py",
+      "code_sha256": "b3332bf8de0286f0e51d0d374133b9b785cd1514112b353899bd823ae535f95d",
+      "actual_controller_input": "candidate-fixture/watchdog_controller.py",
+      "actual_controller_sha256": "64f3429f77b5c035c984a98882377d0f337baced6559736df494351747fe55fd",
+      "test_seams_input": "candidate-fixture/test_watchdog_controller.py",
+      "test_seams_sha256": "a7758f3a2bf3291a91a53bda05e104f834a6ccb7fa5f12da4cce6ed730d46a9f",
+      "argv": [
+        "C:/Users/Kidus/Documents/ChatGPT/Lapay/work/.venv/Scripts/python.exe",
+        "-B",
+        "test_watchdog_journal.py"
+      ],
+      "raw_log_sha256": "657577c9764bb449a14d97119e3477f3f76d240694cdb651e7f8ec58c58c685d"
+    },
+    {
+      "receipt": "evidence/e0/resumed/commands/20260909T185106-watchdog044-final-06636e.json",
+      "log": "evidence/e0/resumed/commands/20260909T185106-watchdog044-final-06636e.log",
+      "exit_code": 0,
+      "outcome": "PASS",
+      "test_methods": 26,
+      "test_input": "candidate-fixture/test_watchdog_journal.py",
+      "test_sha256": "d3c65783438a91a91120e9d8cb340f24527b2aab65bc54710344693699ca308d",
+      "code_input": "candidate-fixture/watchdog_journal.py",
+      "code_sha256": "d0db8571804df895f8aab9ba14f695ddf896ee118d284cec13d89e708620d7dd",
+      "actual_controller_input": "candidate-fixture/watchdog_controller.py",
+      "actual_controller_sha256": "64f3429f77b5c035c984a98882377d0f337baced6559736df494351747fe55fd",
+      "test_seams_input": "candidate-fixture/test_watchdog_controller.py",
+      "test_seams_sha256": "a7758f3a2bf3291a91a53bda05e104f834a6ccb7fa5f12da4cce6ed730d46a9f",
+      "argv": [
+        "C:/Users/Kidus/Documents/ChatGPT/Lapay/work/.venv/Scripts/python.exe",
+        "-B",
+        "test_watchdog_journal.py"
+      ],
+      "raw_log_sha256": "e52b8fd4219dec250a0803b56e735a7a4ffd0247dc6e100637aa4eae0168d299"
+    }
+  ],
+  "sole_clock_repair_verified": true,
+  "initial22_methods_unchanged_in_final26": true,
+  "expanded_failed_and_final_tests_identical": true,
+  "two_exact_diffs": [
+    {
+      "path": "clock-repair.diff",
+      "sha256": "f193080b11f4d0d45758c7ef4cdfcd49c39f8acf6012faa07f3e09370e653ff7"
+    },
+    {
+      "path": "test-expansion.diff",
+      "sha256": "cb9c99086391c075fa80dd82a1f652063fc014a5c7b749cfcf0701df12057125"
+    }
+  ],
+  "all15_A55_prefixes": [
+    {
+      "path": "delivery/engineering/E00/EXECUTION.md",
+      "A55_prefix_bytes": 265957,
+      "A55_prefix_sha256": "0578f4b5e0741c2176069efa943e61f28866be58b763807da846ecdf026d7b99"
+    },
+    {
+      "path": "claude-codex-stage-kit-1.0.1/CONTINUITY-REGISTER.md",
+      "A55_prefix_bytes": 294239,
+      "A55_prefix_sha256": "a7776eda49edc58e68e29f88fe7018fc1292d40e68ed91962ea482eef8ecac88"
+    },
+    {
+      "path": "claude-codex-stage-kit-1.0.1/engineering/E00/SESSION-HANDOFF.md",
+      "A55_prefix_bytes": 271152,
+      "A55_prefix_sha256": "10569115fe822cd8cdbc288d0f9365547e88dc92b201c0df925190ce06dc741e"
+    },
+    {
+      "path": "delivery/engineering/E00/E0.01/EXECUTION.md",
+      "A55_prefix_bytes": 240602,
+      "A55_prefix_sha256": "c0eb8d9c4b0e923cf3e153b176a06d90332440a84b52cfca61462bb761880286"
+    },
+    {
+      "path": "claude-codex-stage-kit-1.0.1/engineering/E00/E0.01/SESSION-HANDOFF.md",
+      "A55_prefix_bytes": 251731,
+      "A55_prefix_sha256": "fcee67077cfa9b562ae168cdb6ecce175a70db64aeb836bb2d5c90b049518d4b"
+    },
+    {
+      "path": "delivery/engineering/E00/E0.02/EXECUTION.md",
+      "A55_prefix_bytes": 241744,
+      "A55_prefix_sha256": "1a1cd1f6fb8b7d816e0ff43dac1e24e7ffc2629d422e963fc85fd3c375179ad9"
+    },
+    {
+      "path": "claude-codex-stage-kit-1.0.1/engineering/E00/E0.02/SESSION-HANDOFF.md",
+      "A55_prefix_bytes": 241601,
+      "A55_prefix_sha256": "1712a85dbaee6795712e227d3bd50364f7dab8e297547b8a20a180f3803a908e"
+    },
+    {
+      "path": "delivery/engineering/E00/E0.03/EXECUTION.md",
+      "A55_prefix_bytes": 248218,
+      "A55_prefix_sha256": "3647a3b9127cc13b4b3e1bcd5bc8b94d38ec00ecc0dd1410817d48d12e9be071"
+    },
+    {
+      "path": "claude-codex-stage-kit-1.0.1/engineering/E00/E0.03/SESSION-HANDOFF.md",
+      "A55_prefix_bytes": 244129,
+      "A55_prefix_sha256": "0e58c42c3699c7376046f37c80f4c1d467b7dfbb95f54bf319377380cf21ce71"
+    },
+    {
+      "path": "delivery/engineering/E00/E0.04/EXECUTION.md",
+      "A55_prefix_bytes": 242449,
+      "A55_prefix_sha256": "937588721b74d0e837fafdc86007d40acb318a89a9eeca8bcfa2b6ab3ad8b4c8"
+    },
+    {
+      "path": "claude-codex-stage-kit-1.0.1/engineering/E00/E0.04/SESSION-HANDOFF.md",
+      "A55_prefix_bytes": 243647,
+      "A55_prefix_sha256": "ae4c9df250649f874cc66ef065b5c74a3732d01d11748c1c69d7208ec8b527bd"
+    },
+    {
+      "path": "delivery/engineering/E00/E0.05/EXECUTION.md",
+      "A55_prefix_bytes": 235816,
+      "A55_prefix_sha256": "92b8c376d25d16155c08c0c043bfd10b05c8d6f0fa62b97f7824690e82d229e3"
+    },
+    {
+      "path": "claude-codex-stage-kit-1.0.1/engineering/E00/E0.05/SESSION-HANDOFF.md",
+      "A55_prefix_bytes": 237000,
+      "A55_prefix_sha256": "a9e55ebc18efe8ee392bca007fbe1e0f37237121a24f70cd1ecb0775ff53ebb9"
+    },
+    {
+      "path": "delivery/engineering/E00/E0.06/EXECUTION.md",
+      "A55_prefix_bytes": 243106,
+      "A55_prefix_sha256": "b571cd8bdb5894a23a7002e302ee765a614d4081fd609a85c9575a83081b5920"
+    },
+    {
+      "path": "claude-codex-stage-kit-1.0.1/engineering/E00/E0.06/SESSION-HANDOFF.md",
+      "A55_prefix_bytes": 244202,
+      "A55_prefix_sha256": "04df45eeb4d25b70303602e2f4446b5fbde75040f0e1591fb90edd606beb6f05"
+    }
+  ],
+  "five_actual_source_body_joins": [
+    {
+      "section": "7",
+      "actual_heading": "Bounded local/CI PostgreSQL fixture contract (CHG-0009)",
+      "bytes": 2866,
+      "body_sha256": "88b9d02b9195859ad1767bac61832efd246fad141083f88e8d8e639474b67090"
+    },
+    {
+      "section": "9.2",
+      "actual_heading": "Root bootstrap, audit and plaintext lifetime",
+      "bytes": 5350,
+      "body_sha256": "f2ba079632475b874b9fb170f081ad0c11729534825feac69e026142eb834384"
+    },
+    {
+      "section": "10",
+      "actual_heading": "Bootstrap, TLS and role separation",
+      "bytes": 5219,
+      "body_sha256": "4af7451c81d7a0089947b893b3ba821b2125a32458933e243441bc93cf1d053d"
+    },
+    {
+      "section": "11",
+      "actual_heading": "Expiry, interruption and cleanup",
+      "bytes": 2444,
+      "body_sha256": "79a3f17b4ede33af930a6995e668fdc1977ec91c3b2b6b21b66d15362257505d"
+    },
+    {
+      "section": "12",
+      "actual_heading": "Qualification phases and required evidence",
+      "bytes": 5126,
+      "body_sha256": "7b369d52aa11e0a8d3b837a09bfdf001ec116633d6c062228b736d8dac5fdf6a"
+    }
+  ],
+  "r43_evidence_preserved": 24,
+  "r43_B_copies_preserved": 237,
+  "frozen043_members_preserved": 284,
+  "supplemental_postfreeze_inputs": [
+    {
+      "original_path": "work/watchdog044/verify_frozen044.py",
+      "copied_file": "verify_frozen044.py",
+      "sha256": "9c50831eb03fe4094d7c8d89cb7685b542a5f0e4a670baf262db9f5b86cf5aff"
+    },
+    {
+      "original_path": "evidence/e0/resumed/watchdog044-freeze-verification.json",
+      "copied_file": "watchdog044-freeze-verification.json",
+      "sha256": "69e720ad47eeeb1a75600b87f32748f892d813186bd933276f5ca98e3dfcc4a5"
+    }
+  ],
+  "B_navigation_error": "Initial read guessed watchdog_intent_journal.py; file not found, then actual watchdog_journal.py read fully. No test/helper failure or overwritten evidence.",
+  "scope": "Lossless inert journal preparation only; one author code failure retained then fixed. No actual writer/fsync/host/resource actions, original scratch read or broad suite/archive sweep."
+}

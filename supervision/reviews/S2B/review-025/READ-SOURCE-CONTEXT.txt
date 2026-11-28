@@ -1,0 +1,838 @@
+SRC073-U0004 frontend/04 13-14
+**Classification:** NORMATIVE for page inventory and SaaS-scope action gating. Inherits `frontend/01`, `frontend/06/08`. SaaS realm permissions: `security/03 §3`; cross-tenant reads only via SaaSContext capabilities (`backend/07 §8`) — every cross-tenant view below names its capability.
+**Source requirements:** Spec §2 (SaaS layer), §4, §6, §7, §16.18, §22.4, §26, §36; master prompt §7.9.
+
+SRC009-U0004 api/03 13-14
+**Classification:** NORMATIVE endpoint catalog for the `saas` and `internal` surfaces. Conventions inherit `api/01`; SaaS realm auth `backend/08`; SaaSContext rules `backend/07 §8`; page-level consumers `frontend/04`.
+**Source requirements:** Spec §2, §4, §6, §7, §16.18, §22.4, §26, §36; `security/03 §3` SaaS realm.
+
+SRC009-U0005 api/03 16-16
+---
+
+SRC009-U0006 api/03 18-18
+## 1. Purpose
+
+SRC009-U0007 api/03 20-20
+Catalog the platform-operator API (everything `frontend/04` renders) and the network-restricted ops endpoints — keeping both strictly outside tenant-operational mutation (`frontend/04 §3` exclusivity, enforced here at the route layer).
+
+SRC009-U0023 api/03 39-39
+Route-layer rule: no `/saas` route dispatches a tenant-operational command from `backend/03 §4`'s financial inventory — architecture test (the exclusivity audit's server half).
+
+SRC009-U0034 api/03 55-55
+Standard catalog; SaaS surface uses staff throttle profile; internal surface unthrottled but network-fenced. Impersonation failures and capability denials are S-events.
+
+SRC009-U0035 api/03 57-57
+## 5. Tests / acceptance criteria
+
+SRC009-U0036 api/03 59-59
+Permission matrix per row; capability-put certification-gate tests; seeding-verification contract; impersonation lifecycle incl. TTL expiry + dual-audit; cross-tenant `audit_ref` presence on every analytics response; exclusivity route audit; internal-surface network-fence integration test. Acceptance: OpenAPI parity; `frontend/04` renders exclusively from this catalog.
+
+SRC009-U0037 api/03 61-61
+## 6. Dependencies
+
+SRC009-U0038 api/03 63-63
+`api/01/09`, `backend/07 §8`, `security/03`, `domains/11/19`, `frontend/04`, `infrastructure/03/08`, `operations/03–08`.
+
+SRC023-U0040 backend/07 77-77
+## 8. SaaSContext — the cross-tenant escape hatch (normative)
+
+SRC023-U0041 backend/07 79-79
+*Source: Spec §22.4, §29.13.4.*
+
+SRC023-U0042 backend/07 81-88
+```php
+SaaSContext::execute(
+    capability: 'cross_tenant.fraud_analytics',   // from the SaaS permission catalog
+    actorId: $saasUserId,
+    reason: 'weekly duplicate-ref sweep',
+    fn: function () { /* unscoped reads via CrossTenantRepository only */ }
+);
+```
+
+SRC023-U0043 backend/07 90-90
+Rules: (1) capability must be held by the actor (SaaS permission, `security/03`); (2) every execution writes an audit event (actor, capability, reason, correlation) — no silent cross-tenant reads; (3) only `CrossTenantRepository` classes may run inside (architecture-tested; normal repositories still throw — SaaSContext does not disable the tenant scope, it enables the dedicated cross-tenant read paths); (4) **read-only by default**: cross-tenant *writes* are limited to enumerated SaaS operations (tenant lifecycle, protected-reason seeding, platform emergency controls), each its own audited command; (5) code paths using SaaSContext require code-owner review (CODEOWNERS on the CrossTenant namespaces — master prompt §13 requirement).
+
+SRC023-U0044 backend/07 92-92
+Sanctioned uses: SaaS admin portal reads, cross-tenant risk analytics (flag-only, Spec §12.8/§22.4), platform health aggregation, tenant onboarding/offboarding operations.
+
+SRC023-U0049 backend/07 102-102
+## 11. Audit & observability
+
+SRC023-U0050 backend/07 104-104
+Metrics: MissingTenantContext occurrences (target zero; any occurrence pages), TenantMismatch security events, SaaSContext execution counts per capability/actor. Logs: tenant_id on every structured line (NULL only under SaaSContext/internal).
+
+SRC023-U0059 backend/07 122-122
+## 16. Release 2.0 scope boundaries
+
+SRC023-U0060 backend/07 124-124
+Report-admission locks are keyed by the authenticated tenant using the advisory namespace in `database/01`; a client-provided tenant or account key never determines the gate. Every financial/report-affecting callback, worker, administrative writer and recovery path establishes TenantContext before admission. Cross-tenant transfers are unrepresentable in the new schema and forbidden by `domains/31`.
+
+SRC023-U0061 backend/07 126-126
+SaaSContext adds `cross_tenant.business_metrics` for aggregate approved commercial-source reads only, paired with `saas.commercial_metrics.view`. Operational business metrics pair `cross_tenant.health` with `saas.business_metrics.view`. Audit identifies actor, capability, filters and source. Neither capability grants raw tenant operational mutation, full player evidence, or float transfer/write-off authority.
+
+SRC070-U0014 frontend/01 46-46
+1. **No financial truth client-side** (Spec §29.4): amounts, states, eligibility all render server data; client computes nothing money-relevant except display formatting via shared decimal utils (no float math — parity with §30.10).
+
+SRC070-U0015 frontend/01 47-47
+2. **Versions on every action:** components carry `resource_version`/`assignment_version`/`reason_version` from the last fetch into every mutation (`frontend/08 §5`); 409s auto-refetch (error-envelope `resource_version`, `api/09 §1`).
+
+SRC070-U0016 frontend/01 48-48
+3. **Idempotency keys** minted per user intent at the interaction layer (`frontend/08 §6`).
+
+SRC070-U0017 frontend/01 49-49
+4. **Error handling** switches on catalog `code` only; localized copy per code; correlation_id surfaced in support-facing error details.
+
+SRC070-U0018 frontend/01 50-50
+5. **Masking by default:** unmasked sensitive renders only behind explicit permissioned reveal components (audited server-side).
+
+SRC070-U0019 frontend/01 51-51
+6. **A11y + responsiveness** per `frontend/10` are design-system-level defaults, not per-app afterthoughts.
+
+SRC070-U0020 frontend/01 52-52
+7. **i18n** runtime in shared-utils; all copy keyed; tenant language packs.
+
+SRC073-U0007 frontend/04 20-20
+Keep platform-operator concerns strictly separated from tenant operations: SaaS staff run the platform (tenants, catalogs, integrations, boundaries, platform health) and analyze cross-tenant risk — they do not do tenants' daily work except through explicit, audited impersonation.
+
+SRC073-U0023 frontend/04 52-52
+No SaaS page renders tenant transaction detail outside capability-gated analytics or impersonation; no tenant-operational mutation exists in this app (freezes, resolves, ledger ops are backoffice-only — impersonation reaches them *as* the backoffice with the banner); catalogs/boundaries/iframe/providers/protected-reasons are SaaS-only mutations and absent from the backoffice. This bidirectional exclusivity is a generated route-audit test in both apps.
+
+SRC078-U0017 frontend/09 47-47
+## 6. Dangerous-action confirmation pattern (normative)
+
+SRC078-U0018 frontend/09 49-49
+Design-system `<DangerousDialog>`: consequence-first copy (what will happen, sourced from domain-doc semantics), context re-statement (amount/target inline), explicit affirmation (checkbox or type-to-confirm on the severe tier — block, reversal, emergency, frozen exits), audit notice line, no default-focused confirm button (focus lands on cancel), no Enter-key submit on severe tier. Which actions take which tier: severe = the `security/03` dual/MFA classes; standard = other mutations with irreversible effect.
+
+SRC078-U0019 frontend/09 51-51
+## 7. Data-at-rest & leakage hygiene
+
+SRC078-U0020 frontend/09 53-53
+No PII/financial values in: URLs (route params are public refs only), document titles, browser history state, console logs (prod log-stripping), error reports (client telemetry redacts payloads — correlation_id only), clipboard beyond the sanctioned copy affordances (`frontend/02 §9`), or any persistent storage (§4 + `frontend/07 §9` scan). Print styles mask by default.
+
+SRC079-U0004 frontend/10 13-14
+**Classification:** NORMATIVE for all four apps; implemented at the design-system layer (`frontend/01 §5`) so compliance is the default, not per-feature effort. Target: WCAG 2.1 AA on staff apps and iframe-checkout; agent portal AA with the mobile-operational patterns below.
+**Source requirements:** master prompt §7.13; `frontend/01 §4.6`.
+
+SRC079-U0005 frontend/10 16-16
+---
+
+SRC079-U0006 frontend/10 18-18
+## 1. Purpose
+
+SRC079-U0007 frontend/10 20-20
+Make every surface operable by keyboard and assistive tech, legible under real-world conditions (sunlight, cheap screens, shaky networks), and honest in its responsive behavior — with the rules living in the component layer where they can't be forgotten.
+
+SRC079-U0008 frontend/10 22-22
+## 2. Keyboard & focus (normative)
+
+SRC079-U0009 frontend/10 24-24
+Full keyboard operability: every interactive element reachable/actionable (Tab order = visual order; roving tabindex in composite widgets); visible focus indicators always (never `outline: none` without replacement — lint); dialogs/drawers trap focus, restore to invoker on close, Esc closes (except severe-tier DangerousDialog where Esc = cancel explicitly announced); skip-to-content links on staff apps; keyboard shortcuts (if any) discoverable + remappable-later architecture, never overriding AT keys.
+
+SRC079-U0010 frontend/10 26-26
+## 3. Semantics & ARIA
+
+SRC079-U0011 frontend/10 28-28
+Native elements first (button/a/input/select) — ARIA only where composites require (tables with sort state, tabs, comboboxes per APG patterns from the design system); landmark structure per app shell (header/nav/main); status badges carry text, never color-only meaning; live regions: realtime list updates announce politely (debounced summaries — "2 new assignments", not per-event chatter), Manual Refresh outcome announced, form errors `role=alert`; icons decorative-by-default with labeled exceptions.
+
+SRC079-U0012 frontend/10 30-30
+## 4. Forms & errors
+
+SRC079-U0013 frontend/10 32-32
+Every input labeled (visible label; placeholder never a label); required/format hints programmatically associated (`aria-describedby`); error messaging inline + summary block on submit-fail with links to fields; catalog-code error copy (`api/09`) written in plain language per code; the consequence lines in financial dialogs (`frontend/02 §4–5`) are part of the accessible name/description of the confirm control (screen-reader users hear what they're confirming).
+
+SRC079-U0014 frontend/10 34-34
+## 5. Contrast, color, motion
+
+SRC079-U0015 frontend/10 36-36
+AA contrast enforced in design tokens (automated token audit); state colors paired with icons/text; dark-mode tokens same rules; `prefers-reduced-motion` respected globally (spinners→progress text, no essential-info-in-animation — countdowns render numerically); no flashing content.
+
+SRC079-U0016 frontend/10 38-38
+## 6. Touch & mobile ergonomics
+
+SRC079-U0017 frontend/10 40-40
+Touch targets ≥ 44×44px with spacing (token-enforced on interactive primitives); destructive actions never edge-adjacent to primary ones on mobile layouts; swipe gestures always have button equivalents; long lists: virtualized with correct AT row semantics; pull-to-refresh mirrors the Refresh button (same reconciliation, `frontend/06 §4`).
+
+SRC079-U0018 frontend/10 42-42
+## 7. Responsive strategy (normative)
+
+SRC079-U0019 frontend/10 44-44
+Token breakpoints (mobile <640 / tablet <1024 / desktop); **content-parity rule:** no capability exists only at one breakpoint — mobile collapses layout (tables→cards, sidebars→tabs/sheets), never removes actions; dialogs→full-screen sheets on mobile; density toggle on staff tables (desktop); iframe fluid within embed constraints (`frontend/05 §6`); orientation tolerated everywhere (no portrait-locking of function).
+
+SRC079-U0020 frontend/10 46-46
+## 8. Localization interplay
+
+SRC079-U0021 frontend/10 48-48
+Layouts tolerate 1.5–2× string expansion; numerals/dates via shared-utils locale formatting (money stays decimal-string sourced); RTL readiness deferred but not precluded (logical CSS properties from day one — cheap now, painful later).
+
+SRC125-U0008 security/03 23-23
+## 2. The model (normative)
+
+SRC125-U0009 security/03 25-35
+```text
+Layer 0  Platform grant boundary (SaaS-controlled ceiling per tenant):
+         the set of permissions a tenant may grant AT ALL. Absent = ungrantable.
+Layer 1  Tenant roles: named permission bundles within the boundary.
+Layer 2  User role assignments (multiple roles union).
+Layer 3  User overrides: explicit ALLOW or DENY per permission.
+Resolution:  effective = ((union of role grants) ∪ ALLOW overrides) ∖ DENY overrides,
+             then ∩ grant boundary.
+DENY ALWAYS WINS over any grant. Boundary always wins over everything tenant-side.
+Deny-by-default: anything not explicitly granted is denied.
+```
+
+SRC125-U0010 security/03 37-37
+Separate realms: SaaS permissions (SaaS users only; includes SaaSContext capabilities, `backend/07 §8`) never mix with tenant permissions; agents hold no staff permissions — agent capability is assignment/lifecycle-derived plus the explicit agent grants for manual deposits, funding requests and parent transfers (§7 and §14) below.
+
+SRC125-U0030 security/03 60-60
+- **SaaS realm:** tenant lifecycle (`saas.tenants.*`), **`saas.iframe.configure`**, **`saas.providers.configure`**, **`saas.capabilities.configure`**, `saas.methods.catalog`, **`saas.protected_reasons.manage`**, **`saas.grant_boundaries.manage`**, **`saas.feature_boundaries.manage`** (CHG-0005, `domains/28 §6`), `saas.health.view`, cross-tenant capabilities (`cross_tenant.fraud_analytics`, `cross_tenant.health`, …), **`saas.emergency.platform`**, **`saas.impersonate`** (time-bounded, audited)
+
+SRC125-U0031 security/03 62-62
+Catalog rows live in `permissions` with realm + dangerous flag; UI renders from the table (no hardcoded lists).
+
+SRC125-U0032 security/03 64-64
+## 4. Self-escalation protections (normative)
+
+SRC125-U0033 security/03 66-66
+1. `roles.manage`/`users.manage` cannot grant a permission outside the tenant's boundary (resolution ∩ boundary makes it inert even if written; UI blocks it earlier).
+
+SRC125-U0034 security/03 67-67
+2. A user cannot edit their own overrides or their own role assignments (`users.manage_overrides` excludes self; enforced in Policy + handler guard).
+
+SRC125-U0035 security/03 68-68
+3. Boundary edits are SaaS-only (**`saas.grant_boundaries.manage`**) and audited with before/after.
+
+SRC125-U0036 security/03 69-69
+4. Dual-control actions reject approver = initiator structurally (`database/02 §5.13` CHECK).
+
+SRC125-U0037 security/03 70-70
+5. Role/override changes emit security-audit events; a change touching dangerous permissions is itself dangerous-classed (MFA step-up).
+
+SRC125-U0038 security/03 72-72
+## 5. Dangerous-permission regime
+
+SRC125-U0039 security/03 74-74
+Dangerous actions (bold above; realization of Spec §5.6) require **MFA step-up**: a fresh second-factor verification within a short window (default 5 min, config) bound to the session; the step-up event is recorded (`mfa_reauth_events`) and referenced by the action's audit row. Step-up UX replays the original intent with the same idempotency key (`api/09 MFA_REAUTH_REQUIRED`). Dangerous actions marked *(dual)* additionally require the maker/checker workflow (§6). Every dangerous execution emits a security event; per-actor dangerous-action rates feed staff-risk analytics (Spec §22.3).
+
+SRC125-U0040 security/03 76-76
+## 6. Dual control (maker/checker)
+
+SRC125-U0041 security/03 78-78
+Mechanism: `dual_approval_requests` (`database/02 §5.13`) — initiator creates PENDING with exact `payload_hash`; a *different* holder of the same permission approves; the executing transaction validates APPROVED + hash match and marks EXECUTED in-commit (one approval = one execution). Expiry on PENDING (config, default 24h). Mandatory-dual core: FROZEN_FOR_REVIEW exits (Flows 14–16), confirm-type resolve-on-behalf and post-payout exception verdicts. Release 2.0 extensions are fully catalogued in §14/§14.1 and `security/13 §12`: debt policy/write-off/external-recovery, transfer correction, manual statement replacement and conditional risk-recipient policy approval. Config-optional dual: large top-up/deduction/adjustment/reversal above the ODR §50.9 threshold; PendingReversal creation if the owner opts in (`domains/06 §9`). Both approvers' identities, evidence refs, and reason are immutable audit facts.
+
+SRC009-U0008 api/03 22-22
+## 2. SaaS surface catalog (`/saas/v1/…`, auth:saas_user + permission per row)
+
+SRC009-U0009 api/03 24-24
+| Group | Endpoints (compact) | Permission / notes |
+
+SRC009-U0010 api/03 25-25
+|---|---|---|
+
+SRC009-U0011 api/03 26-26
+| Tenants | CRUD-lifecycle: list/get/create/suspend/reactivate/offboard; settings snapshot get | `saas.tenants.*`; create runs the seeding pipeline (protected reasons + defaults) with a **verification response** listing seeded artifacts (`domains/11 §5`); offboard gated on the disposition checklist (`domains/06 §13`) |
+
+SRC009-U0012 api/03 27-27
+| Grant boundaries | get/put per tenant | **`saas.grant_boundaries.manage`**; put is full-set replace with diff-audit |
+
+SRC009-U0013 api/03 28-28
+| Iframe config | get/put origins+params per tenant | **`saas.iframe.configure`**; version-guarded (`STALE_RESOURCE_VERSION`) |
+
+SRC009-U0014 api/03 29-29
+| Method catalog | catalog CRUD; tenant-adoption views | `saas.methods.catalog`; codes immutable (edit rejects code changes) |
+
+SRC009-U0015 api/03 30-30
+| Providers | definitions/versions list; integration create/config; **capability declaration put**; certification-evidence attach; circuit views/reset | **`saas.providers.configure`**; capability put validates against certification evidence — mismatch ⇒ 422 with the failing capability rows (`domains/19 §9` gate); credential refs are KMS pointers only |
+
+SRC009-U0016 api/03 31-31
+| Protected reasons | template get/put (text fields only); per-tenant seed-status | **`saas.protected_reasons.manage`**; action fields absent from the writable schema entirely |
+
+SRC009-U0017 api/03 32-32
+| SaaS users/roles | realm identity admin | `saas` realm org permissions; WebAuthn status surfaced |
+
+SRC009-U0018 api/03 33-33
+| Cross-tenant analytics | duplicate-ref clusters, token-reuse, pattern dashboards (read-only) | capability-gated (`cross_tenant.fraud_analytics`); every call executes under SaaSContext and returns an `audit_ref` in meta (the audited-access receipt) |
+
+SRC009-U0019 api/03 34-34
+| Impersonation | start/end | **`saas.impersonate`**; start: target tenant + reason + TTL → scoped session exchange; both events audited both-realms |
+
+SRC009-U0020 api/03 35-35
+| Platform health | aggregates, per-tenant heatmap, alert-routing config | `saas.health.view` / config perms |
+
+SRC009-U0021 api/03 36-36
+| Platform emergency | scope activations/deactivations | **`saas.emergency.platform`**; widest scopes demand dual approval; frozen-exemption is server-enforced regardless of caller |
+
+SRC009-U0022 api/03 37-37
+| Platform audit | SaaS-scope event browser incl. SaaSContext executions | `audit.view_<category>` (SaaS realm) |
+
+SRC009-U0039 api/03 66-66
+**CHG-0005 additions:** platform emergency scopes gain `scope_kind: RAIL` (`rail_code` from `payment_methods_catalog`; dual-approved like platform-wide, `domains/23 §3.3/§4`) and `THRESHOLD` at platform level; SaaS feature boundaries: `GET/PUT /saas/tenants/{ref}/feature-boundaries` (`saas.feature_boundaries.manage`, dangerous; presence = enableable, `domains/28 §4` Layer 0; audited, emits `tenant.feature_changed` when an excision changes an effective value); on-demand reconciliation runs (§3) include the 1.5.0 suites of `operations/03 §2`.
+
+SRC009-U0040 api/03 68-68
+## 7. SaaS business metrics (CHG-0007)
+
+SRC009-U0041 api/03 70-70
+`GET /saas/v1/business-metrics?from&to&tenant_ref&granularity=day|month` requires `saas.business_metrics.view` AND `cross_tenant.health`; operational catalog and definitions → `domains/20`. `GET /saas/v1/commercial-metrics` with the same filter shape requires `saas.commercial_metrics.view` AND `cross_tenant.business_metrics`. Every call uses audited SaaSContext and returns `meta.audit_ref`, source/data-as-of, basis and completeness metadata.
+
+SRC009-U0042 api/03 72-72
+Filters use bounded half-open UTC windows (maximum366 days, default30) and named tenant-local grouping only where the metric explicitly declares it; unsupported filters/granularity return VALIDATION_FAILED. Money is never summed across currencies; return per-currency groups. Operational activity is based on existing transaction and tenant records; commercial measures require the approved source contract in `domains/20`. Response values distinguish AVAILABLE, STALE, NOT_CONFIGURED and UNAVAILABLE; missing source/configuration has value null and a reason, not zero. All metric IDs, exact envelope and fixture semantics defer to `domains/20`, preventing a second catalog here.
+
+SRC009-U0043 api/03 74-74
+These are read-only routes. No SaaS route initiates write-off, transfer, or correction. No billing import, invoicing, or collection API is introduced by the dashboard extension. Tests: realm/capability matrix, tenant filter restrictions, basis/zero/null semantics, mixed currency, source lag, audit receipt.
+
+SRC024-U0008 backend/08 21-21
+## 2. Realms & guards
+
+SRC024-U0009 backend/08 23-23
+| Realm | Principal | Mechanism |
+
+SRC024-U0010 backend/08 24-24
+|---|---|---|
+
+SRC024-U0011 backend/08 25-25
+| `auth:agent` | agents | session-cookie SPA auth (Laravel session guard), agent user table, tenant fixed at login |
+
+SRC024-U0012 backend/08 26-26
+| `auth:tenant_user` | tenant staff | same mechanism, separate table/guard — **no shared user table** with agents (distinct realms, Spec §5.1) |
+
+SRC024-U0013 backend/08 27-27
+| `auth:saas_user` | SaaS staff | separate guard + table; hardware-key MFA strongly preferred |
+
+SRC024-U0014 backend/08 28-28
+| iframe session | player context | opaque session token (server-to-server created), hashed at rest (`database/02 §5.12`), no cookies across embedder boundaries |
+
+SRC024-U0015 backend/08 29-29
+| provider API | machine | per-integration credentials + request signing (`api/07 §2` inbound; outbound per adapter) |
+
+SRC024-U0016 backend/08 30-30
+| internal | ops | network policy + ops auth (`backend/02 §6`) |
+
+SRC024-U0017 backend/08 32-32
+Session-cookie SPA choice (vs bearer JWTs) rationale: revocability (instant server-side kill — required for lifecycle changes/session revocation, Spec §37.1), no token storage in JS-accessible surfaces (`frontend/09` no-secrets-in-localStorage rule falls out for free), CSRF handled by the framework's XSRF pairing. Stateless JWTs are rejected for user realms (revocation latency is unacceptable for BLOCKED agents).
+
+SRC024-U0020 backend/08 38-38
+## 4. Sessions
+
+SRC024-U0021 backend/08 40-40
+Server-side sessions; rotation on privilege change and login (fixation defense); absolute + idle lifetimes per realm (staff shorter than agents; SaaS shortest — values in config, `infrastructure/02`); concurrent-session visibility + revoke-others in profile (`user_sessions` visibility table, `database/02 §6`); **lifecycle coupling:** agent → SUSPENDED/BLOCKED/RISK_FROZEN triggers session revocation via the `agent.status_changed` fan-out consumer (`backend/05 §6`) — a blocked agent's portal dies within the fan-out latency, and every request re-checks lifecycle at the Policy layer anyway (defense pair).
+
+SRC024-U0022 backend/08 42-42
+## 5. MFA
+
+SRC024-U0023 backend/08 44-44
+- **Enrollment:** TOTP baseline all realms; WebAuthn/security-key supported and default-required for SaaS realm; recovery codes (one-time, hashed).
+
+SRC024-U0024 backend/08 45-45
+- **Login-time MFA:** required for staff/SaaS; tenant-config for agents (default on for agents holding `manual_deposits.create`).
+
+SRC024-U0025 backend/08 46-46
+- **Step-up:** dangerous actions demand fresh verification per `security/03 §5`; step-up bound to session + recorded in `mfa_reauth_events`; intent replay via same idempotency key (`api/09`).
+
+SRC024-U0026 backend/08 47-47
+- Rate-limited verification attempts; enrollment changes are themselves dangerous-classed (step-up + audit).
+
+SRC073-U0009 frontend/04 24-24
+**Dashboard** — extend the existing platform dashboard with Operational Performance and Commercial Performance views under §2A; retain platform alerts and infrastructure health. Operational reads use `saas.business_metrics.view` + `cross_tenant.health`; commercial reads use `saas.commercial_metrics.view` + `cross_tenant.business_metrics`. Both are audited SaaSContext executions, with no implicit tenant transaction-detail access.
+
+SRC058-U0066 domains/20 120-120
+## 8. SaaS business performance catalog (CHG-0007)
+
+SRC058-U0067 domains/20 122-122
+Extend the existing SaaS dashboard (`frontend/04`) and health pages; tenant transaction reports remain scoped. All metrics return `metric_id`, labeled basis/window, `currency` where relevant, `value`, `availability: AVAILABLE | STALE | NOT_CONFIGURED | UNAVAILABLE`, `as_of`, source and safe reason. No cross-currency totals. NOT_CONFIGURED/UNAVAILABLE have `value:null`; a proven zero with complete source is AVAILABLE. STALE carries the last verified value and as-of instant. Cross-tenant paths require audited SaaSContext; operational reads require `saas.business_metrics.view` plus `cross_tenant.health`, commercial reads require `saas.commercial_metrics.view` plus `cross_tenant.business_metrics` (`api/03`, `security/13`). No tenant role inherits these capabilities.
+
+SRC058-U0068 domains/20 124-124
+| Metric ID | Exact basis and source | Refresh / dependency |
+
+SRC058-U0069 domains/20 125-125
+|---|---|---|
+
+SRC058-U0070 domains/20 126-126
+| `onboarded_tenant_count` | Qualifying production tenants (scope rule below) with recorded first lifecycle transition to ACTIVE at or before as-of; includes subsequently inactive qualifying tenants | Hourly; tenant lifecycle history |
+
+SRC058-U0071 domains/20 127-127
+| `active_tenant_count` | Distinct qualifying production tenants with >=1 player deposit/withdrawal request from a PRODUCTION integration created in `[from,to)`; **activity**, not lifecycle ACTIVE | Hourly; request creation source |
+
+SRC058-U0072 domains/20 128-128
+| `transaction_count` / `requested_amount` | PRODUCTION-integration requests created in window by direction, including cancelled/failed; amount R; manual deposits separate source | Hourly; request source, currency-specific |
+
+SRC058-U0073 domains/20 129-129
+| `finalized_count` / `confirmed_amount` | Finalized rows in window, public outcome; C for deposits; withdrawal amounts split by provider-finalized/unfinalized; latest verified statement revisions | After checkpoint/publication, labeled finality basis |
+
+SRC058-U0074 domains/20 130-130
+| `last_activity_at` | Most recent PRODUCTION-integration player-request creation by tenant; null with reason NO_ACTIVITY for a complete empty source | At most 15 minutes; activity feed |
+
+SRC058-U0075 domains/20 131-131
+| `tenant_health` | Existing integration/callback/queue/frozen-work health dimensions; no invented numeric health score | Existing health collection; link `operations/02` |
+
+SRC058-U0076 domains/20 132-132
+| `billed_fees` | Issued fee invoice amounts minus issued credit notes in invoice-issue window; exclude draft/void invoices, distinguish tax from fee revenue | Daily after billing source; DEC-027 dependency |
+
+SRC058-U0077 domains/20 133-133
+| `collected_payments` | Posted payment receipts less refunds by receipt/refund posting date; money actually received, not invoice issuance | Daily after payment source; allocation trace |
+
+SRC058-U0078 domains/20 134-134
+| `outstanding_invoices` | As-of issued invoice obligations minus allocated receipts/credits; nonnegative remainder by currency | Daily billing + receipt allocation source |
+
+SRC058-U0079 domains/20 135-135
+| `overdue_invoices` | Subset of outstanding amount whose due instant is before as-of; no guessed due dates | Daily; approved billing terms |
+
+SRC058-U0080 domains/20 136-136
+| `mrr` | As-of contracted recurring net fees normalized to month (annual/12); active service contracts only, exclude usage/one-time fees/tax; nonpayment alone does not silently cancel a contract | Daily; approved recurring pricing + contract lifecycle |
+
+SRC058-U0081 domains/20 138-138
+DEC-027 leaves pricing/billing ownership unresolved; commercial shapes are specified but display NOT_CONFIGURED until verified sources and commercial rules exist. This change does not implement invoicing, collections or automatic charging. Transaction volume and agent float are not SaaS revenue. Trend comparisons use equal, explicitly bounded periods and show the source's freshness. Rebuilds reconcile to underlying records; formula/config versions are retained for previously exported measures.
+
+SRC058-U0082 domains/20 140-140
+**Example:** five 2,000-birr withdrawals created Monday, four finalized Tuesday and one cancelled Tuesday: Monday demand is 10,000 birr; Tuesday confirmed amount is 8,000 birr. Neither is LalaPay revenue. With no billing source, commercial cards show “Not configured.” An invoice for 1,000 birr with 600 collected shows billed 1,000, collected 600 and outstanding 400 for the applicable date bases; overdue applies only after its due date. A 12,000 annual recurring fee gives 1,000 MRR; a 2,000 setup fee gives no MRR.
+
+SRC058-U0085 domains/20 146-146
+### 8.1 Production population and source completeness
+
+SRC058-U0086 domains/20 148-148
+For §8 operational metrics, scope is the production deployment and integrations whose immutable `environment=PRODUCTION`. A qualifying tenant has at least one recorded certified production integration at or before as-of (integration/audit history), even if that integration or tenant is now disabled. SANDBOX integration transactions never enter production activity, count or amount measures, including for a tenant that also has production integrations. Synthetic fixtures belong in local/CI/staging or SANDBOX integrations; there is no invented `tenants.is_test` field. If test traffic has been mislabeled PRODUCTION, record and approve an explicit versioned exclusion mapping before publishing the affected metric; incomplete classification/history yields UNAVAILABLE with coverage/reason, not silent omission or fabricated zero. Changes to a mapping retain the prior version for exported results.
+
+SRC058-U0087 domains/20 150-150
+Onboarded count requires proven onboarding/lifecycle history; do not infer a missing first ACTIVE event from today's status. Every production measure includes the applied environment/exclusion mapping version in its source metadata. Mixed SANDBOX/PRODUCTION fixtures and missing historical classification are required acceptance cases.
+
+SRC073-U0029 frontend/04 64-64
+This extends the existing Dashboard; it is not a second tenant backoffice and does not implement billing. Definitions are owned by `domains/20 §8`, endpoints by `api/03`: `GET /saas/v1/business-metrics` and `GET /saas/v1/commercial-metrics`. Each card/drill-down shows its definition, source, `[from,to)` or as-of basis, currency, filters and last successful data timestamp. Missing data and zero are distinct; server values only, no frontend revenue arithmetic.
+
+SRC073-U0030 frontend/04 66-66
+| View | Cards and meaning | Display contract |
+
+SRC073-U0031 frontend/04 67-67
+|---|---|---|
+
+SRC073-U0032 frontend/04 68-68
+| Operational | Onboarded tenant count (production tenants whose recorded first-ever ACTIVE transition is at or before as-of, including those subsequently inactive); active tenant count (at least one created player request in the interval); request counts and requested amounts by creation; finalized counts/confirmed amounts by finality, separated from provider-unfinalized exceptions; last activity and trends | Completed onboarding and current activity are different: an onboarded tenant can have no requests or be inactive. Manual deposits remain separate. Never label transaction volume as revenue or sum different currencies without an explicitly sourced FX policy. |
+
+SRC073-U0033 frontend/04 69-69
+| Attention | Tenant last-activity changes, health indicators, anomalies using existing Health Center thresholds | Link only permitted aggregate health; inactive activity is a review cue, not proof of churn. No automatic suspension or message to a tenant. |
+
+SRC073-U0034 frontend/04 70-70
+| Commercial | Billed fees by invoice issuance, collected payments by posted receipt, outstanding/overdue invoices as-of, normalized recurring contract revenue (MRR) | Defined dependencies on approved pricing and trusted billing/receipt/contract source. Usage charges and one-time fees are excluded from MRR. Billed amounts are not cash collected; agent float and payment volume are never revenue. |
+
+SRC073-U0035 frontend/04 72-72
+The envelope's `availability` governs display: NOT_CONFIGURED ⇒ “Not configured,” null value and dependency explanation; UNAVAILABLE ⇒ unavailable with diagnostic correlation; STALE ⇒ last known value visibly marked stale with its timestamp; AVAILABLE with a true zero ⇒ “0.” Do not fill empty commercial cards with synthetic estimates or infer fees from payment volume. Configuration is a link to the owning policy process, not a pricing editor on this dashboard.
+
+SRC073-U0036 frontend/04 74-74
+Examples: a tenant processes 100,000 birr but has no billing source ⇒ show operational volume 100,000 and commercial “Not configured.” An invoice of 3,000 with no recorded payment ⇒ billed 3,000, collected 0 only if the receipt source is complete, outstanding 3,000. A recurring monthly contract of 1,000 plus a one-time setup fee of 500 ⇒ MRR 1,000, with the invoice/collection amounts independently sourced. A tenant that stops activity is highlighted without claiming a lost subscription.
+
+SRC073-U0037 frontend/04 76-76
+Acceptance: reconcile every card to the canonical source fixture; lifecycle-vs-activity difference; creation-vs-finality difference; no-billing, true-zero, stale/failed source cases; recurring/one-time separation; cross-currency grouping; permission denial and SaaSContext audit; no tenant operational mutations. Implementation and commercial activation remain separately evidenced gates, not claimed complete by this specification.
+
+SRC073-U0038 frontend/04 78-78
+Production filters and missing-history behavior use `domains/20 §8.1` exactly: SANDBOX integrations are excluded even inside mixed tenants, and unproven classifications show Unavailable with coverage. Tenant lifecycle ACTIVE alone is neither the onboarded count nor the activity count.
+
+SRC125-U0067 security/03 120-120
+| `saas.business_metrics.view` | SaaS | audited read | operational business dashboard; also requires `cross_tenant.health` |
+
+SRC125-U0068 security/03 121-121
+| `saas.commercial_metrics.view` | SaaS | audited read | commercial dashboard; also requires `cross_tenant.business_metrics` |
+
+SRC125-U0069 security/03 122-122
+| `cross_tenant.business_metrics` | SaaS capability | audited read | scoped aggregated commercial measures from approved source; no tenant ledger mutation |
+
+SRC073-U0010 frontend/04 26-26
+**Tenants** — registry: status, currency, created, activity summary; actions: **create/onboard** (wizard: identity, currency, timezone, seed protected reasons + defaults verification checklist — `domains/11 §5`), suspend/reactivate, **offboard** (checklist-gated: outstanding obligations disposition, data retention confirmation — `domains/06 §13`), all `saas.tenants.*`, dangerous-framed. Tenant Detail tabs: profile/settings snapshot (read), grant boundary editor (**`saas.grant_boundaries.manage`** — boundary rows with tenant-side lock preview), iframe config (§below), integrations, health, audit slice.
+
+SRC044-U0057 domains/06 111-111
+## 13. Edge cases
+
+SRC044-U0058 domains/06 113-113
+- Obligation created while a credit is mid-flight ⇒ the credit's Phase-C evaluation sees the committed obligation (account lock orders them) — either order is safe.
+
+SRC044-U0059 domains/06 114-114
+- Agent also BLOCKED for unrelated reasons ⇒ lifecycle precedence handled in `domains/02`; obligations attach to the account regardless of concurrent statuses.
+
+SRC044-U0060 domains/06 115-115
+- Original entry itself later disputed ⇒ history immutable; corrections are new typed entries; the obligation's evidence trail records the dispute.
+
+SRC044-U0061 domains/06 116-116
+- Tenant offboarding with outstanding obligations ⇒ offboarding checklist (`infrastructure`/`operations/01`) requires explicit disposition per an approved recourse policy through `domains/30`, or retains unresolved obligations when no policy exists; records are preserved (Spec §48.3).
+
+SRC044-U0068 domains/06 130-130
+## 17. Open decisions
+
+SRC044-U0069 domains/06 132-132
+D-50.1.1: actual tenant loss allocation, contractual collection and optional full external-recovery terms require approved policy. Partial collection is intentionally disabled. The technical write-off lifecycle is defined in `domains/30`, not an undecided implementation placeholder.
+
+SRC049-U0023 domains/11 44-44
+## 5. Provisioning
+
+SRC049-U0024 domains/11 46-46
+On tenant creation, SaaS seeds: the five protected reasons (§7) plus editable default templates (Spec §16.7, §47's example table — `AGENT_UNABLE_TO_PROCESS → REDIRECT/AGENT/NEGATIVE`, method-unavailable and network-outage templates). Tenants may then create/edit/reorder/activate per their permission set (`withdrawal_reasons.view/create/edit/activate_deactivate/reorder/configure_action/configure_performance_impact` — Spec §16.11).
+
+SRC049-U0029 domains/11 68-68
+## 7. SaaS-protected reasons (normative set)
+
+SRC049-U0030 domains/11 70-70
+*Source requirement: Spec §16.18, §16.3, §49.6, §49.27, V4.4 corrections §53.4–6.*
+
+SRC049-U0031 domains/11 72-72
+| Code | Action (locked) | Default category | Default impact |
+
+SRC049-U0032 domains/11 73-73
+|---|---|---|---|
+
+SRC049-U0033 domains/11 74-74
+| `ACCOUNT_NAME_MISMATCH_WITH_DEPOSIT` | CANCEL | PLAYER_DETAILS | NONE |
+
+SRC049-U0034 domains/11 75-75
+| `INVALID_ACCOUNT_NUMBER` | CANCEL | PLAYER_DETAILS | NONE |
+
+SRC049-U0035 domains/11 76-76
+| `ACCOUNT_NOT_FOUND` | CANCEL | PLAYER_DETAILS | NONE |
+
+SRC049-U0036 domains/11 77-77
+| `ROUTING_EXHAUSTED` (system-selected only) | CANCEL | SYSTEM | NONE |
+
+SRC049-U0037 domains/11 78-78
+| `AGENT_UNAVAILABLE_SYSTEM` (system/staff-exit only) | REDIRECT | SYSTEM | NONE |
+
+SRC049-U0038 domains/11 80-80
+Rules: tenants may customize display text/translations/descriptions but never the action (trigger-assisted lock + app policy; UI renders action read-only — Spec §47.11); tenants can view but not delete/deactivate them; the two system reasons are not agent-selectable (server rejects agent submissions carrying them). Rationale: a withdrawal already identified as destination-unsafe must not be re-routable to another agent through tenant misconfiguration (Spec §49.27); `ACCOUNT_NAME_MISMATCH_WITH_DEPOSIT` is locked to CANCEL — V4.4 explicitly corrected earlier wording that implied configurability (Spec §53.4).
+
+SRC049-U0078 domains/11 152-152
+## Addendum (R-005) — protected system reason `HOLD_HORIZON_SYSTEM`
+
+SRC049-U0079 domains/11 154-154
+SaaS-protected, action-locked **CANCEL**, system-actor-only, zero performance impact: used by the hold-horizon scheduler for PLAYER_BALANCE_HELD/AGENT_ASSIGNED cancellations while the provider hold is provably live (`domains/10 §12A`; `backend/04 §29A` context). Joins `ROUTING_EXHAUSTED` as the second system CANCEL reason. Seeded with the Spec §16.18 protected set.
+
+SRC049-U0080 domains/11 157-157
+## Addendum (CHG-0005) — protected system reasons `PLAYER_CANCELLED_SYSTEM` and `PROVIDER_HOLD_REVOKED_SYSTEM`
+
+SRC049-U0081 domains/11 159-159
+Two further SaaS-protected reasons join the §7 set (seeded with it; every §7 rule applies — action locked, undeletable, tenants may only relabel/translate):
+
+SRC049-U0082 domains/11 161-161
+| Code | Action (locked) | Default category | Default impact | Selectable by |
+
+SRC049-U0083 domains/11 162-162
+|---|---|---|---|---|
+
+SRC049-U0084 domains/11 163-163
+| `PLAYER_CANCELLED_SYSTEM` | CANCEL | PLAYER_DETAILS | NONE | **player only**, exclusively through feature `player_withdrawal_cancel` (`domains/27 §4`; Flow 10 player actor path) — server rejects agent/staff submissions carrying it |
+
+SRC049-U0085 domains/11 164-164
+| `PROVIDER_HOLD_REVOKED_SYSTEM` | CANCEL | SYSTEM | NONE | **system only** — the hold-revocation disposition for `PLAYER_BALANCE_HELD`/`AGENT_ASSIGNED` (`domains/25 §5`) |
+
+SRC073-U0011 frontend/04 28-28
+**Iframe Technical Config** — per tenant (**`saas.iframe.configure`**): allowed origins list, session parameters, method exposure; changes audited + version-displayed; tenant staff explicitly cannot edit (Spec §6) — page states this ownership.
+
+SRC073-U0012 frontend/04 30-30
+**Payment Method Catalog** — platform master list (`saas.methods.catalog`): stable codes (immutable note), display defaults, validation regexes, enable flags; tenant adoption view (which tenants enabled what).
+
+SRC073-U0013 frontend/04 32-32
+**Provider Definitions & Integrations** — adapter catalog + versions with certification status badges (`domains/19 §9` evidence links); per-tenant integration setup (**`saas.providers.configure`**): environment, credential KMS refs, **capability declaration editor** (typed fields per `domains/19 §5`) with "declarations must match certification evidence" gate — enablement blocked on mismatch; circuit states + operation health per integration. Paydrom entry renders its uncertified/fail-closed status explicitly.
+
+SRC057-U0009 domains/19 24-24
+Adapter contract, capabilities, operation journal, recovery/conflict policy, environments, certification. Not: flow state machines (`domains/07`, `domains/10`), callback HTTP surface (`api/07`), specific provider docs. **Paydrom rule (normative, Spec §27):** nothing may be assumed or invented about Paydrom's API; its adapter is written only against confirmed documentation; until then it exists as an uncertified stub failing closed.
+
+SRC057-U0017 domains/19 57-57
+## 5. Capability matrix (normative gating)
+
+SRC057-U0018 domains/19 59-59
+Declared per integration (`provider_capabilities`, typed columns — `database/02 §6`). No code path may infer a capability; absence ⇒ feature disabled for that integration, fail-closed.
+
+SRC057-U0019 domains/19 61-61
+| Capability | Values | Gates |
+
+SRC057-U0020 domains/19 62-62
+|---|---|---|
+
+SRC057-U0021 domains/19 63-63
+| `withdrawal_mode` | `RESERVE_CONFIRM_RELEASE` \| `DEBIT_AND_REFUND` \| `PSP_CALLBACK` | which of hold/confirm/release/refund the flows call; adapter normalizes both models into the hold semantics the state machine assumes (Spec §26.4) |
+
+SRC057-U0022 domains/19 64-64
+| `status_lookup` | bool | whether §6 recovery step 1 exists |
+
+SRC057-U0023 domains/19 65-65
+| `hold_lifetime_seconds` / `hold_renewal_supported` | int nullable / bool | provider-side hold horizon, declared from certification evidence (questionnaire §4.3 lands here — audit P0-004/INV-016): NULL = unlimited; routing/redirect refuse assignment when `hold_expires_at − now() < tenant_min_hold_headroom`; the horizon scheduler freezes PROCESSING / cancels-with-release earlier states while the hold is provably live (DEC-004) |
+
+SRC057-U0024 domains/19 66-66
+| `emits_credit_reversal_events` / `emits_hold_revocation_events` / `reversal_reference_model` | bool / bool / `OUR_REFERENCE` \| `PROVIDER_REF` \| `BOTH` | whether the provider may push `player_credit.reversed` / `withdrawal_hold.revoked` and which reference the events carry; handling is mandatory when declared and owned by `domains/25` (CHG-0005) |
+
+SRC057-U0025 domains/19 67-67
+| `numeric_representation` | `decimal_string` \| `minor_unit_integer` \| `float_json` | adapter scale fidelity per `backend/11 §7` (`float_json` is a certification warning) — CHG-0005 |
+
+SRC057-U0026 domains/19 68-68
+| `transaction_list` | bool (+ endpoint class) | optional bulk statement/listing capability powering the capability-gated provider-side reconciliation suite (`operations/03` addendum / P2-015; spec §34.3 optional half) — absent ⇒ journal-based reconciliation only |
+
+SRC057-U0027 domains/19 69-69
+| `status_lookup_visibility` | `COMPLETED_ONLY` \| `ACCEPTED_AND_COMPLETED` | whether NOT_FOUND proves non-execution: only `ACCEPTED_AND_COMPLETED` may map NOT_FOUND→DEFINITIVE_FAILURE; `COMPLETED_ONLY` NOT_FOUND stays AMBIGUOUS (Spec §26.7) |
+
+SRC057-U0028 domains/19 70-70
+| `native_idempotency` | `NATIVE` \| `EMULATED` \| `NONE` | same-key retry legality: NATIVE always; EMULATED only after certification of the emulation (dedup window + collision behavior); NONE ⇒ no blind retry — status lookup or RECOVERY_PENDING only |
+
+SRC057-U0029 domains/19 71-71
+| `callback_ack_semantics` | `FINANCIAL_FINALITY` \| `RECEIVED_ONLY` | what our 2xx to their callback means and what their 2xx to ours means; RECEIVED_ONLY without a finality mechanism ⇒ PSP-mode deposits disabled (Spec §26.8; `api/07 §5`) |
+
+SRC057-U0030 domains/19 72-72
+| `refund_idempotency` / `refund_status_lookup` | bool | DEBIT_AND_REFUND cancellation availability: neither ⇒ cancellation unavailable ⇒ withdrawals disabled for the adapter by default posture (Spec §26.9; exception is ODR §50.1.6) |
+
+SRC057-U0031 domains/19 73-73
+| `player_lookup` | bool | manual deposits require it (`domains/09 §5.2`); deposits/withdrawals require it for identity display |
+
+SRC057-U0032 domains/19 74-74
+| `get_balance` | bool | withdrawal pre-check UX only — never financial authority |
+
+SRC057-U0033 domains/19 75-75
+| currency list | ISO codes | must include tenant currency; else integration unusable |
+
+SRC057-U0034 domains/19 77-77
+Capability edits are SaaS-permissioned, versioned, audited; tightening a capability (e.g., discovering idempotency is not real) takes effect immediately and may disable features — Health Center surfaces the impact.
+
+SRC057-U0041 domains/19 88-88
+## 7. Environments & configuration
+
+SRC057-U0042 domains/19 90-90
+Per integration: `SANDBOX`/`PRODUCTION` (typed column), endpoint config, credential refs (KMS only — `database/02 §6`), signing config for callbacks (`api/07`), timeout budget per operation class, rate ceilings. Sandbox certification precedes production enablement (§9); production credential rotation follows `security/09` with the §30.9 cache-miss-by-design note (`api/08 §7`).
+
+SRC057-U0043 domains/19 92-92
+## 8. Observability
+
+SRC057-U0044 domains/19 94-94
+Per integration+operation: attempt/outcome distribution, latency histograms, AMBIGUOUS dwell, recovery-ladder step counts, circuit state, callback validity/replay counts, contradiction cases (target zero). Health Center rolls these into provider health per tenant (Spec §36).
+
+SRC057-U0045 domains/19 96-96
+## 9. Adapter certification (normative checklist)
+
+SRC057-U0046 domains/19 98-98
+An adapter reaches production only after passing, in sandbox, the contract suite (`qa/08`):
+
+SRC057-U0047 domains/19 100-100
+1. Three-outcome normalization correctness incl. forced timeouts → AMBIGUOUS.
+
+SRC057-U0048 domains/19 101-101
+2. Idempotency reality test: same-key double-send per financial op ⇒ provably one execution (or capability downgraded to NONE).
+
+SRC057-U0049 domains/19 102-102
+3. Status-lookup visibility proof: pre-acceptance NOT_FOUND behavior matches declaration.
+
+SRC057-U0050 domains/19 103-103
+4. Callback semantics proof: ack meaning matches declaration; replay/dedup behavior verified.
+
+SRC057-U0051 domains/19 104-104
+5. Refund path proof for DEBIT_AND_REFUND (or cancellation disabled).
+
+SRC057-U0052 domains/19 105-105
+6. Reference formats: provider_ref stability, our-reference echo fidelity (registry normalization inputs, `database/03 §7.3`).
+
+SRC057-U0053 domains/19 106-106
+7. Failure taxonomy mapped: every documented provider error → SUCCESS/FAILED/AMBIGUOUS classification reviewed.
+
+SRC057-U0054 domains/19 107-107
+8. Currency/scale round-trip exactness per `backend/11 §7`: 10,000 random amounts at scale (including `.01`, `.99`, maximum limits) round-trip byte-identically through the adapter's declared `numeric_representation` (CHG-0005 wording).
+
+SRC057-U0055 domains/19 108-109
+9. Reversal/revocation event contract (where `emits_*` is declared): content matrix per `domains/25 §3` — mismatch ⇒ contradiction case, replay ⇒ dedup, before-finality ⇒ never applied.
+Certification results are recorded on the adapter version; capability declarations must match certified evidence (mismatch blocks enablement).
+
+SRC057-U0058 domains/19 115-115
+## 11. Tests / acceptance criteria
+
+SRC057-U0059 domains/19 117-117
+`qa/08` implements §9 per adapter + regression fixtures per provider quirk discovered; `qa/12` chaos: response-loss injection at each operation class. Acceptance: no financial flow callable against an integration lacking its gating capabilities (matrix-driven feature flags proven by tests); Paydrom stub fails closed everywhere.
+
+SRC057-U0060 domains/19 119-119
+## 12. Open decisions
+
+SRC057-U0061 domains/19 121-121
+DEBIT_AND_REFUND exception governance (ODR §50.1.6). Everything else engineering-owned.
+
+SRC118-U0019 qa/08 37-37
+## 4. Paydrom rule (normative)
+
+SRC118-U0020 qa/08 39-39
+The Paydrom adapter is an **uncertified stub failing closed** until confirmed documentation exists (Spec §27); this suite asserts the stub refuses all financial operations and every capability gate treats it as absent — no invented behavior is ever tested (a test encoding assumed Paydrom behavior is itself a defect).
+
+SRC118-U0021 qa/08 41-41
+## 5. Acceptance criteria
+
+SRC118-U0022 qa/08 43-43
+Every adapter has a passing §2 battery before production; capability declarations match certification evidence (the `api/03 §2` gate reads this suite's results); regression fixtures accrue per provider quirk discovered in production (findings→tests, `security/10 §5`); Paydrom stub fail-closed proven.
+
+SRC073-U0014 frontend/04 34-34
+**Protected Reasons** — the SaaS-owned set (**`saas.protected_reasons.manage`**): the five rows (`domains/11 §7`), per-tenant seeding status verification, text-template defaults; action fields rendered permanently locked with rationale copy.
+
+SRC049-U0052 domains/11 103-103
+## 10. Authorization
+
+SRC049-U0053 domains/11 105-105
+Reason management permissions per §5 above; all are tenant-scoped; `configure_action` and `configure_performance_impact` are dangerous (MFA + security audit event). Agents need no reason-management permission to *use* reasons — selection eligibility is assignment-based (`domains/10 §10`).
+
+SRC073-U0015 frontend/04 36-36
+**SaaS Users & Roles** — SaaS realm identity admin; WebAuthn enrollment status surfaced (`backend/08 §5` default-required posture).
+
+SRC073-U0016 frontend/04 38-38
+**Cross-Tenant Risk Analytics** — capability-gated views (`cross_tenant.fraud_analytics`): duplicate external-reference clusters across tenants (flag-only presentation, Spec §12.8), cross-tenant account-token reuse, pattern dashboards; every view logs its SaaSContext execution (banner: "cross-tenant access is audited"); drill-down to a tenant requires impersonation or that tenant's cooperation — no silent tenant-data browsing.
+
+SRC073-U0017 frontend/04 40-40
+**Impersonation** (**`saas.impersonate`**) — explicit target-tenant session: reason mandatory, time-bounded, banner-marked in the impersonated backoffice, full audit trail; entry/exit events surfaced in both audit streams.
+
+SRC073-U0018 frontend/04 42-42
+**Platform Health** — infra + aggregate Health Center (`saas.health.view`): DB/Redis/queue/outbox/realtime metrics, per-tenant health heatmap, alert routing config; links to runbooks (`operations/*`).
+
+SRC073-U0019 frontend/04 44-44
+**Platform Emergency Controls** (**`saas.emergency.platform`**) — platform-scope switches (provider-wide, platform-wide pauses, and — CHG-0005 — **rail** controls on a `payment_methods_catalog` code across all tenants and platform-level **threshold** bounds, `domains/23 §2/§3.2–3.3`) with blast-radius preview (tenant adoption of the rail listed), dual-framing on the widest scopes incl. rail; frozen-exemption notice as in tenant UI.
+
+SRC061-U0008 domains/23 22-22
+## 2. Scope model (normative)
+
+SRC061-U0009 domains/23 24-24
+Dimensions, combinable within an activation; multiple concurrent activations compose as the **union** of blocks:
+
+SRC061-U0010 domains/23 26-26
+| Dimension | Values | Level |
+
+SRC061-U0011 domains/23 27-27
+|---|---|---|
+
+SRC061-U0012 domains/23 28-28
+| Direction | deposits · withdrawals · both | tenant, platform |
+
+SRC061-U0013 domains/23 29-29
+| Method | one or more tenant-enabled payment methods (`tenant_payment_methods`) | tenant |
+
+SRC061-U0014 domains/23 30-30
+| **Rail** | one `payment_methods_catalog` code across **all** tenants ("disable one bank/payment rail", Spec §21) | **platform only** (`saas.emergency.platform`) |
+
+SRC061-U0015 domains/23 31-31
+| Integration | one or more provider integrations | tenant (own), platform (provider-wide) |
+
+SRC061-U0016 domains/23 32-32
+| **Agent** | one agent ("stop one agent", Spec §21) | tenant |
+
+SRC061-U0017 domains/23 33-33
+| **Threshold** | temporary amount bounds: `block_above` and/or `block_below` (money strings, `backend/11`) applied to *new* requests in the activation's other dimensions | tenant, platform |
+
+SRC061-U0018 domains/23 34-34
+| Tenant-wide / platform-wide | all of the above for one tenant / for the platform | tenant / platform (dual-approved) |
+
+SRC061-U0019 domains/23 36-36
+Each activation: scope, reason (mandatory), activator, optional `auto_expires_at`, status. Activations are rows (`emergency_controls`, `database/02 §6` config group; append-only history), never a flag on the tenant.
+
+SRC061-U0020 domains/23 38-38
+## 3. Semantics (normative — the entry-gating rule)
+
+SRC061-U0021 domains/23 40-40
+An active control **blocks entry**: new checkout sessions in scope refused (`PROVIDER_UNAVAILABLE`/`SERVICE_UNAVAILABLE` class), new deposits/withdrawals uncreatable in scope, new routing suspended in scope; internal float-transfer entry follows §3.4. For payment routing, already-created requests park per their machines: deposits `CREATED` may go `NO_AGENT_AVAILABLE` under policy; withdrawals `PLAYER_BALANCE_HELD` wait per the routing window (`domains/10 §6.2`).
+
+SRC061-U0022 domains/23 42-42
+It **never mutates flight**: assigned/submitted/processing/claimed transactions continue their state machines; provider operations complete; recovery machinery runs; expiries run.
+
+SRC061-U0023 domains/23 44-44
+**Cancellation-type emergency policies** (where a tenant's configured incident policy includes mass-cancelling withdrawals) apply **only to `PLAYER_BALANCE_HELD` and `AGENT_ASSIGNED`**, through the normal cancel pipeline. **`PROCESSING` rows in scope are never cancelled — they transition to `FROZEN_FOR_REVIEW` with cause `EMERGENCY` (Flow 13)**, because PROCESSING is the money-in-flight window (`domains/10 §8.1`) and no system actor can supply the §16.16 unpaid attestation (audit P0-005/INV-017). Allowlist-excluded entirely: `FROZEN_FOR_REVIEW` (Spec §21 exemption, absolute — `domains/10 §8.2`), `PAYOUT_CLAIMED+`, `CANCEL_PENDING`/`PROVIDER_RELEASE_PENDING` (already resolving), `EXCEPTION_*`. Server-enforced regardless of caller or UI (`api/05 §7` test; emergency fuzz includes PROCESSING).
+
+SRC061-U0024 domains/23 46-46
+### 3.1 Agent scope — "stop one agent" (normative)
+
+SRC061-U0025 domains/23 48-48
+An agent-scoped control is an **emergency exclusion, not a lifecycle change**:
+
+SRC061-U0026 domains/23 49-49
+- Routing: immediate ineligibility via the Stage-2 hard gate `emergency_stopped` (`domains/12 §3/§4` — present in both stages per the no-Stage-1-only rule); no new deposit or withdrawal assignments; redirects never select the agent.
+
+SRC061-U0027 domains/23 50-50
+- New agent-initiated entry: manual-deposit creation, funding requests and normal float-transfer draft/confirmation involving the stopped agent as sender or recipient are refused (`SERVICE_UNAVAILABLE` class with the scope-explaining banner copy); **in-flight agent actions remain permitted** — confirm/PNF on a submitted deposit, start-processing/claim on an already-assigned withdrawal — because stopping them would strand the counterparty's money (Spec §21 "does not silently destroy already-paid/in-progress transactions"). If the incident requires stopping in-flight actions, the operator uses the lifecycle (`agents.suspend`/`agents.block`), which engages the disposition matrix (`domains/02 §3`) — the two mechanisms are deliberately different tools.
+
+SRC061-U0028 domains/23 51-51
+- Presence: displayed as `LIFECYCLE_RESTRICTED`-class "stopped" state without touching lifecycle (`domains/13 §3` derived state gains the `emergency_stopped` input).
+
+SRC061-U0029 domains/23 52-52
+- Reversible instantly; auto-expiry; audited as an agent event (visible on the agent timeline); the agent sees the banner and their in-flight work.
+
+SRC061-U0030 domains/23 53-53
+- Tenant activation: `emergency.activate` with reason; an agent-scoped control open longer than the tenant threshold alarms ("forgotten brake").
+
+SRC061-U0031 domains/23 55-55
+### 3.2 Threshold scope (normative)
+
+SRC061-U0032 domains/23 57-57
+`block_above`/`block_below` are evaluated **only at request creation** (session create + deposit/withdrawal create; `api/02`, `api/06`) against the requested amount, after method min/max validation and before caps (`domains/24`). They never apply to confirmation amounts (an in-flight upward customization is governed by `domains/08 §6` limits, not by the control — flight is never mutated), never to funding requests or internal float transfers, and never re-evaluate existing requests. Violations return `SERVICE_UNAVAILABLE` class with a player-safe "temporarily unavailable for this amount" copy (no distinctive tamper response). Bounds are money strings at scale (`backend/11`).
+
+SRC061-U0033 domains/23 59-59
+### 3.3 Rail scope (normative)
+
+SRC061-U0034 domains/23 61-61
+A rail control is platform-level on a `payment_methods_catalog` code: every tenant's method rows of that code are treated as in maintenance for **new** requests; tenant-level method controls remain tenant-level. Rail controls require the platform permission and are dual-approved like other widest-scope platform actions (§4).
+
+SRC061-U0035 domains/23 63-63
+Controls vs circuit breakers vs feature toggles: breakers are automatic per-integration health responses (`domains/19 §6.4`); feature toggles are configuration (`domains/28`); controls are human incident authority — all three gate entry through the same gate points, and Health displays which one blocked, distinctly.
+
+SRC061-U0036 domains/23 65-65
+### 3.4 Internal float transfers and corrections (CHG-0007)
+
+SRC061-U0037 domains/23 67-67
+An active tenant-wide/platform-wide stop or agent stop matching either transfer party blocks new normal transfer drafts and POSTED execution, including confirmation of a draft prepared before activation. A draft/preview has moved no money and is not protected as an in-flight player payout. Recheck these controls with the other in-commit Flow 25 guards; refusal appends neither leg and retains an actionable case.
+
+SRC061-U0038 domains/23 69-69
+The same applicable financial-write stops gate staff corrective posting. An existing APPROVED correction remains visible for investigation, retry after the stop lifts, withdrawal or rejection; approval never overrides the stop. Already POSTED transfers remain immutable and are not automatically undone. Existing player payment/recovery behavior in §3 is unchanged.
+
+SRC061-U0039 domains/23 71-71
+Payment direction, method, rail, provider integration and payment threshold dimensions do not describe an internal same-currency transfer and cannot incidentally block it. Internal transfers have no external payment rail or provider call. UI must display the actual applicable tenant/platform or party stop and keep its policy limits (`domains/31`) distinct from payment thresholds. Test each party independently, draft-before-stop confirmation, correction retry and nonmatching payment scopes.
+
+SRC061-U0040 domains/23 73-73
+## 4. Governance
+
+SRC061-U0041 domains/23 75-75
+Tenant: `emergency.activate/deactivate` (dangerous, MFA, reason, type-to-confirm on wide scopes — `frontend/09 §6` severe tier). Platform: `saas.emergency.platform`; widest scopes (platform-wide, rail, provider-wide) dual-approved (`api/03 §2`). Every change: audit + `emergency_control.changed` outbox → staff realtime + Health banner + affected-agent portal banners (scope-explaining copy; agent-scoped controls notify the agent personally). Deactivation restores entry immediately (routing resumes; parked withdrawals re-enter candidate windows if still live; threshold bounds lift for new requests only).
+
+SRC073-U0020 frontend/04 46-46
+**Feature Boundaries** (CHG-0005, **`saas.feature_boundaries.manage`**, `domains/28 §4` Layer 0) — per tenant: the catalog keys with enableable/excised state, the tenant's current setting shown read-only beside it, and the effective result; excising a key the tenant has ON shows the "effectively OFF, tenant row preserved" preview; dangerous-framed, audited, version-displayed; `NORMATIVE:` the page never edits the tenant's own setting.
+
+SRC066-U0026 domains/28 46-46
+## 4. Resolution model (normative — mirrors `security/03 §2`)
+
+SRC066-U0027 domains/28 48-56
+```text
+Layer 0  PLATFORM FEATURE BOUNDARY  (SaaS-controlled per tenant): keys a tenant MAY enable. Absent = not enableable.
+Layer 1  SAAS DEFAULT               (catalog column): initial value for new tenants.
+Layer 2  TENANT SETTING             (tenant_features): ON/OFF within the boundary; versioned.
+Layer 3  AGENT ALLOWANCE            (agent_feature_allowances): only for keys marked "agent allowance";
+                                    the manual-deposit chain (tenant toggle → agent grant → limits, domains/09 §3) is this layer.
+effective(tenant, key)        = boundary(key) ∧ tenant(key) ∧ dependencies_met(key)
+effective(tenant, agent, key) = effective(tenant, key) ∧ allowance(agent, key)   [allowance keys only]
+```
+
+SRC066-U0028 domains/28 58-58
+Resolution is read from PostgreSQL at the deciding action (permission-cache pattern of `security/03 §8` applies: Redis cache is latency-only, invalidated by an epoch bump on every write; dangerous actions resolve from PostgreSQL directly). Boundary excision makes the tenant setting inert immediately; a nightly coverage row reports enabled-but-excised keys (`operations/03 §2` config suite).
+
+SRC066-U0029 domains/28 60-60
+## 5. Gating semantics (normative)
+
+SRC066-U0030 domains/28 62-62
+1. **Entry-gating only.** A feature OFF stops *new* uses — new requests, new actions, new sessions in scope — and **never mutates flight**: in-flight requests, holds, exposures, funding requests under review, provider operations, recovery, expiries, and dual approvals complete under their normal machinery (the `domains/23 §3` principle applied to configuration). Each feature document states its "what continues when OFF" line.
+
+SRC066-U0031 domains/28 63-63
+2. **Live evaluation by default.** The toggle is evaluated at each gated action, not snapshotted, so an operator's OFF takes effect on the next attempt (Spec §2.6 protects *history*, not future actions). A feature document may declare snapshot-at-creation for a specific attribute (e.g., proof-required threshold captured on a withdrawal at creation) and must justify it.
+
+SRC066-U0032 domains/28 64-64
+3. **Permissions become inert, not removed.** Effective permissions are unchanged; the feature gate runs after the Policy check and answers `FEATURE_DISABLED` (`api/09 §3.4`) — one code, uniform body, no distinctive response on player surfaces (`domains/18 §3`). Roles, overrides, and templates are untouched by toggling.
+
+SRC066-U0033 domains/28 65-65
+4. **UI renders from the effective-feature projection** delivered with `/sync/state` (`domains/17 §6`) and the backoffice/session bootstraps; affordances are hidden when OFF; a stale UI hitting the API gets `FEATURE_DISABLED` and re-fetches (`frontend/06` invalidate-and-refetch).
+
+SRC066-U0034 domains/28 66-66
+5. **Dependencies** are declared per key (§3); enabling with an unmet dependency ⇒ `VALIDATION_FAILED` naming it; a dependency that later disappears (credential revoked, capability tightened) makes the feature *effectively OFF* with a Health entry — the tenant setting is not rewritten.
+
+SRC066-U0035 domains/28 67-67
+6. **Independence from emergency controls and circuit breakers:** three distinct gates at the same entry points; Health displays which one blocked (`domains/23 §3` last paragraph extended).
+
+SRC066-U0036 domains/28 68-68
+7. **Money-adjacent keys OFF by default** (`manual_deposits`, `psp_callback_deposits`, funding requests); read-only or player-protective keys default ON (`player_withdrawal_cancel`, `tenant_reconciliation_feed`).
+
+SRC066-U0037 domains/28 70-70
+## 6. Governance
+
+SRC066-U0038 domains/28 72-72
+Tenant: `settings.features.edit` (register in `security/13 §7`; **dangerous** for money-adjacent keys → MFA step-up; placed in the `OWN`/`ADM` templates). SaaS: `saas.feature_boundaries.manage` (dangerous; `OWN`-realm SaaS). Every change: audit with before/after + version delta; outbox `tenant.feature_changed` (register in `domains/17 §3`) → staff realtime, Health banner, agent-portal banner for agent-facing keys (`frontend/02` NORMATIVE: banner copy explains what stopped and that in-flight work continues). Optimistic `version` on `tenant_features` (`STALE_RESOURCE_VERSION` on concurrent edits).
+
+SRC073-U0021 frontend/04 48-48
+**Platform Audit** — SaaS-scope audit browser incl. SaaSContext executions per capability/actor (the `backend/07 §11` review surface).
+
+SRC073-U0025 frontend/04 56-56
+Capability-render matrix (SaaS permission × page/action); SaaSContext audit-emission assertions on every cross-tenant view; impersonation journey (banner, bounds, exit, dual audit trails); capability-editor certification gate; onboarding wizard seeds verified (protected set present post-create); exclusivity route audits green in both apps.
+
+SRC073-U0027 frontend/04 60-60
+`security/03`, `backend/07 §8`, `domains/11 §5/§7`, `domains/19`, `api/05-adjacent SaaS endpoints (api/03 internal)`, `frontend/01/06/08/09/10`.

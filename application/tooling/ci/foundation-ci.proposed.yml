@@ -1,0 +1,41 @@
+# REVIEW-ONLY: outside .github/workflows; no hosted job is activated.
+# A repository owner must supply and approve a real Windows x64 runner with the
+# exact Python/PHP/Composer/Node/npm profile, immutable dependency/runtime provenance,
+# actual CODEOWNERS, branch protection, source adoption and required job ownership.
+# FOUNDATION_RUNNER is intentionally unresolved; no runner or owner is invented.
+name: Proposed Foundation gates
+on: [pull_request]
+permissions:
+  contents: read
+jobs:
+  foundation:
+    runs-on: ${{ vars.FOUNDATION_RUNNER }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Verify or install the pinned local scanner
+        shell: pwsh
+        run: python -B application/tooling/security/install_gitleaks.py --workspace-root .
+      # Application vendor/autoload and the owner-identified frontend input must
+      # be supplied by the reviewed script-disabled bootstrap before activation.
+      # The current frozen039 profile is historical and remains scope-blocked.
+      - name: Run every fixed Foundation lane
+        shell: pwsh
+        env:
+          FOUNDATION_DIFF_BASE: ${{ github.event.pull_request.base.sha }}
+        run: python -B application/tooling/ci/run_foundation.py --workspace-root . --evidence-root evidence/e0/ci --diff-base "$env:FOUNDATION_DIFF_BASE"
+      - name: Retain safe reports after failure
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: foundation-evidence
+          # Do not upload install payloads, caches or synthetic token inputs.
+          path: |
+            evidence/e0/ci/*/run.json
+            evidence/e0/ci/*/*.log
+            evidence/e0/ci/*/scans/*/*.json
+            evidence/e0/ci/*/scans/*/*.stdout
+            evidence/e0/ci/*/scans/*/*.stderr
+          if-no-files-found: error

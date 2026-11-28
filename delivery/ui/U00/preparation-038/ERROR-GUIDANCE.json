@@ -1,0 +1,71 @@
+{
+  "records": [
+    {
+      "code": "INVALID_STATE_TRANSITION",
+      "unit": "SRC015-U0017",
+      "meaning": "Refetch current record; action may no longer apply. No automatic repeat or false success.",
+      "sourceRaw": "| `INVALID_STATE_TRANSITION` | 409 | after refresh | refresh record; action no longer applies | A |",
+      "httpStatusRaw": "409",
+      "retryabilityRaw": "after refresh",
+      "qualification": "Seven codes are the domains30 owner set with source-catalog guidance; per-action full error/envelope contracts remain unratified. Do not claim every code is emitted by every action or treat safe404 as forbidden enumeration."
+    },
+    {
+      "code": "STALE_RESOURCE_VERSION",
+      "unit": "SRC015-U0020",
+      "meaning": "Invalidate/refetch using owner version, re-render changed facts and require fresh confirmation.",
+      "sourceRaw": "| `STALE_RESOURCE_VERSION` | 409 | after refresh | generic optimistic-lock conflict (config edits, rank overrides) | – |",
+      "httpStatusRaw": "409",
+      "retryabilityRaw": "after refresh",
+      "qualification": "Seven codes are the domains30 owner set with source-catalog guidance; per-action full error/envelope contracts remain unratified. Do not claim every code is emitted by every action or treat safe404 as forbidden enumeration."
+    },
+    {
+      "code": "IDEMPOTENCY_PAYLOAD_MISMATCH",
+      "unit": "SRC015-U0028",
+      "meaning": "Do not auto-retry or replace the key to bypass mismatch; reconcile prior outcome and correct the intent flow.",
+      "sourceRaw": "| `IDEMPOTENCY_PAYLOAD_MISMATCH` | 422 | no | client bug/attack; do not auto-retry (`api/08 §4`) | S |",
+      "httpStatusRaw": "422",
+      "retryabilityRaw": "no",
+      "qualification": "Seven codes are the domains30 owner set with source-catalog guidance; per-action full error/envelope contracts remain unratified. Do not claim every code is emitted by every action or treat safe404 as forbidden enumeration."
+    },
+    {
+      "code": "DUAL_APPROVAL_REQUIRED",
+      "unit": "SRC015-U0032",
+      "meaning": "Show pending maker/checker process; do not imply execution or self-approval.",
+      "sourceRaw": "| `DUAL_APPROVAL_REQUIRED` | 403 | after approval | maker/checker pending state UX | A |",
+      "httpStatusRaw": "403",
+      "retryabilityRaw": "after approval",
+      "qualification": "Seven codes are the domains30 owner set with source-catalog guidance; per-action full error/envelope contracts remain unratified. Do not claim every code is emitted by every action or treat safe404 as forbidden enumeration."
+    },
+    {
+      "code": "FORBIDDEN",
+      "unit": "SRC015-U0038",
+      "meaning": "Safe permission refusal with no capability enumeration; unauthorized-to-know reference uses uniform404 instead.",
+      "sourceRaw": "| `FORBIDDEN` | 403 | no | permission denied; no capability enumeration in detail | S |",
+      "httpStatusRaw": "403",
+      "retryabilityRaw": "no",
+      "qualification": "Seven codes are the domains30 owner set with source-catalog guidance; per-action full error/envelope contracts remain unratified. Do not claim every code is emitted by every action or treat safe404 as forbidden enumeration."
+    },
+    {
+      "code": "MFA_REAUTH_REQUIRED",
+      "unit": "SRC015-U0039",
+      "meaning": "Preserve the unchanged intent/key through step-up; current server guards still apply.",
+      "sourceRaw": "| `MFA_REAUTH_REQUIRED` | 403 | after step-up | step-up modal, then replay intent (same idempotency key) | A |",
+      "httpStatusRaw": "403",
+      "retryabilityRaw": "after step-up",
+      "qualification": "Seven codes are the domains30 owner set with source-catalog guidance; per-action full error/envelope contracts remain unratified. Do not claim every code is emitted by every action or treat safe404 as forbidden enumeration."
+    },
+    {
+      "code": "VALIDATION_FAILED",
+      "unit": "SRC015-U0048",
+      "meaning": "Map safe fields guidance inline; missing/incomplete policy and partial requests are refusals, not queued actions.",
+      "sourceRaw": "| `VALIDATION_FAILED` | 422 | with input | `fields` map drives inline errors | – |",
+      "httpStatusRaw": "422",
+      "retryabilityRaw": "with input",
+      "qualification": "Seven codes are the domains30 owner set with source-catalog guidance; per-action full error/envelope contracts remain unratified. Do not claim every code is emitted by every action or treat safe404 as forbidden enumeration."
+    }
+  ],
+  "uniform404Unit": "SRC015-U0011",
+  "envelopeUnit": "SRC015-U0009",
+  "qualification": "Seven codes are the domains30 owner set with source-catalog guidance; per-action full error/envelope contracts remain unratified. Do not claim every code is emitted by every action or treat safe404 as forbidden enumeration.",
+  "stageAcceptance": "NOT_GRANTED"
+}

@@ -1,0 +1,44 @@
+[
+  {
+    "plane": "local",
+    "start": "PROVISION",
+    "pending_transition": false,
+    "orderly_admin_allowed": true,
+    "cleanup_after_fault": true
+  },
+  {
+    "plane": "local",
+    "start": "PROVISION",
+    "pending_transition": true,
+    "orderly_admin_allowed": true,
+    "cleanup_after_fault": true
+  },
+  {
+    "plane": "local",
+    "start": "TEST",
+    "pending_transition": false,
+    "orderly_admin_allowed": true,
+    "cleanup_after_fault": true
+  },
+  {
+    "plane": "ci",
+    "start": "PROVISION",
+    "pending_transition": false,
+    "orderly_admin_allowed": true,
+    "cleanup_after_fault": true
+  },
+  {
+    "plane": "ci",
+    "start": "PROVISION",
+    "pending_transition": true,
+    "orderly_admin_allowed": true,
+    "cleanup_after_fault": true
+  },
+  {
+    "plane": "ci",
+    "start": "TEST",
+    "pending_transition": false,
+    "orderly_admin_allowed": true,
+    "cleanup_after_fault": true
+  }
+]

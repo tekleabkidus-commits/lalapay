@@ -1,0 +1,4 @@
+Initial command: python delivery/ui/U00/semantic-004/build-reconciliation.py
+Actual result: exit 1, before output ledger/validation files were written.
+The SOURCE-DOCUMENTS source_path already contains docs-engineering/. The first generator draft incorrectly appended it below a BASELINE ending in docs-engineering, giving docs-engineering/docs-engineering/frontend/08-FRONTEND-STATE-MANAGEMENT.md and FileNotFoundError.
+Repair: set BASELINE to reference/baseline-2.1.0; preserve the register's source_path verbatim. No source, register or application bytes were changed by this failure. This record is reconstructed immediately from the actual command output; no passing result is inferred.

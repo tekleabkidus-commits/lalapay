@@ -1,0 +1,32 @@
+# S1B-REV-003 — application foundation checkpoint review
+
+**REVIEWED_WITH_FINDINGS.** S1A-REQ-003's immutable 856-file manifest (`18ce1690c58799bcd87871f44471d38ef71e1bf65132d5f11007909f2fd6d835`) was fully verified before independent testing. Six findings remain open: five P2 and one P3. This review covers the submitted E0.01/E0.02 foundation and records actual code/test outcomes; it grants no full substage or E0 acceptance. Reviewer: S1B task 01a082e3-caf3-73c0-a346-faeba32c9d67. A task 01a082ae-1be9-7901-aa6c-8553fe198cb1 owns repairs.
+
+## Findings and repair index
+
+| ID | Priority | Reproduced defect | Evidence / exact next action |
+| --- | --- | --- | --- |
+| S1B-E001-003-F01 | P2 | Optional acceptance probes replace the mandatory three-case suite | req-003/e001/S1B-E001-003.md; always retain required probe identity/count, append extras, retest default/extra/failing/zero-test inputs |
+| S1B-E001-003-F02 | P3 | Missing Git exits before structured run evidence is initialized | Same report; encompass preflight in evidence lifecycle and retain final structured disposition under missing executable |
+| S1B-E002-RUN-003-F01 | P2 | Clean snapshot lacks required tests/Unit and bootstrap/cache directories | req-003/e002-runtime/S1B-E002-RUN-003.md; preserve or explicitly create required directories through documented clean setup |
+| S1B-E002-SEM-003-F01 | P2 | Leading SQL comments bypass financial-write and table inspection | req-003/e002-guards/S1B-E002-SEM-003.md; normalize/classify safely before inspection and retain safe/unsafe controls |
+| S1B-E002-SEM-003-F02 | P2 | Literal query-builder joins bypass foreign-table and FeatureGate ownership rules | Same report; inspect supported table-bearing join calls with owned-artifact controls |
+| S1B-E002-SEM-003-F03 | P2 | Compound assignment leaves stale literal SQL inference | Same report; invalidate/recompute mutation state and retest `.=` plus bound SQL controls |
+
+All six findings were sent directly to A; E0.01 repairs are in progress, and E0.02 repairs await a new immutable FIX_RETEST. No closure is inferred from A's intent or a later unrelated snapshot. Priority follows concrete checker/reproducibility impact; no active financial execution was demonstrated or attempted.
+
+## Actual independent evidence
+
+E0.01: default 23 baseline tests plus three mandatory literal acceptance tests pass. The reviewer exercised 54 required-field subcases, actual historical-manifest substitution and sixth-approval-state rejection with a valid withdrawal control. Nine wrapper paths include missing/corrupt archive or manifest/live input, passing/failed/zero-test extra probes, replacement of required probes and missing Git. The default success and failure evidence is retained separately. A's historical execution hashes match the relevant submitted wrapper/test/pin/lock bytes. Original 2.0.0 comparison remains NOT_RUN. Exact commands, raw output and all narrow identities are under req-003/e001; this is independent application-tool execution beyond the earlier documentation-only review.
+
+E0.02: 713 application files copied exactly. A private, network-disabled installation used 103 copied distribution archives to install 102 packages at the exact lock versions/references; no A autoloader was used. The documented clean PHPUnit invocation failed before collection, and an independent route-list boot failed because bootstrap/cache was absent. Creating only tests/Unit and bootstrap/cache in B's isolated copy enabled **172 tests / 2,269 assertions**, zero errors/failures/skips. Strict Composer validation/autoload, PHPStan level 8 and both production scanners passed. Original 713 copied files and all 856 immutable snapshot files remained unchanged. Detailed dependency identities, raw outputs, JUnit, generated-file list, environment isolation and retained reviewer-driver failures are in the runtime report.
+
+Scanner semantics: 13 isolated AST-only probes yielded five undetected violating inputs and eight passing controls, grouped into the three semantic findings. Passing controls include all three supervisor-denied ProviderReversals edges. Fixtures are strings parsed by the copied scanners, not executable business/database operations. Green production scans do not close these missed negative cases.
+
+Root structural review inspected the boot/config, literal 36-module provider inventory, ModuleServiceProvider route registration, MakeModule command and safe overwrite refusal, SystemHealth handler/DTO/policy/request/controller, correlation middleware and the disabled surface guards. The submitted health query uses a lower Clock contract and is denied until ops authorization exists; business surfaces stay disabled and storage routes remain absent. No additional defect was established in this narrow scaffold. Correlation exception propagation, real authorization/readiness, API envelopes and runtime secrets/services are candidly later or incomplete work, not accepted by the E0.02 example. Module names and disputed dependency handling follow SUP-006; actual reversal/queue/SupportLookup gates SUP-G001–003 remain open.
+
+## Source, execution coverage and continuity
+
+The findings bind to frozen 2.1.0 implementation/02 ownership/financial-write rules, implementation/03 DS-B17 and backend/02 boundaries plus the submitted tool contracts. Source manifests and reviewed hashes remain in the subordinate reports. The catalog DEL/STEP/AC texts are not rewritten or declared fulfilled by counting tests. E0.01 baseline tooling is blocked by its two defects and absent prior-release/hosted evidence; E0.02 scaffold has passing local evidence but its enforcement and clean reproducibility are blocked by four findings. Actual database grants, financial invariants, providers, queues/workers, deployment, hosting parity, rollback and full E0 are NOT_RUN here. UI contract obligations remain governed by exact item dispositions and their S1/S2 owners.
+
+S1B-REV-005 and SUP-007 separately close the documentation/reference scope; those results neither supersede this application request nor accept partial E0.03 REQ-006. Historical reports, failures, source and held archives are preserved. B writes only under supervision/reviews/S1B; A retains live implementation/handoffs. Exact next session: review REQ-006 in its own manifest-bound isolated copy; on receipt of each repair snapshot, compare affected hashes, rerun reproductions plus relevant controls and report closure per finding without repeating unchanged archive checks.

@@ -1,0 +1,106 @@
+---
+doc_id: domains/09
+doc_version: 1.1.0
+status: NORMATIVE
+changed_on: 2026-08-26
+change_ref: CHG-0005
+supersedes: 1.0.0
+---
+
+# DOMAINS 09 — MANUAL DEPOSITS
+## Agent-initiated player credits for verified corrections, outside the routed flow
+
+**Classification:** NORMATIVE. Normative owner of manual-deposit business rules: eligibility, allowance model, verification inputs, related-deposit linkage, late-payment recovery, and the structural performance exclusion. Mechanics: `backend/04` Flow 5. Table: `database/02 §5.6`. Parent concepts: `domains/07` (expired/PNF deposits it recovers).
+**Source requirements:** Spec §15 (all), §33.2, §39.6, §39.10, §46.4, §22.2 (manual-deposit signals), §49.14–49.15.
+
+---
+
+## 1. Purpose
+
+Give agents a controlled way to credit a player they can verify paid them — late payment after expiry, off-flow cash receipt, correction scenarios — with full financial rigor (float-backed, provider-final, registry-deduped) while keeping these credits **structurally invisible to routed-deposit KPIs and ranking** (Spec §15.5: separate entity, separate reports; exclusion is architectural, not a filter).
+
+## 2. Scope / Non-goals
+
+In scope: enablement, allowance, creation inputs, lifecycle, linkage, limits, fraud posture, reporting. Not in scope: transaction phases (Flow 5), hold/ledger physics (`database/03`), player lookup adapter details (`domains/19`).
+
+## 3. Definitions
+
+- **Allowance**: the layered permission to use manual deposits: tenant feature toggle → agent permission grant → per-agent limits. All three required (Spec §15.1). Since release 1.5.0 this chain is Layer 3 of `domains/28 §4` (toggle: `domains/28 §3` key `manual_deposits`, agent allowance `manual_deposits.create`); behavior unchanged — the retrofit is parity-tested (`domains/28 §7`). Daily caps resolve and consume per `domains/24 §5`.
+- **Related deposit**: optional (tenant-configurably mandatory) link to the expired/PNF routed deposit being recovered.
+- **Reason code**: mandatory classification (tenant-configurable list, e.g. LATE_PAYMENT, CORRECTION, OFF_FLOW_CASH) — a config list distinct from withdrawal reasons; no action semantics, reporting-only.
+
+## 4. Lifecycle (normative)
+
+```text
+DRAFT → HARD_HOLD_CREATED → PROVIDER_CREDIT_PENDING
+      → (RECOVERY_PENDING | FAILED_PROVIDER) → CONFIRMED
+```
+
+DRAFT holds the validated inputs before financial commitment (agent review screen); Flow 5's Phase A executes DRAFT→HARD_HOLD_CREATED→PROVIDER_CREDIT_PENDING as one commit (two names, one transition, event granularity). Terminal rules mirror routed deposits: exactly one `MANUAL_DEPOSIT_DEBIT` on CONFIRMED; hold released on FAILED_PROVIDER; RECOVERY_PENDING under §4.1 machinery. No expiry (agent-initiated; abandoned DRAFTs are purged by hygiene job, no financial effect). No PNF (the agent is the payment verifier). No customization (the amount *is* the verified amount).
+
+## 5. Creation inputs & validation
+
+1. **Enablement chain** (§3 allowance) verified at endpoint + re-verified inside Phase A under lock (lifecycle matrix: **ACTIVE agents only** — SUSPENDED/BLOCKED/RISK_FROZEN/PENDING cannot create; Spec §3.6).
+2. **Player lookup**: provider `lookupPlayer` by Player ID — mandatory, displayed identity confirmed by the agent (masked per PII rules). No lookup capability ⇒ manual deposits unavailable for that integration (capability gate, `domains/19`).
+3. **Amount**: within per-agent manual limits (per-transaction max, daily count/amount caps — tenant-configured, agent-overridable per Spec §20) and method rules.
+4. **External transaction reference**: mandatory; unified registry insert `usage_type=MANUAL_DEPOSIT` — the primary duplicate-crediting shield (double-entry of the same bank ref by any path: routed submission, another manual deposit ⇒ `EXTERNAL_REFERENCE_ALREADY_USED`; Spec §12.8, §15.4).
+5. **Reason code** (mandatory) + free-text note; **related deposit** optional-or-mandatory per tenant config; when linked, the related deposit must belong to the same tenant+player and be in EXPIRED or PAYMENT_NOT_FOUND (linkage to live/confirmed deposits rejected — prevents double-crediting a deposit that can still confirm normally). *This eligibility list is this document's fixed interpretation; widen only via ODR.*
+6. **Evidence**: optional proof upload per tenant policy.
+
+## 6. Financial semantics
+
+Flow 5: AVAILABLE check under the account lock (§6 item 3 — competes fairly with concurrent routing exposures, Spec §39.10), hard hold for the full amount, provider credit with persisted idempotency key, exactly-one ledger debit at finality. Identical crash/recovery envelope to routed confirmation (`backend/04 §30.3`). The player is never credited without the committed hold (Spec §46.4).
+
+## 7. Late-payment recovery pattern (primary use case)
+
+*Spec §14.3, §39.6:* routed deposit EXPIRED/PNF → player actually paid → agent verifies receipt on their real account → creates manual deposit linked to the dead deposit with reason LATE_PAYMENT → player credited. The dead deposit's terminal state never changes (append-only history); support lookup shows both records linked. The routed deposit's submitted reference (if any) and the manual deposit's reference are distinct registry entries unless policy-mediated reuse applies (`database/03 §7.2` supersede path — the common case: the player's real bank ref was already submitted on the expired deposit; tenant policy decides whether the same ref may back the manual deposit; default **allow via supersede with fraud signal**, since it is the genuinely same payment. Flagged as the default this document fixes; ODR if the owner disagrees).
+
+## 8. Structural performance exclusion (normative)
+
+- Separate table (`manual_deposits`), separate services, separate report sources. Routed-deposit KPI queries physically cannot include manual rows; "all player credits" views UNION explicitly and label sources (Spec §15.5, `database/02 §5.6` note).
+- Ranking never reads manual deposits (deposit score inputs enumerate routed sources only — `domains/14`).
+- Manual-deposit volume/count per agent is itself a fraud/ops metric (below), not a performance credit.
+
+## 9. Fraud posture (signal set)
+
+Per Spec §15.6/§22.2: manual-vs-routed volume ratio per agent; daily-cap proximity patterns; repeated player↔agent manual pairs; manual deposits without related-deposit linkage where tenant expects linkage; reference-supersede frequency; manual credits adjacent to same-player withdrawals (circular flow). Signals flag; limits bind hard (cap breach ⇒ rejection, not flag).
+
+## 10. Authorization
+
+`manual_deposits.create` (dangerous permission ⇒ MFA re-auth per session policy), granted per-agent within tenant toggle; staff view/report permissions; staff cannot create manual deposits on behalf of agents in V1 (no such path exists; support recourse is tenant procedure — keeps the "agent verifies receipt" semantic honest).
+
+## 11. Errors
+
+`FEATURE_DISABLED`/permission errors, `EXTERNAL_REFERENCE_ALREADY_USED`, `INSUFFICIENT_AVAILABLE_FLOAT`, limit-cap validation errors, `PLAYER_NOT_FOUND` (lookup), `RELATED_DEPOSIT_INELIGIBLE`, `INVALID_STATE_TRANSITION` (stale DRAFT), provider ambiguity internals. Catalog: `api/09`.
+
+## 12. Concurrency & idempotency
+
+API idempotency key mandatory on submission; DRAFT CAS; registry uniqueness; ledger finality uniqueness — four layers, one financial effect (`backend/04` Flow 5 notes). Named races: manual deposit vs routing exposure on the same float (account lock); duplicate submission (key + CAS); same-reference race between routed submission and manual creation (registry arbitration).
+
+## 13. Audit & observability
+
+Full audit at creation/finality with evidence refs; metrics: creation rate, cap-rejection rate, registry-rejection rate, supersede count, recovery-pending age, ratio-to-routed per agent; alerts on tenant-configured anomaly thresholds and on RECOVERY_PENDING age.
+
+## 14. Edge cases
+
+Agent suspended between DRAFT and submit ⇒ Phase-A lifecycle re-check rejects. Player ID valid but wrong player (agent misread) ⇒ provider-final credit stands; correction is a staff/risk process (reversal obligation path if warranted, `domains/06`) — the confirm screen therefore requires explicit identity confirmation. Cap boundary race (two submissions near daily cap) ⇒ cap evaluated under per-agent serialized check inside Phase A (advisory lock or counter row) — exactly one exceeds. Lookup-capability integration outage ⇒ creation blocked with provider-health messaging (fail closed).
+
+## 15. Failure modes
+
+Identical provider/queue/DB failure envelope as routed confirmation; no expiry means abandoned intents are impossible post-Phase-A (ProviderOperation recovery owns them) and harmless pre-Phase-A (DRAFT purge).
+
+## 16. Tests
+
+`qa/04`: lifecycle + every §5 validation rejection. `qa/05`: exactly-one-debit, hold=credit=debit equality, registry-shield property (same ref via routed+manual ⇒ one credit ever). `qa/06`: manual-vs-exposure float race; duplicate submission; cap-boundary race. Scenario: §7 recovery pattern end-to-end incl. supersede policy on/off. Structural-exclusion test: routed KPI queries return identical results with/without manual rows present (fixture proof).
+
+## 17. Acceptance criteria
+
+Allowance chain enforced at both layers; §8 exclusion structurally demonstrated; §7 pattern shippable with policy toggle; Spec §46.4 invariants trace to tests; caps bind hard under concurrency.
+
+## 18. Open decisions
+
+Same-reference supersede default for late-payment recovery (§7 — default fixed here as allow-with-signal; ODR if contested); mandatory related-deposit linkage default (tenant config; SaaS default open).
+
+## 19. Dependencies / implementation notes
+
+Flow 5; `database/02 §5.6`; `database/03 §7`; `domains/07` (recovered deposits); `domains/19` (lookup gate); `domains/15`; `domains/20` (separate report sources). Implementation: creation wizard = lookup → verify identity → inputs → review (DRAFT) → MFA/submit; the review screen shows the AVAILABLE impact before submission (advisory display; the binding check remains in-transaction).

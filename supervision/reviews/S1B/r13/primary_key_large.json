@@ -1,0 +1,23 @@
+{
+  "scope": "Static supported-subset SQL/metadata and PHP-wrapper checks only; runtime rollout/evidence claims are not proven",
+  "result": "FAIL",
+  "migrations": [
+    {
+      "migration": "2026_09_09_000001_expand_example.php",
+      "errors": [
+        {
+          "rule": "MIG000",
+          "detail": "ADD COLUMN must match the complete closed scalar/nullable/constant-default grammar; implicit constraints, serial/identity/generated and other forms unsupported"
+        },
+        {
+          "rule": "MIG006",
+          "detail": "Implicit or explicit NOT NULL/generation requires separately reviewed staged support"
+        },
+        {
+          "rule": "MIG004",
+          "detail": "Implicit inline index build cannot bypass concurrent-index control"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,110 @@
+{
+  "run": "20260908T220612Z",
+  "environment": "Windows-11-10.0.26200-SP0",
+  "inputManifestSha256": "8ab9d66848629bf99b7b1f3d915c056caec1f6a17e86f41a9af8bb65bd4a782b",
+  "commands": [
+    {
+      "command": [
+        "npm",
+        "run",
+        "typecheck"
+      ],
+      "cwd": "C:\\Users\\Kidus\\Documents\\ChatGPT\\Lapay\\frontend",
+      "start": "2026-09-08T22:06:12.076420+00:00",
+      "end": "2026-09-08T22:06:14.202352+00:00",
+      "exitCode": 0,
+      "log": "verification/20260908T220612Z/01-typecheck.log"
+    },
+    {
+      "command": [
+        "npm",
+        "run",
+        "check:boundaries"
+      ],
+      "cwd": "C:\\Users\\Kidus\\Documents\\ChatGPT\\Lapay\\frontend",
+      "start": "2026-09-08T22:06:14.202470+00:00",
+      "end": "2026-09-08T22:06:14.908891+00:00",
+      "exitCode": 0,
+      "log": "verification/20260908T220612Z/02-check-boundaries.log"
+    },
+    {
+      "command": [
+        "npm",
+        "test"
+      ],
+      "cwd": "C:\\Users\\Kidus\\Documents\\ChatGPT\\Lapay\\frontend",
+      "start": "2026-09-08T22:06:14.909001+00:00",
+      "end": "2026-09-08T22:06:16.003501+00:00",
+      "exitCode": 0,
+      "log": "verification/20260908T220612Z/03-test.log"
+    },
+    {
+      "command": [
+        "npm",
+        "run",
+        "build"
+      ],
+      "cwd": "C:\\Users\\Kidus\\Documents\\ChatGPT\\Lapay\\frontend",
+      "start": "2026-09-08T22:06:16.003616+00:00",
+      "end": "2026-09-08T22:06:18.427052+00:00",
+      "exitCode": 0,
+      "log": "verification/20260908T220612Z/04-build.log"
+    },
+    {
+      "command": [
+        "npm",
+        "run",
+        "check:artifacts"
+      ],
+      "cwd": "C:\\Users\\Kidus\\Documents\\ChatGPT\\Lapay\\frontend",
+      "start": "2026-09-08T22:06:18.427170+00:00",
+      "end": "2026-09-08T22:06:18.930081+00:00",
+      "exitCode": 0,
+      "log": "verification/20260908T220612Z/05-check-artifacts.log"
+    },
+    {
+      "command": [
+        "node",
+        "tools/verify-independence.mjs"
+      ],
+      "cwd": "C:\\Users\\Kidus\\Documents\\ChatGPT\\Lapay\\frontend",
+      "start": "2026-09-08T22:06:18.930164+00:00",
+      "end": "2026-09-08T22:06:21.050086+00:00",
+      "exitCode": 0,
+      "log": "verification/20260908T220612Z/06-tools-verify-independence.mjs.log"
+    },
+    {
+      "command": [
+        "npm",
+        "run",
+        "test:browser"
+      ],
+      "cwd": "C:\\Users\\Kidus\\Documents\\ChatGPT\\Lapay\\frontend",
+      "start": "2026-09-08T22:06:21.050192+00:00",
+      "end": "2026-09-08T22:06:44.151460+00:00",
+      "exitCode": 0,
+      "log": "verification/20260908T220612Z/07-test-browser.log"
+    },
+    {
+      "command": [
+        "npm",
+        "audit",
+        "--ignore-scripts",
+        "--audit-level=high"
+      ],
+      "cwd": "C:\\Users\\Kidus\\Documents\\ChatGPT\\Lapay\\frontend",
+      "start": "2026-09-08T22:06:44.151547+00:00",
+      "end": "2026-09-08T22:06:58.821380+00:00",
+      "exitCode": 0,
+      "log": "verification/20260908T220612Z/08---audit-level-high.log"
+    }
+  ],
+  "changedInputs": [],
+  "status": "PASS_SCOPED",
+  "limitations": [
+    "Contract-only fixtures; no real backend integration",
+    "Screen reader and Safari/iOS/Android NOT_RUN",
+    "Asset-retention file fixture does not prove old live sessions finish",
+    "No release-wide CI or deployed-host evidence"
+  ]
+}

@@ -1,0 +1,230 @@
+"""Local E0.06 evidence orchestration; incomplete gates always return nonzero."""
+from __future__ import annotations
+
+import argparse
+from dataclasses import dataclass
+from datetime import datetime, timezone
+import hashlib
+import json
+import os
+from pathlib import Path
+import platform
+import shutil
+import subprocess
+import sys
+import uuid
+
+REQUIRED = (
+    'documentation', 'unit_feature', 'architecture', 'static_analysis',
+    'migration_lint', 'postgresql_integration', 'dependency_audit',
+    'secret_scan', 'security_tenant_tests', 'nonproduction_rehearsal',
+)
+IGNORED = {'vendor', 'node_modules', '.git', 'storage', 'cache', '.phpunit.cache', '__pycache__'}
+
+
+@dataclass(frozen=True)
+class Lane:
+    name: str
+    argv: tuple[str, ...] | None
+    cwd: Path
+    boundary: str
+    blocked_reason: str | None = None
+    timeout_seconds: float = 300
+    scan_report: bool = False
+
+
+def sha(data: bytes) -> str:
+    return hashlib.sha256(data).hexdigest()
+
+
+def save_json(path: Path, value: object) -> None:
+    # Each run has an exclusive directory. Earlier runs are never replaced.
+    path.write_bytes((json.dumps(value, indent=2) + '\n').encode('utf-8'))
+
+
+def application_snapshot(app: Path) -> dict[str, str]:
+    result = {}
+    for directory, children, files in os.walk(app):
+        children[:] = sorted(n for n in children if n not in IGNORED
+                             and not (Path(directory) == app and n == '.phpstan-cache'))
+        for name in sorted(files):
+            if (name.startswith('.env') and name != '.env.example') or name.endswith(('.pyc', '.log')):
+                continue
+            path = Path(directory) / name
+            result[path.relative_to(app).as_posix()] = sha(path.read_bytes())
+    return result
+
+
+def plan(workspace: Path, run_dir: Path, diff_base: str | None = None) -> list[Lane]:
+    app = workspace / 'application'
+    py = sys.executable
+    php = shutil.which('php')
+    def scan_lane(name: str, boundary: str) -> Lane:
+        argv = (py, '-B', str(app / 'tooling/security/scan_gates.py'), name,
+                '--workspace-root', str(workspace), '--evidence-root', str(run_dir / 'scans'))
+        if name == 'secret_scan' and diff_base is not None:
+            argv += ('--diff-base', diff_base)
+        return Lane(name, argv, app, boundary, timeout_seconds=1800, scan_report=True)
+
+    def php_lane(name: str, args: tuple[str, ...], boundary: str) -> Lane:
+        return Lane(name, (php, *args) if php else None, app, boundary,
+                    None if php else 'PHP executable unavailable; lane not executed.')
+
+    return [
+        Lane('documentation', (py, '-B', str(app / 'tooling/baseline/verify_baseline.py'),
+             '--workspace-root', str(workspace), '--evidence-root', str(run_dir / 'documentation')),
+             workspace, 'Pinned 2.1.0 bytes and documentary tests. Nested run.json retains historical-baseline/Git skips; exit zero is not source-comparison or release acceptance.'),
+        php_lane('unit_feature', ('vendor/phpunit/phpunit/phpunit', '--cache-directory', str(run_dir / 'phpunit-cache'), '--do-not-cache-result', '--fail-on-warning', '--fail-on-notice', '--fail-on-deprecation', '--fail-on-phpunit-deprecation', '--log-junit', str(run_dir / 'unit-feature.xml')),
+                 'Existing configured local unit/feature suites only; no PostgreSQL integration inferred.'),
+        php_lane('architecture', ('tools/architecture/check.php',),
+                 'Current bounded architecture rules; not a complete interprocedural or financial proof.'),
+        php_lane('static_analysis', ('vendor/phpstan/phpstan/phpstan', 'analyse', '--memory-limit=1G', '--no-progress'),
+                 'Current PHPStan configuration. Additional source-required security checks remain incomplete.'),
+        Lane('migration_lint', (py, '-B', str(app / 'tooling/migrations/migration_lint.py'),
+             str(app / 'database/migrations'), '--json', str(run_dir / 'migration-lint.json')),
+             app, 'Actual four authored foundation migrations; lint only. Historical empty-directory failures remain preserved; no PostgreSQL execution inferred.'),
+        Lane('postgresql_integration', None, app, 'Actual PostgreSQL role/constraint/transaction/rollback evidence.',
+             'SUP-G004-A/B open; authenticated fixture and source adoption/qualified review pending. No database run.'),
+        scan_lane('dependency_audit', 'Actual isolated script-disabled locked installs, Composer/npm advisories and seeded enforcement; no signed/remote provenance.'),
+        scan_lane('secret_scan', 'Actual Gitleaks source/frozen frontend artifacts and seeded enforcement; repository/diff/current release scopes remain explicit blockers where unavailable.'),
+        Lane('security_tenant_tests', None, app, 'Required tenant/authz/security suite at its real integration boundary.',
+             'E2 and authenticated integration prerequisites incomplete; current resolver unit tests do not satisfy this lane.'),
+        Lane('nonproduction_rehearsal', None, app, 'Deployed safe health/readiness and application rollback after EXPAND.',
+             'Hosting VERIFY, target identity, actual migrations and deployment/rollback prerequisites unresolved.'),
+    ]
+
+
+def aggregate(results: list[dict], input_changes: list[str]) -> str:
+    names = [r['name'] for r in results]
+    if len(names) != len(REQUIRED) or set(names) != set(REQUIRED):
+        return 'FAIL'
+    if input_changes or any(r['status'] == 'FAIL' for r in results):
+        return 'FAIL'
+    if any(r['status'] != 'COMMAND_PASSED' for r in results):
+        return 'BLOCKED'
+    return 'COMMANDS_PASSED'
+
+
+def read_scan_result(lane: Lane, log: bytes, code: int, run_dir: Path) -> dict:
+    """Validate the fixed scanner's nested result; exit zero alone is insufficient."""
+    try:
+        pointer = json.loads(log)
+        report_path = Path(pointer['report']).resolve(strict=True)
+        if not report_path.is_relative_to((run_dir / 'scans').resolve()):
+            raise ValueError('Report outside this execution')
+        raw = report_path.read_bytes()
+        report = json.loads(raw)
+        rows = report['results']
+        if not isinstance(rows, list) or not rows or report['lane'] != lane.name or pointer['lane'] != lane.name:
+            raise ValueError('Wrong or missing lane')
+        names = [row['name'] for row in rows]
+        statuses = [row['status'] for row in rows]
+        if any(not isinstance(name, str) or not name for name in names):
+            raise ValueError('Invalid scope name')
+        if len(set(names)) != len(names) or any(s not in ('COMMAND_PASSED', 'FAIL', 'BLOCKED') for s in statuses):
+            raise ValueError('Invalid results')
+        status = 'FAIL' if 'FAIL' in statuses else ('BLOCKED' if 'BLOCKED' in statuses else 'COMMAND_PASSED')
+        if report['status'] != status or pointer['status'] != status or code != {'COMMAND_PASSED': 0, 'FAIL': 1, 'BLOCKED': 2}[status]:
+            raise ValueError('Exit/summary/result mismatch')
+        if report['acceptance'] != 'NOT_GRANTED':
+            raise ValueError('Invalid acceptance claim')
+        # Failed infrastructure may terminate early, but cannot become a complete clean lane.
+        if status != 'FAIL':
+            required = {'composer-lock-validation', 'composer-install', 'npm-ci', 'composer-audit', 'npm-audit', 'seeded-dependency-enforcement'} if lane.name == 'dependency_audit' else {
+                'repository-history', 'diff', 'current-frontend-build', 'backend-built-artifact', 'seeded-secret-enforcement',
+                'artifact-0', 'artifact-1', 'artifact-2', 'artifact-3'}
+            if not required.issubset(names) or (lane.name == 'secret_scan' and not any(n.startswith('source-') for n in names)):
+                raise ValueError('Required scope absent')
+        return {'status': status, 'scan_report': str(report_path.relative_to(run_dir)),
+                'scan_report_sha256': sha(raw), 'scan_results': rows}
+    except (OSError, ValueError, KeyError, TypeError):
+        return {'status': 'FAIL', 'reason': 'Missing, malformed, incomplete or inconsistent nested scan evidence.'}
+
+
+def execute_lane(lane: Lane, run_dir: Path) -> dict:
+    result = {'name': lane.name, 'scope': lane.boundary, 'cwd': str(lane.cwd),
+              'argv': list(lane.argv) if lane.argv else None,
+              'started_at_utc': datetime.now(timezone.utc).isoformat(),
+              'status': 'BLOCKED', 'exit_code': None}
+    if lane.argv is None:
+        result['reason'] = lane.blocked_reason or 'No executable implementation supplied.'
+    else:
+        log = b''
+        try:
+            child = subprocess.run(lane.argv, cwd=lane.cwd, stdout=subprocess.PIPE,
+                                   stderr=subprocess.STDOUT, timeout=lane.timeout_seconds, check=False)
+            log = child.stdout
+            result['exit_code'] = child.returncode
+            result['status'] = 'COMMAND_PASSED' if child.returncode == 0 else 'FAIL'
+            if lane.scan_report:
+                result.update(read_scan_result(lane, log, child.returncode, run_dir))
+        except subprocess.TimeoutExpired as error:
+            log = error.stdout or b''
+            result.update(status='FAIL', reason='Command timeout; no successful completion recorded.')
+        except OSError as error:
+            # Do not serialize arbitrary exception text or environment contents.
+            result.update(status='FAIL', reason='Command could not start or complete.', error_type=type(error).__name__)
+        output = run_dir / (lane.name + '.log')
+        output.write_bytes(log)
+        result.update(log=output.name, log_bytes=len(log), log_sha256=sha(output.read_bytes()),
+                      log_hash_basis='Exact saved subprocess stdout/stderr bytes; no decoding or newline normalization.')
+    result['finished_at_utc'] = datetime.now(timezone.utc).isoformat()
+    return result
+
+
+def run(workspace: Path, evidence_root: Path, diff_base: str | None = None) -> tuple[int, Path]:
+    workspace = workspace.resolve(strict=True)
+    app = workspace / 'application'
+    if not (app / 'composer.lock').is_file():
+        raise ValueError('Expected application/composer.lock in workspace.')
+    # Evidence must not enter the application input snapshot or alter source inputs.
+    evidence_root = evidence_root.resolve()
+    protected = [app, workspace / 'documentation', workspace / 'implementation-playbook-1.0.1',
+                 workspace / 'claude-codex-stage-kit-1.0.1']
+    if any(evidence_root == p or p in evidence_root.parents for p in protected):
+        raise ValueError('Evidence destination overlaps protected application/source/planning inputs.')
+    run_dir = evidence_root / (datetime.now(timezone.utc).strftime('%Y%m%dT%H%M%S') + '-' + uuid.uuid4().hex[:8])
+    run_dir.mkdir(parents=True, exist_ok=False)
+    before = application_snapshot(app)
+    save_json(run_dir / 'application-before.json', before)
+    lanes = plan(workspace, run_dir, diff_base)
+    if tuple(lane.name for lane in lanes) != REQUIRED:
+        raise ValueError('Fixed required lane plan is incomplete or reordered.')
+    report = {'schema_version': 1, 'scope': 'LOCAL_FOUNDATION_ORCHESTRATION_ONLY',
+              'started_at_utc': datetime.now(timezone.utc).isoformat(),
+              'workspace': str(workspace), 'python': sys.version, 'platform': platform.platform(),
+              'source_release': '2.1.0', 'source_identity_check': 'See actual documentation lane evidence.',
+              'repository_revision': 'Not inferred; application-before.json hashes identify current inputs.',
+              'required_lanes': list(REQUIRED), 'status': 'RUNNING', 'acceptance': 'NOT_GRANTED',
+              'release_or_deployment_authorization': 'NONE', 'results': []}
+    save_json(run_dir / 'run.json', report)
+    for lane in lanes:
+        report['results'].append(execute_lane(lane, run_dir))
+        save_json(run_dir / 'run.json', report)
+    after = application_snapshot(app)
+    save_json(run_dir / 'application-after.json', after)
+    changes = sorted(p for p in before.keys() | after.keys() if before.get(p) != after.get(p))
+    report.update(status=aggregate(report['results'], changes), changed_application_inputs=changes,
+                  finished_at_utc=datetime.now(timezone.utc).isoformat())
+    save_json(run_dir / 'run.json', report)
+    return (0 if report['status'] == 'COMMANDS_PASSED' else 1), run_dir
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--workspace-root', type=Path, required=True)
+    parser.add_argument('--evidence-root', type=Path, required=True)
+    parser.add_argument('--diff-base', help='Exact available comparison commit; no default or inferred remote revision.')
+    args = parser.parse_args()
+    try:
+        code, path = run(args.workspace_root, args.evidence_root, args.diff_base)
+    except (OSError, ValueError) as error:
+        print(json.dumps({'status': 'FAIL', 'error_type': type(error).__name__,
+                          'reason': 'Invalid workspace/evidence location or evidence I/O failure; no acceptance.'}))
+        return 1
+    print(json.dumps({'exit_code': code, 'report': str(path / 'run.json')}))
+    return code
+
+
+if __name__ == '__main__':
+    raise SystemExit(main())

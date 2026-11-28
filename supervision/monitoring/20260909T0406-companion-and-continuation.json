@@ -1,0 +1,128 @@
+{
+  "at_utc": "2026-09-09T04:06:29.034Z",
+  "type": "COMPANION_VERIFICATION_AND_IMPLEMENTER_CONTINUATION",
+  "poll": {
+    "timedOut": true,
+    "wake": null,
+    "polls": [
+      {
+        "schemaVersion": 1,
+        "cursor": "16b692b0-43ae-4d1a-b3e9-cda9fd51035b:4",
+        "revision": 4,
+        "changed": true,
+        "thread": {
+          "id": "01a082ae-1be9-7901-aa6c-8553fe198cb1",
+          "hostId": "local",
+          "status": {
+            "type": "active",
+            "activeFlags": []
+          }
+        },
+        "latestTurn": {
+          "id": "01a08456-165f-7c90-b89e-085d8bba8e79",
+          "status": "inProgress",
+          "error": null,
+          "startedAt": 1788926629,
+          "completedAt": null,
+          "durationMs": null
+        },
+        "latestAssistantMessageId": null,
+        "latestAssistantMessage": null,
+        "latestToolMarkerId": null,
+        "latestToolMarker": null
+      },
+      {
+        "schemaVersion": 1,
+        "cursor": "976a209d-23b1-4cf6-9792-c06eec22c3cd:11",
+        "revision": 11,
+        "changed": false,
+        "thread": {
+          "id": "01a082e3-caf3-73c0-a346-faeba32c9d67",
+          "hostId": "local",
+          "status": {
+            "type": "active",
+            "activeFlags": []
+          }
+        },
+        "latestTurn": {
+          "id": "01a08451-320e-7da3-9ddd-428d0feaef79",
+          "status": "inProgress",
+          "error": null,
+          "startedAt": 1788926308,
+          "completedAt": null,
+          "durationMs": null
+        },
+        "latestAssistantMessageId": null,
+        "latestAssistantMessage": null,
+        "latestToolMarkerId": null,
+        "latestToolMarker": null
+      },
+      {
+        "schemaVersion": 1,
+        "cursor": "b5d9a7d5-1691-471b-912b-17c15ebc710d:2",
+        "revision": 2,
+        "changed": false,
+        "thread": {
+          "id": "01a082f0-3a43-7b03-8cdd-bda7bacbb1ae",
+          "hostId": "local",
+          "status": {
+            "type": "active",
+            "activeFlags": []
+          }
+        },
+        "latestTurn": {
+          "id": "01a082f0-479e-7913-a7f6-dfdd99f42533",
+          "status": "interrupted",
+          "error": null,
+          "startedAt": 1788903180,
+          "completedAt": null,
+          "durationMs": null
+        },
+        "latestAssistantMessageId": "msg_0ed1404903c8602c016aa0862edcb487d0b9d69c258f70b619",
+        "latestAssistantMessage": {
+          "id": "msg_0ed1404903c8602c016aa0862edcb487d0b9d69c258f70b619",
+          "turnId": "01a082f0-479e-7913-a7f6-dfdd99f42533",
+          "phase": "commentary",
+          "text": "The fixed-snapshot verification run passed: typechecking, boundary checks, 26 unit checks, four production builds, 16 browser checks and the dependency audit. The isolated build probe also confirmed that a backoffice-only change leaves checkout assets unchanged. These results cover local fixtures; backend joins, deployed asset retention and manual screen-reader checks remain open."
+        },
+        "latestToolMarkerId": "exec-8a2a64c7-e651-4984-a96a-80ae27350d89",
+        "latestToolMarker": {
+          "id": "exec-8a2a64c7-e651-4984-a96a-80ae27350d89",
+          "turnId": "01a082f0-479e-7913-a7f6-dfdd99f42533",
+          "type": "commandExecution",
+          "name": "commandExecution",
+          "status": "completed"
+        }
+      },
+      {
+        "schemaVersion": 1,
+        "cursor": "47e5d605-eb9b-4c3a-a1a9-26c0e03a26fb:9",
+        "revision": 9,
+        "changed": true,
+        "thread": {
+          "id": "01a082f0-efb7-7212-9b0f-e44153dc2e62",
+          "hostId": "local",
+          "status": {
+            "type": "active",
+            "activeFlags": []
+          }
+        },
+        "latestTurn": {
+          "id": "01a08451-864a-7c83-bb0a-196897d1a3a1",
+          "status": "inProgress",
+          "error": null,
+          "startedAt": 1788926330,
+          "completedAt": null,
+          "durationMs": null
+        },
+        "latestAssistantMessageId": null,
+        "latestAssistantMessage": null,
+        "latestToolMarkerId": null,
+        "latestToolMarker": null
+      }
+    ]
+  },
+  "identity_evidence": "supervision/monitoring/LIVE-COMPANION-20260909T040010-identity.json",
+  "action": "S1A was idle after A22 delivery. Sent one precise continuation for a disjoint disabled lifecycle controller; its new active turn is confirmed. Both B reviews continue on exact REQ022/REQ010; no duplicate task created.",
+  "stage_acceptance": "NOT_GRANTED"
+}

@@ -1,0 +1,27 @@
+{
+  "schema_version": 1,
+  "event": "U0_B048_DISPOSITION_RECORDED_STALE_S2A_FLAG_CLEARED",
+  "at_utc": "2026-09-12T00:45:00.000000Z",
+  "review": "S2B-U0-048",
+  "review_sha256": "4476165716919711a53a12fe0fb71a73ac1672aa570b31319f0a402e801f6f0d",
+  "disposition": "delivery/ui/U00/consolidation-p4/B048-DISPOSITION.json",
+  "disposition_sha256": "c08639a70a95718f41f82adebf674d172a7c0dad3d9989123f88a1f1db91e66f",
+  "post_review": "delivery/ui/U00/consolidation-p4/POST-REVIEW-048.json",
+  "post_review_sha256": "01f2f30986e1a31594477afdc8da2912cc1f571d1369661e15b3def7b1fc6b82",
+  "result": "PASS_SCOPED_NO_CONFIRMED_PRODUCT_FINDING",
+  "preservation": [
+    "REQ044 through REQ048",
+    "all ten continuity records",
+    "prior qualifications and historical failures",
+    "4870 untouched"
+  ],
+  "stale_flag_observation": {
+    "remote_api_status": "active",
+    "active_flags": [],
+    "latest_turn_status": "interrupted",
+    "current_execution": "none",
+    "supervisor_disposition": "IDLE_WAITING_EXTERNAL_P5"
+  },
+  "next_action": "Hold U0 at P5 external integration/release qualification; do not send another S2A implementation prompt until required external authority and inputs exist.",
+  "acceptance": "U0_NOT_GRANTED"
+}

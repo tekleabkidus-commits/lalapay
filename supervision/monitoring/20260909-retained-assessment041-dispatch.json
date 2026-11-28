@@ -1,0 +1,36 @@
+{
+  "at_utc": "2026-09-09T11:38:57.917740+00:00",
+  "automation_id": "supervise-lalapay-delivery",
+  "event_type": "BOUNDED_RETAINED_TRANSACTION_ASSESSMENT041_DISPATCH",
+  "control_before_sha256": "afb7deaf58931672a839ad29750300f0550a8e42688122499812ed409975f3a9",
+  "control_after_sha256": "92eac4582e3bc9ebf4c9a299e577daaa3f4837ae9f39b3b37532c1c4901d8268",
+  "progress_backup": "supervision/monitoring/PROGRESS-before-20260909T113857Z.md",
+  "direction": {
+    "request_expected": "S1A-REQ-041",
+    "direction": "supervision/dispatches/E0-retained-transaction-assessment-041.md",
+    "direction_sha256": "d48aeb5d3919fd019d80af9bdc7f48acc4c1341ef702f8d6f7397a58c52bbd69",
+    "status": "DISPATCHED_ACTIVE",
+    "scope": "Pure bounded decoder/assessment of explicitly supplied040 retained public setup/transaction bytes; exact source and registry/catalog compatibility-gap mapping plus focused tests. No path reads/writer/recovery/effect/admission or invented trust. Matching records remain supplied bookkeeping with coherent rollback/lifetime/acknowledgment limits and all actual authority gates OPEN."
+  },
+  "messages_sent": [
+    "S1A concrete041 direction",
+    "S1B closure follow-up andimmutable041 review scope"
+  ],
+  "confirmed_active_turns": {
+    "S1A": {
+      "cursor": "16b692b0-43ae-4d1a-b3e9-cda9fd51035b:24",
+      "turn_id": "01a085f5-6000-7aa3-aad5-a404fbd72fdd"
+    },
+    "S1B": {
+      "cursor": "976a209d-23b1-4cf6-9792-c06eec22c3cd:32",
+      "turn_id": "01a085f4-a5f9-7cc0-ba04-b05ba3b30265"
+    }
+  },
+  "A49_prefix_identity": {
+    "records": 15,
+    "identical_append_bytes": 6994,
+    "receipt_sha256": "f9663fcb9b6d2be459ef13d39572c6c820276621411202a2f08e756b1e940850",
+    "scope": "Exact actual prefix verification; no new broad preservation or runtime test."
+  },
+  "user_action_required": false
+}

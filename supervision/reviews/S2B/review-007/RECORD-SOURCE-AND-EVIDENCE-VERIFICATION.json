@@ -1,0 +1,385 @@
+{
+  "created_at_utc": "2026-09-09T03:13:30.159482+00:00",
+  "records": [
+    {
+      "path": "delivery/ui/U00/EXECUTION.md",
+      "REQ006_prefix_preserved": true,
+      "append_bytes": 5328,
+      "sha256": "3e3330d8c7ab37c2d5a0e4f42a87aefcc4f7ae45aef1300275ffeb6270a4d444"
+    },
+    {
+      "path": "claude-codex-stage-kit-1.0.1/ui/U00/SESSION-HANDOFF.md",
+      "REQ006_prefix_preserved": true,
+      "append_bytes": 5328,
+      "sha256": "9ea23038fb787796bb1653f277050f697e4bd2512ad949a75dd498a4f8170836"
+    },
+    {
+      "path": "delivery/ui/U00/U0.01/EXECUTION.md",
+      "REQ006_prefix_preserved": true,
+      "append_bytes": 5376,
+      "sha256": "96324fd3906b32db8fb7437a0fcbd4b4fabbf8c2296132dce75aa02bf24e4ca3"
+    },
+    {
+      "path": "claude-codex-stage-kit-1.0.1/ui/U00/U0.01/SESSION-HANDOFF.md",
+      "REQ006_prefix_preserved": true,
+      "append_bytes": 5376,
+      "sha256": "0a4dc5eec3563905b14163426755cceda9c67a183b9fe3d695e587a0021d46de"
+    },
+    {
+      "path": "delivery/ui/U00/U0.02/EXECUTION.md",
+      "REQ006_prefix_preserved": true,
+      "append_bytes": 5447,
+      "sha256": "aceefbf48fbb14edbaeb063149e64927ad865457a71ed52cc6787e9baadfa947"
+    },
+    {
+      "path": "claude-codex-stage-kit-1.0.1/ui/U00/U0.02/SESSION-HANDOFF.md",
+      "REQ006_prefix_preserved": true,
+      "append_bytes": 5447,
+      "sha256": "9a4fedf0180a5d0476fdfbb429616ccb7752eb12de120fa808a07c8fed82f297"
+    },
+    {
+      "path": "delivery/ui/U00/U0.03/EXECUTION.md",
+      "REQ006_prefix_preserved": true,
+      "append_bytes": 5450,
+      "sha256": "2c4e6cbd82cf7452346d7291cc34479c426bcf5ee8efc6e5cdb4691dbee7994b"
+    },
+    {
+      "path": "claude-codex-stage-kit-1.0.1/ui/U00/U0.03/SESSION-HANDOFF.md",
+      "REQ006_prefix_preserved": true,
+      "append_bytes": 5450,
+      "sha256": "49be0484448b07635ee1f3d5a291748bbca19e939ea95ab5abbcef57fcc03ad8"
+    },
+    {
+      "path": "delivery/ui/U00/U0.04/EXECUTION.md",
+      "REQ006_prefix_preserved": true,
+      "append_bytes": 5384,
+      "sha256": "b814e549f1285b9bd10b7a5ccbb9b5ca6f4c0702329d44abd5958d7d246228f6"
+    },
+    {
+      "path": "claude-codex-stage-kit-1.0.1/ui/U00/U0.04/SESSION-HANDOFF.md",
+      "REQ006_prefix_preserved": true,
+      "append_bytes": 5384,
+      "sha256": "a2312cbb94ff5b1fb79b7d46ee7ef5178312057bb5a6ccb865a9770d420ca723"
+    }
+  ],
+  "paired_appends": 5,
+  "source_aspect_checks": [
+    {
+      "unit": "SRC070-U0022",
+      "doc": "frontend/01",
+      "lines": [
+        56,
+        56
+      ],
+      "bounded_aspect": "Table virtualization as a shared presentation component.",
+      "gap": "Real server pagination/filter/sort, status maps, permission projections and remaining composites are not implemented by this component.",
+      "source_text_interpretation": "CONSISTENT_BOUNDED_ASPECT_ONLY"
+    },
+    {
+      "unit": "SRC071-U0016",
+      "doc": "frontend/02",
+      "lines": [
+        34,
+        34
+      ],
+      "bounded_aspect": "Reusable virtualized collection and row detail affordance preparation.",
+      "gap": "Assigned-deposit route, fields, status/method filters, live assignments, countdown and SLA projections remain open.",
+      "source_text_interpretation": "CONSISTENT_BOUNDED_ASPECT_ONLY"
+    },
+    {
+      "unit": "SRC072-U0042",
+      "doc": "frontend/03",
+      "lines": [
+        88,
+        88
+      ],
+      "bounded_aspect": "Virtualized staff-list presentation and local filter callback example only.",
+      "gap": "Actual server filtering, dangerous staff mutations, audited reveal, money fields and all staff-list integrations remain open.",
+      "source_text_interpretation": "CONSISTENT_BOUNDED_ASPECT_ONLY"
+    },
+    {
+      "unit": "SRC077-U0028",
+      "doc": "frontend/08",
+      "lines": [
+        61,
+        61
+      ],
+      "bounded_aspect": "Caller-retained row window and replaced-window measurement/element cleanup.",
+      "gap": "Authenticated cache namespaces, store-wide LRU policy, logout/expiry/branding purge and all real store adapters remain open.",
+      "source_text_interpretation": "CONSISTENT_BOUNDED_ASPECT_ONLY"
+    },
+    {
+      "unit": "SRC079-U0017",
+      "doc": "frontend/10",
+      "lines": [
+        40,
+        40
+      ],
+      "bounded_aspect": "44px controls, virtualized table row count/index semantics and a keyboard-accessible paged alternative.",
+      "gap": "Actual AT/device qualification, financial destructive layouts, gestures and live refresh reconciliation remain open.",
+      "source_text_interpretation": "CONSISTENT_BOUNDED_ASPECT_ONLY"
+    }
+  ],
+  "frontend_input_count": 70,
+  "frontend_delta_count": 10,
+  "dependency_delta": {
+    "node_modules/@tanstack/react-virtual": "ADDED",
+    "node_modules/@tanstack/virtual-core": "ADDED",
+    "packages/design-system": "CHANGED"
+  },
+  "producer_runs": [
+    {
+      "run": "prototype-20260909T024839Z",
+      "inputs": 71,
+      "command_exits": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1
+      ],
+      "browser_stats": {
+        "startTime": "2026-09-09T02:49:05.439Z",
+        "duration": 31341.424999999996,
+        "expected": 3,
+        "skipped": 0,
+        "unexpected": 3,
+        "flaky": 0
+      }
+    },
+    {
+      "run": "prototype-20260909T025101Z",
+      "inputs": 71,
+      "command_exits": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "browser_stats": {
+        "startTime": "2026-09-09T02:51:25.064Z",
+        "duration": 17499.013,
+        "expected": 6,
+        "skipped": 0,
+        "unexpected": 0,
+        "flaky": 0
+      }
+    },
+    {
+      "run": "prototype-20260909T025253Z",
+      "inputs": 71,
+      "command_exits": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "browser_stats": {
+        "startTime": "2026-09-09T02:53:16.273Z",
+        "duration": 19218.182,
+        "expected": 7,
+        "skipped": 0,
+        "unexpected": 0,
+        "flaky": 0
+      }
+    },
+    {
+      "run": "20260909T025501Z",
+      "inputs": 70,
+      "command_exits": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        1
+      ],
+      "browser_stats": {
+        "startTime": "2026-09-09T02:55:18.582Z",
+        "duration": 93587.33600000001,
+        "expected": 42,
+        "skipped": 0,
+        "unexpected": 3,
+        "flaky": 0
+      }
+    },
+    {
+      "run": "20260909T025758Z",
+      "inputs": 70,
+      "command_exits": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "browser_stats": {
+        "startTime": "2026-09-09T02:58:15.963Z",
+        "duration": 90241.85,
+        "expected": 45,
+        "skipped": 0,
+        "unexpected": 0,
+        "flaky": 0
+      }
+    }
+  ],
+  "integration_commands_verified": 2,
+  "independent_audit": {
+    "vulnerabilities": {
+      "info": 0,
+      "low": 0,
+      "moderate": 0,
+      "high": 0,
+      "critical": 0,
+      "total": 0
+    },
+    "dependencies": {
+      "prod": 22,
+      "dev": 73,
+      "optional": 27,
+      "peer": 0,
+      "peerOptional": 0,
+      "total": 94
+    }
+  },
+  "independent_default_browser": {
+    "startTime": "2026-09-09T03:04:44.198Z",
+    "duration": 90230.721,
+    "expected": 45,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  },
+  "independent_probes": [
+    {
+      "run": "independent-probes",
+      "stats": {
+        "startTime": "2026-09-09T03:07:34.245Z",
+        "duration": 19020.242000000002,
+        "expected": 4,
+        "skipped": 0,
+        "unexpected": 2,
+        "flaky": 0
+      },
+      "tests": [
+        {
+          "test": "distant jumps produce visible targets with measured rows at 390",
+          "status": "failed",
+          "observations": []
+        },
+        {
+          "test": "distant jumps produce visible targets with measured rows at 1280",
+          "status": "passed",
+          "observations": []
+        },
+        {
+          "test": "focused row control survives virtual scrolling and removal returns focus to the collection",
+          "status": "passed",
+          "observations": []
+        },
+        {
+          "test": "paged retained-window replacement keeps focus in the collection when the row remains in data",
+          "status": "failed",
+          "observations": [
+            {
+              "name": "observed-state",
+              "data": {
+                "activeTag": "BODY",
+                "activeRole": null,
+                "activeText": "BODY",
+                "row100Mounted": false,
+                "collectionHasFocus": false
+              }
+            }
+          ]
+        },
+        {
+          "test": "window height replacement gives nonoverlapping rows and correct absolute indices",
+          "status": "passed",
+          "observations": []
+        },
+        {
+          "test": "loading removes row controls and moves lost focus to the retained viewport",
+          "status": "passed",
+          "observations": []
+        }
+      ]
+    },
+    {
+      "run": "jump-diagnostic",
+      "stats": {
+        "startTime": "2026-09-09T03:10:07.861Z",
+        "duration": 8854.09,
+        "expected": 0,
+        "skipped": 0,
+        "unexpected": 1,
+        "flaky": 0
+      },
+      "tests": [
+        {
+          "test": "diagnose rapid mobile first-row jump after taller retained window",
+          "status": "failed",
+          "observations": []
+        }
+      ]
+    },
+    {
+      "run": "jump-diagnostic-02",
+      "stats": {
+        "startTime": "2026-09-09T03:12:00.828Z",
+        "duration": 9126.17,
+        "expected": 0,
+        "skipped": 0,
+        "unexpected": 1,
+        "flaky": 0
+      },
+      "tests": [
+        {
+          "test": "diagnose rapid mobile first-row jump after taller retained window",
+          "status": "failed",
+          "observations": [
+            {
+              "name": "final-geometry",
+              "data": {
+                "requestedRow": "7",
+                "focusedRow": "row-7",
+                "scrollTop": 49228,
+                "scrollHeight": 49738,
+                "clientHeight": 510,
+                "rowTop": -46785.890625,
+                "rowBottom": -46284.890625,
+                "viewTop": 683.109375,
+                "viewBottom": 1195.109375,
+                "intersectsViewport": false,
+                "rendered": [
+                  "row-7",
+                  "row-196",
+                  "row-197",
+                  "row-198",
+                  "row-199",
+                  "row-200"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "stage_acceptance": "NOT_GRANTED",
+  "prior_192_fact_review": "UNCHANGED_NOT_RERUN"
+}

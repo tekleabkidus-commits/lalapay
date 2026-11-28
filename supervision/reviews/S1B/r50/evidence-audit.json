@@ -1,0 +1,725 @@
+{
+  "at_utc": "2026-09-10T15:43:15.203543+00:00",
+  "status": "PASS_EVIDENCE_AUDIT",
+  "author_commands": [
+    {
+      "run": "20260910T151801-reproduce-scn049-f01-243c95",
+      "exit_code": 1,
+      "input_count": 823,
+      "different_from_final": [
+        "application/tooling/security/README.md",
+        "application/tooling/security/scan_gates.py",
+        "application/tooling/security/scan_policy.py",
+        "application/tooling/security/test_scan_policy.py"
+      ],
+      "final_input_identity": false,
+      "helper_sha256": "2f288b993bfb97a2c8a58d22bf06bb46f2dcd14459ffe23a083a24cff1fd025c",
+      "extra_inputs": [
+        {
+          "path": "work/.venv/Scripts/python.exe",
+          "bytes": 255320,
+          "sha256": "97c3228a59dcc05a771ab4eeec8126ce3f36ebb53616b479adc9f2c8050a9e84"
+        },
+        {
+          "path": "work/scan-ignore-repair/probes/ignore_bypass.py",
+          "bytes": 2121,
+          "sha256": "afd8f208d00ed9bc34cd8ed6674a4f84173742f0c8144dc04d1c8c03c1eac474"
+        }
+      ],
+      "raw_log_sha256": "39c3f1499bb3719e269107408761180c5bb55831a7b43a2f9f653a4cf2e28d45",
+      "log_tail": " exact unchanged scan_target implementation. No original input edits.\",\r\n  \"scanner_sha256\": \"17157e2ee8b76fc8b1d8bee607a250e34b8a8023c8bc81822d4b5ee4d78fcb7c\",\r\n  \"source_sha256\": \"0d08fc576ddbb0396d36848457a748c152e05721bf821a87ccf59717ce8c096c\",\r\n  \"ignore_sha256\": \"0fc9c1fbe74b74bfb6db4e5560db4dfb15ca2017a75990c7a9f3f8ec4222f223\",\r\n  \"before\": {\r\n    \"name\": \"before-ignore\",\r\n    \"status\": \"FAIL\",\r\n    \"finding_count\": 1,\r\n    \"findings\": [\r\n      {\r\n        \"rule_id\": \"github-pat\",\r\n        \"file\": \"C:/Users/Kidus/Documents/ChatGPT/Lapay/work/scan-ignore-repair/before/ignore-bypass/synthetic-source/synthetic.txt\",\r\n        \"line\": 1,\r\n        \"location_fingerprint\": \"d85e4b1e0d6d0445a4c1feb59fa368f7d29d0cc94fbdf59a54dca9de1774d120\"\r\n      }\r\n    ]\r\n  },\r\n  \"after\": {\r\n    \"name\": \"after-target-ignore\",\r\n    \"status\": \"COMMAND_PASSED\",\r\n    \"finding_count\": 0,\r\n    \"findings\": []\r\n  },\r\n  \"expected\": \"Target-local .gitleaksignore cannot make the mandatory secret scan clean; no ignore exception was authorized.\"\r\n}\r\nTraceback (most recent call last):\r\n  File \"C:\\Users\\Kidus\\Documents\\ChatGPT\\Lapay\\work\\scan-ignore-repair\\probes\\ignore_bypass.py\", line 25, in <module>\r\n    assert after['status']=='FAIL','Target-local .gitleaksignore suppresses a confirmed synthetic finding despite the explicit empty ignore flag.'\r\n           ^^^^^^^^^^^^^^^^^^^^^^^\r\nAssertionError: Target-local .gitleaksignore suppresses a confirmed synthetic finding despite the explicit empty ignore flag.\r\n"
+    },
+    {
+      "run": "20260910T152001-reviewer-probe-after-repair-b38baa",
+      "exit_code": 0,
+      "input_count": 823,
+      "different_from_final": [
+        "application/tooling/security/README.md",
+        "application/tooling/security/scan_gates.py",
+        "application/tooling/security/scan_policy.py",
+        "application/tooling/security/test_scan_policy.py"
+      ],
+      "final_input_identity": false,
+      "helper_sha256": "2f288b993bfb97a2c8a58d22bf06bb46f2dcd14459ffe23a083a24cff1fd025c",
+      "extra_inputs": [
+        {
+          "path": "work/.venv/Scripts/python.exe",
+          "bytes": 255320,
+          "sha256": "97c3228a59dcc05a771ab4eeec8126ce3f36ebb53616b479adc9f2c8050a9e84"
+        },
+        {
+          "path": "work/scan-ignore-repair/probes/ignore_bypass.py",
+          "bytes": 2121,
+          "sha256": "afd8f208d00ed9bc34cd8ed6674a4f84173742f0c8144dc04d1c8c03c1eac474"
+        }
+      ],
+      "raw_log_sha256": "0d03e9a7a523efddc57212a16ff5dbebc9b9a8f82c683d12987c427c45adace3",
+      "log_tail": "{\r\n  \"scope\": \"Pinned real Gitleaks8.30.1, never-issued local token, exact unchanged scan_target implementation. No original input edits.\",\r\n  \"scanner_sha256\": \"17157e2ee8b76fc8b1d8bee607a250e34b8a8023c8bc81822d4b5ee4d78fcb7c\",\r\n  \"source_sha256\": \"0d08fc576ddbb0396d36848457a748c152e05721bf821a87ccf59717ce8c096c\",\r\n  \"ignore_sha256\": \"68059a7a41226a4a5a9f4e17169a1dd46a4d980250e2af765cec5d6e5f7b5432\",\r\n  \"before\": {\r\n    \"name\": \"before-ignore\",\r\n    \"status\": \"FAIL\",\r\n    \"finding_count\": 1,\r\n    \"findings\": [\r\n      {\r\n        \"rule_id\": \"github-pat\",\r\n        \"file\": \"C:/Users/Kidus/Documents/ChatGPT/Lapay/work/scan-ignore-repair/after/ignore-bypass/synthetic-source/synthetic.txt\",\r\n        \"line\": 1,\r\n        \"location_fingerprint\": \"0c60bc8da6dc2c2d54dc808bf0baea15bfa73318c9eb63888e6b38a1ba2f7801\"\r\n      }\r\n    ],\r\n    \"scanner_started\": true\r\n  },\r\n  \"after\": {\r\n    \"name\": \"after-target-ignore\",\r\n    \"status\": \"FAIL\",\r\n    \"reason\": \"Unauthorized/unavailable ignore state; no clean scan\",\r\n    \"scanner_started\": false,\r\n    \"ignore_policy_failed\": true\r\n  },\r\n  \"expected\": \"Target-local .gitleaksignore cannot make the mandatory secret scan clean; no ignore exception was authorized.\"\r\n}\r\n"
+    },
+    {
+      "run": "20260910T152005-ignore-policy-controls-2388c6",
+      "exit_code": 0,
+      "input_count": 823,
+      "different_from_final": [
+        "application/tooling/security/README.md",
+        "application/tooling/security/scan_gates.py",
+        "application/tooling/security/scan_policy.py",
+        "application/tooling/security/test_scan_policy.py"
+      ],
+      "final_input_identity": false,
+      "helper_sha256": "2f288b993bfb97a2c8a58d22bf06bb46f2dcd14459ffe23a083a24cff1fd025c",
+      "extra_inputs": [
+        {
+          "path": "work/.venv/Scripts/python.exe",
+          "bytes": 255320,
+          "sha256": "97c3228a59dcc05a771ab4eeec8126ce3f36ebb53616b479adc9f2c8050a9e84"
+        }
+      ],
+      "raw_log_sha256": "c50a290485cd9c8dda37466b8175a66bdf9b2f8a7e2c69f8c673b86326652a0e",
+      "log_tail": "sts.test_ignored_abandoned_and_unreachable_composer_data_cannot_be_clean) ... ok\r\ntest_missing_malformed_or_inconsistent_results_fail_closed (test_scan_policy.ScanPolicyTests.test_missing_malformed_or_inconsistent_results_fail_closed) ... ok\r\ntest_missing_scanner_is_a_failure_with_no_fake_findings (test_scan_policy.ScanPolicyTests.test_missing_scanner_is_a_failure_with_no_fake_findings) ... ok\r\ntest_native_ignore_entries_fail_before_directory_file_or_git_commands (test_scan_policy.ScanPolicyTests.test_native_ignore_entries_fail_before_directory_file_or_git_commands) ... ok\r\ntest_nonempty_controlled_ignore_and_ignore_created_during_scan_fail (test_scan_policy.ScanPolicyTests.test_nonempty_controlled_ignore_and_ignore_created_during_scan_fail) ... ok\r\ntest_secret_exit_and_required_location_integrity (test_scan_policy.ScanPolicyTests.test_secret_exit_and_required_location_integrity) ... ok\r\ntest_secret_projection_drops_matched_values_and_arbitrary_context (test_scan_policy.ScanPolicyTests.test_secret_projection_drops_matched_values_and_arbitrary_context) ... ok\r\ntest_source_partitions_include_environment_files_and_only_exclude_generated_roots (test_scan_policy.ScanPolicyTests.test_source_partitions_include_environment_files_and_only_exclude_generated_roots) ... ok\r\ntest_valid_actual_schemas_can_pass (test_scan_policy.ScanPolicyTests.test_valid_actual_schemas_can_pass) ... ok\r\n\r\n----------------------------------------------------------------------\r\nRan 12 tests in 0.035s\r\n\r\nOK\r\n"
+    },
+    {
+      "run": "20260910T152206-actual-git-stdin-ignore-controls-51a166",
+      "exit_code": 0,
+      "input_count": 823,
+      "different_from_final": [
+        "application/tooling/security/README.md",
+        "application/tooling/security/scan_gates.py",
+        "application/tooling/security/scan_policy.py",
+        "application/tooling/security/test_scan_policy.py"
+      ],
+      "final_input_identity": false,
+      "helper_sha256": "2f288b993bfb97a2c8a58d22bf06bb46f2dcd14459ffe23a083a24cff1fd025c",
+      "extra_inputs": [
+        {
+          "path": "work/.venv/Scripts/python.exe",
+          "bytes": 255320,
+          "sha256": "97c3228a59dcc05a771ab4eeec8126ce3f36ebb53616b479adc9f2c8050a9e84"
+        },
+        {
+          "path": "work/scan-ignore-repair/git_controls.py",
+          "bytes": 4021,
+          "sha256": "bd6f823fd94a7c8a53ded86a6630ef2b4dc869230d4e72b4656a46760f8c6da5"
+        }
+      ],
+      "raw_log_sha256": "518e9797ccacb6e0a80c953e93e5f7a62c3c8b5f64b15329fca63a8a391fb14a",
+      "log_tail": "{\"status\": \"PASS\", \"report\": \"C:\\\\Users\\\\Kidus\\\\Documents\\\\ChatGPT\\\\Lapay\\\\work\\\\scan-ignore-repair\\\\git-controls\\\\20260910T152207-244371\\\\result.json\", \"native_modes_proved\": 2, \"repaired_modes_failed_closed\": 2}\r\n"
+    },
+    {
+      "run": "20260910T152247-final-policy-controls-3be7a7",
+      "exit_code": 0,
+      "input_count": 823,
+      "different_from_final": [
+        "application/tooling/security/README.md",
+        "application/tooling/security/scan_gates.py",
+        "application/tooling/security/scan_policy.py",
+        "application/tooling/security/test_scan_policy.py"
+      ],
+      "final_input_identity": false,
+      "helper_sha256": "2f288b993bfb97a2c8a58d22bf06bb46f2dcd14459ffe23a083a24cff1fd025c",
+      "extra_inputs": [
+        {
+          "path": "work/.venv/Scripts/python.exe",
+          "bytes": 255320,
+          "sha256": "97c3228a59dcc05a771ab4eeec8126ce3f36ebb53616b479adc9f2c8050a9e84"
+        }
+      ],
+      "raw_log_sha256": "81f935f5f0318dcc16ccf7d6548191d4fc59658faae6c5e53e5cc6bed8587193",
+      "log_tail": "sts.test_ignored_abandoned_and_unreachable_composer_data_cannot_be_clean) ... ok\r\ntest_missing_malformed_or_inconsistent_results_fail_closed (test_scan_policy.ScanPolicyTests.test_missing_malformed_or_inconsistent_results_fail_closed) ... ok\r\ntest_missing_scanner_is_a_failure_with_no_fake_findings (test_scan_policy.ScanPolicyTests.test_missing_scanner_is_a_failure_with_no_fake_findings) ... ok\r\ntest_native_ignore_entries_fail_before_directory_file_or_git_commands (test_scan_policy.ScanPolicyTests.test_native_ignore_entries_fail_before_directory_file_or_git_commands) ... ok\r\ntest_nonempty_controlled_ignore_and_ignore_created_during_scan_fail (test_scan_policy.ScanPolicyTests.test_nonempty_controlled_ignore_and_ignore_created_during_scan_fail) ... ok\r\ntest_secret_exit_and_required_location_integrity (test_scan_policy.ScanPolicyTests.test_secret_exit_and_required_location_integrity) ... ok\r\ntest_secret_projection_drops_matched_values_and_arbitrary_context (test_scan_policy.ScanPolicyTests.test_secret_projection_drops_matched_values_and_arbitrary_context) ... ok\r\ntest_source_partitions_include_environment_files_and_only_exclude_generated_roots (test_scan_policy.ScanPolicyTests.test_source_partitions_include_environment_files_and_only_exclude_generated_roots) ... ok\r\ntest_valid_actual_schemas_can_pass (test_scan_policy.ScanPolicyTests.test_valid_actual_schemas_can_pass) ... ok\r\n\r\n----------------------------------------------------------------------\r\nRan 12 tests in 0.022s\r\n\r\nOK\r\n"
+    },
+    {
+      "run": "20260910T152341-final-secret-lane-integration-557ff1",
+      "exit_code": 0,
+      "input_count": 823,
+      "different_from_final": [
+        "application/tooling/security/README.md",
+        "application/tooling/security/scan_gates.py",
+        "application/tooling/security/scan_policy.py",
+        "application/tooling/security/test_scan_policy.py"
+      ],
+      "final_input_identity": false,
+      "helper_sha256": "2f288b993bfb97a2c8a58d22bf06bb46f2dcd14459ffe23a083a24cff1fd025c",
+      "extra_inputs": [
+        {
+          "path": "work/.venv/Scripts/python.exe",
+          "bytes": 255320,
+          "sha256": "97c3228a59dcc05a771ab4eeec8126ce3f36ebb53616b479adc9f2c8050a9e84"
+        },
+        {
+          "path": "work/scan-ignore-repair/run_secret_lane.py",
+          "bytes": 2259,
+          "sha256": "30124d4507a7469881a9749dbdf77ce0f102e138c318f6acd97c2413909e33c2"
+        }
+      ],
+      "raw_log_sha256": "dfc402c2a040a8df12a38684af9f46dd1e7848a0efe5791d40befd9332960201",
+      "log_tail": "{\"status\": \"PASS\", \"actual_secret_lane\": \"BLOCKED\", \"actual_child_exit\": 2, \"report\": \"C:\\\\Users\\\\Kidus\\\\Documents\\\\ChatGPT\\\\Lapay\\\\evidence\\\\e0\\\\scan-ignore-repair\\\\20260910T152342-a80b00\\\\repair-run.json\"}\r\n"
+    },
+    {
+      "run": "20260910T152547-reproduce-scn049-f02-3a78fc",
+      "exit_code": 1,
+      "input_count": 823,
+      "different_from_final": [
+        "application/tooling/security/README.md",
+        "application/tooling/security/scan_gates.py",
+        "application/tooling/security/scan_policy.py",
+        "application/tooling/security/test_scan_policy.py"
+      ],
+      "final_input_identity": false,
+      "helper_sha256": "2f288b993bfb97a2c8a58d22bf06bb46f2dcd14459ffe23a083a24cff1fd025c",
+      "extra_inputs": [
+        {
+          "path": "work/.venv/Scripts/python.exe",
+          "bytes": 255320,
+          "sha256": "97c3228a59dcc05a771ab4eeec8126ce3f36ebb53616b479adc9f2c8050a9e84"
+        },
+        {
+          "path": "work/scan-ignore-repair/stdin_control.py",
+          "bytes": 1655,
+          "sha256": "a9b5a4cbcce08fc4752f32ec0c2f678399b3bc807a1c5173c4ea3575b25fcc76"
+        }
+      ],
+      "raw_log_sha256": "9dec42b3c6ecc6b96c5dd147c7406f0992174af3e4f61d2822328758168a9c7e",
+      "log_tail": "{\r\n  \"native_exit\": 20,\r\n  \"native_safe_fields\": [\r\n    {\r\n      \"RuleID\": \"github-pat\",\r\n      \"File\": \"\",\r\n      \"StartLine\": 1\r\n    }\r\n  ],\r\n  \"stdin_sha256\": \"f3251d94a06b3f720443862a9946fe29391b00eda0115fa0c12410509036d076\",\r\n  \"interpreted\": {\r\n    \"status\": \"FAIL\",\r\n    \"reason\": \"Secret scanner failure or invalid/incomplete report\",\r\n    \"error_type\": \"InvalidReport\",\r\n    \"scanner_started\": true\r\n  },\r\n  \"scope\": \"Real scanner on synthetic stdin; line belongs to the hashed input stream, not a filesystem file.\"\r\n}\r\nTraceback (most recent call last):\r\n  File \"C:\\Users\\Kidus\\Documents\\ChatGPT\\Lapay\\work\\scan-ignore-repair\\stdin_control.py\", line 21, in <module>\r\n    assert result.get('scanner_exit_code')==20 and result.get('finding_count')==1 and result['findings'][0].get('stream_sha256')==digest,'Valid native stdin finding must retain safe evidence and its actual stream identity.'\r\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\r\nAssertionError: Valid native stdin finding must retain safe evidence and its actual stream identity.\r\n"
+    },
+    {
+      "run": "20260910T152700-stdin-projection-after-repair-f2bd60",
+      "exit_code": 0,
+      "input_count": 823,
+      "different_from_final": [
+        "application/tooling/security/scan_gates.py",
+        "application/tooling/security/scan_policy.py"
+      ],
+      "final_input_identity": false,
+      "helper_sha256": "2f288b993bfb97a2c8a58d22bf06bb46f2dcd14459ffe23a083a24cff1fd025c",
+      "extra_inputs": [
+        {
+          "path": "work/.venv/Scripts/python.exe",
+          "bytes": 255320,
+          "sha256": "97c3228a59dcc05a771ab4eeec8126ce3f36ebb53616b479adc9f2c8050a9e84"
+        },
+        {
+          "path": "work/scan-ignore-repair/stdin_control.py",
+          "bytes": 1655,
+          "sha256": "a9b5a4cbcce08fc4752f32ec0c2f678399b3bc807a1c5173c4ea3575b25fcc76"
+        }
+      ],
+      "raw_log_sha256": "cd0fe4197b2134322a793c2f754fc6b5c2610a03d37ad14ebd3c5b2921e68ab9",
+      "log_tail": "{\r\n  \"native_exit\": 20,\r\n  \"native_safe_fields\": [\r\n    {\r\n      \"RuleID\": \"github-pat\",\r\n      \"File\": \"\",\r\n      \"StartLine\": 1\r\n    }\r\n  ],\r\n  \"stdin_sha256\": \"f3251d94a06b3f720443862a9946fe29391b00eda0115fa0c12410509036d076\",\r\n  \"interpreted\": {\r\n    \"status\": \"FAIL\",\r\n    \"finding_count\": 1,\r\n    \"findings\": [\r\n      {\r\n        \"rule_id\": \"github-pat\",\r\n        \"file\": \"<stdin>\",\r\n        \"line\": 1,\r\n        \"location_fingerprint\": \"a84edb4c0a16d7ac6a96de9633b2296ae4dc9ec7f1cd389f509dff9103dee97b\",\r\n        \"location_kind\": \"STDIN_STREAM_LINE\",\r\n        \"stream_sha256\": \"f3251d94a06b3f720443862a9946fe29391b00eda0115fa0c12410509036d076\"\r\n      }\r\n    ],\r\n    \"scanner_started\": true,\r\n    \"scanner_exit_code\": 20\r\n  },\r\n  \"scope\": \"Real scanner on synthetic stdin; line belongs to the hashed input stream, not a filesystem file.\"\r\n}\r\n"
+    },
+    {
+      "run": "20260910T152703-final-f01-f02-policy-controls-efb586",
+      "exit_code": 0,
+      "input_count": 823,
+      "different_from_final": [
+        "application/tooling/security/scan_gates.py",
+        "application/tooling/security/scan_policy.py"
+      ],
+      "final_input_identity": false,
+      "helper_sha256": "2f288b993bfb97a2c8a58d22bf06bb46f2dcd14459ffe23a083a24cff1fd025c",
+      "extra_inputs": [
+        {
+          "path": "work/.venv/Scripts/python.exe",
+          "bytes": 255320,
+          "sha256": "97c3228a59dcc05a771ab4eeec8126ce3f36ebb53616b479adc9f2c8050a9e84"
+        }
+      ],
+      "raw_log_sha256": "239f2f5891f567fa021b00a2ccff63218e71a6d178e959cf0eef4f3070a2d671",
+      "log_tail": "ake_findings) ... ok\r\ntest_native_ignore_entries_fail_before_directory_file_or_git_commands (test_scan_policy.ScanPolicyTests.test_native_ignore_entries_fail_before_directory_file_or_git_commands) ... ok\r\ntest_nonempty_controlled_ignore_and_ignore_created_during_scan_fail (test_scan_policy.ScanPolicyTests.test_nonempty_controlled_ignore_and_ignore_created_during_scan_fail) ... ok\r\ntest_secret_exit_and_required_location_integrity (test_scan_policy.ScanPolicyTests.test_secret_exit_and_required_location_integrity) ... ok\r\ntest_secret_projection_drops_matched_values_and_arbitrary_context (test_scan_policy.ScanPolicyTests.test_secret_projection_drops_matched_values_and_arbitrary_context) ... ok\r\ntest_seeded_enforcement_requires_actual_expected_finding_and_native_exit (test_scan_policy.ScanPolicyTests.test_seeded_enforcement_requires_actual_expected_finding_and_native_exit) ... ok\r\ntest_source_partitions_include_environment_files_and_only_exclude_generated_roots (test_scan_policy.ScanPolicyTests.test_source_partitions_include_environment_files_and_only_exclude_generated_roots) ... ok\r\ntest_valid_actual_schemas_can_pass (test_scan_policy.ScanPolicyTests.test_valid_actual_schemas_can_pass) ... ok\r\ntest_valid_empty_stdin_filename_requires_explicit_hashed_stream_context (test_scan_policy.ScanPolicyTests.test_valid_empty_stdin_filename_requires_explicit_hashed_stream_context) ... ok\r\n\r\n----------------------------------------------------------------------\r\nRan 14 tests in 0.038s\r\n\r\nOK\r\n"
+    },
+    {
+      "run": "20260910T152745-final-evidence-strict-git-controls-f71c05",
+      "exit_code": 0,
+      "input_count": 823,
+      "different_from_final": [],
+      "final_input_identity": true,
+      "helper_sha256": "2f288b993bfb97a2c8a58d22bf06bb46f2dcd14459ffe23a083a24cff1fd025c",
+      "extra_inputs": [
+        {
+          "path": "work/.venv/Scripts/python.exe",
+          "bytes": 255320,
+          "sha256": "97c3228a59dcc05a771ab4eeec8126ce3f36ebb53616b479adc9f2c8050a9e84"
+        },
+        {
+          "path": "work/scan-ignore-repair/git_controls.py",
+          "bytes": 4368,
+          "sha256": "84345877addd619310891364cbfc64b7bef1b7c2c135a64aec22fabfddde434b"
+        }
+      ],
+      "raw_log_sha256": "d6dc449c90db5db001ef98dec323be0b545e78967cb76377c30a1feff17c5599",
+      "log_tail": "{\"status\": \"PASS\", \"report\": \"C:\\\\Users\\\\Kidus\\\\Documents\\\\ChatGPT\\\\Lapay\\\\work\\\\scan-ignore-repair\\\\git-controls\\\\20260910T152746-625a1e\\\\result.json\", \"native_modes_proved\": 2, \"repaired_modes_failed_closed\": 2}\r\n"
+    },
+    {
+      "run": "20260910T152754-final-f01-f02-secret-lane-a8a273",
+      "exit_code": 0,
+      "input_count": 823,
+      "different_from_final": [],
+      "final_input_identity": true,
+      "helper_sha256": "2f288b993bfb97a2c8a58d22bf06bb46f2dcd14459ffe23a083a24cff1fd025c",
+      "extra_inputs": [
+        {
+          "path": "work/.venv/Scripts/python.exe",
+          "bytes": 255320,
+          "sha256": "97c3228a59dcc05a771ab4eeec8126ce3f36ebb53616b479adc9f2c8050a9e84"
+        },
+        {
+          "path": "work/scan-ignore-repair/run_secret_lane.py",
+          "bytes": 2197,
+          "sha256": "b80fd80e25a6953faaf161a0f7b67e80f2f525010b135aa190593a167c114264"
+        }
+      ],
+      "raw_log_sha256": "1f92b6b4a0cffea9c20ea116bfad71c5a28819964f0473b10f0d59478960d936",
+      "log_tail": "{\"status\": \"PASS\", \"actual_secret_lane\": \"BLOCKED\", \"actual_child_exit\": 2, \"report\": \"C:\\\\Users\\\\Kidus\\\\Documents\\\\ChatGPT\\\\Lapay\\\\evidence\\\\e0\\\\scan-ignore-repair\\\\20260910T152755-0102d6\\\\repair-run.json\"}\r\n"
+    },
+    {
+      "run": "20260910T152904-final-policy-regression-473ef8",
+      "exit_code": 0,
+      "input_count": 823,
+      "different_from_final": [],
+      "final_input_identity": true,
+      "helper_sha256": "2f288b993bfb97a2c8a58d22bf06bb46f2dcd14459ffe23a083a24cff1fd025c",
+      "extra_inputs": [
+        {
+          "path": "work/.venv/Scripts/python.exe",
+          "bytes": 255320,
+          "sha256": "97c3228a59dcc05a771ab4eeec8126ce3f36ebb53616b479adc9f2c8050a9e84"
+        }
+      ],
+      "raw_log_sha256": "3899f578bc8b671251a46d770e1968e1d4a024da6522a6437728b82cc1af507b",
+      "log_tail": "ake_findings) ... ok\r\ntest_native_ignore_entries_fail_before_directory_file_or_git_commands (test_scan_policy.ScanPolicyTests.test_native_ignore_entries_fail_before_directory_file_or_git_commands) ... ok\r\ntest_nonempty_controlled_ignore_and_ignore_created_during_scan_fail (test_scan_policy.ScanPolicyTests.test_nonempty_controlled_ignore_and_ignore_created_during_scan_fail) ... ok\r\ntest_secret_exit_and_required_location_integrity (test_scan_policy.ScanPolicyTests.test_secret_exit_and_required_location_integrity) ... ok\r\ntest_secret_projection_drops_matched_values_and_arbitrary_context (test_scan_policy.ScanPolicyTests.test_secret_projection_drops_matched_values_and_arbitrary_context) ... ok\r\ntest_seeded_enforcement_requires_actual_expected_finding_and_native_exit (test_scan_policy.ScanPolicyTests.test_seeded_enforcement_requires_actual_expected_finding_and_native_exit) ... ok\r\ntest_source_partitions_include_environment_files_and_only_exclude_generated_roots (test_scan_policy.ScanPolicyTests.test_source_partitions_include_environment_files_and_only_exclude_generated_roots) ... ok\r\ntest_valid_actual_schemas_can_pass (test_scan_policy.ScanPolicyTests.test_valid_actual_schemas_can_pass) ... ok\r\ntest_valid_empty_stdin_filename_requires_explicit_hashed_stream_context (test_scan_policy.ScanPolicyTests.test_valid_empty_stdin_filename_requires_explicit_hashed_stream_context) ... ok\r\n\r\n----------------------------------------------------------------------\r\nRan 14 tests in 0.034s\r\n\r\nOK\r\n"
+    }
+  ],
+  "verified_input_joins": 9876,
+  "blobs": 275,
+  "run_input_blobs": 260,
+  "prior_handoff_blobs": 15,
+  "helper_versions": [
+    "2f288b993bfb97a2c8a58d22bf06bb46f2dcd14459ffe23a083a24cff1fd025c"
+  ],
+  "approved_source_joins": [
+    {
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/security/12-SECURE-SDLC.md",
+      "bytes": 3955,
+      "sha256": "39416375cf3ff3904bbef2d9f7c75700046b3c64e796cb77bf2bad9a3a192462",
+      "approved_inventory_and_live_source_join": true
+    },
+    {
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/security/09-SECRETS-KEY-MANAGEMENT.md",
+      "bytes": 3498,
+      "sha256": "cfdc47ffca1d828732283db5a1c4c5b01ca9467d606d3dea537ac62c8d934f33",
+      "approved_inventory_and_live_source_join": true
+    },
+    {
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/infrastructure/11-DEPLOYMENT-ROLLBACK.md",
+      "bytes": 4649,
+      "sha256": "395316145f466bbb4f0beaafab1aeed9926423f9bd3a5c04b8e2620a350bd604",
+      "approved_inventory_and_live_source_join": true
+    },
+    {
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/frontend/09-FRONTEND-SECURITY.md",
+      "bytes": 5602,
+      "sha256": "75f4abbcb115671d28ec82a451b674419dd82a8987d3555857c08b0991450414",
+      "approved_inventory_and_live_source_join": true
+    },
+    {
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/backend/02-LARAVEL-MODULE-STRUCTURE.md",
+      "bytes": 9071,
+      "sha256": "de44e99b1edb71ea9aea5cd381bcf78b5ef950f5d11a0cfa5d245f722be5b781",
+      "approved_inventory_and_live_source_join": true
+    },
+    {
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/database/11-MIGRATION-STANDARDS.md",
+      "bytes": 13031,
+      "sha256": "d0dda38179738a89c7aa52991080e738b308acfda5610572db277778d5d1aa9f",
+      "approved_inventory_and_live_source_join": true
+    }
+  ],
+  "upstream_inputs": [
+    {
+      "url": "https://raw.githubusercontent.com/gitleaks/gitleaks/v8.30.1/cmd/root.go",
+      "copy": "root.go",
+      "bytes": 17157,
+      "sha256": "275516f78724a075530898e6354e096f2b33ef78de8856f9a5f1b68b9552d994"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/gitleaks/gitleaks/v8.30.1/cmd/stdin.go",
+      "copy": "stdin.go",
+      "bytes": 1064,
+      "sha256": "cfab0777788db0ae1cd8d9c1d614bf05992fc1c6ac2f25cc1e423b2f0677d267"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/gitleaks/gitleaks/v8.30.1/LICENSE",
+      "copy": "LICENSE",
+      "bytes": 1069,
+      "sha256": "e3884b252b3bfc045e55be43a34d1e80da070bc6f804ac95bf4660e97d62ebc6"
+    }
+  ],
+  "old049_frozen_preserved": 1920,
+  "r49_evidence_preserved": 354,
+  "r49_raw_fixture_identities_verified": 65,
+  "author_raw_fixture_identities_verified": 70,
+  "all15_A61_prefixes_single_A62": true,
+  "original049_repair_disposition_reconciled_once": true,
+  "proof_dispositions_verified": {
+    "open_findings": [
+      "SCN049-F01",
+      "SCN049-F02"
+    ],
+    "initial_f01_git_control": {
+      "path": "work/scan-ignore-repair/git-controls/20260910T152207-244371/result.json",
+      "recorded_status": "PASS",
+      "detection_proof": "NOT_ESTABLISHED_FOR_STDIN; retained F02 parser failure was accepted by status-only assertion",
+      "native_ignore_suppression_and_repaired_root_denial": "Established separately by actual raw-native commands/safe output and repaired policy rows"
+    },
+    "final_git_control": {
+      "path": "work/scan-ignore-repair/git-controls/20260910T152746-625a1e/result.json",
+      "detection_proof": "ACTUAL_NATIVE_EXIT20_AND_EXPECTED_FINDINGS_FOR_HISTORY_AND_STDIN; stream identity retained"
+    },
+    "original049_control": "Original recorded PASS remains frozen; B049 F02 disqualifies its stdin detection-proof claim",
+    "full_php_dependency_foundation_suites": "NOT_RERUN_FOR_THIS_PYTHON_ONLY_REPAIR; original049 timestamps/inputs remain authoritative"
+  },
+  "final_actual_secret_lane": "BLOCKED",
+  "source_partitions": 22,
+  "frozen_artifacts": 4,
+  "frozen_frontend_files": 156,
+  "repair_helper_subprocess_records": [
+    {
+      "path": "work/scan-ignore-repair/stdin-controls/after/gitleaks-version.command.json",
+      "exit_code": 0,
+      "private": false
+    },
+    {
+      "path": "work/scan-ignore-repair/stdin-controls/after/guarded-stdin.command.json",
+      "exit_code": 20,
+      "private": true
+    },
+    {
+      "path": "work/scan-ignore-repair/stdin-controls/after/native-format.command.json",
+      "exit_code": 20,
+      "private": true
+    },
+    {
+      "path": "work/scan-ignore-repair/stdin-controls/before/gitleaks-version.command.json",
+      "exit_code": 0,
+      "private": false
+    },
+    {
+      "path": "work/scan-ignore-repair/stdin-controls/before/guarded-stdin.command.json",
+      "exit_code": 20,
+      "private": true
+    },
+    {
+      "path": "work/scan-ignore-repair/stdin-controls/before/native-format.command.json",
+      "exit_code": 20,
+      "private": true
+    },
+    {
+      "path": "work/scan-ignore-repair/git-controls/20260910T152207-244371/add-baseline.command.json",
+      "exit_code": 0,
+      "private": false
+    },
+    {
+      "path": "work/scan-ignore-repair/git-controls/20260910T152207-244371/add-negative.command.json",
+      "exit_code": 0,
+      "private": false
+    },
+    {
+      "path": "work/scan-ignore-repair/git-controls/20260910T152207-244371/base.command.json",
+      "exit_code": 0,
+      "private": false
+    },
+    {
+      "path": "work/scan-ignore-repair/git-controls/20260910T152207-244371/commit-baseline.command.json",
+      "exit_code": 0,
+      "private": false
+    },
+    {
+      "path": "work/scan-ignore-repair/git-controls/20260910T152207-244371/commit-negative.command.json",
+      "exit_code": 0,
+      "private": false
+    },
+    {
+      "path": "work/scan-ignore-repair/git-controls/20260910T152207-244371/diff-bytes.command.json",
+      "exit_code": 0,
+      "private": true
+    },
+    {
+      "path": "work/scan-ignore-repair/git-controls/20260910T152207-244371/email.command.json",
+      "exit_code": 0,
+      "private": false
+    },
+    {
+      "path": "work/scan-ignore-repair/git-controls/20260910T152207-244371/gitleaks-version.command.json",
+      "exit_code": 0,
+      "private": false
+    },
+    {
+      "path": "work/scan-ignore-repair/git-controls/20260910T152207-244371/init.command.json",
+      "exit_code": 0,
+      "private": false
+    },
+    {
+      "path": "work/scan-ignore-repair/git-controls/20260910T152207-244371/name.command.json",
+      "exit_code": 0,
+      "private": false
+    },
+    {
+      "path": "work/scan-ignore-repair/git-controls/20260910T152207-244371/native-diff-scan-after.command.json",
+      "exit_code": 0,
+      "private": true
+    },
+    {
+      "path": "work/scan-ignore-repair/git-controls/20260910T152207-244371/native-diff-scan-before.command.json",
+      "exit_code": 20,
+      "private": true
+    },
+    {
+      "path": "work/scan-ignore-repair/git-controls/20260910T152207-244371/native-repository-history-after.command.json",
+      "exit_code": 0,
+      "private": true
+    },
+    {
+      "path": "work/scan-ignore-repair/git-controls/20260910T152207-244371/native-repository-history-before.command.json",
+      "exit_code": 20,
+      "private": true
+    },
+    {
+      "path": "work/scan-ignore-repair/git-controls/20260910T152746-625a1e/add-baseline.command.json",
+      "exit_code": 0,
+      "private": false
+    },
+    {
+      "path": "work/scan-ignore-repair/git-controls/20260910T152746-625a1e/add-negative.command.json",
+      "exit_code": 0,
+      "private": false
+    },
+    {
+      "path": "work/scan-ignore-repair/git-controls/20260910T152746-625a1e/base.command.json",
+      "exit_code": 0,
+      "private": false
+    },
+    {
+      "path": "work/scan-ignore-repair/git-controls/20260910T152746-625a1e/commit-baseline.command.json",
+      "exit_code": 0,
+      "private": false
+    },
+    {
+      "path": "work/scan-ignore-repair/git-controls/20260910T152746-625a1e/commit-negative.command.json",
+      "exit_code": 0,
+      "private": false
+    },
+    {
+      "path": "work/scan-ignore-repair/git-controls/20260910T152746-625a1e/diff-bytes.command.json",
+      "exit_code": 0,
+      "private": true
+    },
+    {
+      "path": "work/scan-ignore-repair/git-controls/20260910T152746-625a1e/email.command.json",
+      "exit_code": 0,
+      "private": false
+    },
+    {
+      "path": "work/scan-ignore-repair/git-controls/20260910T152746-625a1e/gitleaks-version.command.json",
+      "exit_code": 0,
+      "private": false
+    },
+    {
+      "path": "work/scan-ignore-repair/git-controls/20260910T152746-625a1e/init.command.json",
+      "exit_code": 0,
+      "private": false
+    },
+    {
+      "path": "work/scan-ignore-repair/git-controls/20260910T152746-625a1e/name.command.json",
+      "exit_code": 0,
+      "private": false
+    },
+    {
+      "path": "work/scan-ignore-repair/git-controls/20260910T152746-625a1e/native-diff-scan-after.command.json",
+      "exit_code": 0,
+      "private": true
+    },
+    {
+      "path": "work/scan-ignore-repair/git-controls/20260910T152746-625a1e/native-diff-scan-before.command.json",
+      "exit_code": 20,
+      "private": true
+    },
+    {
+      "path": "work/scan-ignore-repair/git-controls/20260910T152746-625a1e/native-repository-history-after.command.json",
+      "exit_code": 0,
+      "private": true
+    },
+    {
+      "path": "work/scan-ignore-repair/git-controls/20260910T152746-625a1e/native-repository-history-before.command.json",
+      "exit_code": 20,
+      "private": true
+    },
+    {
+      "path": "work/scan-ignore-repair/git-controls/20260910T152746-625a1e/clean/git-diff-base.command.json",
+      "exit_code": 0,
+      "private": false
+    },
+    {
+      "path": "work/scan-ignore-repair/git-controls/20260910T152746-625a1e/clean/git-diff-input.command.json",
+      "exit_code": 0,
+      "private": true
+    },
+    {
+      "path": "work/scan-ignore-repair/git-controls/20260910T152746-625a1e/clean/git-diff-paths.command.json",
+      "exit_code": 0,
+      "private": true
+    },
+    {
+      "path": "work/scan-ignore-repair/git-controls/20260910T152746-625a1e/clean/git-head.command.json",
+      "exit_code": 0,
+      "private": false
+    },
+    {
+      "path": "work/scan-ignore-repair/git-controls/20260910T152746-625a1e/clean/git-history-paths.command.json",
+      "exit_code": 0,
+      "private": true
+    },
+    {
+      "path": "work/scan-ignore-repair/git-controls/20260910T152746-625a1e/clean/repository-history.command.json",
+      "exit_code": 0,
+      "private": true
+    },
+    {
+      "path": "work/scan-ignore-repair/git-controls/20260910T152746-625a1e/leaking/diff-scan.command.json",
+      "exit_code": 20,
+      "private": true
+    },
+    {
+      "path": "work/scan-ignore-repair/git-controls/20260910T152746-625a1e/leaking/git-diff-base.command.json",
+      "exit_code": 0,
+      "private": false
+    },
+    {
+      "path": "work/scan-ignore-repair/git-controls/20260910T152746-625a1e/leaking/git-diff-input.command.json",
+      "exit_code": 0,
+      "private": true
+    },
+    {
+      "path": "work/scan-ignore-repair/git-controls/20260910T152746-625a1e/leaking/git-diff-paths.command.json",
+      "exit_code": 0,
+      "private": true
+    },
+    {
+      "path": "work/scan-ignore-repair/git-controls/20260910T152746-625a1e/leaking/git-head.command.json",
+      "exit_code": 0,
+      "private": false
+    },
+    {
+      "path": "work/scan-ignore-repair/git-controls/20260910T152746-625a1e/leaking/git-history-paths.command.json",
+      "exit_code": 0,
+      "private": true
+    },
+    {
+      "path": "work/scan-ignore-repair/git-controls/20260910T152746-625a1e/leaking/repository-history.command.json",
+      "exit_code": 20,
+      "private": true
+    },
+    {
+      "path": "work/scan-ignore-repair/git-controls/20260910T152207-244371/clean/git-diff-base.command.json",
+      "exit_code": 0,
+      "private": false
+    },
+    {
+      "path": "work/scan-ignore-repair/git-controls/20260910T152207-244371/clean/git-diff-input.command.json",
+      "exit_code": 0,
+      "private": true
+    },
+    {
+      "path": "work/scan-ignore-repair/git-controls/20260910T152207-244371/clean/git-diff-paths.command.json",
+      "exit_code": 0,
+      "private": true
+    },
+    {
+      "path": "work/scan-ignore-repair/git-controls/20260910T152207-244371/clean/git-head.command.json",
+      "exit_code": 0,
+      "private": false
+    },
+    {
+      "path": "work/scan-ignore-repair/git-controls/20260910T152207-244371/clean/git-history-paths.command.json",
+      "exit_code": 0,
+      "private": true
+    },
+    {
+      "path": "work/scan-ignore-repair/git-controls/20260910T152207-244371/clean/repository-history.command.json",
+      "exit_code": 0,
+      "private": true
+    },
+    {
+      "path": "work/scan-ignore-repair/git-controls/20260910T152207-244371/leaking/diff-scan.command.json",
+      "exit_code": 20,
+      "private": true
+    },
+    {
+      "path": "work/scan-ignore-repair/git-controls/20260910T152207-244371/leaking/git-diff-base.command.json",
+      "exit_code": 0,
+      "private": false
+    },
+    {
+      "path": "work/scan-ignore-repair/git-controls/20260910T152207-244371/leaking/git-diff-input.command.json",
+      "exit_code": 0,
+      "private": true
+    },
+    {
+      "path": "work/scan-ignore-repair/git-controls/20260910T152207-244371/leaking/git-diff-paths.command.json",
+      "exit_code": 0,
+      "private": true
+    },
+    {
+      "path": "work/scan-ignore-repair/git-controls/20260910T152207-244371/leaking/git-head.command.json",
+      "exit_code": 0,
+      "private": false
+    },
+    {
+      "path": "work/scan-ignore-repair/git-controls/20260910T152207-244371/leaking/git-history-paths.command.json",
+      "exit_code": 0,
+      "private": true
+    },
+    {
+      "path": "work/scan-ignore-repair/git-controls/20260910T152207-244371/leaking/repository-history.command.json",
+      "exit_code": 20,
+      "private": true
+    },
+    {
+      "path": "work/scan-ignore-repair/before/ignore-bypass/after-target-ignore.command.json",
+      "exit_code": 0,
+      "private": true
+    },
+    {
+      "path": "work/scan-ignore-repair/before/ignore-bypass/before-ignore.command.json",
+      "exit_code": 20,
+      "private": true
+    },
+    {
+      "path": "work/scan-ignore-repair/before/ignore-bypass/gitleaks-version.command.json",
+      "exit_code": 0,
+      "private": false
+    },
+    {
+      "path": "work/scan-ignore-repair/before/ignore-bypass/native-fingerprint-only.command.json",
+      "exit_code": 20,
+      "private": true
+    },
+    {
+      "path": "work/scan-ignore-repair/after/ignore-bypass/before-ignore.command.json",
+      "exit_code": 20,
+      "private": true
+    },
+    {
+      "path": "work/scan-ignore-repair/after/ignore-bypass/gitleaks-version.command.json",
+      "exit_code": 0,
+      "private": false
+    },
+    {
+      "path": "work/scan-ignore-repair/after/ignore-bypass/native-fingerprint-only.command.json",
+      "exit_code": 20,
+      "private": true
+    }
+  ],
+  "selected_safe_files": 622,
+  "new_zip_byte_comparisons": 2022,
+  "new_zip_sha256": "8d9fa7c0a2e0732bf46b1a1b3344f49871f8ab717e63e4e871a619e9c800b8ea",
+  "scope": "Focused repair evidence/preservation; no full Foundation/source/qualified/stage acceptance."
+}

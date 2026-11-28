@@ -1,0 +1,160 @@
+{
+  "scope": "Every discovery subprocess mocked; no Docker, fixture, database, crypto or operational material execution",
+  "cases": [
+    {
+      "case": "metadata_with_false_authority",
+      "report": "independent/metadata_with_false_authority/20260909T032818-e51e2150/precheck.json",
+      "status": "NOT_READY_ISSUANCE_DISABLED",
+      "observations": [
+        "OBSERVED_METADATA",
+        "OBSERVED_METADATA"
+      ],
+      "exact_commands": [
+        [
+          "info",
+          "--format",
+          "{\"ServerVersion\":{{json .ServerVersion}},\"OperatingSystem\":{{json .OperatingSystem}},\"OSType\":{{json .OSType}},\"Architecture\":{{json .Architecture}},\"KernelVersion\":{{json .KernelVersion}},\"CgroupVersion\":{{json .CgroupVersion}},\"SecurityOptions\":{{json .SecurityOptions}}}"
+        ],
+        [
+          "image",
+          "inspect",
+          "sha256:18cfe3ef5e6815560c98237d6216d1e5119702fb0f3894c8785dd58b8bbe5d73",
+          "--format",
+          "{\"Id\":{{json .Id}},\"RepoDigests\":{{json .RepoDigests}},\"Created\":{{json .Created}},\"Os\":{{json .Os}},\"Architecture\":{{json .Architecture}}}"
+        ]
+      ]
+    },
+    {
+      "case": "nonzero",
+      "report": "independent/nonzero/20260909T032819-6077ee31/precheck.json",
+      "status": "NOT_READY_ISSUANCE_DISABLED",
+      "observations": [
+        "UNAVAILABLE",
+        "UNAVAILABLE"
+      ],
+      "exact_commands": [
+        [
+          "info",
+          "--format",
+          "{\"ServerVersion\":{{json .ServerVersion}},\"OperatingSystem\":{{json .OperatingSystem}},\"OSType\":{{json .OSType}},\"Architecture\":{{json .Architecture}},\"KernelVersion\":{{json .KernelVersion}},\"CgroupVersion\":{{json .CgroupVersion}},\"SecurityOptions\":{{json .SecurityOptions}}}"
+        ],
+        [
+          "image",
+          "inspect",
+          "sha256:18cfe3ef5e6815560c98237d6216d1e5119702fb0f3894c8785dd58b8bbe5d73",
+          "--format",
+          "{\"Id\":{{json .Id}},\"RepoDigests\":{{json .RepoDigests}},\"Created\":{{json .Created}},\"Os\":{{json .Os}},\"Architecture\":{{json .Architecture}}}"
+        ]
+      ]
+    },
+    {
+      "case": "nonobject",
+      "report": "independent/nonobject/20260909T032819-fb9bc99c/precheck.json",
+      "status": "NOT_READY_ISSUANCE_DISABLED",
+      "observations": [
+        "INVALID_OUTPUT",
+        "INVALID_OUTPUT"
+      ],
+      "exact_commands": [
+        [
+          "info",
+          "--format",
+          "{\"ServerVersion\":{{json .ServerVersion}},\"OperatingSystem\":{{json .OperatingSystem}},\"OSType\":{{json .OSType}},\"Architecture\":{{json .Architecture}},\"KernelVersion\":{{json .KernelVersion}},\"CgroupVersion\":{{json .CgroupVersion}},\"SecurityOptions\":{{json .SecurityOptions}}}"
+        ],
+        [
+          "image",
+          "inspect",
+          "sha256:18cfe3ef5e6815560c98237d6216d1e5119702fb0f3894c8785dd58b8bbe5d73",
+          "--format",
+          "{\"Id\":{{json .Id}},\"RepoDigests\":{{json .RepoDigests}},\"Created\":{{json .Created}},\"Os\":{{json .Os}},\"Architecture\":{{json .Architecture}}}"
+        ]
+      ]
+    },
+    {
+      "case": "invalid_utf8",
+      "report": "independent/invalid_utf8/20260909T032819-8eea4994/precheck.json",
+      "status": "NOT_READY_ISSUANCE_DISABLED",
+      "observations": [
+        "INVALID_OUTPUT",
+        "INVALID_OUTPUT"
+      ],
+      "exact_commands": [
+        [
+          "info",
+          "--format",
+          "{\"ServerVersion\":{{json .ServerVersion}},\"OperatingSystem\":{{json .OperatingSystem}},\"OSType\":{{json .OSType}},\"Architecture\":{{json .Architecture}},\"KernelVersion\":{{json .KernelVersion}},\"CgroupVersion\":{{json .CgroupVersion}},\"SecurityOptions\":{{json .SecurityOptions}}}"
+        ],
+        [
+          "image",
+          "inspect",
+          "sha256:18cfe3ef5e6815560c98237d6216d1e5119702fb0f3894c8785dd58b8bbe5d73",
+          "--format",
+          "{\"Id\":{{json .Id}},\"RepoDigests\":{{json .RepoDigests}},\"Created\":{{json .Created}},\"Os\":{{json .Os}},\"Architecture\":{{json .Architecture}}}"
+        ]
+      ]
+    },
+    {
+      "case": "empty_output",
+      "report": "independent/empty_output/20260909T032819-73273ba4/precheck.json",
+      "status": "NOT_READY_ISSUANCE_DISABLED",
+      "observations": [
+        "INVALID_OUTPUT",
+        "INVALID_OUTPUT"
+      ],
+      "exact_commands": [
+        [
+          "info",
+          "--format",
+          "{\"ServerVersion\":{{json .ServerVersion}},\"OperatingSystem\":{{json .OperatingSystem}},\"OSType\":{{json .OSType}},\"Architecture\":{{json .Architecture}},\"KernelVersion\":{{json .KernelVersion}},\"CgroupVersion\":{{json .CgroupVersion}},\"SecurityOptions\":{{json .SecurityOptions}}}"
+        ],
+        [
+          "image",
+          "inspect",
+          "sha256:18cfe3ef5e6815560c98237d6216d1e5119702fb0f3894c8785dd58b8bbe5d73",
+          "--format",
+          "{\"Id\":{{json .Id}},\"RepoDigests\":{{json .RepoDigests}},\"Created\":{{json .Created}},\"Os\":{{json .Os}},\"Architecture\":{{json .Architecture}}}"
+        ]
+      ]
+    },
+    {
+      "case": "timeout",
+      "report": "independent/timeout/20260909T032819-53e15673/precheck.json",
+      "status": "NOT_READY_ISSUANCE_DISABLED",
+      "completed_processes": 0
+    },
+    {
+      "case": "missing_executable",
+      "report": "independent/missing_executable/20260909T032819-032efaca/precheck.json",
+      "status": "NOT_READY_ISSUANCE_DISABLED",
+      "completed_processes": 0
+    },
+    {
+      "case": "post_discovery_FIXTURE-CONTRACT.json",
+      "outcome": "ValueError; no finalized report"
+    },
+    {
+      "case": "post_discovery_09-SECRETS-KEY-MANAGEMENT.md",
+      "outcome": "ValueError; no finalized report"
+    },
+    {
+      "case": "cli_--approved",
+      "outcome": "argparse exit2 before discovery; no approval or run path"
+    },
+    {
+      "case": "cli_--enable",
+      "outcome": "argparse exit2 before discovery; no approval or run path"
+    },
+    {
+      "case": "cli_--run",
+      "outcome": "argparse exit2 before discovery; no approval or run path"
+    },
+    {
+      "case": "main_missing_docker",
+      "exit_code": 2,
+      "result": {
+        "status": "NOT_READY_ISSUANCE_DISABLED",
+        "report": "C:\\Users\\Kidus\\Documents\\ChatGPT\\Lapay\\supervision\\reviews\\S1B\\r17\\independent\\missing-docker-cli\\20260909T032819-2383c68f\\precheck.json"
+      }
+    }
+  ]
+}

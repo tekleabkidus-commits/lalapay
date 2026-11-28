@@ -1,0 +1,20 @@
+{
+  "at_utc": "2026-09-09T06:02:53.907809+00:00",
+  "trigger_at_utc": "2026-09-09T05:59:38.875Z",
+  "type": "TWO_SEALED_CHECKPOINT_INTAKES_DURING_HEARTBEAT",
+  "requests": [
+    "S1A-REQ-031",
+    "S2A-REQ-017"
+  ],
+  "identity_evidence": [
+    "supervision/monitoring/S1A-REQ-031-identity.json",
+    "supervision/monitoring/S2A-REQ-017-identity.json"
+  ],
+  "prior_heartbeat_observation": "supervision/monitoring/20260909T0559-heartbeat.json",
+  "control_before_sha256": "8ec4afeb8bcd622655ecf24dcb601f8e8df40bf23d908069f1ee8f8c56284e77",
+  "control_after_sha256": "84703bcb5c38eb6ecc6f184a58d71db4b0725b86c965027c9e3938f33b68364b",
+  "coordination": "Direct A-to-B requests arrived during this wake; both B tasks confirmed active on new review turns. No duplicate dispatch needed.",
+  "stage_acceptance": "NOT_GRANTED",
+  "source_release": "2.1.0",
+  "notification": "DONT_NOTIFY"
+}

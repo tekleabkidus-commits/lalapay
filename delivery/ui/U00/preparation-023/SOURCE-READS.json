@@ -1,0 +1,53 @@
+{
+  "sourceRelease": "2.1.0",
+  "planningRelease": "1.0.1",
+  "records": [
+    {
+      "unitId": "SRC070-U0009",
+      "docId": "frontend/01",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/frontend/01-FRONTEND-ARCHITECTURE.md",
+      "fileSha256": "dc1fcec44f9d36a6fd2d7b7fb1b8625e9aa0d82af2203996edac001fef1b0489",
+      "startLine": 24,
+      "endLine": 36,
+      "text": "```text\napps/\n  agent-portal/     React+TS, responsive PWA          — auth:agent surface\n  backoffice/       React+TS desktop-first responsive — auth:tenant_user surface\n  saas-admin/       React+TS                          — auth:saas_user surface\n  iframe-checkout/  React+TS, ultra-light bundle      — session-token surface\npackages/\n  design-system/    tokens, primitives, composite components, a11y baked in\n  api-client/       typed client generated from API contracts (api/03–06),\n                    error-catalog types (api/09), money/decimal types\n  realtime-client/  connection mgr, envelope types, sync protocol (frontend/06)\n  shared-utils/     formatting (money/date/masking), i18n runtime\n```",
+      "textSha256": "ad8a4d23e90175898f385738561a907721c87ff38337ff8464130baf34b7ba1a"
+    },
+    {
+      "unitId": "SRC070-U0020",
+      "docId": "frontend/01",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/frontend/01-FRONTEND-ARCHITECTURE.md",
+      "fileSha256": "dc1fcec44f9d36a6fd2d7b7fb1b8625e9aa0d82af2203996edac001fef1b0489",
+      "startLine": 52,
+      "endLine": 52,
+      "text": "7. **i18n** runtime in shared-utils; all copy keyed; tenant language packs.",
+      "textSha256": "8bb9ce51acdda12d54a064f7d52d590c33f2302b5a4994a2cb0e1ba034ed13fe"
+    },
+    {
+      "unitId": "SRC079-U0004",
+      "docId": "frontend/10",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/frontend/10-FRONTEND-ACCESSIBILITY-RESPONSIVENESS.md",
+      "fileSha256": "69e0317322e786cf836d838fdd48f6d4a8a690c4f589a5300b4aae54b2d773af",
+      "startLine": 13,
+      "endLine": 14,
+      "text": "**Classification:** NORMATIVE for all four apps; implemented at the design-system layer (`frontend/01 §5`) so compliance is the default, not per-feature effort. Target: WCAG 2.1 AA on staff apps and iframe-checkout; agent portal AA with the mobile-operational patterns below.\n**Source requirements:** master prompt §7.13; `frontend/01 §4.6`.",
+      "textSha256": "34a7e9474a7c829fd1b450686690557d1eda6482cf0761cf89fd8c7d1111321a"
+    },
+    {
+      "unitId": "SRC079-U0009",
+      "docId": "frontend/10",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/frontend/10-FRONTEND-ACCESSIBILITY-RESPONSIVENESS.md",
+      "fileSha256": "69e0317322e786cf836d838fdd48f6d4a8a690c4f589a5300b4aae54b2d773af",
+      "startLine": 24,
+      "endLine": 24,
+      "text": "Full keyboard operability: every interactive element reachable/actionable (Tab order = visual order; roving tabindex in composite widgets); visible focus indicators always (never `outline: none` without replacement — lint); dialogs/drawers trap focus, restore to invoker on close, Esc closes (except severe-tier DangerousDialog where Esc = cancel explicitly announced); skip-to-content links on staff apps; keyboard shortcuts (if any) discoverable + remappable-later architecture, never overriding AT keys.",
+      "textSha256": "c46139343be268305b45c01cac7263fd4139df1fc3ac83c21d040cd6d36ced9e"
+    }
+  ],
+  "qualifications": [
+    "Preserves existing English defaults and bootstrap lang=en; no new language/direction/locale authority or tenant pack delivery.",
+    "document.title is assigned plain text; build default title escapes ampersand/angle brackets. No raw HTML sink or app remount.",
+    "Existing translator nullish fallback is unchanged; approved pack content validation remains an owner responsibility.",
+    "One nonvisual metadata helper is added; this is not an additional interactive financial primitive or a full accessibility claim."
+  ],
+  "status": "EXACT_PREPARATION_SOURCES_ONLY"
+}

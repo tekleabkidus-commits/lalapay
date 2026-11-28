@@ -1,0 +1,31 @@
+{
+  "at_utc": "2026-09-09T01:40:30.595157+00:00",
+  "lead_action": "Accepted independently retested repair closures only",
+  "closed_findings": [
+    "S1B-E001-003-F01",
+    "S1B-E001-003-F02"
+  ],
+  "remaining_open_findings": [
+    "S1B-E002-RUN-003-F01",
+    "S1B-E002-SEM-003-F01",
+    "S1B-E002-SEM-003-F02",
+    "S1B-E002-SEM-003-F03",
+    "S1B-E003-006-F01"
+  ],
+  "reports": [
+    {
+      "path": "supervision/reviews/S1B/r7/S1B-E001-007.md",
+      "sha256": "931eed68a1b5d4585b85cf56c02da892c151ff5ac04b6fd86325ab0b27eafe14"
+    },
+    {
+      "path": "supervision/reviews/S1B/r7/commands.json",
+      "sha256": "65f992e1baa3dd74778b110b2e170e77b1a343674d5a553a2c8815331d07706e"
+    },
+    {
+      "path": "supervision/reviews/S1B/r7/retest-results.json",
+      "sha256": "f4eb6628c67d581de77432a90a262e68e0b1c7501094ccaa363b1b4d9ba7769a"
+    }
+  ],
+  "actual_reviewed_evidence": "10 orchestration cases and two direct CLI runs; three root commands exit zero, evidence reports no errors and source/snapshot/tool stability. Lead did not rerun unchanged tests.",
+  "stage_acceptance": "NOT_GRANTED"
+}

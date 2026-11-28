@@ -1,0 +1,182 @@
+{
+  "commands": [
+    {
+      "path": "work/scan-ignore-repair/runs/20260910T151801-reproduce-scn049-f01-243c95",
+      "exit_code": 1,
+      "argv": [
+        "C:/Users/Kidus/Documents/ChatGPT/Lapay/work/.venv/Scripts/python.exe",
+        "-B",
+        "C:/Users/Kidus/Documents/ChatGPT/Lapay/work/scan-ignore-repair/probes/ignore_bypass.py",
+        "before"
+      ],
+      "input_count": 823,
+      "log_sha256": "39c3f1499bb3719e269107408761180c5bb55831a7b43a2f9f653a4cf2e28d45",
+      "matches_final": false
+    },
+    {
+      "path": "work/scan-ignore-repair/runs/20260910T152001-reviewer-probe-after-repair-b38baa",
+      "exit_code": 0,
+      "argv": [
+        "C:/Users/Kidus/Documents/ChatGPT/Lapay/work/.venv/Scripts/python.exe",
+        "-B",
+        "C:/Users/Kidus/Documents/ChatGPT/Lapay/work/scan-ignore-repair/probes/ignore_bypass.py",
+        "after"
+      ],
+      "input_count": 823,
+      "log_sha256": "0d03e9a7a523efddc57212a16ff5dbebc9b9a8f82c683d12987c427c45adace3",
+      "matches_final": false
+    },
+    {
+      "path": "work/scan-ignore-repair/runs/20260910T152005-ignore-policy-controls-2388c6",
+      "exit_code": 0,
+      "argv": [
+        "C:/Users/Kidus/Documents/ChatGPT/Lapay/work/.venv/Scripts/python.exe",
+        "-B",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tooling/security",
+        "-p",
+        "test_scan_policy.py",
+        "-v"
+      ],
+      "input_count": 823,
+      "log_sha256": "c50a290485cd9c8dda37466b8175a66bdf9b2f8a7e2c69f8c673b86326652a0e",
+      "matches_final": false
+    },
+    {
+      "path": "work/scan-ignore-repair/runs/20260910T152206-actual-git-stdin-ignore-controls-51a166",
+      "exit_code": 0,
+      "argv": [
+        "C:/Users/Kidus/Documents/ChatGPT/Lapay/work/.venv/Scripts/python.exe",
+        "-B",
+        "C:/Users/Kidus/Documents/ChatGPT/Lapay/work/scan-ignore-repair/git_controls.py"
+      ],
+      "input_count": 823,
+      "log_sha256": "518e9797ccacb6e0a80c953e93e5f7a62c3c8b5f64b15329fca63a8a391fb14a",
+      "matches_final": false
+    },
+    {
+      "path": "work/scan-ignore-repair/runs/20260910T152247-final-policy-controls-3be7a7",
+      "exit_code": 0,
+      "argv": [
+        "C:/Users/Kidus/Documents/ChatGPT/Lapay/work/.venv/Scripts/python.exe",
+        "-B",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tooling/security",
+        "-p",
+        "test_scan_policy.py",
+        "-v"
+      ],
+      "input_count": 823,
+      "log_sha256": "81f935f5f0318dcc16ccf7d6548191d4fc59658faae6c5e53e5cc6bed8587193",
+      "matches_final": false
+    },
+    {
+      "path": "work/scan-ignore-repair/runs/20260910T152341-final-secret-lane-integration-557ff1",
+      "exit_code": 0,
+      "argv": [
+        "C:/Users/Kidus/Documents/ChatGPT/Lapay/work/.venv/Scripts/python.exe",
+        "-B",
+        "C:/Users/Kidus/Documents/ChatGPT/Lapay/work/scan-ignore-repair/run_secret_lane.py"
+      ],
+      "input_count": 823,
+      "log_sha256": "dfc402c2a040a8df12a38684af9f46dd1e7848a0efe5791d40befd9332960201",
+      "matches_final": false
+    },
+    {
+      "path": "work/scan-ignore-repair/runs/20260910T152547-reproduce-scn049-f02-3a78fc",
+      "exit_code": 1,
+      "argv": [
+        "C:/Users/Kidus/Documents/ChatGPT/Lapay/work/.venv/Scripts/python.exe",
+        "-B",
+        "C:/Users/Kidus/Documents/ChatGPT/Lapay/work/scan-ignore-repair/stdin_control.py",
+        "before"
+      ],
+      "input_count": 823,
+      "log_sha256": "9dec42b3c6ecc6b96c5dd147c7406f0992174af3e4f61d2822328758168a9c7e",
+      "matches_final": false
+    },
+    {
+      "path": "work/scan-ignore-repair/runs/20260910T152700-stdin-projection-after-repair-f2bd60",
+      "exit_code": 0,
+      "argv": [
+        "C:/Users/Kidus/Documents/ChatGPT/Lapay/work/.venv/Scripts/python.exe",
+        "-B",
+        "C:/Users/Kidus/Documents/ChatGPT/Lapay/work/scan-ignore-repair/stdin_control.py",
+        "after"
+      ],
+      "input_count": 823,
+      "log_sha256": "cd0fe4197b2134322a793c2f754fc6b5c2610a03d37ad14ebd3c5b2921e68ab9",
+      "matches_final": false
+    },
+    {
+      "path": "work/scan-ignore-repair/runs/20260910T152703-final-f01-f02-policy-controls-efb586",
+      "exit_code": 0,
+      "argv": [
+        "C:/Users/Kidus/Documents/ChatGPT/Lapay/work/.venv/Scripts/python.exe",
+        "-B",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tooling/security",
+        "-p",
+        "test_scan_policy.py",
+        "-v"
+      ],
+      "input_count": 823,
+      "log_sha256": "239f2f5891f567fa021b00a2ccff63218e71a6d178e959cf0eef4f3070a2d671",
+      "matches_final": false
+    },
+    {
+      "path": "work/scan-ignore-repair/runs/20260910T152745-final-evidence-strict-git-controls-f71c05",
+      "exit_code": 0,
+      "argv": [
+        "C:/Users/Kidus/Documents/ChatGPT/Lapay/work/.venv/Scripts/python.exe",
+        "-B",
+        "C:/Users/Kidus/Documents/ChatGPT/Lapay/work/scan-ignore-repair/git_controls.py"
+      ],
+      "input_count": 823,
+      "log_sha256": "d6dc449c90db5db001ef98dec323be0b545e78967cb76377c30a1feff17c5599",
+      "matches_final": true
+    },
+    {
+      "path": "work/scan-ignore-repair/runs/20260910T152754-final-f01-f02-secret-lane-a8a273",
+      "exit_code": 0,
+      "argv": [
+        "C:/Users/Kidus/Documents/ChatGPT/Lapay/work/.venv/Scripts/python.exe",
+        "-B",
+        "C:/Users/Kidus/Documents/ChatGPT/Lapay/work/scan-ignore-repair/run_secret_lane.py"
+      ],
+      "input_count": 823,
+      "log_sha256": "1f92b6b4a0cffea9c20ea116bfad71c5a28819964f0473b10f0d59478960d936",
+      "matches_final": true
+    },
+    {
+      "path": "work/scan-ignore-repair/runs/20260910T152904-final-policy-regression-473ef8",
+      "exit_code": 0,
+      "argv": [
+        "C:/Users/Kidus/Documents/ChatGPT/Lapay/work/.venv/Scripts/python.exe",
+        "-B",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tooling/security",
+        "-p",
+        "test_scan_policy.py",
+        "-v"
+      ],
+      "input_count": 823,
+      "log_sha256": "3899f578bc8b671251a46d770e1968e1d4a024da6522a6437728b82cc1af507b",
+      "matches_final": true
+    }
+  ],
+  "nonzero_commands_retained": 2,
+  "application_input_joins": 9876
+}

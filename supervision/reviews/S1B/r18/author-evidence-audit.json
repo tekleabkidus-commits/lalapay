@@ -1,0 +1,28 @@
+[
+  {
+    "case": "cold",
+    "run_sha256": "8ed8193233d3f8f3744e088c10f0d1e05cf153b766e32c55f7da9f3ceb1cb65b",
+    "status": "COMMANDS_PASSED",
+    "changes": [],
+    "all_command_log_hashes_verified": true,
+    "scope": "Actual A single-class PHPStan; other9 lanes synthetic"
+  },
+  {
+    "case": "warm",
+    "run_sha256": "affc3b2cad1ee954754b24f71a5e4611c8ed59c0879a94305096b63a114ef495",
+    "status": "COMMANDS_PASSED",
+    "changes": [],
+    "all_command_log_hashes_verified": true,
+    "scope": "Actual A single-class PHPStan; other9 lanes synthetic"
+  },
+  {
+    "case": "genuine_config_mutation",
+    "run_sha256": "f3585c459dbf69eaadaa53baad5cfb4d33e48bc78cc8f8d268068e8edb2a017a",
+    "status": "FAIL",
+    "changes": [
+      "phpstan.neon"
+    ],
+    "all_command_log_hashes_verified": true,
+    "scope": "Actual A single-class PHPStan; other9 lanes synthetic"
+  }
+]

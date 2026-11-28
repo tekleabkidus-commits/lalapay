@@ -1,0 +1,107 @@
+{
+  "status": "PASS_INFORMATION_AND_UNCERTAINTY_CONTROLS",
+  "counts": {
+    "full_256_target_preservation": 8,
+    "lossless_bound_denials": 24,
+    "every_request_scalar_invalid": 38,
+    "structure_and_raw_denials": 16,
+    "double_failure_control_priority": 24,
+    "blocked_sink_and_snapshot_cases": 3
+  },
+  "maximum_request_examples": [
+    {
+      "plane": "local",
+      "absent": 0,
+      "request_bytes": 82540,
+      "record_bytes": [
+        83405,
+        83577
+      ]
+    },
+    {
+      "plane": "local",
+      "absent": 1,
+      "request_bytes": 82569,
+      "record_bytes": [
+        83434,
+        83606
+      ]
+    },
+    {
+      "plane": "local",
+      "absent": 128,
+      "request_bytes": 86379,
+      "record_bytes": [
+        87244,
+        87416
+      ]
+    },
+    {
+      "plane": "local",
+      "absent": 255,
+      "request_bytes": 90189,
+      "record_bytes": [
+        91054,
+        91226
+      ]
+    },
+    {
+      "plane": "ci",
+      "absent": 0,
+      "request_bytes": 82537,
+      "record_bytes": [
+        83402,
+        83574
+      ]
+    },
+    {
+      "plane": "ci",
+      "absent": 1,
+      "request_bytes": 82566,
+      "record_bytes": [
+        83431,
+        83603
+      ]
+    },
+    {
+      "plane": "ci",
+      "absent": 128,
+      "request_bytes": 86376,
+      "record_bytes": [
+        87241,
+        87413
+      ]
+    },
+    {
+      "plane": "ci",
+      "absent": 255,
+      "request_bytes": 90186,
+      "record_bytes": [
+        91051,
+        91223
+      ]
+    }
+  ],
+  "queue_cases": [
+    {
+      "seam": "intent",
+      "threads_finished": 3,
+      "action_calls": 0,
+      "append_calls": 1
+    },
+    {
+      "seam": "action",
+      "threads_finished": 3,
+      "action_calls": 1,
+      "append_calls": 2
+    },
+    {
+      "seam": "outcome",
+      "threads_finished": 3,
+      "action_calls": 1,
+      "append_calls": 2
+    }
+  ],
+  "all_threads_finished": true,
+  "scope": "Synthetic public metadata, exact unchanged043 controller and no-effect memory callbacks. No actual writer, host timing or resource effect."
+}

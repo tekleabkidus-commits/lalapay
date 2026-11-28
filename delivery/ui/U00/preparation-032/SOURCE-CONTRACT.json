@@ -1,0 +1,118 @@
+{
+  "status": "BOUNDED_LOCAL_MASKED_REVEAL",
+  "unitAspects": [
+    {
+      "unitId": "SRC071-U0042",
+      "docId": "frontend/02",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/frontend/02-AGENT-PORTAL-UX.md",
+      "fileSha256": "b899d432d6aff05a828ec0f8136264832d5655e7d4296c9dda8279f9ceafb236",
+      "startLine": 69,
+      "endLine": 69,
+      "text": "**Data:** reference, status timeline, amount, method, payout destination card (unmasked to the current assignee only — reveal component, audited; holder name + match guidance where tenant enforces `domains/10 §9.2`), assignment_version (internal; drives actions), redirect-count context per tenant handover policy (`domains/10 §6.4`), reason picker data (live reasons with versions + shown action, `domains/11 §6`).",
+      "textSha256": "167b06685c0c137b4917de79583e83cbff5a44f27973bc1b4ac6b75e8c790434",
+      "boundedPreparationAspect": "Agent payout destination appears only after supplied current-assignee context and matching local response. Identity/publicreference/assignment stay bound; assignmentversion remains internal, holder/destination synthetic. No staffpermissiongrant or realauditedread.",
+      "remainingOwnedGap": [
+        "RevealFixture/RevealRequest/RevealProjection are synthetic local displaymodels, not inventedwireDTOs, endpoint, permissions orproofactualaudit. localAuditCondition is explicitly supplied simulation; no audit event sent. RequestLocalReveal is injectablelocalfixturecallback only. Exact E2/auth/assignee/audit owneradapter remainsOPEN.",
+        "Existing MaskedValue isextended ascontrolledpresentation. Caller owns authorization/audited retrieval/currentprojection andclearance; disabledguard isnotbackendauthorization. Same21sharedinteractiveprimitives. No newexpiry duration orserver policy. Hidingonstale/APIloss isconservativeexamplebehavior, not inventedbusinessrule.",
+        "Staffwithdrawals.view_sensitive path is separatelypermissioned/audited underfrontend03/security03; agentcurrent-assignee condition doesnotgrantstafforother-agentaccess. Only agentexampleimplemented. Copyclipboarddisabled until sanctioned audit/clipboardcontract; no actualclipboardwrite orrealPII.",
+        "Defaultprintmask excludesrevealedspan fromprintedrendering; authorizedfullvalue still existsinliveReactstate/DOMuntilhide/unmount. Localstateclearance isnotforensic memoryzeroization, screenshots prevention orbrowserextension defense. No realSW/cache/persistence/actionbackend integration.",
+        "Tests use synthetic controlleddeferredresponses andsourceconditions, not realauthenticatedrace/permission/audit qualification. Actualscreenreader/mobiledevices/localepacks/goldenprovider/finance/deployedandU0acceptance remainOPEN.",
+        "No newsemanticfacts;828/147/61representationandoriginal967/exact195/124 preserved withallsourcejoins/SEM004agentattributionerratum. Frozen031reviewpendinguntil separatelyverified; B030acceptedlocalrepair remainsunchanged. Legacysemantic004queue124-gap byteidentity inheritedpriorfrozen,notnew030/031check."
+      ],
+      "wholeUnitAcceptance": "NOT_CLAIMED",
+      "semanticQueueMutation": "NONE"
+    },
+    {
+      "unitId": "SRC071-U0059",
+      "docId": "frontend/02",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/frontend/02-AGENT-PORTAL-UX.md",
+      "fileSha256": "b899d432d6aff05a828ec0f8136264832d5655e7d4296c9dda8279f9ceafb236",
+      "startLine": 100,
+      "endLine": 100,
+      "text": "Unmasked destination/identifier renders only in assignee context via reveal components; no sensitive values in URLs; copy-to-clipboard allowed for payout destination (working need) with audit event; screenshots not technically preventable — training copy notes discretion; all inputs sanitized/escaped by default (React) with no dangerouslySetInnerHTML anywhere in this app (`frontend/09`).",
+      "textSha256": "464c8c907899d2fb22ef5a9c236e1a52450eb045e3a0806e09fa286cd6f139b1",
+      "boundedPreparationAspect": "React textescapes destination; beforeacceptedreveal andafterhide/removal nofullvalueinDOM. Copy isdisabled pending sanctionedclipboard+auditcontract. Discretioncopy states screenshotspreventionnotpossible. No sensitiveURL/storage/telemetry sideeffect.",
+      "remainingOwnedGap": [
+        "RevealFixture/RevealRequest/RevealProjection are synthetic local displaymodels, not inventedwireDTOs, endpoint, permissions orproofactualaudit. localAuditCondition is explicitly supplied simulation; no audit event sent. RequestLocalReveal is injectablelocalfixturecallback only. Exact E2/auth/assignee/audit owneradapter remainsOPEN.",
+        "Existing MaskedValue isextended ascontrolledpresentation. Caller owns authorization/audited retrieval/currentprojection andclearance; disabledguard isnotbackendauthorization. Same21sharedinteractiveprimitives. No newexpiry duration orserver policy. Hidingonstale/APIloss isconservativeexamplebehavior, not inventedbusinessrule.",
+        "Staffwithdrawals.view_sensitive path is separatelypermissioned/audited underfrontend03/security03; agentcurrent-assignee condition doesnotgrantstafforother-agentaccess. Only agentexampleimplemented. Copyclipboarddisabled until sanctioned audit/clipboardcontract; no actualclipboardwrite orrealPII.",
+        "Defaultprintmask excludesrevealedspan fromprintedrendering; authorizedfullvalue still existsinliveReactstate/DOMuntilhide/unmount. Localstateclearance isnotforensic memoryzeroization, screenshots prevention orbrowserextension defense. No realSW/cache/persistence/actionbackend integration.",
+        "Tests use synthetic controlleddeferredresponses andsourceconditions, not realauthenticatedrace/permission/audit qualification. Actualscreenreader/mobiledevices/localepacks/goldenprovider/finance/deployedandU0acceptance remainOPEN.",
+        "No newsemanticfacts;828/147/61representationandoriginal967/exact195/124 preserved withallsourcejoins/SEM004agentattributionerratum. Frozen031reviewpendinguntil separatelyverified; B030acceptedlocalrepair remainsunchanged. Legacysemantic004queue124-gap byteidentity inheritedpriorfrozen,notnew030/031check."
+      ],
+      "wholeUnitAcceptance": "NOT_CLAIMED",
+      "semanticQueueMutation": "NONE"
+    },
+    {
+      "unitId": "SRC078-U0020",
+      "docId": "frontend/09",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/frontend/09-FRONTEND-SECURITY.md",
+      "fileSha256": "75f4abbcb115671d28ec82a451b674419dd82a8987d3555857c08b0991450414",
+      "startLine": 53,
+      "endLine": 53,
+      "text": "No PII/financial values in: URLs (route params are public refs only), document titles, browser history state, console logs (prod log-stripping), error reports (client telemetry redacts payloads — correlation_id only), clipboard beyond the sanctioned copy affordances (`frontend/02 §9`), or any persistent storage (§4 + `frontend/07 §9` scan). Print styles mask by default.",
+      "textSha256": "d15b6112a0b25724a6f1c941f43afc4a1062d25ecb739bd32d2c61906dbbead9",
+      "boundedPreparationAspect": "ControlledMaskedValue defaults tomasked, explicitHide, printmask whenrevealed onscreen. Browserchecks title/history/storage andliteralHTML/no createdURL. CSSprintmask protects printedrendering only; it doesnotremove authorizedscreenvaluefromJSorDOMorpreventscreenshots.",
+      "remainingOwnedGap": [
+        "RevealFixture/RevealRequest/RevealProjection are synthetic local displaymodels, not inventedwireDTOs, endpoint, permissions orproofactualaudit. localAuditCondition is explicitly supplied simulation; no audit event sent. RequestLocalReveal is injectablelocalfixturecallback only. Exact E2/auth/assignee/audit owneradapter remainsOPEN.",
+        "Existing MaskedValue isextended ascontrolledpresentation. Caller owns authorization/audited retrieval/currentprojection andclearance; disabledguard isnotbackendauthorization. Same21sharedinteractiveprimitives. No newexpiry duration orserver policy. Hidingonstale/APIloss isconservativeexamplebehavior, not inventedbusinessrule.",
+        "Staffwithdrawals.view_sensitive path is separatelypermissioned/audited underfrontend03/security03; agentcurrent-assignee condition doesnotgrantstafforother-agentaccess. Only agentexampleimplemented. Copyclipboarddisabled until sanctioned audit/clipboardcontract; no actualclipboardwrite orrealPII.",
+        "Defaultprintmask excludesrevealedspan fromprintedrendering; authorizedfullvalue still existsinliveReactstate/DOMuntilhide/unmount. Localstateclearance isnotforensic memoryzeroization, screenshots prevention orbrowserextension defense. No realSW/cache/persistence/actionbackend integration.",
+        "Tests use synthetic controlleddeferredresponses andsourceconditions, not realauthenticatedrace/permission/audit qualification. Actualscreenreader/mobiledevices/localepacks/goldenprovider/finance/deployedandU0acceptance remainOPEN.",
+        "No newsemanticfacts;828/147/61representationandoriginal967/exact195/124 preserved withallsourcejoins/SEM004agentattributionerratum. Frozen031reviewpendinguntil separatelyverified; B030acceptedlocalrepair remainsunchanged. Legacysemantic004queue124-gap byteidentity inheritedpriorfrozen,notnew030/031check."
+      ],
+      "wholeUnitAcceptance": "NOT_CLAIMED",
+      "semanticQueueMutation": "NONE"
+    },
+    {
+      "unitId": "SRC077-U0028",
+      "docId": "frontend/08",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/frontend/08-FRONTEND-STATE-MANAGEMENT.md",
+      "fileSha256": "bd7b9d3ff37c8d349ca039c741aff17b532d92c564a57b3ad40c558e5d80f11a",
+      "startLine": 61,
+      "endLine": 61,
+      "text": "On logout/session-expiry: purge all caches, drafts, keys. On tenant-branding/user switch (SaaS impersonation): full cache namespace reset (tenant-keyed cache namespaces prevent bleed — mirror of `security/04 §3.6` client-side). Memory bounds: LRU caps per store; list virtualization pairs with windowed cache retention.",
+      "textSha256": "18620633100ddae247fa3194aa27e715d52c311beddc29660520b6e31028356e",
+      "boundedPreparationAspect": "Identity/reference/assignment/access/readcondition changes own freshcomponentcontext; pending replies aftercontextremoval/hide/cancel arediscarded byactive lifecycle/requestsequence. No reused disposedStrictMode singleton. Localprops do notprove authenticatedbackendcache orforensicmemory erasure.",
+      "remainingOwnedGap": [
+        "RevealFixture/RevealRequest/RevealProjection are synthetic local displaymodels, not inventedwireDTOs, endpoint, permissions orproofactualaudit. localAuditCondition is explicitly supplied simulation; no audit event sent. RequestLocalReveal is injectablelocalfixturecallback only. Exact E2/auth/assignee/audit owneradapter remainsOPEN.",
+        "Existing MaskedValue isextended ascontrolledpresentation. Caller owns authorization/audited retrieval/currentprojection andclearance; disabledguard isnotbackendauthorization. Same21sharedinteractiveprimitives. No newexpiry duration orserver policy. Hidingonstale/APIloss isconservativeexamplebehavior, not inventedbusinessrule.",
+        "Staffwithdrawals.view_sensitive path is separatelypermissioned/audited underfrontend03/security03; agentcurrent-assignee condition doesnotgrantstafforother-agentaccess. Only agentexampleimplemented. Copyclipboarddisabled until sanctioned audit/clipboardcontract; no actualclipboardwrite orrealPII.",
+        "Defaultprintmask excludesrevealedspan fromprintedrendering; authorizedfullvalue still existsinliveReactstate/DOMuntilhide/unmount. Localstateclearance isnotforensic memoryzeroization, screenshots prevention orbrowserextension defense. No realSW/cache/persistence/actionbackend integration.",
+        "Tests use synthetic controlleddeferredresponses andsourceconditions, not realauthenticatedrace/permission/audit qualification. Actualscreenreader/mobiledevices/localepacks/goldenprovider/finance/deployedandU0acceptance remainOPEN.",
+        "No newsemanticfacts;828/147/61representationandoriginal967/exact195/124 preserved withallsourcejoins/SEM004agentattributionerratum. Frozen031reviewpendinguntil separatelyverified; B030acceptedlocalrepair remainsunchanged. Legacysemantic004queue124-gap byteidentity inheritedpriorfrozen,notnew030/031check."
+      ],
+      "wholeUnitAcceptance": "NOT_CLAIMED",
+      "semanticQueueMutation": "NONE"
+    },
+    {
+      "unitId": "SRC079-U0009",
+      "docId": "frontend/10",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/frontend/10-FRONTEND-ACCESSIBILITY-RESPONSIVENESS.md",
+      "fileSha256": "69e0317322e786cf836d838fdd48f6d4a8a690c4f589a5300b4aae54b2d773af",
+      "startLine": 24,
+      "endLine": 24,
+      "text": "Full keyboard operability: every interactive element reachable/actionable (Tab order = visual order; roving tabindex in composite widgets); visible focus indicators always (never `outline: none` without replacement — lint); dialogs/drawers trap focus, restore to invoker on close, Esc closes (except severe-tier DangerousDialog where Esc = cancel explicitly announced); skip-to-content links on staff apps; keyboard shortcuts (if any) discoverable + remappable-later architecture, never overriding AT keys.",
+      "textSha256": "c46139343be268305b45c01cac7263fd4139df1fc3ac83c21d040cd6d36ced9e",
+      "boundedPreparationAspect": "Keyboardreveal/hide andasync/cancelfocusreturn, loadingandwordedrefusal, threewidths/doublecopy/reducedmotion/44pxtargets/axe. ActualAT/device/locale andwholeunitacceptance remainOPEN.",
+      "remainingOwnedGap": [
+        "RevealFixture/RevealRequest/RevealProjection are synthetic local displaymodels, not inventedwireDTOs, endpoint, permissions orproofactualaudit. localAuditCondition is explicitly supplied simulation; no audit event sent. RequestLocalReveal is injectablelocalfixturecallback only. Exact E2/auth/assignee/audit owneradapter remainsOPEN.",
+        "Existing MaskedValue isextended ascontrolledpresentation. Caller owns authorization/audited retrieval/currentprojection andclearance; disabledguard isnotbackendauthorization. Same21sharedinteractiveprimitives. No newexpiry duration orserver policy. Hidingonstale/APIloss isconservativeexamplebehavior, not inventedbusinessrule.",
+        "Staffwithdrawals.view_sensitive path is separatelypermissioned/audited underfrontend03/security03; agentcurrent-assignee condition doesnotgrantstafforother-agentaccess. Only agentexampleimplemented. Copyclipboarddisabled until sanctioned audit/clipboardcontract; no actualclipboardwrite orrealPII.",
+        "Defaultprintmask excludesrevealedspan fromprintedrendering; authorizedfullvalue still existsinliveReactstate/DOMuntilhide/unmount. Localstateclearance isnotforensic memoryzeroization, screenshots prevention orbrowserextension defense. No realSW/cache/persistence/actionbackend integration.",
+        "Tests use synthetic controlleddeferredresponses andsourceconditions, not realauthenticatedrace/permission/audit qualification. Actualscreenreader/mobiledevices/localepacks/goldenprovider/finance/deployedandU0acceptance remainOPEN.",
+        "No newsemanticfacts;828/147/61representationandoriginal967/exact195/124 preserved withallsourcejoins/SEM004agentattributionerratum. Frozen031reviewpendinguntil separatelyverified; B030acceptedlocalrepair remainsunchanged. Legacysemantic004queue124-gap byteidentity inheritedpriorfrozen,notnew030/031check."
+      ],
+      "wholeUnitAcceptance": "NOT_CLAIMED",
+      "semanticQueueMutation": "NONE"
+    }
+  ],
+  "qualifications": [
+    "RevealFixture/RevealRequest/RevealProjection are synthetic local displaymodels, not inventedwireDTOs, endpoint, permissions orproofactualaudit. localAuditCondition is explicitly supplied simulation; no audit event sent. RequestLocalReveal is injectablelocalfixturecallback only. Exact E2/auth/assignee/audit owneradapter remainsOPEN.",
+    "Existing MaskedValue isextended ascontrolledpresentation. Caller owns authorization/audited retrieval/currentprojection andclearance; disabledguard isnotbackendauthorization. Same21sharedinteractiveprimitives. No newexpiry duration orserver policy. Hidingonstale/APIloss isconservativeexamplebehavior, not inventedbusinessrule.",
+    "Staffwithdrawals.view_sensitive path is separatelypermissioned/audited underfrontend03/security03; agentcurrent-assignee condition doesnotgrantstafforother-agentaccess. Only agentexampleimplemented. Copyclipboarddisabled until sanctioned audit/clipboardcontract; no actualclipboardwrite orrealPII.",
+    "Defaultprintmask excludesrevealedspan fromprintedrendering; authorizedfullvalue still existsinliveReactstate/DOMuntilhide/unmount. Localstateclearance isnotforensic memoryzeroization, screenshots prevention orbrowserextension defense. No realSW/cache/persistence/actionbackend integration.",
+    "Tests use synthetic controlleddeferredresponses andsourceconditions, not realauthenticatedrace/permission/audit qualification. Actualscreenreader/mobiledevices/localepacks/goldenprovider/finance/deployedandU0acceptance remainOPEN.",
+    "No newsemanticfacts;828/147/61representationandoriginal967/exact195/124 preserved withallsourcejoins/SEM004agentattributionerratum. Frozen031reviewpendinguntil separatelyverified; B030acceptedlocalrepair remainsunchanged. Legacysemantic004queue124-gap byteidentity inheritedpriorfrozen,notnew030/031check."
+  ]
+}

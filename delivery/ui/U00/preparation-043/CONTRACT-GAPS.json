@@ -1,0 +1,129 @@
+{
+  "status": "OPEN_OWNER_CONTRACT_REQUIRED",
+  "originalInventoryCountsUnchanged": "172 screens / 941 fields / 329 actions / 124 gaps; original files byte-preserved",
+  "coveredIdentityScope": [
+    {
+      "screenId": "UIINV-CO-017",
+      "title": "Withdrawal destination entry",
+      "fields": 3,
+      "actions": 1
+    },
+    {
+      "screenId": "UIINV-CO-018",
+      "title": "Withdrawal holder name entry",
+      "fields": 3,
+      "actions": 1
+    },
+    {
+      "screenId": "UIINV-CO-019",
+      "title": "Immutable withdrawal destination confirmation",
+      "fields": 5,
+      "actions": 1
+    },
+    {
+      "screenId": "UIINV-CO-020",
+      "title": "Provider hold wait",
+      "fields": 1,
+      "actions": 1
+    },
+    {
+      "screenId": "UIINV-CO-021",
+      "title": "Withdrawal hold failed",
+      "fields": 2,
+      "actions": 2
+    },
+    {
+      "screenId": "UIINV-CO-022",
+      "title": "Waiting assignment / processing",
+      "fields": 4,
+      "actions": 1
+    },
+    {
+      "screenId": "UIINV-CO-023",
+      "title": "Player cancellation confirmation",
+      "fields": 3,
+      "actions": 1
+    },
+    {
+      "screenId": "UIINV-CO-024",
+      "title": "Withdrawal cancellation pending",
+      "fields": 1,
+      "actions": 1
+    },
+    {
+      "screenId": "UIINV-CO-025",
+      "title": "Withdrawal confirmed",
+      "fields": 2,
+      "actions": 1
+    },
+    {
+      "screenId": "UIINV-CO-026",
+      "title": "Withdrawal cancelled",
+      "fields": 5,
+      "actions": 2
+    }
+  ],
+  "authorityQualifications": [
+    {
+      "id": "DRAFT_REVIEW_VERSUS_STORED_DESTINATION",
+      "sourceUnits": [
+        "SRC074-U0026",
+        "SRC139-U0945",
+        "SRC048-U0109",
+        "SRC074-U0033"
+      ],
+      "meaning": "Frontend full pre-create review is not a full stored snapshot read entitlement. Review permitted draft/prefill only; persisted snapshot unmask rules and confirmed masked echo remain binding. Exact provider-prefill/draft projection remains open."
+    },
+    {
+      "id": "PLAYER_WINDOW_VERSUS_PROJECTED_PROCESSING",
+      "sourceUnits": [
+        "SRC065-U0011",
+        "SRC065-U0012",
+        "SRC065-U0030",
+        "SRC074-U0030",
+        "SRC012-U0023"
+      ],
+      "meaning": "The player-safe Processing display may cover legal pre-processing substates and forbidden internal processing/frozen/recovery states. Never derive legality from that display; use explicit current cancellable:true plus server guards. resource_version is required where listed; player assignment_version is not."
+    },
+    {
+      "id": "IMMUTABILITY_COPY_IS_NOT_UNCONDITIONAL_CANCELLATION",
+      "sourceUnits": [
+        "SRC074-U0026",
+        "SRC048-U0109",
+        "SRC065-U0011",
+        "SRC065-U0014"
+      ],
+      "meaning": "Wrong-details cancellation/new-request copy is prospective and subject to the legal guarded cancellation path. It does not authorize editing/redirect of unsafe destination, cancellation from protected states or a replacement request before original uncertainty is resolved."
+    },
+    {
+      "id": "PENDING_IS_NOT_RETURNED_FUNDS",
+      "sourceUnits": [
+        "SRC065-U0014",
+        "SRC065-U0034",
+        "SRC074-U0030",
+        "SRC074-U0031"
+      ],
+      "meaning": "Accepted cancel is pending until proven release/refund; prospective confirmation copy is not terminal returned-funds assurance. Entry feature OFF leaves pending cancellation completion intact."
+    },
+    {
+      "id": "CAPS_THROTTLES_AND_DEFAULTS",
+      "sourceUnits": [
+        "SRC065-U0025",
+        "SRC065-U0047",
+        "SRC012-U0020",
+        "SRC015-U0029"
+      ],
+      "meaning": "Tenant-local daily cancel cap (interim default 3, DEC-019 open) and iframe per-session 5/hour ceiling are separate. Use server window_ends_at for applicable limit guidance; elapsed time or default configuration grants no retry authority."
+    }
+  ],
+  "openContractDetails": [
+    "Generated destination/prefill/draft/player-safe DTOs, nullability/masking, exact validation and amount/currency formats remain unratified.",
+    "ODR default destination source and evidence where rails lack names, DEC-019 daily cap/default and redirected-cancel interim policy remain owner decisions; no automated matching claim.",
+    "Creating-session command identity, exact headers/resource versions/errors/throttles, idempotency and current feature/capability predicates need actual backend enforcement.",
+    "Provider hold/release/refund/confirm finality and protected-state projection require real integrations; no elapsed time or UI outcome supplies financial truth.",
+    "Two original retry/corrected-new-request null routes remain unbound, requiring a fresh backend-created session and authorized flow.",
+    "No whole journey/role/source unit, actual Auth/Files/provider/financial/AT/device/locale/telemetry/runtime/U0 acceptance. Original inventory and current 037–042 lineage unchanged."
+  ],
+  "semanticLedger": "828 facts / 147 named of 208 units / 61 structural unchanged, all OPEN; no whole roles or units accepted",
+  "stageAcceptance": "NOT_GRANTED"
+}

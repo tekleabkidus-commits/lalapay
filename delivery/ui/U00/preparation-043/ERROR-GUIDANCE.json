@@ -1,0 +1,89 @@
+{
+  "records": [
+    {
+      "code": "SESSION_INVALID",
+      "unit": "SRC015-U0040",
+      "guidance": "Safe session failure; fresh session or tenant UI after EOL. No public-ref poll, silent command replay or origin trust.",
+      "sourceRaw": "| `SESSION_INVALID` | 401 | no | iframe/portal session gone; restart flow | – |",
+      "httpStatusRaw": "401",
+      "retryabilityRaw": "no",
+      "qualification": "Nine selected catalog guidance rows, not exhaustive endpoint errors. Player cancel owner lists its five outcomes; shared version/idempotency/validation/provider rows retain actual endpoint mapping gates. Rate-limit transport and daily business cap stay distinct."
+    },
+    {
+      "code": "INVALID_STATE_TRANSITION",
+      "unit": "SRC015-U0017",
+      "guidance": "For player cancel losing start-processing race, show being processed and refetch current authorized truth. No automatic financial replay.",
+      "sourceRaw": "| `INVALID_STATE_TRANSITION` | 409 | after refresh | refresh record; action no longer applies | A |",
+      "httpStatusRaw": "409",
+      "retryabilityRaw": "after refresh",
+      "qualification": "Nine selected catalog guidance rows, not exhaustive endpoint errors. Player cancel owner lists its five outcomes; shared version/idempotency/validation/provider rows retain actual endpoint mapping gates. Rate-limit transport and daily business cap stay distinct."
+    },
+    {
+      "code": "LIMIT_EXCEEDED",
+      "unit": "SRC015-U0029",
+      "guidance": "Render actual applicable limit/reset context from owner payload, not an invented daily counter or conflated rate ceiling. Held balance continues under normal machinery.",
+      "sourceRaw": "| `LIMIT_EXCEEDED` | 422 | no | bounds, live counts, player caps (`domains/24 §9`): payload names `limit_key`, `bound`, `window_kind`, `window_ends_at` (cap-day end instant, UTC) so UIs render \"resets at 00:00 EAT\" — CHG-0005 | A |",
+      "httpStatusRaw": "422",
+      "retryabilityRaw": "no",
+      "qualification": "Nine selected catalog guidance rows, not exhaustive endpoint errors. Player cancel owner lists its five outcomes; shared version/idempotency/validation/provider rows retain actual endpoint mapping gates. Rate-limit transport and daily business cap stay distinct."
+    },
+    {
+      "code": "FEATURE_DISABLED",
+      "unit": "SRC015-U0049",
+      "guidance": "Hide cancel and refetch current projection. Missing release/refund capability can make feature effectively OFF; pending cancellations already entered still complete.",
+      "sourceRaw": "| `FEATURE_DISABLED` | 403 | no | tenant toggle off (`domains/28 §5` — uniform body, no distinctive tamper response) or capability gate off (`domains/19 §5`) | – |",
+      "httpStatusRaw": "403",
+      "retryabilityRaw": "no",
+      "qualification": "Nine selected catalog guidance rows, not exhaustive endpoint errors. Player cancel owner lists its five outcomes; shared version/idempotency/validation/provider rows retain actual endpoint mapping gates. Rate-limit transport and daily business cap stay distinct."
+    },
+    {
+      "code": "VALIDATION_FAILED",
+      "unit": "SRC015-U0048",
+      "guidance": "Associate safe fields errors under actual DTO; destination_confirmed must be explicit. No invented format/name verification.",
+      "sourceRaw": "| `VALIDATION_FAILED` | 422 | with input | `fields` map drives inline errors | – |",
+      "httpStatusRaw": "422",
+      "retryabilityRaw": "with input",
+      "qualification": "Nine selected catalog guidance rows, not exhaustive endpoint errors. Player cancel owner lists its five outcomes; shared version/idempotency/validation/provider rows retain actual endpoint mapping gates. Rate-limit transport and daily business cap stay distinct."
+    },
+    {
+      "code": "PROVIDER_UNAVAILABLE",
+      "unit": "SRC015-U0056",
+      "guidance": "Circuit/open new-session refusal and try-later guidance. Do not convert an existing ambiguous HOLD_PENDING outcome to terminal failure or a new request.",
+      "sourceRaw": "| `PROVIDER_UNAVAILABLE` | 503 | later | circuit OPEN; new sessions blocked (`domains/19 §6.4`) | P |",
+      "httpStatusRaw": "503",
+      "retryabilityRaw": "later",
+      "qualification": "Nine selected catalog guidance rows, not exhaustive endpoint errors. Player cancel owner lists its five outcomes; shared version/idempotency/validation/provider rows retain actual endpoint mapping gates. Rate-limit transport and daily business cap stay distinct."
+    },
+    {
+      "code": "PROCESSING_IN_PROGRESS",
+      "unit": "SRC015-U0022",
+      "guidance": "Same idempotency key still in flight: honor Retry-After under actual contract. This is not stale_resource_version or proof that agent processing won.",
+      "sourceRaw": "| `PROCESSING_IN_PROGRESS` | 409 | Retry-After | same idempotency key in flight (`api/08 §4`) | – |",
+      "httpStatusRaw": "409",
+      "retryabilityRaw": "Retry-After",
+      "qualification": "Nine selected catalog guidance rows, not exhaustive endpoint errors. Player cancel owner lists its five outcomes; shared version/idempotency/validation/provider rows retain actual endpoint mapping gates. Rate-limit transport and daily business cap stay distinct."
+    },
+    {
+      "code": "IDEMPOTENCY_PAYLOAD_MISMATCH",
+      "unit": "SRC015-U0028",
+      "guidance": "Same key changed payload is non-retryable automatically. Do not invent a new business intent solely to evade unresolved prior outcome.",
+      "sourceRaw": "| `IDEMPOTENCY_PAYLOAD_MISMATCH` | 422 | no | client bug/attack; do not auto-retry (`api/08 §4`) | S |",
+      "httpStatusRaw": "422",
+      "retryabilityRaw": "no",
+      "qualification": "Nine selected catalog guidance rows, not exhaustive endpoint errors. Player cancel owner lists its five outcomes; shared version/idempotency/validation/provider rows retain actual endpoint mapping gates. Rate-limit transport and daily business cap stay distinct."
+    },
+    {
+      "code": "STALE_RESOURCE_VERSION",
+      "unit": "SRC015-U0020",
+      "guidance": "Selected shared optimistic-conflict guidance, not asserted emission for every cancel/create endpoint. Refetch/review current authority; versions are included in intent payload, not silently changed beneath the same key.",
+      "sourceRaw": "| `STALE_RESOURCE_VERSION` | 409 | after refresh | generic optimistic-lock conflict (config edits, rank overrides) | – |",
+      "httpStatusRaw": "409",
+      "retryabilityRaw": "after refresh",
+      "qualification": "Nine selected catalog guidance rows, not exhaustive endpoint errors. Player cancel owner lists its five outcomes; shared version/idempotency/validation/provider rows retain actual endpoint mapping gates. Rate-limit transport and daily business cap stay distinct."
+    }
+  ],
+  "uniform404Unit": "SRC015-U0011",
+  "envelopeUnit": "SRC015-U0009",
+  "qualification": "Nine selected catalog guidance rows, not exhaustive endpoint errors. Player cancel owner lists its five outcomes; shared version/idempotency/validation/provider rows retain actual endpoint mapping gates. Rate-limit transport and daily business cap stay distinct.",
+  "stageAcceptance": "NOT_GRANTED"
+}

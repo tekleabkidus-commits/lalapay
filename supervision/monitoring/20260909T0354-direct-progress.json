@@ -1,0 +1,134 @@
+{
+  "at_utc": "2026-09-09T03:55:33.665Z",
+  "type": "DIRECT_TURN_PROGRESS_OBSERVATION",
+  "task_snapshot": {
+    "timedOut": true,
+    "wake": null,
+    "polls": [
+      {
+        "schemaVersion": 1,
+        "cursor": "16b692b0-43ae-4d1a-b3e9-cda9fd51035b:2",
+        "revision": 2,
+        "changed": false,
+        "thread": {
+          "id": "01a082ae-1be9-7901-aa6c-8553fe198cb1",
+          "hostId": "local",
+          "status": {
+            "type": "active",
+            "activeFlags": []
+          }
+        },
+        "latestTurn": {
+          "id": "01a083c2-4310-7eb1-82c6-89aa94901d9d",
+          "status": "inProgress",
+          "error": null,
+          "startedAt": 1788916941,
+          "completedAt": null,
+          "durationMs": null
+        },
+        "latestAssistantMessageId": null,
+        "latestAssistantMessage": null,
+        "latestToolMarkerId": null,
+        "latestToolMarker": null
+      },
+      {
+        "schemaVersion": 1,
+        "cursor": "976a209d-23b1-4cf6-9792-c06eec22c3cd:10",
+        "revision": 10,
+        "changed": false,
+        "thread": {
+          "id": "01a082e3-caf3-73c0-a346-faeba32c9d67",
+          "hostId": "local",
+          "status": {
+            "type": "active",
+            "activeFlags": []
+          }
+        },
+        "latestTurn": {
+          "id": "01a08446-d833-79f2-8e7f-66902ff856b6",
+          "status": "inProgress",
+          "error": null,
+          "startedAt": 1788925630,
+          "completedAt": null,
+          "durationMs": null
+        },
+        "latestAssistantMessageId": null,
+        "latestAssistantMessage": null,
+        "latestToolMarkerId": null,
+        "latestToolMarker": null
+      },
+      {
+        "schemaVersion": 1,
+        "cursor": "b5d9a7d5-1691-471b-912b-17c15ebc710d:2",
+        "revision": 2,
+        "changed": false,
+        "thread": {
+          "id": "01a082f0-3a43-7b03-8cdd-bda7bacbb1ae",
+          "hostId": "local",
+          "status": {
+            "type": "active",
+            "activeFlags": []
+          }
+        },
+        "latestTurn": {
+          "id": "01a082f0-479e-7913-a7f6-dfdd99f42533",
+          "status": "interrupted",
+          "error": null,
+          "startedAt": 1788903180,
+          "completedAt": null,
+          "durationMs": null
+        },
+        "latestAssistantMessageId": "msg_0ed1404903c8602c016aa0862edcb487d0b9d69c258f70b619",
+        "latestAssistantMessage": {
+          "id": "msg_0ed1404903c8602c016aa0862edcb487d0b9d69c258f70b619",
+          "turnId": "01a082f0-479e-7913-a7f6-dfdd99f42533",
+          "phase": "commentary",
+          "text": "The fixed-snapshot verification run passed: typechecking, boundary checks, 26 unit checks, four production builds, 16 browser checks and the dependency audit. The isolated build probe also confirmed that a backoffice-only change leaves checkout assets unchanged. These results cover local fixtures; backend joins, deployed asset retention and manual screen-reader checks remain open."
+        },
+        "latestToolMarkerId": "exec-8a2a64c7-e651-4984-a96a-80ae27350d89",
+        "latestToolMarker": {
+          "id": "exec-8a2a64c7-e651-4984-a96a-80ae27350d89",
+          "turnId": "01a082f0-479e-7913-a7f6-dfdd99f42533",
+          "type": "commandExecution",
+          "name": "commandExecution",
+          "status": "completed"
+        }
+      },
+      {
+        "schemaVersion": 1,
+        "cursor": "47e5d605-eb9b-4c3a-a1a9-26c0e03a26fb:7",
+        "revision": 7,
+        "changed": false,
+        "thread": {
+          "id": "01a082f0-efb7-7212-9b0f-e44153dc2e62",
+          "hostId": "local",
+          "status": {
+            "type": "active",
+            "activeFlags": []
+          }
+        },
+        "latestTurn": {
+          "id": "01a08439-bbae-7362-b4eb-83c2495e53b4",
+          "status": "inProgress",
+          "error": null,
+          "startedAt": 1788924771,
+          "completedAt": null,
+          "durationMs": null
+        },
+        "latestAssistantMessageId": null,
+        "latestAssistantMessage": null,
+        "latestToolMarkerId": null,
+        "latestToolMarker": null
+      }
+    ]
+  },
+  "additional_progress": {
+    "S1A": "New audit_journal.py and test_audit_journal.py modified at 03:54:05 UTC; draft only, no acceptance.",
+    "S1B": "r20 independently closes both protocol repairs; REQ021 review continues.",
+    "S2A": "REQ009 immutable checkpoint delivered; remaining copy/component/source work continues.",
+    "S2B": "UI008 closes both collection repairs; separate review-009 capture exists."
+  },
+  "automation": "Saved ACTIVE three-minute heartbeat verified.",
+  "action": "No duplicate resume or review routing; existing pairs continue.",
+  "limits": "App cursors are partly stale; current messages and artifact identities establish progress. No stage or operational acceptance."
+}

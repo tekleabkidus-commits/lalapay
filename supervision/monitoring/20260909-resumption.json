@@ -1,0 +1,161 @@
+{
+  "event": "USER_REQUESTED_RESUMPTION",
+  "checked_at_utc": "2026-09-09T01:20:10.551756Z",
+  "before": [
+    {
+      "thread_id": "01a082ae-1be9-7901-aa6c-8553fe198cb1",
+      "title": "S1A — E0 implementation",
+      "observed_status": "notLoaded",
+      "last_turn_id": "01a082bc-9470-7671-92b1-058821b97b0d",
+      "last_turn_status": "interrupted",
+      "reported_error": null
+    },
+    {
+      "thread_id": "01a082e3-caf3-73c0-a346-faeba32c9d67",
+      "title": "S1B — E0 review and validation",
+      "observed_status": "notLoaded",
+      "last_turn_id": "01a082fd-6978-7da3-8ac6-2ea44ba4cf34",
+      "last_turn_status": "interrupted",
+      "reported_error": null
+    },
+    {
+      "thread_id": "01a082f0-3a43-7b03-8cdd-bda7bacbb1ae",
+      "title": "S2A — U0 UI implementation",
+      "observed_status": "notLoaded",
+      "last_turn_id": "01a082f0-479e-7913-a7f6-dfdd99f42533",
+      "last_turn_status": "interrupted",
+      "reported_error": null
+    },
+    {
+      "thread_id": "01a082f0-efb7-7212-9b0f-e44153dc2e62",
+      "title": "S2B — U0 UI review and validation",
+      "observed_status": "notLoaded",
+      "last_turn_id": "01a082f0-f148-7a82-8ecc-95745ca30f1f",
+      "last_turn_status": "completed",
+      "reported_error": null
+    }
+  ],
+  "after": {
+    "timedOut": true,
+    "wake": null,
+    "polls": [
+      {
+        "schemaVersion": 1,
+        "cursor": "16b692b0-43ae-4d1a-b3e9-cda9fd51035b:2",
+        "revision": 2,
+        "changed": true,
+        "thread": {
+          "id": "01a082ae-1be9-7901-aa6c-8553fe198cb1",
+          "hostId": "local",
+          "status": {
+            "type": "active",
+            "activeFlags": []
+          }
+        },
+        "latestTurn": {
+          "id": "01a083c2-4310-7eb1-82c6-89aa94901d9d",
+          "status": "inProgress",
+          "error": null,
+          "startedAt": 1788916941,
+          "completedAt": null,
+          "durationMs": null
+        },
+        "latestAssistantMessageId": null,
+        "latestAssistantMessage": null,
+        "latestToolMarkerId": null,
+        "latestToolMarker": null
+      },
+      {
+        "schemaVersion": 1,
+        "cursor": "976a209d-23b1-4cf6-9792-c06eec22c3cd:2",
+        "revision": 2,
+        "changed": true,
+        "thread": {
+          "id": "01a082e3-caf3-73c0-a346-faeba32c9d67",
+          "hostId": "local",
+          "status": {
+            "type": "active",
+            "activeFlags": []
+          }
+        },
+        "latestTurn": {
+          "id": "01a083c2-462c-7553-be0f-1cbb444384ac",
+          "status": "inProgress",
+          "error": null,
+          "startedAt": 1788916942,
+          "completedAt": null,
+          "durationMs": null
+        },
+        "latestAssistantMessageId": null,
+        "latestAssistantMessage": null,
+        "latestToolMarkerId": null,
+        "latestToolMarker": null
+      },
+      {
+        "schemaVersion": 1,
+        "cursor": "b5d9a7d5-1691-471b-912b-17c15ebc710d:2",
+        "revision": 2,
+        "changed": true,
+        "thread": {
+          "id": "01a082f0-3a43-7b03-8cdd-bda7bacbb1ae",
+          "hostId": "local",
+          "status": {
+            "type": "active",
+            "activeFlags": []
+          }
+        },
+        "latestTurn": {
+          "id": "01a082f0-479e-7913-a7f6-dfdd99f42533",
+          "status": "interrupted",
+          "error": null,
+          "startedAt": 1788903180,
+          "completedAt": null,
+          "durationMs": null
+        },
+        "latestAssistantMessageId": "msg_0ed1404903c8602c016aa0862edcb487d0b9d69c258f70b619",
+        "latestAssistantMessage": {
+          "id": "msg_0ed1404903c8602c016aa0862edcb487d0b9d69c258f70b619",
+          "turnId": "01a082f0-479e-7913-a7f6-dfdd99f42533",
+          "phase": "commentary",
+          "text": "The fixed-snapshot verification run passed: typechecking, boundary checks, 26 unit checks, four production builds, 16 browser checks and the dependency audit. The isolated build probe also confirmed that a backoffice-only change leaves checkout assets unchanged. These results cover local fixtures; backend joins, deployed asset retention and manual screen-reader checks remain open."
+        },
+        "latestToolMarkerId": "exec-8a2a64c7-e651-4984-a96a-80ae27350d89",
+        "latestToolMarker": {
+          "id": "exec-8a2a64c7-e651-4984-a96a-80ae27350d89",
+          "turnId": "01a082f0-479e-7913-a7f6-dfdd99f42533",
+          "type": "commandExecution",
+          "name": "commandExecution",
+          "status": "completed"
+        }
+      },
+      {
+        "schemaVersion": 1,
+        "cursor": "47e5d605-eb9b-4c3a-a1a9-26c0e03a26fb:2",
+        "revision": 2,
+        "changed": true,
+        "thread": {
+          "id": "01a082f0-efb7-7212-9b0f-e44153dc2e62",
+          "hostId": "local",
+          "status": {
+            "type": "active",
+            "activeFlags": []
+          }
+        },
+        "latestTurn": {
+          "id": "01a083c2-4b4b-7ea3-a9f0-2e362d7f1927",
+          "status": "inProgress",
+          "error": null,
+          "startedAt": 1788916943,
+          "completedAt": null,
+          "durationMs": null
+        },
+        "latestAssistantMessageId": null,
+        "latestAssistantMessage": null,
+        "latestToolMarkerId": null,
+        "latestToolMarker": null
+      }
+    ]
+  },
+  "action": "Resumed the three interrupted tasks and gave the UI reviewer new bounded handoff work in the same existing tasks. Fresh candidate identity verification preserved SUP-007 adoption. No replacement tasks or discarded work.",
+  "cause": "No concrete interruption error reported; underlying cause unknown. Do not infer the unobserved interval was monitored."
+}

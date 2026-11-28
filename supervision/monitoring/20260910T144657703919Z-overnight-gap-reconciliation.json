@@ -1,0 +1,26 @@
+{
+  "at_utc": "2026-09-10T14:46:57.703919+00:00",
+  "automation_id": "supervise-lalapay-delivery",
+  "gap": {
+    "last_observed_at_utc": "2026-09-09T21:51:21.056580Z",
+    "next_heartbeat_at_utc": "2026-09-10T14:44:16.200Z",
+    "status": "MONITORING_RESUMED_TASK_COMMAND_RECONCILIATION_PENDING",
+    "cause": "UNKNOWN; no computer/app/network cause inferred",
+    "unobserved_interval_monitored": false,
+    "diagnostic_sent_at_utc": "2026-09-10T14:46:57.703919+00:00",
+    "targets": [
+      "S1A",
+      "S2A",
+      "S2B"
+    ],
+    "B_engineering": "048 complete, legitimate wait, no resume sent",
+    "new_ui_review_artifacts": "041 browser traces/error context written after gap; original running process exists; no clean uninterrupted run or product defect inferred",
+    "notification_sent": true
+  },
+  "references": "Runbook/stageplan unchanged; currentCONTROL/handoffs read; compactallfour snapshot and boundedA/BUIread/processinventory inspected.",
+  "actions": "One precise reconcile/resume message toS1A,S2A,S2B; no interrupt/kill/duplicate suite/new task. One bounded10secondfollowup returnsactive; task diagnostic repliespending.",
+  "acceptance": "Existing048 scopedaccepted andUI040 sourceaccepted retained;UI041 pending. No new stage/runtime acceptance.",
+  "before_control_sha256": "f150ea39f9835101743753bbeacb28d384f761b54d351e945d90c54d1c732597",
+  "after_control_sha256": "5f7068708119e7bf656702c10c79673b02223c6e594d11add114489275dec187",
+  "notification": "NOTIFY: monitoring resumed after material unobserved gap; recovery audit ongoing, no fabricated uptime."
+}

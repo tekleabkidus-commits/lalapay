@@ -1,0 +1,479 @@
+{
+  "three_command_input_log_joins": [
+    {
+      "test_input": "work/transaction040/test_transaction_filesystem_initial.py",
+      "code_input": "work/transaction040/transaction_filesystem_initial.py",
+      "test_sha256": "6b6dfc4533a6dfe52c723bff9ed485712f67287755da11abcfd98e232beae514",
+      "code_sha256": "bda496fecb4aec955bc7927d8e924c447568c7accdb2e068430343c94b4281e2",
+      "argv": [
+        "C:/Users/Kidus/Documents/ChatGPT/Lapay/work/.venv/Scripts/python.exe",
+        "-B",
+        "test_transaction_filesystem.py"
+      ],
+      "cwd": "C:\\Users\\Kidus\\Documents\\ChatGPT\\Lapay\\candidate-fixture",
+      "platform": "Windows-11-10.0.26200-SP0",
+      "exit_code": 0,
+      "methods_or_scratch_cases": 16,
+      "raw_log_sha256": "7734db1f91cd1882e366f339b2d173103d32dcb0e6a15c34cf5552dc8f7cb808"
+    },
+    {
+      "test_input": "work/transaction040/public_scratch.py",
+      "code_input": "candidate-fixture/transaction_filesystem.py",
+      "test_sha256": "26e81347bb291c2865a2600bac84395cbe5085da46b07aa44f656458fa47cc40",
+      "code_sha256": "bda496fecb4aec955bc7927d8e924c447568c7accdb2e068430343c94b4281e2",
+      "argv": [
+        "C:/Users/Kidus/Documents/ChatGPT/Lapay/work/.venv/Scripts/python.exe",
+        "-B",
+        "public_scratch.py"
+      ],
+      "cwd": "C:\\Users\\Kidus\\Documents\\ChatGPT\\Lapay\\work\\transaction040",
+      "platform": "Windows-11-10.0.26200-SP0",
+      "exit_code": 0,
+      "methods_or_scratch_cases": 7,
+      "raw_log_sha256": "1088f374842038658a920df205d2230665efbeccb7e2a77a53488bc65de96102"
+    },
+    {
+      "test_input": "candidate-fixture/test_transaction_filesystem.py",
+      "code_input": "candidate-fixture/transaction_filesystem.py",
+      "test_sha256": "c4b092b88af87971f5b3ffedbe35ead47566106d5e6775719385c6f14c2fa4bd",
+      "code_sha256": "bda496fecb4aec955bc7927d8e924c447568c7accdb2e068430343c94b4281e2",
+      "argv": [
+        "C:/Users/Kidus/Documents/ChatGPT/Lapay/work/.venv/Scripts/python.exe",
+        "-B",
+        "test_transaction_filesystem.py"
+      ],
+      "cwd": "C:\\Users\\Kidus\\Documents\\ChatGPT\\Lapay\\candidate-fixture",
+      "platform": "Windows-11-10.0.26200-SP0",
+      "exit_code": 0,
+      "methods_or_scratch_cases": 19,
+      "raw_log_sha256": "8f2be528e89dfb073ab75395de2d39b30d99a727f548f7d5c87590212923f024"
+    }
+  ],
+  "production_initial_final_identical": true,
+  "initial16_methods_unchanged_in_final19": true,
+  "test_expansion_diff_verified": true,
+  "actual_A_scratch_result_sha256": "936017e4aa56a9273e4e51c9c5c3a2bc16d7fe37d6a9ce618f6a4607883e2d09",
+  "original_and_frozen_A_scratch_files": [
+    {
+      "original_path": "work/transaction040/public-scratch-20260909T093244264014Z/positive-local/expected_tip.jsonl",
+      "bytes": 2340,
+      "sha256": "4b0c2857f10da2bd6d5eaff439b51b10914a399005df166c83cdbab67ee93f60"
+    },
+    {
+      "original_path": "work/transaction040/public-scratch-20260909T093244264014Z/positive-local/journal.jsonl",
+      "bytes": 2274,
+      "sha256": "e2bf991a28b0d0e841227506de329affde540acd3038bf965cb3ed94002448bf"
+    },
+    {
+      "original_path": "work/transaction040/public-scratch-20260909T093244264014Z/positive-local/membership.jsonl",
+      "bytes": 2306,
+      "sha256": "9168309c6cec62b9da120e96a857a18aced2bbffcef3751e31e3969f24e7076d"
+    },
+    {
+      "original_path": "work/transaction040/public-scratch-20260909T093244264014Z/positive-local/pending.jsonl",
+      "bytes": 2602,
+      "sha256": "cb42d8461456f69fbd276279178c8f566e965e610c13a3b66431efe2483acb49"
+    },
+    {
+      "original_path": "work/transaction040/public-scratch-20260909T093244264014Z/positive-local/receipt_ack.jsonl",
+      "bytes": 2480,
+      "sha256": "95824f83ffe870bbac5320c458caf014ea35755f1534ccde10e0dfa4154cf9cb"
+    },
+    {
+      "original_path": "work/transaction040/public-scratch-20260909T093244264014Z/positive-local/seen-runs.jsonl",
+      "bytes": 811,
+      "sha256": "1a7b0a3b80556f7a187054e78d6193676fc1a369a5258e6068f9781fefe73b0b"
+    },
+    {
+      "original_path": "work/transaction040/public-scratch-20260909T093244264014Z/positive-ci/expected_tip.jsonl",
+      "bytes": 2334,
+      "sha256": "bdc60529d77d86453e9aa196fdc541bf38ec5d82cc11dd6094c0bfd2319d9c97"
+    },
+    {
+      "original_path": "work/transaction040/public-scratch-20260909T093244264014Z/positive-ci/journal.jsonl",
+      "bytes": 2268,
+      "sha256": "6257a76799984c3b60a85da372e9e91879335fe30bf4589a4b22398e76a5553f"
+    },
+    {
+      "original_path": "work/transaction040/public-scratch-20260909T093244264014Z/positive-ci/membership.jsonl",
+      "bytes": 2300,
+      "sha256": "b1591bbc17c8e680b9893079602a817afb62192c96b992a2764ff089942db937"
+    },
+    {
+      "original_path": "work/transaction040/public-scratch-20260909T093244264014Z/positive-ci/pending.jsonl",
+      "bytes": 2596,
+      "sha256": "0ce1a897b998e373fd055d399df96eb237494b2841313a00ef98da936032a2ba"
+    },
+    {
+      "original_path": "work/transaction040/public-scratch-20260909T093244264014Z/positive-ci/receipt_ack.jsonl",
+      "bytes": 2474,
+      "sha256": "c18aa553d596becf6a838cf6c95e5eb38545acc44be5862e3de08cb2b8919ab1"
+    },
+    {
+      "original_path": "work/transaction040/public-scratch-20260909T093244264014Z/positive-ci/seen-runs.jsonl",
+      "bytes": 808,
+      "sha256": "c0ced392364729d5aa853433a84bc2f6f1f0a2a0404047ab3322b830262f374b"
+    },
+    {
+      "original_path": "work/transaction040/public-scratch-20260909T093244264014Z/partial/expected_tip.jsonl",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "original_path": "work/transaction040/public-scratch-20260909T093244264014Z/partial/journal.jsonl",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "original_path": "work/transaction040/public-scratch-20260909T093244264014Z/partial/membership.jsonl",
+      "bytes": 7,
+      "sha256": "f44be215573e53eb4a025f2983d7bc560dcfd30892eee71b4555596dd405eb85"
+    },
+    {
+      "original_path": "work/transaction040/public-scratch-20260909T093244264014Z/partial/pending.jsonl",
+      "bytes": 2596,
+      "sha256": "6415341b1e5db21d28dfe04ac0421dd657b3af94311a42476b4d9dcb79a70dd6"
+    },
+    {
+      "original_path": "work/transaction040/public-scratch-20260909T093244264014Z/partial/receipt_ack.jsonl",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "original_path": "work/transaction040/public-scratch-20260909T093244264014Z/partial/seen-runs.jsonl",
+      "bytes": 808,
+      "sha256": "14f238514067b49b0e786d0a46816f89764d928ee8b0bfaf23f128487b6e7b0e"
+    },
+    {
+      "original_path": "work/transaction040/public-scratch-20260909T093244264014Z/file_sync/expected_tip.jsonl",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "original_path": "work/transaction040/public-scratch-20260909T093244264014Z/file_sync/journal.jsonl",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "original_path": "work/transaction040/public-scratch-20260909T093244264014Z/file_sync/membership.jsonl",
+      "bytes": 1150,
+      "sha256": "ddcf6f3da3265eba1ef2b1cca513bd322e1dda7783a43d835228e9752dbd02a7"
+    },
+    {
+      "original_path": "work/transaction040/public-scratch-20260909T093244264014Z/file_sync/pending.jsonl",
+      "bytes": 2596,
+      "sha256": "db2b505a637e592eb4bc12a98aec3dcea21876bd2bd5921619b4f71680eb4a86"
+    },
+    {
+      "original_path": "work/transaction040/public-scratch-20260909T093244264014Z/file_sync/receipt_ack.jsonl",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "original_path": "work/transaction040/public-scratch-20260909T093244264014Z/file_sync/seen-runs.jsonl",
+      "bytes": 808,
+      "sha256": "52e1ffab212dcbcdab58f45a920c2e6840141d015981ea17047e05d4a7512738"
+    },
+    {
+      "original_path": "work/transaction040/public-scratch-20260909T093244264014Z/directory_sync/expected_tip.jsonl",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "original_path": "work/transaction040/public-scratch-20260909T093244264014Z/directory_sync/journal.jsonl",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "original_path": "work/transaction040/public-scratch-20260909T093244264014Z/directory_sync/membership.jsonl",
+      "bytes": 1150,
+      "sha256": "5aaf589cfd7a8126621a6da3adbe9155e765a031fee2f26cabca8c8d7505828a"
+    },
+    {
+      "original_path": "work/transaction040/public-scratch-20260909T093244264014Z/directory_sync/pending.jsonl",
+      "bytes": 2596,
+      "sha256": "e4823a05106e175189f1319256f232d6e82003c17236f2eaefc13c46c9165f24"
+    },
+    {
+      "original_path": "work/transaction040/public-scratch-20260909T093244264014Z/directory_sync/receipt_ack.jsonl",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "original_path": "work/transaction040/public-scratch-20260909T093244264014Z/directory_sync/seen-runs.jsonl",
+      "bytes": 808,
+      "sha256": "b7f3f06ed945d0ab7031cde2614430ae577875860705ec9a9d8188d8ea46dda9"
+    },
+    {
+      "original_path": "work/transaction040/public-scratch-20260909T093244264014Z/lost-tip-ack/expected_tip.jsonl",
+      "bytes": 1167,
+      "sha256": "239bed538f5894984885d8f1048081c9e9f410e8cf1cfe3f8211cfc570158ce4"
+    },
+    {
+      "original_path": "work/transaction040/public-scratch-20260909T093244264014Z/lost-tip-ack/journal.jsonl",
+      "bytes": 1134,
+      "sha256": "9a96cec0c7033c2a976ed8be16ea30c37d417c40eaedce7d875625463efc4e99"
+    },
+    {
+      "original_path": "work/transaction040/public-scratch-20260909T093244264014Z/lost-tip-ack/membership.jsonl",
+      "bytes": 1150,
+      "sha256": "6d765c98d5993c31b008e36c92477fc756fbe0f2d717e2b2305d3266b22de1ec"
+    },
+    {
+      "original_path": "work/transaction040/public-scratch-20260909T093244264014Z/lost-tip-ack/pending.jsonl",
+      "bytes": 2596,
+      "sha256": "3e5b47559d4301c647744c2b2f07cfdd388509849a111752f5af3900636222aa"
+    },
+    {
+      "original_path": "work/transaction040/public-scratch-20260909T093244264014Z/lost-tip-ack/receipt_ack.jsonl",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "original_path": "work/transaction040/public-scratch-20260909T093244264014Z/lost-tip-ack/seen-runs.jsonl",
+      "bytes": 808,
+      "sha256": "12ca43799867e3699b277cd49c56c02acc4908b7e23ac95ac52a8dac054c5fb1"
+    },
+    {
+      "original_path": "work/transaction040/public-scratch-20260909T093244264014Z/queued-failed-writer/expected_tip.jsonl",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "original_path": "work/transaction040/public-scratch-20260909T093244264014Z/queued-failed-writer/journal.jsonl",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "original_path": "work/transaction040/public-scratch-20260909T093244264014Z/queued-failed-writer/membership.jsonl",
+      "bytes": 1150,
+      "sha256": "17569503268dec73fb827d0aab81998dec78f9b7b005a453d9257d68c10017af"
+    },
+    {
+      "original_path": "work/transaction040/public-scratch-20260909T093244264014Z/queued-failed-writer/pending.jsonl",
+      "bytes": 2596,
+      "sha256": "ee3aae8a622fbbd034eada4cd8dca4d2415e39f31efb09a828a82d291af8c9eb"
+    },
+    {
+      "original_path": "work/transaction040/public-scratch-20260909T093244264014Z/queued-failed-writer/receipt_ack.jsonl",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "original_path": "work/transaction040/public-scratch-20260909T093244264014Z/queued-failed-writer/seen-runs.jsonl",
+      "bytes": 808,
+      "sha256": "3b51dab7a56800be020ff823dc8862e7f41bbcd50e4861a279647ec1fb17bba9"
+    }
+  ],
+  "scratch_content_and_identity_checks": [
+    {
+      "name": "positive-local",
+      "file_count": 6,
+      "coordinator_state": "CLOSED_PENDING",
+      "original_live_file_identities_match_bindings": true,
+      "exact_expected_public_records_or_partial_prefix": true,
+      "events": {
+        "exclusive_create": 6,
+        "actual_file_fsync_returned": 17,
+        "DIRECTORY_SYNC_SIMULATED_NOT_EXECUTED": 17,
+        "actual_handles_close_attempted": 1
+      }
+    },
+    {
+      "name": "positive-ci",
+      "file_count": 6,
+      "coordinator_state": "CLOSED_PENDING",
+      "original_live_file_identities_match_bindings": true,
+      "exact_expected_public_records_or_partial_prefix": true,
+      "events": {
+        "exclusive_create": 6,
+        "actual_file_fsync_returned": 17,
+        "DIRECTORY_SYNC_SIMULATED_NOT_EXECUTED": 17,
+        "actual_handles_close_attempted": 1
+      }
+    },
+    {
+      "name": "partial",
+      "file_count": 6,
+      "coordinator_state": "TERMINAL_UNCERTAIN_PENDING",
+      "original_live_file_identities_match_bindings": true,
+      "exact_expected_public_records_or_partial_prefix": true,
+      "events": {
+        "exclusive_create": 6,
+        "actual_file_fsync_returned": 9,
+        "DIRECTORY_SYNC_SIMULATED_NOT_EXECUTED": 9,
+        "actual_handles_close_attempted": 1
+      }
+    },
+    {
+      "name": "file_sync",
+      "file_count": 6,
+      "coordinator_state": "TERMINAL_UNCERTAIN_PENDING",
+      "original_live_file_identities_match_bindings": true,
+      "exact_expected_public_records_or_partial_prefix": true,
+      "events": {
+        "exclusive_create": 6,
+        "actual_file_fsync_returned": 9,
+        "DIRECTORY_SYNC_SIMULATED_NOT_EXECUTED": 9,
+        "actual_handles_close_attempted": 1
+      }
+    },
+    {
+      "name": "directory_sync",
+      "file_count": 6,
+      "coordinator_state": "TERMINAL_UNCERTAIN_PENDING",
+      "original_live_file_identities_match_bindings": true,
+      "exact_expected_public_records_or_partial_prefix": true,
+      "events": {
+        "exclusive_create": 6,
+        "actual_file_fsync_returned": 10,
+        "DIRECTORY_SYNC_SIMULATED_NOT_EXECUTED": 10,
+        "actual_handles_close_attempted": 1
+      }
+    },
+    {
+      "name": "lost-tip-ack",
+      "file_count": 6,
+      "coordinator_state": "TERMINAL_UNCERTAIN_PENDING",
+      "original_live_file_identities_match_bindings": true,
+      "exact_expected_public_records_or_partial_prefix": true,
+      "events": {
+        "exclusive_create": 6,
+        "actual_file_fsync_returned": 12,
+        "DIRECTORY_SYNC_SIMULATED_NOT_EXECUTED": 12,
+        "actual_handles_close_attempted": 1
+      }
+    },
+    {
+      "name": "queued-failed-writer",
+      "file_count": 6,
+      "coordinator_state": "TERMINAL_UNCERTAIN_PENDING",
+      "original_live_file_identities_match_bindings": true,
+      "exact_expected_public_records_or_partial_prefix": true,
+      "events": {
+        "exclusive_create": 6,
+        "actual_file_fsync_returned": 9,
+        "DIRECTORY_SYNC_SIMULATED_NOT_EXECUTED": 9,
+        "actual_handles_close_attempted": 1
+      }
+    }
+  ],
+  "all15_A47_prefixes": [
+    {
+      "path": "delivery/engineering/E00/EXECUTION.md",
+      "A47_prefix_bytes": 209212,
+      "A47_prefix_sha256": "1a7953c4e586beb6d2e9c965f9fa4bb0612645e53fb2d1f91bbb6a4dc33bcf5c"
+    },
+    {
+      "path": "claude-codex-stage-kit-1.0.1/CONTINUITY-REGISTER.md",
+      "A47_prefix_bytes": 237494,
+      "A47_prefix_sha256": "60e72fa61e9a50b9984692283ca1c779ea66405ead6268bfe7f180d597099e96"
+    },
+    {
+      "path": "claude-codex-stage-kit-1.0.1/engineering/E00/SESSION-HANDOFF.md",
+      "A47_prefix_bytes": 214407,
+      "A47_prefix_sha256": "13021f1909e46ce31fce7e1ea6c88402aae0695238ab7917522a5e38abad0db4"
+    },
+    {
+      "path": "delivery/engineering/E00/E0.01/EXECUTION.md",
+      "A47_prefix_bytes": 183857,
+      "A47_prefix_sha256": "f22df7352da7b3e52292bf9ad8834b06fda814057e0bf5534ea8400830cc8578"
+    },
+    {
+      "path": "claude-codex-stage-kit-1.0.1/engineering/E00/E0.01/SESSION-HANDOFF.md",
+      "A47_prefix_bytes": 194986,
+      "A47_prefix_sha256": "5b88db85ac850dd9d1282f9ddb915305de938d2f3602284132441e9d783daecb"
+    },
+    {
+      "path": "delivery/engineering/E00/E0.02/EXECUTION.md",
+      "A47_prefix_bytes": 184999,
+      "A47_prefix_sha256": "2aff01254082f689778a2bac5f1f9e4804b116dffd353e646dde2ea50930ca51"
+    },
+    {
+      "path": "claude-codex-stage-kit-1.0.1/engineering/E00/E0.02/SESSION-HANDOFF.md",
+      "A47_prefix_bytes": 184856,
+      "A47_prefix_sha256": "44183946c17cd06b751193ec1094e267a5d888a8879e874b59f36abfe8373017"
+    },
+    {
+      "path": "delivery/engineering/E00/E0.03/EXECUTION.md",
+      "A47_prefix_bytes": 191473,
+      "A47_prefix_sha256": "afcd7a0741a2fa7e4eb73a6656469d2f5080c849166e6ef56ad40dc68d81df36"
+    },
+    {
+      "path": "claude-codex-stage-kit-1.0.1/engineering/E00/E0.03/SESSION-HANDOFF.md",
+      "A47_prefix_bytes": 187384,
+      "A47_prefix_sha256": "dbed72790df23d65ce610c03be60f74d10500e3baadce5c89a172fd10c78c40f"
+    },
+    {
+      "path": "delivery/engineering/E00/E0.04/EXECUTION.md",
+      "A47_prefix_bytes": 185704,
+      "A47_prefix_sha256": "fdbd3e19081e02f14d8d6f3fe8d82a3bee98d1e08b7675ed409e760fbeca5eed"
+    },
+    {
+      "path": "claude-codex-stage-kit-1.0.1/engineering/E00/E0.04/SESSION-HANDOFF.md",
+      "A47_prefix_bytes": 186902,
+      "A47_prefix_sha256": "5f4620bddb711a9cffdaa2e35517ee39a1606c2a8b396e2ec7746fa68a5841bb"
+    },
+    {
+      "path": "delivery/engineering/E00/E0.05/EXECUTION.md",
+      "A47_prefix_bytes": 179071,
+      "A47_prefix_sha256": "c51067c31fd93a622691764654db9fbbb333eb7b191b5e5395ba2dd925b1eae2"
+    },
+    {
+      "path": "claude-codex-stage-kit-1.0.1/engineering/E00/E0.05/SESSION-HANDOFF.md",
+      "A47_prefix_bytes": 180255,
+      "A47_prefix_sha256": "d6fb6dc8cce62bc63d07c33e2576e367aadc0966acbf41003f1ed4b3652934e1"
+    },
+    {
+      "path": "delivery/engineering/E00/E0.06/EXECUTION.md",
+      "A47_prefix_bytes": 186361,
+      "A47_prefix_sha256": "19d19ef48302aff8226cae6fc366930dfe81b662739b28f57a7cca703343bf27"
+    },
+    {
+      "path": "claude-codex-stage-kit-1.0.1/engineering/E00/E0.06/SESSION-HANDOFF.md",
+      "A47_prefix_bytes": 187457,
+      "A47_prefix_sha256": "e4995eb225ac1ebed4813232483a8bd8fb3cd9fa59ccda4ca4337e7b843769a9"
+    }
+  ],
+  "four_actual_source_body_joins": [
+    {
+      "section": "7",
+      "actual_heading": "Bounded local/CI PostgreSQL fixture contract (CHG-0009)",
+      "bytes": 2866,
+      "body_sha256": "88b9d02b9195859ad1767bac61832efd246fad141083f88e8d8e639474b67090"
+    },
+    {
+      "section": "9.2",
+      "actual_heading": "Root bootstrap, audit and plaintext lifetime",
+      "bytes": 5350,
+      "body_sha256": "f2ba079632475b874b9fb170f081ad0c11729534825feac69e026142eb834384"
+    },
+    {
+      "section": "11",
+      "actual_heading": "Expiry, interruption and cleanup",
+      "bytes": 2444,
+      "body_sha256": "79a3f17b4ede33af930a6995e668fdc1977ec91c3b2b6b21b66d15362257505d"
+    },
+    {
+      "section": "12",
+      "actual_heading": "Qualification phases and required evidence",
+      "bytes": 5126,
+      "body_sha256": "7b369d52aa11e0a8d3b837a09bfdf001ec116633d6c062228b736d8dac5fdf6a"
+    }
+  ],
+  "r39_evidence_preserved": 30,
+  "r39_B_copies_preserved": 228,
+  "supplemental_postfreeze_inputs": [
+    {
+      "original_path": "work/transaction040/verify_frozen040.py",
+      "copied_file": "verify_frozen040.py",
+      "sha256": "85e2980d4c21b8143fda9107cf237462ed75c89336aa7b079aa6b4de750e435b"
+    },
+    {
+      "original_path": "evidence/e0/resumed/transaction040-freeze-verification.json",
+      "copied_file": "transaction040-freeze-verification.json",
+      "sha256": "c97bd9df47307c3fd3d38864e8fb28469c1aca17a2685326285e8e0f8bb0022b"
+    }
+  ],
+  "scope": "Read-only validation of A existing actual Windows public files; no new B scratch or actual Linux I/O. Directory sync remains simulated and locks process-local. No broad protected-original/archive sweep; prior independent r35 proof retained."
+}

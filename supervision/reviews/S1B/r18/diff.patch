@@ -1,0 +1,46 @@
+--- REQ016/tooling/ci/README.md
++++ REQ018/tooling/ci/README.md
+@@ -16,3 +16,5 @@
+ The direct child has a timeout, with available output retained. This is not a qualified descendant-process sandbox or a general arbitrary-command runner. Commands and ten lane identities are fixed in the reviewed implementation. Tests use separate synthetic Python commands and temporary directories to verify failure aggregation, raw logging, preservation and missing-lane behavior; they do not execute database or security qualification.
+ 
+ Governing sources: security/12 §§1–4 (security gates/blocking/provenance); infrastructure/11 §§1/4/6 (pipeline, rollback and acceptance); database/11 §§4/6–8 (migration checks); active E0.06 DEL01/02/04, STEP02/03/06 and AC02/05. Current partial implementation does not close those full requirements. Exact original source hashes are in source-pins.json.
++
++S1B-E006-016-F01 repair: the exact application-root `.phpstan-cache` configured by unchanged `phpstan.neon` is generated output and excluded from input identity. Cold creation and warm regeneration must not fail source preservation. This exclusion does not apply to a same-named nested source directory, and phpstan.neon/source mutations still fail. Earlier cache-drift evidence stays retained. Current tests include the configured-cache boundary; independent actual cold/warm PHPStan fixture checks are distinct from full application or security acceptance.
+--- REQ016/tooling/ci/run_foundation.py
++++ REQ018/tooling/ci/run_foundation.py
+@@ -44,7 +44,8 @@
+ def application_snapshot(app: Path) -> dict[str, str]:
+     result = {}
+     for directory, children, files in os.walk(app):
+-        children[:] = sorted(n for n in children if n not in IGNORED)
++        children[:] = sorted(n for n in children if n not in IGNORED
++                             and not (Path(directory) == app and n == '.phpstan-cache'))
+         for name in sorted(files):
+             if (name.startswith('.env') and name != '.env.example') or name.endswith(('.pyc', '.log')):
+                 continue
+--- REQ016/tooling/ci/test_run_foundation.py
++++ REQ018/tooling/ci/test_run_foundation.py
+@@ -127,6 +127,23 @@
+         with patch('run_foundation.plan', return_value=[]), self.assertRaises(ValueError):
+             run(self.root, self.out)
+ 
++    def test_only_configured_root_phpstan_cache_is_generated(self):
++        (self.app / 'phpstan.neon').write_text('parameters:\n    tmpDir: .phpstan-cache\n', encoding='utf-8')
++        before = application_snapshot(self.app)
++        cache = self.app / '.phpstan-cache'
++        cache.mkdir()
++        result = cache / 'resultCache.php'
++        result.write_text('cold generated cache', encoding='utf-8')
++        self.assertEqual(before, application_snapshot(self.app))
++        result.write_text('warm regenerated cache', encoding='utf-8')
++        self.assertEqual(before, application_snapshot(self.app))
++        nested = self.app / 'app/.phpstan-cache'
++        nested.mkdir(parents=True)
++        (nested / 'source.php').write_text('source, not the configured cache', encoding='utf-8')
++        self.assertIn('app/.phpstan-cache/source.php', application_snapshot(self.app))
++        (self.app / 'phpstan.neon').write_text('changed config', encoding='utf-8')
++        self.assertNotEqual(before['phpstan.neon'], application_snapshot(self.app)['phpstan.neon'])
++
+ 
+ if __name__ == '__main__':
+     unittest.main(verbosity=2)

@@ -1,0 +1,11 @@
+--- REQ042/candidate-fixture/watchdog_controller.py
++++ REQ043/candidate-fixture/watchdog_controller.py
+@@ -98,7 +98,7 @@
+     if (clock['status']=='REPORTED')!=(clock['epoch_id'] is not None and clock['monotonic_ns'] is not None):raise ValueError()
+     if clock['status']!='REPORTED' and (clock['epoch_id'] is not None or clock['monotonic_ns'] is not None):raise ValueError()
+     h=_obj(p['health'],HEALTH);health={k:_enum(h[k],('OK_REPORTED','FAILED','MISSING')) for k in HEALTH}
+-    phase=_enum(p['phase'],('PRECHECK','AUDIT_READY','ROOT_READY','CERTIFICATE_ISSUE','INITDB','TLS_START','PROVISION','TEST','TEARDOWN','CLEANUP_PENDING'))
++    phase=_enum(p['phase'],('PRECHECK','AUDIT_READY','ROOT_READY','CERTIFICATE_ISSUE','INITDB','TLS_START','TLS_VERIFIED','PROVISION','TEST','TEARDOWN','CLEANUP_PENDING'))
+     q=_obj(p['admin_lease'],('status','expires_monotonic_ns'))
+     lease={'status':_enum(q['status'],('VALID_REPORTED','UNAVAILABLE')),
+         'expires_monotonic_ns':None if q['expires_monotonic_ns'] is None else _int(q['expires_monotonic_ns'])}

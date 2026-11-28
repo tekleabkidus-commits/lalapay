@@ -1,0 +1,153 @@
+{
+  "commands": [
+    {
+      "path": "work/tenant-write-repair/runs/20260909T211148-reviewer-reproduction-c0c569",
+      "exit_code": 1,
+      "log_sha256": "9fdb15735bd93360e352ef25c201e83834169fd5f1b102901c8e830bc6e4b3fb",
+      "input_count": 812,
+      "matches_final": false,
+      "argv": [
+        "C:/Users/Kidus/AppData/Local/Microsoft/WinGet/Packages/PHP.PHP.8.3_Microsoft.Winget.Source_8wekyb3d8bbwe/php.EXE",
+        "vendor/phpunit/phpunit/phpunit",
+        "../work/tenant-write-repair/probes/TenantWriteIndependentTest.php",
+        "--fail-on-warning",
+        "--do-not-cache-result"
+      ]
+    },
+    {
+      "path": "work/tenant-write-repair/runs/20260909T211507-reviewer-repaired-6e65a0",
+      "exit_code": 0,
+      "log_sha256": "8130b46105efb0c1ef596910632d2bee4ca18cb79eb6e93f36f1d1a1f403df5e",
+      "input_count": 814,
+      "matches_final": false,
+      "argv": [
+        "C:/Users/Kidus/AppData/Local/Microsoft/WinGet/Packages/PHP.PHP.8.3_Microsoft.Winget.Source_8wekyb3d8bbwe/php.EXE",
+        "vendor/phpunit/phpunit/phpunit",
+        "../work/tenant-write-repair/probes/TenantWriteIndependentTest.php",
+        "--fail-on-warning",
+        "--do-not-cache-result"
+      ]
+    },
+    {
+      "path": "work/tenant-write-repair/runs/20260909T211508-static-initial-3da4a1",
+      "exit_code": 1,
+      "log_sha256": "a559c6c26550edaf6ebc1de31863398ca35f8dfb71ba6d4c800582ee3abdd0d7",
+      "input_count": 814,
+      "matches_final": false,
+      "argv": [
+        "C:/Users/Kidus/AppData/Local/Microsoft/WinGet/Packages/PHP.PHP.8.3_Microsoft.Winget.Source_8wekyb3d8bbwe/php.EXE",
+        "vendor/phpstan/phpstan/phpstan",
+        "analyse",
+        "--memory-limit=1G",
+        "--no-progress"
+      ]
+    },
+    {
+      "path": "work/tenant-write-repair/runs/20260909T211810-mutation-regression-0cf68c",
+      "exit_code": 1,
+      "log_sha256": "a89dcb7312ff69aeaef617501e180f4fd18574cdc43bfce4b0cc2646cefa2356",
+      "input_count": 815,
+      "matches_final": false,
+      "argv": [
+        "C:/Users/Kidus/AppData/Local/Microsoft/WinGet/Packages/PHP.PHP.8.3_Microsoft.Winget.Source_8wekyb3d8bbwe/php.EXE",
+        "vendor/phpunit/phpunit/phpunit",
+        "--filter",
+        "TenantMutationBoundaryTest",
+        "--display-all-issues",
+        "--fail-on-warning",
+        "--fail-on-phpunit-notice",
+        "--fail-on-phpunit-deprecation",
+        "--do-not-cache-result"
+      ]
+    },
+    {
+      "path": "work/tenant-write-repair/runs/20260909T211811-static-repaired-448ee7",
+      "exit_code": 0,
+      "log_sha256": "3bf9fc82019e9e29f24b7ffc5d0200c74fd3f412c5f34202244fcbd2b2b62407",
+      "input_count": 815,
+      "matches_final": false,
+      "argv": [
+        "C:/Users/Kidus/AppData/Local/Microsoft/WinGet/Packages/PHP.PHP.8.3_Microsoft.Winget.Source_8wekyb3d8bbwe/php.EXE",
+        "vendor/phpstan/phpstan/phpstan",
+        "analyse",
+        "--memory-limit=1G",
+        "--no-progress"
+      ]
+    },
+    {
+      "path": "work/tenant-write-repair/runs/20260909T211842-mutation-regression-repaired-afa1db",
+      "exit_code": 0,
+      "log_sha256": "36caa0258a5022771040e459db6bd467e61cd39938cd6117e662d1cea4cde751",
+      "input_count": 815,
+      "matches_final": false,
+      "argv": [
+        "C:/Users/Kidus/AppData/Local/Microsoft/WinGet/Packages/PHP.PHP.8.3_Microsoft.Winget.Source_8wekyb3d8bbwe/php.EXE",
+        "vendor/phpunit/phpunit/phpunit",
+        "--filter",
+        "TenantMutationBoundaryTest",
+        "--display-all-issues",
+        "--fail-on-warning",
+        "--fail-on-phpunit-notice",
+        "--fail-on-phpunit-deprecation",
+        "--do-not-cache-result"
+      ]
+    },
+    {
+      "path": "work/tenant-write-repair/runs/20260909T212011-final-application-and-reviewer-probes-ac5d5e",
+      "exit_code": 0,
+      "log_sha256": "293fa01ad2fadfe1ad1889008030130ffb92844227962515293d4ca5092fa53e",
+      "input_count": 815,
+      "matches_final": true,
+      "argv": [
+        "C:/Users/Kidus/AppData/Local/Microsoft/WinGet/Packages/PHP.PHP.8.3_Microsoft.Winget.Source_8wekyb3d8bbwe/php.EXE",
+        "vendor/phpunit/phpunit/phpunit",
+        "tests",
+        "../work/application-errors-repair/reviewer-probe/probes/BoundaryIndependentTest.php",
+        "../work/tenant-write-repair/probes/TenantWriteIndependentTest.php",
+        "--display-all-issues",
+        "--fail-on-warning",
+        "--fail-on-phpunit-notice",
+        "--fail-on-phpunit-deprecation",
+        "--do-not-cache-result"
+      ]
+    },
+    {
+      "path": "work/tenant-write-repair/runs/20260909T212011-final-architecture-a8f712",
+      "exit_code": 0,
+      "log_sha256": "269c4b9b5ef7725093a285f73d7cf519bfcbec300264fbd2adc873acb4a725d0",
+      "input_count": 815,
+      "matches_final": true,
+      "argv": [
+        "C:/Users/Kidus/AppData/Local/Microsoft/WinGet/Packages/PHP.PHP.8.3_Microsoft.Winget.Source_8wekyb3d8bbwe/php.EXE",
+        "tools/architecture/check.php"
+      ]
+    },
+    {
+      "path": "work/tenant-write-repair/runs/20260909T212011-final-static-eab826",
+      "exit_code": 0,
+      "log_sha256": "3bf9fc82019e9e29f24b7ffc5d0200c74fd3f412c5f34202244fcbd2b2b62407",
+      "input_count": 815,
+      "matches_final": true,
+      "argv": [
+        "C:/Users/Kidus/AppData/Local/Microsoft/WinGet/Packages/PHP.PHP.8.3_Microsoft.Winget.Source_8wekyb3d8bbwe/php.EXE",
+        "vendor/phpstan/phpstan/phpstan",
+        "analyse",
+        "--memory-limit=1G",
+        "--no-progress"
+      ]
+    },
+    {
+      "path": "work/tenant-write-repair/runs/20260909T212013-final-standards-e95cf4",
+      "exit_code": 0,
+      "log_sha256": "266712613f3623c1e407e659cab42604afc69dbb7e7f4cd40fa8270af6a337f8",
+      "input_count": 815,
+      "matches_final": true,
+      "argv": [
+        "C:/Users/Kidus/AppData/Local/Microsoft/WinGet/Packages/PHP.PHP.8.3_Microsoft.Winget.Source_8wekyb3d8bbwe/php.EXE",
+        "tools/standards/check.php",
+        "."
+      ]
+    }
+  ],
+  "failed_commands_retained": 3
+}

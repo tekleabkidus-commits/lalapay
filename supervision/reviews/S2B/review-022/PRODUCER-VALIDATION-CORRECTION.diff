@@ -1,0 +1,45 @@
+--- 070908/build-reconciliation.py
++++ 071001/build-reconciliation.py
+@@ -28,7 +28,7 @@
+ owners={'cross':'frontend01/03/10, security03/13, staff route/permission and domain scenario owners','statement':'domains20, api02/05, security03, report publication/Files and historical-window owners','limit':'domains24, api05, settings-history/cap and resolution owners','debt':'domains30/06, api05, security03/13, loss-policy authority and Files/dual-control owners','transfer':'domains31/23, api05, security03/13, hierarchy/float-policy/dual-control owners'}
+ ledger=[];allSources={}
+ for uid,items in facts.items():
+- src=source(uid);assert uid in queue and src['docId']=='frontend/03';groups=config['unitGroups'][str(int(uid[-4:]))]
++ src=source(uid);assert uid in {r['unitId'] for r in previous} and src['docId']=='frontend/03';groups=config['unitGroups'][str(int(uid[-4:]))]
+  context=list(dict.fromkeys(selected(config['common'])+[k for g in groups for k in selected(config['groups'][g])]))
+  ctx=[source(k) for k in context if k!=uid];allSources.update({s['unitId']:s for s in [src]+ctx})
+  for index,fact in enumerate(items,1):
+@@ -44,6 +44,9 @@
+ save('SOURCE-READS.json',{'records':list(allSources.values()),'purpose':'Exact source/context for bounded proposed interpretations; no whole-unit acceptance'})
+ save('CURRENT-REPRESENTATION.json',{'historical004':{'facts':192,'namedFactUnits':37,'unitsWithoutNamedFacts':171},'historical016':{'facts':97,'newUnits':20,'combinedNamedFactUnits':57,'unitsWithoutNamedFacts':151},'historical019':{'facts':150,'newUnits':24,'combinedNamedFactUnits':81,'unitsWithoutNamedFacts':127},'new022':{'facts':103,'units':12,'review':'PENDING_B'},'combined':{'facts':542,'units':208,'namedFactUnits':93,'unitsWithoutNamedFacts':115,'wholeUnitsAcceptedByThisRecord':0},'meaning':'Representation only, not complete coverage, implemented behavior or stage acceptance; all historical ledgers/statuses preserved.','units':combined})
+ save('NAVIGATION-DISCREPANCY.json',{'originalUnionCount':967,'readingOnlyCount':195,'readingOnlyIds':sorted(reading-candidate),'sourceQueueSha256':sha(qp),'priorDiscrepancies':[{'path':p.relative_to(ROOT).as_posix(),'sha256':sha(p)} for p in priorInputs if p.name=='NAVIGATION-DISCREPANCY.json'],'mutation':'NONE'})
++selection=[{'unitId':uid,'inOriginal967Queue':uid in queue,'inOriginal208SurfaceInventory':True,'sectionId':units[uid]['section_id'],'primaryStage':units[uid]['primary_stage'],'candidateWorkPackages':units[uid]['candidate_work_packages'],'scope':'U0.01 source inventory including all addenda only; later-stage implementation/acceptance not scheduled by this record'} for uid in facts]
++assert sum(not r['inOriginal967Queue'] for r in selection)==10
++save('SUPPLEMENTAL-SURFACE-SELECTION.json',{'selectedUnits':12,'outsideOriginal967':10,'insideOriginal967':2,'units':selection,'authority':'supervision/PARALLEL-WORKSTREAMS.md authorizes complete screen/dialog/role/journey inventory including every source addendum; original208 surface units already include all12.','qualification':'208surface inventory and967reading/candidate union are distinct sets. Original967/195 discrepancy is unchanged; ten named supplemental units are not a claim of the complete set omitted from that queue. No live register/candidate allocation or later-stage acceptance changes.'})
+ inputs=[up,dp,qp,rp,*priorInputs,OUT/'curated-facts.py',OUT/'CONTEXT-RANGES.json',OUT/'REVIEW-LEDGER.md',Path(__file__).resolve()]+sorted({ROOT/s['path'] for s in allSources.values()})
+ save('VALIDATION.json',{'status':'PASS_SOURCE_IDENTITY_AND_FACT_ANCHORS_ONLY','facts':103,'newUnits':12,'priorFactsPreserved':439,'sourceContextUnits':len(allSources),'originalQueuePreserved':967,'readingOnlyDiscrepancyPreserved':195,'inputs':[{'path':p.relative_to(ROOT).as_posix(),'sha256':sha(p)} for p in inputs],'limitations':['No software execution or independent semantic acceptance','No prior source/register/queue/fact status changed','No endpoint binding or whole-unit/stage acceptance']})
+ print(json.dumps({'facts':103,'newUnits':12,'combinedFacts':542,'combinedNamedUnits':93,'unitsWithoutNamedFacts':115,'contextUnits':len(allSources),'status':'PASS_SOURCE_IDENTITY_AND_FACT_ANCHORS_ONLY'}))
+
+--- 070908/REVIEW-LEDGER.md
++++ 071001/REVIEW-LEDGER.md
+@@ -1,6 +1,8 @@
+ # Interpretation qualifications
+ 
+ The103 named facts cover12 new frontend03 units only. Each fact stays implementation OPEN. Named representation becomes542 facts across93 of208 surface units,115 without named facts; these are representation counts, not complete implementation backlog or accepted units. Preserve004/016/019 histories and the original967 union/195 exact reading-only IDs plus124 separate inventory gaps.
++
++The first validation070908Z failed on A's assumption that every selected surface unit belongs to the967 reading/candidate union. All12 already belong to the208 surface inventory; ten addendum units are outside the967 union and allocated to later U14/U13/U8 packages. The corrected validation uses the actual208 membership and records exact allocation and967 membership separately in SUPPLEMENTAL-SURFACE-SELECTION. U0.01's authorized inventory includes every addendum, while later-stage implementation stays with its owner. No queue, reading list, allocation or previous discrepancy is rewritten. This identifies ten selected supplemental units, not every omitted unit. Exact failed inputs/raw streams are archived; no source fact was relaxed to make the validation pass.
+ 
+ Statements use persisted historical windows and immutable revisions. Demand requested amounts use creation basis; api02 statement requested totals instead cover the same finality-selected rows as its other totals. The five-withdrawal figures are supplied source expectations, not live or client-calculated money. Unavailable preview totals are null, unlike a valid zero-activity FINAL artifact. Corrections retain the old revision and cannot move money. Frontend03's api02/api03 owner references do not themselves supply the staff command: api05 section9.1 and security03 section14.1 explicitly require reports.statements.correct, MFA, evidence and independent dual approval for manual correction. The checker authorizes recapture of corrected authoritative records, not arbitrary rows.
+ 
+
+--- 070908/run-validation.py
++++ 071001/run-validation.py
+@@ -17,7 +17,7 @@
+ script=OUT/'build-reconciliation.py';before=sha(script);start=datetime.datetime.now(datetime.timezone.utc).isoformat();r=subprocess.run([sys.executable,'-X','utf8',str(script)],capture_output=True)
+ (dest/'stdout.log').write_bytes(r.stdout);(dest/'stderr.log').write_bytes(r.stderr)
+ outputs=[]
+-for n in ['FACT-LEDGER.json','SOURCE-READS.json','CURRENT-REPRESENTATION.json','NAVIGATION-DISCREPANCY.json','VALIDATION.json']:
++for n in ['FACT-LEDGER.json','SOURCE-READS.json','CURRENT-REPRESENTATION.json','NAVIGATION-DISCREPANCY.json','SUPPLEMENTAL-SURFACE-SELECTION.json','VALIDATION.json']:
+  p=OUT/n
+  if p.exists():
+   target=dest/'outputs'/n;target.parent.mkdir(exist_ok=True);shutil.copyfile(p,target);outputs.append({'path':n,'sha256':sha(target)})

@@ -1,0 +1,41 @@
+{
+  "status": "PASS",
+  "scope": "Saved integrated outputs interpreted by final parsers; original fetch/runtime timestamp remains authoritative. No full rerun.",
+  "checks": [
+    {
+      "lane": "dependency_audit",
+      "final_parser_status": "COMMAND_PASSED"
+    },
+    {
+      "lane": "secret_scan",
+      "final_parser_status": "BLOCKED"
+    },
+    {
+      "command": "composer-audit",
+      "saved_actual_output_final_interpretation": {
+        "status": "COMMAND_PASSED",
+        "findings": [],
+        "abandoned_count": 0,
+        "ignored_advisory_groups": 0,
+        "policy": "All findings block here; no signed low-severity exception supplied; ignored findings are never clean."
+      }
+    },
+    {
+      "command": "npm-audit",
+      "saved_actual_output_final_interpretation": {
+        "status": "COMMAND_PASSED",
+        "counts": {
+          "info": 0,
+          "low": 0,
+          "moderate": 0,
+          "high": 0,
+          "critical": 0,
+          "total": 0
+        },
+        "dependency_count": 94,
+        "findings": [],
+        "policy": "No audit fix or exception; all findings block pending owner disposition."
+      }
+    }
+  ]
+}

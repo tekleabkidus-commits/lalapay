@@ -1,0 +1,164 @@
+{
+  "scope_id": "E13",
+  "source_release": "2.1.0",
+  "playbook_version": "1.0.1",
+  "required_context": [
+    "../../SESSION-CONTRACT.md",
+    "../../REVIEW-AND-FIX-WORKFLOW.md",
+    "../../LIVE-RECORDS-GUIDE.md",
+    "../../CONTINUITY-REGISTER.md",
+    "../../FINDINGS-REGISTER.md",
+    "../../SUGGESTIONS-AND-DECISIONS.md",
+    "SESSION-HANDOFF.md",
+    "../../playbook/engineering/E13/README.md",
+    "../../playbook/engineering/E13/PROMPT.md",
+    "../../playbook/governance/SCOPE-AND-AUTHORITY.md",
+    "../../playbook/governance/SOURCE-GAPS-AND-DECISIONS.md",
+    "../../playbook/governance/DELIVERY-CONTRACT.md",
+    "../../playbook/governance/FINANCIAL-CONTRACT.md",
+    "../../playbook/governance/UI-CONTRACT.md",
+    "../../playbook/governance/CONTRACT-REGISTER.md",
+    "../../playbook/governance/EVIDENCE-AND-TESTING.md",
+    "../E08/SESSION-HANDOFF.md",
+    "../E12/SESSION-HANDOFF.md"
+  ],
+  "sources": [
+    {
+      "doc_id": "00-README",
+      "path": "../../playbook/reference/baseline-2.1.0/docs-engineering/00-README-DOCUMENTATION-INDEX.md",
+      "sha256": "bf5702bedc80050efea8d5389b91cc3f76fa4bda9b0650ec0b5d974281d6d364"
+    },
+    {
+      "doc_id": "spec/ERRATA-V4.4",
+      "path": "../../playbook/reference/baseline-2.1.0/docs-engineering/spec/ERRATA-V4.4.md",
+      "sha256": "91c22d6165415c17a5fae8c2a7af5b5536b0fb8fa19c7093e6b71a9186dbd078"
+    },
+    {
+      "doc_id": "spec/agent_payment_platform_authoritative_v4_4_Final",
+      "path": "../../playbook/reference/baseline-2.1.0/docs-engineering/spec/agent_payment_platform_authoritative_v4_4_Final.md",
+      "sha256": "8e0fb04cf37f82dd162fec7af227d3d42d266353ed4eca4024839c40e36f9a54"
+    },
+    {
+      "doc_id": "domains/15",
+      "path": "../../playbook/reference/baseline-2.1.0/docs-engineering/domains/15-FRAUD-RISK.md",
+      "sha256": "8225893d531d229f20deee15c6f40c60499510b912b858c6f774875884dd7e2f"
+    },
+    {
+      "doc_id": "domains/30",
+      "path": "../../playbook/reference/baseline-2.1.0/docs-engineering/domains/30-AGENT-DEBT-WRITE-OFF.md",
+      "sha256": "9eed765cc5c21bb1e0770cf4bec8b4b734d04d5bbb65d9b00a7b03218651dbf9"
+    },
+    {
+      "doc_id": "domains/06",
+      "path": "../../playbook/reference/baseline-2.1.0/docs-engineering/domains/06-PENDING-REVERSALS.md",
+      "sha256": "95b4d92331ecb0a07f552d9089ae689c946f5574715fb5d71757242d6294cd97"
+    },
+    {
+      "doc_id": "security/05",
+      "path": "../../playbook/reference/baseline-2.1.0/docs-engineering/security/05-FINANCIAL-SECURITY.md",
+      "sha256": "e32a17105ebfca248a8ccec80e40111126e7a4dcffdb1332900dbf9672e6d9e9"
+    },
+    {
+      "doc_id": "security/13",
+      "path": "../../playbook/reference/baseline-2.1.0/docs-engineering/security/13-DEFAULT-ROLE-TEMPLATES.md",
+      "sha256": "675743724578d8753b150a38a0a3cc4e61c01b74b21a985d0667f631e9454cc3"
+    },
+    {
+      "doc_id": "database/09",
+      "path": "../../playbook/reference/baseline-2.1.0/docs-engineering/database/09-AUDIT-FRAUD-REPORTING-SCHEMA.md",
+      "sha256": "fc52b045f5a4f076461c78e1674d58d1393e4cbbd188bef6dc60b81c0932037f"
+    },
+    {
+      "doc_id": "operations/10",
+      "path": "../../playbook/reference/baseline-2.1.0/docs-engineering/operations/10-PENDING-REVERSAL-RUNBOOK.md",
+      "sha256": "bdb620f7511db8c7d17bb7a69789f72f6a256c1f20f1f4a31402a070e44b3d79"
+    },
+    {
+      "doc_id": "api/05",
+      "path": "../../playbook/reference/baseline-2.1.0/docs-engineering/api/05-BACKOFFICE-API.md",
+      "sha256": "d98c8b1a5abd838e28de1637f0c2164e4ab54d618104fca069489d729a511196"
+    },
+    {
+      "doc_id": "database/05",
+      "path": "../../playbook/reference/baseline-2.1.0/docs-engineering/database/05-WITHDRAWAL-SCHEMA.md",
+      "sha256": "85da89bcc248906661bef637262ff03f3878b1822f372694f583bb1f9ddf175d"
+    },
+    {
+      "doc_id": "implementation/01",
+      "path": "../../playbook/reference/baseline-2.1.0/docs-engineering/implementation/01-IMPLEMENTATION-ROADMAP.md",
+      "sha256": "cce927a3886121f00d99c6c9629119ca9d3cb86f2e6abbbd4237009cbcaef6d3"
+    },
+    {
+      "doc_id": "database/02",
+      "path": "../../playbook/reference/baseline-2.1.0/docs-engineering/database/02-FULL-DATABASE-SCHEMA.md",
+      "sha256": "b97fedfad41385770098b8e80602b547bd4644b3872c133503ff1a1a07a6f35d"
+    },
+    {
+      "doc_id": "domains/08",
+      "path": "../../playbook/reference/baseline-2.1.0/docs-engineering/domains/08-CUSTOMIZED-DEPOSITS.md",
+      "sha256": "807bc566b18632d52bef9eb1b38c0376ad61f58d54f6667124e1caf51dc3dffe"
+    },
+    {
+      "doc_id": "domains/09",
+      "path": "../../playbook/reference/baseline-2.1.0/docs-engineering/domains/09-MANUAL-DEPOSITS.md",
+      "sha256": "ed2e424be39d886ce455f311e0e6b597fad38af9fd84ccf5d1551bd15e255c19"
+    },
+    {
+      "doc_id": "domains/14",
+      "path": "../../playbook/reference/baseline-2.1.0/docs-engineering/domains/14-RANKING.md",
+      "sha256": "d3b43581a999d92c7ffc4eef7d8763fbf35d59fe68c673d920ed46f697662ee6"
+    },
+    {
+      "doc_id": "backend/06",
+      "path": "../../playbook/reference/baseline-2.1.0/docs-engineering/backend/06-SCHEDULERS-AND-BACKGROUND-PROCESSES.md",
+      "sha256": "78e2ef9098da174080eae36d47a91a517c7f71f3b817f7882b155a8f0e5ba338"
+    },
+    {
+      "doc_id": "domains/02",
+      "path": "../../playbook/reference/baseline-2.1.0/docs-engineering/domains/02-AGENTS.md",
+      "sha256": "06ca7c76abeb69ee840f87dd0c6e64b4e082067e925f856baa3e9a785cab62f1"
+    },
+    {
+      "doc_id": "domains/21",
+      "path": "../../playbook/reference/baseline-2.1.0/docs-engineering/domains/21-AUDIT.md",
+      "sha256": "d49556eb04e0ca98407f89dae98683eae3335928f1900c3e19bc662830371ddc"
+    },
+    {
+      "doc_id": "database/03",
+      "path": "../../playbook/reference/baseline-2.1.0/docs-engineering/database/03-FINANCIAL-LEDGER-SCHEMA.md",
+      "sha256": "d02f5ee1ff1ed4f9cfecc435a4a5814ed61c4246d8660479d53d9f1138c40ea3"
+    },
+    {
+      "doc_id": "backend/04",
+      "path": "../../playbook/reference/baseline-2.1.0/docs-engineering/backend/04-FINANCIAL-TRANSACTION-PATTERNS.md",
+      "sha256": "4bae4a8805bbeec312345726326aff4b311871eee84b729003ed5c04b79becdb"
+    },
+    {
+      "doc_id": "qa/05",
+      "path": "../../playbook/reference/baseline-2.1.0/docs-engineering/qa/05-FINANCIAL-INVARIANT-TESTS.md",
+      "sha256": "ecea251f5eeec45a3ded7c266f4c26db2918c733336ee138a0342af2cd62b325"
+    },
+    {
+      "doc_id": "qa/06",
+      "path": "../../playbook/reference/baseline-2.1.0/docs-engineering/qa/06-CONCURRENCY-RACE-TESTS.md",
+      "sha256": "af1586b30fea6ddf1de203d56c6ae4e78acc20df63836f4909d9556f4ba760e6"
+    },
+    {
+      "doc_id": "domains/20",
+      "path": "../../playbook/reference/baseline-2.1.0/docs-engineering/domains/20-REPORTING.md",
+      "sha256": "33f1edf368e45d4eb8efe7458b2cd53f781674816026315f2cc7adedd9b25c2c"
+    },
+    {
+      "doc_id": "domains/26",
+      "path": "../../playbook/reference/baseline-2.1.0/docs-engineering/domains/26-TENANT-FLOAT-CONTROL-TOTALS-AND-CLOSING.md",
+      "sha256": "af8292c2982d849560d096a7d5b43cd03327d7c846ed193ec1b1bcb3e93620e9"
+    },
+    {
+      "doc_id": "domains/17",
+      "path": "../../playbook/reference/baseline-2.1.0/docs-engineering/domains/17-REALTIME-NOTIFICATIONS.md",
+      "sha256": "187586f5814bfcae74a9328ecfaea733248618021d446236c55ffa2d3137139c"
+    }
+  ],
+  "runtime_evidence_supplied": false,
+  "demo_inputs_used": false
+}

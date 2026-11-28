@@ -1,0 +1,193 @@
+--- REQ034/frontend/apps/agent-portal/src/App.tsx
++++ REQ035/frontend/apps/agent-portal/src/App.tsx
+@@ -1,3 +1,6 @@
++import {ProofExample} from './ProofExample';
++import {proofCopy} from './proof-copy';
++import type {ProofFixture} from './proof-fixtures';
+ import {RevealExample} from './RevealExample';
+ import {revealCopy} from './reveal-copy';
+ import type {RevealFixture,RequestLocalReveal} from './reveal-fixtures';
+@@ -22,7 +25,7 @@
+ import {CollectionExample} from './CollectionExample';
+ 
+ 
+-export function App({copyPack={},interactionCopyPack={},problemCopy={},stateCopy={},foundationCopyPack,collectionCopyPack,depositCopyPack,depositFixture,withdrawalCopyPack,withdrawalFixture,revealFixture,revealCopyPack,requestLocalReveal}:{copyPack?:Partial<Record<keyof typeof appCopy,string>>;interactionCopyPack?:Partial<Record<keyof typeof interactionCopy,string>>;problemCopy?:ProblemCopyPack;stateCopy?:StateCopyPack;foundationCopyPack?:Partial<Record<keyof typeof foundationCopy,string>>;collectionCopyPack?:Partial<Record<keyof typeof collectionCopy,string>>;depositCopyPack?:Partial<Record<keyof typeof depositCopy,string>>;depositFixture?:DepositReviewFixture;withdrawalCopyPack?:Partial<Record<keyof typeof withdrawalCopy,string>>;withdrawalFixture?:WithdrawalReviewFixture;revealFixture?:RevealFixture;revealCopyPack?:Partial<Record<keyof typeof revealCopy,string>>;requestLocalReveal?:RequestLocalReveal}){const t=createTranslator(appCopy,copyPack);
++export function App({copyPack={},interactionCopyPack={},problemCopy={},stateCopy={},foundationCopyPack,collectionCopyPack,depositCopyPack,depositFixture,withdrawalCopyPack,withdrawalFixture,revealFixture,revealCopyPack,requestLocalReveal,proofFixture,proofCopyPack}:{copyPack?:Partial<Record<keyof typeof appCopy,string>>;interactionCopyPack?:Partial<Record<keyof typeof interactionCopy,string>>;problemCopy?:ProblemCopyPack;stateCopy?:StateCopyPack;foundationCopyPack?:Partial<Record<keyof typeof foundationCopy,string>>;collectionCopyPack?:Partial<Record<keyof typeof collectionCopy,string>>;depositCopyPack?:Partial<Record<keyof typeof depositCopy,string>>;depositFixture?:DepositReviewFixture;withdrawalCopyPack?:Partial<Record<keyof typeof withdrawalCopy,string>>;withdrawalFixture?:WithdrawalReviewFixture;revealFixture?:RevealFixture;revealCopyPack?:Partial<Record<keyof typeof revealCopy,string>>;requestLocalReveal?:RequestLocalReveal;proofFixture?:ProofFixture;proofCopyPack?:Partial<Record<keyof typeof proofCopy,string>>}){const t=createTranslator(appCopy,copyPack);
+  const [dialog,setDialog]=useState(false),[drawer,setDrawer]=useState(false),[notice,setNotice]=useState<'updated'|'confirmationInteractionReviewedNoPaymentWasSubmitted'|null>(null),[state,setState]=useState('ready'),[amount,setAmount]=useState('1000.00'),[error,setError]=useState(false),[revision,setRevision]=useState('1');
+  const stateLabels={ready:t('stateReady'),loading:t('stateLoading'),empty:t('stateEmpty'),stale:t('stateStale'),notfound:t('stateNotfound'),denied:t('stateDenied')};
+  const recordRows=[{key:'fixture-1',cells:[<strong>DP-FIXTURE-01</strong>,formatMoney('1000.00','ETB'),<StatusBadge label={t('paymentSubmitted')} tone="warning"/>,<Button onClick={()=>setDialog(true)}>{t('reviewExactAmount')}</Button>]}];
+@@ -40,5 +43,5 @@
+     <Button disabled>{t('financialActionUnavailable')}</Button></div></section>
+   <DangerousDialog reviewedContextId={JSON.stringify(['fixture-deposit-01-preview-1',t('confirmOnlyAfterVerifyingThatThisExact'),t('playerMethod',{player:'•••• 4321',method:t('bankTransfer')}),t('iVerifiedThisExactAmountArrivedIn')])} open={dialog} title={t('confirmTheExactAmount')} consequence={t('confirmOnlyAfterVerifyingThatThisExact')} context={<><p><strong>{formatMoney('1000.00','ETB')}</strong></p><p>{t('playerMethod',{player:'•••• 4321',method:t('bankTransfer')})}</p></>} affirmation={t('iVerifiedThisExactAmountArrivedIn')} auditNotice={t('aLiveConfirmationMustBeAuthorizedAnd')} cancelLabel={t('cancel')} confirmLabel={t('reviewConfirmation')} onClose={()=>setDialog(false)} onConfirm={()=>{setDialog(false);setNotice('confirmationInteractionReviewedNoPaymentWasSubmitted');}}/>
+   <Drawer open={drawer} title={t('notifications')} description={t('contractOnlyNotificationCenterNoRealtimeConnection')} onClose={()=>setDrawer(false)}><Notice title={t('noNewNotifications')}>{t('newAssignmentsAndUpdatesAppearHere')}</Notice></Drawer>
+- <RevealExample fixture={revealFixture} copyPack={revealCopyPack} requestLocalReveal={requestLocalReveal}/><InteractionGallery copyPack={interactionCopyPack} problemCopy={problemCopy} stateCopy={stateCopy}/><FoundationInputs copyPack={foundationCopyPack}/><CollectionExample copyPack={collectionCopyPack}/><DepositExamples copyPack={depositCopyPack} fixture={depositFixture} problemCopy={problemCopy}/><WithdrawalExamples copyPack={withdrawalCopyPack} fixture={withdrawalFixture} problemCopy={problemCopy}/></AppFrame>;
++ <ProofExample fixture={proofFixture} copyPack={proofCopyPack}/><RevealExample fixture={revealFixture} copyPack={revealCopyPack} requestLocalReveal={requestLocalReveal}/><InteractionGallery copyPack={interactionCopyPack} problemCopy={problemCopy} stateCopy={stateCopy}/><FoundationInputs copyPack={foundationCopyPack}/><CollectionExample copyPack={collectionCopyPack}/><DepositExamples copyPack={depositCopyPack} fixture={depositFixture} problemCopy={problemCopy}/><WithdrawalExamples copyPack={withdrawalCopyPack} fixture={withdrawalFixture} problemCopy={problemCopy}/></AppFrame>;
+ }
+
+--- REQ034/frontend/apps/agent-portal/src/proof-copy.ts
++++ REQ035/frontend/apps/agent-portal/src/proof-copy.ts
+@@ -0,0 +1,16 @@
++export const proofCopy={
++ heading:'Funding attachment readiness',intro:'Local attachment examples only. No file is uploaded and no funding request is submitted.',scenario:'Review a local attachment condition',
++ requiredMissing:'Required proof missing',optionalNone:'Optional proof not attached',uploading:'Upload in progress',scanPending:'Upload complete, scan pending',clean:'Scan passed',quarantined:'Quarantined proof',missingDigest:'Incomplete upload result',used:'Proof already used',blocked:'Proof reuse blocked',reuseAllowed:'Reuse permitted by supplied result',unknownPolicy:'Proof policy unavailable',stale:'Stale attachment information',offline:'Connection unavailable',removed:'Attachment access removed',
++ required:'Proof is required by the supplied policy.',optional:'Proof is optional under the supplied policy.',policyUnavailable:'Proof policy unavailable',policyUnavailableBody:'Refresh the current request policy before continuing.',
++ missingTitle:'Attach the required proof',missingBody:'A required attachment must finish uploading before the request can continue.',noneTitle:'No proof attached',noneBody:'The supplied policy permits a request without proof. There is no upload or scan to wait for.',
++ uploadingTitle:'Wait for upload completion',uploadingBody:'An attached proof must finish uploading before it can be included in a funding request.',pendingTitle:'Upload complete; scan still pending',pendingBody:'This attachment has completed upload. A pending scan does not block funding submission; finance review and file viewing must wait for the scan.',
++ cleanTitle:'Scan passed',cleanBody:'The attachment scan is complete. File viewing and finance actions still require their own current authorization.',
++ quarantineTitle:'This proof cannot be used',quarantineBody:'The supplied file result is quarantined. A linked request is rejected by the server; this example does not change a request status.',
++ incompleteTitle:'Upload result unavailable',incompleteBody:'Refresh the authoritative file status before continuing. A scan label alone does not establish a completed attachment.',
++ usedTitle:'This proof was already used',usedBody:'Use a different eligible proof or follow the supplied support guidance. Scan success does not remove a reuse refusal.',
++ blockedTitle:'This proof cannot be used again',blockedBody:'The supplied result blocks this proof from another request. A different scan status cannot override that result.',
++ reuseTitle:'The supplied result permits reuse',reuseBody:'Current request and proof checks still apply. This local example does not decide reuse eligibility.',
++ unavailableTitle:'Attachment information unavailable',unavailableBody:'Current scoped information is required before showing the attachment or continuing.',
++ inspect:'Inspect this local attachment condition',reviewTitle:'Local attachment review',reviewDescription:'Review this supplied attachment condition only. This is not approval or submission of a funding request.',close:'Close local review',reviewed:'Local attachment condition reviewed. No funding request was submitted.',
++ preview:'Preview unavailable',previewGap:'Authorized Files retrieval and preview are not connected in this local example.',submit:'Funding submission unavailable',submitGap:'A complete request still needs current request policy, permission, MFA and server validation. Passing an attachment check alone grants no request or financial action.',printMask:'Attachment name hidden in print.'
++};
+
+--- REQ034/frontend/apps/agent-portal/src/proof-fixtures.ts
++++ REQ035/frontend/apps/agent-portal/src/proof-fixtures.ts
+@@ -0,0 +1,15 @@
++/** Synthetic presentation models only; none are generated wire DTOs or authorization evidence. */
++export type ProofIdentity=Readonly<{tenant:string;subject:string;sessionInstance:string}>;
++export type ProofFile=Readonly<{identity:ProofIdentity;draftId:string;filename:string;upload:'uploading'|'complete';persistedDigestReady:boolean;scan:'pending'|'available'|'quarantined';reuse:'not-reported'|'allowed'|'used'|'blocked'}>;
++export type ProofFixture=Readonly<{identity:ProofIdentity;draftId:string;scope:'available'|'removed';fresh:boolean;reachable:boolean;entryAvailable:boolean;policy:'required'|'optional'|'unknown';file:ProofFile|null}>;
++const identity=Object.freeze({tenant:'proof-local-tenant',subject:'proof-local-agent',sessionInstance:'proof-local-session'}),draftId='proof-local-draft-35';
++const file=Object.freeze({identity,draftId,filename:'SAMPLE-FUNDING-PROOF-0035.pdf',upload:'complete' as const,persistedDigestReady:true,scan:'pending' as const,reuse:'not-reported' as const});
++const base:ProofFixture=Object.freeze({identity,draftId,scope:'available',fresh:true,reachable:true,entryAvailable:true,policy:'required',file});
++export const proofFixtures={
++ requiredMissing:Object.freeze({...base,file:null}),optionalNone:Object.freeze({...base,policy:'optional' as const,file:null}),
++ uploading:Object.freeze({...base,file:Object.freeze({...file,upload:'uploading' as const,persistedDigestReady:false})}),scanPending:base,
++ clean:Object.freeze({...base,file:Object.freeze({...file,scan:'available' as const})}),quarantined:Object.freeze({...base,file:Object.freeze({...file,scan:'quarantined' as const})}),
++ missingDigest:Object.freeze({...base,file:Object.freeze({...file,persistedDigestReady:false})}),used:Object.freeze({...base,file:Object.freeze({...file,scan:'available' as const,reuse:'used' as const})}),blocked:Object.freeze({...base,file:Object.freeze({...file,scan:'available' as const,reuse:'blocked' as const})}),
++ reuseAllowed:Object.freeze({...base,file:Object.freeze({...file,scan:'available' as const,reuse:'allowed' as const})}),unknownPolicy:Object.freeze({...base,policy:'unknown' as const}),
++ stale:Object.freeze({...base,fresh:false}),offline:Object.freeze({...base,reachable:false}),removed:Object.freeze({...base,scope:'removed' as const})
++} satisfies Record<string,ProofFixture>;
+
+--- REQ034/frontend/apps/agent-portal/src/proof-styles.css
++++ REQ035/frontend/apps/agent-portal/src/proof-styles.css
+@@ -0,0 +1,3 @@
++.proof-example__file {margin-block: 1rem; overflow-wrap: anywhere;}
++.proof-example__print {display: none;}
++@media print {.proof-example__screen {display: none !important;} .proof-example__print {display: block !important;}}
+
+--- REQ034/frontend/apps/agent-portal/src/ProofExample.tsx
++++ REQ035/frontend/apps/agent-portal/src/ProofExample.tsx
+@@ -0,0 +1,39 @@
++import {useEffect,useRef,useState} from 'react';
++import {Button,ChoiceField,Drawer,Notice,UploadRow} from '@lalapay/design-system';
++import {createTranslator} from '@lalapay/shared-utils';
++import {proofCopy} from './proof-copy';
++import {proofFixtures,type ProofFixture,type ProofIdentity} from './proof-fixtures';
++import './proof-styles.css';
++type CopyPack=Partial<Record<keyof typeof proofCopy,string>>;
++const identity=(value:ProofIdentity|null|undefined)=>value&&[value.tenant,value.subject,value.sessionInstance].every(part=>typeof part==='string'&&part.trim()!=='')?JSON.stringify([value.tenant,value.subject,value.sessionInstance]):null;
++export function ProofExample({fixture,copyPack}:{fixture?:ProofFixture;copyPack?:CopyPack}){
++ const t=createTranslator(proofCopy,copyPack),[choice,setChoice]=useState<keyof typeof proofFixtures>('scanPending'),record=fixture??proofFixtures[choice],file=record.file??null;
++ const ownerKey=JSON.stringify([identity(record.identity),record.draftId,record.scope,record.fresh,record.reachable,record.entryAvailable,record.policy,file?identity(file.identity):null,file?.draftId,file?.filename,file?.upload,file?.persistedDigestReady,file?.scan,file?.reuse,fixture?null:choice]);
++ const heading=useRef<HTMLHeadingElement>(null),previous=useRef(ownerKey);
++ useEffect(()=>{if(previous.current!==ownerKey){previous.current=ownerKey;heading.current?.focus();}},[ownerKey]);
++ const readable=record.scope==='available'&&record.fresh===true&&record.reachable===true&&record.entryAvailable===true&&identity(record.identity)!==null&&typeof record.draftId==='string'&&record.draftId.trim()!=='';
++ return <section id="proof-examples" className="panel spaced-panel"><h2 ref={heading} tabIndex={-1}>{t('heading')}</h2><p>{t('intro')}</p>
++  {!fixture&&<ChoiceField label={t('scenario')} value={choice} onChange={value=>setChoice(value as keyof typeof proofFixtures)} options={(Object.keys(proofFixtures) as (keyof typeof proofFixtures)[]).map(value=>({value,label:t(value)}))}/>}
++  {readable?<ScopedProof key={ownerKey} record={record} copyPack={copyPack}/>:<Notice title={t('unavailableTitle')}>{t('unavailableBody')}</Notice>}
++ </section>;
++}
++function ScopedProof({record,copyPack}:{record:ProofFixture;copyPack?:CopyPack}){
++ const t=createTranslator(proofCopy,copyPack),[open,setOpen]=useState(false),[reviewed,setReviewed]=useState(false),file=record.file??null;
++ const policyKnown=record.policy==='required'||record.policy==='optional';
++ const bound=file!==null&&identity(file.identity)!==null&&identity(file.identity)===identity(record.identity)&&file.draftId===record.draftId&&typeof file.filename==='string'&&file.filename.trim()!=='';
++ const completed=bound&&file.upload==='complete'&&file.persistedDigestReady===true;
++ const scanKnown=file!==null&&['pending','available','quarantined'].includes(file.scan),reuseKnown=file!==null&&['not-reported','allowed','used','blocked'].includes(file.reuse);
++ const condition=!policyKnown?'policyUnavailable':file===null?(record.policy==='optional'?'none':'missing'):!bound?'unavailable':!scanKnown||!reuseKnown?'incomplete':file.reuse==='blocked'?'blocked':file.reuse==='used'?'used':file.scan==='quarantined'?'quarantine':file.upload==='uploading'?'uploading':!completed?'incomplete':file.scan==='pending'?'pending':'clean';
++ const title={policyUnavailable:'policyUnavailable',none:'noneTitle',missing:'missingTitle',unavailable:'unavailableTitle',incomplete:'incompleteTitle',blocked:'blockedTitle',used:'usedTitle',quarantine:'quarantineTitle',uploading:'uploadingTitle',pending:'pendingTitle',clean:'cleanTitle'} as const;
++ const body={policyUnavailable:'policyUnavailableBody',none:'noneBody',missing:'missingBody',unavailable:'unavailableBody',incomplete:'incompleteBody',blocked:'blockedBody',used:'usedBody',quarantine:'quarantineBody',uploading:'uploadingBody',pending:'pendingBody',clean:'cleanBody'} as const;
++ const inspectable=condition==='none'||condition==='pending'||condition==='clean';
++ const rowState=condition==='uploading'?'UPLOADING':condition==='pending'?'SCAN_PENDING':condition==='clean'?'CLEAN':condition==='quarantine'?'REJECTED':null;
++ return <div>{policyKnown&&<p>{t(record.policy==='required'?'required':'optional')}</p>}
++  {bound&&policyKnown&&rowState&&<div className="proof-example__file"><div className="proof-example__screen"><UploadRow filename={file.filename} state={rowState}/></div><span className="proof-example__print" aria-hidden="true">{t('printMask')}</span></div>}
++  <Notice title={t(title[condition])} tone={inspectable?'neutral':'warning'}>{t(body[condition])}</Notice>
++  {condition==='clean'&&file?.reuse==='allowed'&&<Notice title={t('reuseTitle')}>{t('reuseBody')}</Notice>}
++  <div className="inline"><Button disabled={!inspectable} onClick={()=>{if(inspectable)setOpen(true);}}>{t('inspect')}</Button><Button disabled>{t('preview')}</Button><Button disabled>{t('submit')}</Button></div>
++  <p className="hint">{t('previewGap')}</p><p className="hint">{t('submitGap')}</p><p role="status">{reviewed?t('reviewed'):''}</p>
++  <Drawer open={open} title={t('reviewTitle')} description={t('reviewDescription')} onClose={()=>{setOpen(false);setReviewed(true);}}><Notice title={t(title[condition])}>{t(body[condition])}</Notice><Button onClick={()=>{setOpen(false);setReviewed(true);}}>{t('close')}</Button></Drawer>
++ </div>;
++}
+
+--- REQ034/frontend/tests/browser/funding-proof.spec.ts
++++ REQ035/frontend/tests/browser/funding-proof.spec.ts
+@@ -0,0 +1,47 @@
++import {test as base,expect,type Page} from '@playwright/test';
++import AxeBuilder from '@axe-core/playwright';
++import {undersizedTargets} from './target-audit';
++import {proofCopy} from '../../apps/agent-portal/src/proof-copy';
++import {proofFixtures} from '../../apps/agent-portal/src/proof-fixtures';
++const url='http://127.0.0.1:4320',filename='SAMPLE-FUNDING-PROOF-0035.pdf',ready=proofFixtures.scanPending;
++const test=base.extend<{errors:void}>({errors:[async({page},use)=>{const errors:string[]=[],writes:string[]=[];page.on('pageerror',e=>errors.push(e.message));page.on('console',e=>{if(e.type()==='error')errors.push(e.text());});page.on('request',r=>{if(!['GET','HEAD'].includes(r.method()))writes.push(r.method());});await page.route('**/favicon.ico',r=>r.fulfill({status:204}));await use();expect(errors).toEqual([]);expect(writes).toEqual([]);},{auto:true}]});
++const update=(page:Page,detail:unknown)=>page.evaluate(detail=>window.dispatchEvent(new CustomEvent('fixture-proof-update',{detail})),detail);
++async function open(page:Page,name='scanPending',suffix=''){await page.goto(`${url}/?proof=${name}${suffix}`);return page.locator('#proof-examples');}
++const inspect=(page:Page)=>page.locator('#proof-examples').getByRole('button',{name:proofCopy.inspect,exact:true});
++async function noRealActions(page:Page){const s=page.locator('#proof-examples');await expect(s.getByRole('button',{name:proofCopy.preview,exact:true})).toBeDisabled();await expect(s.getByRole('button',{name:proofCopy.submit,exact:true})).toBeDisabled();await expect(s.locator('input[type=file],img,iframe,a[href]')).toHaveCount(0);}
++test('completed pending upload can be locally inspected while finance and authorized preview remain separate',async({page})=>{
++ const s=await open(page);await expect(s.locator(':scope > div > .notice').getByText(proofCopy.pendingBody,{exact:true})).toBeVisible();await expect(inspect(page)).toBeEnabled();await noRealActions(page);await inspect(page).focus();await page.keyboard.press('Enter');await expect(page.getByRole('dialog')).toBeVisible();await expect(page.getByRole('dialog')).toContainText(proofCopy.reviewDescription);await page.keyboard.press('Escape');await expect(inspect(page)).toBeFocused();await expect(s.getByRole('status')).toHaveText(proofCopy.reviewed);await update(page,{case:'clean'});await expect(s.locator(':scope > div > .notice').getByText(proofCopy.cleanBody,{exact:true})).toBeVisible();await expect(inspect(page)).toBeEnabled();await noRealActions(page);
++});
++test('required missing optional proofless and attached incomplete uploads have distinct source conditions',async({page})=>{
++ const s=await open(page,'requiredMissing');await expect(s.locator(':scope > div > .notice').getByText(proofCopy.missingBody,{exact:true})).toBeVisible();await expect(inspect(page)).toBeDisabled();await update(page,{case:'optionalNone'});await expect(s.locator(':scope > div > .notice').getByText(proofCopy.noneBody,{exact:true})).toBeVisible();await expect(inspect(page)).toBeEnabled();expect(await s.innerHTML()).not.toContain(filename);await update(page,{case:'uploading'});await expect(s.locator(':scope > div > .notice').getByText(proofCopy.uploadingBody,{exact:true})).toBeVisible();await expect(inspect(page)).toBeDisabled();await update(page,{case:'missingDigest'});await expect(s.locator(':scope > div > .notice').getByText(proofCopy.incompleteBody,{exact:true})).toBeVisible();await expect(inspect(page)).toBeDisabled();await noRealActions(page);
++});
++test('quarantine used and blocked outcomes cannot be overridden by scan success or local reuse claims',async({page})=>{
++ const s=await open(page,'quarantined');await expect(s.locator(':scope > div > .notice').getByText(proofCopy.quarantineBody,{exact:true})).toBeVisible();await expect(inspect(page)).toBeDisabled();await update(page,{case:'used'});await expect(s.locator(':scope > div > .notice').getByText(proofCopy.usedBody,{exact:true})).toBeVisible();await expect(inspect(page)).toBeDisabled();await update(page,{case:'blocked'});await expect(s.locator(':scope > div > .notice').getByText(proofCopy.blockedBody,{exact:true})).toBeVisible();await expect(inspect(page)).toBeDisabled();await update(page,{case:'reuseAllowed'});await expect(s.locator(':scope > div > .notice').getByText(proofCopy.reuseBody,{exact:true})).toBeVisible();await expect(inspect(page)).toBeEnabled();await noRealActions(page);
++});
++test('unknown policy stale offline and removed conditions expose no file metadata or old local review',async({page})=>{
++ const s=await open(page);for(const scenario of ['unknownPolicy','stale','offline','removed']){await update(page,{case:'scanPending'});await inspect(page).click();await expect(page.getByRole('dialog')).toBeVisible();await update(page,{case:scenario});await expect(page.getByRole('dialog')).toHaveCount(0);expect(await page.content()).not.toContain(filename);await expect(s.getByRole('heading',{name:proofCopy.heading,exact:true})).toBeFocused();if(scenario==='unknownPolicy')await expect(inspect(page)).toBeDisabled();else await expect(inspect(page)).toHaveCount(0);await update(page,{case:'scanPending'});await expect(s.getByRole('status')).toHaveText('');}
++});
++test('foreign or missing attachment bindings and malformed names never become inspectable or visible',async({page})=>{
++ const s=await open(page);for(const file of [{...ready.file,identity:{...ready.identity,tenant:'foreign'}},{...ready.file,identity:{...ready.identity,subject:'foreign'}},{...ready.file,identity:{...ready.identity,sessionInstance:'old'}},{...ready.file,draftId:'other'},{...ready.file,identity:null},{...ready.file,filename:null},{...ready.file,filename:' '}]){await update(page,{patch:{file}});await expect(inspect(page)).toBeDisabled();expect(await page.content()).not.toContain(filename);await expect(s.locator(':scope > div > .notice').getByText(proofCopy.unavailableBody,{exact:true})).toBeVisible();}await update(page,{case:'scanPending'});await expect(inspect(page)).toBeEnabled();
++});
++test('literal true flags and recognized upload scan reuse conditions are required',async({page})=>{
++ await open(page);for(const patch of [{fresh:'yes'},{reachable:'yes'},{entryAvailable:'yes'},{scope:'unknown'},{identity:null}]){await update(page,{case:'scanPending'});await update(page,{patch});await expect(inspect(page)).toHaveCount(0);expect(await page.content()).not.toContain(filename);}for(const patch of [{persistedDigestReady:'yes'},{upload:'unknown'},{scan:'unknown'},{reuse:'unknown'}]){await update(page,{case:'scanPending'});await update(page,{patch:{file:{...ready.file,...patch}}});await expect(inspect(page)).toBeDisabled();}await update(page,{case:'scanPending'});await expect(inspect(page)).toBeEnabled();
++});
++test('material context replacement dismisses local review and never resurrects prior reviewed state',async({page})=>{
++ const s=await open(page);const variants=[{draftId:'another-draft'},{identity:{...ready.identity,subject:'another-agent'}},{file:{...ready.file,filename:'Another safe local file.pdf'}},{file:{...ready.file,scan:'available'}},{policy:'optional'}];for(const patch of variants){await update(page,{case:'scanPending'});await inspect(page).click();await page.keyboard.press('Escape');await expect(s.getByRole('status')).toHaveText(proofCopy.reviewed);await update(page,{patch});await update(page,{case:'scanPending'});await expect(s.getByRole('status')).toHaveText('');await expect(page.getByRole('dialog')).toHaveCount(0);}
++});
++test('equal context and current copy preserve informational review while default restoration updates its message',async({page})=>{
++ const s=await open(page);await inspect(page).click();await update(page,{patch:{...ready,identity:{...ready.identity},file:{...ready.file,identity:{...ready.identity}}}});await expect(page.getByRole('dialog')).toBeVisible();await page.keyboard.press('Escape');await update(page,{copy:{reviewed:'Current local review notice',inspect:'Current inspect label'}});await expect(s.getByRole('status')).toHaveText('Current local review notice');await expect(s.getByRole('button',{name:'Current inspect label',exact:true})).toBeVisible();await update(page,{copy:{}});await expect(s.getByRole('status')).toHaveText(proofCopy.reviewed);await expect(inspect(page)).toBeVisible();
++});
++test('file names are escaped literal text without a preview URL or executable content',async({page})=>{
++ const s=await open(page),literal='<img src=x onerror=alert(1)> https://example.invalid/proof';await update(page,{patch:{file:{...ready.file,filename:literal}}});await expect(s.getByText(literal,{exact:true})).toBeVisible();await noRealActions(page);await update(page,{case:'removed'});expect(await page.content()).not.toContain('example.invalid/proof');
++});
++test('printing masks the authorized synthetic filename visually and returning to screen preserves its condition',async({page})=>{
++ const s=await open(page);await expect(s.getByText(filename,{exact:true})).toBeVisible();await page.emulateMedia({media:'print'});await expect(s.locator('.proof-example__screen')).toBeHidden();await expect(s.locator('.proof-example__print')).toBeVisible();expect(await s.innerText()).not.toContain(filename);expect(await page.content()).toContain(filename);await page.emulateMedia({media:'screen'});await expect(s.getByText(filename,{exact:true})).toBeVisible();await expect(inspect(page)).toBeEnabled();
++});
++test('local inspection writes no filename or proof data into navigation or persistent stores',async({page})=>{
++ await open(page);await inspect(page).click();await page.keyboard.press('Escape');const data=await page.evaluate(async()=>({url:location.href,title:document.title,history:history.state,local:Object.entries(localStorage),session:Object.entries(sessionStorage),databases:await indexedDB.databases(),caches:await caches.keys()}));expect(JSON.stringify(data)).not.toContain(filename);expect(data.local).toEqual([]);expect(data.session).toEqual([]);expect(data.databases).toEqual([]);expect(data.caches).toEqual([]);
++});
++for(const width of [390,800,1280])test(`expanded attachment review at ${width} retains keyboard target layout and semantic state`,async({page},info)=>{
++ await page.setViewportSize({width,height:900});await page.emulateMedia({reducedMotion:'reduce'});const s=await open(page,'scanPending','&expanded'),button=s.getByRole('button',{name:`${proofCopy.inspect} ${proofCopy.inspect}`,exact:true});await button.focus();await page.keyboard.press('Enter');await expect(page.getByRole('dialog')).toBeVisible();expect(await undersizedTargets(page)).toEqual([]);let axe=await new AxeBuilder({page}).include('dialog[open]').withTags(['wcag2a','wcag2aa','wcag21aa']).analyze();expect(axe.violations.filter(v=>['serious','critical'].includes(v.impact??''))).toEqual([]);await page.keyboard.press('Escape');await expect(button).toBeFocused();expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);axe=await new AxeBuilder({page}).include('#proof-examples').withTags(['wcag2a','wcag2aa','wcag21aa']).analyze();expect(axe.violations.filter(v=>['serious','critical'].includes(v.impact??''))).toEqual([]);await s.screenshot({path:info.outputPath(`proof-${width}.png`)});
++});
+
+--- REQ034/frontend/tests/harness/dialog/main.tsx
++++ REQ035/frontend/tests/harness/dialog/main.tsx
+@@ -1,3 +1,4 @@
++import {ProofHarness} from './ProofHarness';
+ import {TabsHarness} from './TabsHarness';
+ import {RevealHarness} from './RevealHarness';
+ import {StatementHarness} from './StatementHarness';
+@@ -26,4 +27,4 @@
+    affirmation="I reviewed this exact context" auditNotice="Synthetic component test; no request is sent." cancelLabel="Cancel" confirmLabel="Confirm current preview" onClose={()=>setOpen(false)} onConfirm={()=>{setConfirmations(n=>n+1);setOpen(false);}}/>
+  </main>;
+ }
+-createRoot(document.getElementById('root')!).render(new URLSearchParams(location.search).has('tabs')?<React.StrictMode><TabsHarness/></React.StrictMode>:new URLSearchParams(location.search).has('reveal')?<React.StrictMode><RevealHarness/></React.StrictMode>:new URLSearchParams(location.search).has('statement')?<React.StrictMode><StatementHarness/></React.StrictMode>:new URLSearchParams(location.search).has('reviewcopy')?<React.StrictMode><ReviewCopyHarness/></React.StrictMode>:new URLSearchParams(location.search).has('onbehalf')?<React.StrictMode><OnBehalfHarness/></React.StrictMode>:new URLSearchParams(location.search).has('frozen')?<React.StrictMode><FrozenHarness/></React.StrictMode>:new URLSearchParams(location.search).has('withdrawal')?<React.StrictMode><WithdrawalHarness/></React.StrictMode>:new URLSearchParams(location.search).has('deposit')?<React.StrictMode><DepositHarness/></React.StrictMode>:new URLSearchParams(location.search).has('childcopy')?<React.StrictMode><ChildCopyHarness/></React.StrictMode>:new URLSearchParams(location.search).has('appcopy')?<AppCopyHarness/>:new URLSearchParams(location.search).has('typed')?<TypedHarness/>:new URLSearchParams(location.search).has('collection')?<CollectionRepairHarness/>:<React.StrictMode>{new URLSearchParams(location.search).has('combobox')?<ComboboxHarness/>:<Harness/>}</React.StrictMode>);
++createRoot(document.getElementById('root')!).render(new URLSearchParams(location.search).has('proof')?<React.StrictMode><ProofHarness/></React.StrictMode>:new URLSearchParams(location.search).has('tabs')?<React.StrictMode><TabsHarness/></React.StrictMode>:new URLSearchParams(location.search).has('reveal')?<React.StrictMode><RevealHarness/></React.StrictMode>:new URLSearchParams(location.search).has('statement')?<React.StrictMode><StatementHarness/></React.StrictMode>:new URLSearchParams(location.search).has('reviewcopy')?<React.StrictMode><ReviewCopyHarness/></React.StrictMode>:new URLSearchParams(location.search).has('onbehalf')?<React.StrictMode><OnBehalfHarness/></React.StrictMode>:new URLSearchParams(location.search).has('frozen')?<React.StrictMode><FrozenHarness/></React.StrictMode>:new URLSearchParams(location.search).has('withdrawal')?<React.StrictMode><WithdrawalHarness/></React.StrictMode>:new URLSearchParams(location.search).has('deposit')?<React.StrictMode><DepositHarness/></React.StrictMode>:new URLSearchParams(location.search).has('childcopy')?<React.StrictMode><ChildCopyHarness/></React.StrictMode>:new URLSearchParams(location.search).has('appcopy')?<AppCopyHarness/>:new URLSearchParams(location.search).has('typed')?<TypedHarness/>:new URLSearchParams(location.search).has('collection')?<CollectionRepairHarness/>:<React.StrictMode>{new URLSearchParams(location.search).has('combobox')?<ComboboxHarness/>:<Harness/>}</React.StrictMode>);
+
+--- REQ034/frontend/tests/harness/dialog/ProofHarness.tsx
++++ REQ035/frontend/tests/harness/dialog/ProofHarness.tsx
+@@ -0,0 +1,10 @@
++import {useEffect,useState} from 'react';
++import {App} from '../../../apps/agent-portal/src/App';
++import {proofFixtures,type ProofFixture} from '../../../apps/agent-portal/src/proof-fixtures';
++import {proofCopy} from '../../../apps/agent-portal/src/proof-copy';
++export function ProofHarness(){
++ const query=new URLSearchParams(location.search),name=query.get('proof') as keyof typeof proofFixtures;
++ const [fixture,setFixture]=useState<ProofFixture>(proofFixtures[name]??proofFixtures.scanPending),[pack,setPack]=useState<Record<string,string>>(query.has('expanded')?Object.fromEntries(Object.entries(proofCopy).map(([k,v])=>[k,`${v} ${v}`])):{});
++ useEffect(()=>{const update=(event:Event)=>{const d=(event as CustomEvent).detail;if(d.case)setFixture(proofFixtures[d.case as keyof typeof proofFixtures]);if(d.patch)setFixture(old=>({...old,...d.patch}));if(d.copy)setPack(d.copy);};window.addEventListener('fixture-proof-update',update);return()=>window.removeEventListener('fixture-proof-update',update);},[]);
++ return <App proofFixture={fixture} proofCopyPack={pack}/>;
++}

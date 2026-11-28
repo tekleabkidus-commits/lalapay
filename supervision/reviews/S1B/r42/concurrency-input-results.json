@@ -1,0 +1,107 @@
+{
+  "status": "PASS_NO_EFFECT_CONTROLS",
+  "counts": {
+    "swallowed_reentry_positions": 33,
+    "queued_callback_cuts": 9,
+    "foreign_key_cases": 272,
+    "foreign_scalar_cases": 138
+  },
+  "queue_cases": [
+    {
+      "seam": "before",
+      "exception": "OSError",
+      "workers_finished": 9,
+      "queued_steps": 7,
+      "queued_snapshots": 1,
+      "first_callback_requests": 0,
+      "propagated": []
+    },
+    {
+      "seam": "before",
+      "exception": "KeyboardInterrupt",
+      "workers_finished": 9,
+      "queued_steps": 7,
+      "queued_snapshots": 1,
+      "first_callback_requests": 0,
+      "propagated": [
+        "KeyboardInterrupt"
+      ]
+    },
+    {
+      "seam": "before",
+      "exception": "SystemExit",
+      "workers_finished": 9,
+      "queued_steps": 7,
+      "queued_snapshots": 1,
+      "first_callback_requests": 0,
+      "propagated": [
+        "SystemExit"
+      ]
+    },
+    {
+      "seam": "action",
+      "exception": "OSError",
+      "workers_finished": 9,
+      "queued_steps": 7,
+      "queued_snapshots": 1,
+      "first_callback_requests": 1,
+      "propagated": []
+    },
+    {
+      "seam": "action",
+      "exception": "KeyboardInterrupt",
+      "workers_finished": 9,
+      "queued_steps": 7,
+      "queued_snapshots": 1,
+      "first_callback_requests": 1,
+      "propagated": [
+        "KeyboardInterrupt"
+      ]
+    },
+    {
+      "seam": "action",
+      "exception": "SystemExit",
+      "workers_finished": 9,
+      "queued_steps": 7,
+      "queued_snapshots": 1,
+      "first_callback_requests": 1,
+      "propagated": [
+        "SystemExit"
+      ]
+    },
+    {
+      "seam": "after",
+      "exception": "OSError",
+      "workers_finished": 9,
+      "queued_steps": 7,
+      "queued_snapshots": 1,
+      "first_callback_requests": 1,
+      "propagated": []
+    },
+    {
+      "seam": "after",
+      "exception": "KeyboardInterrupt",
+      "workers_finished": 9,
+      "queued_steps": 7,
+      "queued_snapshots": 1,
+      "first_callback_requests": 1,
+      "propagated": [
+        "KeyboardInterrupt"
+      ]
+    },
+    {
+      "seam": "after",
+      "exception": "SystemExit",
+      "workers_finished": 9,
+      "queued_steps": 7,
+      "queued_snapshots": 1,
+      "first_callback_requests": 1,
+      "propagated": [
+        "SystemExit"
+      ]
+    }
+  ],
+  "all_workers_finished": true,
+  "foreign_callbacks": 0,
+  "scope": "Bounded local threads and no-effect adapters only. Blocking callbacks prevent controller/other-thread snapshots; no deadline independence or syscall cancellation inferred."
+}

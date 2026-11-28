@@ -1,0 +1,537 @@
+{
+  "schemaVersion": 1,
+  "historicalInventory": {
+    "screens": 172,
+    "fields": 941,
+    "actions": 329,
+    "gaps": 124,
+    "agentBackofficeRoleJourneys": "EMPTY_ARRAY",
+    "adminCheckoutRoleJourneys": "KEY_ABSENT",
+    "originalsUnchanged": true
+  },
+  "actorBaseline": 12,
+  "representativeJourneys": 12,
+  "wholeRolesCovered": 0,
+  "wholeUnitsAccepted": 0,
+  "semanticLedgerUnchanged": {
+    "facts": 828,
+    "namedUnits": 147,
+    "units": 208,
+    "unnamedStructuralUnits": 61
+  },
+  "roleCoverage": [
+    {
+      "actor": "OWN",
+      "representativeJourneyIds": [
+        "UIJ-033-OWN-01"
+      ],
+      "mentionedMatrixRows": [
+        "UIRM-033-052"
+      ],
+      "allOtherNonAbsentRawCellRows": [
+        "UIRM-033-001",
+        "UIRM-033-002",
+        "UIRM-033-003",
+        "UIRM-033-004",
+        "UIRM-033-005",
+        "UIRM-033-006",
+        "UIRM-033-007",
+        "UIRM-033-008",
+        "UIRM-033-009",
+        "UIRM-033-010",
+        "UIRM-033-011",
+        "UIRM-033-012",
+        "UIRM-033-013",
+        "UIRM-033-014",
+        "UIRM-033-015",
+        "UIRM-033-016",
+        "UIRM-033-017",
+        "UIRM-033-018",
+        "UIRM-033-019",
+        "UIRM-033-020",
+        "UIRM-033-021",
+        "UIRM-033-022",
+        "UIRM-033-023",
+        "UIRM-033-024",
+        "UIRM-033-025",
+        "UIRM-033-026",
+        "UIRM-033-027",
+        "UIRM-033-028",
+        "UIRM-033-029",
+        "UIRM-033-030",
+        "UIRM-033-031",
+        "UIRM-033-032",
+        "UIRM-033-033",
+        "UIRM-033-034",
+        "UIRM-033-035",
+        "UIRM-033-036",
+        "UIRM-033-037",
+        "UIRM-033-038",
+        "UIRM-033-039",
+        "UIRM-033-040",
+        "UIRM-033-041",
+        "UIRM-033-042",
+        "UIRM-033-043",
+        "UIRM-033-044",
+        "UIRM-033-045",
+        "UIRM-033-046",
+        "UIRM-033-047",
+        "UIRM-033-048",
+        "UIRM-033-049",
+        "UIRM-033-050",
+        "UIRM-033-051",
+        "UIRM-033-053",
+        "UIRM-033-054",
+        "UIRM-033-055",
+        "UIRM-033-056",
+        "UIRM-033-057",
+        "UIRM-033-058",
+        "UIRM-033-059",
+        "UIRM-033-060",
+        "UIRM-033-061",
+        "UIRM-033-062",
+        "UIRM-033-063",
+        "UIRM-033-064"
+      ],
+      "touchedFamiliesStillRequire": "Every unrepresented field/action/status/refusal/uncertainty/return branch within mentioned families; a family match never closes a family.",
+      "remainingBranches": [
+        "All financial, operational, reporting, lifecycle, policy and approval journeys outside role administration remain separately unmapped here.",
+        "Additional branches inside role/override/activation administration still require complete field/action/error contracts."
+      ],
+      "statementCorrection": "OPEN_SEPARATE_PROSE_MAPPING; no representative correction journey",
+      "nonTenantMatrixMeaning": null,
+      "coverage": "NOT_EXHAUSTIVE",
+      "implementation": "OPEN"
+    },
+    {
+      "actor": "ADM",
+      "representativeJourneyIds": [
+        "UIJ-033-ADM-01"
+      ],
+      "mentionedMatrixRows": [
+        "UIRM-033-045",
+        "UIRM-033-051",
+        "UIRM-033-052"
+      ],
+      "allOtherNonAbsentRawCellRows": [
+        "UIRM-033-001",
+        "UIRM-033-006",
+        "UIRM-033-007",
+        "UIRM-033-014",
+        "UIRM-033-015",
+        "UIRM-033-017",
+        "UIRM-033-018",
+        "UIRM-033-023",
+        "UIRM-033-030",
+        "UIRM-033-031",
+        "UIRM-033-034",
+        "UIRM-033-035",
+        "UIRM-033-036",
+        "UIRM-033-041",
+        "UIRM-033-043",
+        "UIRM-033-046",
+        "UIRM-033-047",
+        "UIRM-033-048",
+        "UIRM-033-049",
+        "UIRM-033-050",
+        "UIRM-033-053",
+        "UIRM-033-054",
+        "UIRM-033-056"
+      ],
+      "touchedFamiliesStillRequire": "Every unrepresented field/action/status/refusal/uncertainty/return branch within mentioned families; a family match never closes a family.",
+      "remainingBranches": [
+        "People/session administration, detailed settings, integrations, reasons, routing/ranking, notifications, Telegram, emergency and feature-policy branches remain separate.",
+        "Risk-recipient transfer policy needs an independently eligible risk checker; ordinary ADM policy editing does not grant that exception."
+      ],
+      "statementCorrection": "OPEN_SEPARATE_PROSE_MAPPING; no representative correction journey",
+      "nonTenantMatrixMeaning": null,
+      "coverage": "NOT_EXHAUSTIVE",
+      "implementation": "OPEN"
+    },
+    {
+      "actor": "FIN",
+      "representativeJourneyIds": [
+        "UIJ-033-FIN-01"
+      ],
+      "mentionedMatrixRows": [
+        "UIRM-033-056",
+        "UIRM-033-057"
+      ],
+      "allOtherNonAbsentRawCellRows": [
+        "UIRM-033-001",
+        "UIRM-033-003",
+        "UIRM-033-004",
+        "UIRM-033-006",
+        "UIRM-033-007",
+        "UIRM-033-009",
+        "UIRM-033-012",
+        "UIRM-033-013",
+        "UIRM-033-014",
+        "UIRM-033-017",
+        "UIRM-033-020",
+        "UIRM-033-021",
+        "UIRM-033-026",
+        "UIRM-033-028",
+        "UIRM-033-029",
+        "UIRM-033-041",
+        "UIRM-033-042",
+        "UIRM-033-043",
+        "UIRM-033-044",
+        "UIRM-033-050",
+        "UIRM-033-051",
+        "UIRM-033-055",
+        "UIRM-033-058",
+        "UIRM-033-059",
+        "UIRM-033-060",
+        "UIRM-033-062",
+        "UIRM-033-063",
+        "UIRM-033-064"
+      ],
+      "touchedFamiliesStillRequire": "Every unrepresented field/action/status/refusal/uncertainty/return branch within mentioned families; a family match never closes a family.",
+      "remainingBranches": [
+        "Direct float operations, ledger corrections, commission, financial reports, frozen/exception exits, debt/recovery/correction branches remain separate.",
+        "Top-up versus cash-out modes, all owner rejection/withdrawal branches and full evidence field contracts remain open."
+      ],
+      "statementCorrection": "OPEN_SEPARATE_PROSE_MAPPING; no representative correction journey",
+      "nonTenantMatrixMeaning": null,
+      "coverage": "NOT_EXHAUSTIVE",
+      "implementation": "OPEN"
+    },
+    {
+      "actor": "AGM",
+      "representativeJourneyIds": [
+        "UIJ-033-AGM-01"
+      ],
+      "mentionedMatrixRows": [
+        "UIRM-033-017",
+        "UIRM-033-018"
+      ],
+      "allOtherNonAbsentRawCellRows": [
+        "UIRM-033-001",
+        "UIRM-033-006",
+        "UIRM-033-007",
+        "UIRM-033-010",
+        "UIRM-033-014",
+        "UIRM-033-015",
+        "UIRM-033-020",
+        "UIRM-033-022",
+        "UIRM-033-023",
+        "UIRM-033-024",
+        "UIRM-033-029",
+        "UIRM-033-030",
+        "UIRM-033-032",
+        "UIRM-033-033",
+        "UIRM-033-034",
+        "UIRM-033-035",
+        "UIRM-033-036",
+        "UIRM-033-037",
+        "UIRM-033-041",
+        "UIRM-033-043",
+        "UIRM-033-044",
+        "UIRM-033-047",
+        "UIRM-033-048",
+        "UIRM-033-050",
+        "UIRM-033-051",
+        "UIRM-033-056",
+        "UIRM-033-063"
+      ],
+      "touchedFamiliesStillRequire": "Every unrepresented field/action/status/refusal/uncertainty/return branch within mentioned families; a family match never closes a family.",
+      "remainingBranches": [
+        "Account authoring, hierarchy/reparenting, limits/overrides, routing/presence/ranking, funding review and performance report branches remain separate.",
+        "Account approval belongs to a distinct eligible approver and cannot be inferred from account entry authority."
+      ],
+      "statementCorrection": "OPEN_SEPARATE_PROSE_MAPPING; no representative correction journey",
+      "nonTenantMatrixMeaning": null,
+      "coverage": "NOT_EXHAUSTIVE",
+      "implementation": "OPEN"
+    },
+    {
+      "actor": "RSK",
+      "representativeJourneyIds": [
+        "UIJ-033-RSK-01"
+      ],
+      "mentionedMatrixRows": [
+        "UIRM-033-023",
+        "UIRM-033-025"
+      ],
+      "allOtherNonAbsentRawCellRows": [
+        "UIRM-033-001",
+        "UIRM-033-002",
+        "UIRM-033-004",
+        "UIRM-033-005",
+        "UIRM-033-006",
+        "UIRM-033-007",
+        "UIRM-033-008",
+        "UIRM-033-010",
+        "UIRM-033-011",
+        "UIRM-033-012",
+        "UIRM-033-013",
+        "UIRM-033-014",
+        "UIRM-033-016",
+        "UIRM-033-017",
+        "UIRM-033-019",
+        "UIRM-033-020",
+        "UIRM-033-022",
+        "UIRM-033-027",
+        "UIRM-033-030",
+        "UIRM-033-034",
+        "UIRM-033-037",
+        "UIRM-033-038",
+        "UIRM-033-039",
+        "UIRM-033-040",
+        "UIRM-033-041",
+        "UIRM-033-043",
+        "UIRM-033-044",
+        "UIRM-033-050",
+        "UIRM-033-053",
+        "UIRM-033-055",
+        "UIRM-033-056",
+        "UIRM-033-058",
+        "UIRM-033-059",
+        "UIRM-033-060",
+        "UIRM-033-062",
+        "UIRM-033-063",
+        "UIRM-033-064"
+      ],
+      "touchedFamiliesStillRequire": "Every unrepresented field/action/status/refusal/uncertainty/return branch within mentioned families; a family match never closes a family.",
+      "remainingBranches": [
+        "Fraud policy/flags, agent restriction/release, obligations/reversals, frozen/exception exits, debt/recovery/policy and risk reports remain separate.",
+        "Complete account rejection, replacement-version, ceiling and history branch contracts remain open."
+      ],
+      "statementCorrection": "OPEN_SEPARATE_PROSE_MAPPING; no representative correction journey",
+      "nonTenantMatrixMeaning": null,
+      "coverage": "NOT_EXHAUSTIVE",
+      "implementation": "OPEN"
+    },
+    {
+      "actor": "SUP",
+      "representativeJourneyIds": [
+        "UIJ-033-SUP-01"
+      ],
+      "mentionedMatrixRows": [
+        "UIRM-033-005",
+        "UIRM-033-044"
+      ],
+      "allOtherNonAbsentRawCellRows": [
+        "UIRM-033-001",
+        "UIRM-033-002",
+        "UIRM-033-006",
+        "UIRM-033-007",
+        "UIRM-033-008",
+        "UIRM-033-010",
+        "UIRM-033-011",
+        "UIRM-033-014",
+        "UIRM-033-017",
+        "UIRM-033-020",
+        "UIRM-033-023",
+        "UIRM-033-034",
+        "UIRM-033-037",
+        "UIRM-033-039",
+        "UIRM-033-041",
+        "UIRM-033-043",
+        "UIRM-033-047",
+        "UIRM-033-048",
+        "UIRM-033-050",
+        "UIRM-033-056"
+      ],
+      "touchedFamiliesStillRequire": "Every unrepresented field/action/status/refusal/uncertainty/return branch within mentioned families; a family match never closes a family.",
+      "remainingBranches": [
+        "Player-caused cancellation, processing interposition, freezes, flags, funding review and full support error/return paths remain separate.",
+        "No formal player-dispute workflow or unsanctioned clipboard/sensitive export is added."
+      ],
+      "statementCorrection": "OPEN_SEPARATE_PROSE_MAPPING; no representative correction journey",
+      "nonTenantMatrixMeaning": null,
+      "coverage": "NOT_EXHAUSTIVE",
+      "implementation": "OPEN"
+    },
+    {
+      "actor": "RPT",
+      "representativeJourneyIds": [
+        "UIJ-033-RPT-01"
+      ],
+      "mentionedMatrixRows": [
+        "UIRM-033-041",
+        "UIRM-033-042"
+      ],
+      "allOtherNonAbsentRawCellRows": [
+        "UIRM-033-001",
+        "UIRM-033-003",
+        "UIRM-033-006",
+        "UIRM-033-007",
+        "UIRM-033-009",
+        "UIRM-033-014",
+        "UIRM-033-017",
+        "UIRM-033-020",
+        "UIRM-033-028",
+        "UIRM-033-029",
+        "UIRM-033-030",
+        "UIRM-033-033",
+        "UIRM-033-034",
+        "UIRM-033-037",
+        "UIRM-033-040",
+        "UIRM-033-055",
+        "UIRM-033-056",
+        "UIRM-033-058",
+        "UIRM-033-063"
+      ],
+      "touchedFamiliesStillRequire": "Every unrepresented field/action/status/refusal/uncertainty/return branch within mentioned families; a family match never closes a family.",
+      "remainingBranches": [
+        "All generated report IDs, filters, export job/error/download branches and role-specific source scopes require catalog/DTO ratification.",
+        "Other permitted masked export families and float-control reconciliation remain separately inventoried."
+      ],
+      "statementCorrection": "OPEN_SEPARATE_PROSE_MAPPING; no representative correction journey",
+      "nonTenantMatrixMeaning": null,
+      "coverage": "NOT_EXHAUSTIVE",
+      "implementation": "OPEN"
+    },
+    {
+      "actor": "RO",
+      "representativeJourneyIds": [
+        "UIJ-033-RO-01"
+      ],
+      "mentionedMatrixRows": [
+        "UIRM-033-001",
+        "UIRM-033-007"
+      ],
+      "allOtherNonAbsentRawCellRows": [
+        "UIRM-033-006",
+        "UIRM-033-014",
+        "UIRM-033-017",
+        "UIRM-033-030",
+        "UIRM-033-034",
+        "UIRM-033-041",
+        "UIRM-033-050",
+        "UIRM-033-056"
+      ],
+      "touchedFamiliesStillRequire": "Every unrepresented field/action/status/refusal/uncertainty/return branch within mentioned families; a family match never closes a family.",
+      "remainingBranches": [
+        "Every additional specific view family, its qualifiers and safe error/pagination/return branches remain separately mapped.",
+        "The intent phrase every nonsensitive view must not override explicit matrix exclusions, including export and special financial-view rows."
+      ],
+      "statementCorrection": "OPEN_SEPARATE_PROSE_MAPPING; no representative correction journey",
+      "nonTenantMatrixMeaning": null,
+      "coverage": "NOT_EXHAUSTIVE",
+      "implementation": "OPEN"
+    },
+    {
+      "actor": "AGT",
+      "representativeJourneyIds": [
+        "UIJ-033-AGT-01"
+      ],
+      "mentionedMatrixRows": [],
+      "allOtherNonAbsentRawCellRows": [],
+      "touchedFamiliesStillRequire": "Every unrepresented field/action/status/refusal/uncertainty/return branch within mentioned families; a family match never closes a family.",
+      "remainingBranches": [
+        "Customized confirmation, PNF, withdrawal, manual-deposit, funding, transfer, statement and mobile/recovery branches remain separate.",
+        "Optional manual_deposits.create requires explicit grant and MFA; funding/transfer allowances retain their separate feature/policy/hierarchy gates."
+      ],
+      "statementCorrection": "NOT_TENANT_ROLE_GRANT",
+      "nonTenantMatrixMeaning": "NOT_APPLICABLE; explicit agent allowances or per-person SaaS or bound player session require separate complete journey maps",
+      "coverage": "NOT_EXHAUSTIVE",
+      "implementation": "OPEN"
+    },
+    {
+      "actor": "SUB",
+      "representativeJourneyIds": [
+        "UIJ-033-SUB-01"
+      ],
+      "mentionedMatrixRows": [],
+      "allOtherNonAbsentRawCellRows": [],
+      "touchedFamiliesStillRequire": "Every unrepresented field/action/status/refusal/uncertainty/return branch within mentioned families; a family match never closes a family.",
+      "remainingBranches": [
+        "Deposit variants, manual-deposit explicitly absent by default, funding only under direct staff-funding allowance, transfers, own statements and hierarchy cases remain separate.",
+        "A SUB parent needs an independently permitted real child relationship and explicit default-OFF transfer allowance/policy; the permission creates no hierarchy."
+      ],
+      "statementCorrection": "NOT_TENANT_ROLE_GRANT",
+      "nonTenantMatrixMeaning": "NOT_APPLICABLE; explicit agent allowances or per-person SaaS or bound player session require separate complete journey maps",
+      "coverage": "NOT_EXHAUSTIVE",
+      "implementation": "OPEN"
+    },
+    {
+      "actor": "SAAS",
+      "representativeJourneyIds": [
+        "UIJ-033-SAAS-01"
+      ],
+      "mentionedMatrixRows": [],
+      "allOtherNonAbsentRawCellRows": [],
+      "touchedFamiliesStillRequire": "Every unrepresented field/action/status/refusal/uncertainty/return branch within mentioned families; a family match never closes a family.",
+      "remainingBranches": [
+        "Tenant lifecycle, catalogs/providers/capabilities, grant/feature boundaries, protected reasons, risk analytics, impersonation and operational/commercial dashboards remain separate.",
+        "SaaS per-person policy and endpoint permission/capability AND/OR joins need their exact owner mappings; commercial analytics does not implement billing."
+      ],
+      "statementCorrection": "NOT_TENANT_ROLE_GRANT",
+      "nonTenantMatrixMeaning": "NOT_APPLICABLE; explicit agent allowances or per-person SaaS or bound player session require separate complete journey maps",
+      "coverage": "NOT_EXHAUSTIVE",
+      "implementation": "OPEN"
+    },
+    {
+      "actor": "PLAYER",
+      "representativeJourneyIds": [
+        "UIJ-033-PLAYER-01"
+      ],
+      "mentionedMatrixRows": [],
+      "allOtherNonAbsentRawCellRows": [],
+      "touchedFamiliesStillRequire": "Every unrepresented field/action/status/refusal/uncertainty/return branch within mentioned families; a family match never closes a family.",
+      "remainingBranches": [
+        "Every withdrawal destination/hold/cancel/release-finality branch remains a separate required journey.",
+        "Detailed deposit validation/resume/origin/postMessage matrices and every failure subbranch remain open; formal player-dispute workflow is excluded without removing support/late-payment guidance."
+      ],
+      "statementCorrection": "NOT_TENANT_ROLE_GRANT",
+      "nonTenantMatrixMeaning": "NOT_APPLICABLE; explicit agent allowances or per-person SaaS or bound player session require separate complete journey maps",
+      "coverage": "NOT_EXHAUSTIVE",
+      "implementation": "OPEN"
+    }
+  ],
+  "globalGaps": [
+    {
+      "id": "UIJG-033-01",
+      "owner": "S2A/U0.01",
+      "obligation": "Complete all remaining role/screen/field/action/state journeys, including addenda and branches inside touched families.",
+      "status": "OPEN",
+      "closureEvidence": "Source-linked exhaustive inventory and independent review; 12 representatives do not suffice."
+    },
+    {
+      "id": "UIJG-033-02",
+      "owner": "E2/security owners with S2A integration",
+      "obligation": "Effective authorization, grant boundary, DENY, current MFA/lifecycle/assignment, distinct approval and audited sensitive read.",
+      "status": "OPEN",
+      "closureEvidence": "Ratified contracts and joined positive/negative/race/audit tests."
+    },
+    {
+      "id": "UIJG-033-03",
+      "owner": "Reporting/Files owners with S2A",
+      "obligation": "Generated report permissions/DTO/basis/revisions/pages/digest/export and support-case destinations.",
+      "status": "OPEN",
+      "closureEvidence": "Approved report/Auth/Files contracts and canonical runtime evidence."
+    },
+    {
+      "id": "UIJG-033-04",
+      "owner": "SaaS security/source owners",
+      "obligation": "Per-person cross-tenant capability/SaaSContext and unresolved endpoint conjunction joins; no tenant-template inheritance.",
+      "status": "OPEN",
+      "closureEvidence": "Exact source-owner contract and audited realm-negative tests."
+    },
+    {
+      "id": "UIJG-033-05",
+      "owner": "S2A/U0.01 with product source owners",
+      "obligation": "Formal player disputes and native billing are excluded flows; safe support and authorized commercial read surfaces still required.",
+      "status": "OPEN",
+      "closureEvidence": "Explicit exclusion map joined to authoritative source; no inferred removal of support or invented billing."
+    },
+    {
+      "id": "UIJG-033-06",
+      "owner": "Supervisor/product owner",
+      "obligation": "DEC-016 signoff and any source precedence/permission-family expansion decisions.",
+      "status": "OPEN",
+      "closureEvidence": "Explicit adopted owner disposition; do not infer from extraction."
+    },
+    {
+      "id": "UIJG-033-07",
+      "owner": "S2A/U0.02/U0.04 plus runtime owners",
+      "obligation": "Real locale, AT/device, backend/provider, financial and deployed journeys remain unverified.",
+      "status": "OPEN",
+      "closureEvidence": "Actual joined runtime qualification and supervisor gates."
+    }
+  ],
+  "stageAcceptance": "NOT_GRANTED"
+}

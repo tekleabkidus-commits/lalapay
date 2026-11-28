@@ -1,0 +1,17 @@
+{
+  "original_helper": "verify_r38_acceptance.py",
+  "original_sha256": "707555b6085a88584eb376e46bf4270e55b9cb42b4b2f9fba7d4dfd19b8dc5db",
+  "original_run_exit_code": 1,
+  "original_failure": "AssertionError at line 10: raw appended bytes stripped differed from entry bytes stripped",
+  "diagnosis": {
+    "append_bytes": 4400,
+    "entry_bytes": 4381,
+    "append_CRLF": 17,
+    "entry_CRLF": 0,
+    "LF_normalized_stripped_equal": true
+  },
+  "correction": "Normalize CRLF to LF only for appended text versus source entry comparison. All recorded prefix byte lengths and hashes still checked exactly.",
+  "corrected_helper": "verify_r38_acceptance_corrected.py",
+  "corrected_sha256": "95ca28006c25c1d245449df9872fb51e52a55324d51eebb6946ea9cb2a4fe7e3",
+  "scope": "Coordination helper correction only; sealed r38 and all A files untouched."
+}

@@ -1,0 +1,19 @@
+--- retained_initial_before
++++ final
+@@ -235,6 +235,7 @@
+         for path,source in dictionaries(sample()):
+             for deleted in (0,16,64,256):
+                 with self.subTest(path=path,deleted=deleted):
++                    cases+=1
+                     p=sample();node=p
+                     for part in path:node=node[part]
+                     fields=list(source);value=node.pop(fields[0]);key=Key(fields[-1]);replacement={key:value,**node}
+@@ -247,7 +248,7 @@
+                     else:p=replacement
+                     key.calls=0
+                     with self.assertRaisesRegex(c.CatalogValidationFailure,'^CATALOG_PUBLIC_SCHEMA_INVALID$'):c.assess_catalog(p)
+-                    self.assertEqual(0,key.calls);cases+=1
++                    self.assertEqual(0,key.calls)
+         self.assertEqual(36,cases)
+ 
+     def test_sparse_builtin_key_controls_remain_faithful_at_every_boundary(self):

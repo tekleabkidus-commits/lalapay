@@ -1,0 +1,27 @@
+{
+  "status": "PASS_SCOPED",
+  "requestId": "S2A-REQ-046",
+  "report": "S2B-U0-046.md",
+  "reportSha256": "958dfb7e190f8e56c9a41a984214df095560630a1934fbbe7ed05709f013a768",
+  "requestManifestSha256": "cf999bdc39f0b2ca871b3a55d45560f34ad98a4da0778400f14837d882df1bf3",
+  "captureSha256": "d052228a54e67a9bef283693eab258dd443f31c50cdbe8aba53c933b1328811a",
+  "submittedResultSha256": "a3d4c3f4f9cdcaada9fe5637f56cc3d49301bf981338a41c74e22c86b1060ff4",
+  "submittedFailureSha256": "cbf352093b7350b5a8239dac9c2fcbe664da72efeaa2139c13915c5fde74b1e8",
+  "correctedRetestResultSha256": "b74eeb787f1da5646e761365b1541592d44d496c1465861954e9b5897718e023",
+  "correctedRetestCommandsSha256": "000632c167a55ef8658b92aadafb128e207c4737bd4fcb25c9ecec0146614703",
+  "correctedRetestInnerSha256": "2882cbff855ba51d029005a4495164f921ebe0cf516514923544d6e6e8dbca77",
+  "outerIdentitySha256": "93da4b3c6cf10304ae0b247efd24e4b0b10deec934028d6a6091ad21ecfcdd3c",
+  "firstReconstructionStderrSha256": "80db182fcf935921970f5a8a86aa624cc088b88f6bcfa8edd862a9e730b99bf8",
+  "secondReconstructionStderrSha256": "ded37bbb3982b7f0611af88d5de3922bc1bb6e547c01e009558e1370dcd150d8",
+  "continuitySha256": "6e390e92360bee275bbeadd473173fa7e2db98cb77f61533410a941b2b11b186",
+  "manifestEntries": 206,
+  "uniqueArchiveEntries": 189,
+  "duplicateArchiveEntries": 17,
+  "findings": [],
+  "qualifications": [
+    "Submitted inputs were captured after the two fixture mutations; corrected retest restored the two declared originals.",
+    "Submitted changedOuterInputs is a literal result field; corrected retest supplied the bounded pre/post check.",
+    "Two intermediate reviewer reconstruction failures are preserved and are not product findings."
+  ],
+  "scope": "Local four-shell source/state/artifact conformance and ten continuity appends only; no U0 or stage acceptance."
+}

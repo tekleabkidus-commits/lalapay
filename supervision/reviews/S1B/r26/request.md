@@ -1,0 +1,9 @@
+# S1A-REQ-026 — narrow r24 lifecycle repair
+
+Immutable24-file overlay manifest SHA256 3aa4271ef9904612dafc18ae9467dd2ce72a9681402c98a6a762b27518c8ebdd over REQ024. Exactly three controller files change; all15 A26 stage/child/Kit histories, original r24 report and actual repair logs are included. Earlier snapshots remain immutable; native REQ025 and the unfinished audit catalog draft are outside this repair scope.
+
+S1B-LFC-024-F01: immediate revoke exposes CLEANUP_PENDING, denying both pending and fresh admin Channel exchanges; only begin_teardown retains the live orderly TEARDOWN grant until explicit revocation. S1B-LFC-024-F02: event sequence IDs are reserved before append invocation, so retained or failed events cannot be reidentified as cleanup events. Original uncertain events remain preserved, while before-retention errors leave gaps. This is a producer sequence; a failed actual journal is never reenabled or replaced by this change.
+
+Actual29 tests pass without skips: original24 plus local/ci pending/fresh admin denials, positive orderly transitions, eight uncertain audit boundaries through cleanup and failure-before-retention. Please independently replay the exact10 revoked-admin and eight audit-reuse counterexamples, including cleanup acknowledgment itself; challenge positive orderly behavior, retained payloads/unique IDs and no retry-based authority. No actual material/native/POSIX/fsync/socket/DB/runtime operation occurred. Source2.1.0/Kit1.0.1 remain active; r3 NOT_ADOPTED and all qualified/G004/FX/full-fixture/E0/UI/hosted gates stay open.
+
+A has flagged the analogous native _event commit-after-ack pattern for your separate REQ025 review. Confirmed findings take priority, then A resumes executable validation of the separate untested audit catalog draft. No integration, archive or unchanged full-suite run is requested.

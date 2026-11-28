@@ -1,0 +1,3732 @@
+{
+  "schemaVersion": 1,
+  "inventoryPath": "delivery/ui/U00/U0.01/inventory-agent-backoffice.json",
+  "inventorySha256": "ea4ede17d1ea01ea06c4851c06d3abcec060990bcd7f9222e5fcb1c4a84b478a",
+  "screens": [
+    {
+      "screenId": "UIINV-BO-051",
+      "title": "Debt Write-offs list",
+      "fields": 12,
+      "actions": 2
+    },
+    {
+      "screenId": "UIINV-BO-052",
+      "title": "Debt case / approval / retry",
+      "fields": 8,
+      "actions": 7
+    },
+    {
+      "screenId": "UIINV-BO-053",
+      "title": "Debt policies",
+      "fields": 5,
+      "actions": 4
+    },
+    {
+      "screenId": "UIINV-BO-054",
+      "title": "Evaluate outstanding obligations",
+      "fields": 9,
+      "actions": 1
+    },
+    {
+      "screenId": "UIINV-BO-055",
+      "title": "External recovery proposal / review",
+      "fields": 6,
+      "actions": 4
+    },
+    {
+      "screenId": "UIINV-BO-056",
+      "title": "Recovery receipt / mark disputed",
+      "fields": 6,
+      "actions": 1
+    }
+  ],
+  "fields": [
+    {
+      "screenId": "UIINV-BO-051",
+      "inventoryFieldName": "original obligation/entry",
+      "presentationMode": "READ_ONLY",
+      "sourceProjectionConcept": "Current permitted original obligation and ledger-entry links",
+      "sourceConstraint": "Preserve original linkage/history; public resource reference is navigation only, never authorization.",
+      "sourceUnitIds": [
+        "SRC072-U0053",
+        "SRC011-U0047",
+        "SRC068-U0014"
+      ],
+      "wireFieldTypeNullability": "UNRATIFIED; source concept names do not define JSON properties",
+      "authority": "Current tenant/resource/read scope; sensitive evidence requires separate Files permission",
+      "privacy": "Private command metadata is never product copy; permitted data is escaped text with no sensitive URL/title/history/log/telemetry/storage persistence and default print masking",
+      "originalInventoryField": {
+        "name": "original obligation/entry",
+        "sourceRef": {
+          "path": "implementation-playbook-1.0.0/reference/baseline-2.1.0/docs-engineering/frontend/03-TENANT-BACKOFFICE-UX.md",
+          "section": "6B. Debt Write-offs workbench (CHG-0007)",
+          "lineStart": 106,
+          "lineEnd": 110
+        },
+        "projectionStatus": "SOURCE_CONCEPT_ONLY;exact generated DTO field/type/nullability unratified"
+      },
+      "sharedSourceUnits": [
+        "SRC077-U0011",
+        "SRC077-U0013",
+        "SRC077-U0016",
+        "SRC077-U0017",
+        "SRC077-U0019",
+        "SRC077-U0021",
+        "SRC077-U0023",
+        "SRC077-U0024",
+        "SRC077-U0026",
+        "SRC077-U0028",
+        "SRC077-U0033",
+        "SRC077-U0035",
+        "SRC077-U0036",
+        "SRC078-U0009",
+        "SRC078-U0014",
+        "SRC078-U0018",
+        "SRC078-U0020",
+        "SRC015-U0009",
+        "SRC015-U0011"
+      ]
+    },
+    {
+      "screenId": "UIINV-BO-051",
+      "inventoryFieldName": "agent",
+      "presentationMode": "READ_ONLY",
+      "sourceProjectionConcept": "Permitted owning agent summary",
+      "sourceConstraint": "No cross-tenant or unauthorized-to-know detail; exact summary DTO remains open.",
+      "sourceUnitIds": [
+        "SRC072-U0053",
+        "SRC011-U0047",
+        "SRC068-U0014"
+      ],
+      "wireFieldTypeNullability": "UNRATIFIED; source concept names do not define JSON properties",
+      "authority": "Current tenant/resource/read scope; sensitive evidence requires separate Files permission",
+      "privacy": "Private command metadata is never product copy; permitted data is escaped text with no sensitive URL/title/history/log/telemetry/storage persistence and default print masking",
+      "originalInventoryField": {
+        "name": "agent",
+        "sourceRef": {
+          "path": "implementation-playbook-1.0.0/reference/baseline-2.1.0/docs-engineering/frontend/03-TENANT-BACKOFFICE-UX.md",
+          "section": "6B. Debt Write-offs workbench (CHG-0007)",
+          "lineStart": 106,
+          "lineEnd": 110
+        },
+        "projectionStatus": "SOURCE_CONCEPT_ONLY;exact generated DTO field/type/nullability unratified"
+      },
+      "sharedSourceUnits": [
+        "SRC077-U0011",
+        "SRC077-U0013",
+        "SRC077-U0016",
+        "SRC077-U0017",
+        "SRC077-U0019",
+        "SRC077-U0021",
+        "SRC077-U0023",
+        "SRC077-U0024",
+        "SRC077-U0026",
+        "SRC077-U0028",
+        "SRC077-U0033",
+        "SRC077-U0035",
+        "SRC077-U0036",
+        "SRC078-U0009",
+        "SRC078-U0014",
+        "SRC078-U0018",
+        "SRC078-U0020",
+        "SRC015-U0009",
+        "SRC015-U0011"
+      ]
+    },
+    {
+      "screenId": "UIINV-BO-051",
+      "inventoryFieldName": "original amount",
+      "presentationMode": "READ_ONLY",
+      "sourceProjectionConcept": "Immutable original amount and currency",
+      "sourceConstraint": "Exact server decimal/currency display; never overwrite original or infer recovered amount.",
+      "sourceUnitIds": [
+        "SRC072-U0053",
+        "SRC011-U0047",
+        "SRC068-U0014",
+        "SRC077-U0033"
+      ],
+      "wireFieldTypeNullability": "UNRATIFIED; source concept names do not define JSON properties",
+      "authority": "Current tenant/resource/read scope; sensitive evidence requires separate Files permission",
+      "privacy": "Private command metadata is never product copy; permitted data is escaped text with no sensitive URL/title/history/log/telemetry/storage persistence and default print masking",
+      "originalInventoryField": {
+        "name": "original amount",
+        "sourceRef": {
+          "path": "implementation-playbook-1.0.0/reference/baseline-2.1.0/docs-engineering/frontend/03-TENANT-BACKOFFICE-UX.md",
+          "section": "6B. Debt Write-offs workbench (CHG-0007)",
+          "lineStart": 106,
+          "lineEnd": 110
+        },
+        "projectionStatus": "SOURCE_CONCEPT_ONLY;exact generated DTO field/type/nullability unratified"
+      },
+      "sharedSourceUnits": [
+        "SRC077-U0011",
+        "SRC077-U0013",
+        "SRC077-U0016",
+        "SRC077-U0017",
+        "SRC077-U0019",
+        "SRC077-U0021",
+        "SRC077-U0023",
+        "SRC077-U0024",
+        "SRC077-U0026",
+        "SRC077-U0028",
+        "SRC077-U0033",
+        "SRC077-U0035",
+        "SRC077-U0036",
+        "SRC078-U0009",
+        "SRC078-U0014",
+        "SRC078-U0018",
+        "SRC078-U0020",
+        "SRC015-U0009",
+        "SRC015-U0011"
+      ]
+    },
+    {
+      "screenId": "UIINV-BO-051",
+      "inventoryFieldName": "full remaining amount",
+      "presentationMode": "READ_ONLY",
+      "sourceProjectionConcept": "Full unresolved obligation amount",
+      "sourceConstraint": "No partial support; source equality to immutable obligation amount is enforced by server, not frontend arithmetic.",
+      "sourceUnitIds": [
+        "SRC072-U0053",
+        "SRC011-U0047",
+        "SRC068-U0014"
+      ],
+      "wireFieldTypeNullability": "UNRATIFIED; source concept names do not define JSON properties",
+      "authority": "Current tenant/resource/read scope; sensitive evidence requires separate Files permission",
+      "privacy": "Private command metadata is never product copy; permitted data is escaped text with no sensitive URL/title/history/log/telemetry/storage persistence and default print masking",
+      "originalInventoryField": {
+        "name": "full remaining amount",
+        "sourceRef": {
+          "path": "implementation-playbook-1.0.0/reference/baseline-2.1.0/docs-engineering/frontend/03-TENANT-BACKOFFICE-UX.md",
+          "section": "6B. Debt Write-offs workbench (CHG-0007)",
+          "lineStart": 106,
+          "lineEnd": 110
+        },
+        "projectionStatus": "SOURCE_CONCEPT_ONLY;exact generated DTO field/type/nullability unratified"
+      },
+      "sharedSourceUnits": [
+        "SRC077-U0011",
+        "SRC077-U0013",
+        "SRC077-U0016",
+        "SRC077-U0017",
+        "SRC077-U0019",
+        "SRC077-U0021",
+        "SRC077-U0023",
+        "SRC077-U0024",
+        "SRC077-U0026",
+        "SRC077-U0028",
+        "SRC077-U0033",
+        "SRC077-U0035",
+        "SRC077-U0036",
+        "SRC078-U0009",
+        "SRC078-U0014",
+        "SRC078-U0018",
+        "SRC078-U0020",
+        "SRC015-U0009",
+        "SRC015-U0011"
+      ]
+    },
+    {
+      "screenId": "UIINV-BO-051",
+      "inventoryFieldName": "age",
+      "presentationMode": "READ_ONLY",
+      "sourceProjectionConcept": "Server-owned obligation age",
+      "sourceConstraint": "Use authoritative age; no invented timer, threshold, client-derived eligibility or ageing-alert suppression.",
+      "sourceUnitIds": [
+        "SRC072-U0053",
+        "SRC011-U0047",
+        "SRC068-U0014",
+        "SRC068-U0061"
+      ],
+      "wireFieldTypeNullability": "UNRATIFIED; source concept names do not define JSON properties",
+      "authority": "Current tenant/resource/read scope; sensitive evidence requires separate Files permission",
+      "privacy": "Private command metadata is never product copy; permitted data is escaped text with no sensitive URL/title/history/log/telemetry/storage persistence and default print masking",
+      "originalInventoryField": {
+        "name": "age",
+        "sourceRef": {
+          "path": "implementation-playbook-1.0.0/reference/baseline-2.1.0/docs-engineering/frontend/03-TENANT-BACKOFFICE-UX.md",
+          "section": "6B. Debt Write-offs workbench (CHG-0007)",
+          "lineStart": 106,
+          "lineEnd": 110
+        },
+        "projectionStatus": "SOURCE_CONCEPT_ONLY;exact generated DTO field/type/nullability unratified"
+      },
+      "sharedSourceUnits": [
+        "SRC077-U0011",
+        "SRC077-U0013",
+        "SRC077-U0016",
+        "SRC077-U0017",
+        "SRC077-U0019",
+        "SRC077-U0021",
+        "SRC077-U0023",
+        "SRC077-U0024",
+        "SRC077-U0026",
+        "SRC077-U0028",
+        "SRC077-U0033",
+        "SRC077-U0035",
+        "SRC077-U0036",
+        "SRC078-U0009",
+        "SRC078-U0014",
+        "SRC078-U0018",
+        "SRC078-U0020",
+        "SRC015-U0009",
+        "SRC015-U0011"
+      ]
+    },
+    {
+      "screenId": "UIINV-BO-051",
+      "inventoryFieldName": "recovery efforts",
+      "presentationMode": "READ_ONLY",
+      "sourceProjectionConcept": "Permitted recovery-attempt history",
+      "sourceConstraint": "Past notes/evidence remain immutable; appending new evidence is a separately authorized action.",
+      "sourceUnitIds": [
+        "SRC072-U0053",
+        "SRC011-U0047",
+        "SRC068-U0014",
+        "SRC068-U0025"
+      ],
+      "wireFieldTypeNullability": "UNRATIFIED; source concept names do not define JSON properties",
+      "authority": "Current tenant/resource/read scope; sensitive evidence requires separate Files permission",
+      "privacy": "Private command metadata is never product copy; permitted data is escaped text with no sensitive URL/title/history/log/telemetry/storage persistence and default print masking",
+      "originalInventoryField": {
+        "name": "recovery efforts",
+        "sourceRef": {
+          "path": "implementation-playbook-1.0.0/reference/baseline-2.1.0/docs-engineering/frontend/03-TENANT-BACKOFFICE-UX.md",
+          "section": "6B. Debt Write-offs workbench (CHG-0007)",
+          "lineStart": 106,
+          "lineEnd": 110
+        },
+        "projectionStatus": "SOURCE_CONCEPT_ONLY;exact generated DTO field/type/nullability unratified"
+      },
+      "sharedSourceUnits": [
+        "SRC077-U0011",
+        "SRC077-U0013",
+        "SRC077-U0016",
+        "SRC077-U0017",
+        "SRC077-U0019",
+        "SRC077-U0021",
+        "SRC077-U0023",
+        "SRC077-U0024",
+        "SRC077-U0026",
+        "SRC077-U0028",
+        "SRC077-U0033",
+        "SRC077-U0035",
+        "SRC077-U0036",
+        "SRC078-U0009",
+        "SRC078-U0014",
+        "SRC078-U0018",
+        "SRC078-U0020",
+        "SRC015-U0009",
+        "SRC015-U0011"
+      ]
+    },
+    {
+      "screenId": "UIINV-BO-051",
+      "inventoryFieldName": "immutable evidence",
+      "presentationMode": "PROTECTED_READ",
+      "sourceProjectionConcept": "Entity-bound masked evidence links",
+      "sourceConstraint": "Case read does not grant file read/preview; actual E2 Files contract and sandboxed rendering required. No client scan/digest attestation.",
+      "sourceUnitIds": [
+        "SRC072-U0053",
+        "SRC011-U0047",
+        "SRC068-U0014",
+        "SRC125-U0059"
+      ],
+      "wireFieldTypeNullability": "UNRATIFIED; source concept names do not define JSON properties",
+      "authority": "Current tenant/resource/read scope; sensitive evidence requires separate Files permission",
+      "privacy": "Private command metadata is never product copy; permitted data is escaped text with no sensitive URL/title/history/log/telemetry/storage persistence and default print masking",
+      "originalInventoryField": {
+        "name": "immutable evidence",
+        "sourceRef": {
+          "path": "implementation-playbook-1.0.0/reference/baseline-2.1.0/docs-engineering/frontend/03-TENANT-BACKOFFICE-UX.md",
+          "section": "6B. Debt Write-offs workbench (CHG-0007)",
+          "lineStart": 106,
+          "lineEnd": 110
+        },
+        "projectionStatus": "SOURCE_CONCEPT_ONLY;exact generated DTO field/type/nullability unratified"
+      },
+      "sharedSourceUnits": [
+        "SRC077-U0011",
+        "SRC077-U0013",
+        "SRC077-U0016",
+        "SRC077-U0017",
+        "SRC077-U0019",
+        "SRC077-U0021",
+        "SRC077-U0023",
+        "SRC077-U0024",
+        "SRC077-U0026",
+        "SRC077-U0028",
+        "SRC077-U0033",
+        "SRC077-U0035",
+        "SRC077-U0036",
+        "SRC078-U0009",
+        "SRC078-U0014",
+        "SRC078-U0018",
+        "SRC078-U0020",
+        "SRC015-U0009",
+        "SRC015-U0011"
+      ]
+    },
+    {
+      "screenId": "UIINV-BO-051",
+      "inventoryFieldName": "policy version",
+      "presentationMode": "READ_ONLY",
+      "sourceProjectionConcept": "Referenced approved policy metadata",
+      "sourceConstraint": "Display source-required policy version; policy payload/hash and concurrency plumbing remain private. Retired history is retained.",
+      "sourceUnitIds": [
+        "SRC072-U0053",
+        "SRC011-U0047",
+        "SRC068-U0014",
+        "SRC068-U0011"
+      ],
+      "wireFieldTypeNullability": "UNRATIFIED; source concept names do not define JSON properties",
+      "authority": "Current tenant/resource/read scope; sensitive evidence requires separate Files permission",
+      "privacy": "Private command metadata is never product copy; permitted data is escaped text with no sensitive URL/title/history/log/telemetry/storage persistence and default print masking",
+      "originalInventoryField": {
+        "name": "policy version",
+        "sourceRef": {
+          "path": "implementation-playbook-1.0.0/reference/baseline-2.1.0/docs-engineering/frontend/03-TENANT-BACKOFFICE-UX.md",
+          "section": "6B. Debt Write-offs workbench (CHG-0007)",
+          "lineStart": 106,
+          "lineEnd": 110
+        },
+        "projectionStatus": "SOURCE_CONCEPT_ONLY;exact generated DTO field/type/nullability unratified"
+      },
+      "sharedSourceUnits": [
+        "SRC077-U0011",
+        "SRC077-U0013",
+        "SRC077-U0016",
+        "SRC077-U0017",
+        "SRC077-U0019",
+        "SRC077-U0021",
+        "SRC077-U0023",
+        "SRC077-U0024",
+        "SRC077-U0026",
+        "SRC077-U0028",
+        "SRC077-U0033",
+        "SRC077-U0035",
+        "SRC077-U0036",
+        "SRC078-U0009",
+        "SRC078-U0014",
+        "SRC078-U0018",
+        "SRC078-U0020",
+        "SRC015-U0009",
+        "SRC015-U0011"
+      ]
+    },
+    {
+      "screenId": "UIINV-BO-051",
+      "inventoryFieldName": "loss bearer",
+      "presentationMode": "READ_ONLY",
+      "sourceProjectionConcept": "Policy-designated loss-bearing party",
+      "sourceConstraint": "Selecting or displaying a party never establishes its consent/liability.",
+      "sourceUnitIds": [
+        "SRC072-U0053",
+        "SRC011-U0047",
+        "SRC068-U0014",
+        "SRC068-U0010"
+      ],
+      "wireFieldTypeNullability": "UNRATIFIED; source concept names do not define JSON properties",
+      "authority": "Current tenant/resource/read scope; sensitive evidence requires separate Files permission",
+      "privacy": "Private command metadata is never product copy; permitted data is escaped text with no sensitive URL/title/history/log/telemetry/storage persistence and default print masking",
+      "originalInventoryField": {
+        "name": "loss bearer",
+        "sourceRef": {
+          "path": "implementation-playbook-1.0.0/reference/baseline-2.1.0/docs-engineering/frontend/03-TENANT-BACKOFFICE-UX.md",
+          "section": "6B. Debt Write-offs workbench (CHG-0007)",
+          "lineStart": 106,
+          "lineEnd": 110
+        },
+        "projectionStatus": "SOURCE_CONCEPT_ONLY;exact generated DTO field/type/nullability unratified"
+      },
+      "sharedSourceUnits": [
+        "SRC077-U0011",
+        "SRC077-U0013",
+        "SRC077-U0016",
+        "SRC077-U0017",
+        "SRC077-U0019",
+        "SRC077-U0021",
+        "SRC077-U0023",
+        "SRC077-U0024",
+        "SRC077-U0026",
+        "SRC077-U0028",
+        "SRC077-U0033",
+        "SRC077-U0035",
+        "SRC077-U0036",
+        "SRC078-U0009",
+        "SRC078-U0014",
+        "SRC078-U0018",
+        "SRC078-U0020",
+        "SRC015-U0009",
+        "SRC015-U0011"
+      ]
+    },
+    {
+      "screenId": "UIINV-BO-051",
+      "inventoryFieldName": "maker/checker",
+      "presentationMode": "READ_ONLY",
+      "sourceProjectionConcept": "Permitted approval identities and times",
+      "sourceConstraint": "Two distinct eligible people, not two role names; exact display identity fields remain unratified.",
+      "sourceUnitIds": [
+        "SRC072-U0053",
+        "SRC011-U0047",
+        "SRC068-U0014",
+        "SRC068-U0029"
+      ],
+      "wireFieldTypeNullability": "UNRATIFIED; source concept names do not define JSON properties",
+      "authority": "Current tenant/resource/read scope; sensitive evidence requires separate Files permission",
+      "privacy": "Private command metadata is never product copy; permitted data is escaped text with no sensitive URL/title/history/log/telemetry/storage persistence and default print masking",
+      "originalInventoryField": {
+        "name": "maker/checker",
+        "sourceRef": {
+          "path": "implementation-playbook-1.0.0/reference/baseline-2.1.0/docs-engineering/frontend/03-TENANT-BACKOFFICE-UX.md",
+          "section": "6B. Debt Write-offs workbench (CHG-0007)",
+          "lineStart": 106,
+          "lineEnd": 110
+        },
+        "projectionStatus": "SOURCE_CONCEPT_ONLY;exact generated DTO field/type/nullability unratified"
+      },
+      "sharedSourceUnits": [
+        "SRC077-U0011",
+        "SRC077-U0013",
+        "SRC077-U0016",
+        "SRC077-U0017",
+        "SRC077-U0019",
+        "SRC077-U0021",
+        "SRC077-U0023",
+        "SRC077-U0024",
+        "SRC077-U0026",
+        "SRC077-U0028",
+        "SRC077-U0033",
+        "SRC077-U0035",
+        "SRC077-U0036",
+        "SRC078-U0009",
+        "SRC078-U0014",
+        "SRC078-U0018",
+        "SRC078-U0020",
+        "SRC015-U0009",
+        "SRC015-U0011"
+      ]
+    },
+    {
+      "screenId": "UIINV-BO-051",
+      "inventoryFieldName": "timeline",
+      "presentationMode": "READ_ONLY",
+      "sourceProjectionConcept": "Authoritative case/approval/note history",
+      "sourceConstraint": "Append facts without rewriting original entries or treating a generic case event as a balance change.",
+      "sourceUnitIds": [
+        "SRC072-U0053",
+        "SRC011-U0047",
+        "SRC068-U0014",
+        "SRC068-U0060"
+      ],
+      "wireFieldTypeNullability": "UNRATIFIED; source concept names do not define JSON properties",
+      "authority": "Current tenant/resource/read scope; sensitive evidence requires separate Files permission",
+      "privacy": "Private command metadata is never product copy; permitted data is escaped text with no sensitive URL/title/history/log/telemetry/storage persistence and default print masking",
+      "originalInventoryField": {
+        "name": "timeline",
+        "sourceRef": {
+          "path": "implementation-playbook-1.0.0/reference/baseline-2.1.0/docs-engineering/frontend/03-TENANT-BACKOFFICE-UX.md",
+          "section": "6B. Debt Write-offs workbench (CHG-0007)",
+          "lineStart": 106,
+          "lineEnd": 110
+        },
+        "projectionStatus": "SOURCE_CONCEPT_ONLY;exact generated DTO field/type/nullability unratified"
+      },
+      "sharedSourceUnits": [
+        "SRC077-U0011",
+        "SRC077-U0013",
+        "SRC077-U0016",
+        "SRC077-U0017",
+        "SRC077-U0019",
+        "SRC077-U0021",
+        "SRC077-U0023",
+        "SRC077-U0024",
+        "SRC077-U0026",
+        "SRC077-U0028",
+        "SRC077-U0033",
+        "SRC077-U0035",
+        "SRC077-U0036",
+        "SRC078-U0009",
+        "SRC078-U0014",
+        "SRC078-U0018",
+        "SRC078-U0020",
+        "SRC015-U0009",
+        "SRC015-U0011"
+      ]
+    },
+    {
+      "screenId": "UIINV-BO-051",
+      "inventoryFieldName": "state",
+      "presentationMode": "READ_ONLY",
+      "sourceProjectionConcept": "Current case state plus distinct obligation/receipt states",
+      "sourceConstraint": "Do not collapse APPROVED into EXECUTED or WRITTEN_OFF into recovered; preserve terminal reasons.",
+      "sourceUnitIds": [
+        "SRC072-U0053",
+        "SRC011-U0047",
+        "SRC068-U0014",
+        "SRC068-U0017",
+        "SRC068-U0018",
+        "SRC068-U0019",
+        "SRC068-U0020",
+        "SRC068-U0021",
+        "SRC068-U0022",
+        "SRC068-U0023"
+      ],
+      "wireFieldTypeNullability": "UNRATIFIED; source concept names do not define JSON properties",
+      "authority": "Current tenant/resource/read scope; sensitive evidence requires separate Files permission",
+      "privacy": "Private command metadata is never product copy; permitted data is escaped text with no sensitive URL/title/history/log/telemetry/storage persistence and default print masking",
+      "originalInventoryField": {
+        "name": "state",
+        "sourceRef": {
+          "path": "implementation-playbook-1.0.0/reference/baseline-2.1.0/docs-engineering/frontend/03-TENANT-BACKOFFICE-UX.md",
+          "section": "6B. Debt Write-offs workbench (CHG-0007)",
+          "lineStart": 106,
+          "lineEnd": 110
+        },
+        "projectionStatus": "SOURCE_CONCEPT_ONLY;exact generated DTO field/type/nullability unratified"
+      },
+      "sharedSourceUnits": [
+        "SRC077-U0011",
+        "SRC077-U0013",
+        "SRC077-U0016",
+        "SRC077-U0017",
+        "SRC077-U0019",
+        "SRC077-U0021",
+        "SRC077-U0023",
+        "SRC077-U0024",
+        "SRC077-U0026",
+        "SRC077-U0028",
+        "SRC077-U0033",
+        "SRC077-U0035",
+        "SRC077-U0036",
+        "SRC078-U0009",
+        "SRC078-U0014",
+        "SRC078-U0018",
+        "SRC078-U0020",
+        "SRC015-U0009",
+        "SRC015-U0011"
+      ]
+    },
+    {
+      "screenId": "UIINV-BO-052",
+      "inventoryFieldName": "full remaining amount NO_PARTIAL",
+      "presentationMode": "READ_ONLY",
+      "sourceProjectionConcept": "Server-derived full obligation amount/currency",
+      "sourceConstraint": "Create does not accept client-overwritten amount/currency/original linkage; no partial amount control.",
+      "sourceUnitIds": [
+        "SRC011-U0048",
+        "SRC068-U0014"
+      ],
+      "wireFieldTypeNullability": "UNRATIFIED; source concept names do not define JSON properties",
+      "authority": "Current tenant/resource/read scope; sensitive evidence requires separate Files permission",
+      "privacy": "Private command metadata is never product copy; permitted data is escaped text with no sensitive URL/title/history/log/telemetry/storage persistence and default print masking",
+      "originalInventoryField": {
+        "name": "full remaining amount NO_PARTIAL",
+        "sourceRef": {
+          "path": "implementation-playbook-1.0.0/reference/baseline-2.1.0/docs-engineering/frontend/03-TENANT-BACKOFFICE-UX.md",
+          "section": "6B. Debt Write-offs workbench (CHG-0007)",
+          "lineStart": 108,
+          "lineEnd": 114
+        },
+        "projectionStatus": "SOURCE_CONCEPT_ONLY;exact generated DTO field/type/nullability unratified"
+      },
+      "sharedSourceUnits": [
+        "SRC077-U0011",
+        "SRC077-U0013",
+        "SRC077-U0016",
+        "SRC077-U0017",
+        "SRC077-U0019",
+        "SRC077-U0021",
+        "SRC077-U0023",
+        "SRC077-U0024",
+        "SRC077-U0026",
+        "SRC077-U0028",
+        "SRC077-U0033",
+        "SRC077-U0035",
+        "SRC077-U0036",
+        "SRC078-U0009",
+        "SRC078-U0014",
+        "SRC078-U0018",
+        "SRC078-U0020",
+        "SRC015-U0009",
+        "SRC015-U0011"
+      ]
+    },
+    {
+      "screenId": "UIINV-BO-052",
+      "inventoryFieldName": "original source",
+      "presentationMode": "READ_ONLY",
+      "sourceProjectionConcept": "Linked original obligation/account/ledger entry",
+      "sourceConstraint": "Preserve immutable source, tenant and currency identity; public links require current scope.",
+      "sourceUnitIds": [
+        "SRC068-U0014",
+        "SRC011-U0047"
+      ],
+      "wireFieldTypeNullability": "UNRATIFIED; source concept names do not define JSON properties",
+      "authority": "Current tenant/resource/read scope; sensitive evidence requires separate Files permission",
+      "privacy": "Private command metadata is never product copy; permitted data is escaped text with no sensitive URL/title/history/log/telemetry/storage persistence and default print masking",
+      "originalInventoryField": {
+        "name": "original source",
+        "sourceRef": {
+          "path": "implementation-playbook-1.0.0/reference/baseline-2.1.0/docs-engineering/frontend/03-TENANT-BACKOFFICE-UX.md",
+          "section": "6B. Debt Write-offs workbench (CHG-0007)",
+          "lineStart": 108,
+          "lineEnd": 114
+        },
+        "projectionStatus": "SOURCE_CONCEPT_ONLY;exact generated DTO field/type/nullability unratified"
+      },
+      "sharedSourceUnits": [
+        "SRC077-U0011",
+        "SRC077-U0013",
+        "SRC077-U0016",
+        "SRC077-U0017",
+        "SRC077-U0019",
+        "SRC077-U0021",
+        "SRC077-U0023",
+        "SRC077-U0024",
+        "SRC077-U0026",
+        "SRC077-U0028",
+        "SRC077-U0033",
+        "SRC077-U0035",
+        "SRC077-U0036",
+        "SRC078-U0009",
+        "SRC078-U0014",
+        "SRC078-U0018",
+        "SRC078-U0020",
+        "SRC015-U0009",
+        "SRC015-U0011"
+      ]
+    },
+    {
+      "screenId": "UIINV-BO-052",
+      "inventoryFieldName": "recovery efforts/evidence",
+      "presentationMode": "APPEND_DRAFT_AND_IMMUTABLE_HISTORY",
+      "sourceProjectionConcept": "New permitted effort/evidence input plus prior history",
+      "sourceConstraint": "Creation/notes require current propose/MFA scope; post-seal notes never change approved payload or substitute for current clean evidence.",
+      "sourceUnitIds": [
+        "SRC125-U0060",
+        "SRC011-U0051",
+        "SRC068-U0025"
+      ],
+      "wireFieldTypeNullability": "UNRATIFIED; source concept names do not define JSON properties",
+      "authority": "Current tenant/resource/read scope; sensitive evidence requires separate Files permission",
+      "privacy": "Private command metadata is never product copy; permitted data is escaped text with no sensitive URL/title/history/log/telemetry/storage persistence and default print masking",
+      "originalInventoryField": {
+        "name": "recovery efforts/evidence",
+        "sourceRef": {
+          "path": "implementation-playbook-1.0.0/reference/baseline-2.1.0/docs-engineering/frontend/03-TENANT-BACKOFFICE-UX.md",
+          "section": "6B. Debt Write-offs workbench (CHG-0007)",
+          "lineStart": 108,
+          "lineEnd": 114
+        },
+        "projectionStatus": "SOURCE_CONCEPT_ONLY;exact generated DTO field/type/nullability unratified"
+      },
+      "sharedSourceUnits": [
+        "SRC077-U0011",
+        "SRC077-U0013",
+        "SRC077-U0016",
+        "SRC077-U0017",
+        "SRC077-U0019",
+        "SRC077-U0021",
+        "SRC077-U0023",
+        "SRC077-U0024",
+        "SRC077-U0026",
+        "SRC077-U0028",
+        "SRC077-U0033",
+        "SRC077-U0035",
+        "SRC077-U0036",
+        "SRC078-U0009",
+        "SRC078-U0014",
+        "SRC078-U0018",
+        "SRC078-U0020",
+        "SRC015-U0009",
+        "SRC015-U0011"
+      ]
+    },
+    {
+      "screenId": "UIINV-BO-052",
+      "inventoryFieldName": "reason",
+      "presentationMode": "DRAFT_BEFORE_SEAL",
+      "sourceProjectionConcept": "Owner-validated reason in proposal or append-only notes",
+      "sourceConstraint": "Seal the submitted reason; changing a material approved fact requires withdrawal/rejection and new proposal. Exact validation vocabulary remains open.",
+      "sourceUnitIds": [
+        "SRC011-U0048",
+        "SRC068-U0025"
+      ],
+      "wireFieldTypeNullability": "UNRATIFIED; source concept names do not define JSON properties",
+      "authority": "Current tenant/resource/read scope; sensitive evidence requires separate Files permission",
+      "privacy": "Private command metadata is never product copy; permitted data is escaped text with no sensitive URL/title/history/log/telemetry/storage persistence and default print masking",
+      "originalInventoryField": {
+        "name": "reason",
+        "sourceRef": {
+          "path": "implementation-playbook-1.0.0/reference/baseline-2.1.0/docs-engineering/frontend/03-TENANT-BACKOFFICE-UX.md",
+          "section": "6B. Debt Write-offs workbench (CHG-0007)",
+          "lineStart": 108,
+          "lineEnd": 114
+        },
+        "projectionStatus": "SOURCE_CONCEPT_ONLY;exact generated DTO field/type/nullability unratified"
+      },
+      "sharedSourceUnits": [
+        "SRC077-U0011",
+        "SRC077-U0013",
+        "SRC077-U0016",
+        "SRC077-U0017",
+        "SRC077-U0019",
+        "SRC077-U0021",
+        "SRC077-U0023",
+        "SRC077-U0024",
+        "SRC077-U0026",
+        "SRC077-U0028",
+        "SRC077-U0033",
+        "SRC077-U0035",
+        "SRC077-U0036",
+        "SRC078-U0009",
+        "SRC078-U0014",
+        "SRC078-U0018",
+        "SRC078-U0020",
+        "SRC015-U0009",
+        "SRC015-U0011"
+      ]
+    },
+    {
+      "screenId": "UIINV-BO-052",
+      "inventoryFieldName": "policy/loss bearer",
+      "presentationMode": "SELECT_FROM_CURRENT_AUTHORIZED_POLICY",
+      "sourceProjectionConcept": "Effective approved policy and consented loss allocation",
+      "sourceConstraint": "Read current policy and authority evidence; missing/retired/unconsented policy refuses dependent creation/execution, with existing-case visibility retained.",
+      "sourceUnitIds": [
+        "SRC072-U0052",
+        "SRC068-U0010",
+        "SRC068-U0011"
+      ],
+      "wireFieldTypeNullability": "UNRATIFIED; source concept names do not define JSON properties",
+      "authority": "Current tenant/resource/read scope; sensitive evidence requires separate Files permission",
+      "privacy": "Private command metadata is never product copy; permitted data is escaped text with no sensitive URL/title/history/log/telemetry/storage persistence and default print masking",
+      "originalInventoryField": {
+        "name": "policy/loss bearer",
+        "sourceRef": {
+          "path": "implementation-playbook-1.0.0/reference/baseline-2.1.0/docs-engineering/frontend/03-TENANT-BACKOFFICE-UX.md",
+          "section": "6B. Debt Write-offs workbench (CHG-0007)",
+          "lineStart": 108,
+          "lineEnd": 114
+        },
+        "projectionStatus": "SOURCE_CONCEPT_ONLY;exact generated DTO field/type/nullability unratified"
+      },
+      "sharedSourceUnits": [
+        "SRC077-U0011",
+        "SRC077-U0013",
+        "SRC077-U0016",
+        "SRC077-U0017",
+        "SRC077-U0019",
+        "SRC077-U0021",
+        "SRC077-U0023",
+        "SRC077-U0024",
+        "SRC077-U0026",
+        "SRC077-U0028",
+        "SRC077-U0033",
+        "SRC077-U0035",
+        "SRC077-U0036",
+        "SRC078-U0009",
+        "SRC078-U0014",
+        "SRC078-U0018",
+        "SRC078-U0020",
+        "SRC015-U0009",
+        "SRC015-U0011"
+      ]
+    },
+    {
+      "screenId": "UIINV-BO-052",
+      "inventoryFieldName": "sealed payload PRIVATE",
+      "presentationMode": "PRIVATE_COMMAND_METADATA_NOT_RENDERED",
+      "sourceProjectionConcept": "Server sealed approval payload/hash binding",
+      "sourceConstraint": "Not an editable or visible field. API client carries exact current version/hash machinery; safe consequence summary restates amount/target and source-required public policy version only.",
+      "sourceUnitIds": [
+        "SRC068-U0025",
+        "SRC011-U0031",
+        "SRC077-U0021"
+      ],
+      "wireFieldTypeNullability": "UNRATIFIED; source concept names do not define JSON properties",
+      "authority": "Current tenant/resource/read scope; sensitive evidence requires separate Files permission",
+      "privacy": "Private command metadata is never product copy; permitted data is escaped text with no sensitive URL/title/history/log/telemetry/storage persistence and default print masking",
+      "originalInventoryField": {
+        "name": "sealed payload PRIVATE",
+        "sourceRef": {
+          "path": "implementation-playbook-1.0.0/reference/baseline-2.1.0/docs-engineering/frontend/03-TENANT-BACKOFFICE-UX.md",
+          "section": "6B. Debt Write-offs workbench (CHG-0007)",
+          "lineStart": 108,
+          "lineEnd": 114
+        },
+        "projectionStatus": "SOURCE_CONCEPT_ONLY;exact generated DTO field/type/nullability unratified"
+      },
+      "sharedSourceUnits": [
+        "SRC077-U0011",
+        "SRC077-U0013",
+        "SRC077-U0016",
+        "SRC077-U0017",
+        "SRC077-U0019",
+        "SRC077-U0021",
+        "SRC077-U0023",
+        "SRC077-U0024",
+        "SRC077-U0026",
+        "SRC077-U0028",
+        "SRC077-U0033",
+        "SRC077-U0035",
+        "SRC077-U0036",
+        "SRC078-U0009",
+        "SRC078-U0014",
+        "SRC078-U0018",
+        "SRC078-U0020",
+        "SRC015-U0009",
+        "SRC015-U0011"
+      ]
+    },
+    {
+      "screenId": "UIINV-BO-052",
+      "inventoryFieldName": "checker",
+      "presentationMode": "READ_ONLY",
+      "sourceProjectionConcept": "Current distinct eligible approval holder",
+      "sourceConstraint": "No self-approval or third-person requirement. UI selection never grants eligibility; backend checks both approvers at execution.",
+      "sourceUnitIds": [
+        "SRC068-U0029",
+        "SRC068-U0036"
+      ],
+      "wireFieldTypeNullability": "UNRATIFIED; source concept names do not define JSON properties",
+      "authority": "Current tenant/resource/read scope; sensitive evidence requires separate Files permission",
+      "privacy": "Private command metadata is never product copy; permitted data is escaped text with no sensitive URL/title/history/log/telemetry/storage persistence and default print masking",
+      "originalInventoryField": {
+        "name": "checker",
+        "sourceRef": {
+          "path": "implementation-playbook-1.0.0/reference/baseline-2.1.0/docs-engineering/frontend/03-TENANT-BACKOFFICE-UX.md",
+          "section": "6B. Debt Write-offs workbench (CHG-0007)",
+          "lineStart": 108,
+          "lineEnd": 114
+        },
+        "projectionStatus": "SOURCE_CONCEPT_ONLY;exact generated DTO field/type/nullability unratified"
+      },
+      "sharedSourceUnits": [
+        "SRC077-U0011",
+        "SRC077-U0013",
+        "SRC077-U0016",
+        "SRC077-U0017",
+        "SRC077-U0019",
+        "SRC077-U0021",
+        "SRC077-U0023",
+        "SRC077-U0024",
+        "SRC077-U0026",
+        "SRC077-U0028",
+        "SRC077-U0033",
+        "SRC077-U0035",
+        "SRC077-U0036",
+        "SRC078-U0009",
+        "SRC078-U0014",
+        "SRC078-U0018",
+        "SRC078-U0020",
+        "SRC015-U0009",
+        "SRC015-U0011"
+      ]
+    },
+    {
+      "screenId": "UIINV-BO-052",
+      "inventoryFieldName": "execution state",
+      "presentationMode": "READ_ONLY",
+      "sourceProjectionConcept": "Fresh case/obligation/approval state",
+      "sourceConstraint": "APPROVED is not success. POSTED recovery winner yields SUPERSEDED case; EXECUTED write-off creates no float/risk-release effect.",
+      "sourceUnitIds": [
+        "SRC068-U0019",
+        "SRC068-U0043",
+        "SRC068-U0046",
+        "SRC068-U0050"
+      ],
+      "wireFieldTypeNullability": "UNRATIFIED; source concept names do not define JSON properties",
+      "authority": "Current tenant/resource/read scope; sensitive evidence requires separate Files permission",
+      "privacy": "Private command metadata is never product copy; permitted data is escaped text with no sensitive URL/title/history/log/telemetry/storage persistence and default print masking",
+      "originalInventoryField": {
+        "name": "execution state",
+        "sourceRef": {
+          "path": "implementation-playbook-1.0.0/reference/baseline-2.1.0/docs-engineering/frontend/03-TENANT-BACKOFFICE-UX.md",
+          "section": "6B. Debt Write-offs workbench (CHG-0007)",
+          "lineStart": 108,
+          "lineEnd": 114
+        },
+        "projectionStatus": "SOURCE_CONCEPT_ONLY;exact generated DTO field/type/nullability unratified"
+      },
+      "sharedSourceUnits": [
+        "SRC077-U0011",
+        "SRC077-U0013",
+        "SRC077-U0016",
+        "SRC077-U0017",
+        "SRC077-U0019",
+        "SRC077-U0021",
+        "SRC077-U0023",
+        "SRC077-U0024",
+        "SRC077-U0026",
+        "SRC077-U0028",
+        "SRC077-U0033",
+        "SRC077-U0035",
+        "SRC077-U0036",
+        "SRC078-U0009",
+        "SRC078-U0014",
+        "SRC078-U0018",
+        "SRC078-U0020",
+        "SRC015-U0009",
+        "SRC015-U0011"
+      ]
+    },
+    {
+      "screenId": "UIINV-BO-053",
+      "inventoryFieldName": "immutable policy version",
+      "presentationMode": "READ_ONLY_OR_NEW_VERSION_PROPOSAL",
+      "sourceProjectionConcept": "Immutable policy version and current effectiveness",
+      "sourceConstraint": "Never edit or erase an activated/retired historical version; a new proposal/retirement has its own exact-version independent approval.",
+      "sourceUnitIds": [
+        "SRC068-U0011",
+        "SRC011-U0052",
+        "SRC011-U0053"
+      ],
+      "wireFieldTypeNullability": "UNRATIFIED; source concept names do not define JSON properties",
+      "authority": "Current tenant/resource/read scope; sensitive evidence requires separate Files permission",
+      "privacy": "Private command metadata is never product copy; permitted data is escaped text with no sensitive URL/title/history/log/telemetry/storage persistence and default print masking",
+      "originalInventoryField": {
+        "name": "immutable policy version",
+        "sourceRef": {
+          "path": "implementation-playbook-1.0.0/reference/baseline-2.1.0/docs-engineering/frontend/03-TENANT-BACKOFFICE-UX.md",
+          "section": "6B. Debt Write-offs workbench (CHG-0007)",
+          "lineStart": 108,
+          "lineEnd": 108
+        },
+        "projectionStatus": "SOURCE_CONCEPT_ONLY;exact generated DTO field/type/nullability unratified"
+      },
+      "sharedSourceUnits": [
+        "SRC077-U0011",
+        "SRC077-U0013",
+        "SRC077-U0016",
+        "SRC077-U0017",
+        "SRC077-U0019",
+        "SRC077-U0021",
+        "SRC077-U0023",
+        "SRC077-U0024",
+        "SRC077-U0026",
+        "SRC077-U0028",
+        "SRC077-U0033",
+        "SRC077-U0035",
+        "SRC077-U0036",
+        "SRC078-U0009",
+        "SRC078-U0014",
+        "SRC078-U0018",
+        "SRC078-U0020",
+        "SRC015-U0009",
+        "SRC015-U0011"
+      ]
+    },
+    {
+      "screenId": "UIINV-BO-053",
+      "inventoryFieldName": "loss-bearing party",
+      "presentationMode": "DRAFT_IN_NEW_POLICY_PROPOSAL",
+      "sourceProjectionConcept": "Policy party classification and resolvable reference",
+      "sourceConstraint": "Source TENANT/LALAPAY/OTHER classification and party reference are policy concepts, not ratified wire fields. Another party liability requires its authorized consent; LalaPay needs SaaS review.",
+      "sourceUnitIds": [
+        "SRC068-U0010",
+        "SRC125-U0062"
+      ],
+      "wireFieldTypeNullability": "UNRATIFIED; source concept names do not define JSON properties",
+      "authority": "Current tenant/resource/read scope; sensitive evidence requires separate Files permission",
+      "privacy": "Private command metadata is never product copy; permitted data is escaped text with no sensitive URL/title/history/log/telemetry/storage persistence and default print masking",
+      "originalInventoryField": {
+        "name": "loss-bearing party",
+        "sourceRef": {
+          "path": "implementation-playbook-1.0.0/reference/baseline-2.1.0/docs-engineering/frontend/03-TENANT-BACKOFFICE-UX.md",
+          "section": "6B. Debt Write-offs workbench (CHG-0007)",
+          "lineStart": 108,
+          "lineEnd": 108
+        },
+        "projectionStatus": "SOURCE_CONCEPT_ONLY;exact generated DTO field/type/nullability unratified"
+      },
+      "sharedSourceUnits": [
+        "SRC077-U0011",
+        "SRC077-U0013",
+        "SRC077-U0016",
+        "SRC077-U0017",
+        "SRC077-U0019",
+        "SRC077-U0021",
+        "SRC077-U0023",
+        "SRC077-U0024",
+        "SRC077-U0026",
+        "SRC077-U0028",
+        "SRC077-U0033",
+        "SRC077-U0035",
+        "SRC077-U0036",
+        "SRC078-U0009",
+        "SRC078-U0014",
+        "SRC078-U0018",
+        "SRC078-U0020",
+        "SRC015-U0009",
+        "SRC015-U0011"
+      ]
+    },
+    {
+      "screenId": "UIINV-BO-053",
+      "inventoryFieldName": "authority evidence",
+      "presentationMode": "PROTECTED_DRAFT_AND_READ",
+      "sourceProjectionConcept": "Contractual evidence and party-authorized approval",
+      "sourceConstraint": "No tenant checkbox alone creates liability. Persisted evidence/history remains immutable and separately Files-authorized.",
+      "sourceUnitIds": [
+        "SRC068-U0010",
+        "SRC125-U0062"
+      ],
+      "wireFieldTypeNullability": "UNRATIFIED; source concept names do not define JSON properties",
+      "authority": "Current tenant/resource/read scope; sensitive evidence requires separate Files permission",
+      "privacy": "Private command metadata is never product copy; permitted data is escaped text with no sensitive URL/title/history/log/telemetry/storage persistence and default print masking",
+      "originalInventoryField": {
+        "name": "authority evidence",
+        "sourceRef": {
+          "path": "implementation-playbook-1.0.0/reference/baseline-2.1.0/docs-engineering/frontend/03-TENANT-BACKOFFICE-UX.md",
+          "section": "6B. Debt Write-offs workbench (CHG-0007)",
+          "lineStart": 108,
+          "lineEnd": 108
+        },
+        "projectionStatus": "SOURCE_CONCEPT_ONLY;exact generated DTO field/type/nullability unratified"
+      },
+      "sharedSourceUnits": [
+        "SRC077-U0011",
+        "SRC077-U0013",
+        "SRC077-U0016",
+        "SRC077-U0017",
+        "SRC077-U0019",
+        "SRC077-U0021",
+        "SRC077-U0023",
+        "SRC077-U0024",
+        "SRC077-U0026",
+        "SRC077-U0028",
+        "SRC077-U0033",
+        "SRC077-U0035",
+        "SRC077-U0036",
+        "SRC078-U0009",
+        "SRC078-U0014",
+        "SRC078-U0018",
+        "SRC078-U0020",
+        "SRC015-U0009",
+        "SRC015-U0011"
+      ]
+    },
+    {
+      "screenId": "UIINV-BO-053",
+      "inventoryFieldName": "enablement",
+      "presentationMode": "DRAFT_IN_NEW_POLICY_PROPOSAL",
+      "sourceProjectionConcept": "Write-off and full-external-recovery policy enablement/effective time",
+      "sourceConstraint": "Both default false; independently approved effective policy required. Partial collections remain constrained false; this is not a new feature-catalog key.",
+      "sourceUnitIds": [
+        "SRC068-U0009",
+        "SRC068-U0010",
+        "SRC068-U0012"
+      ],
+      "wireFieldTypeNullability": "UNRATIFIED; source concept names do not define JSON properties",
+      "authority": "Current tenant/resource/read scope; sensitive evidence requires separate Files permission",
+      "privacy": "Private command metadata is never product copy; permitted data is escaped text with no sensitive URL/title/history/log/telemetry/storage persistence and default print masking",
+      "originalInventoryField": {
+        "name": "enablement",
+        "sourceRef": {
+          "path": "implementation-playbook-1.0.0/reference/baseline-2.1.0/docs-engineering/frontend/03-TENANT-BACKOFFICE-UX.md",
+          "section": "6B. Debt Write-offs workbench (CHG-0007)",
+          "lineStart": 108,
+          "lineEnd": 108
+        },
+        "projectionStatus": "SOURCE_CONCEPT_ONLY;exact generated DTO field/type/nullability unratified"
+      },
+      "sharedSourceUnits": [
+        "SRC077-U0011",
+        "SRC077-U0013",
+        "SRC077-U0016",
+        "SRC077-U0017",
+        "SRC077-U0019",
+        "SRC077-U0021",
+        "SRC077-U0023",
+        "SRC077-U0024",
+        "SRC077-U0026",
+        "SRC077-U0028",
+        "SRC077-U0033",
+        "SRC077-U0035",
+        "SRC077-U0036",
+        "SRC078-U0009",
+        "SRC078-U0014",
+        "SRC078-U0018",
+        "SRC078-U0020",
+        "SRC015-U0009",
+        "SRC015-U0011"
+      ]
+    },
+    {
+      "screenId": "UIINV-BO-053",
+      "inventoryFieldName": "distinct holders",
+      "presentationMode": "READ_ONLY_AUTHORITY_PROJECTION",
+      "sourceProjectionConcept": "Current eligible policy maker/checker coverage",
+      "sourceConstraint": "Two different people with current policy permission/MFA; no inferred grants, role promotion or self-approval.",
+      "sourceUnitIds": [
+        "SRC068-U0011",
+        "SRC072-U0052",
+        "SRC125-U0062"
+      ],
+      "wireFieldTypeNullability": "UNRATIFIED; source concept names do not define JSON properties",
+      "authority": "Current tenant/resource/read scope; sensitive evidence requires separate Files permission",
+      "privacy": "Private command metadata is never product copy; permitted data is escaped text with no sensitive URL/title/history/log/telemetry/storage persistence and default print masking",
+      "originalInventoryField": {
+        "name": "distinct holders",
+        "sourceRef": {
+          "path": "implementation-playbook-1.0.0/reference/baseline-2.1.0/docs-engineering/frontend/03-TENANT-BACKOFFICE-UX.md",
+          "section": "6B. Debt Write-offs workbench (CHG-0007)",
+          "lineStart": 108,
+          "lineEnd": 108
+        },
+        "projectionStatus": "SOURCE_CONCEPT_ONLY;exact generated DTO field/type/nullability unratified"
+      },
+      "sharedSourceUnits": [
+        "SRC077-U0011",
+        "SRC077-U0013",
+        "SRC077-U0016",
+        "SRC077-U0017",
+        "SRC077-U0019",
+        "SRC077-U0021",
+        "SRC077-U0023",
+        "SRC077-U0024",
+        "SRC077-U0026",
+        "SRC077-U0028",
+        "SRC077-U0033",
+        "SRC077-U0035",
+        "SRC077-U0036",
+        "SRC078-U0009",
+        "SRC078-U0014",
+        "SRC078-U0018",
+        "SRC078-U0020",
+        "SRC015-U0009",
+        "SRC015-U0011"
+      ]
+    },
+    {
+      "screenId": "UIINV-BO-054",
+      "inventoryFieldName": "agent ref",
+      "presentationMode": "AUTHORIZED_TARGET_INPUT",
+      "sourceProjectionConcept": "Public agent reference for whole-account evaluation",
+      "sourceConstraint": "No obligation selector or arbitrary amount. Current ledger.reverse+MFA and exact ownership still required.",
+      "sourceUnitIds": [
+        "SRC011-U0046",
+        "SRC011-U0062"
+      ],
+      "wireFieldTypeNullability": "UNRATIFIED; source concept names do not define JSON properties",
+      "authority": "Current tenant/resource/read scope; sensitive evidence requires separate Files permission",
+      "privacy": "Private command metadata is never product copy; permitted data is escaped text with no sensitive URL/title/history/log/telemetry/storage persistence and default print masking",
+      "originalInventoryField": {
+        "name": "agent ref",
+        "sourceRef": {
+          "path": "implementation-playbook-1.0.0/reference/baseline-2.1.0/docs-engineering/frontend/03-TENANT-BACKOFFICE-UX.md",
+          "section": "6B. Debt Write-offs workbench (CHG-0007)",
+          "lineStart": 112,
+          "lineEnd": 112
+        },
+        "projectionStatus": "SOURCE_CONCEPT_ONLY;exact generated DTO field/type/nullability unratified"
+      },
+      "sharedSourceUnits": [
+        "SRC077-U0011",
+        "SRC077-U0013",
+        "SRC077-U0016",
+        "SRC077-U0017",
+        "SRC077-U0019",
+        "SRC077-U0021",
+        "SRC077-U0023",
+        "SRC077-U0024",
+        "SRC077-U0026",
+        "SRC077-U0028",
+        "SRC077-U0033",
+        "SRC077-U0035",
+        "SRC077-U0036",
+        "SRC078-U0009",
+        "SRC078-U0014",
+        "SRC078-U0018",
+        "SRC078-U0020",
+        "SRC015-U0009",
+        "SRC015-U0011"
+      ]
+    },
+    {
+      "screenId": "UIINV-BO-054",
+      "inventoryFieldName": "operation ref",
+      "presentationMode": "INTENT_BOUND_REFERENCE",
+      "sourceProjectionConcept": "Permanent evaluation operation_reference",
+      "sourceConstraint": "Fresh staff intent gets a fresh operation_reference; unchanged retry returns same receipt including NO_OP. Do not present an arbitrary editable replacement for uncertainty.",
+      "sourceUnitIds": [
+        "SRC011-U0046",
+        "SRC011-U0062"
+      ],
+      "wireFieldTypeNullability": "UNRATIFIED; source concept names do not define JSON properties",
+      "authority": "Current tenant/resource/read scope; sensitive evidence requires separate Files permission",
+      "privacy": "Private command metadata is never product copy; permitted data is escaped text with no sensitive URL/title/history/log/telemetry/storage persistence and default print masking",
+      "originalInventoryField": {
+        "name": "operation ref",
+        "sourceRef": {
+          "path": "implementation-playbook-1.0.0/reference/baseline-2.1.0/docs-engineering/frontend/03-TENANT-BACKOFFICE-UX.md",
+          "section": "6B. Debt Write-offs workbench (CHG-0007)",
+          "lineStart": 112,
+          "lineEnd": 112
+        },
+        "projectionStatus": "SOURCE_CONCEPT_ONLY;exact generated DTO field/type/nullability unratified"
+      },
+      "sharedSourceUnits": [
+        "SRC077-U0011",
+        "SRC077-U0013",
+        "SRC077-U0016",
+        "SRC077-U0017",
+        "SRC077-U0019",
+        "SRC077-U0021",
+        "SRC077-U0023",
+        "SRC077-U0024",
+        "SRC077-U0026",
+        "SRC077-U0028",
+        "SRC077-U0033",
+        "SRC077-U0035",
+        "SRC077-U0036",
+        "SRC078-U0009",
+        "SRC078-U0014",
+        "SRC078-U0018",
+        "SRC078-U0020",
+        "SRC015-U0009",
+        "SRC015-U0011"
+      ]
+    },
+    {
+      "screenId": "UIINV-BO-054",
+      "inventoryFieldName": "reason",
+      "presentationMode": "DRAFT_BEFORE_INTENT",
+      "sourceProjectionConcept": "Owner-validated evaluation reason",
+      "sourceConstraint": "Bind reason to actor/account/canonical intent; changed input cannot reuse existing operation_reference.",
+      "sourceUnitIds": [
+        "SRC011-U0046",
+        "SRC011-U0062"
+      ],
+      "wireFieldTypeNullability": "UNRATIFIED; source concept names do not define JSON properties",
+      "authority": "Current tenant/resource/read scope; sensitive evidence requires separate Files permission",
+      "privacy": "Private command metadata is never product copy; permitted data is escaped text with no sensitive URL/title/history/log/telemetry/storage persistence and default print masking",
+      "originalInventoryField": {
+        "name": "reason",
+        "sourceRef": {
+          "path": "implementation-playbook-1.0.0/reference/baseline-2.1.0/docs-engineering/frontend/03-TENANT-BACKOFFICE-UX.md",
+          "section": "6B. Debt Write-offs workbench (CHG-0007)",
+          "lineStart": 112,
+          "lineEnd": 112
+        },
+        "projectionStatus": "SOURCE_CONCEPT_ONLY;exact generated DTO field/type/nullability unratified"
+      },
+      "sharedSourceUnits": [
+        "SRC077-U0011",
+        "SRC077-U0013",
+        "SRC077-U0016",
+        "SRC077-U0017",
+        "SRC077-U0019",
+        "SRC077-U0021",
+        "SRC077-U0023",
+        "SRC077-U0024",
+        "SRC077-U0026",
+        "SRC077-U0028",
+        "SRC077-U0033",
+        "SRC077-U0035",
+        "SRC077-U0036",
+        "SRC078-U0009",
+        "SRC078-U0014",
+        "SRC078-U0018",
+        "SRC078-U0020",
+        "SRC015-U0009",
+        "SRC015-U0011"
+      ]
+    },
+    {
+      "screenId": "UIINV-BO-054",
+      "inventoryFieldName": "outcome",
+      "presentationMode": "READ_ONLY",
+      "sourceProjectionConcept": "Evaluation receipt POSTED or NO_OP",
+      "sourceConstraint": "Neither outcome creates a credit or unfreezes the agent; a prior NO_OP is still a permanent retry result.",
+      "sourceUnitIds": [
+        "SRC011-U0062"
+      ],
+      "wireFieldTypeNullability": "UNRATIFIED; source concept names do not define JSON properties",
+      "authority": "Current tenant/resource/read scope; sensitive evidence requires separate Files permission",
+      "privacy": "Private command metadata is never product copy; permitted data is escaped text with no sensitive URL/title/history/log/telemetry/storage persistence and default print masking",
+      "originalInventoryField": {
+        "name": "outcome",
+        "sourceRef": {
+          "path": "implementation-playbook-1.0.0/reference/baseline-2.1.0/docs-engineering/frontend/03-TENANT-BACKOFFICE-UX.md",
+          "section": "6B. Debt Write-offs workbench (CHG-0007)",
+          "lineStart": 112,
+          "lineEnd": 112
+        },
+        "projectionStatus": "SOURCE_CONCEPT_ONLY;exact generated DTO field/type/nullability unratified"
+      },
+      "sharedSourceUnits": [
+        "SRC077-U0011",
+        "SRC077-U0013",
+        "SRC077-U0016",
+        "SRC077-U0017",
+        "SRC077-U0019",
+        "SRC077-U0021",
+        "SRC077-U0023",
+        "SRC077-U0024",
+        "SRC077-U0026",
+        "SRC077-U0028",
+        "SRC077-U0033",
+        "SRC077-U0035",
+        "SRC077-U0036",
+        "SRC078-U0009",
+        "SRC078-U0014",
+        "SRC078-U0018",
+        "SRC078-U0020",
+        "SRC015-U0009",
+        "SRC015-U0011"
+      ]
+    },
+    {
+      "screenId": "UIINV-BO-054",
+      "inventoryFieldName": "posted items",
+      "presentationMode": "READ_ONLY",
+      "sourceProjectionConcept": "Ordered server receipt items",
+      "sourceConstraint": "Only authorized public obligation/ledger references and full decimal-string amounts; no frontend FIFO selection, partial arithmetic or synthetic top-up.",
+      "sourceUnitIds": [
+        "SRC011-U0062"
+      ],
+      "wireFieldTypeNullability": "UNRATIFIED; source concept names do not define JSON properties",
+      "authority": "Current tenant/resource/read scope; sensitive evidence requires separate Files permission",
+      "privacy": "Private command metadata is never product copy; permitted data is escaped text with no sensitive URL/title/history/log/telemetry/storage persistence and default print masking",
+      "originalInventoryField": {
+        "name": "posted items",
+        "sourceRef": {
+          "path": "implementation-playbook-1.0.0/reference/baseline-2.1.0/docs-engineering/frontend/03-TENANT-BACKOFFICE-UX.md",
+          "section": "6B. Debt Write-offs workbench (CHG-0007)",
+          "lineStart": 112,
+          "lineEnd": 112
+        },
+        "projectionStatus": "SOURCE_CONCEPT_ONLY;exact generated DTO field/type/nullability unratified"
+      },
+      "sharedSourceUnits": [
+        "SRC077-U0011",
+        "SRC077-U0013",
+        "SRC077-U0016",
+        "SRC077-U0017",
+        "SRC077-U0019",
+        "SRC077-U0021",
+        "SRC077-U0023",
+        "SRC077-U0024",
+        "SRC077-U0026",
+        "SRC077-U0028",
+        "SRC077-U0033",
+        "SRC077-U0035",
+        "SRC077-U0036",
+        "SRC078-U0009",
+        "SRC078-U0014",
+        "SRC078-U0018",
+        "SRC078-U0020",
+        "SRC015-U0009",
+        "SRC015-U0011"
+      ]
+    },
+    {
+      "screenId": "UIINV-BO-054",
+      "inventoryFieldName": "stopped obligation ref",
+      "presentationMode": "READ_ONLY",
+      "sourceProjectionConcept": "Receipt stopped_at_obligation_ref concept",
+      "sourceConstraint": "Source explicitly permits null when no unpaid obligation remains. Public ref/nullable source concept does not ratify a generated DTO or permit arbitrary obligation selection.",
+      "sourceUnitIds": [
+        "SRC011-U0062"
+      ],
+      "wireFieldTypeNullability": "UNRATIFIED; source concept names do not define JSON properties",
+      "authority": "Current tenant/resource/read scope; sensitive evidence requires separate Files permission",
+      "privacy": "Private command metadata is never product copy; permitted data is escaped text with no sensitive URL/title/history/log/telemetry/storage persistence and default print masking",
+      "originalInventoryField": {
+        "name": "stopped obligation ref",
+        "sourceRef": {
+          "path": "implementation-playbook-1.0.0/reference/baseline-2.1.0/docs-engineering/frontend/03-TENANT-BACKOFFICE-UX.md",
+          "section": "6B. Debt Write-offs workbench (CHG-0007)",
+          "lineStart": 112,
+          "lineEnd": 112
+        },
+        "projectionStatus": "SOURCE_CONCEPT_ONLY;exact generated DTO field/type/nullability unratified"
+      },
+      "sharedSourceUnits": [
+        "SRC077-U0011",
+        "SRC077-U0013",
+        "SRC077-U0016",
+        "SRC077-U0017",
+        "SRC077-U0019",
+        "SRC077-U0021",
+        "SRC077-U0023",
+        "SRC077-U0024",
+        "SRC077-U0026",
+        "SRC077-U0028",
+        "SRC077-U0033",
+        "SRC077-U0035",
+        "SRC077-U0036",
+        "SRC078-U0009",
+        "SRC078-U0014",
+        "SRC078-U0018",
+        "SRC078-U0020",
+        "SRC015-U0009",
+        "SRC015-U0011"
+      ]
+    },
+    {
+      "screenId": "UIINV-BO-054",
+      "inventoryFieldName": "AVAILABLE before/after",
+      "presentationMode": "READ_ONLY",
+      "sourceProjectionConcept": "Server receipt balance snapshots",
+      "sourceConstraint": "Render exact supplied amounts/currency; never calculate a client balance delta or infer risk-release eligibility.",
+      "sourceUnitIds": [
+        "SRC011-U0062",
+        "SRC077-U0017",
+        "SRC077-U0033"
+      ],
+      "wireFieldTypeNullability": "UNRATIFIED; source concept names do not define JSON properties",
+      "authority": "Current tenant/resource/read scope; sensitive evidence requires separate Files permission",
+      "privacy": "Private command metadata is never product copy; permitted data is escaped text with no sensitive URL/title/history/log/telemetry/storage persistence and default print masking",
+      "originalInventoryField": {
+        "name": "AVAILABLE before/after",
+        "sourceRef": {
+          "path": "implementation-playbook-1.0.0/reference/baseline-2.1.0/docs-engineering/frontend/03-TENANT-BACKOFFICE-UX.md",
+          "section": "6B. Debt Write-offs workbench (CHG-0007)",
+          "lineStart": 112,
+          "lineEnd": 112
+        },
+        "projectionStatus": "SOURCE_CONCEPT_ONLY;exact generated DTO field/type/nullability unratified"
+      },
+      "sharedSourceUnits": [
+        "SRC077-U0011",
+        "SRC077-U0013",
+        "SRC077-U0016",
+        "SRC077-U0017",
+        "SRC077-U0019",
+        "SRC077-U0021",
+        "SRC077-U0023",
+        "SRC077-U0024",
+        "SRC077-U0026",
+        "SRC077-U0028",
+        "SRC077-U0033",
+        "SRC077-U0035",
+        "SRC077-U0036",
+        "SRC078-U0009",
+        "SRC078-U0014",
+        "SRC078-U0018",
+        "SRC078-U0020",
+        "SRC015-U0009",
+        "SRC015-U0011"
+      ]
+    },
+    {
+      "screenId": "UIINV-BO-054",
+      "inventoryFieldName": "currency",
+      "presentationMode": "READ_ONLY",
+      "sourceProjectionConcept": "Receipt currency",
+      "sourceConstraint": "Keep server amount/currency pairing; no conversion, mixed-currency sum or reformatted submission.",
+      "sourceUnitIds": [
+        "SRC011-U0062",
+        "SRC077-U0033"
+      ],
+      "wireFieldTypeNullability": "UNRATIFIED; source concept names do not define JSON properties",
+      "authority": "Current tenant/resource/read scope; sensitive evidence requires separate Files permission",
+      "privacy": "Private command metadata is never product copy; permitted data is escaped text with no sensitive URL/title/history/log/telemetry/storage persistence and default print masking",
+      "originalInventoryField": {
+        "name": "currency",
+        "sourceRef": {
+          "path": "implementation-playbook-1.0.0/reference/baseline-2.1.0/docs-engineering/frontend/03-TENANT-BACKOFFICE-UX.md",
+          "section": "6B. Debt Write-offs workbench (CHG-0007)",
+          "lineStart": 112,
+          "lineEnd": 112
+        },
+        "projectionStatus": "SOURCE_CONCEPT_ONLY;exact generated DTO field/type/nullability unratified"
+      },
+      "sharedSourceUnits": [
+        "SRC077-U0011",
+        "SRC077-U0013",
+        "SRC077-U0016",
+        "SRC077-U0017",
+        "SRC077-U0019",
+        "SRC077-U0021",
+        "SRC077-U0023",
+        "SRC077-U0024",
+        "SRC077-U0026",
+        "SRC077-U0028",
+        "SRC077-U0033",
+        "SRC077-U0035",
+        "SRC077-U0036",
+        "SRC078-U0009",
+        "SRC078-U0014",
+        "SRC078-U0018",
+        "SRC078-U0020",
+        "SRC015-U0009",
+        "SRC015-U0011"
+      ]
+    },
+    {
+      "screenId": "UIINV-BO-054",
+      "inventoryFieldName": "executed time",
+      "presentationMode": "READ_ONLY",
+      "sourceProjectionConcept": "Permanent receipt executed_at concept",
+      "sourceConstraint": "Show source-owned receipt time; retries do not replace it with browser time. Timezone/format DTO details remain open.",
+      "sourceUnitIds": [
+        "SRC011-U0062"
+      ],
+      "wireFieldTypeNullability": "UNRATIFIED; source concept names do not define JSON properties",
+      "authority": "Current tenant/resource/read scope; sensitive evidence requires separate Files permission",
+      "privacy": "Private command metadata is never product copy; permitted data is escaped text with no sensitive URL/title/history/log/telemetry/storage persistence and default print masking",
+      "originalInventoryField": {
+        "name": "executed time",
+        "sourceRef": {
+          "path": "implementation-playbook-1.0.0/reference/baseline-2.1.0/docs-engineering/frontend/03-TENANT-BACKOFFICE-UX.md",
+          "section": "6B. Debt Write-offs workbench (CHG-0007)",
+          "lineStart": 112,
+          "lineEnd": 112
+        },
+        "projectionStatus": "SOURCE_CONCEPT_ONLY;exact generated DTO field/type/nullability unratified"
+      },
+      "sharedSourceUnits": [
+        "SRC077-U0011",
+        "SRC077-U0013",
+        "SRC077-U0016",
+        "SRC077-U0017",
+        "SRC077-U0019",
+        "SRC077-U0021",
+        "SRC077-U0023",
+        "SRC077-U0024",
+        "SRC077-U0026",
+        "SRC077-U0028",
+        "SRC077-U0033",
+        "SRC077-U0035",
+        "SRC077-U0036",
+        "SRC078-U0009",
+        "SRC078-U0014",
+        "SRC078-U0018",
+        "SRC078-U0020",
+        "SRC015-U0009",
+        "SRC015-U0011"
+      ]
+    },
+    {
+      "screenId": "UIINV-BO-055",
+      "inventoryFieldName": "full external receipt amount",
+      "presentationMode": "DRAFT_SUBJECT_TO_FULL_EQUALITY",
+      "sourceProjectionConcept": "Actual full external receipt amount/currency",
+      "sourceConstraint": "Server must verify equality to full write-off amount; partial collection is observation/escalation only. No frontend recovery calculation or float credit.",
+      "sourceUnitIds": [
+        "SRC068-U0054",
+        "SRC068-U0055",
+        "SRC068-U0056"
+      ],
+      "wireFieldTypeNullability": "UNRATIFIED; source concept names do not define JSON properties",
+      "authority": "Current tenant/resource/read scope; sensitive evidence requires separate Files permission",
+      "privacy": "Private command metadata is never product copy; permitted data is escaped text with no sensitive URL/title/history/log/telemetry/storage persistence and default print masking",
+      "originalInventoryField": {
+        "name": "full external receipt amount",
+        "sourceRef": {
+          "path": "implementation-playbook-1.0.0/reference/baseline-2.1.0/docs-engineering/frontend/03-TENANT-BACKOFFICE-UX.md",
+          "section": "6B. Debt Write-offs workbench (CHG-0007)",
+          "lineStart": 110,
+          "lineEnd": 112
+        },
+        "projectionStatus": "SOURCE_CONCEPT_ONLY;exact generated DTO field/type/nullability unratified"
+      },
+      "sharedSourceUnits": [
+        "SRC077-U0011",
+        "SRC077-U0013",
+        "SRC077-U0016",
+        "SRC077-U0017",
+        "SRC077-U0019",
+        "SRC077-U0021",
+        "SRC077-U0023",
+        "SRC077-U0024",
+        "SRC077-U0026",
+        "SRC077-U0028",
+        "SRC077-U0033",
+        "SRC077-U0035",
+        "SRC077-U0036",
+        "SRC078-U0009",
+        "SRC078-U0014",
+        "SRC078-U0018",
+        "SRC078-U0020",
+        "SRC015-U0009",
+        "SRC015-U0011"
+      ]
+    },
+    {
+      "screenId": "UIINV-BO-055",
+      "inventoryFieldName": "evidence",
+      "presentationMode": "PROTECTED_DRAFT_AND_READ",
+      "sourceProjectionConcept": "Verified actual receipt and authorized-recipient evidence",
+      "sourceConstraint": "Clean evidence hashes, actual receipt date, recipient party/type/reference and external reference/scope must be sealed as source requires; exact wire fields remain open. A promise/slip is not proof of receipt.",
+      "sourceUnitIds": [
+        "SRC068-U0054",
+        "SRC068-U0055"
+      ],
+      "wireFieldTypeNullability": "UNRATIFIED; source concept names do not define JSON properties",
+      "authority": "Current tenant/resource/read scope; sensitive evidence requires separate Files permission",
+      "privacy": "Private command metadata is never product copy; permitted data is escaped text with no sensitive URL/title/history/log/telemetry/storage persistence and default print masking",
+      "originalInventoryField": {
+        "name": "evidence",
+        "sourceRef": {
+          "path": "implementation-playbook-1.0.0/reference/baseline-2.1.0/docs-engineering/frontend/03-TENANT-BACKOFFICE-UX.md",
+          "section": "6B. Debt Write-offs workbench (CHG-0007)",
+          "lineStart": 110,
+          "lineEnd": 112
+        },
+        "projectionStatus": "SOURCE_CONCEPT_ONLY;exact generated DTO field/type/nullability unratified"
+      },
+      "sharedSourceUnits": [
+        "SRC077-U0011",
+        "SRC077-U0013",
+        "SRC077-U0016",
+        "SRC077-U0017",
+        "SRC077-U0019",
+        "SRC077-U0021",
+        "SRC077-U0023",
+        "SRC077-U0024",
+        "SRC077-U0026",
+        "SRC077-U0028",
+        "SRC077-U0033",
+        "SRC077-U0035",
+        "SRC077-U0036",
+        "SRC078-U0009",
+        "SRC078-U0014",
+        "SRC078-U0018",
+        "SRC078-U0020",
+        "SRC015-U0009",
+        "SRC015-U0011"
+      ]
+    },
+    {
+      "screenId": "UIINV-BO-055",
+      "inventoryFieldName": "separate approved recovery policy",
+      "presentationMode": "SELECT_FROM_CURRENT_AUTHORIZED_POLICY",
+      "sourceProjectionConcept": "Effective full-external-recovery policy/version",
+      "sourceConstraint": "Write-off approval alone does not enable receipt recording; consented policy must explicitly permit full external recovery.",
+      "sourceUnitIds": [
+        "SRC068-U0054",
+        "SRC068-U0055"
+      ],
+      "wireFieldTypeNullability": "UNRATIFIED; source concept names do not define JSON properties",
+      "authority": "Current tenant/resource/read scope; sensitive evidence requires separate Files permission",
+      "privacy": "Private command metadata is never product copy; permitted data is escaped text with no sensitive URL/title/history/log/telemetry/storage persistence and default print masking",
+      "originalInventoryField": {
+        "name": "separate approved recovery policy",
+        "sourceRef": {
+          "path": "implementation-playbook-1.0.0/reference/baseline-2.1.0/docs-engineering/frontend/03-TENANT-BACKOFFICE-UX.md",
+          "section": "6B. Debt Write-offs workbench (CHG-0007)",
+          "lineStart": 110,
+          "lineEnd": 112
+        },
+        "projectionStatus": "SOURCE_CONCEPT_ONLY;exact generated DTO field/type/nullability unratified"
+      },
+      "sharedSourceUnits": [
+        "SRC077-U0011",
+        "SRC077-U0013",
+        "SRC077-U0016",
+        "SRC077-U0017",
+        "SRC077-U0019",
+        "SRC077-U0021",
+        "SRC077-U0023",
+        "SRC077-U0024",
+        "SRC077-U0026",
+        "SRC077-U0028",
+        "SRC077-U0033",
+        "SRC077-U0035",
+        "SRC077-U0036",
+        "SRC078-U0009",
+        "SRC078-U0014",
+        "SRC078-U0018",
+        "SRC078-U0020",
+        "SRC015-U0009",
+        "SRC015-U0011"
+      ]
+    },
+    {
+      "screenId": "UIINV-BO-055",
+      "inventoryFieldName": "reason",
+      "presentationMode": "DRAFT_BEFORE_SEAL",
+      "sourceProjectionConcept": "Receipt proposal reason",
+      "sourceConstraint": "Seal reason with full receipt tuple; no material edits after submission and no original receipt edits after recording.",
+      "sourceUnitIds": [
+        "SRC068-U0055",
+        "SRC068-U0058"
+      ],
+      "wireFieldTypeNullability": "UNRATIFIED; source concept names do not define JSON properties",
+      "authority": "Current tenant/resource/read scope; sensitive evidence requires separate Files permission",
+      "privacy": "Private command metadata is never product copy; permitted data is escaped text with no sensitive URL/title/history/log/telemetry/storage persistence and default print masking",
+      "originalInventoryField": {
+        "name": "reason",
+        "sourceRef": {
+          "path": "implementation-playbook-1.0.0/reference/baseline-2.1.0/docs-engineering/frontend/03-TENANT-BACKOFFICE-UX.md",
+          "section": "6B. Debt Write-offs workbench (CHG-0007)",
+          "lineStart": 110,
+          "lineEnd": 112
+        },
+        "projectionStatus": "SOURCE_CONCEPT_ONLY;exact generated DTO field/type/nullability unratified"
+      },
+      "sharedSourceUnits": [
+        "SRC077-U0011",
+        "SRC077-U0013",
+        "SRC077-U0016",
+        "SRC077-U0017",
+        "SRC077-U0019",
+        "SRC077-U0021",
+        "SRC077-U0023",
+        "SRC077-U0024",
+        "SRC077-U0026",
+        "SRC077-U0028",
+        "SRC077-U0033",
+        "SRC077-U0035",
+        "SRC077-U0036",
+        "SRC078-U0009",
+        "SRC078-U0014",
+        "SRC078-U0018",
+        "SRC078-U0020",
+        "SRC015-U0009",
+        "SRC015-U0011"
+      ]
+    },
+    {
+      "screenId": "UIINV-BO-055",
+      "inventoryFieldName": "maker/checker",
+      "presentationMode": "READ_ONLY",
+      "sourceProjectionConcept": "Two current eligible record_recovery holders",
+      "sourceConstraint": "Two distinct approvers and MFA required for recording; do not misapply this as a new dual requirement on a later dispute annotation.",
+      "sourceUnitIds": [
+        "SRC068-U0055",
+        "SRC011-U0064"
+      ],
+      "wireFieldTypeNullability": "UNRATIFIED; source concept names do not define JSON properties",
+      "authority": "Current tenant/resource/read scope; sensitive evidence requires separate Files permission",
+      "privacy": "Private command metadata is never product copy; permitted data is escaped text with no sensitive URL/title/history/log/telemetry/storage persistence and default print masking",
+      "originalInventoryField": {
+        "name": "maker/checker",
+        "sourceRef": {
+          "path": "implementation-playbook-1.0.0/reference/baseline-2.1.0/docs-engineering/frontend/03-TENANT-BACKOFFICE-UX.md",
+          "section": "6B. Debt Write-offs workbench (CHG-0007)",
+          "lineStart": 110,
+          "lineEnd": 112
+        },
+        "projectionStatus": "SOURCE_CONCEPT_ONLY;exact generated DTO field/type/nullability unratified"
+      },
+      "sharedSourceUnits": [
+        "SRC077-U0011",
+        "SRC077-U0013",
+        "SRC077-U0016",
+        "SRC077-U0017",
+        "SRC077-U0019",
+        "SRC077-U0021",
+        "SRC077-U0023",
+        "SRC077-U0024",
+        "SRC077-U0026",
+        "SRC077-U0028",
+        "SRC077-U0033",
+        "SRC077-U0035",
+        "SRC077-U0036",
+        "SRC078-U0009",
+        "SRC078-U0014",
+        "SRC078-U0018",
+        "SRC078-U0020",
+        "SRC015-U0009",
+        "SRC015-U0011"
+      ]
+    },
+    {
+      "screenId": "UIINV-BO-055",
+      "inventoryFieldName": "receipt state",
+      "presentationMode": "READ_ONLY",
+      "sourceProjectionConcept": "OPEN/APPROVAL_PENDING/APPROVED/RECORDED or pre-record exits",
+      "sourceConstraint": "Recorded receipt remains separate from WRITTEN_OFF obligation and live verification. No new receipt/reopening/float effect from a state badge.",
+      "sourceUnitIds": [
+        "SRC068-U0055",
+        "SRC068-U0056",
+        "SRC068-U0057"
+      ],
+      "wireFieldTypeNullability": "UNRATIFIED; source concept names do not define JSON properties",
+      "authority": "Current tenant/resource/read scope; sensitive evidence requires separate Files permission",
+      "privacy": "Private command metadata is never product copy; permitted data is escaped text with no sensitive URL/title/history/log/telemetry/storage persistence and default print masking",
+      "originalInventoryField": {
+        "name": "receipt state",
+        "sourceRef": {
+          "path": "implementation-playbook-1.0.0/reference/baseline-2.1.0/docs-engineering/frontend/03-TENANT-BACKOFFICE-UX.md",
+          "section": "6B. Debt Write-offs workbench (CHG-0007)",
+          "lineStart": 110,
+          "lineEnd": 112
+        },
+        "projectionStatus": "SOURCE_CONCEPT_ONLY;exact generated DTO field/type/nullability unratified"
+      },
+      "sharedSourceUnits": [
+        "SRC077-U0011",
+        "SRC077-U0013",
+        "SRC077-U0016",
+        "SRC077-U0017",
+        "SRC077-U0019",
+        "SRC077-U0021",
+        "SRC077-U0023",
+        "SRC077-U0024",
+        "SRC077-U0026",
+        "SRC077-U0028",
+        "SRC077-U0033",
+        "SRC077-U0035",
+        "SRC077-U0036",
+        "SRC078-U0009",
+        "SRC078-U0014",
+        "SRC078-U0018",
+        "SRC078-U0020",
+        "SRC015-U0009",
+        "SRC015-U0011"
+      ]
+    },
+    {
+      "screenId": "UIINV-BO-056",
+      "inventoryFieldName": "original RECORDED receipt",
+      "presentationMode": "READ_ONLY_IMMUTABLE",
+      "sourceProjectionConcept": "Original amount/reference/recipient/recorded status",
+      "sourceConstraint": "No editing/deleting/replacement/second receipt; external cash return is outside this workflow.",
+      "sourceUnitIds": [
+        "SRC068-U0057",
+        "SRC068-U0058"
+      ],
+      "wireFieldTypeNullability": "UNRATIFIED; source concept names do not define JSON properties",
+      "authority": "Current tenant/resource/read scope; sensitive evidence requires separate Files permission",
+      "privacy": "Private command metadata is never product copy; permitted data is escaped text with no sensitive URL/title/history/log/telemetry/storage persistence and default print masking",
+      "originalInventoryField": {
+        "name": "original RECORDED receipt",
+        "sourceRef": {
+          "path": "implementation-playbook-1.0.0/reference/baseline-2.1.0/docs-engineering/frontend/03-TENANT-BACKOFFICE-UX.md",
+          "section": "6B. Debt Write-offs workbench (CHG-0007)",
+          "lineStart": 110,
+          "lineEnd": 110
+        },
+        "projectionStatus": "SOURCE_CONCEPT_ONLY;exact generated DTO field/type/nullability unratified"
+      },
+      "sharedSourceUnits": [
+        "SRC077-U0011",
+        "SRC077-U0013",
+        "SRC077-U0016",
+        "SRC077-U0017",
+        "SRC077-U0019",
+        "SRC077-U0021",
+        "SRC077-U0023",
+        "SRC077-U0024",
+        "SRC077-U0026",
+        "SRC077-U0028",
+        "SRC077-U0033",
+        "SRC077-U0035",
+        "SRC077-U0036",
+        "SRC078-U0009",
+        "SRC078-U0014",
+        "SRC078-U0018",
+        "SRC078-U0020",
+        "SRC015-U0009",
+        "SRC015-U0011"
+      ]
+    },
+    {
+      "screenId": "UIINV-BO-056",
+      "inventoryFieldName": "live verification badge",
+      "presentationMode": "READ_ONLY",
+      "sourceProjectionConcept": "Current owner receipt verification projection",
+      "sourceConstraint": "DISPUTED leaves original receipt RECORDED and excludes its amount from verified totals. Never infer restoration from local dismissal or notes.",
+      "sourceUnitIds": [
+        "SRC068-U0057",
+        "SRC011-U0064"
+      ],
+      "wireFieldTypeNullability": "UNRATIFIED; source concept names do not define JSON properties",
+      "authority": "Current tenant/resource/read scope; sensitive evidence requires separate Files permission",
+      "privacy": "Private command metadata is never product copy; permitted data is escaped text with no sensitive URL/title/history/log/telemetry/storage persistence and default print masking",
+      "originalInventoryField": {
+        "name": "live verification badge",
+        "sourceRef": {
+          "path": "implementation-playbook-1.0.0/reference/baseline-2.1.0/docs-engineering/frontend/03-TENANT-BACKOFFICE-UX.md",
+          "section": "6B. Debt Write-offs workbench (CHG-0007)",
+          "lineStart": 110,
+          "lineEnd": 110
+        },
+        "projectionStatus": "SOURCE_CONCEPT_ONLY;exact generated DTO field/type/nullability unratified"
+      },
+      "sharedSourceUnits": [
+        "SRC077-U0011",
+        "SRC077-U0013",
+        "SRC077-U0016",
+        "SRC077-U0017",
+        "SRC077-U0019",
+        "SRC077-U0021",
+        "SRC077-U0023",
+        "SRC077-U0024",
+        "SRC077-U0026",
+        "SRC077-U0028",
+        "SRC077-U0033",
+        "SRC077-U0035",
+        "SRC077-U0036",
+        "SRC078-U0009",
+        "SRC078-U0014",
+        "SRC078-U0018",
+        "SRC078-U0020",
+        "SRC015-U0009",
+        "SRC015-U0011"
+      ]
+    },
+    {
+      "screenId": "UIINV-BO-056",
+      "inventoryFieldName": "immutable dispute evidence",
+      "presentationMode": "PROTECTED_APPEND_AND_READ",
+      "sourceProjectionConcept": "Append-only dispute annotation and evidence",
+      "sourceConstraint": "Current record_recovery/MFA/version required; preserve immutable prior receipt and dispute evidence with separate Files scope.",
+      "sourceUnitIds": [
+        "SRC011-U0056",
+        "SRC068-U0057"
+      ],
+      "wireFieldTypeNullability": "UNRATIFIED; source concept names do not define JSON properties",
+      "authority": "Current tenant/resource/read scope; sensitive evidence requires separate Files permission",
+      "privacy": "Private command metadata is never product copy; permitted data is escaped text with no sensitive URL/title/history/log/telemetry/storage persistence and default print masking",
+      "originalInventoryField": {
+        "name": "immutable dispute evidence",
+        "sourceRef": {
+          "path": "implementation-playbook-1.0.0/reference/baseline-2.1.0/docs-engineering/frontend/03-TENANT-BACKOFFICE-UX.md",
+          "section": "6B. Debt Write-offs workbench (CHG-0007)",
+          "lineStart": 110,
+          "lineEnd": 110
+        },
+        "projectionStatus": "SOURCE_CONCEPT_ONLY;exact generated DTO field/type/nullability unratified"
+      },
+      "sharedSourceUnits": [
+        "SRC077-U0011",
+        "SRC077-U0013",
+        "SRC077-U0016",
+        "SRC077-U0017",
+        "SRC077-U0019",
+        "SRC077-U0021",
+        "SRC077-U0023",
+        "SRC077-U0024",
+        "SRC077-U0026",
+        "SRC077-U0028",
+        "SRC077-U0033",
+        "SRC077-U0035",
+        "SRC077-U0036",
+        "SRC078-U0009",
+        "SRC078-U0014",
+        "SRC078-U0018",
+        "SRC078-U0020",
+        "SRC015-U0009",
+        "SRC015-U0011"
+      ]
+    },
+    {
+      "screenId": "UIINV-BO-056",
+      "inventoryFieldName": "reason",
+      "presentationMode": "DRAFT_FOR_NEW_DISPUTE_INTENT",
+      "sourceProjectionConcept": "Reason in current-version dispute payload",
+      "sourceConstraint": "Reason/evidence attach a new immutable dispute fact; they do not edit the original receipt. Bound to Idempotency-Key and current projection CAS.",
+      "sourceUnitIds": [
+        "SRC011-U0056",
+        "SRC011-U0064"
+      ],
+      "wireFieldTypeNullability": "UNRATIFIED; source concept names do not define JSON properties",
+      "authority": "Current tenant/resource/read scope; sensitive evidence requires separate Files permission",
+      "privacy": "Private command metadata is never product copy; permitted data is escaped text with no sensitive URL/title/history/log/telemetry/storage persistence and default print masking",
+      "originalInventoryField": {
+        "name": "reason",
+        "sourceRef": {
+          "path": "implementation-playbook-1.0.0/reference/baseline-2.1.0/docs-engineering/frontend/03-TENANT-BACKOFFICE-UX.md",
+          "section": "6B. Debt Write-offs workbench (CHG-0007)",
+          "lineStart": 110,
+          "lineEnd": 110
+        },
+        "projectionStatus": "SOURCE_CONCEPT_ONLY;exact generated DTO field/type/nullability unratified"
+      },
+      "sharedSourceUnits": [
+        "SRC077-U0011",
+        "SRC077-U0013",
+        "SRC077-U0016",
+        "SRC077-U0017",
+        "SRC077-U0019",
+        "SRC077-U0021",
+        "SRC077-U0023",
+        "SRC077-U0024",
+        "SRC077-U0026",
+        "SRC077-U0028",
+        "SRC077-U0033",
+        "SRC077-U0035",
+        "SRC077-U0036",
+        "SRC078-U0009",
+        "SRC078-U0014",
+        "SRC078-U0018",
+        "SRC078-U0020",
+        "SRC015-U0009",
+        "SRC015-U0011"
+      ]
+    },
+    {
+      "screenId": "UIINV-BO-056",
+      "inventoryFieldName": "current version",
+      "presentationMode": "PRIVATE_COMMAND_METADATA_NOT_RENDERED",
+      "sourceProjectionConcept": "Latest receipt/projection version at submit",
+      "sourceConstraint": "Read current cache version at submit and carry privately in API DTO;409 refresh requires reconfirmation, not auto-resubmit.",
+      "sourceUnitIds": [
+        "SRC011-U0056",
+        "SRC011-U0064",
+        "SRC077-U0021"
+      ],
+      "wireFieldTypeNullability": "UNRATIFIED; source concept names do not define JSON properties",
+      "authority": "Current tenant/resource/read scope; sensitive evidence requires separate Files permission",
+      "privacy": "Private command metadata is never product copy; permitted data is escaped text with no sensitive URL/title/history/log/telemetry/storage persistence and default print masking",
+      "originalInventoryField": {
+        "name": "current version",
+        "sourceRef": {
+          "path": "implementation-playbook-1.0.0/reference/baseline-2.1.0/docs-engineering/frontend/03-TENANT-BACKOFFICE-UX.md",
+          "section": "6B. Debt Write-offs workbench (CHG-0007)",
+          "lineStart": 110,
+          "lineEnd": 110
+        },
+        "projectionStatus": "SOURCE_CONCEPT_ONLY;exact generated DTO field/type/nullability unratified"
+      },
+      "sharedSourceUnits": [
+        "SRC077-U0011",
+        "SRC077-U0013",
+        "SRC077-U0016",
+        "SRC077-U0017",
+        "SRC077-U0019",
+        "SRC077-U0021",
+        "SRC077-U0023",
+        "SRC077-U0024",
+        "SRC077-U0026",
+        "SRC077-U0028",
+        "SRC077-U0033",
+        "SRC077-U0035",
+        "SRC077-U0036",
+        "SRC078-U0009",
+        "SRC078-U0014",
+        "SRC078-U0018",
+        "SRC078-U0020",
+        "SRC015-U0009",
+        "SRC015-U0011"
+      ]
+    },
+    {
+      "screenId": "UIINV-BO-056",
+      "inventoryFieldName": "verified totals",
+      "presentationMode": "READ_ONLY",
+      "sourceProjectionConcept": "Server-owned verified recovery projection",
+      "sourceConstraint": "Exclude disputed receipt only through authoritative projection; no client arithmetic, optimistic totals or rewriting published artifacts.",
+      "sourceUnitIds": [
+        "SRC068-U0057",
+        "SRC068-U0058",
+        "SRC077-U0035"
+      ],
+      "wireFieldTypeNullability": "UNRATIFIED; source concept names do not define JSON properties",
+      "authority": "Current tenant/resource/read scope; sensitive evidence requires separate Files permission",
+      "privacy": "Private command metadata is never product copy; permitted data is escaped text with no sensitive URL/title/history/log/telemetry/storage persistence and default print masking",
+      "originalInventoryField": {
+        "name": "verified totals",
+        "sourceRef": {
+          "path": "implementation-playbook-1.0.0/reference/baseline-2.1.0/docs-engineering/frontend/03-TENANT-BACKOFFICE-UX.md",
+          "section": "6B. Debt Write-offs workbench (CHG-0007)",
+          "lineStart": 110,
+          "lineEnd": 110
+        },
+        "projectionStatus": "SOURCE_CONCEPT_ONLY;exact generated DTO field/type/nullability unratified"
+      },
+      "sharedSourceUnits": [
+        "SRC077-U0011",
+        "SRC077-U0013",
+        "SRC077-U0016",
+        "SRC077-U0017",
+        "SRC077-U0019",
+        "SRC077-U0021",
+        "SRC077-U0023",
+        "SRC077-U0024",
+        "SRC077-U0026",
+        "SRC077-U0028",
+        "SRC077-U0033",
+        "SRC077-U0035",
+        "SRC077-U0036",
+        "SRC078-U0009",
+        "SRC078-U0014",
+        "SRC078-U0018",
+        "SRC078-U0020",
+        "SRC015-U0009",
+        "SRC015-U0011"
+      ]
+    }
+  ],
+  "actions": [
+    {
+      "screenId": "UIINV-BO-051",
+      "bindingKey": "debt-read",
+      "sourceAuthority": "debt_writeoffs.view; masked evidence authorized separately",
+      "sourcePreconditions": "Current tenant/resource read scope; policy-disabled operations do not remove permitted existing-case visibility.",
+      "authoritativeOutcome": "Current case/history projection only; no mutation.",
+      "uncertainResponse": "Retry only a current authorized read; clear unauthorized details on context loss.",
+      "sourceUnitIds": [
+        "SRC011-U0047",
+        "SRC072-U0052",
+        "SRC125-U0059"
+      ],
+      "liveBinding": "OPEN_OWNER_CONTRACT_REQUIRED; no route, permission or financial execution is generated",
+      "originalInventoryAction": {
+        "name": "debt read",
+        "bindingKey": "debt-read",
+        "sourceRef": {
+          "path": "implementation-playbook-1.0.0/reference/baseline-2.1.0/docs-engineering/frontend/03-TENANT-BACKOFFICE-UX.md",
+          "section": "6B. Debt Write-offs workbench (CHG-0007)",
+          "lineStart": 106,
+          "lineEnd": 110
+        },
+        "apiSourceRef": {
+          "path": "implementation-playbook-1.0.0/reference/baseline-2.1.0/docs-engineering/api/05-BACKOFFICE-API.md",
+          "section": "9. Debt resolution and transfer corrections (CHG-0007)",
+          "lineStart": 79,
+          "lineEnd": 79
+        },
+        "route": "GET /debt-writeoffs[/{ref}]",
+        "permission": "debt_writeoffs.view",
+        "permissionSourceRefs": [
+          {
+            "path": "implementation-playbook-1.0.0/reference/baseline-2.1.0/docs-engineering/security/03-IAM-RBAC-SECURITY.md",
+            "section": "3. Permission catalog",
+            "lineStart": 39,
+            "lineEnd": 62
+          },
+          {
+            "path": "implementation-playbook-1.0.0/reference/baseline-2.1.0/docs-engineering/security/13-DEFAULT-ROLE-TEMPLATES.md",
+            "section": "4. Matrix (normative interim default)",
+            "lineStart": 48,
+            "lineEnd": 106
+          },
+          {
+            "path": "implementation-playbook-1.0.0/reference/baseline-2.1.0/docs-engineering/security/13-DEFAULT-ROLE-TEMPLATES.md",
+            "section": "12. Extension template matrix (CHG-0007; canonical meanings → security/03 §14)",
+            "lineStart": 157,
+            "lineEnd": 177
+          }
+        ],
+        "contractStatus": "SOURCE_ROUTE_PARTIAL_DTO_UNRATIFIED",
+        "dto": {
+          "status": "UNRATIFIED",
+          "sourceDescription": "| `GET /debt-writeoffs[/{ref}]` | case, original obligation, immutable notes, approval/recovery links; masked evidence links authorized separately | debt_writeoffs.view |"
+        },
+        "disabledBehavior": "No live binding;financial/unknown-authority actions disabled;fixture-only illustration permitted"
+      },
+      "sourceRouteRaw": "GET /debt-writeoffs[/{ref}]",
+      "originalPermissionRaw": "debt_writeoffs.view",
+      "sharedSourceUnits": [
+        "SRC077-U0011",
+        "SRC077-U0013",
+        "SRC077-U0016",
+        "SRC077-U0017",
+        "SRC077-U0019",
+        "SRC077-U0021",
+        "SRC077-U0023",
+        "SRC077-U0024",
+        "SRC077-U0026",
+        "SRC077-U0028",
+        "SRC077-U0033",
+        "SRC077-U0035",
+        "SRC077-U0036",
+        "SRC078-U0009",
+        "SRC078-U0014",
+        "SRC078-U0018",
+        "SRC078-U0020",
+        "SRC015-U0009",
+        "SRC015-U0011"
+      ]
+    },
+    {
+      "screenId": "UIINV-BO-051",
+      "bindingKey": "open-debt-proposal",
+      "sourceAuthority": "OPEN_AFFORDANCE_MAPPING: frontend proposal owner is debt_writeoffs.propose; exact allowed-action projection remains unratified",
+      "sourcePreconditions": "Local navigation/draft affordance has no source mutation route. Do not convert opening a form into case creation or grant authority from a template.",
+      "authoritativeOutcome": "Only local form/navigation state; create is a separate source command.",
+      "uncertainResponse": "Closing a form does not prove a previously submitted command was canceled; reconcile any existing intent before a new submission.",
+      "sourceUnitIds": [
+        "SRC072-U0052",
+        "SRC011-U0048",
+        "SRC077-U0012"
+      ],
+      "liveBinding": "OPEN_OWNER_CONTRACT_REQUIRED; no route, permission or financial execution is generated",
+      "originalInventoryAction": {
+        "name": "open debt proposal",
+        "bindingKey": "open-debt-proposal",
+        "sourceRef": {
+          "path": "implementation-playbook-1.0.0/reference/baseline-2.1.0/docs-engineering/frontend/03-TENANT-BACKOFFICE-UX.md",
+          "section": "6B. Debt Write-offs workbench (CHG-0007)",
+          "lineStart": 106,
+          "lineEnd": 110
+        },
+        "apiSourceRef": null,
+        "route": null,
+        "permission": "CONTRACT_REQUIRED: exact per-action permission/allowed-action mapping",
+        "permissionSourceRefs": [
+          {
+            "path": "implementation-playbook-1.0.0/reference/baseline-2.1.0/docs-engineering/security/03-IAM-RBAC-SECURITY.md",
+            "section": "3. Permission catalog",
+            "lineStart": 39,
+            "lineEnd": 62
+          },
+          {
+            "path": "implementation-playbook-1.0.0/reference/baseline-2.1.0/docs-engineering/security/13-DEFAULT-ROLE-TEMPLATES.md",
+            "section": "4. Matrix (normative interim default)",
+            "lineStart": 48,
+            "lineEnd": 106
+          },
+          {
+            "path": "implementation-playbook-1.0.0/reference/baseline-2.1.0/docs-engineering/security/13-DEFAULT-ROLE-TEMPLATES.md",
+            "section": "12. Extension template matrix (CHG-0007; canonical meanings → security/03 §14)",
+            "lineStart": 157,
+            "lineEnd": 177
+          }
+        ],
+        "contractStatus": "LOCAL_NAVIGATION_TARGET_CONTRACT_REQUIRED",
+        "dto": {
+          "status": "UNRATIFIED",
+          "sourceDescription": null
+        },
+        "disabledBehavior": "No live binding;financial/unknown-authority actions disabled;fixture-only illustration permitted"
+      },
+      "sourceRouteRaw": null,
+      "originalPermissionRaw": "CONTRACT_REQUIRED: exact per-action permission/allowed-action mapping",
+      "sharedSourceUnits": [
+        "SRC077-U0011",
+        "SRC077-U0013",
+        "SRC077-U0016",
+        "SRC077-U0017",
+        "SRC077-U0019",
+        "SRC077-U0021",
+        "SRC077-U0023",
+        "SRC077-U0024",
+        "SRC077-U0026",
+        "SRC077-U0028",
+        "SRC077-U0033",
+        "SRC077-U0035",
+        "SRC077-U0036",
+        "SRC078-U0009",
+        "SRC078-U0014",
+        "SRC078-U0018",
+        "SRC078-U0020",
+        "SRC015-U0009",
+        "SRC015-U0011"
+      ]
+    },
+    {
+      "screenId": "UIINV-BO-052",
+      "bindingKey": "debt-create",
+      "sourceAuthority": "debt_writeoffs.propose + source-required MFA",
+      "sourcePreconditions": "Current scope/effective approved loss policy and eligible full obligation; immutable amount/currency/original derived server-side; no duplicate active/executed case.",
+      "authoritativeOutcome": "201 OPEN case, not approval or write-off.",
+      "uncertainResponse": "After uncertainty, reconcile the existing permanent resource/approval/receipt and keep the unchanged eligible intent; do not assume rollback, manufacture a new financial intent or replay after changed facts. Current versions are read at submit;409 refresh requires fresh confirmation.",
+      "sourceUnitIds": [
+        "SRC011-U0048",
+        "SRC125-U0060",
+        "SRC068-U0014",
+        "SRC068-U0024",
+        "SRC072-U0052"
+      ],
+      "liveBinding": "OPEN_OWNER_CONTRACT_REQUIRED; no route, permission or financial execution is generated",
+      "originalInventoryAction": {
+        "name": "debt create",
+        "bindingKey": "debt-create",
+        "sourceRef": {
+          "path": "implementation-playbook-1.0.0/reference/baseline-2.1.0/docs-engineering/frontend/03-TENANT-BACKOFFICE-UX.md",
+          "section": "6B. Debt Write-offs workbench (CHG-0007)",
+          "lineStart": 108,
+          "lineEnd": 114
+        },
+        "apiSourceRef": {
+          "path": "implementation-playbook-1.0.0/reference/baseline-2.1.0/docs-engineering/api/05-BACKOFFICE-API.md",
+          "section": "9. Debt resolution and transfer corrections (CHG-0007)",
+          "lineStart": 80,
+          "lineEnd": 80
+        },
+        "route": "POST /pending-reversals/{ref}/writeoff",
+        "permission": "debt_writeoffs.propose;MFA;approved complete policy",
+        "permissionSourceRefs": [
+          {
+            "path": "implementation-playbook-1.0.0/reference/baseline-2.1.0/docs-engineering/security/03-IAM-RBAC-SECURITY.md",
+            "section": "3. Permission catalog",
+            "lineStart": 39,
+            "lineEnd": 62
+          },
+          {
+            "path": "implementation-playbook-1.0.0/reference/baseline-2.1.0/docs-engineering/security/13-DEFAULT-ROLE-TEMPLATES.md",
+            "section": "4. Matrix (normative interim default)",
+            "lineStart": 48,
+            "lineEnd": 106
+          },
+          {
+            "path": "implementation-playbook-1.0.0/reference/baseline-2.1.0/docs-engineering/security/13-DEFAULT-ROLE-TEMPLATES.md",
+            "section": "12. Extension template matrix (CHG-0007; canonical meanings → security/03 §14)",
+            "lineStart": 157,
+            "lineEnd": 177
+          }
+        ],
+        "contractStatus": "SOURCE_ROUTE_PARTIAL_DTO_UNRATIFIED",
+        "dto": {
+          "status": "UNRATIFIED",
+          "sourceDescription": "| `POST /pending-reversals/{ref}/writeoff` | `{policy_id,reason,evidence_refs}` → 201 OPEN case; amount/currency/original derived from obligation, never client overwritten | debt_writeoffs.propose |"
+        },
+        "disabledBehavior": "No live binding;financial/unknown-authority actions disabled;fixture-only illustration permitted"
+      },
+      "sourceRouteRaw": "POST /pending-reversals/{ref}/writeoff",
+      "originalPermissionRaw": "debt_writeoffs.propose;MFA;approved complete policy",
+      "sharedSourceUnits": [
+        "SRC077-U0011",
+        "SRC077-U0013",
+        "SRC077-U0016",
+        "SRC077-U0017",
+        "SRC077-U0019",
+        "SRC077-U0021",
+        "SRC077-U0023",
+        "SRC077-U0024",
+        "SRC077-U0026",
+        "SRC077-U0028",
+        "SRC077-U0033",
+        "SRC077-U0035",
+        "SRC077-U0036",
+        "SRC078-U0009",
+        "SRC078-U0014",
+        "SRC078-U0018",
+        "SRC078-U0020",
+        "SRC015-U0009",
+        "SRC015-U0011"
+      ]
+    },
+    {
+      "screenId": "UIINV-BO-052",
+      "bindingKey": "debt-notes",
+      "sourceAuthority": "debt_writeoffs.propose with source MFA/current role scope",
+      "sourcePreconditions": "Permitted case/notes scope and separately authorized evidence; post-seal additions never mutate approved payload.",
+      "authoritativeOutcome": "Append immutable note/evidence only; no financial effect.",
+      "uncertainResponse": "After uncertainty, reconcile the existing permanent resource/approval/receipt and keep the unchanged eligible intent; do not assume rollback, manufacture a new financial intent or replay after changed facts. Current versions are read at submit;409 refresh requires fresh confirmation.",
+      "sourceUnitIds": [
+        "SRC011-U0051",
+        "SRC125-U0060",
+        "SRC068-U0025"
+      ],
+      "liveBinding": "OPEN_OWNER_CONTRACT_REQUIRED; no route, permission or financial execution is generated",
+      "originalInventoryAction": {
+        "name": "debt notes",
+        "bindingKey": "debt-notes",
+        "sourceRef": {
+          "path": "implementation-playbook-1.0.0/reference/baseline-2.1.0/docs-engineering/frontend/03-TENANT-BACKOFFICE-UX.md",
+          "section": "6B. Debt Write-offs workbench (CHG-0007)",
+          "lineStart": 108,
+          "lineEnd": 114
+        },
+        "apiSourceRef": {
+          "path": "implementation-playbook-1.0.0/reference/baseline-2.1.0/docs-engineering/api/05-BACKOFFICE-API.md",
+          "section": "9. Debt resolution and transfer corrections (CHG-0007)",
+          "lineStart": 83,
+          "lineEnd": 83
+        },
+        "route": "POST /debt-writeoffs/{ref}/notes",
+        "permission": "debt_writeoffs.propose",
+        "permissionSourceRefs": [
+          {
+            "path": "implementation-playbook-1.0.0/reference/baseline-2.1.0/docs-engineering/security/03-IAM-RBAC-SECURITY.md",
+            "section": "3. Permission catalog",
+            "lineStart": 39,
+            "lineEnd": 62
+          },
+          {
+            "path": "implementation-playbook-1.0.0/reference/baseline-2.1.0/docs-engineering/security/13-DEFAULT-ROLE-TEMPLATES.md",
+            "section": "4. Matrix (normative interim default)",
+            "lineStart": 48,
+            "lineEnd": 106
+          },
+          {
+            "path": "implementation-playbook-1.0.0/reference/baseline-2.1.0/docs-engineering/security/13-DEFAULT-ROLE-TEMPLATES.md",
+            "section": "12. Extension template matrix (CHG-0007; canonical meanings → security/03 §14)",
+            "lineStart": 157,
+            "lineEnd": 177
+          }
+        ],
+        "contractStatus": "SOURCE_ROUTE_PARTIAL_DTO_UNRATIFIED",
+        "dto": {
+          "status": "UNRATIFIED",
+          "sourceDescription": "| `POST /debt-writeoffs/{ref}/notes` | append note/evidence; post-seal notes never mutate approved payload | debt_writeoffs.propose |"
+        },
+        "disabledBehavior": "No live binding;financial/unknown-authority actions disabled;fixture-only illustration permitted"
+      },
+      "sourceRouteRaw": "POST /debt-writeoffs/{ref}/notes",
+      "originalPermissionRaw": "debt_writeoffs.propose",
+      "sharedSourceUnits": [
+        "SRC077-U0011",
+        "SRC077-U0013",
+        "SRC077-U0016",
+        "SRC077-U0017",
+        "SRC077-U0019",
+        "SRC077-U0021",
+        "SRC077-U0023",
+        "SRC077-U0024",
+        "SRC077-U0026",
+        "SRC077-U0028",
+        "SRC077-U0033",
+        "SRC077-U0035",
+        "SRC077-U0036",
+        "SRC078-U0009",
+        "SRC078-U0014",
+        "SRC078-U0018",
+        "SRC078-U0020",
+        "SRC015-U0009",
+        "SRC015-U0011"
+      ]
+    },
+    {
+      "screenId": "UIINV-BO-052",
+      "bindingKey": "debt-submit",
+      "sourceAuthority": "debt_writeoffs.propose + debt_writeoffs.approve as first approver; MFA",
+      "sourcePreconditions": "Eligible OPEN proposal, exact full policy/evidence/obligation payload; current eligible distinct approval coverage.",
+      "authoritativeOutcome": "202 pending approval; no execution or float change.",
+      "uncertainResponse": "After uncertainty, reconcile the existing permanent resource/approval/receipt and keep the unchanged eligible intent; do not assume rollback, manufacture a new financial intent or replay after changed facts. Current versions are read at submit;409 refresh requires fresh confirmation.",
+      "sourceUnitIds": [
+        "SRC011-U0049",
+        "SRC011-U0031",
+        "SRC068-U0017",
+        "SRC068-U0025",
+        "SRC068-U0029"
+      ],
+      "liveBinding": "OPEN_OWNER_CONTRACT_REQUIRED; no route, permission or financial execution is generated",
+      "originalInventoryAction": {
+        "name": "debt submit",
+        "bindingKey": "debt-submit",
+        "sourceRef": {
+          "path": "implementation-playbook-1.0.0/reference/baseline-2.1.0/docs-engineering/frontend/03-TENANT-BACKOFFICE-UX.md",
+          "section": "6B. Debt Write-offs workbench (CHG-0007)",
+          "lineStart": 108,
+          "lineEnd": 114
+        },
+        "apiSourceRef": {
+          "path": "implementation-playbook-1.0.0/reference/baseline-2.1.0/docs-engineering/api/05-BACKOFFICE-API.md",
+          "section": "9. Debt resolution and transfer corrections (CHG-0007)",
+          "lineStart": 81,
+          "lineEnd": 81
+        },
+        "route": "POST /debt-writeoffs/{ref}/submit",
+        "permission": "debt_writeoffs.propose + debt_writeoffs.approve;MFA;first approver",
+        "permissionSourceRefs": [
+          {
+            "path": "implementation-playbook-1.0.0/reference/baseline-2.1.0/docs-engineering/security/03-IAM-RBAC-SECURITY.md",
+            "section": "3. Permission catalog",
+            "lineStart": 39,
+            "lineEnd": 62
+          },
+          {
+            "path": "implementation-playbook-1.0.0/reference/baseline-2.1.0/docs-engineering/security/13-DEFAULT-ROLE-TEMPLATES.md",
+            "section": "4. Matrix (normative interim default)",
+            "lineStart": 48,
+            "lineEnd": 106
+          },
+          {
+            "path": "implementation-playbook-1.0.0/reference/baseline-2.1.0/docs-engineering/security/13-DEFAULT-ROLE-TEMPLATES.md",
+            "section": "12. Extension template matrix (CHG-0007; canonical meanings → security/03 §14)",
+            "lineStart": 157,
+            "lineEnd": 177
+          }
+        ],
+        "contractStatus": "SOURCE_ROUTE_PARTIAL_DTO_UNRATIFIED",
+        "dto": {
+          "status": "UNRATIFIED",
+          "sourceDescription": "| `POST /debt-writeoffs/{ref}/submit` | seal exact policy+evidence+full obligation payload →202 existing §4 approval shape | debt_writeoffs.propose + debt_writeoffs.approve as first approver |"
+        },
+        "disabledBehavior": "No live binding;financial/unknown-authority actions disabled;fixture-only illustration permitted"
+      },
+      "sourceRouteRaw": "POST /debt-writeoffs/{ref}/submit",
+      "originalPermissionRaw": "debt_writeoffs.propose + debt_writeoffs.approve;MFA;first approver",
+      "sharedSourceUnits": [
+        "SRC077-U0011",
+        "SRC077-U0013",
+        "SRC077-U0016",
+        "SRC077-U0017",
+        "SRC077-U0019",
+        "SRC077-U0021",
+        "SRC077-U0023",
+        "SRC077-U0024",
+        "SRC077-U0026",
+        "SRC077-U0028",
+        "SRC077-U0033",
+        "SRC077-U0035",
+        "SRC077-U0036",
+        "SRC078-U0009",
+        "SRC078-U0014",
+        "SRC078-U0018",
+        "SRC078-U0020",
+        "SRC015-U0009",
+        "SRC015-U0011"
+      ]
+    },
+    {
+      "screenId": "UIINV-BO-052",
+      "bindingKey": "debt-withdraw",
+      "sourceAuthority": "Own proposer OR debt_writeoffs.approve, within permitted unexecuted state and current scope",
+      "sourcePreconditions": "Current unexecuted case, owner actor/state guard; settle linked approval atomically.",
+      "authoritativeOutcome": "WITHDRAWN with history/obligation unchanged; never withdraw EXECUTED history.",
+      "uncertainResponse": "After uncertainty, reconcile the existing permanent resource/approval/receipt and keep the unchanged eligible intent; do not assume rollback, manufacture a new financial intent or replay after changed facts. Current versions are read at submit;409 refresh requires fresh confirmation.",
+      "sourceUnitIds": [
+        "SRC011-U0050",
+        "SRC068-U0017",
+        "SRC068-U0018",
+        "SRC068-U0019",
+        "SRC068-U0022"
+      ],
+      "liveBinding": "OPEN_OWNER_CONTRACT_REQUIRED; no route, permission or financial execution is generated",
+      "originalInventoryAction": {
+        "name": "debt withdraw",
+        "bindingKey": "debt-withdraw",
+        "sourceRef": {
+          "path": "implementation-playbook-1.0.0/reference/baseline-2.1.0/docs-engineering/frontend/03-TENANT-BACKOFFICE-UX.md",
+          "section": "6B. Debt Write-offs workbench (CHG-0007)",
+          "lineStart": 108,
+          "lineEnd": 114
+        },
+        "apiSourceRef": {
+          "path": "implementation-playbook-1.0.0/reference/baseline-2.1.0/docs-engineering/api/05-BACKOFFICE-API.md",
+          "section": "9. Debt resolution and transfer corrections (CHG-0007)",
+          "lineStart": 82,
+          "lineEnd": 82
+        },
+        "route": "POST /debt-writeoffs/{ref}/withdraw",
+        "permission": "Own proposer or debt_writeoffs.approve;allowed unexecuted state",
+        "permissionSourceRefs": [
+          {
+            "path": "implementation-playbook-1.0.0/reference/baseline-2.1.0/docs-engineering/security/03-IAM-RBAC-SECURITY.md",
+            "section": "3. Permission catalog",
+            "lineStart": 39,
+            "lineEnd": 62
+          },
+          {
+            "path": "implementation-playbook-1.0.0/reference/baseline-2.1.0/docs-engineering/security/13-DEFAULT-ROLE-TEMPLATES.md",
+            "section": "4. Matrix (normative interim default)",
+            "lineStart": 48,
+            "lineEnd": 106
+          },
+          {
+            "path": "implementation-playbook-1.0.0/reference/baseline-2.1.0/docs-engineering/security/13-DEFAULT-ROLE-TEMPLATES.md",
+            "section": "12. Extension template matrix (CHG-0007; canonical meanings → security/03 §14)",
+            "lineStart": 157,
+            "lineEnd": 177
+          }
+        ],
+        "contractStatus": "SOURCE_ROUTE_PARTIAL_DTO_UNRATIFIED",
+        "dto": {
+          "status": "UNRATIFIED",
+          "sourceDescription": "| `POST /debt-writeoffs/{ref}/withdraw` | permitted unexecuted case →WITHDRAWN; settle approval in same commit | own proposer or debt_writeoffs.approve |"
+        },
+        "disabledBehavior": "No live binding;financial/unknown-authority actions disabled;fixture-only illustration permitted"
+      },
+      "sourceRouteRaw": "POST /debt-writeoffs/{ref}/withdraw",
+      "originalPermissionRaw": "Own proposer or debt_writeoffs.approve;allowed unexecuted state",
+      "sharedSourceUnits": [
+        "SRC077-U0011",
+        "SRC077-U0013",
+        "SRC077-U0016",
+        "SRC077-U0017",
+        "SRC077-U0019",
+        "SRC077-U0021",
+        "SRC077-U0023",
+        "SRC077-U0024",
+        "SRC077-U0026",
+        "SRC077-U0028",
+        "SRC077-U0033",
+        "SRC077-U0035",
+        "SRC077-U0036",
+        "SRC078-U0009",
+        "SRC078-U0014",
+        "SRC078-U0018",
+        "SRC078-U0020",
+        "SRC015-U0009",
+        "SRC015-U0011"
+      ]
+    },
+    {
+      "screenId": "UIINV-BO-052",
+      "bindingKey": "debt-execute",
+      "sourceAuthority": "debt_writeoffs.approve + fresh MFA and existing exact approved hash",
+      "sourcePreconditions": "Retryable APPROVED subject, current policy/roles/limits/full OUTSTANDING obligation and two distinct valid approvers; reject stale/expired approval or fully recoverable AVAILABLE.",
+      "authoritativeOutcome": "EXECUTED/WRITTEN_OFF only from server; POSTED recovery winner means SUPERSEDED, not write-off success. No float/risk release.",
+      "uncertainResponse": "After uncertainty, reconcile the existing permanent resource/approval/receipt and keep the unchanged eligible intent; do not assume rollback, manufacture a new financial intent or replay after changed facts. Current versions are read at submit;409 refresh requires fresh confirmation.",
+      "sourceUnitIds": [
+        "SRC011-U0061",
+        "SRC068-U0036",
+        "SRC068-U0037",
+        "SRC068-U0038",
+        "SRC068-U0043",
+        "SRC068-U0046"
+      ],
+      "liveBinding": "OPEN_OWNER_CONTRACT_REQUIRED; no route, permission or financial execution is generated",
+      "originalInventoryAction": {
+        "name": "debt execute",
+        "bindingKey": "debt-execute",
+        "sourceRef": {
+          "path": "implementation-playbook-1.0.0/reference/baseline-2.1.0/docs-engineering/frontend/03-TENANT-BACKOFFICE-UX.md",
+          "section": "6B. Debt Write-offs workbench (CHG-0007)",
+          "lineStart": 108,
+          "lineEnd": 114
+        },
+        "apiSourceRef": {
+          "path": "implementation-playbook-1.0.0/reference/baseline-2.1.0/docs-engineering/api/05-BACKOFFICE-API.md",
+          "section": "9. Debt resolution and transfer corrections (CHG-0007)",
+          "lineStart": 94,
+          "lineEnd": 94
+        },
+        "route": "POST /debt-writeoffs/{ref}/execute",
+        "permission": "debt_writeoffs.approve;fresh MFA;existing exact approved hash;current guards",
+        "permissionSourceRefs": [
+          {
+            "path": "implementation-playbook-1.0.0/reference/baseline-2.1.0/docs-engineering/security/03-IAM-RBAC-SECURITY.md",
+            "section": "3. Permission catalog",
+            "lineStart": 39,
+            "lineEnd": 62
+          },
+          {
+            "path": "implementation-playbook-1.0.0/reference/baseline-2.1.0/docs-engineering/security/13-DEFAULT-ROLE-TEMPLATES.md",
+            "section": "4. Matrix (normative interim default)",
+            "lineStart": 48,
+            "lineEnd": 106
+          },
+          {
+            "path": "implementation-playbook-1.0.0/reference/baseline-2.1.0/docs-engineering/security/13-DEFAULT-ROLE-TEMPLATES.md",
+            "section": "12. Extension template matrix (CHG-0007; canonical meanings → security/03 §14)",
+            "lineStart": 157,
+            "lineEnd": 177
+          }
+        ],
+        "contractStatus": "SOURCE_ROUTE_PARTIAL_DTO_UNRATIFIED",
+        "dto": {
+          "status": "UNRATIFIED",
+          "sourceDescription": "Execution uses existing `/approvals/{id}/approve`; rejection uses `/approvals/{id}/reject` and atomically settles the subject per its owner. Retryable APPROVED subjects use `POST /debt-writeoffs/{ref}/execute`, `/debt-recoveries/{ref}/execute`, `/float/transfers/{ref}/execute` with the same dangerous execution permission, fresh MFA and existing exact approved hash; no new authorization can be inferred from an old response. Execution-time policy, roles and limits are rechecked. Stale/expired approval cannot execute."
+        },
+        "disabledBehavior": "No live binding;financial/unknown-authority actions disabled;fixture-only illustration permitted"
+      },
+      "sourceRouteRaw": "POST /debt-writeoffs/{ref}/execute",
+      "originalPermissionRaw": "debt_writeoffs.approve;fresh MFA;existing exact approved hash;current guards",
+      "sharedSourceUnits": [
+        "SRC077-U0011",
+        "SRC077-U0013",
+        "SRC077-U0016",
+        "SRC077-U0017",
+        "SRC077-U0019",
+        "SRC077-U0021",
+        "SRC077-U0023",
+        "SRC077-U0024",
+        "SRC077-U0026",
+        "SRC077-U0028",
+        "SRC077-U0033",
+        "SRC077-U0035",
+        "SRC077-U0036",
+        "SRC078-U0009",
+        "SRC078-U0014",
+        "SRC078-U0018",
+        "SRC078-U0020",
+        "SRC015-U0009",
+        "SRC015-U0011"
+      ]
+    },
+    {
+      "screenId": "UIINV-BO-052",
+      "bindingKey": "approval-approve",
+      "sourceAuthority": "Exact bound subject dangerous permission; distinct checker + MFA",
+      "sourcePreconditions": "Current subject/approval/hash, checker not initiator, unexpired authority; no generic approval permission grant.",
+      "authoritativeOutcome": "Bound command executes in same transaction with settled approval; render returned resource, not optimistic success.",
+      "uncertainResponse": "After uncertainty, reconcile the existing permanent resource/approval/receipt and keep the unchanged eligible intent; do not assume rollback, manufacture a new financial intent or replay after changed facts. Current versions are read at submit;409 refresh requires fresh confirmation.",
+      "sourceUnitIds": [
+        "SRC011-U0031",
+        "SRC011-U0061",
+        "SRC125-U0041"
+      ],
+      "liveBinding": "OPEN_OWNER_CONTRACT_REQUIRED; no route, permission or financial execution is generated",
+      "originalInventoryAction": {
+        "name": "approval approve",
+        "bindingKey": "approval-approve",
+        "sourceRef": {
+          "path": "implementation-playbook-1.0.0/reference/baseline-2.1.0/docs-engineering/frontend/03-TENANT-BACKOFFICE-UX.md",
+          "section": "6B. Debt Write-offs workbench (CHG-0007)",
+          "lineStart": 108,
+          "lineEnd": 114
+        },
+        "apiSourceRef": {
+          "path": "implementation-playbook-1.0.0/reference/baseline-2.1.0/docs-engineering/api/05-BACKOFFICE-API.md",
+          "section": "3. Mutation catalog (permission → command)",
+          "lineStart": 42,
+          "lineEnd": 42
+        },
+        "route": "POST /approvals/{id}/approve|reject",
+        "permission": "Exact subject dangerous permission(s);MFA;distinct initiator/checker;hash/current-authority check",
+        "permissionSourceRefs": [
+          {
+            "path": "implementation-playbook-1.0.0/reference/baseline-2.1.0/docs-engineering/security/03-IAM-RBAC-SECURITY.md",
+            "section": "3. Permission catalog",
+            "lineStart": 39,
+            "lineEnd": 62
+          },
+          {
+            "path": "implementation-playbook-1.0.0/reference/baseline-2.1.0/docs-engineering/security/13-DEFAULT-ROLE-TEMPLATES.md",
+            "section": "4. Matrix (normative interim default)",
+            "lineStart": 48,
+            "lineEnd": 106
+          },
+          {
+            "path": "implementation-playbook-1.0.0/reference/baseline-2.1.0/docs-engineering/security/13-DEFAULT-ROLE-TEMPLATES.md",
+            "section": "12. Extension template matrix (CHG-0007; canonical meanings → security/03 §14)",
+            "lineStart": 157,
+            "lineEnd": 177
+          }
+        ],
+        "contractStatus": "SOURCE_ROUTE_PARTIAL_DTO_UNRATIFIED",
+        "dto": {
+          "status": "UNRATIFIED",
+          "sourceDescription": "| Dual-control inbox | `GET /approvals?status` · `POST /approvals/{id}/approve|reject` (§4) |"
+        },
+        "disabledBehavior": "No live binding;financial/unknown-authority actions disabled;fixture-only illustration permitted"
+      },
+      "sourceRouteRaw": "POST /approvals/{id}/approve|reject",
+      "originalPermissionRaw": "Exact subject dangerous permission(s);MFA;distinct initiator/checker;hash/current-authority check",
+      "sharedSourceUnits": [
+        "SRC077-U0011",
+        "SRC077-U0013",
+        "SRC077-U0016",
+        "SRC077-U0017",
+        "SRC077-U0019",
+        "SRC077-U0021",
+        "SRC077-U0023",
+        "SRC077-U0024",
+        "SRC077-U0026",
+        "SRC077-U0028",
+        "SRC077-U0033",
+        "SRC077-U0035",
+        "SRC077-U0036",
+        "SRC078-U0009",
+        "SRC078-U0014",
+        "SRC078-U0018",
+        "SRC078-U0020",
+        "SRC015-U0009",
+        "SRC015-U0011"
+      ]
+    },
+    {
+      "screenId": "UIINV-BO-052",
+      "bindingKey": "approval-reject",
+      "sourceAuthority": "Exact subject permission and permitted actor/state; reason per owner",
+      "sourcePreconditions": "Current pending/eligible approval and bound subject; do not invent a generic reject grant or reuse a terminal approval.",
+      "authoritativeOutcome": "Closed approval and atomically settled subject per owner; original history retained.",
+      "uncertainResponse": "After uncertainty, reconcile the existing permanent resource/approval/receipt and keep the unchanged eligible intent; do not assume rollback, manufacture a new financial intent or replay after changed facts. Current versions are read at submit;409 refresh requires fresh confirmation.",
+      "sourceUnitIds": [
+        "SRC011-U0031",
+        "SRC011-U0061"
+      ],
+      "liveBinding": "OPEN_OWNER_CONTRACT_REQUIRED; no route, permission or financial execution is generated",
+      "originalInventoryAction": {
+        "name": "approval reject",
+        "bindingKey": "approval-reject",
+        "sourceRef": {
+          "path": "implementation-playbook-1.0.0/reference/baseline-2.1.0/docs-engineering/frontend/03-TENANT-BACKOFFICE-UX.md",
+          "section": "6B. Debt Write-offs workbench (CHG-0007)",
+          "lineStart": 108,
+          "lineEnd": 114
+        },
+        "apiSourceRef": {
+          "path": "implementation-playbook-1.0.0/reference/baseline-2.1.0/docs-engineering/api/05-BACKOFFICE-API.md",
+          "section": "3. Mutation catalog (permission → command)",
+          "lineStart": 42,
+          "lineEnd": 42
+        },
+        "route": "POST /approvals/{id}/approve|reject",
+        "permission": "Exact subject permission(s);permitted actor;reason;owner state machine",
+        "permissionSourceRefs": [
+          {
+            "path": "implementation-playbook-1.0.0/reference/baseline-2.1.0/docs-engineering/security/03-IAM-RBAC-SECURITY.md",
+            "section": "3. Permission catalog",
+            "lineStart": 39,
+            "lineEnd": 62
+          },
+          {
+            "path": "implementation-playbook-1.0.0/reference/baseline-2.1.0/docs-engineering/security/13-DEFAULT-ROLE-TEMPLATES.md",
+            "section": "4. Matrix (normative interim default)",
+            "lineStart": 48,
+            "lineEnd": 106
+          },
+          {
+            "path": "implementation-playbook-1.0.0/reference/baseline-2.1.0/docs-engineering/security/13-DEFAULT-ROLE-TEMPLATES.md",
+            "section": "12. Extension template matrix (CHG-0007; canonical meanings → security/03 §14)",
+            "lineStart": 157,
+            "lineEnd": 177
+          }
+        ],
+        "contractStatus": "SOURCE_ROUTE_PARTIAL_DTO_UNRATIFIED",
+        "dto": {
+          "status": "UNRATIFIED",
+          "sourceDescription": "| Dual-control inbox | `GET /approvals?status` · `POST /approvals/{id}/approve|reject` (§4) |"
+        },
+        "disabledBehavior": "No live binding;financial/unknown-authority actions disabled;fixture-only illustration permitted"
+      },
+      "sourceRouteRaw": "POST /approvals/{id}/approve|reject",
+      "originalPermissionRaw": "Exact subject permission(s);permitted actor;reason;owner state machine",
+      "sharedSourceUnits": [
+        "SRC077-U0011",
+        "SRC077-U0013",
+        "SRC077-U0016",
+        "SRC077-U0017",
+        "SRC077-U0019",
+        "SRC077-U0021",
+        "SRC077-U0023",
+        "SRC077-U0024",
+        "SRC077-U0026",
+        "SRC077-U0028",
+        "SRC077-U0033",
+        "SRC077-U0035",
+        "SRC077-U0036",
+        "SRC078-U0009",
+        "SRC078-U0014",
+        "SRC078-U0018",
+        "SRC078-U0020",
+        "SRC015-U0009",
+        "SRC015-U0011"
+      ]
+    },
+    {
+      "screenId": "UIINV-BO-053",
+      "bindingKey": "debt-policy-read",
+      "sourceAuthority": "Catalog policy collection uses policy.manage; case policy metadata can be visible through debt_writeoffs.view; exact read binding remains qualified",
+      "sourcePreconditions": "Distinguish collection/configuration access from metadata within permitted case read; no role inheritance between them.",
+      "authoritativeOutcome": "Permitted immutable policy/version metadata only.",
+      "uncertainResponse": "Retry an authorized read; no policy activation implied.",
+      "sourceUnitIds": [
+        "SRC011-U0052",
+        "SRC125-U0059",
+        "SRC125-U0062",
+        "SRC011-U0047"
+      ],
+      "liveBinding": "OPEN_OWNER_CONTRACT_REQUIRED; no route, permission or financial execution is generated",
+      "originalInventoryAction": {
+        "name": "debt policy read",
+        "bindingKey": "debt-policy-read",
+        "sourceRef": {
+          "path": "implementation-playbook-1.0.0/reference/baseline-2.1.0/docs-engineering/frontend/03-TENANT-BACKOFFICE-UX.md",
+          "section": "6B. Debt Write-offs workbench (CHG-0007)",
+          "lineStart": 108,
+          "lineEnd": 108
+        },
+        "apiSourceRef": {
+          "path": "implementation-playbook-1.0.0/reference/baseline-2.1.0/docs-engineering/api/05-BACKOFFICE-API.md",
+          "section": "9. Debt resolution and transfer corrections (CHG-0007)",
+          "lineStart": 84,
+          "lineEnd": 84
+        },
+        "route": "GET/POST /debt-resolution-policies",
+        "permission": "debt_writeoffs.policy.manage;exact read metadata binding may use debt_writeoffs.view;ratify",
+        "permissionSourceRefs": [
+          {
+            "path": "implementation-playbook-1.0.0/reference/baseline-2.1.0/docs-engineering/security/03-IAM-RBAC-SECURITY.md",
+            "section": "3. Permission catalog",
+            "lineStart": 39,
+            "lineEnd": 62
+          },
+          {
+            "path": "implementation-playbook-1.0.0/reference/baseline-2.1.0/docs-engineering/security/13-DEFAULT-ROLE-TEMPLATES.md",
+            "section": "4. Matrix (normative interim default)",
+            "lineStart": 48,
+            "lineEnd": 106
+          },
+          {
+            "path": "implementation-playbook-1.0.0/reference/baseline-2.1.0/docs-engineering/security/13-DEFAULT-ROLE-TEMPLATES.md",
+            "section": "12. Extension template matrix (CHG-0007; canonical meanings → security/03 §14)",
+            "lineStart": 157,
+            "lineEnd": 177
+          }
+        ],
+        "contractStatus": "SOURCE_ROUTE_PARTIAL_DTO_UNRATIFIED",
+        "dto": {
+          "status": "UNRATIFIED",
+          "sourceDescription": "| `GET/POST /debt-resolution-policies` · `POST /debt-resolution-policies/{id}/submit` | create immutable versioned proposal; independent checker via `/approvals/{id}/approve`; incomplete loss evidence cannot enable | debt_writeoffs.policy.manage, always dual on policy activation/retirement |"
+        },
+        "disabledBehavior": "No live binding;financial/unknown-authority actions disabled;fixture-only illustration permitted"
+      },
+      "sourceRouteRaw": "GET/POST /debt-resolution-policies",
+      "originalPermissionRaw": "debt_writeoffs.policy.manage;exact read metadata binding may use debt_writeoffs.view;ratify",
+      "sharedSourceUnits": [
+        "SRC077-U0011",
+        "SRC077-U0013",
+        "SRC077-U0016",
+        "SRC077-U0017",
+        "SRC077-U0019",
+        "SRC077-U0021",
+        "SRC077-U0023",
+        "SRC077-U0024",
+        "SRC077-U0026",
+        "SRC077-U0028",
+        "SRC077-U0033",
+        "SRC077-U0035",
+        "SRC077-U0036",
+        "SRC078-U0009",
+        "SRC078-U0014",
+        "SRC078-U0018",
+        "SRC078-U0020",
+        "SRC015-U0009",
+        "SRC015-U0011"
+      ]
+    },
+    {
+      "screenId": "UIINV-BO-053",
+      "bindingKey": "debt-policy-create",
+      "sourceAuthority": "debt_writeoffs.policy.manage + source MFA",
+      "sourcePreconditions": "New immutable version proposal with loss-party classification/reference/consent/evidence/effective time; no liability by tenant selection alone.",
+      "authoritativeOutcome": "Policy proposal only; no effective write-off/recovery enablement until independent approval.",
+      "uncertainResponse": "After uncertainty, reconcile the existing permanent resource/approval/receipt and keep the unchanged eligible intent; do not assume rollback, manufacture a new financial intent or replay after changed facts. Current versions are read at submit;409 refresh requires fresh confirmation.",
+      "sourceUnitIds": [
+        "SRC011-U0052",
+        "SRC068-U0010",
+        "SRC068-U0011",
+        "SRC125-U0062"
+      ],
+      "liveBinding": "OPEN_OWNER_CONTRACT_REQUIRED; no route, permission or financial execution is generated",
+      "originalInventoryAction": {
+        "name": "debt policy create",
+        "bindingKey": "debt-policy-create",
+        "sourceRef": {
+          "path": "implementation-playbook-1.0.0/reference/baseline-2.1.0/docs-engineering/frontend/03-TENANT-BACKOFFICE-UX.md",
+          "section": "6B. Debt Write-offs workbench (CHG-0007)",
+          "lineStart": 108,
+          "lineEnd": 108
+        },
+        "apiSourceRef": {
+          "path": "implementation-playbook-1.0.0/reference/baseline-2.1.0/docs-engineering/api/05-BACKOFFICE-API.md",
+          "section": "9. Debt resolution and transfer corrections (CHG-0007)",
+          "lineStart": 84,
+          "lineEnd": 84
+        },
+        "route": "GET/POST /debt-resolution-policies",
+        "permission": "debt_writeoffs.policy.manage;MFA;immutable proposal",
+        "permissionSourceRefs": [
+          {
+            "path": "implementation-playbook-1.0.0/reference/baseline-2.1.0/docs-engineering/security/03-IAM-RBAC-SECURITY.md",
+            "section": "3. Permission catalog",
+            "lineStart": 39,
+            "lineEnd": 62
+          },
+          {
+            "path": "implementation-playbook-1.0.0/reference/baseline-2.1.0/docs-engineering/security/13-DEFAULT-ROLE-TEMPLATES.md",
+            "section": "4. Matrix (normative interim default)",
+            "lineStart": 48,
+            "lineEnd": 106
+          },
+          {
+            "path": "implementation-playbook-1.0.0/reference/baseline-2.1.0/docs-engineering/security/13-DEFAULT-ROLE-TEMPLATES.md",
+            "section": "12. Extension template matrix (CHG-0007; canonical meanings → security/03 §14)",
+            "lineStart": 157,
+            "lineEnd": 177
+          }
+        ],
+        "contractStatus": "SOURCE_ROUTE_PARTIAL_DTO_UNRATIFIED",
+        "dto": {
+          "status": "UNRATIFIED",
+          "sourceDescription": "| `GET/POST /debt-resolution-policies` · `POST /debt-resolution-policies/{id}/submit` | create immutable versioned proposal; independent checker via `/approvals/{id}/approve`; incomplete loss evidence cannot enable | debt_writeoffs.policy.manage, always dual on policy activation/retirement |"
+        },
+        "disabledBehavior": "No live binding;financial/unknown-authority actions disabled;fixture-only illustration permitted"
+      },
+      "sourceRouteRaw": "GET/POST /debt-resolution-policies",
+      "originalPermissionRaw": "debt_writeoffs.policy.manage;MFA;immutable proposal",
+      "sharedSourceUnits": [
+        "SRC077-U0011",
+        "SRC077-U0013",
+        "SRC077-U0016",
+        "SRC077-U0017",
+        "SRC077-U0019",
+        "SRC077-U0021",
+        "SRC077-U0023",
+        "SRC077-U0024",
+        "SRC077-U0026",
+        "SRC077-U0028",
+        "SRC077-U0033",
+        "SRC077-U0035",
+        "SRC077-U0036",
+        "SRC078-U0009",
+        "SRC078-U0014",
+        "SRC078-U0018",
+        "SRC078-U0020",
+        "SRC015-U0009",
+        "SRC015-U0011"
+      ]
+    },
+    {
+      "screenId": "UIINV-BO-053",
+      "bindingKey": "debt-policy-submit",
+      "sourceAuthority": "debt_writeoffs.policy.manage + MFA; mandatory distinct eligible second holder",
+      "sourcePreconditions": "Exact complete consented policy version; maker cannot check own proposal.",
+      "authoritativeOutcome": "Pending approval, then effective policy only from authoritative independent result.",
+      "uncertainResponse": "After uncertainty, reconcile the existing permanent resource/approval/receipt and keep the unchanged eligible intent; do not assume rollback, manufacture a new financial intent or replay after changed facts. Current versions are read at submit;409 refresh requires fresh confirmation.",
+      "sourceUnitIds": [
+        "SRC011-U0052",
+        "SRC011-U0031",
+        "SRC068-U0011",
+        "SRC125-U0062"
+      ],
+      "liveBinding": "OPEN_OWNER_CONTRACT_REQUIRED; no route, permission or financial execution is generated",
+      "originalInventoryAction": {
+        "name": "debt policy submit",
+        "bindingKey": "debt-policy-submit",
+        "sourceRef": {
+          "path": "implementation-playbook-1.0.0/reference/baseline-2.1.0/docs-engineering/frontend/03-TENANT-BACKOFFICE-UX.md",
+          "section": "6B. Debt Write-offs workbench (CHG-0007)",
+          "lineStart": 108,
+          "lineEnd": 108
+        },
+        "apiSourceRef": {
+          "path": "implementation-playbook-1.0.0/reference/baseline-2.1.0/docs-engineering/api/05-BACKOFFICE-API.md",
+          "section": "9. Debt resolution and transfer corrections (CHG-0007)",
+          "lineStart": 84,
+          "lineEnd": 84
+        },
+        "route": "POST /debt-resolution-policies/{id}/submit",
+        "permission": "debt_writeoffs.policy.manage;MFA;mandatory distinct dual",
+        "permissionSourceRefs": [
+          {
+            "path": "implementation-playbook-1.0.0/reference/baseline-2.1.0/docs-engineering/security/03-IAM-RBAC-SECURITY.md",
+            "section": "3. Permission catalog",
+            "lineStart": 39,
+            "lineEnd": 62
+          },
+          {
+            "path": "implementation-playbook-1.0.0/reference/baseline-2.1.0/docs-engineering/security/13-DEFAULT-ROLE-TEMPLATES.md",
+            "section": "4. Matrix (normative interim default)",
+            "lineStart": 48,
+            "lineEnd": 106
+          },
+          {
+            "path": "implementation-playbook-1.0.0/reference/baseline-2.1.0/docs-engineering/security/13-DEFAULT-ROLE-TEMPLATES.md",
+            "section": "12. Extension template matrix (CHG-0007; canonical meanings → security/03 §14)",
+            "lineStart": 157,
+            "lineEnd": 177
+          }
+        ],
+        "contractStatus": "SOURCE_ROUTE_PARTIAL_DTO_UNRATIFIED",
+        "dto": {
+          "status": "UNRATIFIED",
+          "sourceDescription": "| `GET/POST /debt-resolution-policies` · `POST /debt-resolution-policies/{id}/submit` | create immutable versioned proposal; independent checker via `/approvals/{id}/approve`; incomplete loss evidence cannot enable | debt_writeoffs.policy.manage, always dual on policy activation/retirement |"
+        },
+        "disabledBehavior": "No live binding;financial/unknown-authority actions disabled;fixture-only illustration permitted"
+      },
+      "sourceRouteRaw": "POST /debt-resolution-policies/{id}/submit",
+      "originalPermissionRaw": "debt_writeoffs.policy.manage;MFA;mandatory distinct dual",
+      "sharedSourceUnits": [
+        "SRC077-U0011",
+        "SRC077-U0013",
+        "SRC077-U0016",
+        "SRC077-U0017",
+        "SRC077-U0019",
+        "SRC077-U0021",
+        "SRC077-U0023",
+        "SRC077-U0024",
+        "SRC077-U0026",
+        "SRC077-U0028",
+        "SRC077-U0033",
+        "SRC077-U0035",
+        "SRC077-U0036",
+        "SRC078-U0009",
+        "SRC078-U0014",
+        "SRC078-U0018",
+        "SRC078-U0020",
+        "SRC015-U0009",
+        "SRC015-U0011"
+      ]
+    },
+    {
+      "screenId": "UIINV-BO-053",
+      "bindingKey": "debt-policy-retire",
+      "sourceAuthority": "debt_writeoffs.policy.manage + MFA; mandatory distinct approval",
+      "sourcePreconditions": "Proposal to retire exact immutable version, current eligible independent holders; retain history.",
+      "authoritativeOutcome": "202 retirement approval, no history deletion; dependent old-policy execution must recheck/refuse as appropriate.",
+      "uncertainResponse": "After uncertainty, reconcile the existing permanent resource/approval/receipt and keep the unchanged eligible intent; do not assume rollback, manufacture a new financial intent or replay after changed facts. Current versions are read at submit;409 refresh requires fresh confirmation.",
+      "sourceUnitIds": [
+        "SRC011-U0053",
+        "SRC068-U0011",
+        "SRC125-U0062"
+      ],
+      "liveBinding": "OPEN_OWNER_CONTRACT_REQUIRED; no route, permission or financial execution is generated",
+      "originalInventoryAction": {
+        "name": "debt policy retire",
+        "bindingKey": "debt-policy-retire",
+        "sourceRef": {
+          "path": "implementation-playbook-1.0.0/reference/baseline-2.1.0/docs-engineering/frontend/03-TENANT-BACKOFFICE-UX.md",
+          "section": "6B. Debt Write-offs workbench (CHG-0007)",
+          "lineStart": 108,
+          "lineEnd": 108
+        },
+        "apiSourceRef": {
+          "path": "implementation-playbook-1.0.0/reference/baseline-2.1.0/docs-engineering/api/05-BACKOFFICE-API.md",
+          "section": "9. Debt resolution and transfer corrections (CHG-0007)",
+          "lineStart": 85,
+          "lineEnd": 85
+        },
+        "route": "POST /debt-resolution-policies/{id}/retire",
+        "permission": "debt_writeoffs.policy.manage;MFA;mandatory distinct dual",
+        "permissionSourceRefs": [
+          {
+            "path": "implementation-playbook-1.0.0/reference/baseline-2.1.0/docs-engineering/security/03-IAM-RBAC-SECURITY.md",
+            "section": "3. Permission catalog",
+            "lineStart": 39,
+            "lineEnd": 62
+          },
+          {
+            "path": "implementation-playbook-1.0.0/reference/baseline-2.1.0/docs-engineering/security/13-DEFAULT-ROLE-TEMPLATES.md",
+            "section": "4. Matrix (normative interim default)",
+            "lineStart": 48,
+            "lineEnd": 106
+          },
+          {
+            "path": "implementation-playbook-1.0.0/reference/baseline-2.1.0/docs-engineering/security/13-DEFAULT-ROLE-TEMPLATES.md",
+            "section": "12. Extension template matrix (CHG-0007; canonical meanings → security/03 §14)",
+            "lineStart": 157,
+            "lineEnd": 177
+          }
+        ],
+        "contractStatus": "SOURCE_ROUTE_PARTIAL_DTO_UNRATIFIED",
+        "dto": {
+          "status": "UNRATIFIED",
+          "sourceDescription": "| `POST /debt-resolution-policies/{id}/retire` | proposal to retire exact version →202 approval; no history deletion | debt_writeoffs.policy.manage |"
+        },
+        "disabledBehavior": "No live binding;financial/unknown-authority actions disabled;fixture-only illustration permitted"
+      },
+      "sourceRouteRaw": "POST /debt-resolution-policies/{id}/retire",
+      "originalPermissionRaw": "debt_writeoffs.policy.manage;MFA;mandatory distinct dual",
+      "sharedSourceUnits": [
+        "SRC077-U0011",
+        "SRC077-U0013",
+        "SRC077-U0016",
+        "SRC077-U0017",
+        "SRC077-U0019",
+        "SRC077-U0021",
+        "SRC077-U0023",
+        "SRC077-U0024",
+        "SRC077-U0026",
+        "SRC077-U0028",
+        "SRC077-U0033",
+        "SRC077-U0035",
+        "SRC077-U0036",
+        "SRC078-U0009",
+        "SRC078-U0014",
+        "SRC078-U0018",
+        "SRC078-U0020",
+        "SRC015-U0009",
+        "SRC015-U0011"
+      ]
+    },
+    {
+      "screenId": "UIINV-BO-054",
+      "bindingKey": "evaluate-obligations",
+      "sourceAuthority": "ledger.reverse + MFA; not implied by debt permissions",
+      "sourcePreconditions": "Authorized agent/account, reason and fresh operation_reference for a new intent; no arbitrary amount/obligation selector; existing AVAILABLE evaluated server-side oldest-first.",
+      "authoritativeOutcome": "Permanent POSTED or NO_OP receipt, ordered posted items/stopped reference/before-after values. No synthetic credit or auto-unfreeze.",
+      "uncertainResponse": "Unchanged operation_reference returns same immutable result, including earlier NO_OP, after cache expiry. Changed payload is rejected; a genuinely new evaluation requires a fresh intent/reference.",
+      "sourceUnitIds": [
+        "SRC011-U0046",
+        "SRC011-U0062",
+        "SRC072-U0054",
+        "SRC068-U0038"
+      ],
+      "liveBinding": "OPEN_OWNER_CONTRACT_REQUIRED; no route, permission or financial execution is generated",
+      "originalInventoryAction": {
+        "name": "evaluate obligations",
+        "bindingKey": "evaluate-obligations",
+        "sourceRef": {
+          "path": "implementation-playbook-1.0.0/reference/baseline-2.1.0/docs-engineering/frontend/03-TENANT-BACKOFFICE-UX.md",
+          "section": "6B. Debt Write-offs workbench (CHG-0007)",
+          "lineStart": 112,
+          "lineEnd": 112
+        },
+        "apiSourceRef": {
+          "path": "implementation-playbook-1.0.0/reference/baseline-2.1.0/docs-engineering/api/05-BACKOFFICE-API.md",
+          "section": "9. Debt resolution and transfer corrections (CHG-0007)",
+          "lineStart": 78,
+          "lineEnd": 78
+        },
+        "route": "POST /pending-reversals/evaluate",
+        "permission": "ledger.reverse;MFA;fresh operation_reference for new intent",
+        "permissionSourceRefs": [
+          {
+            "path": "implementation-playbook-1.0.0/reference/baseline-2.1.0/docs-engineering/security/03-IAM-RBAC-SECURITY.md",
+            "section": "3. Permission catalog",
+            "lineStart": 39,
+            "lineEnd": 62
+          },
+          {
+            "path": "implementation-playbook-1.0.0/reference/baseline-2.1.0/docs-engineering/security/13-DEFAULT-ROLE-TEMPLATES.md",
+            "section": "4. Matrix (normative interim default)",
+            "lineStart": 48,
+            "lineEnd": 106
+          },
+          {
+            "path": "implementation-playbook-1.0.0/reference/baseline-2.1.0/docs-engineering/security/13-DEFAULT-ROLE-TEMPLATES.md",
+            "section": "12. Extension template matrix (CHG-0007; canonical meanings → security/03 §14)",
+            "lineStart": 157,
+            "lineEnd": 177
+          }
+        ],
+        "contractStatus": "SOURCE_ROUTE_PARTIAL_DTO_UNRATIFIED",
+        "dto": {
+          "status": "UNRATIFIED",
+          "sourceDescription": "| `POST /pending-reversals/evaluate` | `{agent_ref,operation_reference,reason}` →200 permanent receipt for EvaluateOutstandingObligations; full FIFO recovery from existing AVAILABLE, no synthetic credit; fresh staff intent requires fresh operation_reference | ledger.reverse + MFA |"
+        },
+        "disabledBehavior": "No live binding;financial/unknown-authority actions disabled;fixture-only illustration permitted"
+      },
+      "sourceRouteRaw": "POST /pending-reversals/evaluate",
+      "originalPermissionRaw": "ledger.reverse;MFA;fresh operation_reference for new intent",
+      "sharedSourceUnits": [
+        "SRC077-U0011",
+        "SRC077-U0013",
+        "SRC077-U0016",
+        "SRC077-U0017",
+        "SRC077-U0019",
+        "SRC077-U0021",
+        "SRC077-U0023",
+        "SRC077-U0024",
+        "SRC077-U0026",
+        "SRC077-U0028",
+        "SRC077-U0033",
+        "SRC077-U0035",
+        "SRC077-U0036",
+        "SRC078-U0009",
+        "SRC078-U0014",
+        "SRC078-U0018",
+        "SRC078-U0020",
+        "SRC015-U0009",
+        "SRC015-U0011"
+      ]
+    },
+    {
+      "screenId": "UIINV-BO-055",
+      "bindingKey": "recovery-create",
+      "sourceAuthority": "debt_writeoffs.record_recovery + MFA and separate approved full-recovery policy",
+      "sourcePreconditions": "EXECUTED write-off, full actual externally received amount/currency/authorized recipient/evidence/date/reference, no existing RECORDED recovery; partial collection only observed/escalated.",
+      "authoritativeOutcome": "OPEN full receipt proposal, no ledger/float/reopening.",
+      "uncertainResponse": "After uncertainty, reconcile the existing permanent resource/approval/receipt and keep the unchanged eligible intent; do not assume rollback, manufacture a new financial intent or replay after changed facts. Current versions are read at submit;409 refresh requires fresh confirmation.",
+      "sourceUnitIds": [
+        "SRC011-U0054",
+        "SRC068-U0054",
+        "SRC068-U0055",
+        "SRC068-U0056",
+        "SRC125-U0063"
+      ],
+      "liveBinding": "OPEN_OWNER_CONTRACT_REQUIRED; no route, permission or financial execution is generated",
+      "originalInventoryAction": {
+        "name": "recovery create",
+        "bindingKey": "recovery-create",
+        "sourceRef": {
+          "path": "implementation-playbook-1.0.0/reference/baseline-2.1.0/docs-engineering/frontend/03-TENANT-BACKOFFICE-UX.md",
+          "section": "6B. Debt Write-offs workbench (CHG-0007)",
+          "lineStart": 110,
+          "lineEnd": 112
+        },
+        "apiSourceRef": {
+          "path": "implementation-playbook-1.0.0/reference/baseline-2.1.0/docs-engineering/api/05-BACKOFFICE-API.md",
+          "section": "9. Debt resolution and transfer corrections (CHG-0007)",
+          "lineStart": 86,
+          "lineEnd": 86
+        },
+        "route": "POST /debt-writeoffs/{ref}/recoveries",
+        "permission": "debt_writeoffs.record_recovery;MFA;separate approved recovery policy",
+        "permissionSourceRefs": [
+          {
+            "path": "implementation-playbook-1.0.0/reference/baseline-2.1.0/docs-engineering/security/03-IAM-RBAC-SECURITY.md",
+            "section": "3. Permission catalog",
+            "lineStart": 39,
+            "lineEnd": 62
+          },
+          {
+            "path": "implementation-playbook-1.0.0/reference/baseline-2.1.0/docs-engineering/security/13-DEFAULT-ROLE-TEMPLATES.md",
+            "section": "4. Matrix (normative interim default)",
+            "lineStart": 48,
+            "lineEnd": 106
+          },
+          {
+            "path": "implementation-playbook-1.0.0/reference/baseline-2.1.0/docs-engineering/security/13-DEFAULT-ROLE-TEMPLATES.md",
+            "section": "12. Extension template matrix (CHG-0007; canonical meanings → security/03 §14)",
+            "lineStart": 157,
+            "lineEnd": 177
+          }
+        ],
+        "contractStatus": "SOURCE_ROUTE_PARTIAL_DTO_UNRATIFIED",
+        "dto": {
+          "status": "UNRATIFIED",
+          "sourceDescription": "| `POST /debt-writeoffs/{ref}/recoveries` · `POST /debt-recoveries/{ref}/submit` | full external receipt evidence proposal then dual approval; only explicit approved recovery policy; no float ledger write | debt_writeoffs.record_recovery |"
+        },
+        "disabledBehavior": "No live binding;financial/unknown-authority actions disabled;fixture-only illustration permitted"
+      },
+      "sourceRouteRaw": "POST /debt-writeoffs/{ref}/recoveries",
+      "originalPermissionRaw": "debt_writeoffs.record_recovery;MFA;separate approved recovery policy",
+      "sharedSourceUnits": [
+        "SRC077-U0011",
+        "SRC077-U0013",
+        "SRC077-U0016",
+        "SRC077-U0017",
+        "SRC077-U0019",
+        "SRC077-U0021",
+        "SRC077-U0023",
+        "SRC077-U0024",
+        "SRC077-U0026",
+        "SRC077-U0028",
+        "SRC077-U0033",
+        "SRC077-U0035",
+        "SRC077-U0036",
+        "SRC078-U0009",
+        "SRC078-U0014",
+        "SRC078-U0018",
+        "SRC078-U0020",
+        "SRC015-U0009",
+        "SRC015-U0011"
+      ]
+    },
+    {
+      "screenId": "UIINV-BO-055",
+      "bindingKey": "recovery-submit",
+      "sourceAuthority": "debt_writeoffs.record_recovery + MFA; two distinct eligible approvers",
+      "sourcePreconditions": "Seal full exact external-receipt/policy/recipient/evidence payload; current eligible approval holders.",
+      "authoritativeOutcome": "Approval pending/approved remains separate from RECORDED; actual recording from owner result only.",
+      "uncertainResponse": "After uncertainty, reconcile the existing permanent resource/approval/receipt and keep the unchanged eligible intent; do not assume rollback, manufacture a new financial intent or replay after changed facts. Current versions are read at submit;409 refresh requires fresh confirmation.",
+      "sourceUnitIds": [
+        "SRC011-U0054",
+        "SRC068-U0055",
+        "SRC125-U0063"
+      ],
+      "liveBinding": "OPEN_OWNER_CONTRACT_REQUIRED; no route, permission or financial execution is generated",
+      "originalInventoryAction": {
+        "name": "recovery submit",
+        "bindingKey": "recovery-submit",
+        "sourceRef": {
+          "path": "implementation-playbook-1.0.0/reference/baseline-2.1.0/docs-engineering/frontend/03-TENANT-BACKOFFICE-UX.md",
+          "section": "6B. Debt Write-offs workbench (CHG-0007)",
+          "lineStart": 110,
+          "lineEnd": 112
+        },
+        "apiSourceRef": {
+          "path": "implementation-playbook-1.0.0/reference/baseline-2.1.0/docs-engineering/api/05-BACKOFFICE-API.md",
+          "section": "9. Debt resolution and transfer corrections (CHG-0007)",
+          "lineStart": 86,
+          "lineEnd": 86
+        },
+        "route": "POST /debt-recoveries/{ref}/submit",
+        "permission": "debt_writeoffs.record_recovery;MFA;mandatory distinct dual",
+        "permissionSourceRefs": [
+          {
+            "path": "implementation-playbook-1.0.0/reference/baseline-2.1.0/docs-engineering/security/03-IAM-RBAC-SECURITY.md",
+            "section": "3. Permission catalog",
+            "lineStart": 39,
+            "lineEnd": 62
+          },
+          {
+            "path": "implementation-playbook-1.0.0/reference/baseline-2.1.0/docs-engineering/security/13-DEFAULT-ROLE-TEMPLATES.md",
+            "section": "4. Matrix (normative interim default)",
+            "lineStart": 48,
+            "lineEnd": 106
+          },
+          {
+            "path": "implementation-playbook-1.0.0/reference/baseline-2.1.0/docs-engineering/security/13-DEFAULT-ROLE-TEMPLATES.md",
+            "section": "12. Extension template matrix (CHG-0007; canonical meanings → security/03 §14)",
+            "lineStart": 157,
+            "lineEnd": 177
+          }
+        ],
+        "contractStatus": "SOURCE_ROUTE_PARTIAL_DTO_UNRATIFIED",
+        "dto": {
+          "status": "UNRATIFIED",
+          "sourceDescription": "| `POST /debt-writeoffs/{ref}/recoveries` · `POST /debt-recoveries/{ref}/submit` | full external receipt evidence proposal then dual approval; only explicit approved recovery policy; no float ledger write | debt_writeoffs.record_recovery |"
+        },
+        "disabledBehavior": "No live binding;financial/unknown-authority actions disabled;fixture-only illustration permitted"
+      },
+      "sourceRouteRaw": "POST /debt-recoveries/{ref}/submit",
+      "originalPermissionRaw": "debt_writeoffs.record_recovery;MFA;mandatory distinct dual",
+      "sharedSourceUnits": [
+        "SRC077-U0011",
+        "SRC077-U0013",
+        "SRC077-U0016",
+        "SRC077-U0017",
+        "SRC077-U0019",
+        "SRC077-U0021",
+        "SRC077-U0023",
+        "SRC077-U0024",
+        "SRC077-U0026",
+        "SRC077-U0028",
+        "SRC077-U0033",
+        "SRC077-U0035",
+        "SRC077-U0036",
+        "SRC078-U0009",
+        "SRC078-U0014",
+        "SRC078-U0018",
+        "SRC078-U0020",
+        "SRC015-U0009",
+        "SRC015-U0011"
+      ]
+    },
+    {
+      "screenId": "UIINV-BO-055",
+      "bindingKey": "recovery-withdraw",
+      "sourceAuthority": "Own proposer OR debt_writeoffs.record_recovery, current permitted unrecorded state",
+      "sourcePreconditions": "Current unrecorded proposal and linked approval; RECORDED receipt cannot be withdrawn/deleted.",
+      "authoritativeOutcome": "Settled unrecorded proposal/approval, no money effect.",
+      "uncertainResponse": "After uncertainty, reconcile the existing permanent resource/approval/receipt and keep the unchanged eligible intent; do not assume rollback, manufacture a new financial intent or replay after changed facts. Current versions are read at submit;409 refresh requires fresh confirmation.",
+      "sourceUnitIds": [
+        "SRC011-U0055",
+        "SRC068-U0055",
+        "SRC068-U0058"
+      ],
+      "liveBinding": "OPEN_OWNER_CONTRACT_REQUIRED; no route, permission or financial execution is generated",
+      "originalInventoryAction": {
+        "name": "recovery withdraw",
+        "bindingKey": "recovery-withdraw",
+        "sourceRef": {
+          "path": "implementation-playbook-1.0.0/reference/baseline-2.1.0/docs-engineering/frontend/03-TENANT-BACKOFFICE-UX.md",
+          "section": "6B. Debt Write-offs workbench (CHG-0007)",
+          "lineStart": 110,
+          "lineEnd": 112
+        },
+        "apiSourceRef": {
+          "path": "implementation-playbook-1.0.0/reference/baseline-2.1.0/docs-engineering/api/05-BACKOFFICE-API.md",
+          "section": "9. Debt resolution and transfer corrections (CHG-0007)",
+          "lineStart": 87,
+          "lineEnd": 87
+        },
+        "route": "POST /debt-recoveries/{ref}/withdraw",
+        "permission": "Own proposer or debt_writeoffs.record_recovery",
+        "permissionSourceRefs": [
+          {
+            "path": "implementation-playbook-1.0.0/reference/baseline-2.1.0/docs-engineering/security/03-IAM-RBAC-SECURITY.md",
+            "section": "3. Permission catalog",
+            "lineStart": 39,
+            "lineEnd": 62
+          },
+          {
+            "path": "implementation-playbook-1.0.0/reference/baseline-2.1.0/docs-engineering/security/13-DEFAULT-ROLE-TEMPLATES.md",
+            "section": "4. Matrix (normative interim default)",
+            "lineStart": 48,
+            "lineEnd": 106
+          },
+          {
+            "path": "implementation-playbook-1.0.0/reference/baseline-2.1.0/docs-engineering/security/13-DEFAULT-ROLE-TEMPLATES.md",
+            "section": "12. Extension template matrix (CHG-0007; canonical meanings → security/03 §14)",
+            "lineStart": 157,
+            "lineEnd": 177
+          }
+        ],
+        "contractStatus": "SOURCE_ROUTE_PARTIAL_DTO_UNRATIFIED",
+        "dto": {
+          "status": "UNRATIFIED",
+          "sourceDescription": "| `POST /debt-recoveries/{ref}/withdraw` | settle unrecorded proposal + approval | own proposer or debt_writeoffs.record_recovery |"
+        },
+        "disabledBehavior": "No live binding;financial/unknown-authority actions disabled;fixture-only illustration permitted"
+      },
+      "sourceRouteRaw": "POST /debt-recoveries/{ref}/withdraw",
+      "originalPermissionRaw": "Own proposer or debt_writeoffs.record_recovery",
+      "sharedSourceUnits": [
+        "SRC077-U0011",
+        "SRC077-U0013",
+        "SRC077-U0016",
+        "SRC077-U0017",
+        "SRC077-U0019",
+        "SRC077-U0021",
+        "SRC077-U0023",
+        "SRC077-U0024",
+        "SRC077-U0026",
+        "SRC077-U0028",
+        "SRC077-U0033",
+        "SRC077-U0035",
+        "SRC077-U0036",
+        "SRC078-U0009",
+        "SRC078-U0014",
+        "SRC078-U0018",
+        "SRC078-U0020",
+        "SRC015-U0009",
+        "SRC015-U0011"
+      ]
+    },
+    {
+      "screenId": "UIINV-BO-055",
+      "bindingKey": "recovery-execute",
+      "sourceAuthority": "debt_writeoffs.record_recovery + fresh MFA + existing exact approved hash",
+      "sourcePreconditions": "Retryable APPROVED subject with current full receipt/policy/evidence/recipient/distinct approvers, no duplicate RECORDED receipt.",
+      "authoritativeOutcome": "One RECORDED external evidence record; obligation remains WRITTEN_OFF; no float/ledger/reversal/reopening.",
+      "uncertainResponse": "After uncertainty, reconcile the existing permanent resource/approval/receipt and keep the unchanged eligible intent; do not assume rollback, manufacture a new financial intent or replay after changed facts. Current versions are read at submit;409 refresh requires fresh confirmation.",
+      "sourceUnitIds": [
+        "SRC011-U0061",
+        "SRC068-U0055",
+        "SRC068-U0056"
+      ],
+      "liveBinding": "OPEN_OWNER_CONTRACT_REQUIRED; no route, permission or financial execution is generated",
+      "originalInventoryAction": {
+        "name": "recovery execute",
+        "bindingKey": "recovery-execute",
+        "sourceRef": {
+          "path": "implementation-playbook-1.0.0/reference/baseline-2.1.0/docs-engineering/frontend/03-TENANT-BACKOFFICE-UX.md",
+          "section": "6B. Debt Write-offs workbench (CHG-0007)",
+          "lineStart": 110,
+          "lineEnd": 112
+        },
+        "apiSourceRef": {
+          "path": "implementation-playbook-1.0.0/reference/baseline-2.1.0/docs-engineering/api/05-BACKOFFICE-API.md",
+          "section": "9. Debt resolution and transfer corrections (CHG-0007)",
+          "lineStart": 94,
+          "lineEnd": 94
+        },
+        "route": "POST /debt-recoveries/{ref}/execute",
+        "permission": "debt_writeoffs.record_recovery;fresh MFA;existing exact approved hash;current guards",
+        "permissionSourceRefs": [
+          {
+            "path": "implementation-playbook-1.0.0/reference/baseline-2.1.0/docs-engineering/security/03-IAM-RBAC-SECURITY.md",
+            "section": "3. Permission catalog",
+            "lineStart": 39,
+            "lineEnd": 62
+          },
+          {
+            "path": "implementation-playbook-1.0.0/reference/baseline-2.1.0/docs-engineering/security/13-DEFAULT-ROLE-TEMPLATES.md",
+            "section": "4. Matrix (normative interim default)",
+            "lineStart": 48,
+            "lineEnd": 106
+          },
+          {
+            "path": "implementation-playbook-1.0.0/reference/baseline-2.1.0/docs-engineering/security/13-DEFAULT-ROLE-TEMPLATES.md",
+            "section": "12. Extension template matrix (CHG-0007; canonical meanings → security/03 §14)",
+            "lineStart": 157,
+            "lineEnd": 177
+          }
+        ],
+        "contractStatus": "SOURCE_ROUTE_PARTIAL_DTO_UNRATIFIED",
+        "dto": {
+          "status": "UNRATIFIED",
+          "sourceDescription": "Execution uses existing `/approvals/{id}/approve`; rejection uses `/approvals/{id}/reject` and atomically settles the subject per its owner. Retryable APPROVED subjects use `POST /debt-writeoffs/{ref}/execute`, `/debt-recoveries/{ref}/execute`, `/float/transfers/{ref}/execute` with the same dangerous execution permission, fresh MFA and existing exact approved hash; no new authorization can be inferred from an old response. Execution-time policy, roles and limits are rechecked. Stale/expired approval cannot execute."
+        },
+        "disabledBehavior": "No live binding;financial/unknown-authority actions disabled;fixture-only illustration permitted"
+      },
+      "sourceRouteRaw": "POST /debt-recoveries/{ref}/execute",
+      "originalPermissionRaw": "debt_writeoffs.record_recovery;fresh MFA;existing exact approved hash;current guards",
+      "sharedSourceUnits": [
+        "SRC077-U0011",
+        "SRC077-U0013",
+        "SRC077-U0016",
+        "SRC077-U0017",
+        "SRC077-U0019",
+        "SRC077-U0021",
+        "SRC077-U0023",
+        "SRC077-U0024",
+        "SRC077-U0026",
+        "SRC077-U0028",
+        "SRC077-U0033",
+        "SRC077-U0035",
+        "SRC077-U0036",
+        "SRC078-U0009",
+        "SRC078-U0014",
+        "SRC078-U0018",
+        "SRC078-U0020",
+        "SRC015-U0009",
+        "SRC015-U0011"
+      ]
+    },
+    {
+      "screenId": "UIINV-BO-056",
+      "bindingKey": "recovery-dispute",
+      "sourceAuthority": "debt_writeoffs.record_recovery + fresh MFA + current receipt/projection version; no NEW dual approval",
+      "sourcePreconditions": "Existing RECORDED receipt, reason/evidence, Idempotency-Key and current-version CAS; safe tenant/Files scope.",
+      "authoritativeOutcome": "Immutable dispute fact; original receipt remains RECORDED, live verification DISPUTED, excluded from verified totals. No replacement/restore/resolve action.",
+      "uncertainResponse": "Use same unchanged intent with permanent audit fact/version CAS to avoid another outcome after cache expiry;409 refresh and reconfirm. Never create a second receipt or alter original fields.",
+      "sourceUnitIds": [
+        "SRC011-U0056",
+        "SRC011-U0064",
+        "SRC068-U0057",
+        "SRC068-U0058"
+      ],
+      "liveBinding": "OPEN_OWNER_CONTRACT_REQUIRED; no route, permission or financial execution is generated",
+      "originalInventoryAction": {
+        "name": "recovery dispute",
+        "bindingKey": "recovery-dispute",
+        "sourceRef": {
+          "path": "implementation-playbook-1.0.0/reference/baseline-2.1.0/docs-engineering/frontend/03-TENANT-BACKOFFICE-UX.md",
+          "section": "6B. Debt Write-offs workbench (CHG-0007)",
+          "lineStart": 110,
+          "lineEnd": 110
+        },
+        "apiSourceRef": {
+          "path": "implementation-playbook-1.0.0/reference/baseline-2.1.0/docs-engineering/api/05-BACKOFFICE-API.md",
+          "section": "9. Debt resolution and transfer corrections (CHG-0007)",
+          "lineStart": 88,
+          "lineEnd": 88
+        },
+        "route": "POST /debt-recoveries/{ref}/disputes",
+        "permission": "debt_writeoffs.record_recovery;fresh MFA;CAS;Idempotency-Key;no new dual",
+        "permissionSourceRefs": [
+          {
+            "path": "implementation-playbook-1.0.0/reference/baseline-2.1.0/docs-engineering/security/03-IAM-RBAC-SECURITY.md",
+            "section": "3. Permission catalog",
+            "lineStart": 39,
+            "lineEnd": 62
+          },
+          {
+            "path": "implementation-playbook-1.0.0/reference/baseline-2.1.0/docs-engineering/security/13-DEFAULT-ROLE-TEMPLATES.md",
+            "section": "4. Matrix (normative interim default)",
+            "lineStart": 48,
+            "lineEnd": 106
+          },
+          {
+            "path": "implementation-playbook-1.0.0/reference/baseline-2.1.0/docs-engineering/security/13-DEFAULT-ROLE-TEMPLATES.md",
+            "section": "12. Extension template matrix (CHG-0007; canonical meanings → security/03 §14)",
+            "lineStart": 157,
+            "lineEnd": 177
+          }
+        ],
+        "contractStatus": "SOURCE_ROUTE_PARTIAL_DTO_UNRATIFIED",
+        "dto": {
+          "status": "UNRATIFIED",
+          "sourceDescription": "| `POST /debt-recoveries/{ref}/disputes` | `{version,reason,evidence_refs}` →200 immutable dispute annotation; RecordDebtRecoveryDispute; receipt remains RECORDED, live verification becomes DISPUTED, no ledger/receipt-field changes | debt_writeoffs.record_recovery + fresh MFA |"
+        },
+        "disabledBehavior": "No live binding;financial/unknown-authority actions disabled;fixture-only illustration permitted"
+      },
+      "sourceRouteRaw": "POST /debt-recoveries/{ref}/disputes",
+      "originalPermissionRaw": "debt_writeoffs.record_recovery;fresh MFA;CAS;Idempotency-Key;no new dual",
+      "sharedSourceUnits": [
+        "SRC077-U0011",
+        "SRC077-U0013",
+        "SRC077-U0016",
+        "SRC077-U0017",
+        "SRC077-U0019",
+        "SRC077-U0021",
+        "SRC077-U0023",
+        "SRC077-U0024",
+        "SRC077-U0026",
+        "SRC077-U0028",
+        "SRC077-U0033",
+        "SRC077-U0035",
+        "SRC077-U0036",
+        "SRC078-U0009",
+        "SRC078-U0014",
+        "SRC078-U0018",
+        "SRC078-U0020",
+        "SRC015-U0009",
+        "SRC015-U0011"
+      ]
+    }
+  ],
+  "sourceRequiredReceiptDetails": {
+    "screenId": "UIINV-BO-055",
+    "unit": "SRC068-U0055",
+    "concepts": [
+      "written-off case",
+      "full amount/currency",
+      "policy version",
+      "actual receipt date",
+      "recipient party type/reference",
+      "normalized external reference token/scope",
+      "reason",
+      "clean evidence hashes"
+    ],
+    "meaning": "Required source details inside aggregate receipt/evidence concepts, not ratified JSON properties or newly numbered historical inventory fields"
+  },
+  "planningPrivacyRules": {
+    "path": "implementation-playbook-1.0.1/ui/U00/U0.01/PROMPT.md",
+    "sha256": "972d1d11b64893b0ed10f3940df8087dd101f2318a8db82588e5c7db715da659",
+    "lines": [
+      {
+        "line": 65,
+        "text": "- Capture field provenance for: application and audience|screen and dialog ID|source requirement ID|entry point and back navigation|state family|permission and feature dependencies|contract owner|design/integration/enablement status. Public references are navigation identifiers; internal IDs, lock names, preview tokens and policy hashes are never product copy."
+      },
+      {
+        "line": 67,
+        "text": "- The screen-specific actor, action and permission contract below overrides the work-package audience summary. Mixed-audience work packages never authorize shared mutations. Concurrency/intent/preview tokens stay private in api-client DTOs; public configuration and statement revisions remain visible only as required by their owners."
+      }
+    ]
+  },
+  "stageAcceptance": "NOT_GRANTED"
+}

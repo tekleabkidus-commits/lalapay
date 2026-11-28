@@ -1,0 +1,70 @@
+{
+  "scope": "Inert Channel/Journal interface, memory backend and bounded daemon worker only; process exits with no surviving worker",
+  "positive_two_record_exchange": [
+    {
+      "audit_sequence": 1,
+      "contract_sha256": "2323232323232323232323232323232323232323232323232323232323232323",
+      "event": {
+        "class": "postgresql-connection-credential",
+        "consumer": "db.runtime",
+        "correlation_id": "B.reentry",
+        "observed_monotonic": 100.0,
+        "operation": "read",
+        "outcome": "METADATA_VALIDATED_NO_STORE_ACCESS",
+        "phase": "TEST",
+        "pid": 8001,
+        "reference": "secret://ci/database-app-rw/dddddddddddddddddddddddddddddddd/password",
+        "run_id": "dddddddddddddddddddddddddddddddd",
+        "sequence": 1,
+        "uid": 1105
+      },
+      "monotonic": 100.0,
+      "plane": "ci",
+      "run_id": "dddddddddddddddddddddddddddddddd",
+      "schema_version": 1,
+      "scope": "INERT_METADATA_NO_MATERIAL_ISSUANCE",
+      "utc": "2026-09-09T00:00:00+00:00"
+    },
+    {
+      "audit_sequence": 2,
+      "contract_sha256": "2323232323232323232323232323232323232323232323232323232323232323",
+      "event": {
+        "class": "postgresql-connection-credential",
+        "consumer": "db.runtime",
+        "correlation_id": "B.reentry",
+        "observed_monotonic": 100.0,
+        "operation": "read",
+        "outcome": "INERT_RESPONSE_VALIDATED_PENDING_FINAL_CHECKS_NO_ISSUANCE",
+        "phase": "TEST",
+        "pid": 8001,
+        "reference": "secret://ci/database-app-rw/dddddddddddddddddddddddddddddddd/password",
+        "run_id": "dddddddddddddddddddddddddddddddd",
+        "sequence": 1,
+        "uid": 1105
+      },
+      "monotonic": 100.0,
+      "plane": "ci",
+      "run_id": "dddddddddddddddddddddddddddddddd",
+      "schema_version": 1,
+      "scope": "INERT_METADATA_NO_MATERIAL_ISSUANCE",
+      "utc": "2026-09-09T00:00:00+00:00"
+    }
+  ],
+  "clock_negative_cases": [
+    "future_observation",
+    "nonrepresentable",
+    "utc_naive",
+    "utc_wrong_offset",
+    "utc_missing"
+  ],
+  "reentry": {
+    "journal_disabled": true,
+    "backend_attempts": 1,
+    "journal_failure_callback_count": 1,
+    "channel_begin_returned": false,
+    "channel_closed": false,
+    "channel_failure_callbacks": [],
+    "worker_alive_after_bounded_join": true,
+    "result": "Journal reentry deadlocks; Channel cannot receive AuditFailure and run its terminal close path"
+  }
+}

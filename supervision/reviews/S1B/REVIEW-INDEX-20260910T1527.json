@@ -1,0 +1,37 @@
+{
+  "at_utc": "2026-09-10T15:27:21.725895+00:00",
+  "previous_index": {
+    "path": "REVIEW-INDEX-20260909T2143.json",
+    "sha256": "38f16697c07aa954d97449c5cc4a6e1e4b1882b1d1c542563aa585583a5bfbd7"
+  },
+  "reports_and_evidence": [
+    {
+      "path": "r49/S1B-REV-049.md",
+      "sha256": "8239fe3d8287a043982c70c8d9f571ef36b5636006b3919cb867d5dea86cc8b4"
+    },
+    {
+      "path": "r49/REVIEW-EVIDENCE-SHA256.json",
+      "sha256": "930773c9859013e053ada907402517b93ffd5ae5c780e6242693a2640c26de85"
+    }
+  ],
+  "disposition": "REPAIR_REQUIRED",
+  "open_current_repair_findings": [
+    {
+      "id": "SCN049-F01",
+      "priority": 2,
+      "status": "OPEN",
+      "summary": "Target-local ignores suppress real directory/Git/stdin secret findings despite the empty ignore flag."
+    },
+    {
+      "id": "SCN049-F02",
+      "priority": 2,
+      "status": "OPEN",
+      "summary": "Valid native stdin findings are rejected as malformed while status-only Git controls falsely claim successful detection."
+    }
+  ],
+  "prior_DBP047_F01": "CLOSED_SCOPED_048_RECONCILED_A61",
+  "prior_APP045_F01_F02": "CLOSED_SCOPED_046_RECONCILED_A59",
+  "source_adoption": "NOT_GRANTED",
+  "SUP-G004": "A/B/C OPEN",
+  "stage_acceptance": "NOT_GRANTED"
+}

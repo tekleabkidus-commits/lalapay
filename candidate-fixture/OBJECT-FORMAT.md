@@ -1,0 +1,22 @@
+# Disabled object framing and nonce preparation
+
+`object_format.py` implements the byte format and associated-data construction in reviewed r3 security09 §§9.1/9.2. There is no AES/GCM, random generator, root key, secret store, private lease or cryptographic result. Unit records have fixed inert ciphertext/tag labels which have never been encrypted or authenticated. All RootCrypto operations use an unavailable implementation and fail; no raw-key getter or approval override exists.
+
+`ExpectedBinding` is restricted to the exact nine child-object namespace/item/class identities, local/ci plane, canonical run/contract hashes, version1 and a bounded unsigned64-bit expiry. It must be supplied by the future sealed run registry. The parser never adopts a record's self-declared metadata as that expected authority. Root keys cannot be child records. Tests compare this inventory and classes with the unchanged reviewed r3 projection.
+
+`parse_record` accepts at most16,384 UTF-8 bytes and exactly the ten source-defined fields. It rejects duplicate/unknown fields, malformed/nonobject/non-JSON data, wrong scalar types, binding changes, noncanonical Base64, wrong96-bit nonce/128-bit tag sizes, ciphertext outside1–8,192 bytes, nonce reservation mismatch and expiry. Associated data is generated only from the validated expected binding: LPFXENC1, separate big-endian uint32 lengths plus reference/class bytes,32 ASCII run bytes, big-endian uint64 version/expiry, then32 decoded contract-hash bytes. Tests independently unpack those bytes and verify field order/bounds.
+
+The result is named `UnverifiedRecord`, redacts representation and rejects serialization. Structurally valid ciphertext/tag bytes are not authenticated. A valid-length tampered tag intentionally still parses, and decrypting it always fails because no cryptographic adapter exists. No plaintext is returned, and there is no AUTHENTICATED/PASS flag. Phase, object presence/deletion, run revocation, audit-before-crypto and verified GCM tag checks belong to the still-missing resolver/store/custodian integration. Parsing alone cannot prevent replay of a structurally valid unexpired record.
+
+`NonceReservations` implements a real single-process lock around a monotone counter, reserving before returning values1–32 as twelve big-endian bytes. It never decrements and has no reset/resume API. Exhaustion or explicit disable is terminal; copying/pickling state is rejected. A concurrent unit test reserves32 distinct values using eight threads. This is actual thread/allocator evidence, not proof of nonce use by cryptography, single-root association, fork safety, persistent recovery or cross-process coordination. The future one-root custodian must own exactly one allocator, bind reservations to immutable object identities, and disable the entire run after any crypto/generation/audit failure. Its fixed inventory still permits only nine child objects;32 is the independent attempt ceiling, not permission to add23 objects.
+
+| Reviewed obligation | Current implementation | Still missing |
+|---|---|---|
+| §8/§9.1 exact child identities and record/AAD | Closed inventory, parser, expected-binding equality, exact binary AAD | Sealed run/object registry and authorization linkage |
+| §9.1 nonce uniqueness/limit | Locked monotone allocator,32 ceiling and terminal disable | One-root association, reserved-object map and actual crypto failure/nonce-race qualification |
+| §9.1 GCM authentication before plaintext | Explicit unverified type and unavailable decrypt interface | Actual approved AEAD/provider implementation, known-answer/tamper tests and no pre-tag release |
+| §9.2 root/generation/audit custody | Unavailable root interface; no generation/export/crypto/destruction success | Opaque root custodian, audited bootstrap and complete sensitive-buffer lifecycle |
+| §9.2 object creation/deletion/read lifecycle | No store or plaintext fallback implementation | Atomic publication/completion audit, bounded map, deletion/replay and phase/run cleanup gates |
+| §11/§12 cleanup and qualification | No runtime or material is enabled | Native/process/watchdog/host evidence and real source/qualified/run authority |
+
+Run `python -B candidate-fixture/test_object_format.py` for14 focused methods. Earlier precheck/protocol snapshots remain unchanged. This module is an additive executable preparation against an unadopted source candidate; active source2.1.0/Kit1.0.1 and G004-A/B/C remain unchanged/open.

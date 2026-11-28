@@ -1,0 +1,49 @@
+{
+  "at_utc": "2026-09-09T06:08:09.287225+00:00",
+  "trigger_at_utc": "2026-09-09T06:06:08.985Z",
+  "control_before_sha256": "84703bcb5c38eb6ecc6f184a58d71db4b0725b86c965027c9e3938f33b68364b",
+  "control_after_sha256": "d5833b9c8f1c6af5e6f240e927b27b7637a93ee83d172b11b134889079e3cf55",
+  "observations": [
+    {
+      "label": "S1A",
+      "cursor": "16b692b0-43ae-4d1a-b3e9-cda9fd51035b:9",
+      "status": "active"
+    },
+    {
+      "label": "S1B",
+      "cursor": "976a209d-23b1-4cf6-9792-c06eec22c3cd:19",
+      "status": "active"
+    },
+    {
+      "label": "S2A",
+      "cursor": "b5d9a7d5-1691-471b-912b-17c15ebc710d:2",
+      "status": "active"
+    },
+    {
+      "label": "S2B",
+      "cursor": "47e5d605-eb9b-4c3a-a1a9-26c0e03a26fb:17",
+      "status": "active"
+    }
+  ],
+  "fresh_artifacts": [
+    {
+      "path": "supervision/reviews/S1B/r31/construction-race-counterexamples.json",
+      "modified_at_utc": "2026-09-09T06:04:59.813731+00:00",
+      "scope": "Freshness observation only, no draft finding or test result accepted"
+    },
+    {
+      "path": "supervision/reviews/S2B/review-017/REASON-MATRIX.json",
+      "modified_at_utc": "2026-09-09T06:06:31.128245+00:00",
+      "scope": "Freshness observation only, no draft finding or test result accepted"
+    },
+    {
+      "path": "delivery/ui/U00/preparation-018/curated-facts.py",
+      "modified_at_utc": "2026-09-09T06:04:44.526034+00:00",
+      "scope": "Freshness observation only, no draft finding or test result accepted"
+    }
+  ],
+  "action": "Resumed engineering once from completed A32 into independent complete-resource/recovery increment; confirmed active. Both B reviews and UI018 preparation show fresh progress; no duplicate requests or interruption.",
+  "limits": "Read-thread returned completed status with no latest-turn items; the saved A32 handoff and direct author message supplied the explicit independent next scope. Pending031 preserved; source/qualified/runtime/stage gates unchanged.",
+  "notification": "DONT_NOTIFY",
+  "reason": "Routine continuation after checkpoint completion; no material failure or user action."
+}

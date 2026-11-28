@@ -1,0 +1,87 @@
+--- REQ040/frontend/packages/design-system/src/primitives.tsx
++++ REQ041/frontend/packages/design-system/src/primitives.tsx
+@@ -26,8 +26,9 @@
+ }
+ export function Skeleton({label}:{label:string}) {return <div className="skeleton" role="status"><span>{label}</span><i aria-hidden="true"/><i aria-hidden="true"/></div>;}
+ export function Metric({label,amount,currency,state,asOf,basis}:{label:string;amount:string|null;currency:string;state:'AVAILABLE'|'STALE'|'NOT_CONFIGURED'|'UNAVAILABLE';asOf?:string;basis:string}) {
+-  const t=useComponentText();const valid = (state === 'AVAILABLE' || state === 'STALE') && amount !== null;
+-  return <article className="metric"><p>{label}</p><strong className="metric-value">{valid ? formatMoney(amount,currency) : state === 'NOT_CONFIGURED' ? t('notConfigured') : t('unavailable')}</strong><p className="hint">{basis}</p>{state === 'STALE' && <StatusBadge label={t('stale')} tone="warning"/>}{asOf && <p className="hint">{asOf}</p>}</article>;
++  const t=useComponentText();const hasAsOf=typeof asOf==='string' && asOf.trim().length>0;
++  const valid=amount!==null && (state==='AVAILABLE' || (state==='STALE' && hasAsOf));
++  return <article className="metric"><p>{label}</p><strong className="metric-value">{valid ? formatMoney(amount,currency) : state === 'NOT_CONFIGURED' ? t('notConfigured') : t('unavailable')}</strong><p className="hint">{basis}</p>{valid && state === 'STALE' && <StatusBadge label={t('stale')} tone="warning"/>}{hasAsOf && <p className="hint">{asOf}</p>}</article>;
+ }
+ export function ErrorSummary({title,errors}:{title:string;errors:readonly {id:string;text:string}[]}) {
+   return <div className="notice notice--danger error-summary" role="alert"><strong>{title}</strong><ul>{errors.map(e=><li key={e.id}><a href={`#${e.id}`} onClick={()=>document.getElementById(e.id)?.focus()}>{e.text}</a></li>)}</ul></div>;
+
+--- REQ040/frontend/tests/browser/metric-context.spec.ts
++++ REQ041/frontend/tests/browser/metric-context.spec.ts
+@@ -0,0 +1,26 @@
++import {test as base,expect,type Page} from '@playwright/test';
++import AxeBuilder from '@axe-core/playwright';
++import {undersizedTargets} from './target-audit';
++const url='http://127.0.0.1:4320';
++const test=base.extend<{observations:void}>({observations:[async({page},use,info)=>{const errors:string[]=[],writes:string[]=[];page.on('pageerror',e=>errors.push(e.message));page.on('console',e=>{if(e.type()==='error')errors.push(e.text());});page.on('request',r=>{if(!['GET','HEAD'].includes(r.method()))writes.push(r.method());});await use();await info.attach('observations',{body:JSON.stringify({errors,writes}),contentType:'application/json'});expect(errors).toEqual([]);expect(writes).toEqual([]);},{auto:true}]});
++const update=(page:Page,detail:unknown)=>page.evaluate(detail=>window.dispatchEvent(new CustomEvent('fixture-metric-update',{detail})),detail);
++async function open(page:Page,width:number,expanded=false){await page.setViewportSize({width,height:900});await page.emulateMedia({reducedMotion:'reduce'});await page.goto(`${url}/?metric${expanded?'&expanded':''}`);await expect(page.getByRole('heading',{name:'Retained metric context'})).toBeVisible();return page.locator('#metric-example');}
++for(const width of [390,800,1280]){
++ test(`stale metric at ${width} withholds a number without nonblank observation context`,async({page})=>{
++  const section=await open(page,width);await expect(section.locator('.metric-value')).toHaveText('1,234.50 ETB');await page.locator('#metric-outside').focus();
++  for(const asOf of [undefined,null,'','   ','\t\n',42,false,{},[]]){await update(page,{asOf});await expect(section.locator('.metric-value')).toHaveText('Unavailable');await expect(section.locator('.badge')).toHaveCount(0);await expect(section).not.toContainText('1,234.50 ETB');await expect(page.locator('#metric-outside')).toBeFocused();}
++  await update(page,{asOf:'Restored caller observation context'});await expect(section.locator('.metric-value')).toHaveText('1,234.50 ETB');await expect(section.getByText('Restored caller observation context',{exact:true})).toBeVisible();await expect(section.getByText('Stale',{exact:true})).toBeVisible();
++ });
++ test(`metric at ${width} preserves zero and source availability through transitions`,async({page})=>{
++  const section=await open(page,width);await update(page,{state:'AVAILABLE',amount:'0.00',asOf:null});await expect(section.locator('.metric-value')).toHaveText('0.00 ETB');await expect(section.locator('.badge')).toHaveCount(0);
++  for(const [state,label] of [['NOT_CONFIGURED','Not configured'],['UNAVAILABLE','Unavailable'],['UNKNOWN','Unavailable']]){await update(page,{state,amount:'1234.50'});await expect(section.locator('.metric-value')).toHaveText(label);await expect(section).not.toContainText('1,234.50 ETB');}
++  await update(page,{state:'STALE',amount:null,asOf:'Observed previously'});await expect(section.locator('.metric-value')).toHaveText('Unavailable');await expect(section.locator('.badge')).toHaveCount(0);
++  await update(page,{state:'STALE',amount:'0.00',asOf:'Verified zero observation'});await expect(section.locator('.metric-value')).toHaveText('0.00 ETB');await expect(section.getByText('Stale',{exact:true})).toBeVisible();
++  await update(page,{state:'AVAILABLE',amount:null});await expect(section.locator('.metric-value')).toHaveText('Unavailable');await expect(section.locator('.badge')).toHaveCount(0);
++ });
++ test(`expanded metric context at ${width} preserves layout focus and safe unavailable copy`,async({page},info)=>{
++  const section=await open(page,width,true);await page.locator('#metric-outside').focus();await expect(section.getByText('Stale Stale',{exact:true})).toBeVisible();expect(await undersizedTargets(page)).toEqual([]);expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
++  let axe=await new AxeBuilder({page}).include('#metric-example').withTags(['wcag2a','wcag2aa','wcag21aa']).analyze();expect(axe.violations.filter(v=>['serious','critical'].includes(v.impact??''))).toEqual([]);await section.screenshot({path:info.outputPath(`stale-metric-${width}.png`)});
++  await update(page,{asOf:''});await expect(section.locator('.metric-value')).toHaveText('Unavailable Unavailable');await expect(section.locator('.badge')).toHaveCount(0);await expect(page.locator('#metric-outside')).toBeFocused();expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);axe=await new AxeBuilder({page}).include('#metric-example').withTags(['wcag2a','wcag2aa','wcag21aa']).analyze();expect(axe.violations.filter(v=>['serious','critical'].includes(v.impact??''))).toEqual([]);await section.screenshot({path:info.outputPath(`withheld-metric-${width}.png`)});
++ });
++}
+
+--- REQ040/frontend/tests/harness/dialog/main.tsx
++++ REQ041/frontend/tests/harness/dialog/main.tsx
+@@ -1,3 +1,4 @@
++import {MetricHarness} from './MetricHarness';
+ import {ProofHarness} from './ProofHarness';
+ import {TabsHarness} from './TabsHarness';
+ import {RevealHarness} from './RevealHarness';
+@@ -27,4 +28,4 @@
+    affirmation="I reviewed this exact context" auditNotice="Synthetic component test; no request is sent." cancelLabel="Cancel" confirmLabel="Confirm current preview" onClose={()=>setOpen(false)} onConfirm={()=>{setConfirmations(n=>n+1);setOpen(false);}}/>
+  </main>;
+ }
+-createRoot(document.getElementById('root')!).render(new URLSearchParams(location.search).has('proof')?<React.StrictMode><ProofHarness/></React.StrictMode>:new URLSearchParams(location.search).has('tabs')?<React.StrictMode><TabsHarness/></React.StrictMode>:new URLSearchParams(location.search).has('reveal')?<React.StrictMode><RevealHarness/></React.StrictMode>:new URLSearchParams(location.search).has('statement')?<React.StrictMode><StatementHarness/></React.StrictMode>:new URLSearchParams(location.search).has('reviewcopy')?<React.StrictMode><ReviewCopyHarness/></React.StrictMode>:new URLSearchParams(location.search).has('onbehalf')?<React.StrictMode><OnBehalfHarness/></React.StrictMode>:new URLSearchParams(location.search).has('frozen')?<React.StrictMode><FrozenHarness/></React.StrictMode>:new URLSearchParams(location.search).has('withdrawal')?<React.StrictMode><WithdrawalHarness/></React.StrictMode>:new URLSearchParams(location.search).has('deposit')?<React.StrictMode><DepositHarness/></React.StrictMode>:new URLSearchParams(location.search).has('childcopy')?<React.StrictMode><ChildCopyHarness/></React.StrictMode>:new URLSearchParams(location.search).has('appcopy')?<AppCopyHarness/>:new URLSearchParams(location.search).has('typed')?<TypedHarness/>:new URLSearchParams(location.search).has('collection')?<CollectionRepairHarness/>:<React.StrictMode>{new URLSearchParams(location.search).has('combobox')?<ComboboxHarness/>:<Harness/>}</React.StrictMode>);
++createRoot(document.getElementById('root')!).render(new URLSearchParams(location.search).has('metric')?<React.StrictMode><MetricHarness/></React.StrictMode>:new URLSearchParams(location.search).has('proof')?<React.StrictMode><ProofHarness/></React.StrictMode>:new URLSearchParams(location.search).has('tabs')?<React.StrictMode><TabsHarness/></React.StrictMode>:new URLSearchParams(location.search).has('reveal')?<React.StrictMode><RevealHarness/></React.StrictMode>:new URLSearchParams(location.search).has('statement')?<React.StrictMode><StatementHarness/></React.StrictMode>:new URLSearchParams(location.search).has('reviewcopy')?<React.StrictMode><ReviewCopyHarness/></React.StrictMode>:new URLSearchParams(location.search).has('onbehalf')?<React.StrictMode><OnBehalfHarness/></React.StrictMode>:new URLSearchParams(location.search).has('frozen')?<React.StrictMode><FrozenHarness/></React.StrictMode>:new URLSearchParams(location.search).has('withdrawal')?<React.StrictMode><WithdrawalHarness/></React.StrictMode>:new URLSearchParams(location.search).has('deposit')?<React.StrictMode><DepositHarness/></React.StrictMode>:new URLSearchParams(location.search).has('childcopy')?<React.StrictMode><ChildCopyHarness/></React.StrictMode>:new URLSearchParams(location.search).has('appcopy')?<AppCopyHarness/>:new URLSearchParams(location.search).has('typed')?<TypedHarness/>:new URLSearchParams(location.search).has('collection')?<CollectionRepairHarness/>:<React.StrictMode>{new URLSearchParams(location.search).has('combobox')?<ComboboxHarness/>:<Harness/>}</React.StrictMode>);
+
+--- REQ040/frontend/tests/harness/dialog/MetricHarness.tsx
++++ REQ041/frontend/tests/harness/dialog/MetricHarness.tsx
+@@ -0,0 +1,13 @@
++import {useEffect,useState,type ComponentProps} from 'react';
++import {AppFrame,Button,DesignSystemCopyProvider,Metric} from '@lalapay/design-system';
++/** Synthetic component probe; event updates deliberately include malformed metadata. */
++export function MetricHarness(){
++ const expanded=new URLSearchParams(location.search).has('expanded');
++ const text=(s:string)=>expanded?`${s} ${s}`:s;
++ const [value,setValue]=useState<ComponentProps<typeof Metric>>({label:text('Retained metric fixture'),amount:'1234.50',currency:'ETB',state:'STALE',asOf:text('Illustrative last verified observation: 09 September 2026, 20:00 UTC'),basis:text('Synthetic server-supplied amount; no aggregation or real source')});
++ useEffect(()=>{const update=(event:Event)=>setValue(current=>({...current,...(event as CustomEvent).detail}));window.addEventListener('fixture-metric-update',update);return()=>window.removeEventListener('fixture-metric-update',update);},[]);
++ return <DesignSystemCopyProvider pack={expanded?{unavailable:'Unavailable Unavailable',notConfigured:'Not configured Not configured',stale:'Stale Stale'}:{}}><AppFrame appName="Metric component review" environmentLabel="Synthetic component harness" nav={<a href="#metric-example">Metric</a>}>
++  <h1>Retained metric context</h1><p>Local presentation only. No metric service, source verification or financial operation.</p>
++  <Button id="metric-outside">Outside focus</Button><section id="metric-example" aria-label="Metric fixture"><Metric {...value}/></section>
++ </AppFrame></DesignSystemCopyProvider>;
++}
+
+--- REQ040/frontend/tests/harness/dialog/TypedHarness.tsx
++++ REQ041/frontend/tests/harness/dialog/TypedHarness.tsx
+@@ -5,7 +5,7 @@
+ export function TypedHarness(){
+  const [open,setOpen]=useState(false),[drawer,setDrawer]=useState(false),[context,setContext]=useState('A'),[expected,setExpected]=useState('REVIEW'),[busy,setBusy]=useState(false),[blocked,setBlocked]=useState(false),[renders,setRenders]=useState(0),[confirmations,setConfirmations]=useState(0),[expanded,setExpanded]=useState(false);
+  return <DesignSystemCopyProvider pack={expanded?expandedPack:{}}><AppFrame appName="Copy and typed confirmation harness" environmentLabel="Synthetic tests" nav={<a href="#examples">Examples</a>}><h1>Typed confirmation harness</h1><Button onClick={()=>setOpen(true)}>Open typed confirmation</Button><Button onClick={()=>setExpanded(!expanded)}>Toggle expanded component copy</Button><Button onClick={()=>setDrawer(true)}>Open copy drawer</Button><p role="status">Confirmations: {confirmations}</p>
+-  <div id="examples"><Metric label="Unconfigured example" amount={null} currency="ETB" state="NOT_CONFIGURED" basis="Supplied example basis"/><Metric label="Missing example" amount={null} currency="ETB" state="UNAVAILABLE" basis="Supplied example basis"/><Metric label="Stale example" amount="0.00" currency="ETB" state="STALE" basis="Supplied example basis"/>
++  <div id="examples"><Metric label="Unconfigured example" amount={null} currency="ETB" state="NOT_CONFIGURED" basis="Supplied example basis"/><Metric label="Missing example" amount={null} currency="ETB" state="UNAVAILABLE" basis="Supplied example basis"/><Metric label="Stale example" amount="0.00" currency="ETB" state="STALE" basis="Supplied example basis" asOf="Illustrative saved observation: 09 September 2026, 20:00 UTC"/>
+    <UploadRow filename="example.txt" state="SCAN_PENDING"/><RevisionNotice current="1" newer="2" onViewCurrent={()=>{}} onViewNewer={()=>{}}/>
+   </div>
+   <Drawer open={drawer} title="Copy drawer" description="Review the translated close label." onClose={()=>setDrawer(false)}/>

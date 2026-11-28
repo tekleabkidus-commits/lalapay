@@ -1,0 +1,7 @@
+# S1A-REQ-020 — narrow protocol repair retest
+
+Retest S1B-FXP-019-F01/F02. Immutable23-file manifest SHA256 15dbd7ce6b2ade5f4e7cfabd572f190dda899770acd07975e4077f0a899d9e07 is a three-file candidate-code overlay on REQ019 manifest f9d80723980b1d5e444b80af3e0182ae54547e45041f92ffad9b7f9763ee7170. Only protocol.py, test_protocol.py and PROTOCOL.md change; the accepted PRECHECK and source r3 remain unchanged.
+
+The audit event before final checks now records a validated response pending final checks, with no completion claim. Four retained-spy controls cover exchange/run expiry, phase sealing and append-then-sink-error; rejected calls keep sequence1 and close the channel. Nonrepresentable numeric time is caught by a safe finite-time predicate, producing fixed constructor rejection or terminal begin/finish failure; restoring time cannot reopen the channel.21 focused methods pass with inert inputs. Exact raw evidence and all15 A19 E0 records are included, preserving original r19 findings/repros.
+
+Please rerun the original retained-event and huge-integer clock counterexamples and ordinary positive paths; no unchanged full-app/source/runtime suite is needed. This remains a disabled protocol primitive with supplied kernel/audit observations, no actual socket/store/crypto/material/DB or qualified approval. Actual completion/uncertain delivery, durable audit, root/store, native profiles and cleanup remain future implementation/qualification. G004-A/B/C/source adoption/FX01–13 and full E0 remain open.

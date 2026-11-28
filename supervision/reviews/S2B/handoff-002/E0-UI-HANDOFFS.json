@@ -1,0 +1,110 @@
+[
+  {
+    "id": "E0.01.ui_handoff[0]",
+    "obligation": "Provide source links and evidence-state vocabulary for later UI implementation briefs; no end-user screen is delivered.",
+    "producer_status": "REFERENCE_ONLY; source links and evidence vocabulary exist in baseline/records; consumer adoption unverified",
+    "owner_consumer": "S1A E0.01 \u2192 S2A U0.01/U0.04",
+    "closure_evidence": "Close with UI brief source pins and explicit documentary/static/model/runtime labels independently reviewed in both streams.",
+    "path": "delivery/engineering/E00/E0.01/EXECUTION.md",
+    "line": 99
+  },
+  {
+    "id": "E0.01.ui_handoff[1]",
+    "obligation": "Use only authoritative frontend documents for later screen definitions.",
+    "producer_status": "REFERENCE_ONLY; frozen frontend authority supplied; no screens implemented by E0.01",
+    "owner_consumer": "S2A U0.01 and later owning U substages; S1A source baseline",
+    "closure_evidence": "Close with screen inventory traced to authoritative frontend source sections and actual UI review; no demo-derived definitions.",
+    "path": "delivery/engineering/E00/E0.01/EXECUTION.md",
+    "line": 100
+  },
+  {
+    "id": "E0.02.ui_handoff[0]",
+    "obligation": "Publish API contract generation location and the module owning each surface.",
+    "producer_status": "NOT_PUBLISHED; module/surface inventory exists, API generation location/owned export contract not established",
+    "owner_consumer": "S1A E0.02/API owner \u2192 S2A U0.03/U0.04",
+    "closure_evidence": "Publish reviewed contract-generation path, inputs/output identities and module-to-surface ownership; consumer generation/typecheck must pass. Do not infer contract publication from reserved routes.",
+    "path": "delivery/engineering/E00/E0.02/EXECUTION.md",
+    "line": 113
+  },
+  {
+    "id": "E0.02.ui_handoff[1]",
+    "obligation": "Reserve separate agent portal, tenant backoffice, SaaS administration and checkout applications as specified; no functional payment screen is built.",
+    "producer_status": "REFERENCE_ONLY / BACKEND_RESERVED; four UI applications belong to S2A and have no accepted backend integration here",
+    "owner_consumer": "S2A U0.03; S1A E0.02",
+    "closure_evidence": "Close with independently reviewed four-app package boundaries plus verified endpoint/auth contracts at integration; payment screens remain later-scope incomplete.",
+    "path": "delivery/engineering/E00/E0.02/EXECUTION.md",
+    "line": 114
+  },
+  {
+    "id": "E0.03.ui_handoff[0]",
+    "obligation": "Provide environment labels and base URL configuration for each frontend build.",
+    "producer_status": "NOT_PUBLISHED; labels/baseURL contract not implemented at this checkpoint",
+    "owner_consumer": "S1A E0.03 infrastructure \u2192 S2A U0.03/U0.04",
+    "closure_evidence": "Publish per-build environment labels/public baseURLs and test wrong-plane isolation; S2A verifies generated assets contain no secret values.",
+    "path": "delivery/engineering/E00/E0.03/EXECUTION.md",
+    "line": 99
+  },
+  {
+    "id": "E0.03.ui_handoff[1]",
+    "obligation": "Sandbox indicators must be explicit in future administrative and checkout surfaces; no live credentials appear in browser assets.",
+    "producer_status": "REFERENCE_ONLY / INCOMPLETE; required sandbox UI indicators known, actual consumer behavior unverified",
+    "owner_consumer": "S2A U0.03/U0.04 and administrative/checkout owners; S1A E0.03",
+    "closure_evidence": "Test SANDBOX/PRODUCTION provider-mode metadata separately from local/ci/staging/production planes and verify explicit indicators with no browser credentials.",
+    "path": "delivery/engineering/E00/E0.03/EXECUTION.md",
+    "line": 100
+  },
+  {
+    "id": "E0.04.ui_handoff[0]",
+    "obligation": "Document that unfamiliar states are rendered safely without offered mutations during mixed-version rollout.",
+    "producer_status": "REFERENCE_ONLY / INCOMPLETE; mixed-version requirement known, typed consumer policy/example not published",
+    "owner_consumer": "S1A E0.04/API owners \u2192 S2A U0.04 and later stateful screens",
+    "closure_evidence": "Publish reviewed unknown-state display/no-mutation contract; old-reader and unknown-state UI tests must pass against EXPAND/TOLERATE examples.",
+    "path": "delivery/engineering/E00/E0.04/EXECUTION.md",
+    "line": 99
+  },
+  {
+    "id": "E0.04.ui_handoff[1]",
+    "obligation": "No end-user database administration screen is required.",
+    "producer_status": "OUT_OF_SCOPE_BY_CATALOG; no end-user database administration screen required",
+    "owner_consumer": "S1A E0.04 and S2A U0.01 inventory",
+    "closure_evidence": "Retain explicit no-screen disposition; technical migration/admin work remains E0.04 and must not be presented as a product screen.",
+    "path": "delivery/engineering/E00/E0.04/EXECUTION.md",
+    "line": 100
+  },
+  {
+    "id": "E0.05.ui_handoff[0]",
+    "obligation": "Publish typed success/error envelopes and safe field-validation examples for frontend API clients.",
+    "producer_status": "NOT_PUBLISHED; api/09/backend/10 are reference authority only; typed runtime export/examples unimplemented",
+    "owner_consumer": "S1A E0.05/API owner \u2192 S2A U0.04",
+    "closure_evidence": "Publish source-matched typed success/error/field-validation contract and actual mapper responses; client contract tests and safe validation rendering must pass.",
+    "path": "delivery/engineering/E00/E0.05/EXECUTION.md",
+    "line": 99
+  },
+  {
+    "id": "E0.05.ui_handoff[1]",
+    "obligation": "Provide correlation/support reference display rules and distinguish retryable failures from commands needing refreshed state.",
+    "producer_status": "PARTIAL_INTERNAL_SCAFFOLD / NOT_PUBLISHED; correlation middleware exists, response/error/log/audit and UI semantics incomplete",
+    "owner_consumer": "S1A E0.05 \u2192 S2A U0.04 and mutation-screen owners",
+    "closure_evidence": "Verify same ID across actual response/log/audit; publish safe display and retry-versus-refetch rules, with stale409 and retryable failure UI tests. No support ID display contract is invented here.",
+    "path": "delivery/engineering/E00/E0.05/EXECUTION.md",
+    "line": 100
+  },
+  {
+    "id": "E0.06.ui_handoff[0]",
+    "obligation": "Deliver API health behavior and frontend build integration notes.",
+    "producer_status": "INCOMPLETE / NOT_PUBLISHED; local internal health route denies access; UI tooling contract provisional only",
+    "owner_consumer": "S1A E0.06 \u2192 S2A U0.03/U0.04",
+    "closure_evidence": "Publish reviewed health/readiness schema, availability behavior and immutable frontend build command contract; test integration lane. S2A explicitly requested waiting for its fixed snapshot before CI edits.",
+    "path": "delivery/engineering/E00/E0.06/EXECUTION.md",
+    "line": 99
+  },
+  {
+    "id": "E0.06.ui_handoff[1]",
+    "obligation": "No user-visible payment workflow should be claimed; later UI substages receive a stable backend integration target.",
+    "producer_status": "INCOMPLETE / NO_PAYMENT_WORKFLOW; stable accepted backend target not yet available",
+    "owner_consumer": "S1A E0.06 infrastructure \u2192 S2A U0.03/U0.04 and later U owners",
+    "closure_evidence": "Close with actual safe target/configuration identity, readiness and consumer integration evidence. Deployment requires its existing external prerequisites; local scaffold is insufficient.",
+    "path": "delivery/engineering/E00/E0.06/EXECUTION.md",
+    "line": 100
+  }
+]

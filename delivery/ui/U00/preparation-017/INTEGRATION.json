@@ -1,0 +1,60 @@
+{
+  "baseManifestSha256": "c90f1f02c60a9970e750b0f73a886a4f3c29651840cbb3e21584a4992bd27b13",
+  "prototypeInputManifestSha256": "bba88c8efcff16019de4fcaa6d9dfe73d1037edc6dc610b96f28a8a5d4ccab8d",
+  "files": [
+    {
+      "path": "apps/agent-portal/src/App.tsx",
+      "beforeSha256": "bdb0eead5071a50f4a2809b8f8af6a493e0dee7dfe9a912ba2c2d2ec0827443d",
+      "afterSha256": "6fa83f2523271d765347e1e63be4a91662a7c06f6ffb9cc1698d369fb8481c49",
+      "prototypeSha256": "6fa83f2523271d765347e1e63be4a91662a7c06f6ffb9cc1698d369fb8481c49"
+    },
+    {
+      "path": "apps/agent-portal/src/withdrawal-copy.ts",
+      "beforeSha256": null,
+      "afterSha256": "f4baedb5108cff12963fec0eff89a425b04e4c50701f6bd1dba7346bbdba1857",
+      "prototypeSha256": "903ad634f659009b687bd303eb61111dbde1079951372dcca742ce918347897d"
+    },
+    {
+      "path": "apps/agent-portal/src/withdrawal-fixtures.ts",
+      "beforeSha256": null,
+      "afterSha256": "7c79fe2b13ac7c84967bf98580738f1654360ddd7dd4697cbd98eee0458dd3df",
+      "prototypeSha256": "7c79fe2b13ac7c84967bf98580738f1654360ddd7dd4697cbd98eee0458dd3df"
+    },
+    {
+      "path": "apps/agent-portal/src/WithdrawalExamples.tsx",
+      "beforeSha256": null,
+      "afterSha256": "906a5f2da4d775f5ee8af2052b40364934915be50e6ebd3f5871ffcd6e0319e0",
+      "prototypeSha256": "906a5f2da4d775f5ee8af2052b40364934915be50e6ebd3f5871ffcd6e0319e0"
+    },
+    {
+      "path": "tests/browser/withdrawal-dialogs.spec.ts",
+      "beforeSha256": null,
+      "afterSha256": "a4fa444605b010b9b46f0ab32d8aeecf065b56ce2994f710b86770ada29aa7be",
+      "prototypeSha256": "34bd2da54759627c73f0a0745329c196347b8f3bb5a38be70d7162c8a956a64d"
+    },
+    {
+      "path": "tests/harness/dialog/main.tsx",
+      "beforeSha256": "3b7840fae19b88fa9b3726c6277fe401e114ceba15bdac1dd5cc87607bdbda8e",
+      "afterSha256": "5227f862d678386bee69c8ee4b979e299cfcdafbce536da2401ca7de0b94a492",
+      "prototypeSha256": "5227f862d678386bee69c8ee4b979e299cfcdafbce536da2401ca7de0b94a492"
+    },
+    {
+      "path": "tests/harness/dialog/WithdrawalHarness.tsx",
+      "beforeSha256": null,
+      "afterSha256": "69f4bc30fa5bb70c778aa3c97fb316563189a7e6a0b2def56f9bf03098829c05",
+      "prototypeSha256": "69f4bc30fa5bb70c778aa3c97fb316563189a7e6a0b2def56f9bf03098829c05"
+    }
+  ],
+  "postPrototypeCopyDelta": [
+    [
+      "This configured reason redirects the withdrawal to a new eligible agent, excluding prior assignees. Owner exhaustion rules still apply.",
+      "This configured reason redirects the withdrawal to a new eligible agent, excluding prior assignees. If permitted handovers are exhausted or no eligible replacement is available, it proceeds to cancellation."
+    ],
+    [
+      "The supplied withdrawal requires proof. Review is unavailable until the owner provides an admissible attachment.",
+      "The supplied withdrawal requires proof. Review is unavailable because no accepted proof attachment is available."
+    ]
+  ],
+  "canonicalTestChanges": "Port4988 to4320 only; all ten case assertions unchanged. Five other draft inputs byte-equal prototype.",
+  "status": "INTEGRATED_FULL_SUITE_REQUIRED"
+}

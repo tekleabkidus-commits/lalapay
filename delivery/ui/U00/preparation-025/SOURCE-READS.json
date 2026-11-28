@@ -1,0 +1,2705 @@
+{
+  "records": [
+    {
+      "unitId": "SRC073-U0004",
+      "docId": "frontend/04",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/frontend/04-SAAS-ADMIN-UX.md",
+      "fileSha256": "08786501be97886a1cb641ecb7d3264a0176d25ba0cca329daae3e28ee6db411",
+      "startLine": 13,
+      "endLine": 14,
+      "text": "**Classification:** NORMATIVE for page inventory and SaaS-scope action gating. Inherits `frontend/01`, `frontend/06/08`. SaaS realm permissions: `security/03 §3`; cross-tenant reads only via SaaSContext capabilities (`backend/07 §8`) — every cross-tenant view below names its capability.\n**Source requirements:** Spec §2 (SaaS layer), §4, §6, §7, §16.18, §22.4, §26, §36; master prompt §7.9.",
+      "textSha256": "6fd21b0922d643feb138d58137241f32db34e50940554bcabc8d2090892444bf"
+    },
+    {
+      "unitId": "SRC009-U0004",
+      "docId": "api/03",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/api/03-INTERNAL-API.md",
+      "fileSha256": "e92fc9634463925ddc444e5dc4d1a0fbb8d42afe04ab36833be8f607edb06b9b",
+      "startLine": 13,
+      "endLine": 14,
+      "text": "**Classification:** NORMATIVE endpoint catalog for the `saas` and `internal` surfaces. Conventions inherit `api/01`; SaaS realm auth `backend/08`; SaaSContext rules `backend/07 §8`; page-level consumers `frontend/04`.\n**Source requirements:** Spec §2, §4, §6, §7, §16.18, §22.4, §26, §36; `security/03 §3` SaaS realm.",
+      "textSha256": "f1342bb48a3cc975a3a9a3fa9c794215fed439fa7022d9b7371c40c7d9a2c574"
+    },
+    {
+      "unitId": "SRC009-U0005",
+      "docId": "api/03",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/api/03-INTERNAL-API.md",
+      "fileSha256": "e92fc9634463925ddc444e5dc4d1a0fbb8d42afe04ab36833be8f607edb06b9b",
+      "startLine": 16,
+      "endLine": 16,
+      "text": "---",
+      "textSha256": "cb3f91d54eee30e53e35b2b99905f70f169ed549fd78909d3dac2defc9ed8d3b"
+    },
+    {
+      "unitId": "SRC009-U0006",
+      "docId": "api/03",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/api/03-INTERNAL-API.md",
+      "fileSha256": "e92fc9634463925ddc444e5dc4d1a0fbb8d42afe04ab36833be8f607edb06b9b",
+      "startLine": 18,
+      "endLine": 18,
+      "text": "## 1. Purpose",
+      "textSha256": "d554ba84b1559c01a9eb1628d110baa45b8e38e942fc3ac08a0a3bd32561b6c4"
+    },
+    {
+      "unitId": "SRC009-U0007",
+      "docId": "api/03",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/api/03-INTERNAL-API.md",
+      "fileSha256": "e92fc9634463925ddc444e5dc4d1a0fbb8d42afe04ab36833be8f607edb06b9b",
+      "startLine": 20,
+      "endLine": 20,
+      "text": "Catalog the platform-operator API (everything `frontend/04` renders) and the network-restricted ops endpoints — keeping both strictly outside tenant-operational mutation (`frontend/04 §3` exclusivity, enforced here at the route layer).",
+      "textSha256": "4109d06b96968c5a2cdf45e27df356780ce757dfeccb176cdf75932c707685fc"
+    },
+    {
+      "unitId": "SRC009-U0023",
+      "docId": "api/03",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/api/03-INTERNAL-API.md",
+      "fileSha256": "e92fc9634463925ddc444e5dc4d1a0fbb8d42afe04ab36833be8f607edb06b9b",
+      "startLine": 39,
+      "endLine": 39,
+      "text": "Route-layer rule: no `/saas` route dispatches a tenant-operational command from `backend/03 §4`'s financial inventory — architecture test (the exclusivity audit's server half).",
+      "textSha256": "4a953a4df8a42f2c33ccfe157d5c52eff3685fa0743db3ba569becbe93643e22"
+    },
+    {
+      "unitId": "SRC009-U0034",
+      "docId": "api/03",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/api/03-INTERNAL-API.md",
+      "fileSha256": "e92fc9634463925ddc444e5dc4d1a0fbb8d42afe04ab36833be8f607edb06b9b",
+      "startLine": 55,
+      "endLine": 55,
+      "text": "Standard catalog; SaaS surface uses staff throttle profile; internal surface unthrottled but network-fenced. Impersonation failures and capability denials are S-events.",
+      "textSha256": "67c63c6c380f33c051372f9726c774f54480dc244b29f1f66020fd4015d9f256"
+    },
+    {
+      "unitId": "SRC009-U0035",
+      "docId": "api/03",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/api/03-INTERNAL-API.md",
+      "fileSha256": "e92fc9634463925ddc444e5dc4d1a0fbb8d42afe04ab36833be8f607edb06b9b",
+      "startLine": 57,
+      "endLine": 57,
+      "text": "## 5. Tests / acceptance criteria",
+      "textSha256": "ad633e4385db0b854cc71f00f42773de55d4eff851f49809165e2433329e871f"
+    },
+    {
+      "unitId": "SRC009-U0036",
+      "docId": "api/03",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/api/03-INTERNAL-API.md",
+      "fileSha256": "e92fc9634463925ddc444e5dc4d1a0fbb8d42afe04ab36833be8f607edb06b9b",
+      "startLine": 59,
+      "endLine": 59,
+      "text": "Permission matrix per row; capability-put certification-gate tests; seeding-verification contract; impersonation lifecycle incl. TTL expiry + dual-audit; cross-tenant `audit_ref` presence on every analytics response; exclusivity route audit; internal-surface network-fence integration test. Acceptance: OpenAPI parity; `frontend/04` renders exclusively from this catalog.",
+      "textSha256": "5f0498d066cd212021bf26fbf4ade40272d37684f337ceecb484e8cf384ddd29"
+    },
+    {
+      "unitId": "SRC009-U0037",
+      "docId": "api/03",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/api/03-INTERNAL-API.md",
+      "fileSha256": "e92fc9634463925ddc444e5dc4d1a0fbb8d42afe04ab36833be8f607edb06b9b",
+      "startLine": 61,
+      "endLine": 61,
+      "text": "## 6. Dependencies",
+      "textSha256": "4c311c8e692ad6a15ddf063f6c6a0b9894a203c83755f2c8e0b254c86ceaae21"
+    },
+    {
+      "unitId": "SRC009-U0038",
+      "docId": "api/03",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/api/03-INTERNAL-API.md",
+      "fileSha256": "e92fc9634463925ddc444e5dc4d1a0fbb8d42afe04ab36833be8f607edb06b9b",
+      "startLine": 63,
+      "endLine": 63,
+      "text": "`api/01/09`, `backend/07 §8`, `security/03`, `domains/11/19`, `frontend/04`, `infrastructure/03/08`, `operations/03–08`.",
+      "textSha256": "f941cc096f0a6a1adccb13c43366acb2531a2c763f8c472e7329ba0927034f8c"
+    },
+    {
+      "unitId": "SRC023-U0040",
+      "docId": "backend/07",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/backend/07-TENANT-CONTEXT.md",
+      "fileSha256": "2e27f5ad492ed4c31af19cb01f7ce883f067dbe81cc8f9844cb13cc6443919b3",
+      "startLine": 77,
+      "endLine": 77,
+      "text": "## 8. SaaSContext — the cross-tenant escape hatch (normative)",
+      "textSha256": "2b6b3388ad300b135af8a3a45dad62cd1a8c4e318f61cbb0a56e42fd146e8ef5"
+    },
+    {
+      "unitId": "SRC023-U0041",
+      "docId": "backend/07",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/backend/07-TENANT-CONTEXT.md",
+      "fileSha256": "2e27f5ad492ed4c31af19cb01f7ce883f067dbe81cc8f9844cb13cc6443919b3",
+      "startLine": 79,
+      "endLine": 79,
+      "text": "*Source: Spec §22.4, §29.13.4.*",
+      "textSha256": "456e077d6753162b3fb0723567f60567bf26c109656f96ed6f1673a23cf3c1af"
+    },
+    {
+      "unitId": "SRC023-U0042",
+      "docId": "backend/07",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/backend/07-TENANT-CONTEXT.md",
+      "fileSha256": "2e27f5ad492ed4c31af19cb01f7ce883f067dbe81cc8f9844cb13cc6443919b3",
+      "startLine": 81,
+      "endLine": 88,
+      "text": "```php\nSaaSContext::execute(\n    capability: 'cross_tenant.fraud_analytics',   // from the SaaS permission catalog\n    actorId: $saasUserId,\n    reason: 'weekly duplicate-ref sweep',\n    fn: function () { /* unscoped reads via CrossTenantRepository only */ }\n);\n```",
+      "textSha256": "e567a15cac0c01935f1559a731a9c1107602277e9496e56f88f5867ef0ee3879"
+    },
+    {
+      "unitId": "SRC023-U0043",
+      "docId": "backend/07",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/backend/07-TENANT-CONTEXT.md",
+      "fileSha256": "2e27f5ad492ed4c31af19cb01f7ce883f067dbe81cc8f9844cb13cc6443919b3",
+      "startLine": 90,
+      "endLine": 90,
+      "text": "Rules: (1) capability must be held by the actor (SaaS permission, `security/03`); (2) every execution writes an audit event (actor, capability, reason, correlation) — no silent cross-tenant reads; (3) only `CrossTenantRepository` classes may run inside (architecture-tested; normal repositories still throw — SaaSContext does not disable the tenant scope, it enables the dedicated cross-tenant read paths); (4) **read-only by default**: cross-tenant *writes* are limited to enumerated SaaS operations (tenant lifecycle, protected-reason seeding, platform emergency controls), each its own audited command; (5) code paths using SaaSContext require code-owner review (CODEOWNERS on the CrossTenant namespaces — master prompt §13 requirement).",
+      "textSha256": "91d0e8bf8524127202c003fb35855b1fb57e098337331c4ff6e611a2a90dc8e4"
+    },
+    {
+      "unitId": "SRC023-U0044",
+      "docId": "backend/07",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/backend/07-TENANT-CONTEXT.md",
+      "fileSha256": "2e27f5ad492ed4c31af19cb01f7ce883f067dbe81cc8f9844cb13cc6443919b3",
+      "startLine": 92,
+      "endLine": 92,
+      "text": "Sanctioned uses: SaaS admin portal reads, cross-tenant risk analytics (flag-only, Spec §12.8/§22.4), platform health aggregation, tenant onboarding/offboarding operations.",
+      "textSha256": "99f2e627c4ca7e50a8709d74b31b6e2821d1b3a423aece0a64afc41c0492ed75"
+    },
+    {
+      "unitId": "SRC023-U0049",
+      "docId": "backend/07",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/backend/07-TENANT-CONTEXT.md",
+      "fileSha256": "2e27f5ad492ed4c31af19cb01f7ce883f067dbe81cc8f9844cb13cc6443919b3",
+      "startLine": 102,
+      "endLine": 102,
+      "text": "## 11. Audit & observability",
+      "textSha256": "c71b03f75fc719c7f82bb4bd6fa4c1e47457434b12ae9871e049da86926efac0"
+    },
+    {
+      "unitId": "SRC023-U0050",
+      "docId": "backend/07",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/backend/07-TENANT-CONTEXT.md",
+      "fileSha256": "2e27f5ad492ed4c31af19cb01f7ce883f067dbe81cc8f9844cb13cc6443919b3",
+      "startLine": 104,
+      "endLine": 104,
+      "text": "Metrics: MissingTenantContext occurrences (target zero; any occurrence pages), TenantMismatch security events, SaaSContext execution counts per capability/actor. Logs: tenant_id on every structured line (NULL only under SaaSContext/internal).",
+      "textSha256": "d789a0f85841be7254d035b77543d3597d9104e44123e7e8ce408f03f591ed22"
+    },
+    {
+      "unitId": "SRC023-U0059",
+      "docId": "backend/07",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/backend/07-TENANT-CONTEXT.md",
+      "fileSha256": "2e27f5ad492ed4c31af19cb01f7ce883f067dbe81cc8f9844cb13cc6443919b3",
+      "startLine": 122,
+      "endLine": 122,
+      "text": "## 16. Release 2.0 scope boundaries",
+      "textSha256": "adf8ca817402b5e273f8b4d5653dcd9edd94f2ac66699f89cf2d5cad31c2722a"
+    },
+    {
+      "unitId": "SRC023-U0060",
+      "docId": "backend/07",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/backend/07-TENANT-CONTEXT.md",
+      "fileSha256": "2e27f5ad492ed4c31af19cb01f7ce883f067dbe81cc8f9844cb13cc6443919b3",
+      "startLine": 124,
+      "endLine": 124,
+      "text": "Report-admission locks are keyed by the authenticated tenant using the advisory namespace in `database/01`; a client-provided tenant or account key never determines the gate. Every financial/report-affecting callback, worker, administrative writer and recovery path establishes TenantContext before admission. Cross-tenant transfers are unrepresentable in the new schema and forbidden by `domains/31`.",
+      "textSha256": "edd589e781db18da337284fac482938e2387ff7fcc25f731f68607bef5cfd0ab"
+    },
+    {
+      "unitId": "SRC023-U0061",
+      "docId": "backend/07",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/backend/07-TENANT-CONTEXT.md",
+      "fileSha256": "2e27f5ad492ed4c31af19cb01f7ce883f067dbe81cc8f9844cb13cc6443919b3",
+      "startLine": 126,
+      "endLine": 126,
+      "text": "SaaSContext adds `cross_tenant.business_metrics` for aggregate approved commercial-source reads only, paired with `saas.commercial_metrics.view`. Operational business metrics pair `cross_tenant.health` with `saas.business_metrics.view`. Audit identifies actor, capability, filters and source. Neither capability grants raw tenant operational mutation, full player evidence, or float transfer/write-off authority.",
+      "textSha256": "4a3a085ce34622f2eb7f33e2e40c595c2bc2ba084bdf64bf8d93f7efdeb78876"
+    },
+    {
+      "unitId": "SRC070-U0014",
+      "docId": "frontend/01",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/frontend/01-FRONTEND-ARCHITECTURE.md",
+      "fileSha256": "dc1fcec44f9d36a6fd2d7b7fb1b8625e9aa0d82af2203996edac001fef1b0489",
+      "startLine": 46,
+      "endLine": 46,
+      "text": "1. **No financial truth client-side** (Spec §29.4): amounts, states, eligibility all render server data; client computes nothing money-relevant except display formatting via shared decimal utils (no float math — parity with §30.10).",
+      "textSha256": "948651cb9501381292ac34fa828d77039efb27cf3d11a51fe2b12d4c75c2a339"
+    },
+    {
+      "unitId": "SRC070-U0015",
+      "docId": "frontend/01",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/frontend/01-FRONTEND-ARCHITECTURE.md",
+      "fileSha256": "dc1fcec44f9d36a6fd2d7b7fb1b8625e9aa0d82af2203996edac001fef1b0489",
+      "startLine": 47,
+      "endLine": 47,
+      "text": "2. **Versions on every action:** components carry `resource_version`/`assignment_version`/`reason_version` from the last fetch into every mutation (`frontend/08 §5`); 409s auto-refetch (error-envelope `resource_version`, `api/09 §1`).",
+      "textSha256": "c1009ba3f165e32ced34d39d3326c5370ca37b3463ceef2ec79e1cbca075de62"
+    },
+    {
+      "unitId": "SRC070-U0016",
+      "docId": "frontend/01",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/frontend/01-FRONTEND-ARCHITECTURE.md",
+      "fileSha256": "dc1fcec44f9d36a6fd2d7b7fb1b8625e9aa0d82af2203996edac001fef1b0489",
+      "startLine": 48,
+      "endLine": 48,
+      "text": "3. **Idempotency keys** minted per user intent at the interaction layer (`frontend/08 §6`).",
+      "textSha256": "0e8ce223b6da8aade1206c4c216aa80fb8a697195009e6f91c9840b1de971133"
+    },
+    {
+      "unitId": "SRC070-U0017",
+      "docId": "frontend/01",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/frontend/01-FRONTEND-ARCHITECTURE.md",
+      "fileSha256": "dc1fcec44f9d36a6fd2d7b7fb1b8625e9aa0d82af2203996edac001fef1b0489",
+      "startLine": 49,
+      "endLine": 49,
+      "text": "4. **Error handling** switches on catalog `code` only; localized copy per code; correlation_id surfaced in support-facing error details.",
+      "textSha256": "00fe809227b4bc72413e84ec1b662a731997c243be95dbce82f835b9dc5bc541"
+    },
+    {
+      "unitId": "SRC070-U0018",
+      "docId": "frontend/01",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/frontend/01-FRONTEND-ARCHITECTURE.md",
+      "fileSha256": "dc1fcec44f9d36a6fd2d7b7fb1b8625e9aa0d82af2203996edac001fef1b0489",
+      "startLine": 50,
+      "endLine": 50,
+      "text": "5. **Masking by default:** unmasked sensitive renders only behind explicit permissioned reveal components (audited server-side).",
+      "textSha256": "9d54df11c05a3998e677969c44b0fc54d291133fd0ca5d6eacf558660fbb0b76"
+    },
+    {
+      "unitId": "SRC070-U0019",
+      "docId": "frontend/01",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/frontend/01-FRONTEND-ARCHITECTURE.md",
+      "fileSha256": "dc1fcec44f9d36a6fd2d7b7fb1b8625e9aa0d82af2203996edac001fef1b0489",
+      "startLine": 51,
+      "endLine": 51,
+      "text": "6. **A11y + responsiveness** per `frontend/10` are design-system-level defaults, not per-app afterthoughts.",
+      "textSha256": "97730c4e968b62f5cc0997b0a6fd2adbe3faf4f3668783a377f21812fec5aa98"
+    },
+    {
+      "unitId": "SRC070-U0020",
+      "docId": "frontend/01",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/frontend/01-FRONTEND-ARCHITECTURE.md",
+      "fileSha256": "dc1fcec44f9d36a6fd2d7b7fb1b8625e9aa0d82af2203996edac001fef1b0489",
+      "startLine": 52,
+      "endLine": 52,
+      "text": "7. **i18n** runtime in shared-utils; all copy keyed; tenant language packs.",
+      "textSha256": "8bb9ce51acdda12d54a064f7d52d590c33f2302b5a4994a2cb0e1ba034ed13fe"
+    },
+    {
+      "unitId": "SRC073-U0007",
+      "docId": "frontend/04",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/frontend/04-SAAS-ADMIN-UX.md",
+      "fileSha256": "08786501be97886a1cb641ecb7d3264a0176d25ba0cca329daae3e28ee6db411",
+      "startLine": 20,
+      "endLine": 20,
+      "text": "Keep platform-operator concerns strictly separated from tenant operations: SaaS staff run the platform (tenants, catalogs, integrations, boundaries, platform health) and analyze cross-tenant risk — they do not do tenants' daily work except through explicit, audited impersonation.",
+      "textSha256": "c0a3cb6877405a3e1fe98e512d65108118d4e96b9ab6fefd7d486c1f17554d78"
+    },
+    {
+      "unitId": "SRC073-U0023",
+      "docId": "frontend/04",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/frontend/04-SAAS-ADMIN-UX.md",
+      "fileSha256": "08786501be97886a1cb641ecb7d3264a0176d25ba0cca329daae3e28ee6db411",
+      "startLine": 52,
+      "endLine": 52,
+      "text": "No SaaS page renders tenant transaction detail outside capability-gated analytics or impersonation; no tenant-operational mutation exists in this app (freezes, resolves, ledger ops are backoffice-only — impersonation reaches them *as* the backoffice with the banner); catalogs/boundaries/iframe/providers/protected-reasons are SaaS-only mutations and absent from the backoffice. This bidirectional exclusivity is a generated route-audit test in both apps.",
+      "textSha256": "add1b1ed7b96f154d1654fdb078e9ab956b04acaf8cce8d9acb1ef9486027a5a"
+    },
+    {
+      "unitId": "SRC078-U0017",
+      "docId": "frontend/09",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/frontend/09-FRONTEND-SECURITY.md",
+      "fileSha256": "75f4abbcb115671d28ec82a451b674419dd82a8987d3555857c08b0991450414",
+      "startLine": 47,
+      "endLine": 47,
+      "text": "## 6. Dangerous-action confirmation pattern (normative)",
+      "textSha256": "6966c73a32440c9bc953dd6ba0038d1b0f995a54790f5092117561574e960702"
+    },
+    {
+      "unitId": "SRC078-U0018",
+      "docId": "frontend/09",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/frontend/09-FRONTEND-SECURITY.md",
+      "fileSha256": "75f4abbcb115671d28ec82a451b674419dd82a8987d3555857c08b0991450414",
+      "startLine": 49,
+      "endLine": 49,
+      "text": "Design-system `<DangerousDialog>`: consequence-first copy (what will happen, sourced from domain-doc semantics), context re-statement (amount/target inline), explicit affirmation (checkbox or type-to-confirm on the severe tier — block, reversal, emergency, frozen exits), audit notice line, no default-focused confirm button (focus lands on cancel), no Enter-key submit on severe tier. Which actions take which tier: severe = the `security/03` dual/MFA classes; standard = other mutations with irreversible effect.",
+      "textSha256": "036379fd160fd0f8441b1099edd634cccbbb19867d025f04c411d97aa71ae30a"
+    },
+    {
+      "unitId": "SRC078-U0019",
+      "docId": "frontend/09",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/frontend/09-FRONTEND-SECURITY.md",
+      "fileSha256": "75f4abbcb115671d28ec82a451b674419dd82a8987d3555857c08b0991450414",
+      "startLine": 51,
+      "endLine": 51,
+      "text": "## 7. Data-at-rest & leakage hygiene",
+      "textSha256": "4860589bdac17b0917714ec895beea55b4a47ea1f63b51297ead9d98ce79dd89"
+    },
+    {
+      "unitId": "SRC078-U0020",
+      "docId": "frontend/09",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/frontend/09-FRONTEND-SECURITY.md",
+      "fileSha256": "75f4abbcb115671d28ec82a451b674419dd82a8987d3555857c08b0991450414",
+      "startLine": 53,
+      "endLine": 53,
+      "text": "No PII/financial values in: URLs (route params are public refs only), document titles, browser history state, console logs (prod log-stripping), error reports (client telemetry redacts payloads — correlation_id only), clipboard beyond the sanctioned copy affordances (`frontend/02 §9`), or any persistent storage (§4 + `frontend/07 §9` scan). Print styles mask by default.",
+      "textSha256": "d15b6112a0b25724a6f1c941f43afc4a1062d25ecb739bd32d2c61906dbbead9"
+    },
+    {
+      "unitId": "SRC079-U0004",
+      "docId": "frontend/10",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/frontend/10-FRONTEND-ACCESSIBILITY-RESPONSIVENESS.md",
+      "fileSha256": "69e0317322e786cf836d838fdd48f6d4a8a690c4f589a5300b4aae54b2d773af",
+      "startLine": 13,
+      "endLine": 14,
+      "text": "**Classification:** NORMATIVE for all four apps; implemented at the design-system layer (`frontend/01 §5`) so compliance is the default, not per-feature effort. Target: WCAG 2.1 AA on staff apps and iframe-checkout; agent portal AA with the mobile-operational patterns below.\n**Source requirements:** master prompt §7.13; `frontend/01 §4.6`.",
+      "textSha256": "34a7e9474a7c829fd1b450686690557d1eda6482cf0761cf89fd8c7d1111321a"
+    },
+    {
+      "unitId": "SRC079-U0005",
+      "docId": "frontend/10",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/frontend/10-FRONTEND-ACCESSIBILITY-RESPONSIVENESS.md",
+      "fileSha256": "69e0317322e786cf836d838fdd48f6d4a8a690c4f589a5300b4aae54b2d773af",
+      "startLine": 16,
+      "endLine": 16,
+      "text": "---",
+      "textSha256": "cb3f91d54eee30e53e35b2b99905f70f169ed549fd78909d3dac2defc9ed8d3b"
+    },
+    {
+      "unitId": "SRC079-U0006",
+      "docId": "frontend/10",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/frontend/10-FRONTEND-ACCESSIBILITY-RESPONSIVENESS.md",
+      "fileSha256": "69e0317322e786cf836d838fdd48f6d4a8a690c4f589a5300b4aae54b2d773af",
+      "startLine": 18,
+      "endLine": 18,
+      "text": "## 1. Purpose",
+      "textSha256": "d554ba84b1559c01a9eb1628d110baa45b8e38e942fc3ac08a0a3bd32561b6c4"
+    },
+    {
+      "unitId": "SRC079-U0007",
+      "docId": "frontend/10",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/frontend/10-FRONTEND-ACCESSIBILITY-RESPONSIVENESS.md",
+      "fileSha256": "69e0317322e786cf836d838fdd48f6d4a8a690c4f589a5300b4aae54b2d773af",
+      "startLine": 20,
+      "endLine": 20,
+      "text": "Make every surface operable by keyboard and assistive tech, legible under real-world conditions (sunlight, cheap screens, shaky networks), and honest in its responsive behavior — with the rules living in the component layer where they can't be forgotten.",
+      "textSha256": "78ed2b615258b777d9a24fbfd4321bcc44d534ab6cf9e34167e322619893cb9c"
+    },
+    {
+      "unitId": "SRC079-U0008",
+      "docId": "frontend/10",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/frontend/10-FRONTEND-ACCESSIBILITY-RESPONSIVENESS.md",
+      "fileSha256": "69e0317322e786cf836d838fdd48f6d4a8a690c4f589a5300b4aae54b2d773af",
+      "startLine": 22,
+      "endLine": 22,
+      "text": "## 2. Keyboard & focus (normative)",
+      "textSha256": "79abac8e3838ca6763bd3a4fe6d0b18d20618837ce65e351aafa5587e683aa17"
+    },
+    {
+      "unitId": "SRC079-U0009",
+      "docId": "frontend/10",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/frontend/10-FRONTEND-ACCESSIBILITY-RESPONSIVENESS.md",
+      "fileSha256": "69e0317322e786cf836d838fdd48f6d4a8a690c4f589a5300b4aae54b2d773af",
+      "startLine": 24,
+      "endLine": 24,
+      "text": "Full keyboard operability: every interactive element reachable/actionable (Tab order = visual order; roving tabindex in composite widgets); visible focus indicators always (never `outline: none` without replacement — lint); dialogs/drawers trap focus, restore to invoker on close, Esc closes (except severe-tier DangerousDialog where Esc = cancel explicitly announced); skip-to-content links on staff apps; keyboard shortcuts (if any) discoverable + remappable-later architecture, never overriding AT keys.",
+      "textSha256": "c46139343be268305b45c01cac7263fd4139df1fc3ac83c21d040cd6d36ced9e"
+    },
+    {
+      "unitId": "SRC079-U0010",
+      "docId": "frontend/10",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/frontend/10-FRONTEND-ACCESSIBILITY-RESPONSIVENESS.md",
+      "fileSha256": "69e0317322e786cf836d838fdd48f6d4a8a690c4f589a5300b4aae54b2d773af",
+      "startLine": 26,
+      "endLine": 26,
+      "text": "## 3. Semantics & ARIA",
+      "textSha256": "21119b56f36f814f7e13900ac2da7b7331ce1262183788bd3ea115a933bb474f"
+    },
+    {
+      "unitId": "SRC079-U0011",
+      "docId": "frontend/10",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/frontend/10-FRONTEND-ACCESSIBILITY-RESPONSIVENESS.md",
+      "fileSha256": "69e0317322e786cf836d838fdd48f6d4a8a690c4f589a5300b4aae54b2d773af",
+      "startLine": 28,
+      "endLine": 28,
+      "text": "Native elements first (button/a/input/select) — ARIA only where composites require (tables with sort state, tabs, comboboxes per APG patterns from the design system); landmark structure per app shell (header/nav/main); status badges carry text, never color-only meaning; live regions: realtime list updates announce politely (debounced summaries — \"2 new assignments\", not per-event chatter), Manual Refresh outcome announced, form errors `role=alert`; icons decorative-by-default with labeled exceptions.",
+      "textSha256": "815350cf75e8ac82170c31409d9203008be7303cdc06a475adc2830d4bc24ecd"
+    },
+    {
+      "unitId": "SRC079-U0012",
+      "docId": "frontend/10",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/frontend/10-FRONTEND-ACCESSIBILITY-RESPONSIVENESS.md",
+      "fileSha256": "69e0317322e786cf836d838fdd48f6d4a8a690c4f589a5300b4aae54b2d773af",
+      "startLine": 30,
+      "endLine": 30,
+      "text": "## 4. Forms & errors",
+      "textSha256": "1b287ee3050501c7db46dd6f4155238cf730295c394291853fc4bf06c383d479"
+    },
+    {
+      "unitId": "SRC079-U0013",
+      "docId": "frontend/10",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/frontend/10-FRONTEND-ACCESSIBILITY-RESPONSIVENESS.md",
+      "fileSha256": "69e0317322e786cf836d838fdd48f6d4a8a690c4f589a5300b4aae54b2d773af",
+      "startLine": 32,
+      "endLine": 32,
+      "text": "Every input labeled (visible label; placeholder never a label); required/format hints programmatically associated (`aria-describedby`); error messaging inline + summary block on submit-fail with links to fields; catalog-code error copy (`api/09`) written in plain language per code; the consequence lines in financial dialogs (`frontend/02 §4–5`) are part of the accessible name/description of the confirm control (screen-reader users hear what they're confirming).",
+      "textSha256": "9c3e81cd0a9d094a1981688108f58d1f3c43253f9d7bcfa7c851ab6601451bc1"
+    },
+    {
+      "unitId": "SRC079-U0014",
+      "docId": "frontend/10",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/frontend/10-FRONTEND-ACCESSIBILITY-RESPONSIVENESS.md",
+      "fileSha256": "69e0317322e786cf836d838fdd48f6d4a8a690c4f589a5300b4aae54b2d773af",
+      "startLine": 34,
+      "endLine": 34,
+      "text": "## 5. Contrast, color, motion",
+      "textSha256": "7fe3ff8ab243bb0928cd823bb0b5dd0ec97592829b7c0501ab6627625909ad11"
+    },
+    {
+      "unitId": "SRC079-U0015",
+      "docId": "frontend/10",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/frontend/10-FRONTEND-ACCESSIBILITY-RESPONSIVENESS.md",
+      "fileSha256": "69e0317322e786cf836d838fdd48f6d4a8a690c4f589a5300b4aae54b2d773af",
+      "startLine": 36,
+      "endLine": 36,
+      "text": "AA contrast enforced in design tokens (automated token audit); state colors paired with icons/text; dark-mode tokens same rules; `prefers-reduced-motion` respected globally (spinners→progress text, no essential-info-in-animation — countdowns render numerically); no flashing content.",
+      "textSha256": "b0b952181ecc3d5fbc761dac4b487536c7d6c9139746453f7ac408ad49190586"
+    },
+    {
+      "unitId": "SRC079-U0016",
+      "docId": "frontend/10",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/frontend/10-FRONTEND-ACCESSIBILITY-RESPONSIVENESS.md",
+      "fileSha256": "69e0317322e786cf836d838fdd48f6d4a8a690c4f589a5300b4aae54b2d773af",
+      "startLine": 38,
+      "endLine": 38,
+      "text": "## 6. Touch & mobile ergonomics",
+      "textSha256": "0557d9df774ef141c44123f0d525e006fca3a5a870925837741f2d2d4e8c1941"
+    },
+    {
+      "unitId": "SRC079-U0017",
+      "docId": "frontend/10",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/frontend/10-FRONTEND-ACCESSIBILITY-RESPONSIVENESS.md",
+      "fileSha256": "69e0317322e786cf836d838fdd48f6d4a8a690c4f589a5300b4aae54b2d773af",
+      "startLine": 40,
+      "endLine": 40,
+      "text": "Touch targets ≥ 44×44px with spacing (token-enforced on interactive primitives); destructive actions never edge-adjacent to primary ones on mobile layouts; swipe gestures always have button equivalents; long lists: virtualized with correct AT row semantics; pull-to-refresh mirrors the Refresh button (same reconciliation, `frontend/06 §4`).",
+      "textSha256": "98f66614d4a60c3d237e32685fb39ddb6cc7ac82bdf720b3e311ff874f820b7e"
+    },
+    {
+      "unitId": "SRC079-U0018",
+      "docId": "frontend/10",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/frontend/10-FRONTEND-ACCESSIBILITY-RESPONSIVENESS.md",
+      "fileSha256": "69e0317322e786cf836d838fdd48f6d4a8a690c4f589a5300b4aae54b2d773af",
+      "startLine": 42,
+      "endLine": 42,
+      "text": "## 7. Responsive strategy (normative)",
+      "textSha256": "50c302385287b07582aac2a9287a524a8183c08274fd41ae04e0b56d7a6b5b78"
+    },
+    {
+      "unitId": "SRC079-U0019",
+      "docId": "frontend/10",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/frontend/10-FRONTEND-ACCESSIBILITY-RESPONSIVENESS.md",
+      "fileSha256": "69e0317322e786cf836d838fdd48f6d4a8a690c4f589a5300b4aae54b2d773af",
+      "startLine": 44,
+      "endLine": 44,
+      "text": "Token breakpoints (mobile <640 / tablet <1024 / desktop); **content-parity rule:** no capability exists only at one breakpoint — mobile collapses layout (tables→cards, sidebars→tabs/sheets), never removes actions; dialogs→full-screen sheets on mobile; density toggle on staff tables (desktop); iframe fluid within embed constraints (`frontend/05 §6`); orientation tolerated everywhere (no portrait-locking of function).",
+      "textSha256": "82c9162e139cb0193955a9e6b401701c06e5406e6e1da4aeb1d87903cf82aa31"
+    },
+    {
+      "unitId": "SRC079-U0020",
+      "docId": "frontend/10",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/frontend/10-FRONTEND-ACCESSIBILITY-RESPONSIVENESS.md",
+      "fileSha256": "69e0317322e786cf836d838fdd48f6d4a8a690c4f589a5300b4aae54b2d773af",
+      "startLine": 46,
+      "endLine": 46,
+      "text": "## 8. Localization interplay",
+      "textSha256": "3e5d89ec8b2fb5927ee17e8e1891928c2f469f432407695af9b1ebd97d110778"
+    },
+    {
+      "unitId": "SRC079-U0021",
+      "docId": "frontend/10",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/frontend/10-FRONTEND-ACCESSIBILITY-RESPONSIVENESS.md",
+      "fileSha256": "69e0317322e786cf836d838fdd48f6d4a8a690c4f589a5300b4aae54b2d773af",
+      "startLine": 48,
+      "endLine": 48,
+      "text": "Layouts tolerate 1.5–2× string expansion; numerals/dates via shared-utils locale formatting (money stays decimal-string sourced); RTL readiness deferred but not precluded (logical CSS properties from day one — cheap now, painful later).",
+      "textSha256": "ecc3d022f4134dcd0234b65051f2c1b15f89ca7639901b0d18f477790f005075"
+    },
+    {
+      "unitId": "SRC125-U0008",
+      "docId": "security/03",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/security/03-IAM-RBAC-SECURITY.md",
+      "fileSha256": "7d5ee238b500964945ea5479f544eb1628cfb931b2b66371f772dabe318ad6c4",
+      "startLine": 23,
+      "endLine": 23,
+      "text": "## 2. The model (normative)",
+      "textSha256": "6f774b976cc2db509fd6f343a9a878571ae14f58e40ed12f09c329982f47dcee"
+    },
+    {
+      "unitId": "SRC125-U0009",
+      "docId": "security/03",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/security/03-IAM-RBAC-SECURITY.md",
+      "fileSha256": "7d5ee238b500964945ea5479f544eb1628cfb931b2b66371f772dabe318ad6c4",
+      "startLine": 25,
+      "endLine": 35,
+      "text": "```text\nLayer 0  Platform grant boundary (SaaS-controlled ceiling per tenant):\n         the set of permissions a tenant may grant AT ALL. Absent = ungrantable.\nLayer 1  Tenant roles: named permission bundles within the boundary.\nLayer 2  User role assignments (multiple roles union).\nLayer 3  User overrides: explicit ALLOW or DENY per permission.\nResolution:  effective = ((union of role grants) ∪ ALLOW overrides) ∖ DENY overrides,\n             then ∩ grant boundary.\nDENY ALWAYS WINS over any grant. Boundary always wins over everything tenant-side.\nDeny-by-default: anything not explicitly granted is denied.\n```",
+      "textSha256": "7a6a5f0b9802b0a6b330978340fd608d4cf3cd28ee50ffb6e36a38a9985ecb8e"
+    },
+    {
+      "unitId": "SRC125-U0010",
+      "docId": "security/03",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/security/03-IAM-RBAC-SECURITY.md",
+      "fileSha256": "7d5ee238b500964945ea5479f544eb1628cfb931b2b66371f772dabe318ad6c4",
+      "startLine": 37,
+      "endLine": 37,
+      "text": "Separate realms: SaaS permissions (SaaS users only; includes SaaSContext capabilities, `backend/07 §8`) never mix with tenant permissions; agents hold no staff permissions — agent capability is assignment/lifecycle-derived plus the explicit agent grants for manual deposits, funding requests and parent transfers (§7 and §14) below.",
+      "textSha256": "35d8177570fbd01a660792ed80cda9768a8cc94308aa4a308fe7e8d486a39282"
+    },
+    {
+      "unitId": "SRC125-U0030",
+      "docId": "security/03",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/security/03-IAM-RBAC-SECURITY.md",
+      "fileSha256": "7d5ee238b500964945ea5479f544eb1628cfb931b2b66371f772dabe318ad6c4",
+      "startLine": 60,
+      "endLine": 60,
+      "text": "- **SaaS realm:** tenant lifecycle (`saas.tenants.*`), **`saas.iframe.configure`**, **`saas.providers.configure`**, **`saas.capabilities.configure`**, `saas.methods.catalog`, **`saas.protected_reasons.manage`**, **`saas.grant_boundaries.manage`**, **`saas.feature_boundaries.manage`** (CHG-0005, `domains/28 §6`), `saas.health.view`, cross-tenant capabilities (`cross_tenant.fraud_analytics`, `cross_tenant.health`, …), **`saas.emergency.platform`**, **`saas.impersonate`** (time-bounded, audited)",
+      "textSha256": "7375fc2c3d38f07876b1cd88d34d1ed0992a6e434d69009dc602664689b13a0c"
+    },
+    {
+      "unitId": "SRC125-U0031",
+      "docId": "security/03",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/security/03-IAM-RBAC-SECURITY.md",
+      "fileSha256": "7d5ee238b500964945ea5479f544eb1628cfb931b2b66371f772dabe318ad6c4",
+      "startLine": 62,
+      "endLine": 62,
+      "text": "Catalog rows live in `permissions` with realm + dangerous flag; UI renders from the table (no hardcoded lists).",
+      "textSha256": "d3ab495da297a1bf1b4974bf5fcf2abfae3faea8b672409fcfb908110062282c"
+    },
+    {
+      "unitId": "SRC125-U0032",
+      "docId": "security/03",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/security/03-IAM-RBAC-SECURITY.md",
+      "fileSha256": "7d5ee238b500964945ea5479f544eb1628cfb931b2b66371f772dabe318ad6c4",
+      "startLine": 64,
+      "endLine": 64,
+      "text": "## 4. Self-escalation protections (normative)",
+      "textSha256": "bcdb06f1dc70989649c6a433f3ab2b5400593c86989f945a9faf68768a6bbbf8"
+    },
+    {
+      "unitId": "SRC125-U0033",
+      "docId": "security/03",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/security/03-IAM-RBAC-SECURITY.md",
+      "fileSha256": "7d5ee238b500964945ea5479f544eb1628cfb931b2b66371f772dabe318ad6c4",
+      "startLine": 66,
+      "endLine": 66,
+      "text": "1. `roles.manage`/`users.manage` cannot grant a permission outside the tenant's boundary (resolution ∩ boundary makes it inert even if written; UI blocks it earlier).",
+      "textSha256": "b703fed3004a21a424ceec700f6ab585588c04b01b2321c4d9c0d27e12664dc2"
+    },
+    {
+      "unitId": "SRC125-U0034",
+      "docId": "security/03",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/security/03-IAM-RBAC-SECURITY.md",
+      "fileSha256": "7d5ee238b500964945ea5479f544eb1628cfb931b2b66371f772dabe318ad6c4",
+      "startLine": 67,
+      "endLine": 67,
+      "text": "2. A user cannot edit their own overrides or their own role assignments (`users.manage_overrides` excludes self; enforced in Policy + handler guard).",
+      "textSha256": "ea5efd62d0a470cda5b7963918b70a659f1413f2675ae36dd34d3b0c74c102b4"
+    },
+    {
+      "unitId": "SRC125-U0035",
+      "docId": "security/03",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/security/03-IAM-RBAC-SECURITY.md",
+      "fileSha256": "7d5ee238b500964945ea5479f544eb1628cfb931b2b66371f772dabe318ad6c4",
+      "startLine": 68,
+      "endLine": 68,
+      "text": "3. Boundary edits are SaaS-only (**`saas.grant_boundaries.manage`**) and audited with before/after.",
+      "textSha256": "7c3d9df7cb0634d5ef3e10bc0c3bf2330b11467344c8edc4536737795aaf93d1"
+    },
+    {
+      "unitId": "SRC125-U0036",
+      "docId": "security/03",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/security/03-IAM-RBAC-SECURITY.md",
+      "fileSha256": "7d5ee238b500964945ea5479f544eb1628cfb931b2b66371f772dabe318ad6c4",
+      "startLine": 69,
+      "endLine": 69,
+      "text": "4. Dual-control actions reject approver = initiator structurally (`database/02 §5.13` CHECK).",
+      "textSha256": "c713a4aa32d6b9c640b60f475cc82f0d1308e2b40c54478f3f187c78aa95be18"
+    },
+    {
+      "unitId": "SRC125-U0037",
+      "docId": "security/03",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/security/03-IAM-RBAC-SECURITY.md",
+      "fileSha256": "7d5ee238b500964945ea5479f544eb1628cfb931b2b66371f772dabe318ad6c4",
+      "startLine": 70,
+      "endLine": 70,
+      "text": "5. Role/override changes emit security-audit events; a change touching dangerous permissions is itself dangerous-classed (MFA step-up).",
+      "textSha256": "d99342af1e94c306e88f2bd3d61b144bb4ecdbbdd4c9a1d2219b9eff94dce237"
+    },
+    {
+      "unitId": "SRC125-U0038",
+      "docId": "security/03",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/security/03-IAM-RBAC-SECURITY.md",
+      "fileSha256": "7d5ee238b500964945ea5479f544eb1628cfb931b2b66371f772dabe318ad6c4",
+      "startLine": 72,
+      "endLine": 72,
+      "text": "## 5. Dangerous-permission regime",
+      "textSha256": "fa78579ff8d8309bdce325d4653251d37f7c5bf7fe4cdf3dd5b4a02bc22bd009"
+    },
+    {
+      "unitId": "SRC125-U0039",
+      "docId": "security/03",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/security/03-IAM-RBAC-SECURITY.md",
+      "fileSha256": "7d5ee238b500964945ea5479f544eb1628cfb931b2b66371f772dabe318ad6c4",
+      "startLine": 74,
+      "endLine": 74,
+      "text": "Dangerous actions (bold above; realization of Spec §5.6) require **MFA step-up**: a fresh second-factor verification within a short window (default 5 min, config) bound to the session; the step-up event is recorded (`mfa_reauth_events`) and referenced by the action's audit row. Step-up UX replays the original intent with the same idempotency key (`api/09 MFA_REAUTH_REQUIRED`). Dangerous actions marked *(dual)* additionally require the maker/checker workflow (§6). Every dangerous execution emits a security event; per-actor dangerous-action rates feed staff-risk analytics (Spec §22.3).",
+      "textSha256": "d7512ecea3d6b4a7c45316a2fd48ff3ffe26174797e7b4a78d361a65d89402dc"
+    },
+    {
+      "unitId": "SRC125-U0040",
+      "docId": "security/03",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/security/03-IAM-RBAC-SECURITY.md",
+      "fileSha256": "7d5ee238b500964945ea5479f544eb1628cfb931b2b66371f772dabe318ad6c4",
+      "startLine": 76,
+      "endLine": 76,
+      "text": "## 6. Dual control (maker/checker)",
+      "textSha256": "1275867bde735e9798bc3c1fa76707f8645a6e1c1b58542cd7ed1c4b97013a28"
+    },
+    {
+      "unitId": "SRC125-U0041",
+      "docId": "security/03",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/security/03-IAM-RBAC-SECURITY.md",
+      "fileSha256": "7d5ee238b500964945ea5479f544eb1628cfb931b2b66371f772dabe318ad6c4",
+      "startLine": 78,
+      "endLine": 78,
+      "text": "Mechanism: `dual_approval_requests` (`database/02 §5.13`) — initiator creates PENDING with exact `payload_hash`; a *different* holder of the same permission approves; the executing transaction validates APPROVED + hash match and marks EXECUTED in-commit (one approval = one execution). Expiry on PENDING (config, default 24h). Mandatory-dual core: FROZEN_FOR_REVIEW exits (Flows 14–16), confirm-type resolve-on-behalf and post-payout exception verdicts. Release 2.0 extensions are fully catalogued in §14/§14.1 and `security/13 §12`: debt policy/write-off/external-recovery, transfer correction, manual statement replacement and conditional risk-recipient policy approval. Config-optional dual: large top-up/deduction/adjustment/reversal above the ODR §50.9 threshold; PendingReversal creation if the owner opts in (`domains/06 §9`). Both approvers' identities, evidence refs, and reason are immutable audit facts.",
+      "textSha256": "8aac0ba9689837e0a747e958d8eb4f1f61e4cb709a0e551e29b77e4209278a30"
+    },
+    {
+      "unitId": "SRC009-U0008",
+      "docId": "api/03",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/api/03-INTERNAL-API.md",
+      "fileSha256": "e92fc9634463925ddc444e5dc4d1a0fbb8d42afe04ab36833be8f607edb06b9b",
+      "startLine": 22,
+      "endLine": 22,
+      "text": "## 2. SaaS surface catalog (`/saas/v1/…`, auth:saas_user + permission per row)",
+      "textSha256": "f1875e0f7b878109db6ccdf03f7d4b229a4b0379cb8fd5c120a62344a0f289a8"
+    },
+    {
+      "unitId": "SRC009-U0009",
+      "docId": "api/03",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/api/03-INTERNAL-API.md",
+      "fileSha256": "e92fc9634463925ddc444e5dc4d1a0fbb8d42afe04ab36833be8f607edb06b9b",
+      "startLine": 24,
+      "endLine": 24,
+      "text": "| Group | Endpoints (compact) | Permission / notes |",
+      "textSha256": "204c071d60253b849953e421ddd511e75a13b854f6b4413acf50655dd94dd068"
+    },
+    {
+      "unitId": "SRC009-U0010",
+      "docId": "api/03",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/api/03-INTERNAL-API.md",
+      "fileSha256": "e92fc9634463925ddc444e5dc4d1a0fbb8d42afe04ab36833be8f607edb06b9b",
+      "startLine": 25,
+      "endLine": 25,
+      "text": "|---|---|---|",
+      "textSha256": "23cca02b74f386463efa24796c7a9011b0d2c93f0c38b4d15d5d276205b59b43"
+    },
+    {
+      "unitId": "SRC009-U0011",
+      "docId": "api/03",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/api/03-INTERNAL-API.md",
+      "fileSha256": "e92fc9634463925ddc444e5dc4d1a0fbb8d42afe04ab36833be8f607edb06b9b",
+      "startLine": 26,
+      "endLine": 26,
+      "text": "| Tenants | CRUD-lifecycle: list/get/create/suspend/reactivate/offboard; settings snapshot get | `saas.tenants.*`; create runs the seeding pipeline (protected reasons + defaults) with a **verification response** listing seeded artifacts (`domains/11 §5`); offboard gated on the disposition checklist (`domains/06 §13`) |",
+      "textSha256": "bb81a6aa44be41cc18dab9b83c4888a589ebec3297d5aa096853346f9ecab496"
+    },
+    {
+      "unitId": "SRC009-U0012",
+      "docId": "api/03",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/api/03-INTERNAL-API.md",
+      "fileSha256": "e92fc9634463925ddc444e5dc4d1a0fbb8d42afe04ab36833be8f607edb06b9b",
+      "startLine": 27,
+      "endLine": 27,
+      "text": "| Grant boundaries | get/put per tenant | **`saas.grant_boundaries.manage`**; put is full-set replace with diff-audit |",
+      "textSha256": "126a22174a1ff16a6069fb9d18d2c1339e624fd880b3c6e4d11f4809fa15cb17"
+    },
+    {
+      "unitId": "SRC009-U0013",
+      "docId": "api/03",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/api/03-INTERNAL-API.md",
+      "fileSha256": "e92fc9634463925ddc444e5dc4d1a0fbb8d42afe04ab36833be8f607edb06b9b",
+      "startLine": 28,
+      "endLine": 28,
+      "text": "| Iframe config | get/put origins+params per tenant | **`saas.iframe.configure`**; version-guarded (`STALE_RESOURCE_VERSION`) |",
+      "textSha256": "a426af1ab019bc16796e74aa246d7a4fc50048f1ee9bf128b2f55cd200f1a2c4"
+    },
+    {
+      "unitId": "SRC009-U0014",
+      "docId": "api/03",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/api/03-INTERNAL-API.md",
+      "fileSha256": "e92fc9634463925ddc444e5dc4d1a0fbb8d42afe04ab36833be8f607edb06b9b",
+      "startLine": 29,
+      "endLine": 29,
+      "text": "| Method catalog | catalog CRUD; tenant-adoption views | `saas.methods.catalog`; codes immutable (edit rejects code changes) |",
+      "textSha256": "ae43d8816d6225bf6167f07ce92c9727cdb9a9a8fa5d6886158da112df378800"
+    },
+    {
+      "unitId": "SRC009-U0015",
+      "docId": "api/03",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/api/03-INTERNAL-API.md",
+      "fileSha256": "e92fc9634463925ddc444e5dc4d1a0fbb8d42afe04ab36833be8f607edb06b9b",
+      "startLine": 30,
+      "endLine": 30,
+      "text": "| Providers | definitions/versions list; integration create/config; **capability declaration put**; certification-evidence attach; circuit views/reset | **`saas.providers.configure`**; capability put validates against certification evidence — mismatch ⇒ 422 with the failing capability rows (`domains/19 §9` gate); credential refs are KMS pointers only |",
+      "textSha256": "59acada2cb545db996bc302b4077c8ab8cc350221ae6e93618b8ba667a0527d2"
+    },
+    {
+      "unitId": "SRC009-U0016",
+      "docId": "api/03",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/api/03-INTERNAL-API.md",
+      "fileSha256": "e92fc9634463925ddc444e5dc4d1a0fbb8d42afe04ab36833be8f607edb06b9b",
+      "startLine": 31,
+      "endLine": 31,
+      "text": "| Protected reasons | template get/put (text fields only); per-tenant seed-status | **`saas.protected_reasons.manage`**; action fields absent from the writable schema entirely |",
+      "textSha256": "b24be7b4c2fa156ab960ee49cac8da06b23fa89881d9d049d46f0a6f28d0b185"
+    },
+    {
+      "unitId": "SRC009-U0017",
+      "docId": "api/03",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/api/03-INTERNAL-API.md",
+      "fileSha256": "e92fc9634463925ddc444e5dc4d1a0fbb8d42afe04ab36833be8f607edb06b9b",
+      "startLine": 32,
+      "endLine": 32,
+      "text": "| SaaS users/roles | realm identity admin | `saas` realm org permissions; WebAuthn status surfaced |",
+      "textSha256": "10dbf52d9cd2587364b25a48e4514643e745c7791e0d291bab747908eca5ba06"
+    },
+    {
+      "unitId": "SRC009-U0018",
+      "docId": "api/03",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/api/03-INTERNAL-API.md",
+      "fileSha256": "e92fc9634463925ddc444e5dc4d1a0fbb8d42afe04ab36833be8f607edb06b9b",
+      "startLine": 33,
+      "endLine": 33,
+      "text": "| Cross-tenant analytics | duplicate-ref clusters, token-reuse, pattern dashboards (read-only) | capability-gated (`cross_tenant.fraud_analytics`); every call executes under SaaSContext and returns an `audit_ref` in meta (the audited-access receipt) |",
+      "textSha256": "d503867b5d97ee156a332dac995020fdbf98afd0005b5b8c1ed7373341a38a80"
+    },
+    {
+      "unitId": "SRC009-U0019",
+      "docId": "api/03",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/api/03-INTERNAL-API.md",
+      "fileSha256": "e92fc9634463925ddc444e5dc4d1a0fbb8d42afe04ab36833be8f607edb06b9b",
+      "startLine": 34,
+      "endLine": 34,
+      "text": "| Impersonation | start/end | **`saas.impersonate`**; start: target tenant + reason + TTL → scoped session exchange; both events audited both-realms |",
+      "textSha256": "d5f9f036bfcc08af7415eceb1ac3f3246e67b83ad7331763f5996c605823bb4a"
+    },
+    {
+      "unitId": "SRC009-U0020",
+      "docId": "api/03",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/api/03-INTERNAL-API.md",
+      "fileSha256": "e92fc9634463925ddc444e5dc4d1a0fbb8d42afe04ab36833be8f607edb06b9b",
+      "startLine": 35,
+      "endLine": 35,
+      "text": "| Platform health | aggregates, per-tenant heatmap, alert-routing config | `saas.health.view` / config perms |",
+      "textSha256": "b0cf857608eea96e9f7d668f30afa00fff6bfed7cba89353c732ed9945e7cd11"
+    },
+    {
+      "unitId": "SRC009-U0021",
+      "docId": "api/03",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/api/03-INTERNAL-API.md",
+      "fileSha256": "e92fc9634463925ddc444e5dc4d1a0fbb8d42afe04ab36833be8f607edb06b9b",
+      "startLine": 36,
+      "endLine": 36,
+      "text": "| Platform emergency | scope activations/deactivations | **`saas.emergency.platform`**; widest scopes demand dual approval; frozen-exemption is server-enforced regardless of caller |",
+      "textSha256": "3bb4fea0c820aabefe754bd05ce930d2529b019999e23bbf8232c1bd6042da6d"
+    },
+    {
+      "unitId": "SRC009-U0022",
+      "docId": "api/03",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/api/03-INTERNAL-API.md",
+      "fileSha256": "e92fc9634463925ddc444e5dc4d1a0fbb8d42afe04ab36833be8f607edb06b9b",
+      "startLine": 37,
+      "endLine": 37,
+      "text": "| Platform audit | SaaS-scope event browser incl. SaaSContext executions | `audit.view_<category>` (SaaS realm) |",
+      "textSha256": "f3a79e471ec843aa51ac6dc56a2746a3256d3b2a61941036855c77f308a658af"
+    },
+    {
+      "unitId": "SRC009-U0039",
+      "docId": "api/03",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/api/03-INTERNAL-API.md",
+      "fileSha256": "e92fc9634463925ddc444e5dc4d1a0fbb8d42afe04ab36833be8f607edb06b9b",
+      "startLine": 66,
+      "endLine": 66,
+      "text": "**CHG-0005 additions:** platform emergency scopes gain `scope_kind: RAIL` (`rail_code` from `payment_methods_catalog`; dual-approved like platform-wide, `domains/23 §3.3/§4`) and `THRESHOLD` at platform level; SaaS feature boundaries: `GET/PUT /saas/tenants/{ref}/feature-boundaries` (`saas.feature_boundaries.manage`, dangerous; presence = enableable, `domains/28 §4` Layer 0; audited, emits `tenant.feature_changed` when an excision changes an effective value); on-demand reconciliation runs (§3) include the 1.5.0 suites of `operations/03 §2`.",
+      "textSha256": "61760e879653b0617f534c28296e71a264eaeefd981e519653d667c6b8aa48e2"
+    },
+    {
+      "unitId": "SRC009-U0040",
+      "docId": "api/03",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/api/03-INTERNAL-API.md",
+      "fileSha256": "e92fc9634463925ddc444e5dc4d1a0fbb8d42afe04ab36833be8f607edb06b9b",
+      "startLine": 68,
+      "endLine": 68,
+      "text": "## 7. SaaS business metrics (CHG-0007)",
+      "textSha256": "e4188e2f1543ab54da2aef6af9b4697de93c5efb531862ac524e02bb021d47e5"
+    },
+    {
+      "unitId": "SRC009-U0041",
+      "docId": "api/03",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/api/03-INTERNAL-API.md",
+      "fileSha256": "e92fc9634463925ddc444e5dc4d1a0fbb8d42afe04ab36833be8f607edb06b9b",
+      "startLine": 70,
+      "endLine": 70,
+      "text": "`GET /saas/v1/business-metrics?from&to&tenant_ref&granularity=day|month` requires `saas.business_metrics.view` AND `cross_tenant.health`; operational catalog and definitions → `domains/20`. `GET /saas/v1/commercial-metrics` with the same filter shape requires `saas.commercial_metrics.view` AND `cross_tenant.business_metrics`. Every call uses audited SaaSContext and returns `meta.audit_ref`, source/data-as-of, basis and completeness metadata.",
+      "textSha256": "37550afeb318b31a4292ba06f5d24634f34f6458b2c47cc7ec8fbb4e0208b8e2"
+    },
+    {
+      "unitId": "SRC009-U0042",
+      "docId": "api/03",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/api/03-INTERNAL-API.md",
+      "fileSha256": "e92fc9634463925ddc444e5dc4d1a0fbb8d42afe04ab36833be8f607edb06b9b",
+      "startLine": 72,
+      "endLine": 72,
+      "text": "Filters use bounded half-open UTC windows (maximum366 days, default30) and named tenant-local grouping only where the metric explicitly declares it; unsupported filters/granularity return VALIDATION_FAILED. Money is never summed across currencies; return per-currency groups. Operational activity is based on existing transaction and tenant records; commercial measures require the approved source contract in `domains/20`. Response values distinguish AVAILABLE, STALE, NOT_CONFIGURED and UNAVAILABLE; missing source/configuration has value null and a reason, not zero. All metric IDs, exact envelope and fixture semantics defer to `domains/20`, preventing a second catalog here.",
+      "textSha256": "1b222d5d4b52f04538448d1aa8513c117d85838daf1b0d7c2d696927a28cb401"
+    },
+    {
+      "unitId": "SRC009-U0043",
+      "docId": "api/03",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/api/03-INTERNAL-API.md",
+      "fileSha256": "e92fc9634463925ddc444e5dc4d1a0fbb8d42afe04ab36833be8f607edb06b9b",
+      "startLine": 74,
+      "endLine": 74,
+      "text": "These are read-only routes. No SaaS route initiates write-off, transfer, or correction. No billing import, invoicing, or collection API is introduced by the dashboard extension. Tests: realm/capability matrix, tenant filter restrictions, basis/zero/null semantics, mixed currency, source lag, audit receipt.",
+      "textSha256": "d6e5e15042bb615aad1ef49226ad50342dae19322fe7c4fbdc28198e399c6691"
+    },
+    {
+      "unitId": "SRC024-U0008",
+      "docId": "backend/08",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/backend/08-AUTHENTICATION-AUTHORIZATION.md",
+      "fileSha256": "e9c6989c0fdf3e0860608dad065cf9167a24665797c5bf2e4511bb3ce12f0b70",
+      "startLine": 21,
+      "endLine": 21,
+      "text": "## 2. Realms & guards",
+      "textSha256": "1fb5a223d42e86c70f1db551c6ce5824f898316718f734e0f134c1e8b22efaa7"
+    },
+    {
+      "unitId": "SRC024-U0009",
+      "docId": "backend/08",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/backend/08-AUTHENTICATION-AUTHORIZATION.md",
+      "fileSha256": "e9c6989c0fdf3e0860608dad065cf9167a24665797c5bf2e4511bb3ce12f0b70",
+      "startLine": 23,
+      "endLine": 23,
+      "text": "| Realm | Principal | Mechanism |",
+      "textSha256": "e0b7dc4974f75414a749eaad38f979587c3fb6b1e63f24868e3fe768dcba016a"
+    },
+    {
+      "unitId": "SRC024-U0010",
+      "docId": "backend/08",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/backend/08-AUTHENTICATION-AUTHORIZATION.md",
+      "fileSha256": "e9c6989c0fdf3e0860608dad065cf9167a24665797c5bf2e4511bb3ce12f0b70",
+      "startLine": 24,
+      "endLine": 24,
+      "text": "|---|---|---|",
+      "textSha256": "23cca02b74f386463efa24796c7a9011b0d2c93f0c38b4d15d5d276205b59b43"
+    },
+    {
+      "unitId": "SRC024-U0011",
+      "docId": "backend/08",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/backend/08-AUTHENTICATION-AUTHORIZATION.md",
+      "fileSha256": "e9c6989c0fdf3e0860608dad065cf9167a24665797c5bf2e4511bb3ce12f0b70",
+      "startLine": 25,
+      "endLine": 25,
+      "text": "| `auth:agent` | agents | session-cookie SPA auth (Laravel session guard), agent user table, tenant fixed at login |",
+      "textSha256": "dc002610f1f45af24e5893a3171ac51a669d26e8900363a9770af85bf6919e51"
+    },
+    {
+      "unitId": "SRC024-U0012",
+      "docId": "backend/08",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/backend/08-AUTHENTICATION-AUTHORIZATION.md",
+      "fileSha256": "e9c6989c0fdf3e0860608dad065cf9167a24665797c5bf2e4511bb3ce12f0b70",
+      "startLine": 26,
+      "endLine": 26,
+      "text": "| `auth:tenant_user` | tenant staff | same mechanism, separate table/guard — **no shared user table** with agents (distinct realms, Spec §5.1) |",
+      "textSha256": "223cb6584132383d9a31dcf58943260fb42c1597058e134f04f620496d0c376c"
+    },
+    {
+      "unitId": "SRC024-U0013",
+      "docId": "backend/08",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/backend/08-AUTHENTICATION-AUTHORIZATION.md",
+      "fileSha256": "e9c6989c0fdf3e0860608dad065cf9167a24665797c5bf2e4511bb3ce12f0b70",
+      "startLine": 27,
+      "endLine": 27,
+      "text": "| `auth:saas_user` | SaaS staff | separate guard + table; hardware-key MFA strongly preferred |",
+      "textSha256": "8601436a0a06330d513854eeb19ff4820761b7a9b8927958daac5caa14ebfe91"
+    },
+    {
+      "unitId": "SRC024-U0014",
+      "docId": "backend/08",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/backend/08-AUTHENTICATION-AUTHORIZATION.md",
+      "fileSha256": "e9c6989c0fdf3e0860608dad065cf9167a24665797c5bf2e4511bb3ce12f0b70",
+      "startLine": 28,
+      "endLine": 28,
+      "text": "| iframe session | player context | opaque session token (server-to-server created), hashed at rest (`database/02 §5.12`), no cookies across embedder boundaries |",
+      "textSha256": "d8b1f0af144384d315418b7332831dec656f6ec587d89bcd4be04b3cf38225b2"
+    },
+    {
+      "unitId": "SRC024-U0015",
+      "docId": "backend/08",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/backend/08-AUTHENTICATION-AUTHORIZATION.md",
+      "fileSha256": "e9c6989c0fdf3e0860608dad065cf9167a24665797c5bf2e4511bb3ce12f0b70",
+      "startLine": 29,
+      "endLine": 29,
+      "text": "| provider API | machine | per-integration credentials + request signing (`api/07 §2` inbound; outbound per adapter) |",
+      "textSha256": "95c32db1f2673e23b29fa596129b76f6e77ecf0d6bfd440389b5c627974e6e7e"
+    },
+    {
+      "unitId": "SRC024-U0016",
+      "docId": "backend/08",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/backend/08-AUTHENTICATION-AUTHORIZATION.md",
+      "fileSha256": "e9c6989c0fdf3e0860608dad065cf9167a24665797c5bf2e4511bb3ce12f0b70",
+      "startLine": 30,
+      "endLine": 30,
+      "text": "| internal | ops | network policy + ops auth (`backend/02 §6`) |",
+      "textSha256": "af9b719bed77338c06b1bde664650d9a644556a5463bb8612f582c901ca2cdea"
+    },
+    {
+      "unitId": "SRC024-U0017",
+      "docId": "backend/08",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/backend/08-AUTHENTICATION-AUTHORIZATION.md",
+      "fileSha256": "e9c6989c0fdf3e0860608dad065cf9167a24665797c5bf2e4511bb3ce12f0b70",
+      "startLine": 32,
+      "endLine": 32,
+      "text": "Session-cookie SPA choice (vs bearer JWTs) rationale: revocability (instant server-side kill — required for lifecycle changes/session revocation, Spec §37.1), no token storage in JS-accessible surfaces (`frontend/09` no-secrets-in-localStorage rule falls out for free), CSRF handled by the framework's XSRF pairing. Stateless JWTs are rejected for user realms (revocation latency is unacceptable for BLOCKED agents).",
+      "textSha256": "d8dd91134861054ef9af5b2132f64a2409c7d10f21978b0cf389b5bbc0716154"
+    },
+    {
+      "unitId": "SRC024-U0020",
+      "docId": "backend/08",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/backend/08-AUTHENTICATION-AUTHORIZATION.md",
+      "fileSha256": "e9c6989c0fdf3e0860608dad065cf9167a24665797c5bf2e4511bb3ce12f0b70",
+      "startLine": 38,
+      "endLine": 38,
+      "text": "## 4. Sessions",
+      "textSha256": "4d791b05ffdcc05b7cdad5fb0447d15ac0e7841b80c9d4300fe16045a692d0ce"
+    },
+    {
+      "unitId": "SRC024-U0021",
+      "docId": "backend/08",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/backend/08-AUTHENTICATION-AUTHORIZATION.md",
+      "fileSha256": "e9c6989c0fdf3e0860608dad065cf9167a24665797c5bf2e4511bb3ce12f0b70",
+      "startLine": 40,
+      "endLine": 40,
+      "text": "Server-side sessions; rotation on privilege change and login (fixation defense); absolute + idle lifetimes per realm (staff shorter than agents; SaaS shortest — values in config, `infrastructure/02`); concurrent-session visibility + revoke-others in profile (`user_sessions` visibility table, `database/02 §6`); **lifecycle coupling:** agent → SUSPENDED/BLOCKED/RISK_FROZEN triggers session revocation via the `agent.status_changed` fan-out consumer (`backend/05 §6`) — a blocked agent's portal dies within the fan-out latency, and every request re-checks lifecycle at the Policy layer anyway (defense pair).",
+      "textSha256": "b5f53d78bcd31397ed51fb7515c0713df97e022bf951c0d1824fed31534811f5"
+    },
+    {
+      "unitId": "SRC024-U0022",
+      "docId": "backend/08",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/backend/08-AUTHENTICATION-AUTHORIZATION.md",
+      "fileSha256": "e9c6989c0fdf3e0860608dad065cf9167a24665797c5bf2e4511bb3ce12f0b70",
+      "startLine": 42,
+      "endLine": 42,
+      "text": "## 5. MFA",
+      "textSha256": "ee9d6a520e588aea109a43aec76933ebbb59228dcef1afebfad53c3f16d357c0"
+    },
+    {
+      "unitId": "SRC024-U0023",
+      "docId": "backend/08",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/backend/08-AUTHENTICATION-AUTHORIZATION.md",
+      "fileSha256": "e9c6989c0fdf3e0860608dad065cf9167a24665797c5bf2e4511bb3ce12f0b70",
+      "startLine": 44,
+      "endLine": 44,
+      "text": "- **Enrollment:** TOTP baseline all realms; WebAuthn/security-key supported and default-required for SaaS realm; recovery codes (one-time, hashed).",
+      "textSha256": "3b704ebf4f5ed17c8191c6ff424c4f68b6293c42018458fa968978727c210152"
+    },
+    {
+      "unitId": "SRC024-U0024",
+      "docId": "backend/08",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/backend/08-AUTHENTICATION-AUTHORIZATION.md",
+      "fileSha256": "e9c6989c0fdf3e0860608dad065cf9167a24665797c5bf2e4511bb3ce12f0b70",
+      "startLine": 45,
+      "endLine": 45,
+      "text": "- **Login-time MFA:** required for staff/SaaS; tenant-config for agents (default on for agents holding `manual_deposits.create`).",
+      "textSha256": "27f4e11fe0753d204da49deb908b2dc3f4382d900c1b9c55ab3a305e9566b135"
+    },
+    {
+      "unitId": "SRC024-U0025",
+      "docId": "backend/08",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/backend/08-AUTHENTICATION-AUTHORIZATION.md",
+      "fileSha256": "e9c6989c0fdf3e0860608dad065cf9167a24665797c5bf2e4511bb3ce12f0b70",
+      "startLine": 46,
+      "endLine": 46,
+      "text": "- **Step-up:** dangerous actions demand fresh verification per `security/03 §5`; step-up bound to session + recorded in `mfa_reauth_events`; intent replay via same idempotency key (`api/09`).",
+      "textSha256": "a91cca58e2384400703e95f07e5c63918b956834ea0452c49a66de004923289a"
+    },
+    {
+      "unitId": "SRC024-U0026",
+      "docId": "backend/08",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/backend/08-AUTHENTICATION-AUTHORIZATION.md",
+      "fileSha256": "e9c6989c0fdf3e0860608dad065cf9167a24665797c5bf2e4511bb3ce12f0b70",
+      "startLine": 47,
+      "endLine": 47,
+      "text": "- Rate-limited verification attempts; enrollment changes are themselves dangerous-classed (step-up + audit).",
+      "textSha256": "98b724674f6e995139c4ac291be48f97d8b334b155f673e1e958f5bd352845b9"
+    },
+    {
+      "unitId": "SRC073-U0009",
+      "docId": "frontend/04",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/frontend/04-SAAS-ADMIN-UX.md",
+      "fileSha256": "08786501be97886a1cb641ecb7d3264a0176d25ba0cca329daae3e28ee6db411",
+      "startLine": 24,
+      "endLine": 24,
+      "text": "**Dashboard** — extend the existing platform dashboard with Operational Performance and Commercial Performance views under §2A; retain platform alerts and infrastructure health. Operational reads use `saas.business_metrics.view` + `cross_tenant.health`; commercial reads use `saas.commercial_metrics.view` + `cross_tenant.business_metrics`. Both are audited SaaSContext executions, with no implicit tenant transaction-detail access.",
+      "textSha256": "def087d58de063a6756f974044dc338689c4a08b073fec4e2002f13c9549006c"
+    },
+    {
+      "unitId": "SRC058-U0066",
+      "docId": "domains/20",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/domains/20-REPORTING.md",
+      "fileSha256": "33f1edf368e45d4eb8efe7458b2cd53f781674816026315f2cc7adedd9b25c2c",
+      "startLine": 120,
+      "endLine": 120,
+      "text": "## 8. SaaS business performance catalog (CHG-0007)",
+      "textSha256": "6a4d0c16d6e1b712b92a2a316c419bec1ae3874378464e0adc38f3b5cec3d7c0"
+    },
+    {
+      "unitId": "SRC058-U0067",
+      "docId": "domains/20",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/domains/20-REPORTING.md",
+      "fileSha256": "33f1edf368e45d4eb8efe7458b2cd53f781674816026315f2cc7adedd9b25c2c",
+      "startLine": 122,
+      "endLine": 122,
+      "text": "Extend the existing SaaS dashboard (`frontend/04`) and health pages; tenant transaction reports remain scoped. All metrics return `metric_id`, labeled basis/window, `currency` where relevant, `value`, `availability: AVAILABLE | STALE | NOT_CONFIGURED | UNAVAILABLE`, `as_of`, source and safe reason. No cross-currency totals. NOT_CONFIGURED/UNAVAILABLE have `value:null`; a proven zero with complete source is AVAILABLE. STALE carries the last verified value and as-of instant. Cross-tenant paths require audited SaaSContext; operational reads require `saas.business_metrics.view` plus `cross_tenant.health`, commercial reads require `saas.commercial_metrics.view` plus `cross_tenant.business_metrics` (`api/03`, `security/13`). No tenant role inherits these capabilities.",
+      "textSha256": "27647008a2db820181d07392d78957b19933a39ac6d55b929f83fb2ebd2ac187"
+    },
+    {
+      "unitId": "SRC058-U0068",
+      "docId": "domains/20",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/domains/20-REPORTING.md",
+      "fileSha256": "33f1edf368e45d4eb8efe7458b2cd53f781674816026315f2cc7adedd9b25c2c",
+      "startLine": 124,
+      "endLine": 124,
+      "text": "| Metric ID | Exact basis and source | Refresh / dependency |",
+      "textSha256": "e9b939ef4f9ab6a43417c9aae3dd366d7ab594cb899750dae980c8e9fe8b719d"
+    },
+    {
+      "unitId": "SRC058-U0069",
+      "docId": "domains/20",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/domains/20-REPORTING.md",
+      "fileSha256": "33f1edf368e45d4eb8efe7458b2cd53f781674816026315f2cc7adedd9b25c2c",
+      "startLine": 125,
+      "endLine": 125,
+      "text": "|---|---|---|",
+      "textSha256": "23cca02b74f386463efa24796c7a9011b0d2c93f0c38b4d15d5d276205b59b43"
+    },
+    {
+      "unitId": "SRC058-U0070",
+      "docId": "domains/20",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/domains/20-REPORTING.md",
+      "fileSha256": "33f1edf368e45d4eb8efe7458b2cd53f781674816026315f2cc7adedd9b25c2c",
+      "startLine": 126,
+      "endLine": 126,
+      "text": "| `onboarded_tenant_count` | Qualifying production tenants (scope rule below) with recorded first lifecycle transition to ACTIVE at or before as-of; includes subsequently inactive qualifying tenants | Hourly; tenant lifecycle history |",
+      "textSha256": "3a3eeba07d1c9108e3ee959f0db77645f25a0948a99f13e255da6a92448a479e"
+    },
+    {
+      "unitId": "SRC058-U0071",
+      "docId": "domains/20",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/domains/20-REPORTING.md",
+      "fileSha256": "33f1edf368e45d4eb8efe7458b2cd53f781674816026315f2cc7adedd9b25c2c",
+      "startLine": 127,
+      "endLine": 127,
+      "text": "| `active_tenant_count` | Distinct qualifying production tenants with >=1 player deposit/withdrawal request from a PRODUCTION integration created in `[from,to)`; **activity**, not lifecycle ACTIVE | Hourly; request creation source |",
+      "textSha256": "096eae21aa9cb06111d091a3300e6a52b922cc44af033f611767de67a8d953ce"
+    },
+    {
+      "unitId": "SRC058-U0072",
+      "docId": "domains/20",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/domains/20-REPORTING.md",
+      "fileSha256": "33f1edf368e45d4eb8efe7458b2cd53f781674816026315f2cc7adedd9b25c2c",
+      "startLine": 128,
+      "endLine": 128,
+      "text": "| `transaction_count` / `requested_amount` | PRODUCTION-integration requests created in window by direction, including cancelled/failed; amount R; manual deposits separate source | Hourly; request source, currency-specific |",
+      "textSha256": "d82449aeaa1d57296acff2cae754ab101db3aa04a40fb69dee7b913f959734be"
+    },
+    {
+      "unitId": "SRC058-U0073",
+      "docId": "domains/20",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/domains/20-REPORTING.md",
+      "fileSha256": "33f1edf368e45d4eb8efe7458b2cd53f781674816026315f2cc7adedd9b25c2c",
+      "startLine": 129,
+      "endLine": 129,
+      "text": "| `finalized_count` / `confirmed_amount` | Finalized rows in window, public outcome; C for deposits; withdrawal amounts split by provider-finalized/unfinalized; latest verified statement revisions | After checkpoint/publication, labeled finality basis |",
+      "textSha256": "3fb58a57279934b9bec62fa992b5cc2b82d6db3658e23d5be1e084254a070f10"
+    },
+    {
+      "unitId": "SRC058-U0074",
+      "docId": "domains/20",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/domains/20-REPORTING.md",
+      "fileSha256": "33f1edf368e45d4eb8efe7458b2cd53f781674816026315f2cc7adedd9b25c2c",
+      "startLine": 130,
+      "endLine": 130,
+      "text": "| `last_activity_at` | Most recent PRODUCTION-integration player-request creation by tenant; null with reason NO_ACTIVITY for a complete empty source | At most 15 minutes; activity feed |",
+      "textSha256": "63dc7744177857e107e0772da2177c1d59883f49fc3d87e4ea93e54b3ff62b6c"
+    },
+    {
+      "unitId": "SRC058-U0075",
+      "docId": "domains/20",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/domains/20-REPORTING.md",
+      "fileSha256": "33f1edf368e45d4eb8efe7458b2cd53f781674816026315f2cc7adedd9b25c2c",
+      "startLine": 131,
+      "endLine": 131,
+      "text": "| `tenant_health` | Existing integration/callback/queue/frozen-work health dimensions; no invented numeric health score | Existing health collection; link `operations/02` |",
+      "textSha256": "36f33aa1b2826e60361f4b206346003e06fc249fb68d51930de640c12c75db25"
+    },
+    {
+      "unitId": "SRC058-U0076",
+      "docId": "domains/20",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/domains/20-REPORTING.md",
+      "fileSha256": "33f1edf368e45d4eb8efe7458b2cd53f781674816026315f2cc7adedd9b25c2c",
+      "startLine": 132,
+      "endLine": 132,
+      "text": "| `billed_fees` | Issued fee invoice amounts minus issued credit notes in invoice-issue window; exclude draft/void invoices, distinguish tax from fee revenue | Daily after billing source; DEC-027 dependency |",
+      "textSha256": "e2680326b4b456b55915a2e6448d8d35c8d27f20bde88fac6d0645b1cb1f218f"
+    },
+    {
+      "unitId": "SRC058-U0077",
+      "docId": "domains/20",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/domains/20-REPORTING.md",
+      "fileSha256": "33f1edf368e45d4eb8efe7458b2cd53f781674816026315f2cc7adedd9b25c2c",
+      "startLine": 133,
+      "endLine": 133,
+      "text": "| `collected_payments` | Posted payment receipts less refunds by receipt/refund posting date; money actually received, not invoice issuance | Daily after payment source; allocation trace |",
+      "textSha256": "d60e3e954ebc08e317f97de6aaeb1e80f4a05af09cb7b82331f377c3616740c9"
+    },
+    {
+      "unitId": "SRC058-U0078",
+      "docId": "domains/20",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/domains/20-REPORTING.md",
+      "fileSha256": "33f1edf368e45d4eb8efe7458b2cd53f781674816026315f2cc7adedd9b25c2c",
+      "startLine": 134,
+      "endLine": 134,
+      "text": "| `outstanding_invoices` | As-of issued invoice obligations minus allocated receipts/credits; nonnegative remainder by currency | Daily billing + receipt allocation source |",
+      "textSha256": "cdea8c07ed210b4ffc87498258e7d3d93f6c1aeceb68375a6c61563f3ab7cd3f"
+    },
+    {
+      "unitId": "SRC058-U0079",
+      "docId": "domains/20",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/domains/20-REPORTING.md",
+      "fileSha256": "33f1edf368e45d4eb8efe7458b2cd53f781674816026315f2cc7adedd9b25c2c",
+      "startLine": 135,
+      "endLine": 135,
+      "text": "| `overdue_invoices` | Subset of outstanding amount whose due instant is before as-of; no guessed due dates | Daily; approved billing terms |",
+      "textSha256": "02e64a4f7d1b3ed4136a0fee0781e64bf05450e2e1382bb3de74ef86352ab929"
+    },
+    {
+      "unitId": "SRC058-U0080",
+      "docId": "domains/20",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/domains/20-REPORTING.md",
+      "fileSha256": "33f1edf368e45d4eb8efe7458b2cd53f781674816026315f2cc7adedd9b25c2c",
+      "startLine": 136,
+      "endLine": 136,
+      "text": "| `mrr` | As-of contracted recurring net fees normalized to month (annual/12); active service contracts only, exclude usage/one-time fees/tax; nonpayment alone does not silently cancel a contract | Daily; approved recurring pricing + contract lifecycle |",
+      "textSha256": "358a7270b92bec712461ed72f67a053334e3b681275ac86059ad7656c437505d"
+    },
+    {
+      "unitId": "SRC058-U0081",
+      "docId": "domains/20",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/domains/20-REPORTING.md",
+      "fileSha256": "33f1edf368e45d4eb8efe7458b2cd53f781674816026315f2cc7adedd9b25c2c",
+      "startLine": 138,
+      "endLine": 138,
+      "text": "DEC-027 leaves pricing/billing ownership unresolved; commercial shapes are specified but display NOT_CONFIGURED until verified sources and commercial rules exist. This change does not implement invoicing, collections or automatic charging. Transaction volume and agent float are not SaaS revenue. Trend comparisons use equal, explicitly bounded periods and show the source's freshness. Rebuilds reconcile to underlying records; formula/config versions are retained for previously exported measures.",
+      "textSha256": "fd80a1c624934f626f20cf13ecb0797cec59a7743060ef49f9ea6ffee445209e"
+    },
+    {
+      "unitId": "SRC058-U0082",
+      "docId": "domains/20",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/domains/20-REPORTING.md",
+      "fileSha256": "33f1edf368e45d4eb8efe7458b2cd53f781674816026315f2cc7adedd9b25c2c",
+      "startLine": 140,
+      "endLine": 140,
+      "text": "**Example:** five 2,000-birr withdrawals created Monday, four finalized Tuesday and one cancelled Tuesday: Monday demand is 10,000 birr; Tuesday confirmed amount is 8,000 birr. Neither is LalaPay revenue. With no billing source, commercial cards show “Not configured.” An invoice for 1,000 birr with 600 collected shows billed 1,000, collected 600 and outstanding 400 for the applicable date bases; overdue applies only after its due date. A 12,000 annual recurring fee gives 1,000 MRR; a 2,000 setup fee gives no MRR.",
+      "textSha256": "8d8fee0efe398aafc16b3de7847129a74fc0cf16f46452a28ac0a31fdf91ff08"
+    },
+    {
+      "unitId": "SRC058-U0085",
+      "docId": "domains/20",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/domains/20-REPORTING.md",
+      "fileSha256": "33f1edf368e45d4eb8efe7458b2cd53f781674816026315f2cc7adedd9b25c2c",
+      "startLine": 146,
+      "endLine": 146,
+      "text": "### 8.1 Production population and source completeness",
+      "textSha256": "af0310aaac2fda5ac8d806f08694595a7e3c362725244e986eaa4f647a84d13c"
+    },
+    {
+      "unitId": "SRC058-U0086",
+      "docId": "domains/20",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/domains/20-REPORTING.md",
+      "fileSha256": "33f1edf368e45d4eb8efe7458b2cd53f781674816026315f2cc7adedd9b25c2c",
+      "startLine": 148,
+      "endLine": 148,
+      "text": "For §8 operational metrics, scope is the production deployment and integrations whose immutable `environment=PRODUCTION`. A qualifying tenant has at least one recorded certified production integration at or before as-of (integration/audit history), even if that integration or tenant is now disabled. SANDBOX integration transactions never enter production activity, count or amount measures, including for a tenant that also has production integrations. Synthetic fixtures belong in local/CI/staging or SANDBOX integrations; there is no invented `tenants.is_test` field. If test traffic has been mislabeled PRODUCTION, record and approve an explicit versioned exclusion mapping before publishing the affected metric; incomplete classification/history yields UNAVAILABLE with coverage/reason, not silent omission or fabricated zero. Changes to a mapping retain the prior version for exported results.",
+      "textSha256": "f33575823e4d72615298efb1f6abe67b247be5263f8c6e6d3315055eb01081aa"
+    },
+    {
+      "unitId": "SRC058-U0087",
+      "docId": "domains/20",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/domains/20-REPORTING.md",
+      "fileSha256": "33f1edf368e45d4eb8efe7458b2cd53f781674816026315f2cc7adedd9b25c2c",
+      "startLine": 150,
+      "endLine": 150,
+      "text": "Onboarded count requires proven onboarding/lifecycle history; do not infer a missing first ACTIVE event from today's status. Every production measure includes the applied environment/exclusion mapping version in its source metadata. Mixed SANDBOX/PRODUCTION fixtures and missing historical classification are required acceptance cases.",
+      "textSha256": "c27db161ead442db054ff66fe327b1d406f15f352c23f535210d6434c17347ad"
+    },
+    {
+      "unitId": "SRC073-U0029",
+      "docId": "frontend/04",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/frontend/04-SAAS-ADMIN-UX.md",
+      "fileSha256": "08786501be97886a1cb641ecb7d3264a0176d25ba0cca329daae3e28ee6db411",
+      "startLine": 64,
+      "endLine": 64,
+      "text": "This extends the existing Dashboard; it is not a second tenant backoffice and does not implement billing. Definitions are owned by `domains/20 §8`, endpoints by `api/03`: `GET /saas/v1/business-metrics` and `GET /saas/v1/commercial-metrics`. Each card/drill-down shows its definition, source, `[from,to)` or as-of basis, currency, filters and last successful data timestamp. Missing data and zero are distinct; server values only, no frontend revenue arithmetic.",
+      "textSha256": "fda92a5831058da886aef4a0b024fdf800efa176e256611371daea0ced67b5c3"
+    },
+    {
+      "unitId": "SRC073-U0030",
+      "docId": "frontend/04",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/frontend/04-SAAS-ADMIN-UX.md",
+      "fileSha256": "08786501be97886a1cb641ecb7d3264a0176d25ba0cca329daae3e28ee6db411",
+      "startLine": 66,
+      "endLine": 66,
+      "text": "| View | Cards and meaning | Display contract |",
+      "textSha256": "2218b9c218f65dbca3aed8b83da68b6e2ea05d5bdd5eba40c421aac28b5227f7"
+    },
+    {
+      "unitId": "SRC073-U0031",
+      "docId": "frontend/04",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/frontend/04-SAAS-ADMIN-UX.md",
+      "fileSha256": "08786501be97886a1cb641ecb7d3264a0176d25ba0cca329daae3e28ee6db411",
+      "startLine": 67,
+      "endLine": 67,
+      "text": "|---|---|---|",
+      "textSha256": "23cca02b74f386463efa24796c7a9011b0d2c93f0c38b4d15d5d276205b59b43"
+    },
+    {
+      "unitId": "SRC073-U0032",
+      "docId": "frontend/04",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/frontend/04-SAAS-ADMIN-UX.md",
+      "fileSha256": "08786501be97886a1cb641ecb7d3264a0176d25ba0cca329daae3e28ee6db411",
+      "startLine": 68,
+      "endLine": 68,
+      "text": "| Operational | Onboarded tenant count (production tenants whose recorded first-ever ACTIVE transition is at or before as-of, including those subsequently inactive); active tenant count (at least one created player request in the interval); request counts and requested amounts by creation; finalized counts/confirmed amounts by finality, separated from provider-unfinalized exceptions; last activity and trends | Completed onboarding and current activity are different: an onboarded tenant can have no requests or be inactive. Manual deposits remain separate. Never label transaction volume as revenue or sum different currencies without an explicitly sourced FX policy. |",
+      "textSha256": "57126db9db779f4322341110d2fcc5fc877001290216d008b57604a3d9bb55e0"
+    },
+    {
+      "unitId": "SRC073-U0033",
+      "docId": "frontend/04",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/frontend/04-SAAS-ADMIN-UX.md",
+      "fileSha256": "08786501be97886a1cb641ecb7d3264a0176d25ba0cca329daae3e28ee6db411",
+      "startLine": 69,
+      "endLine": 69,
+      "text": "| Attention | Tenant last-activity changes, health indicators, anomalies using existing Health Center thresholds | Link only permitted aggregate health; inactive activity is a review cue, not proof of churn. No automatic suspension or message to a tenant. |",
+      "textSha256": "ac2a167f1defccb3d36c3e81fc19a39b755a05d0a90687af35ce7347b4d94b5b"
+    },
+    {
+      "unitId": "SRC073-U0034",
+      "docId": "frontend/04",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/frontend/04-SAAS-ADMIN-UX.md",
+      "fileSha256": "08786501be97886a1cb641ecb7d3264a0176d25ba0cca329daae3e28ee6db411",
+      "startLine": 70,
+      "endLine": 70,
+      "text": "| Commercial | Billed fees by invoice issuance, collected payments by posted receipt, outstanding/overdue invoices as-of, normalized recurring contract revenue (MRR) | Defined dependencies on approved pricing and trusted billing/receipt/contract source. Usage charges and one-time fees are excluded from MRR. Billed amounts are not cash collected; agent float and payment volume are never revenue. |",
+      "textSha256": "9a142821a7a31c74d30903706a81ff460b40c9f476d042dbeadc554c13a95c41"
+    },
+    {
+      "unitId": "SRC073-U0035",
+      "docId": "frontend/04",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/frontend/04-SAAS-ADMIN-UX.md",
+      "fileSha256": "08786501be97886a1cb641ecb7d3264a0176d25ba0cca329daae3e28ee6db411",
+      "startLine": 72,
+      "endLine": 72,
+      "text": "The envelope's `availability` governs display: NOT_CONFIGURED ⇒ “Not configured,” null value and dependency explanation; UNAVAILABLE ⇒ unavailable with diagnostic correlation; STALE ⇒ last known value visibly marked stale with its timestamp; AVAILABLE with a true zero ⇒ “0.” Do not fill empty commercial cards with synthetic estimates or infer fees from payment volume. Configuration is a link to the owning policy process, not a pricing editor on this dashboard.",
+      "textSha256": "da398f9d67b5e1c763a557e2ba73951ff573a3078c0b996825125201ad7908f5"
+    },
+    {
+      "unitId": "SRC073-U0036",
+      "docId": "frontend/04",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/frontend/04-SAAS-ADMIN-UX.md",
+      "fileSha256": "08786501be97886a1cb641ecb7d3264a0176d25ba0cca329daae3e28ee6db411",
+      "startLine": 74,
+      "endLine": 74,
+      "text": "Examples: a tenant processes 100,000 birr but has no billing source ⇒ show operational volume 100,000 and commercial “Not configured.” An invoice of 3,000 with no recorded payment ⇒ billed 3,000, collected 0 only if the receipt source is complete, outstanding 3,000. A recurring monthly contract of 1,000 plus a one-time setup fee of 500 ⇒ MRR 1,000, with the invoice/collection amounts independently sourced. A tenant that stops activity is highlighted without claiming a lost subscription.",
+      "textSha256": "8ea0019a8ec4dff22a7aa7ab77d4e20e2588f479fe94ed5416025023c36b89c1"
+    },
+    {
+      "unitId": "SRC073-U0037",
+      "docId": "frontend/04",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/frontend/04-SAAS-ADMIN-UX.md",
+      "fileSha256": "08786501be97886a1cb641ecb7d3264a0176d25ba0cca329daae3e28ee6db411",
+      "startLine": 76,
+      "endLine": 76,
+      "text": "Acceptance: reconcile every card to the canonical source fixture; lifecycle-vs-activity difference; creation-vs-finality difference; no-billing, true-zero, stale/failed source cases; recurring/one-time separation; cross-currency grouping; permission denial and SaaSContext audit; no tenant operational mutations. Implementation and commercial activation remain separately evidenced gates, not claimed complete by this specification.",
+      "textSha256": "a3099ad12849f98ab74feda7e8b0da547543f8b4a020c4f34b8707eab93d1939"
+    },
+    {
+      "unitId": "SRC073-U0038",
+      "docId": "frontend/04",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/frontend/04-SAAS-ADMIN-UX.md",
+      "fileSha256": "08786501be97886a1cb641ecb7d3264a0176d25ba0cca329daae3e28ee6db411",
+      "startLine": 78,
+      "endLine": 78,
+      "text": "Production filters and missing-history behavior use `domains/20 §8.1` exactly: SANDBOX integrations are excluded even inside mixed tenants, and unproven classifications show Unavailable with coverage. Tenant lifecycle ACTIVE alone is neither the onboarded count nor the activity count.",
+      "textSha256": "8be1bdc213f9380c3fac53058b93ad7c5ac8c09815fc1417af6ebd2c64d24fa1"
+    },
+    {
+      "unitId": "SRC125-U0067",
+      "docId": "security/03",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/security/03-IAM-RBAC-SECURITY.md",
+      "fileSha256": "7d5ee238b500964945ea5479f544eb1628cfb931b2b66371f772dabe318ad6c4",
+      "startLine": 120,
+      "endLine": 120,
+      "text": "| `saas.business_metrics.view` | SaaS | audited read | operational business dashboard; also requires `cross_tenant.health` |",
+      "textSha256": "5e76a8236cbea22e8e31c1f1ba1f64d2d7ecb4e2ee18ba551ff46d31d53d6b3f"
+    },
+    {
+      "unitId": "SRC125-U0068",
+      "docId": "security/03",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/security/03-IAM-RBAC-SECURITY.md",
+      "fileSha256": "7d5ee238b500964945ea5479f544eb1628cfb931b2b66371f772dabe318ad6c4",
+      "startLine": 121,
+      "endLine": 121,
+      "text": "| `saas.commercial_metrics.view` | SaaS | audited read | commercial dashboard; also requires `cross_tenant.business_metrics` |",
+      "textSha256": "c18c74f2c9cb014fa47ae4c212a1a037b3e24b0b7a64feff0ab3601d9f56e074"
+    },
+    {
+      "unitId": "SRC125-U0069",
+      "docId": "security/03",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/security/03-IAM-RBAC-SECURITY.md",
+      "fileSha256": "7d5ee238b500964945ea5479f544eb1628cfb931b2b66371f772dabe318ad6c4",
+      "startLine": 122,
+      "endLine": 122,
+      "text": "| `cross_tenant.business_metrics` | SaaS capability | audited read | scoped aggregated commercial measures from approved source; no tenant ledger mutation |",
+      "textSha256": "d0e8d499380d5802bf537d1cbd05f31a42e2ba053194fff12a9ec9968e9e1d97"
+    },
+    {
+      "unitId": "SRC073-U0010",
+      "docId": "frontend/04",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/frontend/04-SAAS-ADMIN-UX.md",
+      "fileSha256": "08786501be97886a1cb641ecb7d3264a0176d25ba0cca329daae3e28ee6db411",
+      "startLine": 26,
+      "endLine": 26,
+      "text": "**Tenants** — registry: status, currency, created, activity summary; actions: **create/onboard** (wizard: identity, currency, timezone, seed protected reasons + defaults verification checklist — `domains/11 §5`), suspend/reactivate, **offboard** (checklist-gated: outstanding obligations disposition, data retention confirmation — `domains/06 §13`), all `saas.tenants.*`, dangerous-framed. Tenant Detail tabs: profile/settings snapshot (read), grant boundary editor (**`saas.grant_boundaries.manage`** — boundary rows with tenant-side lock preview), iframe config (§below), integrations, health, audit slice.",
+      "textSha256": "c96781439bbe39c8efe222a78040fda36f394fb5395d11ca054e9567c812259e"
+    },
+    {
+      "unitId": "SRC044-U0057",
+      "docId": "domains/06",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/domains/06-PENDING-REVERSALS.md",
+      "fileSha256": "95b4d92331ecb0a07f552d9089ae689c946f5574715fb5d71757242d6294cd97",
+      "startLine": 111,
+      "endLine": 111,
+      "text": "## 13. Edge cases",
+      "textSha256": "23be225aaaa3d763f2eb588fee5e5e2596ebbcde2b9ec0c4d2f35e1a7695ad1e"
+    },
+    {
+      "unitId": "SRC044-U0058",
+      "docId": "domains/06",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/domains/06-PENDING-REVERSALS.md",
+      "fileSha256": "95b4d92331ecb0a07f552d9089ae689c946f5574715fb5d71757242d6294cd97",
+      "startLine": 113,
+      "endLine": 113,
+      "text": "- Obligation created while a credit is mid-flight ⇒ the credit's Phase-C evaluation sees the committed obligation (account lock orders them) — either order is safe.",
+      "textSha256": "8659bdfaf6c635ed6c33106c9f179ce2aaa7af0f02d66702dbb30c9649012184"
+    },
+    {
+      "unitId": "SRC044-U0059",
+      "docId": "domains/06",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/domains/06-PENDING-REVERSALS.md",
+      "fileSha256": "95b4d92331ecb0a07f552d9089ae689c946f5574715fb5d71757242d6294cd97",
+      "startLine": 114,
+      "endLine": 114,
+      "text": "- Agent also BLOCKED for unrelated reasons ⇒ lifecycle precedence handled in `domains/02`; obligations attach to the account regardless of concurrent statuses.",
+      "textSha256": "a2b497dc0eb00409c62fc117a1454fff3de0dfedf8a0b427723e9144f183560d"
+    },
+    {
+      "unitId": "SRC044-U0060",
+      "docId": "domains/06",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/domains/06-PENDING-REVERSALS.md",
+      "fileSha256": "95b4d92331ecb0a07f552d9089ae689c946f5574715fb5d71757242d6294cd97",
+      "startLine": 115,
+      "endLine": 115,
+      "text": "- Original entry itself later disputed ⇒ history immutable; corrections are new typed entries; the obligation's evidence trail records the dispute.",
+      "textSha256": "0a5b336783455aca0663446d2b6b20b461e2a8985bfe8655a067274908990232"
+    },
+    {
+      "unitId": "SRC044-U0061",
+      "docId": "domains/06",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/domains/06-PENDING-REVERSALS.md",
+      "fileSha256": "95b4d92331ecb0a07f552d9089ae689c946f5574715fb5d71757242d6294cd97",
+      "startLine": 116,
+      "endLine": 116,
+      "text": "- Tenant offboarding with outstanding obligations ⇒ offboarding checklist (`infrastructure`/`operations/01`) requires explicit disposition per an approved recourse policy through `domains/30`, or retains unresolved obligations when no policy exists; records are preserved (Spec §48.3).",
+      "textSha256": "836262df1f0f85c8968446c99987eff201feef87a1a297576df1ab318a4cb0eb"
+    },
+    {
+      "unitId": "SRC044-U0068",
+      "docId": "domains/06",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/domains/06-PENDING-REVERSALS.md",
+      "fileSha256": "95b4d92331ecb0a07f552d9089ae689c946f5574715fb5d71757242d6294cd97",
+      "startLine": 130,
+      "endLine": 130,
+      "text": "## 17. Open decisions",
+      "textSha256": "a99b6cc6bba2ac3a671aa8688c888788fa0c8d48a8153793c9f626c0f98bafba"
+    },
+    {
+      "unitId": "SRC044-U0069",
+      "docId": "domains/06",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/domains/06-PENDING-REVERSALS.md",
+      "fileSha256": "95b4d92331ecb0a07f552d9089ae689c946f5574715fb5d71757242d6294cd97",
+      "startLine": 132,
+      "endLine": 132,
+      "text": "D-50.1.1: actual tenant loss allocation, contractual collection and optional full external-recovery terms require approved policy. Partial collection is intentionally disabled. The technical write-off lifecycle is defined in `domains/30`, not an undecided implementation placeholder.",
+      "textSha256": "88b34d496544655bc6560166e5ce7c32049b594030e931cea0c429eb1806cac6"
+    },
+    {
+      "unitId": "SRC049-U0023",
+      "docId": "domains/11",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/domains/11-WITHDRAWAL-REASON-ENGINE.md",
+      "fileSha256": "99fa3bf780d468c1a890da068cc6d87ba4b2d8acae3d593debe74d1eb76b9911",
+      "startLine": 44,
+      "endLine": 44,
+      "text": "## 5. Provisioning",
+      "textSha256": "c5f8366c1a1f1b050a387a475e1de794050a0ae5f05d20b128c3e7d1c6680b52"
+    },
+    {
+      "unitId": "SRC049-U0024",
+      "docId": "domains/11",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/domains/11-WITHDRAWAL-REASON-ENGINE.md",
+      "fileSha256": "99fa3bf780d468c1a890da068cc6d87ba4b2d8acae3d593debe74d1eb76b9911",
+      "startLine": 46,
+      "endLine": 46,
+      "text": "On tenant creation, SaaS seeds: the five protected reasons (§7) plus editable default templates (Spec §16.7, §47's example table — `AGENT_UNABLE_TO_PROCESS → REDIRECT/AGENT/NEGATIVE`, method-unavailable and network-outage templates). Tenants may then create/edit/reorder/activate per their permission set (`withdrawal_reasons.view/create/edit/activate_deactivate/reorder/configure_action/configure_performance_impact` — Spec §16.11).",
+      "textSha256": "d9245df2bfd97d5644ef8b6b1088a58da0b2ad4ef40f15d1540f7d9bb54f8355"
+    },
+    {
+      "unitId": "SRC049-U0029",
+      "docId": "domains/11",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/domains/11-WITHDRAWAL-REASON-ENGINE.md",
+      "fileSha256": "99fa3bf780d468c1a890da068cc6d87ba4b2d8acae3d593debe74d1eb76b9911",
+      "startLine": 68,
+      "endLine": 68,
+      "text": "## 7. SaaS-protected reasons (normative set)",
+      "textSha256": "2131ba14c6d760a04a4d67e697ac35cf6c62cd9ad069e5ed4dc0ea4f47957da4"
+    },
+    {
+      "unitId": "SRC049-U0030",
+      "docId": "domains/11",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/domains/11-WITHDRAWAL-REASON-ENGINE.md",
+      "fileSha256": "99fa3bf780d468c1a890da068cc6d87ba4b2d8acae3d593debe74d1eb76b9911",
+      "startLine": 70,
+      "endLine": 70,
+      "text": "*Source requirement: Spec §16.18, §16.3, §49.6, §49.27, V4.4 corrections §53.4–6.*",
+      "textSha256": "32594bb2eccf96d8c8730a771cff167d1efc4dfbf62310ca65b9b55c6cc74c91"
+    },
+    {
+      "unitId": "SRC049-U0031",
+      "docId": "domains/11",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/domains/11-WITHDRAWAL-REASON-ENGINE.md",
+      "fileSha256": "99fa3bf780d468c1a890da068cc6d87ba4b2d8acae3d593debe74d1eb76b9911",
+      "startLine": 72,
+      "endLine": 72,
+      "text": "| Code | Action (locked) | Default category | Default impact |",
+      "textSha256": "986536413cd804a298ef12cf935cbc7447b804dc56a3fc1abde21c025702d336"
+    },
+    {
+      "unitId": "SRC049-U0032",
+      "docId": "domains/11",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/domains/11-WITHDRAWAL-REASON-ENGINE.md",
+      "fileSha256": "99fa3bf780d468c1a890da068cc6d87ba4b2d8acae3d593debe74d1eb76b9911",
+      "startLine": 73,
+      "endLine": 73,
+      "text": "|---|---|---|---|",
+      "textSha256": "4da1ec6f47782090102dc16bda978efb5655fbf2ddce0f84ecf1faf79a930f2d"
+    },
+    {
+      "unitId": "SRC049-U0033",
+      "docId": "domains/11",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/domains/11-WITHDRAWAL-REASON-ENGINE.md",
+      "fileSha256": "99fa3bf780d468c1a890da068cc6d87ba4b2d8acae3d593debe74d1eb76b9911",
+      "startLine": 74,
+      "endLine": 74,
+      "text": "| `ACCOUNT_NAME_MISMATCH_WITH_DEPOSIT` | CANCEL | PLAYER_DETAILS | NONE |",
+      "textSha256": "2e45391942e1eb1d60da8d20783a91b26999292e5cc56a5ab1054e59b0996384"
+    },
+    {
+      "unitId": "SRC049-U0034",
+      "docId": "domains/11",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/domains/11-WITHDRAWAL-REASON-ENGINE.md",
+      "fileSha256": "99fa3bf780d468c1a890da068cc6d87ba4b2d8acae3d593debe74d1eb76b9911",
+      "startLine": 75,
+      "endLine": 75,
+      "text": "| `INVALID_ACCOUNT_NUMBER` | CANCEL | PLAYER_DETAILS | NONE |",
+      "textSha256": "512d00623d0f225be55dd227022ac619a8f3bd46940f6f19d4153091cd202528"
+    },
+    {
+      "unitId": "SRC049-U0035",
+      "docId": "domains/11",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/domains/11-WITHDRAWAL-REASON-ENGINE.md",
+      "fileSha256": "99fa3bf780d468c1a890da068cc6d87ba4b2d8acae3d593debe74d1eb76b9911",
+      "startLine": 76,
+      "endLine": 76,
+      "text": "| `ACCOUNT_NOT_FOUND` | CANCEL | PLAYER_DETAILS | NONE |",
+      "textSha256": "a7b374763d89507f39b3289ac91af8c0ea6fa156dcc8e618f43e487d73606574"
+    },
+    {
+      "unitId": "SRC049-U0036",
+      "docId": "domains/11",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/domains/11-WITHDRAWAL-REASON-ENGINE.md",
+      "fileSha256": "99fa3bf780d468c1a890da068cc6d87ba4b2d8acae3d593debe74d1eb76b9911",
+      "startLine": 77,
+      "endLine": 77,
+      "text": "| `ROUTING_EXHAUSTED` (system-selected only) | CANCEL | SYSTEM | NONE |",
+      "textSha256": "eb1beedaa25a2202a2251f7bbaf43bb4c859de07f6792b6b6f784ef76744cf36"
+    },
+    {
+      "unitId": "SRC049-U0037",
+      "docId": "domains/11",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/domains/11-WITHDRAWAL-REASON-ENGINE.md",
+      "fileSha256": "99fa3bf780d468c1a890da068cc6d87ba4b2d8acae3d593debe74d1eb76b9911",
+      "startLine": 78,
+      "endLine": 78,
+      "text": "| `AGENT_UNAVAILABLE_SYSTEM` (system/staff-exit only) | REDIRECT | SYSTEM | NONE |",
+      "textSha256": "c4a1dfb6a588bdc4a8945c00547662362043e8411cd7f87ac09038cc3d380869"
+    },
+    {
+      "unitId": "SRC049-U0038",
+      "docId": "domains/11",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/domains/11-WITHDRAWAL-REASON-ENGINE.md",
+      "fileSha256": "99fa3bf780d468c1a890da068cc6d87ba4b2d8acae3d593debe74d1eb76b9911",
+      "startLine": 80,
+      "endLine": 80,
+      "text": "Rules: tenants may customize display text/translations/descriptions but never the action (trigger-assisted lock + app policy; UI renders action read-only — Spec §47.11); tenants can view but not delete/deactivate them; the two system reasons are not agent-selectable (server rejects agent submissions carrying them). Rationale: a withdrawal already identified as destination-unsafe must not be re-routable to another agent through tenant misconfiguration (Spec §49.27); `ACCOUNT_NAME_MISMATCH_WITH_DEPOSIT` is locked to CANCEL — V4.4 explicitly corrected earlier wording that implied configurability (Spec §53.4).",
+      "textSha256": "ffc108c62b01dfb43582a89ef1c195a4a79c598824aaa0843bcb25f1f0d00242"
+    },
+    {
+      "unitId": "SRC049-U0078",
+      "docId": "domains/11",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/domains/11-WITHDRAWAL-REASON-ENGINE.md",
+      "fileSha256": "99fa3bf780d468c1a890da068cc6d87ba4b2d8acae3d593debe74d1eb76b9911",
+      "startLine": 152,
+      "endLine": 152,
+      "text": "## Addendum (R-005) — protected system reason `HOLD_HORIZON_SYSTEM`",
+      "textSha256": "13d4f28295331632a0302c12174eecedd5d133156d6fa19dd6ba02e4a4841e13"
+    },
+    {
+      "unitId": "SRC049-U0079",
+      "docId": "domains/11",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/domains/11-WITHDRAWAL-REASON-ENGINE.md",
+      "fileSha256": "99fa3bf780d468c1a890da068cc6d87ba4b2d8acae3d593debe74d1eb76b9911",
+      "startLine": 154,
+      "endLine": 154,
+      "text": "SaaS-protected, action-locked **CANCEL**, system-actor-only, zero performance impact: used by the hold-horizon scheduler for PLAYER_BALANCE_HELD/AGENT_ASSIGNED cancellations while the provider hold is provably live (`domains/10 §12A`; `backend/04 §29A` context). Joins `ROUTING_EXHAUSTED` as the second system CANCEL reason. Seeded with the Spec §16.18 protected set.",
+      "textSha256": "8ca324bf2d04e9fdf0253860b8882bdff39a031a1596abb62b6e5ac4dbc63635"
+    },
+    {
+      "unitId": "SRC049-U0080",
+      "docId": "domains/11",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/domains/11-WITHDRAWAL-REASON-ENGINE.md",
+      "fileSha256": "99fa3bf780d468c1a890da068cc6d87ba4b2d8acae3d593debe74d1eb76b9911",
+      "startLine": 157,
+      "endLine": 157,
+      "text": "## Addendum (CHG-0005) — protected system reasons `PLAYER_CANCELLED_SYSTEM` and `PROVIDER_HOLD_REVOKED_SYSTEM`",
+      "textSha256": "cd1818ba597a009828efcbaadcc312266d0f057c2f88fb3ba1abb198c7df140d"
+    },
+    {
+      "unitId": "SRC049-U0081",
+      "docId": "domains/11",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/domains/11-WITHDRAWAL-REASON-ENGINE.md",
+      "fileSha256": "99fa3bf780d468c1a890da068cc6d87ba4b2d8acae3d593debe74d1eb76b9911",
+      "startLine": 159,
+      "endLine": 159,
+      "text": "Two further SaaS-protected reasons join the §7 set (seeded with it; every §7 rule applies — action locked, undeletable, tenants may only relabel/translate):",
+      "textSha256": "abdd8cf3e613cbe80df22b0356cc0737172d245ce7bb2e8de7c45e1e0bfe1286"
+    },
+    {
+      "unitId": "SRC049-U0082",
+      "docId": "domains/11",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/domains/11-WITHDRAWAL-REASON-ENGINE.md",
+      "fileSha256": "99fa3bf780d468c1a890da068cc6d87ba4b2d8acae3d593debe74d1eb76b9911",
+      "startLine": 161,
+      "endLine": 161,
+      "text": "| Code | Action (locked) | Default category | Default impact | Selectable by |",
+      "textSha256": "5a082cddb25b501e22cb07ad4faba5b29ba00770f19bfb0a260c8e158582b46b"
+    },
+    {
+      "unitId": "SRC049-U0083",
+      "docId": "domains/11",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/domains/11-WITHDRAWAL-REASON-ENGINE.md",
+      "fileSha256": "99fa3bf780d468c1a890da068cc6d87ba4b2d8acae3d593debe74d1eb76b9911",
+      "startLine": 162,
+      "endLine": 162,
+      "text": "|---|---|---|---|---|",
+      "textSha256": "12af00ef4beed04e98324a76d971f94419a92b77311cf21629020e3449b8f457"
+    },
+    {
+      "unitId": "SRC049-U0084",
+      "docId": "domains/11",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/domains/11-WITHDRAWAL-REASON-ENGINE.md",
+      "fileSha256": "99fa3bf780d468c1a890da068cc6d87ba4b2d8acae3d593debe74d1eb76b9911",
+      "startLine": 163,
+      "endLine": 163,
+      "text": "| `PLAYER_CANCELLED_SYSTEM` | CANCEL | PLAYER_DETAILS | NONE | **player only**, exclusively through feature `player_withdrawal_cancel` (`domains/27 §4`; Flow 10 player actor path) — server rejects agent/staff submissions carrying it |",
+      "textSha256": "63ba4e9639fa530a1769e541741778fa567d36b55447690ac73dfa551dd5fdd0"
+    },
+    {
+      "unitId": "SRC049-U0085",
+      "docId": "domains/11",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/domains/11-WITHDRAWAL-REASON-ENGINE.md",
+      "fileSha256": "99fa3bf780d468c1a890da068cc6d87ba4b2d8acae3d593debe74d1eb76b9911",
+      "startLine": 164,
+      "endLine": 164,
+      "text": "| `PROVIDER_HOLD_REVOKED_SYSTEM` | CANCEL | SYSTEM | NONE | **system only** — the hold-revocation disposition for `PLAYER_BALANCE_HELD`/`AGENT_ASSIGNED` (`domains/25 §5`) |",
+      "textSha256": "4213eee89c73386b1e02b7bc926f620f7fe08a11cb2fb1a93b1037d44d6aa6c9"
+    },
+    {
+      "unitId": "SRC073-U0011",
+      "docId": "frontend/04",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/frontend/04-SAAS-ADMIN-UX.md",
+      "fileSha256": "08786501be97886a1cb641ecb7d3264a0176d25ba0cca329daae3e28ee6db411",
+      "startLine": 28,
+      "endLine": 28,
+      "text": "**Iframe Technical Config** — per tenant (**`saas.iframe.configure`**): allowed origins list, session parameters, method exposure; changes audited + version-displayed; tenant staff explicitly cannot edit (Spec §6) — page states this ownership.",
+      "textSha256": "52405aac2e3aee9b5726f4c2437914606e3a8016a1dec97b2d33115d120b4e5f"
+    },
+    {
+      "unitId": "SRC073-U0012",
+      "docId": "frontend/04",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/frontend/04-SAAS-ADMIN-UX.md",
+      "fileSha256": "08786501be97886a1cb641ecb7d3264a0176d25ba0cca329daae3e28ee6db411",
+      "startLine": 30,
+      "endLine": 30,
+      "text": "**Payment Method Catalog** — platform master list (`saas.methods.catalog`): stable codes (immutable note), display defaults, validation regexes, enable flags; tenant adoption view (which tenants enabled what).",
+      "textSha256": "6297365b6d4511d83e3dcff514ae5f9dec0b3ebd7f2e9ac1dc7b2f0e934e191d"
+    },
+    {
+      "unitId": "SRC073-U0013",
+      "docId": "frontend/04",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/frontend/04-SAAS-ADMIN-UX.md",
+      "fileSha256": "08786501be97886a1cb641ecb7d3264a0176d25ba0cca329daae3e28ee6db411",
+      "startLine": 32,
+      "endLine": 32,
+      "text": "**Provider Definitions & Integrations** — adapter catalog + versions with certification status badges (`domains/19 §9` evidence links); per-tenant integration setup (**`saas.providers.configure`**): environment, credential KMS refs, **capability declaration editor** (typed fields per `domains/19 §5`) with \"declarations must match certification evidence\" gate — enablement blocked on mismatch; circuit states + operation health per integration. Paydrom entry renders its uncertified/fail-closed status explicitly.",
+      "textSha256": "3b5dc97f1c44d04bdd3e08cca221a14706d97274bff8427a74dc1e9d4437ac0f"
+    },
+    {
+      "unitId": "SRC057-U0009",
+      "docId": "domains/19",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/domains/19-PROVIDER-INTEGRATIONS.md",
+      "fileSha256": "87ceb98a44a295bf794d71878a7ed55f67818bd178519ba0eef49da440a63edb",
+      "startLine": 24,
+      "endLine": 24,
+      "text": "Adapter contract, capabilities, operation journal, recovery/conflict policy, environments, certification. Not: flow state machines (`domains/07`, `domains/10`), callback HTTP surface (`api/07`), specific provider docs. **Paydrom rule (normative, Spec §27):** nothing may be assumed or invented about Paydrom's API; its adapter is written only against confirmed documentation; until then it exists as an uncertified stub failing closed.",
+      "textSha256": "7d09536d7cbe5a49e3472b1ad2710f7026b0ae5b56bcc2c6e17d573cde37c3f2"
+    },
+    {
+      "unitId": "SRC057-U0017",
+      "docId": "domains/19",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/domains/19-PROVIDER-INTEGRATIONS.md",
+      "fileSha256": "87ceb98a44a295bf794d71878a7ed55f67818bd178519ba0eef49da440a63edb",
+      "startLine": 57,
+      "endLine": 57,
+      "text": "## 5. Capability matrix (normative gating)",
+      "textSha256": "cd2903428cf784f4dc7eafea9dc0122529c889e5b5589812db7f4daff9ad9e70"
+    },
+    {
+      "unitId": "SRC057-U0018",
+      "docId": "domains/19",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/domains/19-PROVIDER-INTEGRATIONS.md",
+      "fileSha256": "87ceb98a44a295bf794d71878a7ed55f67818bd178519ba0eef49da440a63edb",
+      "startLine": 59,
+      "endLine": 59,
+      "text": "Declared per integration (`provider_capabilities`, typed columns — `database/02 §6`). No code path may infer a capability; absence ⇒ feature disabled for that integration, fail-closed.",
+      "textSha256": "df0e491ba73868f39aaf398ea00dadbb66bbe8695eee27ffa131ccbbbd3cda16"
+    },
+    {
+      "unitId": "SRC057-U0019",
+      "docId": "domains/19",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/domains/19-PROVIDER-INTEGRATIONS.md",
+      "fileSha256": "87ceb98a44a295bf794d71878a7ed55f67818bd178519ba0eef49da440a63edb",
+      "startLine": 61,
+      "endLine": 61,
+      "text": "| Capability | Values | Gates |",
+      "textSha256": "c90af678c0a04e4b083b3b41e279c96a1909bf76ac24b3b649d43969d77bba6b"
+    },
+    {
+      "unitId": "SRC057-U0020",
+      "docId": "domains/19",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/domains/19-PROVIDER-INTEGRATIONS.md",
+      "fileSha256": "87ceb98a44a295bf794d71878a7ed55f67818bd178519ba0eef49da440a63edb",
+      "startLine": 62,
+      "endLine": 62,
+      "text": "|---|---|---|",
+      "textSha256": "23cca02b74f386463efa24796c7a9011b0d2c93f0c38b4d15d5d276205b59b43"
+    },
+    {
+      "unitId": "SRC057-U0021",
+      "docId": "domains/19",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/domains/19-PROVIDER-INTEGRATIONS.md",
+      "fileSha256": "87ceb98a44a295bf794d71878a7ed55f67818bd178519ba0eef49da440a63edb",
+      "startLine": 63,
+      "endLine": 63,
+      "text": "| `withdrawal_mode` | `RESERVE_CONFIRM_RELEASE` \\| `DEBIT_AND_REFUND` \\| `PSP_CALLBACK` | which of hold/confirm/release/refund the flows call; adapter normalizes both models into the hold semantics the state machine assumes (Spec §26.4) |",
+      "textSha256": "ac22138db917bebafd43494af4b4d4d82e14f63ee8ff582f1c780a5065d0ecf7"
+    },
+    {
+      "unitId": "SRC057-U0022",
+      "docId": "domains/19",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/domains/19-PROVIDER-INTEGRATIONS.md",
+      "fileSha256": "87ceb98a44a295bf794d71878a7ed55f67818bd178519ba0eef49da440a63edb",
+      "startLine": 64,
+      "endLine": 64,
+      "text": "| `status_lookup` | bool | whether §6 recovery step 1 exists |",
+      "textSha256": "70356439bc65c0e4bf9be7de05f4488b27b4664e7a3efad2a21271d41dfa38be"
+    },
+    {
+      "unitId": "SRC057-U0023",
+      "docId": "domains/19",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/domains/19-PROVIDER-INTEGRATIONS.md",
+      "fileSha256": "87ceb98a44a295bf794d71878a7ed55f67818bd178519ba0eef49da440a63edb",
+      "startLine": 65,
+      "endLine": 65,
+      "text": "| `hold_lifetime_seconds` / `hold_renewal_supported` | int nullable / bool | provider-side hold horizon, declared from certification evidence (questionnaire §4.3 lands here — audit P0-004/INV-016): NULL = unlimited; routing/redirect refuse assignment when `hold_expires_at − now() < tenant_min_hold_headroom`; the horizon scheduler freezes PROCESSING / cancels-with-release earlier states while the hold is provably live (DEC-004) |",
+      "textSha256": "6fec8b1b2e7b01521613045c0ff9f8c0e11450495584ba6213aa635372063bac"
+    },
+    {
+      "unitId": "SRC057-U0024",
+      "docId": "domains/19",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/domains/19-PROVIDER-INTEGRATIONS.md",
+      "fileSha256": "87ceb98a44a295bf794d71878a7ed55f67818bd178519ba0eef49da440a63edb",
+      "startLine": 66,
+      "endLine": 66,
+      "text": "| `emits_credit_reversal_events` / `emits_hold_revocation_events` / `reversal_reference_model` | bool / bool / `OUR_REFERENCE` \\| `PROVIDER_REF` \\| `BOTH` | whether the provider may push `player_credit.reversed` / `withdrawal_hold.revoked` and which reference the events carry; handling is mandatory when declared and owned by `domains/25` (CHG-0005) |",
+      "textSha256": "30b0c8608488a1dbdfce565b9b8cd36b8c8e1bdecde5ffc806285cd3c746d18e"
+    },
+    {
+      "unitId": "SRC057-U0025",
+      "docId": "domains/19",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/domains/19-PROVIDER-INTEGRATIONS.md",
+      "fileSha256": "87ceb98a44a295bf794d71878a7ed55f67818bd178519ba0eef49da440a63edb",
+      "startLine": 67,
+      "endLine": 67,
+      "text": "| `numeric_representation` | `decimal_string` \\| `minor_unit_integer` \\| `float_json` | adapter scale fidelity per `backend/11 §7` (`float_json` is a certification warning) — CHG-0005 |",
+      "textSha256": "78d344ade2694c71bb6ae759095bd2b5079447ba22cc425859ca620b46d88380"
+    },
+    {
+      "unitId": "SRC057-U0026",
+      "docId": "domains/19",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/domains/19-PROVIDER-INTEGRATIONS.md",
+      "fileSha256": "87ceb98a44a295bf794d71878a7ed55f67818bd178519ba0eef49da440a63edb",
+      "startLine": 68,
+      "endLine": 68,
+      "text": "| `transaction_list` | bool (+ endpoint class) | optional bulk statement/listing capability powering the capability-gated provider-side reconciliation suite (`operations/03` addendum / P2-015; spec §34.3 optional half) — absent ⇒ journal-based reconciliation only |",
+      "textSha256": "dfbb356baf105c48373ff5c37a7cd1ec63d58f6024b0b81fb97f2ac05abdfa09"
+    },
+    {
+      "unitId": "SRC057-U0027",
+      "docId": "domains/19",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/domains/19-PROVIDER-INTEGRATIONS.md",
+      "fileSha256": "87ceb98a44a295bf794d71878a7ed55f67818bd178519ba0eef49da440a63edb",
+      "startLine": 69,
+      "endLine": 69,
+      "text": "| `status_lookup_visibility` | `COMPLETED_ONLY` \\| `ACCEPTED_AND_COMPLETED` | whether NOT_FOUND proves non-execution: only `ACCEPTED_AND_COMPLETED` may map NOT_FOUND→DEFINITIVE_FAILURE; `COMPLETED_ONLY` NOT_FOUND stays AMBIGUOUS (Spec §26.7) |",
+      "textSha256": "06319cce09d39c2f8c88ee6f4e08bf093cf8f82b9e9034c1864ea0e6d6505696"
+    },
+    {
+      "unitId": "SRC057-U0028",
+      "docId": "domains/19",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/domains/19-PROVIDER-INTEGRATIONS.md",
+      "fileSha256": "87ceb98a44a295bf794d71878a7ed55f67818bd178519ba0eef49da440a63edb",
+      "startLine": 70,
+      "endLine": 70,
+      "text": "| `native_idempotency` | `NATIVE` \\| `EMULATED` \\| `NONE` | same-key retry legality: NATIVE always; EMULATED only after certification of the emulation (dedup window + collision behavior); NONE ⇒ no blind retry — status lookup or RECOVERY_PENDING only |",
+      "textSha256": "327291810a3b3f1a94c0ce0a94a6cd80b6b8f1db32db1373a6428620074db3ef"
+    },
+    {
+      "unitId": "SRC057-U0029",
+      "docId": "domains/19",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/domains/19-PROVIDER-INTEGRATIONS.md",
+      "fileSha256": "87ceb98a44a295bf794d71878a7ed55f67818bd178519ba0eef49da440a63edb",
+      "startLine": 71,
+      "endLine": 71,
+      "text": "| `callback_ack_semantics` | `FINANCIAL_FINALITY` \\| `RECEIVED_ONLY` | what our 2xx to their callback means and what their 2xx to ours means; RECEIVED_ONLY without a finality mechanism ⇒ PSP-mode deposits disabled (Spec §26.8; `api/07 §5`) |",
+      "textSha256": "091d5b74e555e7989e4f18b7e42c8cb14febb59a50a66d71c442406d883307a6"
+    },
+    {
+      "unitId": "SRC057-U0030",
+      "docId": "domains/19",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/domains/19-PROVIDER-INTEGRATIONS.md",
+      "fileSha256": "87ceb98a44a295bf794d71878a7ed55f67818bd178519ba0eef49da440a63edb",
+      "startLine": 72,
+      "endLine": 72,
+      "text": "| `refund_idempotency` / `refund_status_lookup` | bool | DEBIT_AND_REFUND cancellation availability: neither ⇒ cancellation unavailable ⇒ withdrawals disabled for the adapter by default posture (Spec §26.9; exception is ODR §50.1.6) |",
+      "textSha256": "64345c908b250205fce9c63d99bae9bbd2f8d95c9d7a7ebb2b79fe49a5461c16"
+    },
+    {
+      "unitId": "SRC057-U0031",
+      "docId": "domains/19",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/domains/19-PROVIDER-INTEGRATIONS.md",
+      "fileSha256": "87ceb98a44a295bf794d71878a7ed55f67818bd178519ba0eef49da440a63edb",
+      "startLine": 73,
+      "endLine": 73,
+      "text": "| `player_lookup` | bool | manual deposits require it (`domains/09 §5.2`); deposits/withdrawals require it for identity display |",
+      "textSha256": "8d5cc72fb494a15b7dba7db10a8709b3e4da4164f978e0bd7f14eb98c6aaffed"
+    },
+    {
+      "unitId": "SRC057-U0032",
+      "docId": "domains/19",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/domains/19-PROVIDER-INTEGRATIONS.md",
+      "fileSha256": "87ceb98a44a295bf794d71878a7ed55f67818bd178519ba0eef49da440a63edb",
+      "startLine": 74,
+      "endLine": 74,
+      "text": "| `get_balance` | bool | withdrawal pre-check UX only — never financial authority |",
+      "textSha256": "acd20da19c53d797cfb448a32863540c1b80cbcd0e0797e0c5fcc506ec46f637"
+    },
+    {
+      "unitId": "SRC057-U0033",
+      "docId": "domains/19",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/domains/19-PROVIDER-INTEGRATIONS.md",
+      "fileSha256": "87ceb98a44a295bf794d71878a7ed55f67818bd178519ba0eef49da440a63edb",
+      "startLine": 75,
+      "endLine": 75,
+      "text": "| currency list | ISO codes | must include tenant currency; else integration unusable |",
+      "textSha256": "832a93332fbc3df9f38592f6a1619cef610802858ef1845c6e26d71165046006"
+    },
+    {
+      "unitId": "SRC057-U0034",
+      "docId": "domains/19",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/domains/19-PROVIDER-INTEGRATIONS.md",
+      "fileSha256": "87ceb98a44a295bf794d71878a7ed55f67818bd178519ba0eef49da440a63edb",
+      "startLine": 77,
+      "endLine": 77,
+      "text": "Capability edits are SaaS-permissioned, versioned, audited; tightening a capability (e.g., discovering idempotency is not real) takes effect immediately and may disable features — Health Center surfaces the impact.",
+      "textSha256": "0633e4a3b26cc1e63a66dab62d71985cfe041bb9bd9fd84d241654e93a3e4089"
+    },
+    {
+      "unitId": "SRC057-U0041",
+      "docId": "domains/19",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/domains/19-PROVIDER-INTEGRATIONS.md",
+      "fileSha256": "87ceb98a44a295bf794d71878a7ed55f67818bd178519ba0eef49da440a63edb",
+      "startLine": 88,
+      "endLine": 88,
+      "text": "## 7. Environments & configuration",
+      "textSha256": "74a7cc6a743e62f9351e515a4b7f0b9f5a8190a2f2ec5a1ac82a1cee1fafbc05"
+    },
+    {
+      "unitId": "SRC057-U0042",
+      "docId": "domains/19",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/domains/19-PROVIDER-INTEGRATIONS.md",
+      "fileSha256": "87ceb98a44a295bf794d71878a7ed55f67818bd178519ba0eef49da440a63edb",
+      "startLine": 90,
+      "endLine": 90,
+      "text": "Per integration: `SANDBOX`/`PRODUCTION` (typed column), endpoint config, credential refs (KMS only — `database/02 §6`), signing config for callbacks (`api/07`), timeout budget per operation class, rate ceilings. Sandbox certification precedes production enablement (§9); production credential rotation follows `security/09` with the §30.9 cache-miss-by-design note (`api/08 §7`).",
+      "textSha256": "a6b5eaf3238b91e0549086db4045148fac4f67a6637cfeb24e2db38b0e8d297c"
+    },
+    {
+      "unitId": "SRC057-U0043",
+      "docId": "domains/19",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/domains/19-PROVIDER-INTEGRATIONS.md",
+      "fileSha256": "87ceb98a44a295bf794d71878a7ed55f67818bd178519ba0eef49da440a63edb",
+      "startLine": 92,
+      "endLine": 92,
+      "text": "## 8. Observability",
+      "textSha256": "ca2bbb7b8a43b29b4af511daf2131d2f560f8160097c1f8ed7ec518cafeedee3"
+    },
+    {
+      "unitId": "SRC057-U0044",
+      "docId": "domains/19",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/domains/19-PROVIDER-INTEGRATIONS.md",
+      "fileSha256": "87ceb98a44a295bf794d71878a7ed55f67818bd178519ba0eef49da440a63edb",
+      "startLine": 94,
+      "endLine": 94,
+      "text": "Per integration+operation: attempt/outcome distribution, latency histograms, AMBIGUOUS dwell, recovery-ladder step counts, circuit state, callback validity/replay counts, contradiction cases (target zero). Health Center rolls these into provider health per tenant (Spec §36).",
+      "textSha256": "27ca3b3b64d464906afc50ba171dce6da7dbb2c240f8eb2be14f9401962858bb"
+    },
+    {
+      "unitId": "SRC057-U0045",
+      "docId": "domains/19",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/domains/19-PROVIDER-INTEGRATIONS.md",
+      "fileSha256": "87ceb98a44a295bf794d71878a7ed55f67818bd178519ba0eef49da440a63edb",
+      "startLine": 96,
+      "endLine": 96,
+      "text": "## 9. Adapter certification (normative checklist)",
+      "textSha256": "9b108126e7a392a8ab88f8c502f9ebebe967d47b847c99a1bfc320790c927fad"
+    },
+    {
+      "unitId": "SRC057-U0046",
+      "docId": "domains/19",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/domains/19-PROVIDER-INTEGRATIONS.md",
+      "fileSha256": "87ceb98a44a295bf794d71878a7ed55f67818bd178519ba0eef49da440a63edb",
+      "startLine": 98,
+      "endLine": 98,
+      "text": "An adapter reaches production only after passing, in sandbox, the contract suite (`qa/08`):",
+      "textSha256": "56c8d71b66ef85dfeac75c4c3c47620ad17935a81359854f70b634d2895bccaa"
+    },
+    {
+      "unitId": "SRC057-U0047",
+      "docId": "domains/19",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/domains/19-PROVIDER-INTEGRATIONS.md",
+      "fileSha256": "87ceb98a44a295bf794d71878a7ed55f67818bd178519ba0eef49da440a63edb",
+      "startLine": 100,
+      "endLine": 100,
+      "text": "1. Three-outcome normalization correctness incl. forced timeouts → AMBIGUOUS.",
+      "textSha256": "a569588aabecfcb9d554aa15776c58385982c2f8052243edcddc8dd27355a936"
+    },
+    {
+      "unitId": "SRC057-U0048",
+      "docId": "domains/19",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/domains/19-PROVIDER-INTEGRATIONS.md",
+      "fileSha256": "87ceb98a44a295bf794d71878a7ed55f67818bd178519ba0eef49da440a63edb",
+      "startLine": 101,
+      "endLine": 101,
+      "text": "2. Idempotency reality test: same-key double-send per financial op ⇒ provably one execution (or capability downgraded to NONE).",
+      "textSha256": "04ad4fba11125d8fbb37dbea70442c3a491fe1c78051ae10466168aa27bc3c71"
+    },
+    {
+      "unitId": "SRC057-U0049",
+      "docId": "domains/19",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/domains/19-PROVIDER-INTEGRATIONS.md",
+      "fileSha256": "87ceb98a44a295bf794d71878a7ed55f67818bd178519ba0eef49da440a63edb",
+      "startLine": 102,
+      "endLine": 102,
+      "text": "3. Status-lookup visibility proof: pre-acceptance NOT_FOUND behavior matches declaration.",
+      "textSha256": "78f1add6ab9a42ecb1a161b9d89b2aad7ffcb03c98e26c79ab4e89bd2bfa4e03"
+    },
+    {
+      "unitId": "SRC057-U0050",
+      "docId": "domains/19",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/domains/19-PROVIDER-INTEGRATIONS.md",
+      "fileSha256": "87ceb98a44a295bf794d71878a7ed55f67818bd178519ba0eef49da440a63edb",
+      "startLine": 103,
+      "endLine": 103,
+      "text": "4. Callback semantics proof: ack meaning matches declaration; replay/dedup behavior verified.",
+      "textSha256": "5f0148aded419e3b9c9b537beec6351edd24b1cbf7c5ad94630dfa6127f5be01"
+    },
+    {
+      "unitId": "SRC057-U0051",
+      "docId": "domains/19",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/domains/19-PROVIDER-INTEGRATIONS.md",
+      "fileSha256": "87ceb98a44a295bf794d71878a7ed55f67818bd178519ba0eef49da440a63edb",
+      "startLine": 104,
+      "endLine": 104,
+      "text": "5. Refund path proof for DEBIT_AND_REFUND (or cancellation disabled).",
+      "textSha256": "83cec65da14554294d8339235a55b346ece9e144388e4a43ef7b87cc80d1c7d5"
+    },
+    {
+      "unitId": "SRC057-U0052",
+      "docId": "domains/19",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/domains/19-PROVIDER-INTEGRATIONS.md",
+      "fileSha256": "87ceb98a44a295bf794d71878a7ed55f67818bd178519ba0eef49da440a63edb",
+      "startLine": 105,
+      "endLine": 105,
+      "text": "6. Reference formats: provider_ref stability, our-reference echo fidelity (registry normalization inputs, `database/03 §7.3`).",
+      "textSha256": "b72e3a196abd92b68d7107a8babce63dd7c4d1c9cd974980c1bab7538867b65b"
+    },
+    {
+      "unitId": "SRC057-U0053",
+      "docId": "domains/19",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/domains/19-PROVIDER-INTEGRATIONS.md",
+      "fileSha256": "87ceb98a44a295bf794d71878a7ed55f67818bd178519ba0eef49da440a63edb",
+      "startLine": 106,
+      "endLine": 106,
+      "text": "7. Failure taxonomy mapped: every documented provider error → SUCCESS/FAILED/AMBIGUOUS classification reviewed.",
+      "textSha256": "57bcb6dc0b45e7a33854044e6845b25895fb9c71693efbf7d05372a6b75aae39"
+    },
+    {
+      "unitId": "SRC057-U0054",
+      "docId": "domains/19",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/domains/19-PROVIDER-INTEGRATIONS.md",
+      "fileSha256": "87ceb98a44a295bf794d71878a7ed55f67818bd178519ba0eef49da440a63edb",
+      "startLine": 107,
+      "endLine": 107,
+      "text": "8. Currency/scale round-trip exactness per `backend/11 §7`: 10,000 random amounts at scale (including `.01`, `.99`, maximum limits) round-trip byte-identically through the adapter's declared `numeric_representation` (CHG-0005 wording).",
+      "textSha256": "bd0895a96c2f880c5b1264cff06569ac2d61542e2fb4ecd799adc31dcaf92472"
+    },
+    {
+      "unitId": "SRC057-U0055",
+      "docId": "domains/19",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/domains/19-PROVIDER-INTEGRATIONS.md",
+      "fileSha256": "87ceb98a44a295bf794d71878a7ed55f67818bd178519ba0eef49da440a63edb",
+      "startLine": 108,
+      "endLine": 109,
+      "text": "9. Reversal/revocation event contract (where `emits_*` is declared): content matrix per `domains/25 §3` — mismatch ⇒ contradiction case, replay ⇒ dedup, before-finality ⇒ never applied.\nCertification results are recorded on the adapter version; capability declarations must match certified evidence (mismatch blocks enablement).",
+      "textSha256": "303c76cb95cb11582bd15589916f64927c9663e99b472c4cc72fc933cdf32f2d"
+    },
+    {
+      "unitId": "SRC057-U0058",
+      "docId": "domains/19",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/domains/19-PROVIDER-INTEGRATIONS.md",
+      "fileSha256": "87ceb98a44a295bf794d71878a7ed55f67818bd178519ba0eef49da440a63edb",
+      "startLine": 115,
+      "endLine": 115,
+      "text": "## 11. Tests / acceptance criteria",
+      "textSha256": "b7567013e522434f44750e8966b74219cfb1c443b8bd56adbe33d60e1c14f1d9"
+    },
+    {
+      "unitId": "SRC057-U0059",
+      "docId": "domains/19",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/domains/19-PROVIDER-INTEGRATIONS.md",
+      "fileSha256": "87ceb98a44a295bf794d71878a7ed55f67818bd178519ba0eef49da440a63edb",
+      "startLine": 117,
+      "endLine": 117,
+      "text": "`qa/08` implements §9 per adapter + regression fixtures per provider quirk discovered; `qa/12` chaos: response-loss injection at each operation class. Acceptance: no financial flow callable against an integration lacking its gating capabilities (matrix-driven feature flags proven by tests); Paydrom stub fails closed everywhere.",
+      "textSha256": "895b0e71bde9a25d67dd393be623955b4c7727065f364262020f78ef0ed340f2"
+    },
+    {
+      "unitId": "SRC057-U0060",
+      "docId": "domains/19",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/domains/19-PROVIDER-INTEGRATIONS.md",
+      "fileSha256": "87ceb98a44a295bf794d71878a7ed55f67818bd178519ba0eef49da440a63edb",
+      "startLine": 119,
+      "endLine": 119,
+      "text": "## 12. Open decisions",
+      "textSha256": "27af2747894caa8293c9235c8339d1efef2e9488f9403752333a5d3adca02ecc"
+    },
+    {
+      "unitId": "SRC057-U0061",
+      "docId": "domains/19",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/domains/19-PROVIDER-INTEGRATIONS.md",
+      "fileSha256": "87ceb98a44a295bf794d71878a7ed55f67818bd178519ba0eef49da440a63edb",
+      "startLine": 121,
+      "endLine": 121,
+      "text": "DEBIT_AND_REFUND exception governance (ODR §50.1.6). Everything else engineering-owned.",
+      "textSha256": "404c71fa36868b8d65153bf6f077519eb06bdd16ff1e70505b5f38437c46e0aa"
+    },
+    {
+      "unitId": "SRC118-U0019",
+      "docId": "qa/08",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/qa/08-PROVIDER-CONTRACT-TESTS.md",
+      "fileSha256": "8d4765f8d56860b4f997707e17450c89cdc36073cb188809124a115e9c0cf6c4",
+      "startLine": 37,
+      "endLine": 37,
+      "text": "## 4. Paydrom rule (normative)",
+      "textSha256": "5d67526b404769ee156ff3a89a283937254e93e71f448c69ec6900b3860118cf"
+    },
+    {
+      "unitId": "SRC118-U0020",
+      "docId": "qa/08",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/qa/08-PROVIDER-CONTRACT-TESTS.md",
+      "fileSha256": "8d4765f8d56860b4f997707e17450c89cdc36073cb188809124a115e9c0cf6c4",
+      "startLine": 39,
+      "endLine": 39,
+      "text": "The Paydrom adapter is an **uncertified stub failing closed** until confirmed documentation exists (Spec §27); this suite asserts the stub refuses all financial operations and every capability gate treats it as absent — no invented behavior is ever tested (a test encoding assumed Paydrom behavior is itself a defect).",
+      "textSha256": "070fce624815f1b98be491e1fc0433a97b499f4264b370dd165c00a7ebc0684c"
+    },
+    {
+      "unitId": "SRC118-U0021",
+      "docId": "qa/08",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/qa/08-PROVIDER-CONTRACT-TESTS.md",
+      "fileSha256": "8d4765f8d56860b4f997707e17450c89cdc36073cb188809124a115e9c0cf6c4",
+      "startLine": 41,
+      "endLine": 41,
+      "text": "## 5. Acceptance criteria",
+      "textSha256": "abe256739ecc6512a9e057822e5a9f44fb69e0abf73d3e82440c16285e23fbc3"
+    },
+    {
+      "unitId": "SRC118-U0022",
+      "docId": "qa/08",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/qa/08-PROVIDER-CONTRACT-TESTS.md",
+      "fileSha256": "8d4765f8d56860b4f997707e17450c89cdc36073cb188809124a115e9c0cf6c4",
+      "startLine": 43,
+      "endLine": 43,
+      "text": "Every adapter has a passing §2 battery before production; capability declarations match certification evidence (the `api/03 §2` gate reads this suite's results); regression fixtures accrue per provider quirk discovered in production (findings→tests, `security/10 §5`); Paydrom stub fail-closed proven.",
+      "textSha256": "bb17b0da52ea2161c8905bcfb62120fbb10bf2b1913467d62a35b3919549c05b"
+    },
+    {
+      "unitId": "SRC073-U0014",
+      "docId": "frontend/04",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/frontend/04-SAAS-ADMIN-UX.md",
+      "fileSha256": "08786501be97886a1cb641ecb7d3264a0176d25ba0cca329daae3e28ee6db411",
+      "startLine": 34,
+      "endLine": 34,
+      "text": "**Protected Reasons** — the SaaS-owned set (**`saas.protected_reasons.manage`**): the five rows (`domains/11 §7`), per-tenant seeding status verification, text-template defaults; action fields rendered permanently locked with rationale copy.",
+      "textSha256": "f8e88bda55d6e11dcac2f98462fb2c1b099c1c961062a2af1218c1ce44f439e5"
+    },
+    {
+      "unitId": "SRC049-U0052",
+      "docId": "domains/11",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/domains/11-WITHDRAWAL-REASON-ENGINE.md",
+      "fileSha256": "99fa3bf780d468c1a890da068cc6d87ba4b2d8acae3d593debe74d1eb76b9911",
+      "startLine": 103,
+      "endLine": 103,
+      "text": "## 10. Authorization",
+      "textSha256": "ee6cf43912042de03b3f93fe8ee62e5c9dc8a3c39b79311174953c7ffa5c6913"
+    },
+    {
+      "unitId": "SRC049-U0053",
+      "docId": "domains/11",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/domains/11-WITHDRAWAL-REASON-ENGINE.md",
+      "fileSha256": "99fa3bf780d468c1a890da068cc6d87ba4b2d8acae3d593debe74d1eb76b9911",
+      "startLine": 105,
+      "endLine": 105,
+      "text": "Reason management permissions per §5 above; all are tenant-scoped; `configure_action` and `configure_performance_impact` are dangerous (MFA + security audit event). Agents need no reason-management permission to *use* reasons — selection eligibility is assignment-based (`domains/10 §10`).",
+      "textSha256": "4b14ec494eb6b5d4faa637d6c4b849d02304f0d3aa01909fba698955a40b585c"
+    },
+    {
+      "unitId": "SRC073-U0015",
+      "docId": "frontend/04",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/frontend/04-SAAS-ADMIN-UX.md",
+      "fileSha256": "08786501be97886a1cb641ecb7d3264a0176d25ba0cca329daae3e28ee6db411",
+      "startLine": 36,
+      "endLine": 36,
+      "text": "**SaaS Users & Roles** — SaaS realm identity admin; WebAuthn enrollment status surfaced (`backend/08 §5` default-required posture).",
+      "textSha256": "fdc6626f9033061f1a1eecddc27f1223e27a1731fe81d5261147e93646ea2ddd"
+    },
+    {
+      "unitId": "SRC073-U0016",
+      "docId": "frontend/04",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/frontend/04-SAAS-ADMIN-UX.md",
+      "fileSha256": "08786501be97886a1cb641ecb7d3264a0176d25ba0cca329daae3e28ee6db411",
+      "startLine": 38,
+      "endLine": 38,
+      "text": "**Cross-Tenant Risk Analytics** — capability-gated views (`cross_tenant.fraud_analytics`): duplicate external-reference clusters across tenants (flag-only presentation, Spec §12.8), cross-tenant account-token reuse, pattern dashboards; every view logs its SaaSContext execution (banner: \"cross-tenant access is audited\"); drill-down to a tenant requires impersonation or that tenant's cooperation — no silent tenant-data browsing.",
+      "textSha256": "01c72eae7c2703c4d10e55bab280df58eb3586d524c606395c755ae6ee7feed0"
+    },
+    {
+      "unitId": "SRC073-U0017",
+      "docId": "frontend/04",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/frontend/04-SAAS-ADMIN-UX.md",
+      "fileSha256": "08786501be97886a1cb641ecb7d3264a0176d25ba0cca329daae3e28ee6db411",
+      "startLine": 40,
+      "endLine": 40,
+      "text": "**Impersonation** (**`saas.impersonate`**) — explicit target-tenant session: reason mandatory, time-bounded, banner-marked in the impersonated backoffice, full audit trail; entry/exit events surfaced in both audit streams.",
+      "textSha256": "f1b899ef9e64f1edfc1120531516569c888bf6573dcde39280636d8462402318"
+    },
+    {
+      "unitId": "SRC073-U0018",
+      "docId": "frontend/04",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/frontend/04-SAAS-ADMIN-UX.md",
+      "fileSha256": "08786501be97886a1cb641ecb7d3264a0176d25ba0cca329daae3e28ee6db411",
+      "startLine": 42,
+      "endLine": 42,
+      "text": "**Platform Health** — infra + aggregate Health Center (`saas.health.view`): DB/Redis/queue/outbox/realtime metrics, per-tenant health heatmap, alert routing config; links to runbooks (`operations/*`).",
+      "textSha256": "21d87de462be0fced5bedf7a86c9d51beae6367bd61b4190527aafa04a7e1b31"
+    },
+    {
+      "unitId": "SRC073-U0019",
+      "docId": "frontend/04",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/frontend/04-SAAS-ADMIN-UX.md",
+      "fileSha256": "08786501be97886a1cb641ecb7d3264a0176d25ba0cca329daae3e28ee6db411",
+      "startLine": 44,
+      "endLine": 44,
+      "text": "**Platform Emergency Controls** (**`saas.emergency.platform`**) — platform-scope switches (provider-wide, platform-wide pauses, and — CHG-0005 — **rail** controls on a `payment_methods_catalog` code across all tenants and platform-level **threshold** bounds, `domains/23 §2/§3.2–3.3`) with blast-radius preview (tenant adoption of the rail listed), dual-framing on the widest scopes incl. rail; frozen-exemption notice as in tenant UI.",
+      "textSha256": "abcb6bee9ca49bcdba9204dc20d071b92fcc7ac1787bfcddaa334108f5fa3014"
+    },
+    {
+      "unitId": "SRC061-U0008",
+      "docId": "domains/23",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/domains/23-EMERGENCY-CONTROLS.md",
+      "fileSha256": "b0eb41bad0bae9164fa63e915fcdfc1e8c9051959ccc765a25bb1dfdebc2711e",
+      "startLine": 22,
+      "endLine": 22,
+      "text": "## 2. Scope model (normative)",
+      "textSha256": "302c11f130a8927e584dc9eff00010ab89999a3ffdbdf9eb7ad24fca34e755cf"
+    },
+    {
+      "unitId": "SRC061-U0009",
+      "docId": "domains/23",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/domains/23-EMERGENCY-CONTROLS.md",
+      "fileSha256": "b0eb41bad0bae9164fa63e915fcdfc1e8c9051959ccc765a25bb1dfdebc2711e",
+      "startLine": 24,
+      "endLine": 24,
+      "text": "Dimensions, combinable within an activation; multiple concurrent activations compose as the **union** of blocks:",
+      "textSha256": "45aa270e3f2ae62ef46b054cb9c1f009d0c90ca26196671b3e9f46b871ac157e"
+    },
+    {
+      "unitId": "SRC061-U0010",
+      "docId": "domains/23",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/domains/23-EMERGENCY-CONTROLS.md",
+      "fileSha256": "b0eb41bad0bae9164fa63e915fcdfc1e8c9051959ccc765a25bb1dfdebc2711e",
+      "startLine": 26,
+      "endLine": 26,
+      "text": "| Dimension | Values | Level |",
+      "textSha256": "dfebfc3a82361c9189bce9721c43792c29c7a4a8021c59398b8a5faba1c90f26"
+    },
+    {
+      "unitId": "SRC061-U0011",
+      "docId": "domains/23",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/domains/23-EMERGENCY-CONTROLS.md",
+      "fileSha256": "b0eb41bad0bae9164fa63e915fcdfc1e8c9051959ccc765a25bb1dfdebc2711e",
+      "startLine": 27,
+      "endLine": 27,
+      "text": "|---|---|---|",
+      "textSha256": "23cca02b74f386463efa24796c7a9011b0d2c93f0c38b4d15d5d276205b59b43"
+    },
+    {
+      "unitId": "SRC061-U0012",
+      "docId": "domains/23",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/domains/23-EMERGENCY-CONTROLS.md",
+      "fileSha256": "b0eb41bad0bae9164fa63e915fcdfc1e8c9051959ccc765a25bb1dfdebc2711e",
+      "startLine": 28,
+      "endLine": 28,
+      "text": "| Direction | deposits · withdrawals · both | tenant, platform |",
+      "textSha256": "e3e3a69a3b7fa25cc6426c745c999d7e9f74662ccb42385cc5e96b01cd83b9e3"
+    },
+    {
+      "unitId": "SRC061-U0013",
+      "docId": "domains/23",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/domains/23-EMERGENCY-CONTROLS.md",
+      "fileSha256": "b0eb41bad0bae9164fa63e915fcdfc1e8c9051959ccc765a25bb1dfdebc2711e",
+      "startLine": 29,
+      "endLine": 29,
+      "text": "| Method | one or more tenant-enabled payment methods (`tenant_payment_methods`) | tenant |",
+      "textSha256": "9647fcbf60e2584568fdd74accda5e126c12abc801443a39abe4d8064e9e2a12"
+    },
+    {
+      "unitId": "SRC061-U0014",
+      "docId": "domains/23",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/domains/23-EMERGENCY-CONTROLS.md",
+      "fileSha256": "b0eb41bad0bae9164fa63e915fcdfc1e8c9051959ccc765a25bb1dfdebc2711e",
+      "startLine": 30,
+      "endLine": 30,
+      "text": "| **Rail** | one `payment_methods_catalog` code across **all** tenants (\"disable one bank/payment rail\", Spec §21) | **platform only** (`saas.emergency.platform`) |",
+      "textSha256": "8c400905e16cfebd661449b5964e3812f5c85ed7fb2e44efcd7b1d42a67aa3d0"
+    },
+    {
+      "unitId": "SRC061-U0015",
+      "docId": "domains/23",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/domains/23-EMERGENCY-CONTROLS.md",
+      "fileSha256": "b0eb41bad0bae9164fa63e915fcdfc1e8c9051959ccc765a25bb1dfdebc2711e",
+      "startLine": 31,
+      "endLine": 31,
+      "text": "| Integration | one or more provider integrations | tenant (own), platform (provider-wide) |",
+      "textSha256": "837a79b9323454f4a6c609cde6317663a33f7ba1fc58ae95cf1f603a675ee780"
+    },
+    {
+      "unitId": "SRC061-U0016",
+      "docId": "domains/23",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/domains/23-EMERGENCY-CONTROLS.md",
+      "fileSha256": "b0eb41bad0bae9164fa63e915fcdfc1e8c9051959ccc765a25bb1dfdebc2711e",
+      "startLine": 32,
+      "endLine": 32,
+      "text": "| **Agent** | one agent (\"stop one agent\", Spec §21) | tenant |",
+      "textSha256": "f568751ec12165601e797ad1ca900596c888e10d1085e5ebc3ea5d731dc9ec8e"
+    },
+    {
+      "unitId": "SRC061-U0017",
+      "docId": "domains/23",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/domains/23-EMERGENCY-CONTROLS.md",
+      "fileSha256": "b0eb41bad0bae9164fa63e915fcdfc1e8c9051959ccc765a25bb1dfdebc2711e",
+      "startLine": 33,
+      "endLine": 33,
+      "text": "| **Threshold** | temporary amount bounds: `block_above` and/or `block_below` (money strings, `backend/11`) applied to *new* requests in the activation's other dimensions | tenant, platform |",
+      "textSha256": "c4899577075328c37f29a76d4835a4e48fa4585f0fcff19d33fa4a5cb4b7a15d"
+    },
+    {
+      "unitId": "SRC061-U0018",
+      "docId": "domains/23",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/domains/23-EMERGENCY-CONTROLS.md",
+      "fileSha256": "b0eb41bad0bae9164fa63e915fcdfc1e8c9051959ccc765a25bb1dfdebc2711e",
+      "startLine": 34,
+      "endLine": 34,
+      "text": "| Tenant-wide / platform-wide | all of the above for one tenant / for the platform | tenant / platform (dual-approved) |",
+      "textSha256": "91ff000772deea267d229600e571d79349b95c192d97bdf434de26f2c4c0fc55"
+    },
+    {
+      "unitId": "SRC061-U0019",
+      "docId": "domains/23",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/domains/23-EMERGENCY-CONTROLS.md",
+      "fileSha256": "b0eb41bad0bae9164fa63e915fcdfc1e8c9051959ccc765a25bb1dfdebc2711e",
+      "startLine": 36,
+      "endLine": 36,
+      "text": "Each activation: scope, reason (mandatory), activator, optional `auto_expires_at`, status. Activations are rows (`emergency_controls`, `database/02 §6` config group; append-only history), never a flag on the tenant.",
+      "textSha256": "d9b635be9ac2a62422d728484ecb4d59c37e6cf89fe307aad82cc781f92ce7a8"
+    },
+    {
+      "unitId": "SRC061-U0020",
+      "docId": "domains/23",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/domains/23-EMERGENCY-CONTROLS.md",
+      "fileSha256": "b0eb41bad0bae9164fa63e915fcdfc1e8c9051959ccc765a25bb1dfdebc2711e",
+      "startLine": 38,
+      "endLine": 38,
+      "text": "## 3. Semantics (normative — the entry-gating rule)",
+      "textSha256": "a719a8de3f02805818e41315628b410ac1014b59f125f75a4431db61908a2b0b"
+    },
+    {
+      "unitId": "SRC061-U0021",
+      "docId": "domains/23",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/domains/23-EMERGENCY-CONTROLS.md",
+      "fileSha256": "b0eb41bad0bae9164fa63e915fcdfc1e8c9051959ccc765a25bb1dfdebc2711e",
+      "startLine": 40,
+      "endLine": 40,
+      "text": "An active control **blocks entry**: new checkout sessions in scope refused (`PROVIDER_UNAVAILABLE`/`SERVICE_UNAVAILABLE` class), new deposits/withdrawals uncreatable in scope, new routing suspended in scope; internal float-transfer entry follows §3.4. For payment routing, already-created requests park per their machines: deposits `CREATED` may go `NO_AGENT_AVAILABLE` under policy; withdrawals `PLAYER_BALANCE_HELD` wait per the routing window (`domains/10 §6.2`).",
+      "textSha256": "c5019c907b2672d07614263eca6563813b614b156095be07d36dd8d7442e4a6e"
+    },
+    {
+      "unitId": "SRC061-U0022",
+      "docId": "domains/23",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/domains/23-EMERGENCY-CONTROLS.md",
+      "fileSha256": "b0eb41bad0bae9164fa63e915fcdfc1e8c9051959ccc765a25bb1dfdebc2711e",
+      "startLine": 42,
+      "endLine": 42,
+      "text": "It **never mutates flight**: assigned/submitted/processing/claimed transactions continue their state machines; provider operations complete; recovery machinery runs; expiries run.",
+      "textSha256": "f5ea306a25a729851856fd3b172f0a8657583f1c0bfe4d7c70e7f2c8412967d7"
+    },
+    {
+      "unitId": "SRC061-U0023",
+      "docId": "domains/23",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/domains/23-EMERGENCY-CONTROLS.md",
+      "fileSha256": "b0eb41bad0bae9164fa63e915fcdfc1e8c9051959ccc765a25bb1dfdebc2711e",
+      "startLine": 44,
+      "endLine": 44,
+      "text": "**Cancellation-type emergency policies** (where a tenant's configured incident policy includes mass-cancelling withdrawals) apply **only to `PLAYER_BALANCE_HELD` and `AGENT_ASSIGNED`**, through the normal cancel pipeline. **`PROCESSING` rows in scope are never cancelled — they transition to `FROZEN_FOR_REVIEW` with cause `EMERGENCY` (Flow 13)**, because PROCESSING is the money-in-flight window (`domains/10 §8.1`) and no system actor can supply the §16.16 unpaid attestation (audit P0-005/INV-017). Allowlist-excluded entirely: `FROZEN_FOR_REVIEW` (Spec §21 exemption, absolute — `domains/10 §8.2`), `PAYOUT_CLAIMED+`, `CANCEL_PENDING`/`PROVIDER_RELEASE_PENDING` (already resolving), `EXCEPTION_*`. Server-enforced regardless of caller or UI (`api/05 §7` test; emergency fuzz includes PROCESSING).",
+      "textSha256": "726c837b47b3fac0ab9ccb4c684cd8be77c63f7907032c396e1437d4078936cb"
+    },
+    {
+      "unitId": "SRC061-U0024",
+      "docId": "domains/23",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/domains/23-EMERGENCY-CONTROLS.md",
+      "fileSha256": "b0eb41bad0bae9164fa63e915fcdfc1e8c9051959ccc765a25bb1dfdebc2711e",
+      "startLine": 46,
+      "endLine": 46,
+      "text": "### 3.1 Agent scope — \"stop one agent\" (normative)",
+      "textSha256": "b43f8c5fdd9a141613b97c05946d48314989bd72711223c9dfbd3aeb72a9ac50"
+    },
+    {
+      "unitId": "SRC061-U0025",
+      "docId": "domains/23",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/domains/23-EMERGENCY-CONTROLS.md",
+      "fileSha256": "b0eb41bad0bae9164fa63e915fcdfc1e8c9051959ccc765a25bb1dfdebc2711e",
+      "startLine": 48,
+      "endLine": 48,
+      "text": "An agent-scoped control is an **emergency exclusion, not a lifecycle change**:",
+      "textSha256": "a42be1b18200dfe7785b637b830b76e7449f55488bd9f17a68fae1017452e0f6"
+    },
+    {
+      "unitId": "SRC061-U0026",
+      "docId": "domains/23",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/domains/23-EMERGENCY-CONTROLS.md",
+      "fileSha256": "b0eb41bad0bae9164fa63e915fcdfc1e8c9051959ccc765a25bb1dfdebc2711e",
+      "startLine": 49,
+      "endLine": 49,
+      "text": "- Routing: immediate ineligibility via the Stage-2 hard gate `emergency_stopped` (`domains/12 §3/§4` — present in both stages per the no-Stage-1-only rule); no new deposit or withdrawal assignments; redirects never select the agent.",
+      "textSha256": "c4e1bb0b3843eee68a2b9039a6d6604e16e1dbece46b3a6cabca0d8e4e7bef1a"
+    },
+    {
+      "unitId": "SRC061-U0027",
+      "docId": "domains/23",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/domains/23-EMERGENCY-CONTROLS.md",
+      "fileSha256": "b0eb41bad0bae9164fa63e915fcdfc1e8c9051959ccc765a25bb1dfdebc2711e",
+      "startLine": 50,
+      "endLine": 50,
+      "text": "- New agent-initiated entry: manual-deposit creation, funding requests and normal float-transfer draft/confirmation involving the stopped agent as sender or recipient are refused (`SERVICE_UNAVAILABLE` class with the scope-explaining banner copy); **in-flight agent actions remain permitted** — confirm/PNF on a submitted deposit, start-processing/claim on an already-assigned withdrawal — because stopping them would strand the counterparty's money (Spec §21 \"does not silently destroy already-paid/in-progress transactions\"). If the incident requires stopping in-flight actions, the operator uses the lifecycle (`agents.suspend`/`agents.block`), which engages the disposition matrix (`domains/02 §3`) — the two mechanisms are deliberately different tools.",
+      "textSha256": "9d98557df9874228a243555b62fa000e3bf5ce6359c95d94748239eaa4e985d3"
+    },
+    {
+      "unitId": "SRC061-U0028",
+      "docId": "domains/23",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/domains/23-EMERGENCY-CONTROLS.md",
+      "fileSha256": "b0eb41bad0bae9164fa63e915fcdfc1e8c9051959ccc765a25bb1dfdebc2711e",
+      "startLine": 51,
+      "endLine": 51,
+      "text": "- Presence: displayed as `LIFECYCLE_RESTRICTED`-class \"stopped\" state without touching lifecycle (`domains/13 §3` derived state gains the `emergency_stopped` input).",
+      "textSha256": "911da58b9ad1e03d4fd42a2c1cf51e6cee6b012a2ce6f326a885a908e7df4da2"
+    },
+    {
+      "unitId": "SRC061-U0029",
+      "docId": "domains/23",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/domains/23-EMERGENCY-CONTROLS.md",
+      "fileSha256": "b0eb41bad0bae9164fa63e915fcdfc1e8c9051959ccc765a25bb1dfdebc2711e",
+      "startLine": 52,
+      "endLine": 52,
+      "text": "- Reversible instantly; auto-expiry; audited as an agent event (visible on the agent timeline); the agent sees the banner and their in-flight work.",
+      "textSha256": "6bfdb9851971ddc05527bc10261cc3b8dfa70e53ddbb31f0afacff3bd9994d50"
+    },
+    {
+      "unitId": "SRC061-U0030",
+      "docId": "domains/23",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/domains/23-EMERGENCY-CONTROLS.md",
+      "fileSha256": "b0eb41bad0bae9164fa63e915fcdfc1e8c9051959ccc765a25bb1dfdebc2711e",
+      "startLine": 53,
+      "endLine": 53,
+      "text": "- Tenant activation: `emergency.activate` with reason; an agent-scoped control open longer than the tenant threshold alarms (\"forgotten brake\").",
+      "textSha256": "f34111e37082ea2cd3a603d7f0f838a986cf0c9abc4a3db079f4c23897a0e7d6"
+    },
+    {
+      "unitId": "SRC061-U0031",
+      "docId": "domains/23",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/domains/23-EMERGENCY-CONTROLS.md",
+      "fileSha256": "b0eb41bad0bae9164fa63e915fcdfc1e8c9051959ccc765a25bb1dfdebc2711e",
+      "startLine": 55,
+      "endLine": 55,
+      "text": "### 3.2 Threshold scope (normative)",
+      "textSha256": "6ab469ffd1517809d630cb2517836136640a9ffb0b4b589e9a4225b8b1c0e260"
+    },
+    {
+      "unitId": "SRC061-U0032",
+      "docId": "domains/23",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/domains/23-EMERGENCY-CONTROLS.md",
+      "fileSha256": "b0eb41bad0bae9164fa63e915fcdfc1e8c9051959ccc765a25bb1dfdebc2711e",
+      "startLine": 57,
+      "endLine": 57,
+      "text": "`block_above`/`block_below` are evaluated **only at request creation** (session create + deposit/withdrawal create; `api/02`, `api/06`) against the requested amount, after method min/max validation and before caps (`domains/24`). They never apply to confirmation amounts (an in-flight upward customization is governed by `domains/08 §6` limits, not by the control — flight is never mutated), never to funding requests or internal float transfers, and never re-evaluate existing requests. Violations return `SERVICE_UNAVAILABLE` class with a player-safe \"temporarily unavailable for this amount\" copy (no distinctive tamper response). Bounds are money strings at scale (`backend/11`).",
+      "textSha256": "7347eeb880dddb45a7139a1406bbe744ad44c321584abc64fe95f67b08404294"
+    },
+    {
+      "unitId": "SRC061-U0033",
+      "docId": "domains/23",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/domains/23-EMERGENCY-CONTROLS.md",
+      "fileSha256": "b0eb41bad0bae9164fa63e915fcdfc1e8c9051959ccc765a25bb1dfdebc2711e",
+      "startLine": 59,
+      "endLine": 59,
+      "text": "### 3.3 Rail scope (normative)",
+      "textSha256": "332d199b197786cf843721fb6b76f854bca3d2e92e1c043451d3b57d0f4c3650"
+    },
+    {
+      "unitId": "SRC061-U0034",
+      "docId": "domains/23",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/domains/23-EMERGENCY-CONTROLS.md",
+      "fileSha256": "b0eb41bad0bae9164fa63e915fcdfc1e8c9051959ccc765a25bb1dfdebc2711e",
+      "startLine": 61,
+      "endLine": 61,
+      "text": "A rail control is platform-level on a `payment_methods_catalog` code: every tenant's method rows of that code are treated as in maintenance for **new** requests; tenant-level method controls remain tenant-level. Rail controls require the platform permission and are dual-approved like other widest-scope platform actions (§4).",
+      "textSha256": "bdfffb78860ce1428d8035c945f23ef6c8887747177b1634b76eee001c2c9913"
+    },
+    {
+      "unitId": "SRC061-U0035",
+      "docId": "domains/23",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/domains/23-EMERGENCY-CONTROLS.md",
+      "fileSha256": "b0eb41bad0bae9164fa63e915fcdfc1e8c9051959ccc765a25bb1dfdebc2711e",
+      "startLine": 63,
+      "endLine": 63,
+      "text": "Controls vs circuit breakers vs feature toggles: breakers are automatic per-integration health responses (`domains/19 §6.4`); feature toggles are configuration (`domains/28`); controls are human incident authority — all three gate entry through the same gate points, and Health displays which one blocked, distinctly.",
+      "textSha256": "36ab997fb2f4f8096e0aa6347b13f94af94f879bb2c3c995b84ba30183e35ca3"
+    },
+    {
+      "unitId": "SRC061-U0036",
+      "docId": "domains/23",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/domains/23-EMERGENCY-CONTROLS.md",
+      "fileSha256": "b0eb41bad0bae9164fa63e915fcdfc1e8c9051959ccc765a25bb1dfdebc2711e",
+      "startLine": 65,
+      "endLine": 65,
+      "text": "### 3.4 Internal float transfers and corrections (CHG-0007)",
+      "textSha256": "5ac4f700af770de30817c3925d6ffbc70454dfd12647a6ee1c714d9539321b28"
+    },
+    {
+      "unitId": "SRC061-U0037",
+      "docId": "domains/23",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/domains/23-EMERGENCY-CONTROLS.md",
+      "fileSha256": "b0eb41bad0bae9164fa63e915fcdfc1e8c9051959ccc765a25bb1dfdebc2711e",
+      "startLine": 67,
+      "endLine": 67,
+      "text": "An active tenant-wide/platform-wide stop or agent stop matching either transfer party blocks new normal transfer drafts and POSTED execution, including confirmation of a draft prepared before activation. A draft/preview has moved no money and is not protected as an in-flight player payout. Recheck these controls with the other in-commit Flow 25 guards; refusal appends neither leg and retains an actionable case.",
+      "textSha256": "48cef2ed11ab5a40f92fe8d847bbfeeb9f64574dd3a28c4f0ec1b34fdf68c22b"
+    },
+    {
+      "unitId": "SRC061-U0038",
+      "docId": "domains/23",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/domains/23-EMERGENCY-CONTROLS.md",
+      "fileSha256": "b0eb41bad0bae9164fa63e915fcdfc1e8c9051959ccc765a25bb1dfdebc2711e",
+      "startLine": 69,
+      "endLine": 69,
+      "text": "The same applicable financial-write stops gate staff corrective posting. An existing APPROVED correction remains visible for investigation, retry after the stop lifts, withdrawal or rejection; approval never overrides the stop. Already POSTED transfers remain immutable and are not automatically undone. Existing player payment/recovery behavior in §3 is unchanged.",
+      "textSha256": "d40187a6cf87c807180bcb33ed22417f41b9cfd3a04a118bac61633ef5f3c9d7"
+    },
+    {
+      "unitId": "SRC061-U0039",
+      "docId": "domains/23",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/domains/23-EMERGENCY-CONTROLS.md",
+      "fileSha256": "b0eb41bad0bae9164fa63e915fcdfc1e8c9051959ccc765a25bb1dfdebc2711e",
+      "startLine": 71,
+      "endLine": 71,
+      "text": "Payment direction, method, rail, provider integration and payment threshold dimensions do not describe an internal same-currency transfer and cannot incidentally block it. Internal transfers have no external payment rail or provider call. UI must display the actual applicable tenant/platform or party stop and keep its policy limits (`domains/31`) distinct from payment thresholds. Test each party independently, draft-before-stop confirmation, correction retry and nonmatching payment scopes.",
+      "textSha256": "f516029f336d97e53ef7c25912c23dada7e9db303f7db03d6907b69f970dca8f"
+    },
+    {
+      "unitId": "SRC061-U0040",
+      "docId": "domains/23",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/domains/23-EMERGENCY-CONTROLS.md",
+      "fileSha256": "b0eb41bad0bae9164fa63e915fcdfc1e8c9051959ccc765a25bb1dfdebc2711e",
+      "startLine": 73,
+      "endLine": 73,
+      "text": "## 4. Governance",
+      "textSha256": "6abc44b2e1976c0af37dc9e48df811538179aea963a401963ceb10050fe87db2"
+    },
+    {
+      "unitId": "SRC061-U0041",
+      "docId": "domains/23",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/domains/23-EMERGENCY-CONTROLS.md",
+      "fileSha256": "b0eb41bad0bae9164fa63e915fcdfc1e8c9051959ccc765a25bb1dfdebc2711e",
+      "startLine": 75,
+      "endLine": 75,
+      "text": "Tenant: `emergency.activate/deactivate` (dangerous, MFA, reason, type-to-confirm on wide scopes — `frontend/09 §6` severe tier). Platform: `saas.emergency.platform`; widest scopes (platform-wide, rail, provider-wide) dual-approved (`api/03 §2`). Every change: audit + `emergency_control.changed` outbox → staff realtime + Health banner + affected-agent portal banners (scope-explaining copy; agent-scoped controls notify the agent personally). Deactivation restores entry immediately (routing resumes; parked withdrawals re-enter candidate windows if still live; threshold bounds lift for new requests only).",
+      "textSha256": "852ee2225f5cbd23501862a9e555280b3e01e41be589fcfc5fc5a7995dea7121"
+    },
+    {
+      "unitId": "SRC073-U0020",
+      "docId": "frontend/04",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/frontend/04-SAAS-ADMIN-UX.md",
+      "fileSha256": "08786501be97886a1cb641ecb7d3264a0176d25ba0cca329daae3e28ee6db411",
+      "startLine": 46,
+      "endLine": 46,
+      "text": "**Feature Boundaries** (CHG-0005, **`saas.feature_boundaries.manage`**, `domains/28 §4` Layer 0) — per tenant: the catalog keys with enableable/excised state, the tenant's current setting shown read-only beside it, and the effective result; excising a key the tenant has ON shows the \"effectively OFF, tenant row preserved\" preview; dangerous-framed, audited, version-displayed; `NORMATIVE:` the page never edits the tenant's own setting.",
+      "textSha256": "d233c8069e5a93e14e64d4a6a287abdbe489e8cffdb4e9ebfe1ad87675243e2f"
+    },
+    {
+      "unitId": "SRC066-U0026",
+      "docId": "domains/28",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/domains/28-TENANT-FEATURE-TOGGLES.md",
+      "fileSha256": "491dd1cac305c83e38817a8b5c92f23b7159bfeea36f92647f718da9bd50aa38",
+      "startLine": 46,
+      "endLine": 46,
+      "text": "## 4. Resolution model (normative — mirrors `security/03 §2`)",
+      "textSha256": "2de6895444c1415cb62e2569dcc56bccca906c7132076bcccf19e8c0a3c444f1"
+    },
+    {
+      "unitId": "SRC066-U0027",
+      "docId": "domains/28",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/domains/28-TENANT-FEATURE-TOGGLES.md",
+      "fileSha256": "491dd1cac305c83e38817a8b5c92f23b7159bfeea36f92647f718da9bd50aa38",
+      "startLine": 48,
+      "endLine": 56,
+      "text": "```text\nLayer 0  PLATFORM FEATURE BOUNDARY  (SaaS-controlled per tenant): keys a tenant MAY enable. Absent = not enableable.\nLayer 1  SAAS DEFAULT               (catalog column): initial value for new tenants.\nLayer 2  TENANT SETTING             (tenant_features): ON/OFF within the boundary; versioned.\nLayer 3  AGENT ALLOWANCE            (agent_feature_allowances): only for keys marked \"agent allowance\";\n                                    the manual-deposit chain (tenant toggle → agent grant → limits, domains/09 §3) is this layer.\neffective(tenant, key)        = boundary(key) ∧ tenant(key) ∧ dependencies_met(key)\neffective(tenant, agent, key) = effective(tenant, key) ∧ allowance(agent, key)   [allowance keys only]\n```",
+      "textSha256": "577cf7ece187a1a9d229ea8b3d77f02032776de40c7222a2331dbf56b1490bd9"
+    },
+    {
+      "unitId": "SRC066-U0028",
+      "docId": "domains/28",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/domains/28-TENANT-FEATURE-TOGGLES.md",
+      "fileSha256": "491dd1cac305c83e38817a8b5c92f23b7159bfeea36f92647f718da9bd50aa38",
+      "startLine": 58,
+      "endLine": 58,
+      "text": "Resolution is read from PostgreSQL at the deciding action (permission-cache pattern of `security/03 §8` applies: Redis cache is latency-only, invalidated by an epoch bump on every write; dangerous actions resolve from PostgreSQL directly). Boundary excision makes the tenant setting inert immediately; a nightly coverage row reports enabled-but-excised keys (`operations/03 §2` config suite).",
+      "textSha256": "6a886d7876c2de91d03bf78edddc92f0287fab244178aba91e0275dbfd6617b1"
+    },
+    {
+      "unitId": "SRC066-U0029",
+      "docId": "domains/28",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/domains/28-TENANT-FEATURE-TOGGLES.md",
+      "fileSha256": "491dd1cac305c83e38817a8b5c92f23b7159bfeea36f92647f718da9bd50aa38",
+      "startLine": 60,
+      "endLine": 60,
+      "text": "## 5. Gating semantics (normative)",
+      "textSha256": "93fec64b569afcb8462c3cec9cd24e50af313d0b39cd7db5336f17932fedd0e4"
+    },
+    {
+      "unitId": "SRC066-U0030",
+      "docId": "domains/28",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/domains/28-TENANT-FEATURE-TOGGLES.md",
+      "fileSha256": "491dd1cac305c83e38817a8b5c92f23b7159bfeea36f92647f718da9bd50aa38",
+      "startLine": 62,
+      "endLine": 62,
+      "text": "1. **Entry-gating only.** A feature OFF stops *new* uses — new requests, new actions, new sessions in scope — and **never mutates flight**: in-flight requests, holds, exposures, funding requests under review, provider operations, recovery, expiries, and dual approvals complete under their normal machinery (the `domains/23 §3` principle applied to configuration). Each feature document states its \"what continues when OFF\" line.",
+      "textSha256": "f23367245923403791a9072d9934ebf42a5513ac1f5d8e3e8875fad4a333b605"
+    },
+    {
+      "unitId": "SRC066-U0031",
+      "docId": "domains/28",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/domains/28-TENANT-FEATURE-TOGGLES.md",
+      "fileSha256": "491dd1cac305c83e38817a8b5c92f23b7159bfeea36f92647f718da9bd50aa38",
+      "startLine": 63,
+      "endLine": 63,
+      "text": "2. **Live evaluation by default.** The toggle is evaluated at each gated action, not snapshotted, so an operator's OFF takes effect on the next attempt (Spec §2.6 protects *history*, not future actions). A feature document may declare snapshot-at-creation for a specific attribute (e.g., proof-required threshold captured on a withdrawal at creation) and must justify it.",
+      "textSha256": "61970e4ac10eb1bd29d209a46cedc3b83657d91faf9bf27b267364f8bc716244"
+    },
+    {
+      "unitId": "SRC066-U0032",
+      "docId": "domains/28",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/domains/28-TENANT-FEATURE-TOGGLES.md",
+      "fileSha256": "491dd1cac305c83e38817a8b5c92f23b7159bfeea36f92647f718da9bd50aa38",
+      "startLine": 64,
+      "endLine": 64,
+      "text": "3. **Permissions become inert, not removed.** Effective permissions are unchanged; the feature gate runs after the Policy check and answers `FEATURE_DISABLED` (`api/09 §3.4`) — one code, uniform body, no distinctive response on player surfaces (`domains/18 §3`). Roles, overrides, and templates are untouched by toggling.",
+      "textSha256": "be5c7a757996d67fd8c5a399ab0991596b742344d81e2a5d1e74ee3d62e01671"
+    },
+    {
+      "unitId": "SRC066-U0033",
+      "docId": "domains/28",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/domains/28-TENANT-FEATURE-TOGGLES.md",
+      "fileSha256": "491dd1cac305c83e38817a8b5c92f23b7159bfeea36f92647f718da9bd50aa38",
+      "startLine": 65,
+      "endLine": 65,
+      "text": "4. **UI renders from the effective-feature projection** delivered with `/sync/state` (`domains/17 §6`) and the backoffice/session bootstraps; affordances are hidden when OFF; a stale UI hitting the API gets `FEATURE_DISABLED` and re-fetches (`frontend/06` invalidate-and-refetch).",
+      "textSha256": "c54b5592077575b5ae6ab772876d2f351d51d150388ce860987e57ddbd828f7c"
+    },
+    {
+      "unitId": "SRC066-U0034",
+      "docId": "domains/28",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/domains/28-TENANT-FEATURE-TOGGLES.md",
+      "fileSha256": "491dd1cac305c83e38817a8b5c92f23b7159bfeea36f92647f718da9bd50aa38",
+      "startLine": 66,
+      "endLine": 66,
+      "text": "5. **Dependencies** are declared per key (§3); enabling with an unmet dependency ⇒ `VALIDATION_FAILED` naming it; a dependency that later disappears (credential revoked, capability tightened) makes the feature *effectively OFF* with a Health entry — the tenant setting is not rewritten.",
+      "textSha256": "7f0d7d885ac922ec2afc57a9be6345b23369fef915aeddfe8ecbea1488107db6"
+    },
+    {
+      "unitId": "SRC066-U0035",
+      "docId": "domains/28",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/domains/28-TENANT-FEATURE-TOGGLES.md",
+      "fileSha256": "491dd1cac305c83e38817a8b5c92f23b7159bfeea36f92647f718da9bd50aa38",
+      "startLine": 67,
+      "endLine": 67,
+      "text": "6. **Independence from emergency controls and circuit breakers:** three distinct gates at the same entry points; Health displays which one blocked (`domains/23 §3` last paragraph extended).",
+      "textSha256": "e1be4949281cb1c2cd73165f570af9bee8fb8b1c2983cd4ed50270e5d26c2078"
+    },
+    {
+      "unitId": "SRC066-U0036",
+      "docId": "domains/28",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/domains/28-TENANT-FEATURE-TOGGLES.md",
+      "fileSha256": "491dd1cac305c83e38817a8b5c92f23b7159bfeea36f92647f718da9bd50aa38",
+      "startLine": 68,
+      "endLine": 68,
+      "text": "7. **Money-adjacent keys OFF by default** (`manual_deposits`, `psp_callback_deposits`, funding requests); read-only or player-protective keys default ON (`player_withdrawal_cancel`, `tenant_reconciliation_feed`).",
+      "textSha256": "4242b270bc81e23d84ee3a0d144b829d4d6b520af23116303e9ee5ce7644cdbb"
+    },
+    {
+      "unitId": "SRC066-U0037",
+      "docId": "domains/28",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/domains/28-TENANT-FEATURE-TOGGLES.md",
+      "fileSha256": "491dd1cac305c83e38817a8b5c92f23b7159bfeea36f92647f718da9bd50aa38",
+      "startLine": 70,
+      "endLine": 70,
+      "text": "## 6. Governance",
+      "textSha256": "075afd9ca35d78f8de7879da9f293a6e28476232e69c5cf6ef3eadf846c280d4"
+    },
+    {
+      "unitId": "SRC066-U0038",
+      "docId": "domains/28",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/domains/28-TENANT-FEATURE-TOGGLES.md",
+      "fileSha256": "491dd1cac305c83e38817a8b5c92f23b7159bfeea36f92647f718da9bd50aa38",
+      "startLine": 72,
+      "endLine": 72,
+      "text": "Tenant: `settings.features.edit` (register in `security/13 §7`; **dangerous** for money-adjacent keys → MFA step-up; placed in the `OWN`/`ADM` templates). SaaS: `saas.feature_boundaries.manage` (dangerous; `OWN`-realm SaaS). Every change: audit with before/after + version delta; outbox `tenant.feature_changed` (register in `domains/17 §3`) → staff realtime, Health banner, agent-portal banner for agent-facing keys (`frontend/02` NORMATIVE: banner copy explains what stopped and that in-flight work continues). Optimistic `version` on `tenant_features` (`STALE_RESOURCE_VERSION` on concurrent edits).",
+      "textSha256": "72e8357af58bb146800fa2108b9249ee5d2588418e60cec092d7177893cb6f4e"
+    },
+    {
+      "unitId": "SRC073-U0021",
+      "docId": "frontend/04",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/frontend/04-SAAS-ADMIN-UX.md",
+      "fileSha256": "08786501be97886a1cb641ecb7d3264a0176d25ba0cca329daae3e28ee6db411",
+      "startLine": 48,
+      "endLine": 48,
+      "text": "**Platform Audit** — SaaS-scope audit browser incl. SaaSContext executions per capability/actor (the `backend/07 §11` review surface).",
+      "textSha256": "405f93cd81b0aa06b27a005d55b85aac45f72e3d6ccfa3e9e8f9bbfc15596958"
+    },
+    {
+      "unitId": "SRC073-U0025",
+      "docId": "frontend/04",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/frontend/04-SAAS-ADMIN-UX.md",
+      "fileSha256": "08786501be97886a1cb641ecb7d3264a0176d25ba0cca329daae3e28ee6db411",
+      "startLine": 56,
+      "endLine": 56,
+      "text": "Capability-render matrix (SaaS permission × page/action); SaaSContext audit-emission assertions on every cross-tenant view; impersonation journey (banner, bounds, exit, dual audit trails); capability-editor certification gate; onboarding wizard seeds verified (protected set present post-create); exclusivity route audits green in both apps.",
+      "textSha256": "606f5151c447a4a9d734ba6c66190cc3c015ce4881a985a20b0d8becdab4cda0"
+    },
+    {
+      "unitId": "SRC073-U0027",
+      "docId": "frontend/04",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/frontend/04-SAAS-ADMIN-UX.md",
+      "fileSha256": "08786501be97886a1cb641ecb7d3264a0176d25ba0cca329daae3e28ee6db411",
+      "startLine": 60,
+      "endLine": 60,
+      "text": "`security/03`, `backend/07 §8`, `domains/11 §5/§7`, `domains/19`, `api/05-adjacent SaaS endpoints (api/03 internal)`, `frontend/01/06/08/09/10`.",
+      "textSha256": "1a305e138c0ab4d8fe5c065b046b27fc1feccf10d6d672b44134e6cb971e881f"
+    }
+  ],
+  "purpose": "Exact source/context for bounded proposed interpretations; no whole-unit acceptance"
+}

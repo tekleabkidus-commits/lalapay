@@ -1,0 +1,7 @@
+# Stored notice copy repair
+
+Narrow successor to immutable011 for independently reported S2B-UI-011-F01. Agent App stores translated notice text at refresh/local-confirmation time, so a later copyPack replacement changes other labels but leaves the existing status stale. Store the semantic notice key and translate it at render. Current notices have no dynamic parameters. Preserve the absence of an initial notice, latest-notice replacement, safe default fallback, draft/revision/intent state and absence of action replay.
+
+Add before/after regressions using the actual exported App: show each notice, replace its copy and then restore defaults, verify immediate current wording and unchanged unrelated state. Keep the previous74cases. Await B's final report hashes before freezing the narrow repair and all ten continuity-record appends. No helper/dependency/source-baseline change, and no stage acceptance.
+
+The previously named012helper-copy draft moved to013 before any integration/execution. A PowerShell parent-check expression used an unsupported Split-Path parameter combination and produced a nonterminating error; the subsequent fixed-path move still ran. A separate terminating check using System.IO.Path verified both resolved directories under the intended delivery/ui/U00 parent and confirmed the draft contents in013. No frozen packet or frontend source changed in that setup. Use terminating preflight checks for any further move.

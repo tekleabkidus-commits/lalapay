@@ -1,0 +1,35 @@
+--- REQ017/apps/agent-portal/src/WithdrawalExamples.tsx
++++ REQ018/apps/agent-portal/src/WithdrawalExamples.tsx
+@@ -21,7 +21,7 @@
+  const canReview=actionable&&kind!==null&&actions.includes(kind)&&record.fresh&&(kind==='issue'?!!reason&&!blockedReason:kind==='claim'?reference.trim().length>0&&!blockedClaim:false);
+  const stateLabel=t(record.status==='AGENT_ASSIGNED'?'assignedState':record.status==='PROCESSING'?'processingState':record.status==='PAYOUT_CLAIMED'?'claimedState':'frozenState');
+  const complete=(action:WithdrawalReviewKind)=>{setResult({kind:action,reference:record.reference});setKind(null);};
+- const ownerContext=JSON.stringify([record,kind,t('cancelConsequence'),t('redirectConsequence'),t('selectReason'),t('unpaidWarning'),t('claimConsequence'),affirmation,...record.reasons.map(value=>[value.id,value.label??t(value.labelKey),t(value.categoryKey)])]);
++ const ownerContext=JSON.stringify([record,kind,t('bank'),t('cancelConsequence'),t('redirectConsequence'),t('selectReason'),t('unpaidWarning'),t('claimConsequence'),affirmation,...record.reasons.map(value=>[value.id,value.label??t(value.labelKey),t(value.categoryKey)])]);
+  return <section id="withdrawal-dialog-examples" className="panel spaced-panel"><h2 ref={heading} tabIndex={-1}>{t('heading')}</h2>
+   {!scoped?<Notice title={t('removedTitle')}>{t('removedBody')}</Notice>:<><p>{t('intro')}</p>{!fixture&&<ChoiceField label={t('scenario')} value={choice} onChange={value=>setChoice(value as keyof typeof withdrawalFixtures)} options={(Object.keys(withdrawalFixtures) as (keyof typeof withdrawalFixtures)[]).map(value=>({value,label:t(value)}))}/>}
+    <StatusBadge label={stateLabel}/><dl><dt>{t('reference')}</dt><dd>{record.reference}</dd><dt>{t('amount')}</dt><dd>{formatMoney(record.amount,record.currency)}</dd><dt>{t('method')}</dt><dd>{t('bank')}</dd></dl>
+
+--- REQ017/tests/browser/withdrawal-dialogs.spec.ts
++++ REQ018/tests/browser/withdrawal-dialogs.spec.ts
+@@ -52,3 +52,20 @@
+  for(const [kind,label] of [['issue','Review report issue'],['claim','Review payout reference']]){const opener=section.getByRole('button',{name:twice(label),exact:true});await opener.click();const dialog=page.getByRole('dialog');await expect(dialog.getByRole('button',{name:twice('Cancel'),exact:true})).toBeFocused();if(kind==='issue'){await dialog.getByRole('radio',{name:`${twice('Invalid account number')} ${twice('Cancel withdrawal')}`,exact:true}).check();await dialog.getByRole('textbox',{name:twice('Optional review note'),exact:true}).fill('Local review');}else await dialog.getByRole('textbox',{name:twice('Payout transaction reference'),exact:true}).fill('TX-LOCAL-717');
+   expect(await undersizedTargets(page)).toEqual([]);expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);const audit=await new AxeBuilder({page}).withTags(['wcag2a','wcag2aa','wcag21aa']).analyze();expect(audit.violations.filter(v=>v.impact==='serious'||v.impact==='critical')).toEqual([]);await page.keyboard.press('Tab');await page.keyboard.press('Tab');const cancel=dialog.getByRole('button',{name:twice('Cancel'),exact:true});await expect(cancel).toBeFocused();const box=await cancel.boundingBox();expect(box?.y).toBeGreaterThanOrEqual(0);expect((box?.y??0)+(box?.height??0)).toBeLessThanOrEqual(901);await dialog.screenshot({path:info.outputPath(`withdrawal-${kind}-${width}.png`)});await page.keyboard.press('Escape');await expect(dialog).not.toBeVisible();await expect(opener).toBeFocused();}
+ });
++
++
++for(const kind of ['issue','claim'] as const)test(`withdrawal ${kind} method copy change and revert reset consent while equal and unrelated copy preserve it`,async({page})=>{
++ await page.goto(`${url}/?withdrawal=processing`);const section=page.locator('#withdrawal-dialog-examples');await section.getByRole('button',{name:kind==='issue'?'Review report issue':'Review payout reference',exact:true}).click();
++ const dialog=page.getByRole('dialog'),confirm=dialog.getByRole('button',{name:'Complete local withdrawal review',exact:true}),cancel=dialog.getByRole('button',{name:'Cancel',exact:true}),input=dialog.getByRole('textbox');
++ if(kind==='issue')await dialog.getByRole('radio',{name:'Invalid account number Cancel withdrawal',exact:true}).check();await input.fill(kind==='issue'?'Keep this reviewed note':'TX-METHOD-718');
++ await dialog.getByRole('checkbox').check();await confirm.focus();await expect(confirm).toBeEnabled();
++ for(const bank of ['Current method name','Bank transfer']){
++  await page.evaluate(value=>window.dispatchEvent(new CustomEvent('fixture-withdrawal-update',{detail:{copy:{bank:value}}})),bank);
++  await expect(dialog.getByText(`•••• 1234 · ${bank}`,{exact:true})).toBeVisible();await expect(dialog.getByRole('checkbox')).not.toBeChecked();await expect(confirm).toBeDisabled();await expect(cancel).toBeFocused();await expect(input).toHaveValue(kind==='issue'?'Keep this reviewed note':'TX-METHOD-718');await confirm.dispatchEvent('click');await expect(dialog).toBeVisible();await expect(section.getByRole('status')).toBeEmpty();
++  await dialog.getByRole('checkbox').check();await expect(confirm).toBeEnabled();
++ }
++ await input.focus();await page.evaluate(()=>window.dispatchEvent(new CustomEvent('fixture-withdrawal-update',{detail:{copy:{bank:'Bank transfer',resultLabel:'Updated local result label'}}})));
++ await expect(input).toBeFocused();await expect(dialog.getByRole('checkbox')).toBeChecked();await expect(confirm).toBeEnabled();
++ await page.evaluate(()=>window.dispatchEvent(new CustomEvent('fixture-withdrawal-update',{detail:{copy:undefined}})));await expect(input).toBeFocused();await expect(dialog.getByRole('checkbox')).toBeChecked();await expect(confirm).toBeEnabled();
++ await confirm.click();await expect(dialog).not.toBeVisible();await expect(section.getByRole('status')).toContainText('was reviewed locally. No withdrawal command or financial action was submitted.');
++});

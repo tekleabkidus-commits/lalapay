@@ -1,0 +1,188 @@
+--- 020/frontend/apps/agent-portal/index.html
++++ 021/frontend/apps/agent-portal/index.html
+@@ -1,2 +1,2 @@
+ <!doctype html>
+-<html lang="en"><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/><meta name="referrer" content="no-referrer"/><title>LalaPay · Agent portal</title></head><body><div id="root"></div><script type="module" src="/src/main.tsx"></script></body></html>
++<html lang="en"><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/><meta name="referrer" content="no-referrer"/><title>__LALAPAY_DOCUMENT_TITLE__</title></head><body><div id="root"></div><script type="module" src="/src/main.tsx"></script></body></html>
+
+--- 020/frontend/apps/agent-portal/src/app-copy.ts
++++ 021/frontend/apps/agent-portal/src/app-copy.ts
+@@ -2,2 +2,3 @@
+ export const appCopy={
++ documentTitle:"LalaPay · Agent portal",
+   "app": "Agent portal",
+
+--- 020/frontend/apps/agent-portal/src/App.tsx
++++ 021/frontend/apps/agent-portal/src/App.tsx
+@@ -1 +1,2 @@
++import {DocumentTitle} from '@lalapay/design-system';
+ import type {ProblemCopyPack,StateCopyPack} from '@lalapay/api-client';
+@@ -25,3 +26,3 @@
+  return <AppFrame appName={t('app')} environmentLabel={t('environment')} nav={<><a href="#components" aria-current="page">{t('components')}</a><a href="#financial-dialogs">{t('dialogs')}</a><a href="#data-states">{t('states')}</a></>}>
+-  <div className="page-heading"><div><p className="eyebrow">{t('eyebrow')}</p><h1>{t('title')}</h1><p className="lead">{t('lead')}</p></div><Button onClick={()=>setNotice('updated')}>{t('refresh')}</Button></div>
++  <DocumentTitle title={t('documentTitle')}/><div className="page-heading"><div><p className="eyebrow">{t('eyebrow')}</p><h1>{t('title')}</h1><p className="lead">{t('lead')}</p></div><Button onClick={()=>setNotice('updated')}>{t('refresh')}</Button></div>
+   <Notice title={t('localComponentReview')}><p>{t('allRecordsAreContractOnlyFixturesNo')}</p></Notice>
+
+--- 020/frontend/apps/agent-portal/vite.config.ts
++++ 021/frontend/apps/agent-portal/vite.config.ts
+@@ -1,2 +1,4 @@
+-import { defineConfig } from 'vite';
+-export default defineConfig({build:{manifest:true,target:'es2022'},server:{host:'127.0.0.1',strictPort:true}});
++import {defineConfig} from 'vite';
++import {appCopy} from './src/app-copy.ts';
++const title=appCopy.documentTitle.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;');
++export default defineConfig({plugins:[{name:'app-document-title',transformIndexHtml(html){return html.replace('__LALAPAY_DOCUMENT_TITLE__',title);}}],build:{manifest:true,target:'es2022'},server:{host:'127.0.0.1',strictPort:true}});
+
+--- 020/frontend/apps/backoffice/index.html
++++ 021/frontend/apps/backoffice/index.html
+@@ -1,2 +1,2 @@
+ <!doctype html>
+-<html lang="en"><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/><meta name="referrer" content="no-referrer"/><title>LalaPay · Tenant backoffice</title></head><body><div id="root"></div><script type="module" src="/src/main.tsx"></script></body></html>
++<html lang="en"><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/><meta name="referrer" content="no-referrer"/><title>__LALAPAY_DOCUMENT_TITLE__</title></head><body><div id="root"></div><script type="module" src="/src/main.tsx"></script></body></html>
+
+--- 020/frontend/apps/backoffice/src/app-copy.ts
++++ 021/frontend/apps/backoffice/src/app-copy.ts
+@@ -2,2 +2,3 @@
+ export const appCopy={
++ documentTitle:"LalaPay · Tenant backoffice",
+   "tenantBackoffice": "Tenant backoffice",
+
+--- 020/frontend/apps/backoffice/src/App.tsx
++++ 021/frontend/apps/backoffice/src/App.tsx
+@@ -1 +1,2 @@
++import {DocumentTitle} from '@lalapay/design-system';
+ import {FrozenReviewExamples} from './FrozenReviewExamples';
+@@ -11,3 +12,3 @@
+ export function App({copyPack={},confirmationCopyPack,frozenCopyPack,frozenFixture}:{copyPack?:Partial<Record<keyof typeof appCopy,string>>;confirmationCopyPack?:Partial<Record<keyof typeof confirmationCopy,string>>;frozenCopyPack?:Partial<Record<keyof typeof frozenCopy,string>>;frozenFixture?:FrozenReviewFixture}){const t=createTranslator(appCopy,copyPack);const [open,setOpen]=useState(false),[reviewed,setReviewed]=useState(false),[density,setDensity]=useState('comfortable');return <AppFrame appName={t('tenantBackoffice')} environmentLabel={t('u0ContractFixtures')} nav={<><a href="#review" aria-current="page">{t('reviewWorkbench')}</a><a href="#history">{t('historyPattern')}</a></>}>
+- <div className="page-heading"><div><p className="eyebrow">{t('foundationReviewTenantStaff')}</p><h1>{t('consequencesBeforeConfirmation')}</h1><p className="lead">{t('aFocusedReviewPatternForSensitiveStaff')}</p></div><StatusBadge label={t('contractReview')}/></div>
++ <DocumentTitle title={t('documentTitle')}/><div className="page-heading"><div><p className="eyebrow">{t('foundationReviewTenantStaff')}</p><h1>{t('consequencesBeforeConfirmation')}</h1><p className="lead">{t('aFocusedReviewPatternForSensitiveStaff')}</p></div><StatusBadge label={t('contractReview')}/></div>
+  <Notice title={t('localComponentReview')}>{t('noStaffSessionPermissionOrApprovedLoss')}</Notice>
+
+--- 020/frontend/apps/backoffice/vite.config.ts
++++ 021/frontend/apps/backoffice/vite.config.ts
+@@ -1,2 +1,4 @@
+-import { defineConfig } from 'vite';
+-export default defineConfig({build:{manifest:true,target:'es2022'},server:{host:'127.0.0.1',strictPort:true}});
++import {defineConfig} from 'vite';
++import {appCopy} from './src/app-copy.ts';
++const title=appCopy.documentTitle.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;');
++export default defineConfig({plugins:[{name:'app-document-title',transformIndexHtml(html){return html.replace('__LALAPAY_DOCUMENT_TITLE__',title);}}],build:{manifest:true,target:'es2022'},server:{host:'127.0.0.1',strictPort:true}});
+
+--- 020/frontend/apps/iframe-checkout/index.html
++++ 021/frontend/apps/iframe-checkout/index.html
+@@ -1,2 +1,2 @@
+ <!doctype html>
+-<html lang="en"><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/><meta name="referrer" content="no-referrer"/><title>LalaPay · Checkout</title></head><body><div id="root"></div><script type="module" src="/src/main.tsx"></script></body></html>
++<html lang="en"><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/><meta name="referrer" content="no-referrer"/><title>__LALAPAY_DOCUMENT_TITLE__</title></head><body><div id="root"></div><script type="module" src="/src/main.tsx"></script></body></html>
+
+--- 020/frontend/apps/iframe-checkout/src/app-copy.ts
++++ 021/frontend/apps/iframe-checkout/src/app-copy.ts
+@@ -2,2 +2,3 @@
+ export const appCopy={
++ documentTitle:"LalaPay · Checkout",
+   "skipToContent": "Skip to content",
+
+--- 020/frontend/apps/iframe-checkout/src/App.tsx
++++ 021/frontend/apps/iframe-checkout/src/App.tsx
+@@ -1 +1,2 @@
++import {DocumentTitle} from '@lalapay/design-system';
+ import {createTranslator} from '@lalapay/shared-utils';
+@@ -5,2 +6,2 @@
+ import '@lalapay/design-system/styles.css';
+-export function Checkout({copyPack={}}:{copyPack?:Partial<Record<keyof typeof appCopy,string>>}){const t=createTranslator(appCopy,copyPack);const [state,setState]=useState('loading');return <div className="checkout-page"><a className="skip-link" href="#main">{t('skipToContent')}</a><header className="checkout-header"><span className="brand"><span className="brand-symbol" aria-hidden="true">{t('l')}</span>{t('lalapay')}</span><StatusBadge label={t('checkoutPreview')}/></header><main id="main" tabIndex={-1}><p className="eyebrow">{t('checkoutFoundationReview')}</p><h1>{t('yourPaymentClearlyExplained')}</h1><p className="lead">{t('thisIsolatedShellWaitsForAValid')}</p><Notice title={t('contractOnlyReview')}>{t('noCheckoutCredentialPaymentOrParentPage')}</Notice><section className="panel"><ChoiceField label={t('reviewSessionState')} value={state} onChange={setState} options={[{value:'loading',label:t('loadingSession')},{value:'expired',label:t('sessionEnded')},{value:'offline',label:t('connectionUnavailable')},{value:'notfound',label:t('recordUnavailable')}]}/>{state==='loading'?<Skeleton label={t('loadingCheckoutSession')}/>:state==='expired'?<Notice title={t('thisCheckoutSessionHasEnded')}>{t('returnToTheSiteToStartA')}</Notice>:state==='offline'?<Notice title={t('connectionUnavailable')} tone="warning">{t('reconnectToCheckTheLatestStatusNo')}</Notice>:<Notice title={t('thisRecordIsUnavailable')}>{t('returnToTheSiteForHelpWith')}</Notice>}<Button disabled>{t('continue')}</Button></section><p className="hint">{t('paymentDetailsAndAllowedActionsComeFrom')}</p></main><footer className="micro">{t('u0IsolatedCheckoutArtifact')}</footer></div>;}
++export function Checkout({copyPack={}}:{copyPack?:Partial<Record<keyof typeof appCopy,string>>}){const t=createTranslator(appCopy,copyPack);const [state,setState]=useState('loading');return <div className="checkout-page"><DocumentTitle title={t('documentTitle')}/><a className="skip-link" href="#main">{t('skipToContent')}</a><header className="checkout-header"><span className="brand"><span className="brand-symbol" aria-hidden="true">{t('l')}</span>{t('lalapay')}</span><StatusBadge label={t('checkoutPreview')}/></header><main id="main" tabIndex={-1}><p className="eyebrow">{t('checkoutFoundationReview')}</p><h1>{t('yourPaymentClearlyExplained')}</h1><p className="lead">{t('thisIsolatedShellWaitsForAValid')}</p><Notice title={t('contractOnlyReview')}>{t('noCheckoutCredentialPaymentOrParentPage')}</Notice><section className="panel"><ChoiceField label={t('reviewSessionState')} value={state} onChange={setState} options={[{value:'loading',label:t('loadingSession')},{value:'expired',label:t('sessionEnded')},{value:'offline',label:t('connectionUnavailable')},{value:'notfound',label:t('recordUnavailable')}]}/>{state==='loading'?<Skeleton label={t('loadingCheckoutSession')}/>:state==='expired'?<Notice title={t('thisCheckoutSessionHasEnded')}>{t('returnToTheSiteToStartA')}</Notice>:state==='offline'?<Notice title={t('connectionUnavailable')} tone="warning">{t('reconnectToCheckTheLatestStatusNo')}</Notice>:<Notice title={t('thisRecordIsUnavailable')}>{t('returnToTheSiteForHelpWith')}</Notice>}<Button disabled>{t('continue')}</Button></section><p className="hint">{t('paymentDetailsAndAllowedActionsComeFrom')}</p></main><footer className="micro">{t('u0IsolatedCheckoutArtifact')}</footer></div>;}
+
+--- 020/frontend/apps/iframe-checkout/vite.config.ts
++++ 021/frontend/apps/iframe-checkout/vite.config.ts
+@@ -1,2 +1,4 @@
+-import { defineConfig } from 'vite';
+-export default defineConfig({build:{manifest:true,target:'es2022'},server:{host:'127.0.0.1',strictPort:true}});
++import {defineConfig} from 'vite';
++import {appCopy} from './src/app-copy.ts';
++const title=appCopy.documentTitle.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;');
++export default defineConfig({plugins:[{name:'app-document-title',transformIndexHtml(html){return html.replace('__LALAPAY_DOCUMENT_TITLE__',title);}}],build:{manifest:true,target:'es2022'},server:{host:'127.0.0.1',strictPort:true}});
+
+--- 020/frontend/apps/saas-admin/index.html
++++ 021/frontend/apps/saas-admin/index.html
+@@ -1,2 +1,2 @@
+ <!doctype html>
+-<html lang="en"><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/><meta name="referrer" content="no-referrer"/><title>LalaPay · SaaS administration</title></head><body><div id="root"></div><script type="module" src="/src/main.tsx"></script></body></html>
++<html lang="en"><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/><meta name="referrer" content="no-referrer"/><title>__LALAPAY_DOCUMENT_TITLE__</title></head><body><div id="root"></div><script type="module" src="/src/main.tsx"></script></body></html>
+
+--- 020/frontend/apps/saas-admin/src/app-copy.ts
++++ 021/frontend/apps/saas-admin/src/app-copy.ts
+@@ -2,2 +2,3 @@
+ export const appCopy={
++ documentTitle:"LalaPay · SaaS administration",
+   "saasAdministration": "SaaS administration",
+
+--- 020/frontend/apps/saas-admin/src/App.tsx
++++ 021/frontend/apps/saas-admin/src/App.tsx
+@@ -1 +1,2 @@
++import {DocumentTitle} from '@lalapay/design-system';
+ import {createTranslator} from '@lalapay/shared-utils';
+@@ -6,3 +7,3 @@
+ export function App({copyPack={}}:{copyPack?:Partial<Record<keyof typeof appCopy,string>>}){const t=createTranslator(appCopy,copyPack);const [refreshed,setRefreshed]=useState(false);return <AppFrame appName={t('saasAdministration')} environmentLabel={t('u0ContractFixtures')} nav={<><a href="#availability" aria-current="page">{t('metricAvailability')}</a><a href="#boundaries">{t('platformBoundaries')}</a></>}>
+- <div className="page-heading"><div><p className="eyebrow">{t('foundationReviewPlatformOperations')}</p><h1>{t('availabilityIsPartOfTheNumber')}</h1><p className="lead">{t('keepOperationalAndCommercialProjectionsSeparateWith')}</p></div><Button onClick={()=>setRefreshed(true)}>{t('refreshFixture')}</Button></div>
++ <DocumentTitle title={t('documentTitle')}/><div className="page-heading"><div><p className="eyebrow">{t('foundationReviewPlatformOperations')}</p><h1>{t('availabilityIsPartOfTheNumber')}</h1><p className="lead">{t('keepOperationalAndCommercialProjectionsSeparateWith')}</p></div><Button onClick={()=>setRefreshed(true)}>{t('refreshFixture')}</Button></div>
+  <Notice title={t('localComponentReview')}>{t('noSaasIdentityCrossTenantDataSource')}</Notice><p className="hint" role="status">{refreshed?t('fixtureReviewedNoDataSourceWasQueried'):''}</p>
+
+--- 020/frontend/apps/saas-admin/vite.config.ts
++++ 021/frontend/apps/saas-admin/vite.config.ts
+@@ -1,2 +1,4 @@
+-import { defineConfig } from 'vite';
+-export default defineConfig({build:{manifest:true,target:'es2022'},server:{host:'127.0.0.1',strictPort:true}});
++import {defineConfig} from 'vite';
++import {appCopy} from './src/app-copy.ts';
++const title=appCopy.documentTitle.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;');
++export default defineConfig({plugins:[{name:'app-document-title',transformIndexHtml(html){return html.replace('__LALAPAY_DOCUMENT_TITLE__',title);}}],build:{manifest:true,target:'es2022'},server:{host:'127.0.0.1',strictPort:true}});
+
+--- 020/frontend/packages/design-system/src/DocumentTitle.tsx
++++ 021/frontend/packages/design-system/src/DocumentTitle.tsx
+@@ -0,0 +1,6 @@
++import {useEffect} from 'react';
++/** App-supplied metadata text. No markup, focus change or app remount. */
++export function DocumentTitle({title}:{title:string}){
++ useEffect(()=>{document.title=title;},[title]);
++ return null;
++}
+
+--- 020/frontend/packages/design-system/src/index.ts
++++ 021/frontend/packages/design-system/src/index.ts
+@@ -5 +5,2 @@
+ export * from './TypedConfirmationDialog';
++export * from './DocumentTitle';
+
+--- 020/frontend/tests/browser/document-title.spec.ts
++++ 021/frontend/tests/browser/document-title.spec.ts
+@@ -0,0 +1,19 @@
++import {test as base,expect} from '@playwright/test';
++const harness='http://127.0.0.1:4320',artifactPort=4310;
++const apps=[['agent-portal','LalaPay · Agent portal'],['backoffice','LalaPay · Tenant backoffice'],['saas-admin','LalaPay · SaaS administration'],['iframe-checkout','LalaPay · Checkout']] as const;
++const test=base.extend<{clientErrors:void}>({clientErrors:[async({page},use)=>{const errors:string[]=[];page.on('pageerror',error=>errors.push(error.message));page.on('console',message=>{if(message.type()==='error')errors.push(message.text());});await page.route('**/favicon.ico',route=>route.fulfill({status:204}));await use();expect(errors).toEqual([]);},{auto:true}]});
++for(const [index,[app,title]] of apps.entries())test(`${app} uses keyed built and runtime titles while preserving current app state`,async({page})=>{
++ const built=`http://127.0.0.1:${artifactPort+index}`;const response=await page.request.get(built);expect(response.ok()).toBe(true);const initial=await response.text();expect(initial).toContain(`<title>${title}</title>`);expect(initial).not.toContain('__LALAPAY_DOCUMENT_TITLE__');await page.goto(built);await expect(page).toHaveTitle(title);
++ await page.goto(`${harness}/?appcopy=${app}`);await expect(page).toHaveTitle(title);
++ if(app==='agent-portal')await page.getByRole('button',{name:'Review exact amount',exact:true}).click();
++ else if(app==='backoffice')await page.getByRole('button',{name:'Review severe confirmation',exact:true}).click();
++ else if(app==='saas-admin')await page.getByRole('button',{name:'Refresh fixture',exact:true}).click();
++ else{await page.getByRole('combobox',{name:'Review session state',exact:true}).selectOption('expired');await page.getByRole('combobox',{name:'Review session state',exact:true}).focus();}
++ const financial=app==='agent-portal'||app==='backoffice';if(financial){await page.getByRole('dialog').getByRole('checkbox').check();await page.getByRole('dialog').getByRole('button').last().focus();}
++ for(const value of ['Current title & <b>plain text</b>','A different document title',undefined]){
++  await page.evaluate(title=>window.dispatchEvent(new CustomEvent('fixture-title-update',{detail:{title}})),value);await expect(page).toHaveTitle(value??title);await expect(page.locator('head title b')).toHaveCount(0);
++  if(financial){await expect(page.getByRole('dialog')).toBeVisible();await expect(page.getByRole('dialog').getByRole('checkbox')).toBeChecked();await expect(page.getByRole('dialog').getByRole('button').last()).toBeEnabled();await expect(page.getByRole('dialog').getByRole('button').last()).toBeFocused();}
++  else if(app==='saas-admin'){await expect(page.getByRole('status')).toHaveText('Fixture reviewed. No data source was queried.');await expect(page.getByRole('button',{name:'Refresh fixture',exact:true})).toBeFocused();}
++  else{await expect(page.getByRole('combobox',{name:'Review session state',exact:true})).toHaveValue('expired');await expect(page.getByRole('combobox',{name:'Review session state',exact:true})).toBeFocused();}
++ }
++});
+
+--- 020/frontend/tests/harness/dialog/AppCopyHarness.tsx
++++ 021/frontend/tests/harness/dialog/AppCopyHarness.tsx
+@@ -18,4 +18,6 @@
+  const params=new URLSearchParams(location.search),[expanded,setExpanded]=useState(params.has('expanded'));
++ const [title,setTitle]=useState<string|undefined>();const pack=(copy:Record<string,string>)=>({...expanded?expand(copy):{},...title===undefined?{}:{documentTitle:title}});
++ useEffect(()=>{const update=(event:Event)=>setTitle((event as CustomEvent<{title?:string}>).detail.title);window.addEventListener('fixture-title-update',update);return()=>window.removeEventListener('fixture-title-update',update);},[]);
+  useEffect(()=>{const toggle=()=>setExpanded(value=>!value);window.addEventListener('fixture-copy-toggle',toggle);return()=>window.removeEventListener('fixture-copy-toggle',toggle);},[]);
+- return <DesignSystemCopyProvider pack={expanded?expand(componentCopy):{}}>{params.get('appcopy')==='agent-portal'?<Agent copyPack={expanded?expand(agentCopy):{}} interactionCopyPack={expanded?expand(interactionCopy):{}} problemCopy={expanded?expandedProblems:{}} stateCopy={expanded?expandedStates:{}}/>:params.get('appcopy')==='backoffice'?<Backoffice copyPack={expanded?expand(backofficeCopy):{}}/>:params.get('appcopy')==='saas-admin'?<Administration copyPack={expanded?expand(adminCopy):{}}/>:<Checkout copyPack={expanded?expand(checkoutCopy):{}}/>}</DesignSystemCopyProvider>;
++ return <DesignSystemCopyProvider pack={expanded?expand(componentCopy):{}}>{params.get('appcopy')==='agent-portal'?<Agent copyPack={pack(agentCopy)} interactionCopyPack={expanded?expand(interactionCopy):{}} problemCopy={expanded?expandedProblems:{}} stateCopy={expanded?expandedStates:{}}/>:params.get('appcopy')==='backoffice'?<Backoffice copyPack={pack(backofficeCopy)}/>:params.get('appcopy')==='saas-admin'?<Administration copyPack={pack(adminCopy)}/>:<Checkout copyPack={pack(checkoutCopy)}/>}</DesignSystemCopyProvider>;
+ }

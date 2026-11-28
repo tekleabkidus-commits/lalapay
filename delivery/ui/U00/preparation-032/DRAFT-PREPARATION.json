@@ -1,0 +1,63 @@
+{
+  "files": [
+    {
+      "path": "packages/design-system/src/primitives.tsx",
+      "sourceSha256": "51ced73ca17afa21e9d48e000e58c1c7bc845e610d306a7211659741c2662594",
+      "draftSha256": "b0202fb79bc8621bb10cf3bc21a7015882e01a338ce74c9f0af9beea620f9c49",
+      "literalReplacements": [
+        {
+          "old": "/** The caller supplies only the server-masked projection; no hidden secret in DOM. */\nexport function MaskedValue({masked,label,onReveal,disabled=true}:{masked:string;label:string;onReveal?:()=>void;disabled?:boolean}) {\n  return <div className=\"inline\"><span>{masked}</span><Button disabled={disabled} onClick={onReveal} aria-label={label}>{label}</Button></div>;\n}",
+          "new": "/** Controlled display only: caller owns authorization/audited retrieval and clears revoked data.\n * Without an explicitly supplied allowed value, no hidden secret is rendered. */\ntype MaskedValueProps={masked:string;label:string;onReveal?:()=>void;disabled?:boolean}&({revealedValue?:undefined;hideLabel?:never;onHide?:never}|{revealedValue:string;hideLabel:string;onHide:()=>void});\nexport function MaskedValue({masked,label,onReveal,disabled=true,revealedValue,hideLabel,onHide}:MaskedValueProps) {\n  const shown=!disabled&&typeof revealedValue==='string';\n  return <div className=\"inline masked-value\"><span className={shown?'masked-value__print':''} aria-hidden={shown?true:undefined}>{masked}</span>{shown&&<span className=\"masked-value__revealed\">{revealedValue}</span>}<Button disabled={disabled} onClick={shown?onHide:onReveal} aria-label={shown?hideLabel:label}>{shown?hideLabel:label}</Button></div>;\n}"
+        }
+      ],
+      "append": ""
+    },
+    {
+      "path": "packages/design-system/src/styles.css",
+      "sourceSha256": "25bb29d3499c32ea16bdefecaadaccc4e39e09d5a197a8157b42e7401a9d6497",
+      "draftSha256": "0a4f2251edeed2617c78d75aecca032011afa1e03dbfe0b4cdf408069d5c4ecd",
+      "literalReplacements": [],
+      "append": "\n.masked-value__print {display:none;}\n@media print {.masked-value__print {display:inline!important;} .masked-value__revealed {display:none!important;}}\n"
+    },
+    {
+      "path": "apps/agent-portal/src/App.tsx",
+      "sourceSha256": "711c85359bb07219353fabb07948278275a4a92961b6ae249cccd8285425a950",
+      "draftSha256": "049ad8ad1af9438c65da3a7ffe21c647f972c05bbc11276c53189a3166a70dd6",
+      "literalReplacements": [
+        {
+          "old": "import {DocumentTitle}",
+          "new": "import {RevealExample} from './RevealExample';\nimport {revealCopy} from './reveal-copy';\nimport type {RevealFixture,RequestLocalReveal} from './reveal-fixtures';\nimport {DocumentTitle}"
+        },
+        {
+          "old": "withdrawalFixture}:",
+          "new": "withdrawalFixture,revealFixture,revealCopyPack,requestLocalReveal}:"
+        },
+        {
+          "old": "withdrawalFixture?:WithdrawalReviewFixture})",
+          "new": "withdrawalFixture?:WithdrawalReviewFixture;revealFixture?:RevealFixture;revealCopyPack?:Partial<Record<keyof typeof revealCopy,string>>;requestLocalReveal?:RequestLocalReveal})"
+        },
+        {
+          "old": "<InteractionGallery",
+          "new": "<RevealExample fixture={revealFixture} copyPack={revealCopyPack} requestLocalReveal={requestLocalReveal}/><InteractionGallery"
+        }
+      ],
+      "append": ""
+    },
+    {
+      "path": "tests/harness/dialog/main.tsx",
+      "sourceSha256": "2641890c86bb32b13bb9169697256661201b6432796fdcad21a61b41ce1da559",
+      "draftSha256": "82d4ee89cfe7d974705aabbba2ea6aceb4387a60a106b62ba6fd9ad47e7c79f9",
+      "literalReplacements": [
+        {
+          "old": "import {StatementHarness}",
+          "new": "import {RevealHarness} from './RevealHarness';\nimport {StatementHarness}"
+        },
+        {
+          "old": ".render(new URLSearchParams(location.search).has('statement')?",
+          "new": ".render(new URLSearchParams(location.search).has('reveal')?<React.StrictMode><RevealHarness/></React.StrictMode>:new URLSearchParams(location.search).has('statement')?"
+        }
+      ],
+      "append": ""
+    }
+  ]
+}

@@ -1,0 +1,119 @@
+--- REQ012/tooling/migrations/README.md
++++ REQ013/tooling/migrations/README.md
+@@ -49,8 +49,10 @@
+ 
+ The protected list contains database/11 section4.3's exact table names, snapshot wildcard, and additional immutable history/evidence tables identified in database/02 (settings history, account versions, debt notes, evaluation receipts and statement/capture artifacts). Runtime controlled status updates to a workflow do not authorize migration-time rewrites of its preserved history.
+ 
+-Current unsupported syntax includes functions/triggers/dollar SQL, procedural blocks, SELECT/DML, type changes, DROP INDEX and CHECK-list widening/replacement. **database/11 section5 explicitly permits a correctly controlled atomic CHECK widening in EXPAND**; this linter rejects it as unsupported rather than pretending all constraint drops require CONTRACT. Direct ADD NOT NULL with a constant default also remains outside this conservative subset. Use nullable EXPAND plus verified later enforcement. No new schema rule or baseline amendment is implied by a conservative rejection.
++Current unsupported syntax includes functions/triggers/dollar SQL, procedural blocks, SELECT/DML, type changes, DROP INDEX and existing CHECK changes other than the exact staged `CHECK (column IS NOT NULL)` form. List, equality, OR, and numeric predicates all require reviewed old/new semantics; none is assumed safe just because it avoids `IN`. This deliberately narrows the initially accepted non-status CHECK example too. **database/11 section5 explicitly permits a correctly controlled atomic CHECK widening in EXPAND**; this linter rejects it as unsupported rather than pretending all constraint drops require CONTRACT. Direct ADD NOT NULL with a constant default also remains outside this conservative subset. Use nullable EXPAND plus verified later enforcement. No new schema rule or baseline amendment is implied by a conservative rejection.
++
++Existing-table ADD COLUMN now matches a complete closed scalar-type grammar (integer/text/UUID/JSONB/date/timestamp/NUMERIC/character types), optional explicit NULL, and only a simple constant default on non-protected tables. Protected history accepts only a plain nullable scalar without defaults or inline constraints. Serial/identity/generated columns, primary/unique keys, inline CHECK/FK and unsupported type/expression suffixes cannot hide implicit NOT NULL, backfill or index work behind an accepted prefix. Real constraints/defaults require their separate reviewed path. Missing and non-directory roots produce a structured FAIL/MIG000 JSON report when a writable --json path is provided.
+ 
+ Parser tests cover comments, literals, quoted identifiers and combined ALTER bypasses. Integration adds exact filename-phase extraction (a phase token inside the logical name cannot authorize another phase), object/duplicate-key metadata rejection, nested/unclassified member rejection, required CREATE evidence for a claimed new table, empty-phase checks and conservative rejection of expression/function calls outside structural/type forms. Function-based defaults/indexes and schema/programmatic expressions require reviewed support; the accepted subset is not a complete PostgreSQL parser or purity proof.
+ 
+-Actual native integration evidence:27 tests cover all9 rule classes and additional CLI/parser controls; the positive fixture CLI and PHP syntax check pass. Initial inherited22-test proposal, its CRLF failure/repair and original artifact hashes are retained unchanged. Root integration changes are recorded in the execution handoff and provenance file. No migration was executed, and fixture metadata labels (size/backfill/rollout) are declared test inputs rather than actual telemetry. Owner review, schema drift, real grants/constraints, invalid-index recovery, lock measurements, failed-migration recording, forward rollback and rolling-window tests remain required. No shared CI hosted run or E0.04 acceptance is claimed.
++Actual native integration evidence: initial27 tests pass; independent review then found implicit column semantics, alternate CHECK syntax and missing-root reporting gaps. Their repairs pass30 tests with the new negative/positive controls and the positive CLI. The unchanged PHP wrapper's syntax check remains applicable. Initial inherited22-test proposal, its CRLF failure/repair and original artifact hashes are retained unchanged. Root integration changes are recorded in the execution handoff and provenance file. No migration was executed, and fixture metadata labels (size/backfill/rollout) are declared test inputs rather than actual telemetry. Owner review, schema drift, real grants/constraints, invalid-index recovery, lock measurements, failed-migration recording, forward rollback and rolling-window tests remain required. No shared CI hosted run or E0.04 acceptance is claimed.
+--- REQ012/tooling/migrations/migration_lint.py
++++ REQ013/tooling/migrations/migration_lint.py
+@@ -19,6 +19,11 @@
+ PHASES = {'EXPAND', 'TOLERATE', 'ENABLE', 'CONTRACT'}
+ IDENT = r'[a-z_][a-z0-9_]*'
+ QNAME = IDENT + r'(?:\.' + IDENT + r')?'
++SCALAR_TYPE = (r'(?:bigint|integer|int|smallint|boolean|text|uuid|jsonb|date|timestamptz'
++               r'|timestamp(?: with(?:out)? time zone)?'
++               r'|(?:numeric|decimal)(?: \( [1-9][0-9]* , [0-9]+ \))?'
++               r'|(?:varchar|char|character varying)(?: \( [1-9][0-9]* \))?)')
++CONSTANT = r'(?:<literal>|null|true|false|(?:- )?[0-9]+(?:\.[0-9]+)?)'
+ 
+ 
+ def php_wrapper(stem: str, transactional: bool = True) -> str:
+@@ -234,6 +239,15 @@
+                 if ' not null' in ' '+column[2]: reject('MIG006','Supported path: add nullable, bounded backfill, later verified CONTRACT SET NOT NULL')
+                 if protected(table) and ' default ' in ' '+column[2]: reject('MIG003','Protected-history additions must be nullable without history-rewriting defaults')
+                 if ' references ' in ' '+column[2]: reject('MIG008','Existing-table foreign keys require separate named NOT VALID/VALIDATE statements')
++                definition = column[2]
++                grammar = SCALAR_TYPE + r'(?: null)?' + ('' if protected(table) else r'(?: default '+CONSTANT+r')?')
++                if not re.fullmatch(grammar,definition):
++                    reject('MIG000','ADD COLUMN must match the complete closed scalar/nullable/constant-default grammar; implicit constraints, serial/identity/generated and other forms unsupported')
++                    if protected(table):reject('MIG003','Protected history accepts only a plain nullable scalar column without inline constraints/defaults')
++                    if re.search(r'\b(serial|bigserial|smallserial|identity|generated|primary key|not null)\b',definition):
++                        reject('MIG006','Implicit or explicit NOT NULL/generation requires separately reviewed staged support')
++                    if table_size in ('large','unknown') and re.search(r'\b(primary key|unique)\b',definition):
++                        reject('MIG004','Implicit inline index build cannot bypass concurrent-index control')
+                 continue
+             constraint = re.match(r'add constraint ('+IDENT+r') (.+)',operation)
+             if constraint:
+@@ -241,8 +255,8 @@
+                 if phase != 'EXPAND': reject('MIG005','Constraint additions/narrowing outside supported EXPAND require reviewed comparison support')
+                 if protected(table): reject('MIG003','Existing protected-table constraint replacement/change is outside additive-column/index support')
+                 if not (body.startswith('foreign key ') or body.startswith('check ')): reject('MIG000','Only named FOREIGN KEY/CHECK additions supported')
+-                if body.startswith('check ') and re.search(r'\bin \(',body):
+-                    reject('MIG005','Existing-table CHECK lists need old/new semantic comparison; widening or narrowing is not supported by this initial linter')
++                if body.startswith('check ') and not re.fullmatch(r'check \( '+IDENT+r' is not null \)(?: not valid)?',body):
++                    reject('MIG005','Existing CHECK additions require reviewed old/new semantics; this subset supports only the exact staged column IS NOT NULL form, never list/equality/OR substitutes')
+                 if table_size in ('large','unknown') and not body.endswith('not valid'): reject('MIG008','Large-table constraint additions require NOT VALID and later separate VALIDATE')
+                 if not marker(metadata.get('constraint_guards',{}).get(f'{table}.{name}')): reject('MIG000','Constraint creation requires explicit runner preflight/retry guard reference')
+                 continue
+@@ -277,7 +291,12 @@
+     parser=argparse.ArgumentParser(description=__doc__)
+     parser.add_argument('migration_directory',type=Path)
+     parser.add_argument('--json',type=Path)
+-    args=parser.parse_args(argv);root=args.migration_directory.resolve(strict=True);results=[]
++    args=parser.parse_args(argv);results=[]
++    try:
++        root=args.migration_directory.resolve(strict=True)
++        if not root.is_dir():raise ValueError('Migration root must be a directory')
++    except (OSError,ValueError,RuntimeError) as exc:
++        return emit_report([{'migration':None,'errors':[{'rule':'MIG000','detail':'Unavailable migration root: '+str(exc)}]}],args.json)
+     phps=sorted(root.glob('*.php'))
+     if not phps: results.append({'migration':None,'errors':[{'rule':'MIG000','detail':'No classified PHP migrations found'}]})
+     for php in phps:
+@@ -301,9 +320,13 @@
+     for path in sorted(root.rglob('*')):
+         if path.is_file() and path.name != '.gitkeep' and path.relative_to(root).as_posix() not in allowed:
+             results.append({'migration':path.relative_to(root).as_posix(),'errors':[{'rule':'MIG000','detail':'Unclassified or nested migration member'}]})
++    return emit_report(results,args.json)
++
++
++def emit_report(results,output):
+     report={'scope':'Static supported-subset SQL/metadata and PHP-wrapper checks only; runtime rollout/evidence claims are not proven','result':'FAIL' if any(r['errors'] for r in results) else 'PASS','migrations':results}
+-    if args.json:
+-        args.json.parent.mkdir(parents=True,exist_ok=True);args.json.write_text(json.dumps(report,indent=2)+'\n',encoding='utf-8')
++    if output:
++        output.parent.mkdir(parents=True,exist_ok=True);output.write_text(json.dumps(report,indent=2)+'\n',encoding='utf-8')
+     print(json.dumps(report,indent=2));return int(report['result']=='FAIL')
+ 
+ 
+--- REQ012/tooling/migrations/test_migration_lint.py
++++ REQ013/tooling/migrations/test_migration_lint.py
+@@ -208,5 +208,30 @@
+             with contextlib.redirect_stdout(io.StringIO()) as output:code=ml.main([str(root)])
+             self.assertEqual(0,code)
+ 
++    def test_implicit_column_constraints_and_generation_rejected(self):
++        for table,size in [('audit_events','small'),('agents','large')]:
++            for definition in ['BIGINT GENERATED ALWAYS AS IDENTITY','BIGSERIAL','SMALLSERIAL','BIGINT PRIMARY KEY','TEXT UNIQUE','TEXT CHECK (note IS NULL)','TEXT CONSTRAINT ck_inline CHECK (note IS NULL)','TEXT GENERATED ALWAYS AS (note) STORED']:
++                sql=f'ALTER TABLE {table} ADD COLUMN IF NOT EXISTS note {definition};';m=meta(sql);m['tables'][table]['size']=size
++                with self.subTest(table=table,definition=definition):
++                    self.bad(sql,'MIG000',m)
++                    if table=='audit_events':self.bad(sql,'MIG003',m)
++        self.good("ALTER TABLE agents ADD COLUMN IF NOT EXISTS safe_note TEXT DEFAULT 'PRIMARY KEY IDENTITY BIGSERIAL';")
++        for data_type in ['TEXT','BIGINT','NUMERIC(18,2)','TIMESTAMPTZ','UUID','JSONB','VARCHAR(50)']:
++            with self.subTest(data_type=data_type):self.good(f'ALTER TABLE agents ADD COLUMN IF NOT EXISTS safe_value {data_type} NULL;')
++
++    def test_existing_check_semantics_not_inferred_from_spelling(self):
++        for expression in ["status IN ('ACTIVE')","status = 'ACTIVE'","status = 'ACTIVE' OR status = 'PAUSED'","NOT (status <> 'ACTIVE')","counter >= 0"]:
++            sql=f'ALTER TABLE agents ADD CONSTRAINT ck_next CHECK ({expression}) NOT VALID;';m=meta(sql);m['constraint_guards']={'agents.ck_next':'fixture:preflight'}
++            with self.subTest(expression=expression):self.bad(sql,'MIG005',m)
++        sql='ALTER TABLE agents ADD CONSTRAINT ck_note CHECK (note IS NOT NULL) NOT VALID;';m=meta(sql);m['tables']['agents']['size']='large';m['constraint_guards']={'agents.ck_note':'fixture:preflight'};self.good(sql,m)
++
++    def test_missing_or_file_root_produces_failed_json(self):
++        with tempfile.TemporaryDirectory(prefix='e004-root-') as d:
++            base=Path(d);file=base/'not-a-directory';file.write_text('fixture',encoding='utf-8')
++            for root in [base/'missing',file]:
++                report=base/(root.name+'-report.json')
++                with contextlib.redirect_stdout(io.StringIO()) as output:code=ml.main([str(root),'--json',str(report)])
++                self.assertEqual(1,code);saved=json.loads(report.read_text(encoding='utf-8'));self.assertEqual('FAIL',saved['result']);self.assertEqual('MIG000',saved['migrations'][0]['errors'][0]['rule']);self.assertEqual(saved,json.loads(output.getvalue()))
++
+ 
+ if __name__=='__main__':unittest.main()

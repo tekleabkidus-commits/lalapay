@@ -1,0 +1,134 @@
+[
+  {
+    "plane": "local",
+    "during_construction_results": {
+      "create": "returned",
+      "teardown_return": null,
+      "teardown": "returned"
+    },
+    "first_dispatch": {
+      "run_is_none_at_dispatch_entry": true,
+      "construction_busy": true,
+      "operation_name": "<lambda>"
+    },
+    "snapshot_after_returned_teardown": {
+      "scope": "INERT_COMPOSITION_OWNER_NO_RUNTIME_OR_FULL_CLEANUP",
+      "construction": "INERT_GRAPH_CREATED",
+      "metadata_sha256": "9902f3807ad8e5c7123e8637fe602fb2c4459440448b9e7164f88e2698f3c4a4",
+      "phase": "PRECHECK",
+      "failed": false,
+      "channels": [
+        [
+          "db.migrate",
+          false,
+          1,
+          false
+        ],
+        [
+          "db.provision",
+          false,
+          1,
+          false
+        ],
+        [
+          "db.readonly",
+          false,
+          1,
+          false
+        ],
+        [
+          "db.runtime",
+          false,
+          1,
+          false
+        ]
+      ],
+      "native_states": [
+        [
+          "db.initdb",
+          "UNUSED"
+        ],
+        [
+          "tls.issuer",
+          "UNUSED"
+        ],
+        [
+          "tls.server",
+          "UNUSED"
+        ]
+      ],
+      "native_cleanup": "INERT_NATIVE_METADATA_ONLY",
+      "whole_run_cleanup": "UNAVAILABLE_NOT_VERIFIED"
+    },
+    "audit_records_before_control": 0,
+    "nonracing_same_call_denied_and_revoked": true,
+    "all_workers_completed": true,
+    "scope": "Inert constructor-clock barrier and passive dispatch-entry observation only"
+  },
+  {
+    "plane": "ci",
+    "during_construction_results": {
+      "create": "returned",
+      "teardown_return": null,
+      "teardown": "returned"
+    },
+    "first_dispatch": {
+      "run_is_none_at_dispatch_entry": true,
+      "construction_busy": true,
+      "operation_name": "<lambda>"
+    },
+    "snapshot_after_returned_teardown": {
+      "scope": "INERT_COMPOSITION_OWNER_NO_RUNTIME_OR_FULL_CLEANUP",
+      "construction": "INERT_GRAPH_CREATED",
+      "metadata_sha256": "da30bacccc454d67389f50b80d35dbadfdda3c963e48134d206a27574cc2a7dd",
+      "phase": "PRECHECK",
+      "failed": false,
+      "channels": [
+        [
+          "db.migrate",
+          false,
+          1,
+          false
+        ],
+        [
+          "db.provision",
+          false,
+          1,
+          false
+        ],
+        [
+          "db.readonly",
+          false,
+          1,
+          false
+        ],
+        [
+          "db.runtime",
+          false,
+          1,
+          false
+        ]
+      ],
+      "native_states": [
+        [
+          "db.initdb",
+          "UNUSED"
+        ],
+        [
+          "tls.issuer",
+          "UNUSED"
+        ],
+        [
+          "tls.server",
+          "UNUSED"
+        ]
+      ],
+      "native_cleanup": "INERT_NATIVE_METADATA_ONLY",
+      "whole_run_cleanup": "UNAVAILABLE_NOT_VERIFIED"
+    },
+    "audit_records_before_control": 0,
+    "nonracing_same_call_denied_and_revoked": true,
+    "all_workers_completed": true,
+    "scope": "Inert constructor-clock barrier and passive dispatch-entry observation only"
+  }
+]

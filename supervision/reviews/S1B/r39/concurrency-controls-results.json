@@ -1,0 +1,307 @@
+{
+  "queued_writer_failures": [
+    {
+      "stream": "membership",
+      "failure": "RuntimeError",
+      "queued_denials": 8,
+      "primary_outcome": "TransactionFailure",
+      "close_after_barrier": true,
+      "sequence": 1,
+      "writes": 1,
+      "all9_workers_finished": true
+    },
+    {
+      "stream": "membership",
+      "failure": "KeyboardInterrupt",
+      "queued_denials": 8,
+      "primary_outcome": "KeyboardInterrupt",
+      "close_after_barrier": true,
+      "sequence": 1,
+      "writes": 1,
+      "all9_workers_finished": true
+    },
+    {
+      "stream": "membership",
+      "failure": "SystemExit",
+      "queued_denials": 8,
+      "primary_outcome": "SystemExit",
+      "close_after_barrier": true,
+      "sequence": 1,
+      "writes": 1,
+      "all9_workers_finished": true
+    },
+    {
+      "stream": "journal",
+      "failure": "RuntimeError",
+      "queued_denials": 8,
+      "primary_outcome": "TransactionFailure",
+      "close_after_barrier": true,
+      "sequence": 1,
+      "writes": 2,
+      "all9_workers_finished": true
+    },
+    {
+      "stream": "journal",
+      "failure": "KeyboardInterrupt",
+      "queued_denials": 8,
+      "primary_outcome": "KeyboardInterrupt",
+      "close_after_barrier": true,
+      "sequence": 1,
+      "writes": 2,
+      "all9_workers_finished": true
+    },
+    {
+      "stream": "journal",
+      "failure": "SystemExit",
+      "queued_denials": 8,
+      "primary_outcome": "SystemExit",
+      "close_after_barrier": true,
+      "sequence": 1,
+      "writes": 2,
+      "all9_workers_finished": true
+    },
+    {
+      "stream": "expected_tip",
+      "failure": "RuntimeError",
+      "queued_denials": 8,
+      "primary_outcome": "TransactionFailure",
+      "close_after_barrier": true,
+      "sequence": 1,
+      "writes": 3,
+      "all9_workers_finished": true
+    },
+    {
+      "stream": "expected_tip",
+      "failure": "KeyboardInterrupt",
+      "queued_denials": 8,
+      "primary_outcome": "KeyboardInterrupt",
+      "close_after_barrier": true,
+      "sequence": 1,
+      "writes": 3,
+      "all9_workers_finished": true
+    },
+    {
+      "stream": "expected_tip",
+      "failure": "SystemExit",
+      "queued_denials": 8,
+      "primary_outcome": "SystemExit",
+      "close_after_barrier": true,
+      "sequence": 1,
+      "writes": 3,
+      "all9_workers_finished": true
+    },
+    {
+      "stream": "receipt_ack",
+      "failure": "RuntimeError",
+      "queued_denials": 8,
+      "primary_outcome": "TransactionFailure",
+      "close_after_barrier": true,
+      "sequence": 1,
+      "writes": 4,
+      "all9_workers_finished": true
+    },
+    {
+      "stream": "receipt_ack",
+      "failure": "KeyboardInterrupt",
+      "queued_denials": 8,
+      "primary_outcome": "KeyboardInterrupt",
+      "close_after_barrier": true,
+      "sequence": 1,
+      "writes": 4,
+      "all9_workers_finished": true
+    },
+    {
+      "stream": "receipt_ack",
+      "failure": "SystemExit",
+      "queued_denials": 8,
+      "primary_outcome": "SystemExit",
+      "close_after_barrier": true,
+      "sequence": 1,
+      "writes": 4,
+      "all9_workers_finished": true
+    }
+  ],
+  "swallowed_post_record_reentries": [
+    {
+      "stream": "membership",
+      "action": "register",
+      "reported_ack_retained_after_swallowed_reentry": [
+        "membership"
+      ],
+      "deferred_close_once": true
+    },
+    {
+      "stream": "membership",
+      "action": "confirm",
+      "reported_ack_retained_after_swallowed_reentry": [
+        "membership"
+      ],
+      "deferred_close_once": true
+    },
+    {
+      "stream": "membership",
+      "action": "close",
+      "reported_ack_retained_after_swallowed_reentry": [
+        "membership"
+      ],
+      "deferred_close_once": true
+    },
+    {
+      "stream": "journal",
+      "action": "register",
+      "reported_ack_retained_after_swallowed_reentry": [
+        "membership",
+        "journal"
+      ],
+      "deferred_close_once": true
+    },
+    {
+      "stream": "journal",
+      "action": "confirm",
+      "reported_ack_retained_after_swallowed_reentry": [
+        "membership",
+        "journal"
+      ],
+      "deferred_close_once": true
+    },
+    {
+      "stream": "journal",
+      "action": "close",
+      "reported_ack_retained_after_swallowed_reentry": [
+        "membership",
+        "journal"
+      ],
+      "deferred_close_once": true
+    },
+    {
+      "stream": "expected_tip",
+      "action": "register",
+      "reported_ack_retained_after_swallowed_reentry": [
+        "membership",
+        "journal",
+        "expected_tip"
+      ],
+      "deferred_close_once": true
+    },
+    {
+      "stream": "expected_tip",
+      "action": "confirm",
+      "reported_ack_retained_after_swallowed_reentry": [
+        "membership",
+        "journal",
+        "expected_tip"
+      ],
+      "deferred_close_once": true
+    },
+    {
+      "stream": "expected_tip",
+      "action": "close",
+      "reported_ack_retained_after_swallowed_reentry": [
+        "membership",
+        "journal",
+        "expected_tip"
+      ],
+      "deferred_close_once": true
+    },
+    {
+      "stream": "receipt_ack",
+      "action": "register",
+      "reported_ack_retained_after_swallowed_reentry": [
+        "membership",
+        "journal",
+        "expected_tip",
+        "receipt_ack"
+      ],
+      "deferred_close_once": true
+    },
+    {
+      "stream": "receipt_ack",
+      "action": "confirm",
+      "reported_ack_retained_after_swallowed_reentry": [
+        "membership",
+        "journal",
+        "expected_tip",
+        "receipt_ack"
+      ],
+      "deferred_close_once": true
+    },
+    {
+      "stream": "receipt_ack",
+      "action": "close",
+      "reported_ack_retained_after_swallowed_reentry": [
+        "membership",
+        "journal",
+        "expected_tip",
+        "receipt_ack"
+      ],
+      "deferred_close_once": true
+    }
+  ],
+  "construction_reentries": [
+    {
+      "seam": "clock1",
+      "action": "register",
+      "opens": 0,
+      "closes": 0,
+      "no_operation_identity": true
+    },
+    {
+      "seam": "clock1",
+      "action": "confirm",
+      "opens": 0,
+      "closes": 0,
+      "no_operation_identity": true
+    },
+    {
+      "seam": "clock1",
+      "action": "close",
+      "opens": 0,
+      "closes": 0,
+      "no_operation_identity": true
+    },
+    {
+      "seam": "open",
+      "action": "register",
+      "opens": 1,
+      "closes": 1,
+      "no_operation_identity": true
+    },
+    {
+      "seam": "open",
+      "action": "confirm",
+      "opens": 1,
+      "closes": 1,
+      "no_operation_identity": true
+    },
+    {
+      "seam": "open",
+      "action": "close",
+      "opens": 1,
+      "closes": 1,
+      "no_operation_identity": true
+    },
+    {
+      "seam": "clock2",
+      "action": "register",
+      "opens": 1,
+      "closes": 1,
+      "no_operation_identity": true
+    },
+    {
+      "seam": "clock2",
+      "action": "confirm",
+      "opens": 1,
+      "closes": 1,
+      "no_operation_identity": true
+    },
+    {
+      "seam": "clock2",
+      "action": "close",
+      "opens": 1,
+      "closes": 1,
+      "no_operation_identity": true
+    }
+  ],
+  "all_workers_finished": true,
+  "scope": "Bounded actual Python thread/interruption behavior with public owned memory only; no host or instruction-crash qualification."
+}

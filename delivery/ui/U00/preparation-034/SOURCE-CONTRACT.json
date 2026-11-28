@@ -1,0 +1,92 @@
+{
+  "status": "BOUNDED_DYNAMIC_TABS_PREPARATION",
+  "unitAspects": [
+    {
+      "unitId": "SRC079-U0009",
+      "docId": "frontend/10",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/frontend/10-FRONTEND-ACCESSIBILITY-RESPONSIVENESS.md",
+      "fileSha256": "69e0317322e786cf836d838fdd48f6d4a8a690c4f589a5300b4aae54b2d773af",
+      "startLine": 24,
+      "endLine": 24,
+      "text": "Full keyboard operability: every interactive element reachable/actionable (Tab order = visual order; roving tabindex in composite widgets); visible focus indicators always (never `outline: none` without replacement — lint); dialogs/drawers trap focus, restore to invoker on close, Esc closes (except severe-tier DangerousDialog where Esc = cancel explicitly announced); skip-to-content links on staff apps; keyboard shortcuts (if any) discoverable + remappable-later architecture, never overriding AT keys.",
+      "textSha256": "c46139343be268305b45c01cac7263fd4139df1fc3ac83c21d040cd6d36ced9e",
+      "boundedPreparationAspect": "Keep one selected roving-tab entry after caller item changes; recover focus only when the currently focused node disappears. Modified keys are left to browser/assistive technology.",
+      "remainingOwnedGap": [
+        "Caller supplies unique stable item IDs, permitted contents and context identity. Component reacts only to the supplied list; it is not an authorization resolver, permission snapshot or backend cache. Identity/session changes must remount/purge the owning application context.",
+        "Panels for still-supplied permitted items remain mounted while hidden, preserving local drafts. Removed items unmount. Reintroducing an item is a new panel instance; no old active selection is restored automatically. DOM removal is not forensic erasure, and parent-owned data remains parent responsibility.",
+        "Empty fallback copy is an English implementation label through the existing reviewed-copy provider, not a claimed supported locale. Full translation packs and actual AT/device/browser/PWA matrix remain OPEN.",
+        "Focus recovery only applies when focus was inside a removed node, or inside the owned empty fallback as sections return. Outside focus is not stolen. Browser-native focus events and Playwright checks are local evidence, not universal device/AT proof.",
+        "No new shared primitive count, dependencies, endpoints, permissions, financial arithmetic, upload operations or provider actions. All21 shared interactive primitives and existing app boundaries remain. No semantic-ledger facts added;828/147/208/61 and original967/exact195/124 remain OPEN. SEM004 agent-attribution qualification retained."
+      ],
+      "wholeUnitAcceptance": "NOT_CLAIMED",
+      "semanticQueueMutation": "NONE"
+    },
+    {
+      "unitId": "SRC079-U0011",
+      "docId": "frontend/10",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/frontend/10-FRONTEND-ACCESSIBILITY-RESPONSIVENESS.md",
+      "fileSha256": "69e0317322e786cf836d838fdd48f6d4a8a690c4f589a5300b4aae54b2d773af",
+      "startLine": 28,
+      "endLine": 28,
+      "text": "Native elements first (button/a/input/select) — ARIA only where composites require (tables with sort state, tabs, comboboxes per APG patterns from the design system); landmark structure per app shell (header/nav/main); status badges carry text, never color-only meaning; live regions: realtime list updates announce politely (debounced summaries — \"2 new assignments\", not per-event chatter), Manual Refresh outcome announced, form errors `role=alert`; icons decorative-by-default with labeled exceptions.",
+      "textSha256": "815350cf75e8ac82170c31409d9203008be7303cdc06a475adc2830d4bc24ecd",
+      "boundedPreparationAspect": "Native buttons/tabpanel relationships and localized honest empty state; no empty tablist. Actual assistive technology qualification remains OPEN.",
+      "remainingOwnedGap": [
+        "Caller supplies unique stable item IDs, permitted contents and context identity. Component reacts only to the supplied list; it is not an authorization resolver, permission snapshot or backend cache. Identity/session changes must remount/purge the owning application context.",
+        "Panels for still-supplied permitted items remain mounted while hidden, preserving local drafts. Removed items unmount. Reintroducing an item is a new panel instance; no old active selection is restored automatically. DOM removal is not forensic erasure, and parent-owned data remains parent responsibility.",
+        "Empty fallback copy is an English implementation label through the existing reviewed-copy provider, not a claimed supported locale. Full translation packs and actual AT/device/browser/PWA matrix remain OPEN.",
+        "Focus recovery only applies when focus was inside a removed node, or inside the owned empty fallback as sections return. Outside focus is not stolen. Browser-native focus events and Playwright checks are local evidence, not universal device/AT proof.",
+        "No new shared primitive count, dependencies, endpoints, permissions, financial arithmetic, upload operations or provider actions. All21 shared interactive primitives and existing app boundaries remain. No semantic-ledger facts added;828/147/208/61 and original967/exact195/124 remain OPEN. SEM004 agent-attribution qualification retained."
+      ],
+      "wholeUnitAcceptance": "NOT_CLAIMED",
+      "semanticQueueMutation": "NONE"
+    },
+    {
+      "unitId": "SRC079-U0019",
+      "docId": "frontend/10",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/frontend/10-FRONTEND-ACCESSIBILITY-RESPONSIVENESS.md",
+      "fileSha256": "69e0317322e786cf836d838fdd48f6d4a8a690c4f589a5300b4aae54b2d773af",
+      "startLine": 44,
+      "endLine": 44,
+      "text": "Token breakpoints (mobile <640 / tablet <1024 / desktop); **content-parity rule:** no capability exists only at one breakpoint — mobile collapses layout (tables→cards, sidebars→tabs/sheets), never removes actions; dialogs→full-screen sheets on mobile; density toggle on staff tables (desktop); iframe fluid within embed constraints (`frontend/05 §6`); orientation tolerated everywhere (no portrait-locking of function).",
+      "textSha256": "82c9162e139cb0193955a9e6b401701c06e5406e6e1da4aeb1d87903cf82aa31",
+      "boundedPreparationAspect": "Preserve caller-permitted sections and controls at390/800/1280 with expanded copy/reduced motion. No breakpoint or tab label grants authority.",
+      "remainingOwnedGap": [
+        "Caller supplies unique stable item IDs, permitted contents and context identity. Component reacts only to the supplied list; it is not an authorization resolver, permission snapshot or backend cache. Identity/session changes must remount/purge the owning application context.",
+        "Panels for still-supplied permitted items remain mounted while hidden, preserving local drafts. Removed items unmount. Reintroducing an item is a new panel instance; no old active selection is restored automatically. DOM removal is not forensic erasure, and parent-owned data remains parent responsibility.",
+        "Empty fallback copy is an English implementation label through the existing reviewed-copy provider, not a claimed supported locale. Full translation packs and actual AT/device/browser/PWA matrix remain OPEN.",
+        "Focus recovery only applies when focus was inside a removed node, or inside the owned empty fallback as sections return. Outside focus is not stolen. Browser-native focus events and Playwright checks are local evidence, not universal device/AT proof.",
+        "No new shared primitive count, dependencies, endpoints, permissions, financial arithmetic, upload operations or provider actions. All21 shared interactive primitives and existing app boundaries remain. No semantic-ledger facts added;828/147/208/61 and original967/exact195/124 remain OPEN. SEM004 agent-attribution qualification retained."
+      ],
+      "wholeUnitAcceptance": "NOT_CLAIMED",
+      "semanticQueueMutation": "NONE"
+    },
+    {
+      "unitId": "SRC077-U0012",
+      "docId": "frontend/08",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/frontend/08-FRONTEND-STATE-MANAGEMENT.md",
+      "fileSha256": "bd7b9d3ff37c8d349ca039c741aff17b532d92c564a57b3ad40c558e5d80f11a",
+      "startLine": 27,
+      "endLine": 27,
+      "text": "| **Local UI state** | open drawers, table filters, tabs | component/app store | free-form; never derived financial meaning |",
+      "textSha256": "878a6bec4322427cf13e6ef82865d07534d3cb72f7312270135bbac06be2a3c9",
+      "boundedPreparationAspect": "Selection is local UI state; retain existing selection/draft on reorder/equal render but discard removed-item selection. No derived financial semantics.",
+      "remainingOwnedGap": [
+        "Caller supplies unique stable item IDs, permitted contents and context identity. Component reacts only to the supplied list; it is not an authorization resolver, permission snapshot or backend cache. Identity/session changes must remount/purge the owning application context.",
+        "Panels for still-supplied permitted items remain mounted while hidden, preserving local drafts. Removed items unmount. Reintroducing an item is a new panel instance; no old active selection is restored automatically. DOM removal is not forensic erasure, and parent-owned data remains parent responsibility.",
+        "Empty fallback copy is an English implementation label through the existing reviewed-copy provider, not a claimed supported locale. Full translation packs and actual AT/device/browser/PWA matrix remain OPEN.",
+        "Focus recovery only applies when focus was inside a removed node, or inside the owned empty fallback as sections return. Outside focus is not stolen. Browser-native focus events and Playwright checks are local evidence, not universal device/AT proof.",
+        "No new shared primitive count, dependencies, endpoints, permissions, financial arithmetic, upload operations or provider actions. All21 shared interactive primitives and existing app boundaries remain. No semantic-ledger facts added;828/147/208/61 and original967/exact195/124 remain OPEN. SEM004 agent-attribution qualification retained."
+      ],
+      "wholeUnitAcceptance": "NOT_CLAIMED",
+      "semanticQueueMutation": "NONE"
+    }
+  ],
+  "qualifications": [
+    "Caller supplies unique stable item IDs, permitted contents and context identity. Component reacts only to the supplied list; it is not an authorization resolver, permission snapshot or backend cache. Identity/session changes must remount/purge the owning application context.",
+    "Panels for still-supplied permitted items remain mounted while hidden, preserving local drafts. Removed items unmount. Reintroducing an item is a new panel instance; no old active selection is restored automatically. DOM removal is not forensic erasure, and parent-owned data remains parent responsibility.",
+    "Empty fallback copy is an English implementation label through the existing reviewed-copy provider, not a claimed supported locale. Full translation packs and actual AT/device/browser/PWA matrix remain OPEN.",
+    "Focus recovery only applies when focus was inside a removed node, or inside the owned empty fallback as sections return. Outside focus is not stolen. Browser-native focus events and Playwright checks are local evidence, not universal device/AT proof.",
+    "No new shared primitive count, dependencies, endpoints, permissions, financial arithmetic, upload operations or provider actions. All21 shared interactive primitives and existing app boundaries remain. No semantic-ledger facts added;828/147/208/61 and original967/exact195/124 remain OPEN. SEM004 agent-attribution qualification retained."
+  ]
+}

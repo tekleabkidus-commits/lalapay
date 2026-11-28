@@ -1,0 +1,174 @@
+---
+doc_id: domains/05
+doc_version: 2.0.0
+status: NORMATIVE
+changed_on: 2026-09-06
+change_ref: CHG-0007
+supersedes: 1.2.1
+---
+
+# DOMAINS 05 — DIGITAL FLOAT / LEDGER
+## Business semantics of the agent float ledger and the four balance concepts
+
+**Classification:** NORMATIVE. Normative owner of: ledger entry-type business semantics (the per-type catalog in §6), the four balance concepts and their display rules, and float-report semantics. Physical schema: `database/03`. Posting mechanics: `backend/04` (flows referenced per type). AVAILABLE check-list ownership: `backend/04 §6`. PendingReversal lifecycle: `domains/06`.
+**Source requirements:** Spec §8 (all), §12.3, §38.2–38.3, §46.1–46.3, §49.1–49.2.
+
+---
+
+## 1. Purpose
+
+Define what each ledger entry *means* — who may create it, what it requires, what it affects — and what the four float numbers (`ledger_balance`, `routing_exposure`, `hard_hold`, `available_float`) mean to every consumer: agents, staff, routing, reports, reconciliation.
+
+## 2. Scope / Non-goals
+
+In scope: entry-type semantics, balance concepts, display/report rules, top-up operational flow. Not in scope: physical constraints (`database/03`), transaction phases (`backend/04`), commission calculation rules (`domains/14`/tenant policy), PendingReversal policy (`domains/06`).
+
+## 3. Definitions — the four numbers (normative)
+
+```text
+ledger_balance   Σ(all ledger entries) for the account. The book truth projection.
+routing_exposure Σ(ACTIVE routing exposures): float promised to assigned-but-
+                 unconfirmed deposits. NOT ledger entries.
+hard_hold        Σ(ACTIVE float holds): float locked behind in-flight provider
+                 credits (agent already confirmed receipt). NOT ledger entries.
+available_float  ledger_balance − routing_exposure − hard_hold. The ONLY number
+                 any float-consuming operation may validate against, inside the
+                 account-locked transaction (backend/04 §6).
+```
+
+Display rules (normative for `frontend/02–03`): the agent portal shows all four numbers with plain-language labels ("Balance / Reserved for assigned deposits / Locked pending confirmation / Available now"); staff float screens show the same plus per-component drill-down (which deposits hold which exposure). Any UI showing only one number must show **available_float**, never ledger_balance — showing book balance as spendable is the classic over-promise bug (Spec §12.3 rationale). Realtime float events carry versions and trigger re-fetch; displayed values are never client-computed (Spec §11A.3).
+
+## 4. Prepaid model boundaries (locked decisions, restated for implementers)
+
+Digital float is the only balance; it is prepaid (real money collected tenant↔agent outside the platform); there is **no** physical-cash/liquidity tracking, **no** settlement engine, **no** platform money custody (Spec §8.1–8.2, §49.1–49.2). Engineering consequences: no code path may infer "agent has cash"; withdrawal capability is governed operationally (`domains/10 §9.4`); "settlement" appears nowhere in schema, API, or UI vocabulary.
+
+## 5. Top-up operational flow (business wrapper around Flow 17)
+
+Tenant finance verifies off-platform payment (bank deposit, cash office) → staff with `agents.topup_balance` enters amount + reason + optional bank reference → MFA → (optional dual approval if the ODR §50.9 threshold is configured) → Flow 17 posts `ADMIN_TOPUP` → agent notified (realtime + Telegram) with updated numbers. The off-platform evidence reference is strongly recommended tenant policy; the field exists and reports expose top-ups-without-reference as a hygiene metric.
+
+## 6. Entry-type catalog (normative)
+
+Format per type: meaning · actor/permission · direction/AVAILABLE · required evidence/references · idempotency · reversal eligibility · report treatment.
+
+### 6.1 `DEPOSIT_DEBIT`
+- **Meaning:** float consumed by a confirmed routed deposit (player credited C).
+- **Actor:** system only, at Flow 2–4 finality. No human posts this directly.
+- **Direction:** debit. AVAILABLE was consumed at exposure/hold stages; the entry converts the hold (net-zero at posting).
+- **References:** mandatory `transaction_reference` (DP-…) + `provider_operation_id` (finality coupling, `database/03 §4.4`).
+- **Idempotency:** `ux_ledger_finality` — exactly one per deposit.
+- **Reversal eligibility:** yes, via Flow 21/22 with risk evidence (e.g., proven fraudulent confirmation). Reversing it does *not* un-credit the player (provider-final); it is an agent-book correction — the risk process owns player-side recourse.
+- **Reports:** deposit volume, agent throughput, float-consumption analytics.
+
+### 6.2 `WITHDRAWAL_CREDIT`
+- **Meaning:** float earned by a confirmed withdrawal (agent paid the player externally; provider finalized).
+- **Actor:** system only, Flow 12 finality (incl. staff VERIFIED-PAID path, Flow 14).
+- **Direction:** credit. Triggers PendingReversal evaluation for RISK_FROZEN accounts (Flow 23) after posting.
+- **References:** WD-… + provider_operation_id. **Idempotency:** finality unique.
+- **Reversal eligibility:** yes (e.g., proven false payout claim post-hoc) — the primary PendingReversal source in practice.
+- **Reports:** withdrawal volume, float-replenishment analytics.
+
+### 6.3 `MANUAL_DEPOSIT_DEBIT`
+- As 6.1 with MD-… reference; Flow 5 finality; reports **only** in manual-deposit sources (`domains/09 §8`).
+
+### 6.4 `ADMIN_TOPUP`
+- **Meaning:** verified off-platform funding credited to float.
+- **Actor:** staff `agents.topup_balance` (dangerous, MFA; optional dual control per ODR §50.9).
+- **Direction:** credit (no AVAILABLE check). **Evidence:** reason mandatory; bank reference recommended.
+- **Idempotency:** Kind-1 key + permanent Kind-2 `operation_reference` (`ux_ledger_operation_ref` — Flow 17 note; audit P0-003/INV-014). Applies to §6.4–6.7 operations identically.
+- **Reversal eligibility:** yes (mis-entry correction path prefers a documented `ADJUSTMENT_DEBIT` for simple typos; formal REVERSAL for disputed/fraud cases — policy line fixed here: typo-class ⇒ adjustment with linkage note; integrity-class ⇒ reversal).
+- **Reports:** funding reports, per-staff top-up analytics (staff-risk signal input, Spec §22.3). **Agent-requested funding (CHG-0005):** an agent may *request* a top-up or cash-out through `domains/29` (features `agent_topup_requests`/`agent_cashout_requests`); the request row is not a ledger operation — finance approval executes this flow (or §6.5 for cash-outs) verbatim with `operation_reference = 'FFR-' + request reference`, and the funding report gains request-level dimensions (`domains/20 §3`). The tenant-level control identity over all twelve types is `domains/26`.
+
+### 6.5 `ADMIN_DEDUCTION`
+- **Meaning:** verified off-platform de-funding / collection debit.
+- **Actor:** staff `agents.deduct_balance` (dangerous, MFA, optional dual control).
+- **Direction:** debit — **AVAILABLE check mandatory** (§6 item 4); insufficient ⇒ rejected, never queued; forced recovery beyond AVAILABLE is a reversal-obligation matter (`domains/06`), not a deduction (Flow 18 note).
+- **Evidence:** reason mandatory. **Idempotency:** API key mandatory.
+- **Reversal eligibility:** yes. **Reports:** funding reports; deduction-frequency staff-risk signal.
+
+### 6.6 `COMMISSION_CREDIT`
+- **Meaning:** tenant-computed agent compensation credited to float (destination per current locked interpretation; Spec §24, ODR §50.3 notes the historical question — do not re-open in code).
+- **Actor:** staff with commission permission or approved scheduled batch (batch runs under a system actor with per-run audit + per-entry references to the commission calculation record).
+- **Direction:** credit. **Evidence:** calculation-period reference mandatory.
+- **Idempotency:** batch idempotency — `(agent, commission_period)` uniqueness at the application layer + API key; duplicate batch execution posts nothing.
+- **Reversal eligibility:** yes (mis-computed run) — full-entry reversal per entry, never netting.
+- **Reports:** commission reports (separate from funding); never in performance metrics.
+
+### 6.7 `ADJUSTMENT_CREDIT` / `ADJUSTMENT_DEBIT`
+- **Meaning:** typed corrective entries for authorized non-reversal corrections (typo-class fixes, agreed operational corrections).
+- **Actor:** staff with adjustment permission (dangerous, MFA; dual-control eligible).
+- **Direction:** as named; debit runs AVAILABLE check (§6 item 5).
+- **Evidence:** reason + evidence reference mandatory; always fraud-visible (adjustment-frequency is a staff-risk signal).
+- **Idempotency:** API key mandatory. **Reversal eligibility:** yes.
+- **Reports:** corrections report; excluded from funding and performance analytics.
+
+### 6.8 `REVERSAL`
+- **Meaning:** full compensating entry against exactly one original (`reversal_of`), created under risk/correction authority.
+- **Actor:** staff risk permissions (dangerous, MFA) or system via PendingReversal posting (Flow 23).
+- **Direction:** opposite of original; debit-direction requires **full-amount AVAILABLE** (`backend/04 §6` item 6 — never `ledger_balance` alone; with RISK_FROZEN blocking new exposures/holds, AVAILABLE converges to ledger balance as in-flight holds convert) or becomes a PendingReversal (Flows 21–22). *(Basis corrected per external audit P0-001/INV-013.)*
+- **Evidence:** reason + evidence mandatory. **Idempotency:** `ux_one_reversal_per_original` + obligation uniqueness.
+- **Reversal eligibility:** **no** — reversals are not reversible; a wrong reversal is corrected by a new documented ADJUSTMENT pair with case linkage (fixed policy line; prevents reversal chains).
+- **Reports:** risk/corrections reports; reversal count per staff is a risk signal.
+
+### 6.9 `WITHDRAWAL_EXCEPTION_CREDIT`
+- **Meaning:** agent compensation for an evidenced payout whose provider finalization failed, through Flow 24 Exit A (`backend/04 §29A`, DEC-015). This existing tenth entry type is explicitly included in this business catalog.
+- **Actor:** system execution of the mandatory dual-controlled, MFA-protected staff decision; never an ordinary agent credit button.
+- **Direction:** credit; shared Flow 23 evaluation for a RISK_FROZEN account after posting.
+- **References:** WD transaction reference; failed provider operation where one exists; finality uniqueness and exclusivity with WITHDRAWAL_CREDIT for the same withdrawal.
+- **Reversal eligibility:** full formal correction via Flow 21/22 subject to ordinary evidence and AVAILABLE rules.
+- **Reports:** withdrawal float credit shown separately from provider-finalized amount. Later provider finality cannot create a second withdrawal credit or rewrite an issued statement (`domains/20`).
+
+### 6.10 `TRANSFER_OUT` / `TRANSFER_IN` (CHG-0007)
+- **Meaning:** two equal/opposite legs of one internal float transfer. Normal parent-to-direct-child funding or a full, dual-approved staff correction (`domains/31`). These are types eleven and twelve; the closed catalog now contains twelve types.
+- **Actor:** parent with explicit `agent_float.transfer_to_child` allowance/permission and feature/policy gates; correction actor is staff `float_transfers.correct` with MFA and two distinct approvers.
+- **Direction:** OUT is negative and checks source AVAILABLE under both account locks; IN is positive and invokes Flow 23 on a risk-frozen recipient. Both legs and any resulting recovery entries commit together. There is no exposure/hold or provider operation.
+- **References:** transfer_id links to the shared FT reference; transaction_reference/provider_operation_id/reversal_of stay null; permanent `operation_reference` `<FT-reference>-OUT` / `-IN`, each unique forever. One POSTED transfer has exactly one matching pair.
+- **Reversal eligibility:** neither leg permits a generic REVERSAL, PendingReversal or independent adjustment as transfer repair. Only a full linked Flow 25 countertransfer may correct it; no partial or correction-of-correction in this release.
+- **Reports:** agent statements show their own signed leg and allowed counterparty label; tenant transfer report shows both. Gross IN and OUT appear separately in tenant control totals and net to zero per pair. Excluded from external funding, revenue, deposit/withdrawal performance and commission. Any recipient debt recovery is a separate REVERSAL, clearly disclosed.
+
+## 7. Ledger reading rules (normative for all consumers)
+
+1. History is append-only and complete: every balance question is answerable by replay; `balance_after` renders running history without recomputation (statements, exports).
+2. Consumers never derive AVAILABLE from ledger alone — exposures/holds live outside the ledger by design (Spec §38.2 note); AVAILABLE surfaces come from the authoritative computation only.
+3. Statements (agent-facing) show: entry time, type (plain-language label), amount signed, balance_after, counterpart reference (DP/WD/MD/FT where applicable), and never internal staff actor identities beyond "System/Staff". Transfer counterparty labels follow `domains/31` scope; no access to the counterparty's other history or fraud evidence is implied.
+4. Staff ledger views add actor, reason, evidence links, correlation ID, reversal linkage both directions and transfer/correction linkage. Write-off and external-recovery evidence are obligation records (`domains/30`), not invented zero-amount ledger entries.
+5. Exports are tenant-scoped, permission-gated, audited (Spec §35, §23 report permissions).
+
+## 8. Authorization summary
+
+System-only types (6.1–6.3) have no direct API. Staff types map to dangerous permissions with MFA; dual-control threshold is the standing ODR §50.9 hook. All staff-posted entries require reason; adjustment/reversal additionally require evidence refs (enforced at validation, not just convention).
+
+## 9. Errors
+
+`INSUFFICIENT_AVAILABLE_FLOAT` (debit-direction staff ops), `IDEMPOTENCY_PAYLOAD_MISMATCH` (key reuse with different payload), conflict on duplicate reversal/obligation, validation errors for missing reason/evidence. Catalog: `api/09`.
+
+## 10. Concurrency & idempotency
+
+All posting serializes on the account lock (`database/03 §3.1`); staff-op idempotency via API keys; system-op idempotency via finality uniqueness; commission batches via period uniqueness. Property (tested): for any interleaving, replay equality and non-negative balance hold (Spec §34.1, §46.2).
+
+## 11. Audit & observability
+
+Write-off is obligation-only and has no ledger entry, balance or funding impact (`domains/30`). Every entry is itself audit-grade (actor, reason, correlation) plus a paired `audit_events` row for staff ops with before/after balances. Metrics: entries/day by type, staff-op counts per actor, funding net flow per tenant, reversal/adjustment rates, projection-drift (zero-tolerance P1), AVAILABLE-rejection counts by operation.
+
+## 12. Edge cases
+
+Zero-amount entries: unrepresentable (`amount <> 0` CHECK). Cross-currency: unrepresentable in V1 (account currency = tenant currency; coherence sweep per `database/02 §10.2`). Top-up to PENDING (not yet active) agents: permitted — funding may precede activation (onboarding sequence, Spec §3.5 PENDING semantics); routing eligibility still requires ACTIVE. Entry against a BLOCKED agent's account: staff funding ops remain possible (collection/correction needs); routed-system types cannot occur (no new work reaches BLOCKED agents; in-flight completions per disposition matrix).
+
+## 13. Failure modes
+
+Projection drift (bug class) ⇒ reconciliation P1 + freeze-writes runbook (`operations/04`); the ledger remains authoritative and replay rebuilds the projection. Partial batch (commission) crash ⇒ idempotent re-run completes the remainder exactly once.
+
+## 14. Tests
+
+`qa/05`: per-type property set (sign, references, finality uniqueness, reversal linkage); replay equality under concurrency; statement rendering equality with replay. `qa/03`: staff-op validation matrices (reason/evidence/MFA/permission). `qa/06`: top-up racing deduction; commission batch duplicate run; staff op racing system finality on one account (lock serialization). Report-source tests: funding vs corrections vs performance separation.
+
+## 15. Acceptance criteria
+
+§6 catalog fully implemented with per-type validations; §3 display rules verified in both portals; §7 reading rules enforced in statement/export code paths; ODR §50.9 hook wired but undecided; no settlement/liquidity vocabulary anywhere (lint-level term check per Spec §49.1–49.2).
+
+## 16. Open decisions
+
+Dual-control threshold (ODR §50.9); commission destination historical note (ODR §50.3 — treated as closed to float in implementation). Typo-vs-integrity correction routing (§6.4/§6.8 policy lines) fixed here — flagged for owner review since the spec names both mechanisms without the routing rule.
+
+## 17. Dependencies / implementation notes
+
+`backend/04` Flows 2–5, 12, 14, 17–25; `database/03`; `domains/06`, `09`, `14`, `15`, `20`, `30`, `31`. Implementation: entry-type plain-language label map is a single shared constant (frontend + statements + Telegram templates); adding an entry type is a spec-level change requiring amendment of `backend/04 §6`'s closed list first — the catalog here is closed by the same rule.

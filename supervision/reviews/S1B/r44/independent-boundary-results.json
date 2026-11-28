@@ -1,0 +1,42 @@
+{
+  "status": "PASS_NO_EFFECT_BOUNDARY_CONTROLS",
+  "counts": {
+    "exact_positive_compositions": 4,
+    "all_append_exception_cuts": 132,
+    "all_append_report_cuts": 132,
+    "all_clock_binding_cuts": 220,
+    "both_admin_deadline_edges": 6,
+    "expired_common_recording": 2
+  },
+  "exact_baselines": [
+    {
+      "plane": "local",
+      "orderly": false,
+      "actions": 9,
+      "records": 18,
+      "exact_envelope_and_trace": true
+    },
+    {
+      "plane": "local",
+      "orderly": true,
+      "actions": 11,
+      "records": 22,
+      "exact_envelope_and_trace": true
+    },
+    {
+      "plane": "ci",
+      "orderly": false,
+      "actions": 9,
+      "records": 18,
+      "exact_envelope_and_trace": true
+    },
+    {
+      "plane": "ci",
+      "orderly": true,
+      "actions": 11,
+      "records": 22,
+      "exact_envelope_and_trace": true
+    }
+  ],
+  "scope": "Actual unchanged043 core with explicit memory callbacks. Retained/produced/received facts separate; no actual append/fsync/host/resource action."
+}

@@ -1,0 +1,96 @@
+{
+  "at_utc": "2026-09-08T21:58:17.453175+00:00",
+  "result": "PASS",
+  "changes": [
+    {
+      "path": "delivery/engineering/E00/EXECUTION.md",
+      "before_sha256": "eb2a16171ab79bff9f5f0d181ea3df6802209d04f2028e2a51e2c6e8d50bb829",
+      "repaired_sha256": "9709657defe8507d04b5e9441e04b070a702fc8913602ef59cbacaa2985bf4f4",
+      "rule": "Replace only UTF-8 bytes of cp1252-misdecoded em dash, section sign and en dash; all other bytes identical."
+    },
+    {
+      "path": "delivery/engineering/E00/E0.02/EXECUTION.md",
+      "before_sha256": "e985097f9c452a6d7aa691f39f1cb45052df7349a6f8097aad725992028bc29d",
+      "repaired_sha256": "b3dc67b4dea12008eea5cfe5122157720c27eeeb1c58f09d9369d48a7cbf47bd",
+      "rule": "Replace only UTF-8 bytes of cp1252-misdecoded em dash, section sign and en dash; all other bytes identical."
+    }
+  ],
+  "ui_obligations": [
+    {
+      "obligation": "E0.01.ui_handoff[0]",
+      "exact_text_present": true
+    },
+    {
+      "obligation": "E0.01.ui_handoff[1]",
+      "exact_text_present": true
+    },
+    {
+      "obligation": "E0.02.ui_handoff[0]",
+      "exact_text_present": true
+    },
+    {
+      "obligation": "E0.02.ui_handoff[1]",
+      "exact_text_present": true
+    },
+    {
+      "obligation": "E0.03.ui_handoff[0]",
+      "exact_text_present": true
+    },
+    {
+      "obligation": "E0.03.ui_handoff[1]",
+      "exact_text_present": true
+    },
+    {
+      "obligation": "E0.04.ui_handoff[0]",
+      "exact_text_present": true
+    },
+    {
+      "obligation": "E0.04.ui_handoff[1]",
+      "exact_text_present": true
+    },
+    {
+      "obligation": "E0.05.ui_handoff[0]",
+      "exact_text_present": true
+    },
+    {
+      "obligation": "E0.05.ui_handoff[1]",
+      "exact_text_present": true
+    },
+    {
+      "obligation": "E0.06.ui_handoff[0]",
+      "exact_text_present": true
+    },
+    {
+      "obligation": "E0.06.ui_handoff[1]",
+      "exact_text_present": true
+    }
+  ],
+  "prior_snapshots": [
+    {
+      "request": "S1A-REQ-002",
+      "files": 87,
+      "preserved": true
+    },
+    {
+      "request": "S1A-REQ-003",
+      "files": 856,
+      "preserved": true
+    },
+    {
+      "request": "S1A-REQ-004",
+      "files": 9,
+      "preserved": true
+    }
+  ],
+  "held_archives": [
+    {
+      "path": "outputs/LalaPay-Implementation-Playbook-1.0.1.zip",
+      "sha256": "add956e82cc421303f2935c24368a5e70273e98d4a776b78e30a776823f6ed5b"
+    },
+    {
+      "path": "outputs/LalaPay-Claude-Codex-Stage-Kit-1.0.1.zip",
+      "sha256": "b482820274a48a406f4085c772521fc6c7d8aeca461b401ab4356c991a17dd8d"
+    }
+  ],
+  "application_retest": "NOT_REQUIRED_TEXT_ONLY"
+}

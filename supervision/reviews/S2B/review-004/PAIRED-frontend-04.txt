@@ -1,0 +1,58 @@
+SRC073-U0029 frontend/04:64
+This extends the existing Dashboard; it is not a second tenant backoffice and does not implement billing. Definitions are owned by `domains/20 §8`, endpoints by `api/03`: `GET /saas/v1/business-metrics` and `GET /saas/v1/commercial-metrics`. Each card/drill-down shows its definition, source, `[from,to)` or as-of basis, currency, filters and last successful data timestamp. Missing data and zero are distinct; server values only, no frontend revenue arithmetic.
+UISEM-004-SRC073-U0029-F01 [scope] Operational and commercial performance extend the existing dashboard; they do not create tenant operations or a billing implementation.
+UISEM-004-SRC073-U0029-F02 [authority] Definitions belong to reporting domains/20, not frontend-created formulas.
+UISEM-004-SRC073-U0029-F03 [field] Each card or drill-down shows the metric definition.
+UISEM-004-SRC073-U0029-F04 [field] Each card or drill-down identifies its source.
+UISEM-004-SRC073-U0029-F05 [field] Show the interval or as-of basis explicitly.
+UISEM-004-SRC073-U0029-F06 [field] Show currency without silently mixing currencies.
+UISEM-004-SRC073-U0029-F07 [field] Show the metric's filters.
+UISEM-004-SRC073-U0029-F08 [field] Show the last successful source timestamp.
+UISEM-004-SRC073-U0029-F09 [authority] Values are supplied by the server; the UI performs no revenue arithmetic.
+
+SRC073-U0032 frontend/04:68
+| Operational | Onboarded tenant count (production tenants whose recorded first-ever ACTIVE transition is at or before as-of, including those subsequently inactive); active tenant count (at least one created player request in the interval); request counts and requested amounts by creation; finalized counts/confirmed amounts by finality, separated from provider-unfinalized exceptions; last activity and trends | Completed onboarding and current activity are different: an onboarded tenant can have no requests or be inactive. Manual deposits remain separate. Never label transaction volume as revenue or sum different currencies without an explicitly sourced FX policy. |
+UISEM-004-SRC073-U0032-F01 [field] Count production tenants whose recorded first-ever ACTIVE transition is at or before as-of, including later inactive tenants; do not infer this from current ACTIVE status.
+UISEM-004-SRC073-U0032-F02 [field] Activity means at least one created player request during the interval.
+UISEM-004-SRC073-U0032-F03 [field] Requested metrics use creation time and remain separate from finality metrics.
+UISEM-004-SRC073-U0032-F04 [field] Finalized metrics use finality time and exclude provider-unfinalized exceptions from that total.
+UISEM-004-SRC073-U0032-F05 [field] Present the exceptional unfinalized amounts separately.
+UISEM-004-SRC073-U0032-F06 [field] Show supplied last-activity and trend data.
+UISEM-004-SRC073-U0032-F07 [state] Keep manual deposits separate from ordinary request metrics.
+UISEM-004-SRC073-U0032-F08 [scope] Do not relabel volume as revenue.
+UISEM-004-SRC073-U0032-F09 [scope] Do not sum currencies without an explicit owner-sourced FX policy.
+
+SRC073-U0033 frontend/04:69
+| Attention | Tenant last-activity changes, health indicators, anomalies using existing Health Center thresholds | Link only permitted aggregate health; inactive activity is a review cue, not proof of churn. No automatic suspension or message to a tenant. |
+UISEM-004-SRC073-U0033-F01 [field] Show supplied last-activity changes as attention cues.
+UISEM-004-SRC073-U0033-F02 [field] Health indicators come from the existing Health Center.
+UISEM-004-SRC073-U0033-F03 [field] Use owner thresholds for anomalies rather than a frontend risk score.
+UISEM-004-SRC073-U0033-F04 [privacy] Attention links must remain within permitted aggregate health access.
+UISEM-004-SRC073-U0033-F05 [state] Inactivity is a review cue, not evidence of lost subscription.
+UISEM-004-SRC073-U0033-F06 [action] The dashboard must not automatically suspend or message a tenant.
+
+SRC073-U0034 frontend/04:70
+| Commercial | Billed fees by invoice issuance, collected payments by posted receipt, outstanding/overdue invoices as-of, normalized recurring contract revenue (MRR) | Defined dependencies on approved pricing and trusted billing/receipt/contract source. Usage charges and one-time fees are excluded from MRR. Billed amounts are not cash collected; agent float and payment volume are never revenue. |
+UISEM-004-SRC073-U0034-F01 [field] Billed fees are tied to invoice issuance.
+UISEM-004-SRC073-U0034-F02 [field] Collections are tied to posted receipts, not invoices.
+UISEM-004-SRC073-U0034-F03 [field] Outstanding and overdue amounts have an as-of basis.
+UISEM-004-SRC073-U0034-F04 [field] MRR comes from normalized recurring contract revenue.
+UISEM-004-SRC073-U0034-F05 [dependency] Commercial data requires the approved policy and trusted sources.
+UISEM-004-SRC073-U0034-F06 [scope] Exclude nonrecurring and usage charges from MRR.
+UISEM-004-SRC073-U0034-F07 [scope] Keep billed amounts and collected cash distinct.
+UISEM-004-SRC073-U0034-F08 [scope] Never treat float or transaction volume as revenue.
+
+SRC073-U0035 frontend/04:72
+The envelope's `availability` governs display: NOT_CONFIGURED ⇒ “Not configured,” null value and dependency explanation; UNAVAILABLE ⇒ unavailable with diagnostic correlation; STALE ⇒ last known value visibly marked stale with its timestamp; AVAILABLE with a true zero ⇒ “0.” Do not fill empty commercial cards with synthetic estimates or infer fees from payment volume. Configuration is a link to the owning policy process, not a pricing editor on this dashboard.
+UISEM-004-SRC073-U0035-F01 [state] Show Not configured, no numeric value, and the missing-dependency explanation.
+UISEM-004-SRC073-U0035-F02 [state] Show unavailable with diagnostic correlation when the source is unavailable.
+UISEM-004-SRC073-U0035-F03 [state] Show the last known value visibly stale with its source timestamp.
+UISEM-004-SRC073-U0035-F04 [state] Render a supplied true zero as zero; do not confuse it with missing data.
+UISEM-004-SRC073-U0035-F05 [scope] Do not invent estimates or infer commercial fees from payment volume.
+UISEM-004-SRC073-U0035-F06 [action] Configuration points to the policy owner; this dashboard is not a pricing editor.
+
+SRC073-U0038 frontend/04:78
+Production filters and missing-history behavior use `domains/20 §8.1` exactly: SANDBOX integrations are excluded even inside mixed tenants, and unproven classifications show Unavailable with coverage. Tenant lifecycle ACTIVE alone is neither the onboarded count nor the activity count.
+UISEM-004-SRC073-U0038-F01 [scope] Exclude SANDBOX integrations even when a tenant also has production integrations.
+UISEM-004-SRC073-U0038-F02 [state] Missing proof of classification yields Unavailable with coverage rather than an assumed production count.
+UISEM-004-SRC073-U0038-F03 [scope] Current ACTIVE lifecycle status alone is neither onboarding history nor current activity.

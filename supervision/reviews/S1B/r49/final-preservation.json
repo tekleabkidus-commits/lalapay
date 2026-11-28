@@ -1,0 +1,32 @@
+{
+  "immutable049_files": 1920,
+  "copied_packet_stable": 1920,
+  "copied_application_stable": 823,
+  "B_command_exits": [
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    1,
+    1
+  ],
+  "findings": [
+    {
+      "id": "SCN049-F01",
+      "priority": 2,
+      "status": "OPEN",
+      "summary": "Target-local ignores suppress real directory/Git/stdin secret findings despite the empty ignore flag."
+    },
+    {
+      "id": "SCN049-F02",
+      "priority": 2,
+      "status": "OPEN",
+      "summary": "Valid native stdin findings are rejected as malformed while status-only Git controls falsely claim successful detection."
+    }
+  ],
+  "prior_DBP047_F01": "CLOSED_SCOPED_048_RECONCILED_A61",
+  "prior_APP045_F01_F02": "CLOSED_SCOPED_046_RECONCILED_A59",
+  "scope": "REPAIR REQUIRED; no Foundation/source/qualified/stage acceptance"
+}

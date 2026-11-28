@@ -1,0 +1,39 @@
+{
+  "schema_version": 1,
+  "event": "AUTOMATION_STACK_DIAGNOSED_AND_PAUSED",
+  "at_utc": "2026-09-11T20:22:00.000000Z",
+  "automation_id": "supervise-lalapay-delivery",
+  "observed_issue": "Heartbeat supervision repeatedly woke while Stage 1 was unchanged and all four project sessions were notLoaded; CONTROL.json also retained stale 3-minute monitor metadata after the schedule had been changed to hourly.",
+  "evidence": [
+    "C:/Users/Kidus/.codex/automations/supervise-lalapay-delivery/automation.toml",
+    "supervision/CONTROL.json",
+    "supervision/monitoring/20260910T172512524435Z-session-not-loaded.json"
+  ],
+  "root_thread": "01a07d2f-8f2e-7002-b753-61f935482c54",
+  "pair_threads": [
+    "01a082ae-1be9-7901-aa6c-8553fe198cb1",
+    "01a082e3-caf3-73c0-a346-faeba32c9d67",
+    "01a082f0-3a43-7b03-8cdd-bda7bacbb1ae",
+    "01a082f0-efb7-7212-9b0f-e44153dc2e62"
+  ],
+  "before": {
+    "toml_rrule": "RRULE:FREQ=HOURLY;INTERVAL=1",
+    "toml_notification_policy": "failed_runs_only",
+    "control_status": "ACTIVE",
+    "control_interval_minutes": 3
+  },
+  "actions": [
+    "Confirmed there is one LalaPay supervisor thread and one automation; no duplicate project pair was created.",
+    "Corrected the supervisor monitor metadata to match the saved hourly schedule.",
+    "Paused the automation so repeated unchanged heartbeat checks stop while the known usage-limit/session block remains.",
+    "Preserved all implementation, review, handoff, cursor and failure evidence."
+  ],
+  "after": {
+    "toml_rrule": "RRULE:FREQ=HOURLY;INTERVAL=1",
+    "toml_notification_policy": "failed_runs_only",
+    "control_status": "PAUSED_TO_STOP_REPEATED_HEARTBEATS_PENDING_USER_RESUME",
+    "control_interval_minutes": 60
+  },
+  "resume_condition": "User requests continuation and Codex session capacity is available; then resume this same automation and continue from the recorded cursors without creating duplicate pairs.",
+  "project_state": "Stage 1 E0/U0 open; project acceptance NOT_GRANTED; no code or frozen requirements changed."
+}

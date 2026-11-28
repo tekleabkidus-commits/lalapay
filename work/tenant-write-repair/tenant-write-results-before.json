@@ -1,0 +1,77 @@
+{
+    "pdo_calls": 0,
+    "scope": "Laravel PostgreSQL grammar and pretend capture only; zero DB execution",
+    "cases": {
+        "bulk_insert_foreign": {
+            "rejected": false,
+            "pretend_queries": [
+                {
+                    "query": "insert into \"tenant_write_probe\" (\"tenant_id\", \"counter\") values (18, 0)",
+                    "bindings": [
+                        18,
+                        0
+                    ],
+                    "time": 0,
+                    "readWriteType": null
+                }
+            ]
+        },
+        "bulk_insert_or_ignore_foreign": {
+            "rejected": false,
+            "pretend_queries": [
+                {
+                    "query": "insert into \"tenant_write_probe\" (\"tenant_id\", \"counter\") values (18, 0) on conflict do nothing",
+                    "bindings": [
+                        18,
+                        0
+                    ],
+                    "time": 0,
+                    "readWriteType": null
+                }
+            ]
+        },
+        "bulk_upsert_foreign": {
+            "rejected": false,
+            "pretend_queries": [
+                {
+                    "query": "insert into \"tenant_write_probe\" (\"counter\", \"id\", \"tenant_id\") values (0, 9, 18) on conflict (\"id\") do update set \"counter\" = \"excluded\".\"counter\"",
+                    "bindings": [
+                        0,
+                        9,
+                        18
+                    ],
+                    "time": 0,
+                    "readWriteType": null
+                }
+            ]
+        },
+        "bulk_update_tenant": {
+            "rejected": false,
+            "pretend_queries": [
+                {
+                    "query": "update \"tenant_write_probe\" set \"tenant_id\" = 18 where \"id\" = 9 and \"tenant_write_probe\".\"tenant_id\" = 17",
+                    "bindings": [
+                        18,
+                        9,
+                        17
+                    ],
+                    "time": 0,
+                    "readWriteType": null
+                }
+            ]
+        },
+        "existing_foreign_model_increment": {
+            "rejected": false,
+            "pretend_queries": [
+                {
+                    "query": "update \"tenant_write_probe\" set \"counter\" = \"counter\" + 1 where \"id\" = 9",
+                    "bindings": [
+                        9
+                    ],
+                    "time": 0,
+                    "readWriteType": null
+                }
+            ]
+        }
+    }
+}

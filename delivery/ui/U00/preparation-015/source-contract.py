@@ -1,0 +1,20 @@
+from pathlib import Path
+import csv,hashlib,json
+ROOT=Path(__file__).resolve().parents[4];OUT=Path(__file__).resolve().parent
+def sha(p):return hashlib.sha256(p.read_bytes()).hexdigest()
+b=ROOT/'supervision/reviews/S2B';r=b/'review-013/S2B-UI-013.md';m=b/'review-013/REPORT-MANIFEST.json'
+assert sha(r)=='50b45a9a4a335c80309e3d05ce16af9774b69a9446d335077224bd6abd171bd8' and sha(m)=='a65654688374b3135fa983cf3aa5374b5af8ed3bb539129047e2bcb4f66bf25a'
+files=json.loads(m.read_text())['files'];assert len(files)==697 and all(sha(b/f['path'])==f['sha256'] for f in files)
+(OUT/'B013-DISPOSITION.json').write_text(json.dumps({'reportPath':r.relative_to(ROOT).as_posix(),'reportSha256':sha(r),'manifestPath':m.relative_to(ROOT).as_posix(),'manifestSha256':sha(m),'verifiedFiles':len(files),'disposition':'PASS_SCOPED_NO_FINDINGS','confidence':'high','commands':'Install/types/boundaries/30 units/four builds/artifacts/80 submitted browser/3 additional B browser pass','additionalEvidence':'130 default problem,492 override,32 fixture,56 non-null-or-invalid money plus4 null variants;42 old012/new013 built gallery states equal; actual CUA pack replacement preserves pending intent','qualification':'Only returned state projections individually frozen; unchanged legacy entries are readonly by type, not runtime-frozen. No whole-unit/stage/authenticated/AT/device/IME/new audit acceptance.'},indent=2)+'\n',encoding='utf-8')
+reg=ROOT/'implementation-playbook-1.0.1/registers';units=list(csv.DictReader((reg/'SOURCE-UNITS.csv').open(encoding='utf-8-sig',newline='')));docs={r['doc_id']:r for r in csv.DictReader((reg/'SOURCE-DOCUMENTS.csv').open(encoding='utf-8-sig',newline=''))}
+ids=['SRC071-U0034','SRC071-U0035','SRC071-U0036','SRC071-U0037','SRC071-U0038','SRC071-U0039','SRC071-U0040','SRC046-U0015','SRC046-U0016','SRC046-U0017','SRC046-U0018','SRC046-U0020','SRC046-U0025','SRC046-U0046','SRC010-U0025','SRC010-U0026','SRC010-U0027','SRC070-U0014','SRC070-U0015','SRC070-U0016','SRC070-U0020','SRC079-U0019','SRC079-U0021']
+selected=[r for r in units if r['unit_id'] in ids or (r['doc_id']=='domains/07' and 'stops expiry entirely' in r['text']) or (r['doc_id']=='domains/09' and r['text'].startswith('*Spec §14.3')) or (r['doc_id']=='api/09' and any(('`'+code+'`') in r['text'] for code in ['INSUFFICIENT_AVAILABLE_FLOAT','CAP_EXCEEDED','LIMIT_EXCEEDED']))]
+selected.extend(r for r in units if r['unit_id'] in ['SRC071-U0033','SRC079-U0013'])
+records=[]
+for row in selected:
+ doc=docs[row['doc_id']];p=ROOT/'implementation-playbook-1.0.1/reference/baseline-2.1.0'/doc['source_path'];assert sha(p)==doc['sha256']
+ exact='\n'.join(p.read_text(encoding='utf-8').splitlines()[int(row['start_line'])-1:int(row['end_line'])]);assert exact==row['text'] and hashlib.sha256(exact.encode()).hexdigest()==row['text_sha256']
+ records.append({'unitId':row['unit_id'],'docId':row['doc_id'],'path':p.relative_to(ROOT).as_posix(),'fileSha256':sha(p),'startLine':int(row['start_line']),'endLine':int(row['end_line']),'text':exact,'textSha256':row['text_sha256'],'acceptance':'NOT_CLAIMED'})
+assert set(ids).issubset(r['unitId'] for r in records)
+(OUT/'SOURCE-READS.json').write_text(json.dumps({'sourceRelease':'2.1.0','planningRelease':'1.0.1','records':records,'qualifications':['No client money derivation; amount/delta/type/available/limit/reset are supplied decimal/text/time fixtures.','PAYMENT_SUBMITTED never auto-expires; only awaiting-payment expiry is modeled.','Separate api04 exact/custom route rows versus domains08 optional-amount endpoint note remain an owner-ratification join; no preview endpoint/DTO invented.','Terminal routed record stays terminal; late manual entry separately gated by eligibility/receipt verification/reference-policy rules.','No global register,original192fact ledger,967queue or195reading-only discrepancy mutation.'],'status':'SOURCE_READY_PREPARATION_INPUTS_ONLY'},indent=2,ensure_ascii=False)+'\n',encoding='utf-8')
+print(json.dumps({'sourceRecords':len(records),'B013VerifiedFiles':len(files)}))

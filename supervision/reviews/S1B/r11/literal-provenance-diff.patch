@@ -1,0 +1,17 @@
+--- C:\Users\Kidus\Documents\ChatGPT\Lapay\supervision\requests\S1A\S1A-REQ-009\application\tooling\baseline\test_e001_literal_acceptance.py
++++ C:\Users\Kidus\Documents\ChatGPT\Lapay\supervision\reviews\S1B\r11\candidate\scripts\test_candidate_literal_acceptance.py
+@@ -1,3 +1,5 @@
++# Candidate-only adaptation: the expected current library tuple is3.0.0/160.
++# Original E0.01 literal probes remain unchanged; all three negative mechanisms are retained.
+ """Supplement frozen E0.01 verifier regressions without editing the source package.
+ 
+ Required environment: LALAPAY_DOCS_ROOT and LALAPAY_E0_EVIDENCE_DIR.
+@@ -99,7 +101,7 @@
+         historical_bytes = historical.read_bytes()
+         original = self.vd.read_json(sandbox / 'docs-manifest.json')
+         old = self.vd.read_json(historical)
+-        self.assertEqual((original['library_release'], original['count']), ('2.1.0', 160))
++        self.assertEqual((original['library_release'], original['count']), ('3.0.0', 160))
+         self.assertEqual((old['library_release'], old['count']), ('1.5.1', 155))
+         code, report = self.cli(sandbox, 'ac01-positive')
+         self.assertEqual(code, 0)

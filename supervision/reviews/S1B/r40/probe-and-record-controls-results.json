@@ -1,0 +1,1793 @@
+{
+  "baseline_metadata_probe_calls": 2891,
+  "distinct_probe_labels": 31,
+  "first_and_last_probe_cuts": [
+    {
+      "baseline_call": 1,
+      "probe": "fstat:/",
+      "fault": "before",
+      "known_handles_closed": true,
+      "retained_files": 0,
+      "returned_owner": false
+    },
+    {
+      "baseline_call": 1,
+      "probe": "fstat:/",
+      "fault": "after",
+      "known_handles_closed": true,
+      "retained_files": 0,
+      "returned_owner": false
+    },
+    {
+      "baseline_call": 3,
+      "probe": "fstat:home",
+      "fault": "before",
+      "known_handles_closed": true,
+      "retained_files": 0,
+      "returned_owner": false
+    },
+    {
+      "baseline_call": 3,
+      "probe": "fstat:home",
+      "fault": "after",
+      "known_handles_closed": true,
+      "retained_files": 0,
+      "returned_owner": false
+    },
+    {
+      "baseline_call": 4,
+      "probe": "fstat:store",
+      "fault": "before",
+      "known_handles_closed": true,
+      "retained_files": 0,
+      "returned_owner": false
+    },
+    {
+      "baseline_call": 4,
+      "probe": "fstat:store",
+      "fault": "after",
+      "known_handles_closed": true,
+      "retained_files": 0,
+      "returned_owner": false
+    },
+    {
+      "baseline_call": 5,
+      "probe": "fstatfs:store",
+      "fault": "before",
+      "known_handles_closed": true,
+      "retained_files": 0,
+      "returned_owner": false
+    },
+    {
+      "baseline_call": 5,
+      "probe": "fstatfs:store",
+      "fault": "after",
+      "known_handles_closed": true,
+      "retained_files": 0,
+      "returned_owner": false
+    },
+    {
+      "baseline_call": 9,
+      "probe": "stat:home",
+      "fault": "before",
+      "known_handles_closed": true,
+      "retained_files": 0,
+      "returned_owner": false
+    },
+    {
+      "baseline_call": 9,
+      "probe": "stat:home",
+      "fault": "after",
+      "known_handles_closed": true,
+      "retained_files": 0,
+      "returned_owner": false
+    },
+    {
+      "baseline_call": 11,
+      "probe": "stat:store",
+      "fault": "before",
+      "known_handles_closed": true,
+      "retained_files": 0,
+      "returned_owner": false
+    },
+    {
+      "baseline_call": 11,
+      "probe": "stat:store",
+      "fault": "after",
+      "known_handles_closed": true,
+      "retained_files": 0,
+      "returned_owner": false
+    },
+    {
+      "baseline_call": 13,
+      "probe": "scandir:store",
+      "fault": "before",
+      "known_handles_closed": true,
+      "retained_files": 0,
+      "returned_owner": false
+    },
+    {
+      "baseline_call": 13,
+      "probe": "scandir:store",
+      "fault": "after",
+      "known_handles_closed": true,
+      "retained_files": 0,
+      "returned_owner": false
+    },
+    {
+      "baseline_call": 34,
+      "probe": "fstat:pending.jsonl",
+      "fault": "before",
+      "known_handles_closed": true,
+      "retained_files": 1,
+      "returned_owner": false
+    },
+    {
+      "baseline_call": 34,
+      "probe": "fstat:pending.jsonl",
+      "fault": "after",
+      "known_handles_closed": true,
+      "retained_files": 1,
+      "returned_owner": false
+    },
+    {
+      "baseline_call": 36,
+      "probe": "fstatfs:pending.jsonl",
+      "fault": "before",
+      "known_handles_closed": true,
+      "retained_files": 1,
+      "returned_owner": false
+    },
+    {
+      "baseline_call": 36,
+      "probe": "fstatfs:pending.jsonl",
+      "fault": "after",
+      "known_handles_closed": true,
+      "retained_files": 1,
+      "returned_owner": false
+    },
+    {
+      "baseline_call": 45,
+      "probe": "stat:pending.jsonl",
+      "fault": "before",
+      "known_handles_closed": true,
+      "retained_files": 1,
+      "returned_owner": false
+    },
+    {
+      "baseline_call": 45,
+      "probe": "stat:pending.jsonl",
+      "fault": "after",
+      "known_handles_closed": true,
+      "retained_files": 1,
+      "returned_owner": false
+    },
+    {
+      "baseline_call": 107,
+      "probe": "pread:pending.jsonl",
+      "fault": "before",
+      "known_handles_closed": true,
+      "retained_files": 1,
+      "returned_owner": false
+    },
+    {
+      "baseline_call": 107,
+      "probe": "pread:pending.jsonl",
+      "fault": "after",
+      "known_handles_closed": true,
+      "retained_files": 1,
+      "returned_owner": false
+    },
+    {
+      "baseline_call": 158,
+      "probe": "fstat:seen-runs.jsonl",
+      "fault": "before",
+      "known_handles_closed": true,
+      "retained_files": 2,
+      "returned_owner": false
+    },
+    {
+      "baseline_call": 158,
+      "probe": "fstat:seen-runs.jsonl",
+      "fault": "after",
+      "known_handles_closed": true,
+      "retained_files": 2,
+      "returned_owner": false
+    },
+    {
+      "baseline_call": 160,
+      "probe": "fstatfs:seen-runs.jsonl",
+      "fault": "before",
+      "known_handles_closed": true,
+      "retained_files": 2,
+      "returned_owner": false
+    },
+    {
+      "baseline_call": 160,
+      "probe": "fstatfs:seen-runs.jsonl",
+      "fault": "after",
+      "known_handles_closed": true,
+      "retained_files": 2,
+      "returned_owner": false
+    },
+    {
+      "baseline_call": 173,
+      "probe": "stat:seen-runs.jsonl",
+      "fault": "before",
+      "known_handles_closed": true,
+      "retained_files": 2,
+      "returned_owner": false
+    },
+    {
+      "baseline_call": 173,
+      "probe": "stat:seen-runs.jsonl",
+      "fault": "after",
+      "known_handles_closed": true,
+      "retained_files": 2,
+      "returned_owner": false
+    },
+    {
+      "baseline_call": 259,
+      "probe": "pread:seen-runs.jsonl",
+      "fault": "before",
+      "known_handles_closed": true,
+      "retained_files": 2,
+      "returned_owner": false
+    },
+    {
+      "baseline_call": 259,
+      "probe": "pread:seen-runs.jsonl",
+      "fault": "after",
+      "known_handles_closed": true,
+      "retained_files": 2,
+      "returned_owner": false
+    },
+    {
+      "baseline_call": 326,
+      "probe": "fstat:membership.jsonl",
+      "fault": "before",
+      "known_handles_closed": true,
+      "retained_files": 3,
+      "returned_owner": false
+    },
+    {
+      "baseline_call": 326,
+      "probe": "fstat:membership.jsonl",
+      "fault": "after",
+      "known_handles_closed": true,
+      "retained_files": 3,
+      "returned_owner": false
+    },
+    {
+      "baseline_call": 328,
+      "probe": "fstatfs:membership.jsonl",
+      "fault": "before",
+      "known_handles_closed": true,
+      "retained_files": 3,
+      "returned_owner": false
+    },
+    {
+      "baseline_call": 328,
+      "probe": "fstatfs:membership.jsonl",
+      "fault": "after",
+      "known_handles_closed": true,
+      "retained_files": 3,
+      "returned_owner": false
+    },
+    {
+      "baseline_call": 345,
+      "probe": "stat:membership.jsonl",
+      "fault": "before",
+      "known_handles_closed": true,
+      "retained_files": 3,
+      "returned_owner": false
+    },
+    {
+      "baseline_call": 345,
+      "probe": "stat:membership.jsonl",
+      "fault": "after",
+      "known_handles_closed": true,
+      "retained_files": 3,
+      "returned_owner": false
+    },
+    {
+      "baseline_call": 425,
+      "probe": "fstat:journal.jsonl",
+      "fault": "before",
+      "known_handles_closed": true,
+      "retained_files": 4,
+      "returned_owner": false
+    },
+    {
+      "baseline_call": 425,
+      "probe": "fstat:journal.jsonl",
+      "fault": "after",
+      "known_handles_closed": true,
+      "retained_files": 4,
+      "returned_owner": false
+    },
+    {
+      "baseline_call": 427,
+      "probe": "fstatfs:journal.jsonl",
+      "fault": "before",
+      "known_handles_closed": true,
+      "retained_files": 4,
+      "returned_owner": false
+    },
+    {
+      "baseline_call": 427,
+      "probe": "fstatfs:journal.jsonl",
+      "fault": "after",
+      "known_handles_closed": true,
+      "retained_files": 4,
+      "returned_owner": false
+    },
+    {
+      "baseline_call": 447,
+      "probe": "stat:journal.jsonl",
+      "fault": "before",
+      "known_handles_closed": true,
+      "retained_files": 4,
+      "returned_owner": false
+    },
+    {
+      "baseline_call": 447,
+      "probe": "stat:journal.jsonl",
+      "fault": "after",
+      "known_handles_closed": true,
+      "retained_files": 4,
+      "returned_owner": false
+    },
+    {
+      "baseline_call": 539,
+      "probe": "fstat:expected_tip.jsonl",
+      "fault": "before",
+      "known_handles_closed": true,
+      "retained_files": 5,
+      "returned_owner": false
+    },
+    {
+      "baseline_call": 539,
+      "probe": "fstat:expected_tip.jsonl",
+      "fault": "after",
+      "known_handles_closed": true,
+      "retained_files": 5,
+      "returned_owner": false
+    },
+    {
+      "baseline_call": 541,
+      "probe": "fstatfs:expected_tip.jsonl",
+      "fault": "before",
+      "known_handles_closed": true,
+      "retained_files": 5,
+      "returned_owner": false
+    },
+    {
+      "baseline_call": 541,
+      "probe": "fstatfs:expected_tip.jsonl",
+      "fault": "after",
+      "known_handles_closed": true,
+      "retained_files": 5,
+      "returned_owner": false
+    },
+    {
+      "baseline_call": 564,
+      "probe": "stat:expected_tip.jsonl",
+      "fault": "before",
+      "known_handles_closed": true,
+      "retained_files": 5,
+      "returned_owner": false
+    },
+    {
+      "baseline_call": 564,
+      "probe": "stat:expected_tip.jsonl",
+      "fault": "after",
+      "known_handles_closed": true,
+      "retained_files": 5,
+      "returned_owner": false
+    },
+    {
+      "baseline_call": 668,
+      "probe": "fstat:receipt_ack.jsonl",
+      "fault": "before",
+      "known_handles_closed": true,
+      "retained_files": 6,
+      "returned_owner": false
+    },
+    {
+      "baseline_call": 668,
+      "probe": "fstat:receipt_ack.jsonl",
+      "fault": "after",
+      "known_handles_closed": true,
+      "retained_files": 6,
+      "returned_owner": false
+    },
+    {
+      "baseline_call": 670,
+      "probe": "fstatfs:receipt_ack.jsonl",
+      "fault": "before",
+      "known_handles_closed": true,
+      "retained_files": 6,
+      "returned_owner": false
+    },
+    {
+      "baseline_call": 670,
+      "probe": "fstatfs:receipt_ack.jsonl",
+      "fault": "after",
+      "known_handles_closed": true,
+      "retained_files": 6,
+      "returned_owner": false
+    },
+    {
+      "baseline_call": 696,
+      "probe": "stat:receipt_ack.jsonl",
+      "fault": "before",
+      "known_handles_closed": true,
+      "retained_files": 6,
+      "returned_owner": false
+    },
+    {
+      "baseline_call": 696,
+      "probe": "stat:receipt_ack.jsonl",
+      "fault": "after",
+      "known_handles_closed": true,
+      "retained_files": 6,
+      "returned_owner": false
+    },
+    {
+      "baseline_call": 1067,
+      "probe": "pread:membership.jsonl",
+      "fault": "before",
+      "known_handles_closed": true,
+      "retained_files": 6,
+      "returned_owner": true
+    },
+    {
+      "baseline_call": 1067,
+      "probe": "pread:membership.jsonl",
+      "fault": "after",
+      "known_handles_closed": true,
+      "retained_files": 6,
+      "returned_owner": true
+    },
+    {
+      "baseline_call": 1295,
+      "probe": "pread:journal.jsonl",
+      "fault": "before",
+      "known_handles_closed": true,
+      "retained_files": 6,
+      "returned_owner": true
+    },
+    {
+      "baseline_call": 1295,
+      "probe": "pread:journal.jsonl",
+      "fault": "after",
+      "known_handles_closed": true,
+      "retained_files": 6,
+      "returned_owner": true
+    },
+    {
+      "baseline_call": 1531,
+      "probe": "pread:expected_tip.jsonl",
+      "fault": "before",
+      "known_handles_closed": true,
+      "retained_files": 6,
+      "returned_owner": true
+    },
+    {
+      "baseline_call": 1531,
+      "probe": "pread:expected_tip.jsonl",
+      "fault": "after",
+      "known_handles_closed": true,
+      "retained_files": 6,
+      "returned_owner": true
+    },
+    {
+      "baseline_call": 1775,
+      "probe": "pread:receipt_ack.jsonl",
+      "fault": "before",
+      "known_handles_closed": true,
+      "retained_files": 6,
+      "returned_owner": true
+    },
+    {
+      "baseline_call": 1775,
+      "probe": "pread:receipt_ack.jsonl",
+      "fault": "after",
+      "known_handles_closed": true,
+      "retained_files": 6,
+      "returned_owner": true
+    },
+    {
+      "baseline_call": 2861,
+      "probe": "fstat:/",
+      "fault": "before",
+      "known_handles_closed": true,
+      "retained_files": 6,
+      "returned_owner": true
+    },
+    {
+      "baseline_call": 2861,
+      "probe": "fstat:/",
+      "fault": "after",
+      "known_handles_closed": true,
+      "retained_files": 6,
+      "returned_owner": true
+    },
+    {
+      "baseline_call": 2862,
+      "probe": "fstat:home",
+      "fault": "before",
+      "known_handles_closed": true,
+      "retained_files": 6,
+      "returned_owner": true
+    },
+    {
+      "baseline_call": 2862,
+      "probe": "fstat:home",
+      "fault": "after",
+      "known_handles_closed": true,
+      "retained_files": 6,
+      "returned_owner": true
+    },
+    {
+      "baseline_call": 2863,
+      "probe": "stat:home",
+      "fault": "before",
+      "known_handles_closed": true,
+      "retained_files": 6,
+      "returned_owner": true
+    },
+    {
+      "baseline_call": 2863,
+      "probe": "stat:home",
+      "fault": "after",
+      "known_handles_closed": true,
+      "retained_files": 6,
+      "returned_owner": true
+    },
+    {
+      "baseline_call": 2864,
+      "probe": "fstat:store",
+      "fault": "before",
+      "known_handles_closed": true,
+      "retained_files": 6,
+      "returned_owner": true
+    },
+    {
+      "baseline_call": 2864,
+      "probe": "fstat:store",
+      "fault": "after",
+      "known_handles_closed": true,
+      "retained_files": 6,
+      "returned_owner": true
+    },
+    {
+      "baseline_call": 2865,
+      "probe": "stat:store",
+      "fault": "before",
+      "known_handles_closed": true,
+      "retained_files": 6,
+      "returned_owner": true
+    },
+    {
+      "baseline_call": 2865,
+      "probe": "stat:store",
+      "fault": "after",
+      "known_handles_closed": true,
+      "retained_files": 6,
+      "returned_owner": true
+    },
+    {
+      "baseline_call": 2866,
+      "probe": "fstatfs:store",
+      "fault": "before",
+      "known_handles_closed": true,
+      "retained_files": 6,
+      "returned_owner": true
+    },
+    {
+      "baseline_call": 2866,
+      "probe": "fstatfs:store",
+      "fault": "after",
+      "known_handles_closed": true,
+      "retained_files": 6,
+      "returned_owner": true
+    },
+    {
+      "baseline_call": 2867,
+      "probe": "scandir:store",
+      "fault": "before",
+      "known_handles_closed": true,
+      "retained_files": 6,
+      "returned_owner": true
+    },
+    {
+      "baseline_call": 2867,
+      "probe": "scandir:store",
+      "fault": "after",
+      "known_handles_closed": true,
+      "retained_files": 6,
+      "returned_owner": true
+    },
+    {
+      "baseline_call": 2868,
+      "probe": "fstat:pending.jsonl",
+      "fault": "before",
+      "known_handles_closed": true,
+      "retained_files": 6,
+      "returned_owner": true
+    },
+    {
+      "baseline_call": 2868,
+      "probe": "fstat:pending.jsonl",
+      "fault": "after",
+      "known_handles_closed": true,
+      "retained_files": 6,
+      "returned_owner": true
+    },
+    {
+      "baseline_call": 2869,
+      "probe": "stat:pending.jsonl",
+      "fault": "before",
+      "known_handles_closed": true,
+      "retained_files": 6,
+      "returned_owner": true
+    },
+    {
+      "baseline_call": 2869,
+      "probe": "stat:pending.jsonl",
+      "fault": "after",
+      "known_handles_closed": true,
+      "retained_files": 6,
+      "returned_owner": true
+    },
+    {
+      "baseline_call": 2870,
+      "probe": "fstatfs:pending.jsonl",
+      "fault": "before",
+      "known_handles_closed": true,
+      "retained_files": 6,
+      "returned_owner": true
+    },
+    {
+      "baseline_call": 2870,
+      "probe": "fstatfs:pending.jsonl",
+      "fault": "after",
+      "known_handles_closed": true,
+      "retained_files": 6,
+      "returned_owner": true
+    },
+    {
+      "baseline_call": 2871,
+      "probe": "pread:pending.jsonl",
+      "fault": "before",
+      "known_handles_closed": true,
+      "retained_files": 6,
+      "returned_owner": true
+    },
+    {
+      "baseline_call": 2871,
+      "probe": "pread:pending.jsonl",
+      "fault": "after",
+      "known_handles_closed": true,
+      "retained_files": 6,
+      "returned_owner": true
+    },
+    {
+      "baseline_call": 2872,
+      "probe": "fstat:seen-runs.jsonl",
+      "fault": "before",
+      "known_handles_closed": true,
+      "retained_files": 6,
+      "returned_owner": true
+    },
+    {
+      "baseline_call": 2872,
+      "probe": "fstat:seen-runs.jsonl",
+      "fault": "after",
+      "known_handles_closed": true,
+      "retained_files": 6,
+      "returned_owner": true
+    },
+    {
+      "baseline_call": 2873,
+      "probe": "stat:seen-runs.jsonl",
+      "fault": "before",
+      "known_handles_closed": true,
+      "retained_files": 6,
+      "returned_owner": true
+    },
+    {
+      "baseline_call": 2873,
+      "probe": "stat:seen-runs.jsonl",
+      "fault": "after",
+      "known_handles_closed": true,
+      "retained_files": 6,
+      "returned_owner": true
+    },
+    {
+      "baseline_call": 2874,
+      "probe": "fstatfs:seen-runs.jsonl",
+      "fault": "before",
+      "known_handles_closed": true,
+      "retained_files": 6,
+      "returned_owner": true
+    },
+    {
+      "baseline_call": 2874,
+      "probe": "fstatfs:seen-runs.jsonl",
+      "fault": "after",
+      "known_handles_closed": true,
+      "retained_files": 6,
+      "returned_owner": true
+    },
+    {
+      "baseline_call": 2875,
+      "probe": "pread:seen-runs.jsonl",
+      "fault": "before",
+      "known_handles_closed": true,
+      "retained_files": 6,
+      "returned_owner": true
+    },
+    {
+      "baseline_call": 2875,
+      "probe": "pread:seen-runs.jsonl",
+      "fault": "after",
+      "known_handles_closed": true,
+      "retained_files": 6,
+      "returned_owner": true
+    },
+    {
+      "baseline_call": 2876,
+      "probe": "fstat:membership.jsonl",
+      "fault": "before",
+      "known_handles_closed": true,
+      "retained_files": 6,
+      "returned_owner": true
+    },
+    {
+      "baseline_call": 2876,
+      "probe": "fstat:membership.jsonl",
+      "fault": "after",
+      "known_handles_closed": true,
+      "retained_files": 6,
+      "returned_owner": true
+    },
+    {
+      "baseline_call": 2877,
+      "probe": "stat:membership.jsonl",
+      "fault": "before",
+      "known_handles_closed": true,
+      "retained_files": 6,
+      "returned_owner": true
+    },
+    {
+      "baseline_call": 2877,
+      "probe": "stat:membership.jsonl",
+      "fault": "after",
+      "known_handles_closed": true,
+      "retained_files": 6,
+      "returned_owner": true
+    },
+    {
+      "baseline_call": 2878,
+      "probe": "fstatfs:membership.jsonl",
+      "fault": "before",
+      "known_handles_closed": true,
+      "retained_files": 6,
+      "returned_owner": true
+    },
+    {
+      "baseline_call": 2878,
+      "probe": "fstatfs:membership.jsonl",
+      "fault": "after",
+      "known_handles_closed": true,
+      "retained_files": 6,
+      "returned_owner": true
+    },
+    {
+      "baseline_call": 2879,
+      "probe": "pread:membership.jsonl",
+      "fault": "before",
+      "known_handles_closed": true,
+      "retained_files": 6,
+      "returned_owner": true
+    },
+    {
+      "baseline_call": 2879,
+      "probe": "pread:membership.jsonl",
+      "fault": "after",
+      "known_handles_closed": true,
+      "retained_files": 6,
+      "returned_owner": true
+    },
+    {
+      "baseline_call": 2880,
+      "probe": "fstat:journal.jsonl",
+      "fault": "before",
+      "known_handles_closed": true,
+      "retained_files": 6,
+      "returned_owner": true
+    },
+    {
+      "baseline_call": 2880,
+      "probe": "fstat:journal.jsonl",
+      "fault": "after",
+      "known_handles_closed": true,
+      "retained_files": 6,
+      "returned_owner": true
+    },
+    {
+      "baseline_call": 2881,
+      "probe": "stat:journal.jsonl",
+      "fault": "before",
+      "known_handles_closed": true,
+      "retained_files": 6,
+      "returned_owner": true
+    },
+    {
+      "baseline_call": 2881,
+      "probe": "stat:journal.jsonl",
+      "fault": "after",
+      "known_handles_closed": true,
+      "retained_files": 6,
+      "returned_owner": true
+    },
+    {
+      "baseline_call": 2882,
+      "probe": "fstatfs:journal.jsonl",
+      "fault": "before",
+      "known_handles_closed": true,
+      "retained_files": 6,
+      "returned_owner": true
+    },
+    {
+      "baseline_call": 2882,
+      "probe": "fstatfs:journal.jsonl",
+      "fault": "after",
+      "known_handles_closed": true,
+      "retained_files": 6,
+      "returned_owner": true
+    },
+    {
+      "baseline_call": 2883,
+      "probe": "pread:journal.jsonl",
+      "fault": "before",
+      "known_handles_closed": true,
+      "retained_files": 6,
+      "returned_owner": true
+    },
+    {
+      "baseline_call": 2883,
+      "probe": "pread:journal.jsonl",
+      "fault": "after",
+      "known_handles_closed": true,
+      "retained_files": 6,
+      "returned_owner": true
+    },
+    {
+      "baseline_call": 2884,
+      "probe": "fstat:expected_tip.jsonl",
+      "fault": "before",
+      "known_handles_closed": true,
+      "retained_files": 6,
+      "returned_owner": true
+    },
+    {
+      "baseline_call": 2884,
+      "probe": "fstat:expected_tip.jsonl",
+      "fault": "after",
+      "known_handles_closed": true,
+      "retained_files": 6,
+      "returned_owner": true
+    },
+    {
+      "baseline_call": 2885,
+      "probe": "stat:expected_tip.jsonl",
+      "fault": "before",
+      "known_handles_closed": true,
+      "retained_files": 6,
+      "returned_owner": true
+    },
+    {
+      "baseline_call": 2885,
+      "probe": "stat:expected_tip.jsonl",
+      "fault": "after",
+      "known_handles_closed": true,
+      "retained_files": 6,
+      "returned_owner": true
+    },
+    {
+      "baseline_call": 2886,
+      "probe": "fstatfs:expected_tip.jsonl",
+      "fault": "before",
+      "known_handles_closed": true,
+      "retained_files": 6,
+      "returned_owner": true
+    },
+    {
+      "baseline_call": 2886,
+      "probe": "fstatfs:expected_tip.jsonl",
+      "fault": "after",
+      "known_handles_closed": true,
+      "retained_files": 6,
+      "returned_owner": true
+    },
+    {
+      "baseline_call": 2887,
+      "probe": "pread:expected_tip.jsonl",
+      "fault": "before",
+      "known_handles_closed": true,
+      "retained_files": 6,
+      "returned_owner": true
+    },
+    {
+      "baseline_call": 2887,
+      "probe": "pread:expected_tip.jsonl",
+      "fault": "after",
+      "known_handles_closed": true,
+      "retained_files": 6,
+      "returned_owner": true
+    },
+    {
+      "baseline_call": 2888,
+      "probe": "fstat:receipt_ack.jsonl",
+      "fault": "before",
+      "known_handles_closed": true,
+      "retained_files": 6,
+      "returned_owner": true
+    },
+    {
+      "baseline_call": 2888,
+      "probe": "fstat:receipt_ack.jsonl",
+      "fault": "after",
+      "known_handles_closed": true,
+      "retained_files": 6,
+      "returned_owner": true
+    },
+    {
+      "baseline_call": 2889,
+      "probe": "stat:receipt_ack.jsonl",
+      "fault": "before",
+      "known_handles_closed": true,
+      "retained_files": 6,
+      "returned_owner": true
+    },
+    {
+      "baseline_call": 2889,
+      "probe": "stat:receipt_ack.jsonl",
+      "fault": "after",
+      "known_handles_closed": true,
+      "retained_files": 6,
+      "returned_owner": true
+    },
+    {
+      "baseline_call": 2890,
+      "probe": "fstatfs:receipt_ack.jsonl",
+      "fault": "before",
+      "known_handles_closed": true,
+      "retained_files": 6,
+      "returned_owner": true
+    },
+    {
+      "baseline_call": 2890,
+      "probe": "fstatfs:receipt_ack.jsonl",
+      "fault": "after",
+      "known_handles_closed": true,
+      "retained_files": 6,
+      "returned_owner": true
+    },
+    {
+      "baseline_call": 2891,
+      "probe": "pread:receipt_ack.jsonl",
+      "fault": "before",
+      "known_handles_closed": true,
+      "retained_files": 6,
+      "returned_owner": true
+    },
+    {
+      "baseline_call": 2891,
+      "probe": "pread:receipt_ack.jsonl",
+      "fault": "after",
+      "known_handles_closed": true,
+      "retained_files": 6,
+      "returned_owner": true
+    }
+  ],
+  "malformed_record_cases": [
+    {
+      "stream": "membership",
+      "mutation": "top.format",
+      "prior_streams_preserved": 0,
+      "no_append_or_ack": true
+    },
+    {
+      "stream": "membership",
+      "mutation": "top.namespace_id",
+      "prior_streams_preserved": 0,
+      "no_append_or_ack": true
+    },
+    {
+      "stream": "membership",
+      "mutation": "top.owner_token",
+      "prior_streams_preserved": 0,
+      "no_append_or_ack": true
+    },
+    {
+      "stream": "membership",
+      "mutation": "top.declared_store_id",
+      "prior_streams_preserved": 0,
+      "no_append_or_ack": true
+    },
+    {
+      "stream": "membership",
+      "mutation": "top.stream",
+      "prior_streams_preserved": 0,
+      "no_append_or_ack": true
+    },
+    {
+      "stream": "membership",
+      "mutation": "top.sequence",
+      "prior_streams_preserved": 0,
+      "no_append_or_ack": true
+    },
+    {
+      "stream": "membership",
+      "mutation": "top.previous_record_sha256",
+      "prior_streams_preserved": 0,
+      "no_append_or_ack": true
+    },
+    {
+      "stream": "membership",
+      "mutation": "top.operation_id",
+      "prior_streams_preserved": 0,
+      "no_append_or_ack": true
+    },
+    {
+      "stream": "membership",
+      "mutation": "top.resource_id",
+      "prior_streams_preserved": 0,
+      "no_append_or_ack": true
+    },
+    {
+      "stream": "membership",
+      "mutation": "original_run.clock_epoch_id",
+      "prior_streams_preserved": 0,
+      "no_append_or_ack": true
+    },
+    {
+      "stream": "membership",
+      "mutation": "original_run.contract_sha256",
+      "prior_streams_preserved": 0,
+      "no_append_or_ack": true
+    },
+    {
+      "stream": "membership",
+      "mutation": "original_run.deadline_monotonic_ns",
+      "prior_streams_preserved": 0,
+      "no_append_or_ack": true
+    },
+    {
+      "stream": "membership",
+      "mutation": "original_run.expires_at_unix_ms",
+      "prior_streams_preserved": 0,
+      "no_append_or_ack": true
+    },
+    {
+      "stream": "membership",
+      "mutation": "original_run.owner_sha256",
+      "prior_streams_preserved": 0,
+      "no_append_or_ack": true
+    },
+    {
+      "stream": "membership",
+      "mutation": "original_run.plane",
+      "prior_streams_preserved": 0,
+      "no_append_or_ack": true
+    },
+    {
+      "stream": "membership",
+      "mutation": "original_run.public_profile_sha256",
+      "prior_streams_preserved": 0,
+      "no_append_or_ack": true
+    },
+    {
+      "stream": "membership",
+      "mutation": "original_run.run_id",
+      "prior_streams_preserved": 0,
+      "no_append_or_ack": true
+    },
+    {
+      "stream": "membership",
+      "mutation": "original_run.started_monotonic_ns",
+      "prior_streams_preserved": 0,
+      "no_append_or_ack": true
+    },
+    {
+      "stream": "membership",
+      "mutation": "original_run.started_unix_ms",
+      "prior_streams_preserved": 0,
+      "no_append_or_ack": true
+    },
+    {
+      "stream": "membership",
+      "mutation": "payload.family",
+      "prior_streams_preserved": 0,
+      "no_append_or_ack": true
+    },
+    {
+      "stream": "membership",
+      "mutation": "payload.journal_sequence",
+      "prior_streams_preserved": 0,
+      "no_append_or_ack": true
+    },
+    {
+      "stream": "membership",
+      "mutation": "payload.public_intent_sha256",
+      "prior_streams_preserved": 0,
+      "no_append_or_ack": true
+    },
+    {
+      "stream": "membership",
+      "mutation": "payload.retained_run_id",
+      "prior_streams_preserved": 0,
+      "no_append_or_ack": true
+    },
+    {
+      "stream": "membership",
+      "mutation": "payload.seen_run_reservation",
+      "prior_streams_preserved": 0,
+      "no_append_or_ack": true
+    },
+    {
+      "stream": "membership",
+      "mutation": "duplicate_top",
+      "prior_streams_preserved": 0,
+      "no_append_or_ack": true
+    },
+    {
+      "stream": "membership",
+      "mutation": "duplicate_payload",
+      "prior_streams_preserved": 0,
+      "no_append_or_ack": true
+    },
+    {
+      "stream": "membership",
+      "mutation": "extra_top",
+      "prior_streams_preserved": 0,
+      "no_append_or_ack": true
+    },
+    {
+      "stream": "membership",
+      "mutation": "missing_top",
+      "prior_streams_preserved": 0,
+      "no_append_or_ack": true
+    },
+    {
+      "stream": "membership",
+      "mutation": "no_lf",
+      "prior_streams_preserved": 0,
+      "no_append_or_ack": true
+    },
+    {
+      "stream": "membership",
+      "mutation": "crlf",
+      "prior_streams_preserved": 0,
+      "no_append_or_ack": true
+    },
+    {
+      "stream": "membership",
+      "mutation": "extra_lf",
+      "prior_streams_preserved": 0,
+      "no_append_or_ack": true
+    },
+    {
+      "stream": "membership",
+      "mutation": "leading_space",
+      "prior_streams_preserved": 0,
+      "no_append_or_ack": true
+    },
+    {
+      "stream": "membership",
+      "mutation": "nonascii",
+      "prior_streams_preserved": 0,
+      "no_append_or_ack": true
+    },
+    {
+      "stream": "membership",
+      "mutation": "oversize",
+      "prior_streams_preserved": 0,
+      "no_append_or_ack": true
+    },
+    {
+      "stream": "journal",
+      "mutation": "top.format",
+      "prior_streams_preserved": 1,
+      "no_append_or_ack": true
+    },
+    {
+      "stream": "journal",
+      "mutation": "top.namespace_id",
+      "prior_streams_preserved": 1,
+      "no_append_or_ack": true
+    },
+    {
+      "stream": "journal",
+      "mutation": "top.owner_token",
+      "prior_streams_preserved": 1,
+      "no_append_or_ack": true
+    },
+    {
+      "stream": "journal",
+      "mutation": "top.declared_store_id",
+      "prior_streams_preserved": 1,
+      "no_append_or_ack": true
+    },
+    {
+      "stream": "journal",
+      "mutation": "top.stream",
+      "prior_streams_preserved": 1,
+      "no_append_or_ack": true
+    },
+    {
+      "stream": "journal",
+      "mutation": "top.sequence",
+      "prior_streams_preserved": 1,
+      "no_append_or_ack": true
+    },
+    {
+      "stream": "journal",
+      "mutation": "top.previous_record_sha256",
+      "prior_streams_preserved": 1,
+      "no_append_or_ack": true
+    },
+    {
+      "stream": "journal",
+      "mutation": "top.operation_id",
+      "prior_streams_preserved": 1,
+      "no_append_or_ack": true
+    },
+    {
+      "stream": "journal",
+      "mutation": "top.resource_id",
+      "prior_streams_preserved": 1,
+      "no_append_or_ack": true
+    },
+    {
+      "stream": "journal",
+      "mutation": "original_run.clock_epoch_id",
+      "prior_streams_preserved": 1,
+      "no_append_or_ack": true
+    },
+    {
+      "stream": "journal",
+      "mutation": "original_run.contract_sha256",
+      "prior_streams_preserved": 1,
+      "no_append_or_ack": true
+    },
+    {
+      "stream": "journal",
+      "mutation": "original_run.deadline_monotonic_ns",
+      "prior_streams_preserved": 1,
+      "no_append_or_ack": true
+    },
+    {
+      "stream": "journal",
+      "mutation": "original_run.expires_at_unix_ms",
+      "prior_streams_preserved": 1,
+      "no_append_or_ack": true
+    },
+    {
+      "stream": "journal",
+      "mutation": "original_run.owner_sha256",
+      "prior_streams_preserved": 1,
+      "no_append_or_ack": true
+    },
+    {
+      "stream": "journal",
+      "mutation": "original_run.plane",
+      "prior_streams_preserved": 1,
+      "no_append_or_ack": true
+    },
+    {
+      "stream": "journal",
+      "mutation": "original_run.public_profile_sha256",
+      "prior_streams_preserved": 1,
+      "no_append_or_ack": true
+    },
+    {
+      "stream": "journal",
+      "mutation": "original_run.run_id",
+      "prior_streams_preserved": 1,
+      "no_append_or_ack": true
+    },
+    {
+      "stream": "journal",
+      "mutation": "original_run.started_monotonic_ns",
+      "prior_streams_preserved": 1,
+      "no_append_or_ack": true
+    },
+    {
+      "stream": "journal",
+      "mutation": "original_run.started_unix_ms",
+      "prior_streams_preserved": 1,
+      "no_append_or_ack": true
+    },
+    {
+      "stream": "journal",
+      "mutation": "payload.family",
+      "prior_streams_preserved": 1,
+      "no_append_or_ack": true
+    },
+    {
+      "stream": "journal",
+      "mutation": "payload.membership_record_sha256",
+      "prior_streams_preserved": 1,
+      "no_append_or_ack": true
+    },
+    {
+      "stream": "journal",
+      "mutation": "payload.public_intent_sha256",
+      "prior_streams_preserved": 1,
+      "no_append_or_ack": true
+    },
+    {
+      "stream": "journal",
+      "mutation": "duplicate_top",
+      "prior_streams_preserved": 1,
+      "no_append_or_ack": true
+    },
+    {
+      "stream": "journal",
+      "mutation": "duplicate_payload",
+      "prior_streams_preserved": 1,
+      "no_append_or_ack": true
+    },
+    {
+      "stream": "journal",
+      "mutation": "extra_top",
+      "prior_streams_preserved": 1,
+      "no_append_or_ack": true
+    },
+    {
+      "stream": "journal",
+      "mutation": "missing_top",
+      "prior_streams_preserved": 1,
+      "no_append_or_ack": true
+    },
+    {
+      "stream": "journal",
+      "mutation": "no_lf",
+      "prior_streams_preserved": 1,
+      "no_append_or_ack": true
+    },
+    {
+      "stream": "journal",
+      "mutation": "crlf",
+      "prior_streams_preserved": 1,
+      "no_append_or_ack": true
+    },
+    {
+      "stream": "journal",
+      "mutation": "extra_lf",
+      "prior_streams_preserved": 1,
+      "no_append_or_ack": true
+    },
+    {
+      "stream": "journal",
+      "mutation": "leading_space",
+      "prior_streams_preserved": 1,
+      "no_append_or_ack": true
+    },
+    {
+      "stream": "journal",
+      "mutation": "nonascii",
+      "prior_streams_preserved": 1,
+      "no_append_or_ack": true
+    },
+    {
+      "stream": "journal",
+      "mutation": "oversize",
+      "prior_streams_preserved": 1,
+      "no_append_or_ack": true
+    },
+    {
+      "stream": "expected_tip",
+      "mutation": "top.format",
+      "prior_streams_preserved": 2,
+      "no_append_or_ack": true
+    },
+    {
+      "stream": "expected_tip",
+      "mutation": "top.namespace_id",
+      "prior_streams_preserved": 2,
+      "no_append_or_ack": true
+    },
+    {
+      "stream": "expected_tip",
+      "mutation": "top.owner_token",
+      "prior_streams_preserved": 2,
+      "no_append_or_ack": true
+    },
+    {
+      "stream": "expected_tip",
+      "mutation": "top.declared_store_id",
+      "prior_streams_preserved": 2,
+      "no_append_or_ack": true
+    },
+    {
+      "stream": "expected_tip",
+      "mutation": "top.stream",
+      "prior_streams_preserved": 2,
+      "no_append_or_ack": true
+    },
+    {
+      "stream": "expected_tip",
+      "mutation": "top.sequence",
+      "prior_streams_preserved": 2,
+      "no_append_or_ack": true
+    },
+    {
+      "stream": "expected_tip",
+      "mutation": "top.previous_record_sha256",
+      "prior_streams_preserved": 2,
+      "no_append_or_ack": true
+    },
+    {
+      "stream": "expected_tip",
+      "mutation": "top.operation_id",
+      "prior_streams_preserved": 2,
+      "no_append_or_ack": true
+    },
+    {
+      "stream": "expected_tip",
+      "mutation": "top.resource_id",
+      "prior_streams_preserved": 2,
+      "no_append_or_ack": true
+    },
+    {
+      "stream": "expected_tip",
+      "mutation": "original_run.clock_epoch_id",
+      "prior_streams_preserved": 2,
+      "no_append_or_ack": true
+    },
+    {
+      "stream": "expected_tip",
+      "mutation": "original_run.contract_sha256",
+      "prior_streams_preserved": 2,
+      "no_append_or_ack": true
+    },
+    {
+      "stream": "expected_tip",
+      "mutation": "original_run.deadline_monotonic_ns",
+      "prior_streams_preserved": 2,
+      "no_append_or_ack": true
+    },
+    {
+      "stream": "expected_tip",
+      "mutation": "original_run.expires_at_unix_ms",
+      "prior_streams_preserved": 2,
+      "no_append_or_ack": true
+    },
+    {
+      "stream": "expected_tip",
+      "mutation": "original_run.owner_sha256",
+      "prior_streams_preserved": 2,
+      "no_append_or_ack": true
+    },
+    {
+      "stream": "expected_tip",
+      "mutation": "original_run.plane",
+      "prior_streams_preserved": 2,
+      "no_append_or_ack": true
+    },
+    {
+      "stream": "expected_tip",
+      "mutation": "original_run.public_profile_sha256",
+      "prior_streams_preserved": 2,
+      "no_append_or_ack": true
+    },
+    {
+      "stream": "expected_tip",
+      "mutation": "original_run.run_id",
+      "prior_streams_preserved": 2,
+      "no_append_or_ack": true
+    },
+    {
+      "stream": "expected_tip",
+      "mutation": "original_run.started_monotonic_ns",
+      "prior_streams_preserved": 2,
+      "no_append_or_ack": true
+    },
+    {
+      "stream": "expected_tip",
+      "mutation": "original_run.started_unix_ms",
+      "prior_streams_preserved": 2,
+      "no_append_or_ack": true
+    },
+    {
+      "stream": "expected_tip",
+      "mutation": "payload.journal_record_sha256",
+      "prior_streams_preserved": 2,
+      "no_append_or_ack": true
+    },
+    {
+      "stream": "expected_tip",
+      "mutation": "payload.journal_sequence",
+      "prior_streams_preserved": 2,
+      "no_append_or_ack": true
+    },
+    {
+      "stream": "expected_tip",
+      "mutation": "payload.membership_record_sha256",
+      "prior_streams_preserved": 2,
+      "no_append_or_ack": true
+    },
+    {
+      "stream": "expected_tip",
+      "mutation": "payload.tip_independence",
+      "prior_streams_preserved": 2,
+      "no_append_or_ack": true
+    },
+    {
+      "stream": "expected_tip",
+      "mutation": "duplicate_top",
+      "prior_streams_preserved": 2,
+      "no_append_or_ack": true
+    },
+    {
+      "stream": "expected_tip",
+      "mutation": "duplicate_payload",
+      "prior_streams_preserved": 2,
+      "no_append_or_ack": true
+    },
+    {
+      "stream": "expected_tip",
+      "mutation": "extra_top",
+      "prior_streams_preserved": 2,
+      "no_append_or_ack": true
+    },
+    {
+      "stream": "expected_tip",
+      "mutation": "missing_top",
+      "prior_streams_preserved": 2,
+      "no_append_or_ack": true
+    },
+    {
+      "stream": "expected_tip",
+      "mutation": "no_lf",
+      "prior_streams_preserved": 2,
+      "no_append_or_ack": true
+    },
+    {
+      "stream": "expected_tip",
+      "mutation": "crlf",
+      "prior_streams_preserved": 2,
+      "no_append_or_ack": true
+    },
+    {
+      "stream": "expected_tip",
+      "mutation": "extra_lf",
+      "prior_streams_preserved": 2,
+      "no_append_or_ack": true
+    },
+    {
+      "stream": "expected_tip",
+      "mutation": "leading_space",
+      "prior_streams_preserved": 2,
+      "no_append_or_ack": true
+    },
+    {
+      "stream": "expected_tip",
+      "mutation": "nonascii",
+      "prior_streams_preserved": 2,
+      "no_append_or_ack": true
+    },
+    {
+      "stream": "expected_tip",
+      "mutation": "oversize",
+      "prior_streams_preserved": 2,
+      "no_append_or_ack": true
+    },
+    {
+      "stream": "receipt_ack",
+      "mutation": "top.format",
+      "prior_streams_preserved": 3,
+      "no_append_or_ack": true
+    },
+    {
+      "stream": "receipt_ack",
+      "mutation": "top.namespace_id",
+      "prior_streams_preserved": 3,
+      "no_append_or_ack": true
+    },
+    {
+      "stream": "receipt_ack",
+      "mutation": "top.owner_token",
+      "prior_streams_preserved": 3,
+      "no_append_or_ack": true
+    },
+    {
+      "stream": "receipt_ack",
+      "mutation": "top.declared_store_id",
+      "prior_streams_preserved": 3,
+      "no_append_or_ack": true
+    },
+    {
+      "stream": "receipt_ack",
+      "mutation": "top.stream",
+      "prior_streams_preserved": 3,
+      "no_append_or_ack": true
+    },
+    {
+      "stream": "receipt_ack",
+      "mutation": "top.sequence",
+      "prior_streams_preserved": 3,
+      "no_append_or_ack": true
+    },
+    {
+      "stream": "receipt_ack",
+      "mutation": "top.previous_record_sha256",
+      "prior_streams_preserved": 3,
+      "no_append_or_ack": true
+    },
+    {
+      "stream": "receipt_ack",
+      "mutation": "top.operation_id",
+      "prior_streams_preserved": 3,
+      "no_append_or_ack": true
+    },
+    {
+      "stream": "receipt_ack",
+      "mutation": "top.resource_id",
+      "prior_streams_preserved": 3,
+      "no_append_or_ack": true
+    },
+    {
+      "stream": "receipt_ack",
+      "mutation": "original_run.clock_epoch_id",
+      "prior_streams_preserved": 3,
+      "no_append_or_ack": true
+    },
+    {
+      "stream": "receipt_ack",
+      "mutation": "original_run.contract_sha256",
+      "prior_streams_preserved": 3,
+      "no_append_or_ack": true
+    },
+    {
+      "stream": "receipt_ack",
+      "mutation": "original_run.deadline_monotonic_ns",
+      "prior_streams_preserved": 3,
+      "no_append_or_ack": true
+    },
+    {
+      "stream": "receipt_ack",
+      "mutation": "original_run.expires_at_unix_ms",
+      "prior_streams_preserved": 3,
+      "no_append_or_ack": true
+    },
+    {
+      "stream": "receipt_ack",
+      "mutation": "original_run.owner_sha256",
+      "prior_streams_preserved": 3,
+      "no_append_or_ack": true
+    },
+    {
+      "stream": "receipt_ack",
+      "mutation": "original_run.plane",
+      "prior_streams_preserved": 3,
+      "no_append_or_ack": true
+    },
+    {
+      "stream": "receipt_ack",
+      "mutation": "original_run.public_profile_sha256",
+      "prior_streams_preserved": 3,
+      "no_append_or_ack": true
+    },
+    {
+      "stream": "receipt_ack",
+      "mutation": "original_run.run_id",
+      "prior_streams_preserved": 3,
+      "no_append_or_ack": true
+    },
+    {
+      "stream": "receipt_ack",
+      "mutation": "original_run.started_monotonic_ns",
+      "prior_streams_preserved": 3,
+      "no_append_or_ack": true
+    },
+    {
+      "stream": "receipt_ack",
+      "mutation": "original_run.started_unix_ms",
+      "prior_streams_preserved": 3,
+      "no_append_or_ack": true
+    },
+    {
+      "stream": "receipt_ack",
+      "mutation": "payload.caller_confirmation",
+      "prior_streams_preserved": 3,
+      "no_append_or_ack": true
+    },
+    {
+      "stream": "receipt_ack",
+      "mutation": "payload.journal_record_sha256",
+      "prior_streams_preserved": 3,
+      "no_append_or_ack": true
+    },
+    {
+      "stream": "receipt_ack",
+      "mutation": "payload.receipt_sha256",
+      "prior_streams_preserved": 3,
+      "no_append_or_ack": true
+    },
+    {
+      "stream": "receipt_ack",
+      "mutation": "payload.tip_record_sha256",
+      "prior_streams_preserved": 3,
+      "no_append_or_ack": true
+    },
+    {
+      "stream": "receipt_ack",
+      "mutation": "duplicate_top",
+      "prior_streams_preserved": 3,
+      "no_append_or_ack": true
+    },
+    {
+      "stream": "receipt_ack",
+      "mutation": "duplicate_payload",
+      "prior_streams_preserved": 3,
+      "no_append_or_ack": true
+    },
+    {
+      "stream": "receipt_ack",
+      "mutation": "extra_top",
+      "prior_streams_preserved": 3,
+      "no_append_or_ack": true
+    },
+    {
+      "stream": "receipt_ack",
+      "mutation": "missing_top",
+      "prior_streams_preserved": 3,
+      "no_append_or_ack": true
+    },
+    {
+      "stream": "receipt_ack",
+      "mutation": "no_lf",
+      "prior_streams_preserved": 3,
+      "no_append_or_ack": true
+    },
+    {
+      "stream": "receipt_ack",
+      "mutation": "crlf",
+      "prior_streams_preserved": 3,
+      "no_append_or_ack": true
+    },
+    {
+      "stream": "receipt_ack",
+      "mutation": "extra_lf",
+      "prior_streams_preserved": 3,
+      "no_append_or_ack": true
+    },
+    {
+      "stream": "receipt_ack",
+      "mutation": "leading_space",
+      "prior_streams_preserved": 3,
+      "no_append_or_ack": true
+    },
+    {
+      "stream": "receipt_ack",
+      "mutation": "nonascii",
+      "prior_streams_preserved": 3,
+      "no_append_or_ack": true
+    },
+    {
+      "stream": "receipt_ack",
+      "mutation": "oversize",
+      "prior_streams_preserved": 3,
+      "no_append_or_ack": true
+    }
+  ],
+  "scope": "Simulated first/last fstat/stat/scandir/fstatfs/pread failure boundaries and raw public grammar/binding checks, no Linux qualification."
+}

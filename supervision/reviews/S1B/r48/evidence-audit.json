@@ -1,0 +1,241 @@
+{
+  "at_utc": "2026-09-09T21:40:02.258439+00:00",
+  "status": "PASS_EVIDENCE_AUDIT",
+  "author_commands": [
+    {
+      "run": "20260909T211148-reviewer-reproduction-c0c569",
+      "exit_code": 1,
+      "input_count": 812,
+      "different_from_final": [
+        "application/app/Kernel/Tenancy/BelongsToTenant.php",
+        "application/app/Kernel/Tenancy/TenantQueryBuilder.php",
+        "application/app/Kernel/Tenancy/UnsupportedTenantMutationException.php",
+        "application/tests/Feature/TenantMutationBoundaryTest.php",
+        "application/tests/Support/Foundation/README.md"
+      ],
+      "final_input_identity": false,
+      "helper_sha256": "9c3a99112a3190c2f92a3bca9ec9274937e7b4847766795c5a2bb1ba3a49dfe5",
+      "extra_inputs": [
+        {
+          "path": "work/tenant-write-repair/probes/TenantWriteIndependentTest.php",
+          "bytes": 2810,
+          "sha256": "2101a20507d37c8eb77ea1362189493ee4482fa1d672e4596acafda97661bd1f"
+        }
+      ],
+      "raw_log_sha256": "9fdb15735bd93360e352ef25c201e83834169fd5f1b102901c8e830bc6e4b3fb",
+      "log_tail": "PHPUnit 12.5.34 by Sebastian Bergmann and contributors.\r\n\r\nRuntime:       PHP 8.3.30\nConfiguration: C:\\Users\\Kidus\\Documents\\ChatGPT\\Lapay\\application\\phpunit.xml\n\r\n\u001b[41;37mF\u001b[0m                                                                   1 / 1 (100%)\r\n\r\nTime: 00:00.539, Memory: 36.00 MB\r\n\r\nThere was 1 failure:\n\n1) TenantWriteIndependentTest::test_normal_eloquent_writes_cannot_bypass_tenant_validation\nOrdinary Eloquent write APIs bypass tenant validation\nFailed asserting that two arrays are identical.\n--- Expected\n+++ Actual\n@@ @@\n-Array &0 []\n+Array &0 [\n+    0 => 'bulk_insert_foreign',\n+    1 => 'bulk_insert_or_ignore_foreign',\n+    2 => 'bulk_upsert_foreign',\n+    3 => 'bulk_update_tenant',\n+    4 => 'existing_foreign_model_increment',\n+]\n\r\nC:\\Users\\Kidus\\Documents\\ChatGPT\\Lapay\\work\\tenant-write-repair\\probes\\TenantWriteIndependentTest.php:40\n\n\u001b[37;41mFAILURES!\u001b[0m\r\n\u001b[37;41mTests: 1\u001b[0m\u001b[37;41m, Assertions: 2\u001b[0m\u001b[37;41m, Failures: 1\u001b[0m\u001b[37;41m.\u001b[0m\r\n"
+    },
+    {
+      "run": "20260909T211507-reviewer-repaired-6e65a0",
+      "exit_code": 0,
+      "input_count": 814,
+      "different_from_final": [
+        "application/app/Kernel/Tenancy/TenantQueryBuilder.php",
+        "application/tests/Feature/TenantMutationBoundaryTest.php",
+        "application/tests/Support/Foundation/README.md"
+      ],
+      "final_input_identity": false,
+      "helper_sha256": "9c3a99112a3190c2f92a3bca9ec9274937e7b4847766795c5a2bb1ba3a49dfe5",
+      "extra_inputs": [
+        {
+          "path": "work/tenant-write-repair/probes/TenantWriteIndependentTest.php",
+          "bytes": 2810,
+          "sha256": "2101a20507d37c8eb77ea1362189493ee4482fa1d672e4596acafda97661bd1f"
+        }
+      ],
+      "raw_log_sha256": "8130b46105efb0c1ef596910632d2bee4ca18cb79eb6e93f36f1d1a1f403df5e",
+      "log_tail": "PHPUnit 12.5.34 by Sebastian Bergmann and contributors.\r\n\r\nRuntime:       PHP 8.3.30\nConfiguration: C:\\Users\\Kidus\\Documents\\ChatGPT\\Lapay\\application\\phpunit.xml\n\r\n.                                                                   1 / 1 (100%)\r\n\r\nTime: 00:00.295, Memory: 36.00 MB\r\n\r\n\u001b[30;42mOK (1 test, 2 assertions)\u001b[0m\r\n"
+    },
+    {
+      "run": "20260909T211508-static-initial-3da4a1",
+      "exit_code": 1,
+      "input_count": 814,
+      "different_from_final": [
+        "application/app/Kernel/Tenancy/TenantQueryBuilder.php",
+        "application/tests/Feature/TenantMutationBoundaryTest.php",
+        "application/tests/Support/Foundation/README.md"
+      ],
+      "final_input_identity": false,
+      "helper_sha256": "9c3a99112a3190c2f92a3bca9ec9274937e7b4847766795c5a2bb1ba3a49dfe5",
+      "extra_inputs": [],
+      "raw_log_sha256": "a559c6c26550edaf6ebc1de31863398ca35f8dfb71ba6d4c800582ee3abdd0d7",
+      "log_tail": "Note: Using configuration file C:\\Users\\Kidus\\Documents\\ChatGPT\\Lapay\\application\\phpstan.neon.\r\nInstructions for interpreting errors\r\n---------\r\n\r\nEach error has an associated identifier, like `argument.type`\r\nor `return.missing`.\r\n\r\nEach error identifier has documentation at URL https://phpstan.org/error-identifiers/<identifier>\r\nThis page contains code example, explanation why is this an error\r\nand instruction how to fix it.\r\nBefore fixing the error, fetch the documentation page for its identifier.\r\n\r\nThe error usually indicates a real bug or incorrect type in the code. Fix the underlying cause, do not just make the error go away.\r\nDo not add `@phpstan-ignore` comments, `@phpstan-ignore-next-line` comments, or baseline entries to suppress the error.\r\nDo not use assert() or inline @var PHPDoc tag to override PHPStan's inferred type.\r\nDo not add type casts just to silence errors.\r\nDo not widen parameter or return types just to make the error go away.\r\n ------ --------------------------------------------------------------------------------------------------------- \r\n  Line   app\\Kernel\\Tenancy\\TenantQueryBuilder.php                                                                \r\n ------ --------------------------------------------------------------------------------------------------------- \r\n  29     Method App\\Kernel\\Tenancy\\TenantQueryBuilder::insertOrIgnoreReturning() return type with generic class   \r\n         Illuminate\\Support\\Collection does not specify its types: TKey, TValue                                   \r\n         \ud83e\udeaa  missingType.generics                                                                                 \r\n  31     Parameter #2 $returning of method Illuminate\\Database\\Query\\Builder::insertOrIgnoreReturning() expects   \r\n         non-empty-array<non-empty-string>, array<string> given.                                                  \r\n         \ud83e\udeaa  argument.type                                                                                        \r\n         \ud83d\udca1  array<string> might be empty.                                                                        \r\n  31     Parameter #3 $uniqueBy of method Illuminate\\Database\\Query\\Builder::insertOrIgnoreReturning() expects    \r\n         non-empty-array<non-empty-string>|non-empty-string|null, array<string>|string|null given.                \r\n         \ud83e\udeaa  argument.type                                                                                        \r\n         \ud83d\udca1  Type #1 from the union: string is empty.                                                             \r\n         \ud83d\udca1  Type #1 from the union: array<string> might be empty.                                                \r\n  160    Binary operation \".\" between Illuminate\\Database\\Query\\Expression|string and '.tenant_id' results in an  \r\n         error.                                                                                                   \r\n         \ud83e\udeaa  binaryOp.invalid                                                                                     \r\n ------ --------------------------------------------------------------------------------------------------------- \r\n\r\n\r\n [ERROR] Found 4 errors                                                                                                \r\n\r\n"
+    },
+    {
+      "run": "20260909T211810-mutation-regression-0cf68c",
+      "exit_code": 1,
+      "input_count": 815,
+      "different_from_final": [
+        "application/tests/Feature/TenantMutationBoundaryTest.php",
+        "application/tests/Support/Foundation/README.md"
+      ],
+      "final_input_identity": false,
+      "helper_sha256": "9c3a99112a3190c2f92a3bca9ec9274937e7b4847766795c5a2bb1ba3a49dfe5",
+      "extra_inputs": [],
+      "raw_log_sha256": "a89dcb7312ff69aeaef617501e180f4fd18574cdc43bfce4b0cc2646cefa2356",
+      "log_tail": "PHPUnit 12.5.34 by Sebastian Bergmann and contributors.\r\n\r\nRuntime:       PHP 8.3.30\nConfiguration: C:\\Users\\Kidus\\Documents\\ChatGPT\\Lapay\\application\\phpunit.xml\n\r\n...\u001b[41;37mF\u001b[0m\u001b[41;37mF\u001b[0m..                                                             7 / 7 (100%)\r\n\r\nTime: 00:00.415, Memory: 40.00 MB\r\n\r\nThere were 2 failures:\n\n1) Tests\\Feature\\TenantMutationBoundaryTest::test_bulk_insert_fills_each_row_from_the_current_scope_and_rejects_later_context_reuse\nFailed asserting that 'insert into \"tenant_mutation_probe\" (\"counter\", \"tenant_id\") values (1, 17), (2, 17)' [ASCII](length: 84) contains \"(\"counter\", \"tenant_id\") values (?, ?), (?, ?)\" [ASCII](length: 46).\n\r\nC:\\Users\\Kidus\\Documents\\ChatGPT\\Lapay\\application\\tests\\Feature\\TenantMutationBoundaryTest.php:112\n\n2) Tests\\Feature\\TenantMutationBoundaryTest::test_same_tenant_updates_deletes_and_counters_retain_a_grouped_tenant_predicate\nFailed asserting that 'update \"tenant_mutation_probe\" set \"counter\" = 2 where (\"id\" = 9 or \"counter\" = 0) and \"tenant_mutation_probe\".\"tenant_id\" = 17' matches PCRE pattern \"/where \\(.+ or .+\\) and \"tenant_mutation_probe\"\\.\"tenant_id\" = \\?$/\".\n\r\nC:\\Users\\Kidus\\Documents\\ChatGPT\\Lapay\\application\\tests\\Feature\\TenantMutationBoundaryTest.php:132\n\n\u001b[37;41mFAILURES!\u001b[0m\r\n\u001b[37;41mTests: 7\u001b[0m\u001b[37;41m, Assertions: 225\u001b[0m\u001b[37;41m, Failures: 2\u001b[0m\u001b[37;41m.\u001b[0m\r\n"
+    },
+    {
+      "run": "20260909T211811-static-repaired-448ee7",
+      "exit_code": 0,
+      "input_count": 815,
+      "different_from_final": [
+        "application/tests/Feature/TenantMutationBoundaryTest.php",
+        "application/tests/Support/Foundation/README.md"
+      ],
+      "final_input_identity": false,
+      "helper_sha256": "9c3a99112a3190c2f92a3bca9ec9274937e7b4847766795c5a2bb1ba3a49dfe5",
+      "extra_inputs": [],
+      "raw_log_sha256": "3bf9fc82019e9e29f24b7ffc5d0200c74fd3f412c5f34202244fcbd2b2b62407",
+      "log_tail": "Note: Using configuration file C:\\Users\\Kidus\\Documents\\ChatGPT\\Lapay\\application\\phpstan.neon.\r\n\r\n [OK] No errors                                                                                                        \r\n\r\n"
+    },
+    {
+      "run": "20260909T211842-mutation-regression-repaired-afa1db",
+      "exit_code": 0,
+      "input_count": 815,
+      "different_from_final": [
+        "application/tests/Support/Foundation/README.md"
+      ],
+      "final_input_identity": false,
+      "helper_sha256": "9c3a99112a3190c2f92a3bca9ec9274937e7b4847766795c5a2bb1ba3a49dfe5",
+      "extra_inputs": [],
+      "raw_log_sha256": "36caa0258a5022771040e459db6bd467e61cd39938cd6117e662d1cea4cde751",
+      "log_tail": "PHPUnit 12.5.34 by Sebastian Bergmann and contributors.\r\n\r\nRuntime:       PHP 8.3.30\nConfiguration: C:\\Users\\Kidus\\Documents\\ChatGPT\\Lapay\\application\\phpunit.xml\n\r\n.......                                                             7 / 7 (100%)\r\n\r\nTime: 00:00.357, Memory: 40.00 MB\r\n\r\n\u001b[30;42mOK (7 tests, 260 assertions)\u001b[0m\r\n"
+    },
+    {
+      "run": "20260909T212011-final-application-and-reviewer-probes-ac5d5e",
+      "exit_code": 0,
+      "input_count": 815,
+      "different_from_final": [],
+      "final_input_identity": true,
+      "helper_sha256": "9c3a99112a3190c2f92a3bca9ec9274937e7b4847766795c5a2bb1ba3a49dfe5",
+      "extra_inputs": [
+        {
+          "path": "work/application-errors-repair/reviewer-probe/probes/BoundaryIndependentTest.php",
+          "bytes": 9198,
+          "sha256": "c4dc6ac48a61e91db2eb3037efad97eea0bf621121d720af6dd19df43af377bc"
+        },
+        {
+          "path": "work/tenant-write-repair/probes/TenantWriteIndependentTest.php",
+          "bytes": 2810,
+          "sha256": "2101a20507d37c8eb77ea1362189493ee4482fa1d672e4596acafda97661bd1f"
+        }
+      ],
+      "raw_log_sha256": "293fa01ad2fadfe1ad1889008030130ffb92844227962515293d4ca5092fa53e",
+      "log_tail": "PHPUnit 12.5.34 by Sebastian Bergmann and contributors.\r\n\r\nRuntime:       PHP 8.3.30\nConfiguration: C:\\Users\\Kidus\\Documents\\ChatGPT\\Lapay\\application\\phpunit.xml\n\r\n...............................................................  63 / 380 ( 16%)\n............................................................... 126 / 380 ( 33%)\n............................................................... 189 / 380 ( 49%)\n............................................................... 252 / 380 ( 66%)\n...............................{\"timestamp\":\"2026-09-09T21:20:23+00:00\",\"level\":\"info\",\"tenant_id\":null,\"module\":\"SystemHealth\",\"correlation_id\":\"5bfdb5a2-b448-4991-baf0-c38b8dfd1aba\",\"event\":\"health.query.completed\",\"context\":{\"code\":null,\"base\":null,\"cause\":\"UNCLASSIFIED\",\"unstructured_content\":\"REDACTED\",\"tenant_context\":\"UNAVAILABLE\"}}\n.{\"timestamp\":\"2026-09-09T21:20:23+00:00\",\"level\":\"warning\",\"tenant_id\":null,\"module\":\"Kernel\",\"correlation_id\":\"1d10f963-dd8d-4451-9320-4e6a66354436\",\"event\":\"application.error\",\"context\":{\"code\":\"FORBIDDEN\",\"base\":\"AuthorizationException\",\"cause\":\"UNCLASSIFIED\",\"unstructured_content\":\"REDACTED\",\"tenant_context\":\"UNAVAILABLE\"}}\n.{\"timestamp\":\"2026-09-09T21:20:23+00:00\",\"level\":\"warning\",\"tenant_id\":null,\"module\":\"Kernel\",\"correlation_id\":\"6c15323b-6ea2-485c-8582-159f148e6a18\",\"event\":\"application.error\",\"context\":{\"code\":\"RESOURCE_NOT_FOUND\",\"base\":\"ResourceException\",\"cause\":\"UNCLASSIFIED\",\"unstructured_content\":\"REDACTED\",\"tenant_context\":\"UNAVAILABLE\"}}\n{\"timestamp\":\"2026-09-09T21:20:23+00:00\",\"level\":\"warning\",\"tenant_id\":null,\"module\":\"Kernel\",\"correlation_id\":\"7d1871c3-7cde-4642-a7a1-17d5819c3130\",\"event\":\"application.error\",\"context\":{\"code\":\"RESOURCE_NOT_FOUND\",\"base\":\"ResourceException\",\"cause\":\"UNCLASSIFIED\",\"unstructured_content\":\"REDACTED\",\"tenant_context\":\"UNAVAILABLE\"}}\n.............................. 315 / 380 ( 82%)\n............................................................... 378 / 380 ( 99%)\n..                                                              380 / 380 (100%)\r\n\r\nTime: 00:13.190, Memory: 54.00 MB\r\n\r\n\u001b[30;42mOK (380 tests, 4594 assertions)\u001b[0m\r\n"
+    },
+    {
+      "run": "20260909T212011-final-architecture-a8f712",
+      "exit_code": 0,
+      "input_count": 815,
+      "different_from_final": [],
+      "final_input_identity": true,
+      "helper_sha256": "9c3a99112a3190c2f92a3bca9ec9274937e7b4847766795c5a2bb1ba3a49dfe5",
+      "extra_inputs": [],
+      "raw_log_sha256": "269c4b9b5ef7725093a285f73d7cf519bfcbec300264fbd2adc873acb4a725d0",
+      "log_tail": "{\n    \"tool\": \"lalapay-architecture\",\n    \"policy\": \"proposed-e0.02-1.0.1\",\n    \"root\": \"C:\\\\Users\\\\Kidus\\\\Documents\\\\ChatGPT\\\\Lapay\\\\application\",\n    \"violations\": []\n}\r\n"
+    },
+    {
+      "run": "20260909T212011-final-static-eab826",
+      "exit_code": 0,
+      "input_count": 815,
+      "different_from_final": [],
+      "final_input_identity": true,
+      "helper_sha256": "9c3a99112a3190c2f92a3bca9ec9274937e7b4847766795c5a2bb1ba3a49dfe5",
+      "extra_inputs": [],
+      "raw_log_sha256": "3bf9fc82019e9e29f24b7ffc5d0200c74fd3f412c5f34202244fcbd2b2b62407",
+      "log_tail": "Note: Using configuration file C:\\Users\\Kidus\\Documents\\ChatGPT\\Lapay\\application\\phpstan.neon.\r\n\r\n [OK] No errors                                                                                                        \r\n\r\n"
+    },
+    {
+      "run": "20260909T212013-final-standards-e95cf4",
+      "exit_code": 0,
+      "input_count": 815,
+      "different_from_final": [],
+      "final_input_identity": true,
+      "helper_sha256": "9c3a99112a3190c2f92a3bca9ec9274937e7b4847766795c5a2bb1ba3a49dfe5",
+      "extra_inputs": [],
+      "raw_log_sha256": "266712613f3623c1e407e659cab42604afc69dbb7e7f4cd40fa8270af6a337f8",
+      "log_tail": "{\n    \"tool\": \"lalapay-source-standards\",\n    \"version\": \"e0.02-checkpoint-1\",\n    \"root\": \"C:\\\\Users\\\\Kidus\\\\Documents\\\\ChatGPT\\\\Lapay\\\\application\",\n    \"scope\": \"Production app/config/routes/bootstrap/public/artisan; generated bootstrap cache, vendor and tests excluded.\",\n    \"limitations\": [\n        \"AST/native types and local flow only; dynamic dispatch and interprocedural behavior require review.\",\n        \"Literal SQL syntax is enforced; this is not a whole-program or full SQL grammar/injection proof.\",\n        \"No financial callback module whitelist is introduced.\"\n    ],\n    \"violations\": []\n}\r\n"
+    }
+  ],
+  "verified_input_joins": 8145,
+  "unique_verified_blobs": 256,
+  "run_input_blobs": 241,
+  "prior_handoff_blobs": 15,
+  "helper_versions": [
+    "9c3a99112a3190c2f92a3bca9ec9274937e7b4847766795c5a2bb1ba3a49dfe5"
+  ],
+  "application_diffs": [
+    {
+      "path": "application/app/Kernel/Tenancy/BelongsToTenant.php",
+      "sha256": "761f98c62bb9dfd069dfc958070f48761682b2352cbbefbecd1690ba571e7576"
+    },
+    {
+      "path": "application/app/Kernel/Tenancy/TenantQueryBuilder.php",
+      "sha256": "99d081f5ec2f60720fa95ca5c7dcc3f6da52e94053a278c46dbd5c2a633380df"
+    },
+    {
+      "path": "application/app/Kernel/Tenancy/UnsupportedTenantMutationException.php",
+      "sha256": "4ab52b71563ae81e10e618de9985db023ecdf203c73db51a3f413354f7cc9f74"
+    },
+    {
+      "path": "application/tests/Feature/TenantMutationBoundaryTest.php",
+      "sha256": "d122058a3290e143aa34f6200126dd135bfe43711136cd5ffe0bb35e3bbdbca7"
+    },
+    {
+      "path": "application/tests/Support/Foundation/README.md",
+      "sha256": "0c4338f4f61bcde2d0f7603d9db48e8fc9089ff44cd74aacd6b83df9af3188ad"
+    }
+  ],
+  "approved_source_joins": [
+    {
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/backend/07-TENANT-CONTEXT.md",
+      "bytes": 10079,
+      "sha256": "2e27f5ad492ed4c31af19cb01f7ce883f067dbe81cc8f9844cb13cc6443919b3",
+      "copy": "work/tenant-write-repair/sources/07-TENANT-CONTEXT.md",
+      "approved_inventory_join": true
+    },
+    {
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/backend/02-LARAVEL-MODULE-STRUCTURE.md",
+      "bytes": 9071,
+      "sha256": "de44e99b1edb71ea9aea5cd381bcf78b5ef950f5d11a0cfa5d245f722be5b781",
+      "copy": "work/tenant-write-repair/sources/02-LARAVEL-MODULE-STRUCTURE.md",
+      "approved_inventory_join": true
+    },
+    {
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/api/09-ERROR-CATALOG.md",
+      "bytes": 8032,
+      "sha256": "a42c1ce2b9e943f4794ec365a60476b689711afa9aa5fa0aae33ed67c5380557",
+      "copy": "work/tenant-write-repair/sources/09-ERROR-CATALOG.md",
+      "approved_inventory_join": true
+    }
+  ],
+  "old047_frozen_preserved": 1274,
+  "r47_evidence_preserved": 85,
+  "all15_A59_prefixes_single_A60": true,
+  "locked_packages": 102,
+  "inspected_framework_identities": [
+    {
+      "path": "application/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Model.php",
+      "bytes": 81880,
+      "sha256": "ce1a8b5f13bcab6457b5d1cd0316bf957050cebbe00572df0b31a2e3c508d6a9",
+      "copy": "work/tenant-write-repair/framework/Eloquent/Model.php"
+    },
+    {
+      "path": "application/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Builder.php",
+      "bytes": 70153,
+      "sha256": "c4613c5480c40289af99647cd0c11ba8bc355e729e90bd18b9047c4b0c8cb9ac",
+      "copy": "work/tenant-write-repair/framework/Eloquent/Builder.php"
+    },
+    {
+      "path": "application/vendor/laravel/framework/src/Illuminate/Database/Query/Builder.php",
+      "bytes": 151018,
+      "sha256": "71ad1b8f043d710ab17cef4cf1902311ec2c737df17b44d5dacb8a1fc97da5a7",
+      "copy": "work/tenant-write-repair/framework/Query/Builder.php"
+    }
+  ],
+  "new_zip_byte_comparisons": 1247,
+  "new_zip_sha256": "f8ec0a86439c20615d183368384d73a4aebad3cc6cfead739feefbc09862ff8e",
+  "original_probe_before_after_verified": true,
+  "scope": "Provenance and preservation; no DB/source/qualified/stage acceptance."
+}

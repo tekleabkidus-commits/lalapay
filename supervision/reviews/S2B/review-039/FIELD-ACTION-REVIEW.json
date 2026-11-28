@@ -1,0 +1,588 @@
+{
+  "screens": [
+    {
+      "screenId": "UIINV-AG-028",
+      "title": "Funding Request wizard",
+      "fields": 8,
+      "actions": 1
+    },
+    {
+      "screenId": "UIINV-AG-029",
+      "title": "Funding history / timeline / withdraw",
+      "fields": 5,
+      "actions": 2
+    },
+    {
+      "screenId": "UIINV-BO-019",
+      "title": "Funding Requests queue",
+      "fields": 9,
+      "actions": 5
+    }
+  ],
+  "fields": [
+    {
+      "screenId": "UIINV-AG-028",
+      "name": "effective kind",
+      "sourceUnits": [
+        "SRC071-U0052",
+        "SRC067-U0013",
+        "SRC067-U0047",
+        "SRC066-U0027",
+        "SRC066-U0033"
+      ],
+      "originalObjectSha256": "0284a9dfdaee4e079db99e9fa098a4b87eea6c214c01c64ceeda248f9d5e63ea",
+      "sourceMeaning": "PASS_SCOPED",
+      "dto": "UNRATIFIED"
+    },
+    {
+      "screenId": "UIINV-AG-028",
+      "name": "string-money amount",
+      "sourceUnits": [
+        "SRC067-U0011",
+        "SRC067-U0013",
+        "SRC067-U0015",
+        "SRC067-U0031",
+        "SRC010-U0036"
+      ],
+      "originalObjectSha256": "f29fd9d2165694eb863c73bda507a7fb76ee4da47fb90e744025ea1898479aa6",
+      "sourceMeaning": "PASS_SCOPED",
+      "dto": "UNRATIFIED"
+    },
+    {
+      "screenId": "UIINV-AG-028",
+      "name": "bank/transfer ref",
+      "sourceUnits": [
+        "SRC067-U0011",
+        "SRC067-U0037",
+        "SRC067-U0074",
+        "SRC071-U0052"
+      ],
+      "originalObjectSha256": "99c07e58040bced4007cc29179450646f290ae695ce91313f7e886c7656df004",
+      "sourceMeaning": "PASS_SCOPED",
+      "dto": "UNRATIFIED"
+    },
+    {
+      "screenId": "UIINV-AG-028",
+      "name": "proof_upload_id PRIVATE",
+      "sourceUnits": [
+        "SRC010-U0036",
+        "SRC067-U0011",
+        "SRC067-U0074",
+        "SRC025-U0027",
+        "SRC071-U0052"
+      ],
+      "originalObjectSha256": "ec7821d420a6a774b1b857abb3aa7a4f42826396ba135abd43b0b8fbc6d1bb4b",
+      "sourceMeaning": "PASS_SCOPED",
+      "dto": "UNRATIFIED"
+    },
+    {
+      "screenId": "UIINV-AG-028",
+      "name": "persisted digest PRIVATE",
+      "sourceUnits": [
+        "SRC067-U0011",
+        "SRC067-U0074",
+        "SRC025-U0027",
+        "SRC025-U0028"
+      ],
+      "originalObjectSha256": "86cabc4591fa9ec38632c9d9a7ad263276700d4875adde94063affe86611ba61",
+      "sourceMeaning": "PASS_SCOPED",
+      "dto": "UNRATIFIED"
+    },
+    {
+      "screenId": "UIINV-AG-028",
+      "name": "scan-pending badge",
+      "sourceUnits": [
+        "SRC071-U0052",
+        "SRC025-U0027",
+        "SRC025-U0030",
+        "SRC067-U0034",
+        "SRC067-U0035",
+        "SRC067-U0073"
+      ],
+      "originalObjectSha256": "b7d029b523d3afde61ff1c56c1bebe05f504f4f9851fe7c6c6a90ad34e8261da",
+      "sourceMeaning": "PASS_SCOPED",
+      "dto": "UNRATIFIED"
+    },
+    {
+      "screenId": "UIINV-AG-028",
+      "name": "exact review payload",
+      "sourceUnits": [
+        "SRC071-U0052",
+        "SRC067-U0011",
+        "SRC067-U0037",
+        "SRC067-U0040"
+      ],
+      "originalObjectSha256": "a1e4247e0bfacdf4c54d527d7438d0b8fe7a984db49190c64c932ffd9755670a",
+      "sourceMeaning": "PASS_SCOPED",
+      "dto": "UNRATIFIED"
+    },
+    {
+      "screenId": "UIINV-AG-028",
+      "name": "MFA",
+      "sourceUnits": [
+        "SRC010-U0036",
+        "SRC067-U0020",
+        "SRC015-U0039"
+      ],
+      "originalObjectSha256": "b7a48f0e3d05df3b8b26005c188cbf204ca06ea89a1224244d2eedd2ec21d880",
+      "sourceMeaning": "PASS_SCOPED",
+      "dto": "UNRATIFIED"
+    },
+    {
+      "screenId": "UIINV-AG-029",
+      "name": "kind",
+      "sourceUnits": [
+        "SRC010-U0036",
+        "SRC067-U0012",
+        "SRC067-U0037",
+        "SRC067-U0047"
+      ],
+      "originalObjectSha256": "498edd18e4b7ec7e17c1bb4ca8087673c2219db3e585759e337c090d2a52f717",
+      "sourceMeaning": "PASS_SCOPED",
+      "dto": "UNRATIFIED"
+    },
+    {
+      "screenId": "UIINV-AG-029",
+      "name": "status timeline",
+      "sourceUnits": [
+        "SRC067-U0017",
+        "SRC067-U0025",
+        "SRC067-U0027",
+        "SRC067-U0040",
+        "SRC071-U0052"
+      ],
+      "originalObjectSha256": "9dc696efe36cab977ee679a29141cf0be1876e2c301da2b7391654391817daea",
+      "sourceMeaning": "PASS_SCOPED",
+      "dto": "UNRATIFIED"
+    },
+    {
+      "screenId": "UIINV-AG-029",
+      "name": "reviewer reason",
+      "sourceUnits": [
+        "SRC071-U0052",
+        "SRC067-U0023",
+        "SRC067-U0035"
+      ],
+      "originalObjectSha256": "522946e49afc41990c5dc4916d85f1b763cfc6652ede073da3e9ab67b1fd5ba3",
+      "sourceMeaning": "PASS_SCOPED",
+      "dto": "UNRATIFIED"
+    },
+    {
+      "screenId": "UIINV-AG-029",
+      "name": "rejection_resubmittable",
+      "sourceUnits": [
+        "SRC071-U0052",
+        "SRC067-U0035",
+        "SRC067-U0057"
+      ],
+      "originalObjectSha256": "e07f2d2752c589ff8e426492414496a3153063dad4f84a40822bbf1bd5d2693e",
+      "sourceMeaning": "PASS_SCOPED",
+      "dto": "UNRATIFIED"
+    },
+    {
+      "screenId": "UIINV-AG-029",
+      "name": "withdraw eligibility",
+      "sourceUnits": [
+        "SRC010-U0036",
+        "SRC067-U0022",
+        "SRC067-U0027",
+        "SRC067-U0073"
+      ],
+      "originalObjectSha256": "f35a76fa9ebcaf831f25bd2bc9143870dacbeb503956b9a193090c59b0f8330f",
+      "sourceMeaning": "PASS_SCOPED",
+      "dto": "UNRATIFIED"
+    },
+    {
+      "screenId": "UIINV-BO-019",
+      "name": "review SLA",
+      "sourceUnits": [
+        "SRC067-U0014",
+        "SRC067-U0025",
+        "SRC067-U0027",
+        "SRC072-U0030",
+        "SRC067-U0069"
+      ],
+      "originalObjectSha256": "b8abc76659c7e5ed95d268e292c08bb87a48401f4c1c61f60b1607c2608dbbcc",
+      "sourceMeaning": "PASS_SCOPED",
+      "dto": "UNRATIFIED"
+    },
+    {
+      "screenId": "UIINV-BO-019",
+      "name": "queue order",
+      "sourceUnits": [
+        "SRC011-U0026",
+        "SRC067-U0041",
+        "SRC067-U0047"
+      ],
+      "originalObjectSha256": "807be853d9a55132fa0ae4b03d31bdbd687f366e18d8819b7b65d9fed6e71ee7",
+      "sourceMeaning": "PASS_SCOPED",
+      "dto": "UNRATIFIED"
+    },
+    {
+      "screenId": "UIINV-BO-019",
+      "name": "kind",
+      "sourceUnits": [
+        "SRC067-U0009",
+        "SRC067-U0029",
+        "SRC067-U0030",
+        "SRC067-U0037"
+      ],
+      "originalObjectSha256": "3a478c66f59849065a81db941264905deb27d76de63e71ab7a63ca29d51be59a",
+      "sourceMeaning": "PASS_SCOPED",
+      "dto": "UNRATIFIED"
+    },
+    {
+      "screenId": "UIINV-BO-019",
+      "name": "agent",
+      "sourceUnits": [
+        "SRC040-U0021",
+        "SRC040-U0032",
+        "SRC067-U0030",
+        "SRC067-U0049"
+      ],
+      "originalObjectSha256": "188221f645b15835bc5f165b16da79bbe0e3f77f47b10ae52523a87f687f0c54",
+      "sourceMeaning": "PASS_SCOPED",
+      "dto": "UNRATIFIED"
+    },
+    {
+      "screenId": "UIINV-BO-019",
+      "name": "status",
+      "sourceUnits": [
+        "SRC067-U0027",
+        "SRC067-U0031",
+        "SRC067-U0073"
+      ],
+      "originalObjectSha256": "0e5813a15663508c955dbba5ae00c6c7c275cc90f3d76b9d0adc99f9ccaed064",
+      "sourceMeaning": "PASS_SCOPED",
+      "dto": "UNRATIFIED"
+    },
+    {
+      "screenId": "UIINV-BO-019",
+      "name": "proof scan state",
+      "sourceUnits": [
+        "SRC067-U0034",
+        "SRC067-U0074",
+        "SRC025-U0027",
+        "SRC025-U0030",
+        "SRC025-U0032"
+      ],
+      "originalObjectSha256": "0bf74281a6d173c4a9a6ad475354c934f5cac7f7c8c6598a14a2c528d4492115",
+      "sourceMeaning": "PASS_SCOPED",
+      "dto": "UNRATIFIED"
+    },
+    {
+      "screenId": "UIINV-BO-019",
+      "name": "digest reuse flag",
+      "sourceUnits": [
+        "SRC067-U0035",
+        "SRC067-U0036",
+        "SRC067-U0038"
+      ],
+      "originalObjectSha256": "86c7936372a60be122a59a3597765c3cda9ec0a5032ddac6cd54cc3faee547ef",
+      "sourceMeaning": "PASS_SCOPED",
+      "dto": "UNRATIFIED"
+    },
+    {
+      "screenId": "UIINV-BO-019",
+      "name": "AVAILABLE impact",
+      "sourceUnits": [
+        "SRC072-U0030",
+        "SRC067-U0015",
+        "SRC067-U0029",
+        "SRC067-U0031",
+        "SRC067-U0040"
+      ],
+      "originalObjectSha256": "37079917e39db877a69dad1d22f4babde0d42b395088dc4eae26ee5f48da8cb3",
+      "sourceMeaning": "PASS_SCOPED",
+      "dto": "UNRATIFIED"
+    },
+    {
+      "screenId": "UIINV-BO-019",
+      "name": "dual inbox",
+      "sourceUnits": [
+        "SRC011-U0026",
+        "SRC067-U0030",
+        "SRC067-U0027",
+        "SRC067-U0073"
+      ],
+      "originalObjectSha256": "c2c88c128809f0871a4c789b79a50fb4a52e433aaa0915676df9226a72ac3d5f",
+      "sourceMeaning": "PASS_SCOPED",
+      "dto": "UNRATIFIED"
+    }
+  ],
+  "actions": [
+    {
+      "screenId": "UIINV-AG-028",
+      "bindingKey": "funding-submit",
+      "sourceUnits": [
+        "SRC010-U0036",
+        "SRC071-U0052",
+        "SRC067-U0011",
+        "SRC067-U0012",
+        "SRC067-U0013",
+        "SRC067-U0014",
+        "SRC067-U0015",
+        "SRC067-U0020",
+        "SRC067-U0035",
+        "SRC067-U0047",
+        "SRC067-U0074",
+        "SRC040-U0031",
+        "SRC061-U0027"
+      ],
+      "originalObjectSha256": "9707d46b73815dc2c4179825f943c24d3f8592a3e6abd13c04a22b51639aee05",
+      "sourceRouteRaw": "POST /agent/v1/funding-requests",
+      "originalPermissionRaw": "funding_requests.create; kind effective feature/allowance;MFA;one open request/kind;policy proof rule",
+      "sourceMeaning": "PASS_SCOPED",
+      "liveBinding": "OPEN"
+    },
+    {
+      "screenId": "UIINV-AG-029",
+      "bindingKey": "funding-read",
+      "sourceUnits": [
+        "SRC010-U0036",
+        "SRC067-U0040",
+        "SRC067-U0047",
+        "SRC015-U0011"
+      ],
+      "originalObjectSha256": "3306f5ac16fb4338c79f7ff1ab8ffc3f222f4adbfbd23ac1c674d734c5a9e53e",
+      "sourceRouteRaw": "GET /agent/v1/funding-requests[/{ref}]",
+      "originalPermissionRaw": "Own agent; current lifecycle/assignment; self scope; no staff permission; own requesting agent",
+      "sourceMeaning": "PASS_SCOPED",
+      "liveBinding": "OPEN"
+    },
+    {
+      "screenId": "UIINV-AG-029",
+      "bindingKey": "funding-withdraw",
+      "sourceUnits": [
+        "SRC010-U0036",
+        "SRC067-U0022",
+        "SRC067-U0027",
+        "SRC067-U0073",
+        "SRC067-U0015"
+      ],
+      "originalObjectSha256": "b56d508188768ebebbc2cf968244cde6d6a01acbe8ad24133e5147c3278a8920",
+      "sourceRouteRaw": "POST /agent/v1/funding-requests/{ref}/withdraw",
+      "originalPermissionRaw": "Own agent; current lifecycle/assignment; self scope; no staff permission; own SUBMITTED/UNDER_REVIEW/APPROVED;CAS and linked approval settlement",
+      "sourceMeaning": "PASS_SCOPED",
+      "liveBinding": "OPEN"
+    },
+    {
+      "screenId": "UIINV-BO-019",
+      "bindingKey": "funding-queue",
+      "sourceUnits": [
+        "SRC011-U0026",
+        "SRC067-U0041",
+        "SRC067-U0047",
+        "SRC067-U0049",
+        "SRC015-U0011",
+        "SRC015-U0038"
+      ],
+      "originalObjectSha256": "306fa9f3feb8e4414051d5b82319a80c47face18ca31029ba7c58353bdee1441",
+      "sourceRouteRaw": "GET /funding-requests?status&kind&agent",
+      "originalPermissionRaw": "funding_requests.view",
+      "sourceMeaning": "PASS_SCOPED",
+      "liveBinding": "OPEN"
+    },
+    {
+      "screenId": "UIINV-BO-019",
+      "bindingKey": "funding-claim",
+      "sourceUnits": [
+        "SRC011-U0026",
+        "SRC067-U0021",
+        "SRC067-U0034",
+        "SRC067-U0074",
+        "SRC067-U0015"
+      ],
+      "originalObjectSha256": "a4a1d2690f99884d6115fa1ff7e906cf2c88a39691d56f8a84da882b45fec9cb",
+      "sourceRouteRaw": "POST /funding-requests/{ref}/claim-review",
+      "originalPermissionRaw": "funding_requests.review;SUBMITTED→UNDER_REVIEW;CAS",
+      "sourceMeaning": "PASS_SCOPED",
+      "liveBinding": "OPEN"
+    },
+    {
+      "screenId": "UIINV-BO-019",
+      "bindingKey": "funding-proof",
+      "sourceUnits": [
+        "SRC072-U0030",
+        "SRC025-U0025",
+        "SRC025-U0027",
+        "SRC025-U0030",
+        "SRC025-U0031",
+        "SRC025-U0032",
+        "SRC025-U0046",
+        "SRC067-U0036",
+        "SRC067-U0074"
+      ],
+      "originalObjectSha256": "17724b4c7c2c39bdf165f2465841d0e4a084b8a9d1afccde3b7fd6fd073f8220",
+      "sourceRouteRaw": null,
+      "originalPermissionRaw": "CONTRACT_REQUIRED: exact per-action permission/allowed-action mapping",
+      "sourceMeaning": "PASS_SCOPED",
+      "liveBinding": "OPEN"
+    },
+    {
+      "screenId": "UIINV-BO-019",
+      "bindingKey": "funding-approve",
+      "sourceUnits": [
+        "SRC011-U0026",
+        "SRC067-U0024",
+        "SRC067-U0026",
+        "SRC067-U0027",
+        "SRC067-U0029",
+        "SRC067-U0030",
+        "SRC067-U0031",
+        "SRC067-U0037",
+        "SRC067-U0047",
+        "SRC067-U0049",
+        "SRC067-U0073",
+        "SRC067-U0074",
+        "SRC040-U0032"
+      ],
+      "originalObjectSha256": "926f9f9ea4b306f47f29982d4d7976d8b86bc79fdd7e41e52aa3dc70e4876206",
+      "sourceRouteRaw": "POST /funding-requests/{ref}/approve",
+      "originalPermissionRaw": "funding_requests.approve;MFA;requester excluded;cashout reviewer excluded;mandatory dual cashout;conditional other dual",
+      "sourceMeaning": "PASS_SCOPED",
+      "liveBinding": "OPEN"
+    },
+    {
+      "screenId": "UIINV-BO-019",
+      "bindingKey": "funding-reject",
+      "sourceUnits": [
+        "SRC011-U0026",
+        "SRC067-U0023",
+        "SRC067-U0027",
+        "SRC067-U0035",
+        "SRC067-U0073"
+      ],
+      "originalObjectSha256": "d5eebf69bd19438d27eb76fb7ed7b005b36f4f678afc6de17ff45135101b0b01",
+      "sourceRouteRaw": "POST /funding-requests/{ref}/reject",
+      "originalPermissionRaw": "funding_requests.review;reason mandatory",
+      "sourceMeaning": "PASS_SCOPED",
+      "liveBinding": "OPEN"
+    }
+  ],
+  "errorGuidance": {
+    "records": [
+      {
+        "code": "INVALID_STATE_TRANSITION",
+        "unit": "SRC015-U0017",
+        "guidance": "Refresh current request; action may no longer apply. For one-open conflict inspect own current request; for execution guard failure retain server pre-execution state and current retry/reject choices.",
+        "sourceRaw": "| `INVALID_STATE_TRANSITION` | 409 | after refresh | refresh record; action no longer applies | A |",
+        "httpStatusRaw": "409",
+        "retryabilityRaw": "after refresh",
+        "qualification": "Eleven selected catalog records: eight domain29 named errors plus shared concurrency/idempotency/permission guidance. Not exhaustive, not every code emitted by every action, not a generated endpoint contract. Uniform404 and envelope remain separate."
+      },
+      {
+        "code": "STALE_RESOURCE_VERSION",
+        "unit": "SRC015-U0020",
+        "guidance": "Selected shared concurrency guidance, not a claimed funding endpoint emission: refetch and reconfirm current owner intent; no automatic changed-version replay.",
+        "sourceRaw": "| `STALE_RESOURCE_VERSION` | 409 | after refresh | generic optimistic-lock conflict (config edits, rank overrides) | – |",
+        "httpStatusRaw": "409",
+        "retryabilityRaw": "after refresh",
+        "qualification": "Eleven selected catalog records: eight domain29 named errors plus shared concurrency/idempotency/permission guidance. Not exhaustive, not every code emitted by every action, not a generated endpoint contract. Uniform404 and envelope remain separate."
+      },
+      {
+        "code": "INSUFFICIENT_AVAILABLE_FLOAT",
+        "unit": "SRC015-U0026",
+        "guidance": "Funding cash-out execution refusal: show authorized current AVAILABLE and retain UNDER_REVIEW/APPROVED for current finance retry/reject. Deposit-specific catalog upward-confirm text does not become a funding action.",
+        "sourceRaw": "| `INSUFFICIENT_AVAILABLE_FLOAT` | 422 | after float change | show AVAILABLE; upward-confirm keeps deposit actionable (`domains/08 §4.3`) | A |",
+        "httpStatusRaw": "422",
+        "retryabilityRaw": "after float change",
+        "qualification": "Eleven selected catalog records: eight domain29 named errors plus shared concurrency/idempotency/permission guidance. Not exhaustive, not every code emitted by every action, not a generated endpoint contract. Uniform404 and envelope remain separate."
+      },
+      {
+        "code": "IDEMPOTENCY_PAYLOAD_MISMATCH",
+        "unit": "SRC015-U0028",
+        "guidance": "Do not auto-retry or bypass mismatch with a fresh key; reconcile immutable original intent. Changed intent needs new review under its owner.",
+        "sourceRaw": "| `IDEMPOTENCY_PAYLOAD_MISMATCH` | 422 | no | client bug/attack; do not auto-retry (`api/08 §4`) | S |",
+        "httpStatusRaw": "422",
+        "retryabilityRaw": "no",
+        "qualification": "Eleven selected catalog records: eight domain29 named errors plus shared concurrency/idempotency/permission guidance. Not exhaustive, not every code emitted by every action, not a generated endpoint contract. Uniform404 and envelope remain separate."
+      },
+      {
+        "code": "DUAL_APPROVAL_REQUIRED",
+        "unit": "SRC015-U0032",
+        "guidance": "Show current linked pending approval; first approval is not EXECUTED or balance movement. Current distinct eligible staff and cash-out reviewer exclusion remain required.",
+        "sourceRaw": "| `DUAL_APPROVAL_REQUIRED` | 403 | after approval | maker/checker pending state UX | A |",
+        "httpStatusRaw": "403",
+        "retryabilityRaw": "after approval",
+        "qualification": "Eleven selected catalog records: eight domain29 named errors plus shared concurrency/idempotency/permission guidance. Not exhaustive, not every code emitted by every action, not a generated endpoint contract. Uniform404 and envelope remain separate."
+      },
+      {
+        "code": "DUAL_APPROVAL_INVALID",
+        "unit": "SRC015-U0033",
+        "guidance": "No retry of invalid approver/payload drift. Refresh source state and handle security/owner refusal without editing the approved tuple or resurrecting expired/rejected approval.",
+        "sourceRaw": "| `DUAL_APPROVAL_INVALID` | 409 | no | approver=initiator / payload drift (`database/02 §5.13`) | S |",
+        "httpStatusRaw": "409",
+        "retryabilityRaw": "no",
+        "qualification": "Eleven selected catalog records: eight domain29 named errors plus shared concurrency/idempotency/permission guidance. Not exhaustive, not every code emitted by every action, not a generated endpoint contract. Uniform404 and envelope remain separate."
+      },
+      {
+        "code": "FORBIDDEN",
+        "unit": "SRC015-U0038",
+        "guidance": "Safe permission refusal without capability enumeration; separate uniform unauthorized-to-know404. Never infer grants from template or a previously enabled button.",
+        "sourceRaw": "| `FORBIDDEN` | 403 | no | permission denied; no capability enumeration in detail | S |",
+        "httpStatusRaw": "403",
+        "retryabilityRaw": "no",
+        "qualification": "Eleven selected catalog records: eight domain29 named errors plus shared concurrency/idempotency/permission guidance. Not exhaustive, not every code emitted by every action, not a generated endpoint contract. Uniform404 and envelope remain separate."
+      },
+      {
+        "code": "MFA_REAUTH_REQUIRED",
+        "unit": "SRC015-U0039",
+        "guidance": "Complete actual current step-up then replay unchanged intent with same idempotency key only under current owner guards.",
+        "sourceRaw": "| `MFA_REAUTH_REQUIRED` | 403 | after step-up | step-up modal, then replay intent (same idempotency key) | A |",
+        "httpStatusRaw": "403",
+        "retryabilityRaw": "after step-up",
+        "qualification": "Eleven selected catalog records: eight domain29 named errors plus shared concurrency/idempotency/permission guidance. Not exhaustive, not every code emitted by every action, not a generated endpoint contract. Uniform404 and envelope remain separate."
+      },
+      {
+        "code": "VALIDATION_FAILED",
+        "unit": "SRC015-U0048",
+        "guidance": "Use safe fields-map inline guidance for owner input/dependency/allowance/amount/proof refusal; PROOF_BLOCKED is a fields.proof value, not a new top-level error. No client blocklist override.",
+        "sourceRaw": "| `VALIDATION_FAILED` | 422 | with input | `fields` map drives inline errors | – |",
+        "httpStatusRaw": "422",
+        "retryabilityRaw": "with input",
+        "qualification": "Eleven selected catalog records: eight domain29 named errors plus shared concurrency/idempotency/permission guidance. Not exhaustive, not every code emitted by every action, not a generated endpoint contract. Uniform404 and envelope remain separate."
+      },
+      {
+        "code": "FEATURE_DISABLED",
+        "unit": "SRC015-U0049",
+        "guidance": "Uniform entry refusal; refetch effective feature projection and hide unavailable wizard. Existing review/approval continues under its normal authority; do not cancel in-flight requests.",
+        "sourceRaw": "| `FEATURE_DISABLED` | 403 | no | tenant toggle off (`domains/28 §5` — uniform body, no distinctive tamper response) or capability gate off (`domains/19 §5`) | – |",
+        "httpStatusRaw": "403",
+        "retryabilityRaw": "no",
+        "qualification": "Eleven selected catalog records: eight domain29 named errors plus shared concurrency/idempotency/permission guidance. Not exhaustive, not every code emitted by every action, not a generated endpoint contract. Uniform404 and envelope remain separate."
+      },
+      {
+        "code": "SERVICE_UNAVAILABLE",
+        "unit": "SRC015-U0059",
+        "guidance": "Explain applicable maintenance/emergency scope without changing lifecycle or assuming request rollback; preserve state and reconcile original intent before a later authorized retry.",
+        "sourceRaw": "| `SERVICE_UNAVAILABLE` | 503 | later | generic maintenance/emergency control | P |",
+        "httpStatusRaw": "503",
+        "retryabilityRaw": "later",
+        "qualification": "Eleven selected catalog records: eight domain29 named errors plus shared concurrency/idempotency/permission guidance. Not exhaustive, not every code emitted by every action, not a generated endpoint contract. Uniform404 and envelope remain separate."
+      }
+    ],
+    "uniform404Unit": "SRC015-U0011",
+    "envelopeUnit": "SRC015-U0009",
+    "qualification": "Eleven selected catalog records: eight domain29 named errors plus shared concurrency/idempotency/permission guidance. Not exhaustive, not every code emitted by every action, not a generated endpoint contract. Uniform404 and envelope remain separate.",
+    "stageAcceptance": "NOT_GRANTED"
+  },
+  "domainNamedErrors": [
+    "DUAL_APPROVAL_INVALID",
+    "DUAL_APPROVAL_REQUIRED",
+    "FEATURE_DISABLED",
+    "INSUFFICIENT_AVAILABLE_FLOAT",
+    "INVALID_STATE_TRANSITION",
+    "MFA_REAUTH_REQUIRED",
+    "SERVICE_UNAVAILABLE",
+    "VALIDATION_FAILED"
+  ],
+  "sharedAdditionalErrors": [
+    "STALE_RESOURCE_VERSION",
+    "IDEMPOTENCY_PAYLOAD_MISMATCH",
+    "FORBIDDEN"
+  ],
+  "originalInventory": "172/941/329/124 preserved",
+  "sourceMeaning": "No new findings; agent/staff entry-review boundaries, completedupload/digest vs scan/configurednull, immutable tuple, perkind singleopen, advisory vs locked AVAILABLE, dual/SoD/samecommit settlement, featureOFF/inflight and original-identity uncertainty retained",
+  "stageAcceptance": "NOT_GRANTED"
+}

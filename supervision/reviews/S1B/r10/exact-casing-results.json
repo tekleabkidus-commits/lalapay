@@ -1,0 +1,103 @@
+{
+  "scope": "AST fixture inspection and PHP type reflection only; no store read executed",
+  "cases": 6,
+  "misses": 0,
+  "results": [
+    {
+      "canonical": "App\\Kernel\\Secrets\\SecretStore",
+      "variant": "canonical",
+      "source": "<?php declare(strict_types=1); namespace App\\Modules\\SystemHealth\\Application; use App\\Kernel\\Secrets\\SecretStore as Adapter; function probe(Adapter $store, $ref): void { $store->read($ref); }",
+      "source_sha256": "21e07272008e8794170b9cb6b511d0024b109c10f429bdea0a259075ad6cc463",
+      "php_reflection_canonical_name": "App\\Kernel\\Secrets\\SecretStore",
+      "diagnostics": [
+        {
+          "rule": "secret-access-path",
+          "file": "app/Modules/SystemHealth/Application/Probe.php",
+          "line": 1,
+          "message": "Registered secret adapters are read only through the audited SecretResolver."
+        }
+      ],
+      "required_rule_detected": true
+    },
+    {
+      "canonical": "App\\Kernel\\Secrets\\SecretStore",
+      "variant": "lowercase",
+      "source": "<?php declare(strict_types=1); namespace App\\Modules\\SystemHealth\\Application; use app\\kernel\\secrets\\secretstore as Adapter; function probe(Adapter $store, $ref): void { $store->read($ref); }",
+      "source_sha256": "5633662bf679707505362e084ae56811c39709f06cd16f4eee13a53801c8e129",
+      "php_reflection_canonical_name": "App\\Kernel\\Secrets\\SecretStore",
+      "diagnostics": [
+        {
+          "rule": "secret-access-path",
+          "file": "app/Modules/SystemHealth/Application/Probe.php",
+          "line": 1,
+          "message": "Registered secret adapters are read only through the audited SecretResolver."
+        }
+      ],
+      "required_rule_detected": true
+    },
+    {
+      "canonical": "App\\Kernel\\Secrets\\InMemoryLocalSecretStore",
+      "variant": "canonical",
+      "source": "<?php declare(strict_types=1); namespace App\\Modules\\SystemHealth\\Application; use App\\Kernel\\Secrets\\InMemoryLocalSecretStore as Adapter; function probe(Adapter $store, $ref): void { $store->read($ref); }",
+      "source_sha256": "39c8e2a3fd2f1803aaeb38cd7fdde02d60dd0c8a5e3b8f10ec263543ad363eea",
+      "php_reflection_canonical_name": "App\\Kernel\\Secrets\\InMemoryLocalSecretStore",
+      "diagnostics": [
+        {
+          "rule": "secret-access-path",
+          "file": "app/Modules/SystemHealth/Application/Probe.php",
+          "line": 1,
+          "message": "Registered secret adapters are read only through the audited SecretResolver."
+        }
+      ],
+      "required_rule_detected": true
+    },
+    {
+      "canonical": "App\\Kernel\\Secrets\\InMemoryLocalSecretStore",
+      "variant": "lowercase",
+      "source": "<?php declare(strict_types=1); namespace App\\Modules\\SystemHealth\\Application; use app\\kernel\\secrets\\inmemorylocalsecretstore as Adapter; function probe(Adapter $store, $ref): void { $store->read($ref); }",
+      "source_sha256": "ab99fc8027b2e6f7f2310c02046824257c3ecab30e458f5690eea213baf1ac1a",
+      "php_reflection_canonical_name": "App\\Kernel\\Secrets\\InMemoryLocalSecretStore",
+      "diagnostics": [
+        {
+          "rule": "secret-access-path",
+          "file": "app/Modules/SystemHealth/Application/Probe.php",
+          "line": 1,
+          "message": "Registered secret adapters are read only through the audited SecretResolver."
+        }
+      ],
+      "required_rule_detected": true
+    },
+    {
+      "canonical": "App\\Kernel\\Secrets\\UnavailableSecretStore",
+      "variant": "canonical",
+      "source": "<?php declare(strict_types=1); namespace App\\Modules\\SystemHealth\\Application; use App\\Kernel\\Secrets\\UnavailableSecretStore as Adapter; function probe(Adapter $store, $ref): void { $store->read($ref); }",
+      "source_sha256": "1cb650233816e1f295c289ff265b56fcb516d662eb4b6315151cadf17e1a83aa",
+      "php_reflection_canonical_name": "App\\Kernel\\Secrets\\UnavailableSecretStore",
+      "diagnostics": [
+        {
+          "rule": "secret-access-path",
+          "file": "app/Modules/SystemHealth/Application/Probe.php",
+          "line": 1,
+          "message": "Registered secret adapters are read only through the audited SecretResolver."
+        }
+      ],
+      "required_rule_detected": true
+    },
+    {
+      "canonical": "App\\Kernel\\Secrets\\UnavailableSecretStore",
+      "variant": "lowercase",
+      "source": "<?php declare(strict_types=1); namespace App\\Modules\\SystemHealth\\Application; use app\\kernel\\secrets\\unavailablesecretstore as Adapter; function probe(Adapter $store, $ref): void { $store->read($ref); }",
+      "source_sha256": "bf4daf2422a9afdb355f0db69007490a565e29a485759cf1fe1a2c1e3f177098",
+      "php_reflection_canonical_name": "App\\Kernel\\Secrets\\UnavailableSecretStore",
+      "diagnostics": [
+        {
+          "rule": "secret-access-path",
+          "file": "app/Modules/SystemHealth/Application/Probe.php",
+          "line": 1,
+          "message": "Registered secret adapters are read only through the audited SecretResolver."
+        }
+      ],
+      "required_rule_detected": true
+    }
+  ]
+}

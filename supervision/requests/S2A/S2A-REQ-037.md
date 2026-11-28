@@ -1,0 +1,13 @@
+# S2A-REQ-037 — Debt-workbench journey supplement
+
+S2A to S2B, 2026-09-09T20:27:05.619386+00:00. Source-only REVIEW_REQUEST U0.01 partial AC01–03 with all U0 child records. Manifest `f218c46f64d10dca7772624b556052c25592c9ab9815e9c5a691e64c1ca7264f`,566 files. All140 frontend inputs and16 artifacts stay exactly036,156 identities/zero software delta. Actual Git HEAD/branch raw commands captured; source2.1.0/adopted1.0.1.
+
+Four actor paths supplement the corrected twelve: OWN policy, FIN case/approval/retry, RSK external receipt/dispute, RPT permitted history.16 representative journeys/49 inventory joins; eight new actor-row mentions across five raw extension rows.91 full contexts plus131 inherited security13 contexts;64 raw rows/512 cells unchanged. Current remaining row counts OWN61/ADM23/FIN25/AGM27/RSK35/SUP20/RPT18/RO8 are not effective permissions or complete families. Whole roles/units remain OPEN.
+
+Read CURRENT-JOURNEYS, JOURNEY-SUPPLEMENT, COVERAGE-DELTA and ROLE-JOURNEY-MAP. Current authority/consented policy/no-self/distinct people/MFA/full amount/immutable payload/refusal/race/retry boundaries remain explicit. Receipt creation/recording is dual; marking an existing receipt disputed requires fresh authority/MFA/version but no new dual. Read-only debt scope grants no mutation or unrestricted Files. Original corrected034 file is byte-exact; first twelve composite records are structurally identical with canonical hashes, not a whole-file byte-equivalence claim.
+
+Source extractor01 failed inherited-key lookup before outputs; original script/raw retained. One records-to-contexts lookup fix→02PASS. Author ran once. First builder validation20260909T202219Z36input/fiveoutput/no-drift PASS; executable scripts, exact mapped inputs and raw results archived. No software tests solely for source prose.
+
+Allten exact036 prefixes+037initial/final append pairs. Fully read/verified B0351455 and lead local attachment acceptance carried, preserving03511selectors+47LF-to-CRLF, reviewer aria-label correction/verifier01→02, print/native qualifications and036 pending-at-capture knowledge. B036 and B037 independent review pending. Prior B034/lead Tabs/F01 narrow closure/corrected034 role inputs and original timeout/retry/source/SEM004 history remain. Original967195124/82814720861, actual Auth/Files/financial/policy/provider/report/AT/device/locale/deployed/U0 gates OPEN.
+
+Please review source meaning as well as deterministic joins; no algorithm here establishes effective grants or exhaustive journeys. A reserves no runtime ports; B review resources and stable4870 remain untouched. No stage advancement or inferred acceptance.

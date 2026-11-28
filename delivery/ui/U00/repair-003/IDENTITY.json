@@ -1,0 +1,188 @@
+{
+  "createdAt": "2026-09-09T01:53:51.787065+00:00",
+  "priorSnapshots": [
+    {
+      "request": "S2A-REQ-001",
+      "manifestSha256": "fa9a1b0ced8cfb5d4877b97d4754bc51b276caaf0b0b869f67bf4b9a911139ef",
+      "files": 233,
+      "mismatches": []
+    },
+    {
+      "request": "S2A-REQ-002",
+      "manifestSha256": "df176a085c9f6ccbffa30a9fb765f6e9b206d833ebc2637dda13a7a6e831ef0a",
+      "files": 24,
+      "mismatches": []
+    }
+  ],
+  "reviewReport": {
+    "path": "supervision/reviews/S2B/review-001/S2B-UI-001.md",
+    "sha256": "ee4dcf86283a2b5f154f7c89a3adcddca536fee2b8aa1a13d2480af075c7e174"
+  },
+  "sources": [
+    {
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/frontend/10-FRONTEND-ACCESSIBILITY-RESPONSIVENESS.md",
+      "sha256": "69e0317322e786cf836d838fdd48f6d4a8a690c4f589a5300b4aae54b2d773af"
+    },
+    {
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/frontend/08-FRONTEND-STATE-MANAGEMENT.md",
+      "sha256": "bd7b9d3ff37c8d349ca039c741aff17b532d92c564a57b3ad40c558e5d80f11a"
+    },
+    {
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/frontend/09-FRONTEND-SECURITY.md",
+      "sha256": "75f4abbcb115671d28ec82a451b674419dd82a8987d3555857c08b0991450414"
+    },
+    {
+      "path": "implementation-playbook-1.0.0/reference/baseline-2.1.0/docs-engineering/api/09-ERROR-CATALOG.md",
+      "sha256": "a42c1ce2b9e943f4794ec365a60476b689711afa9aa5fa0aae33ed67c5380557"
+    }
+  ],
+  "frontendDelta": [
+    {
+      "path": "frontend/playwright.config.ts",
+      "status": "CHANGED",
+      "beforeSha256": "23e8bdc4790edc05422574db987d8e1b27e67b6c149b318941a60b9fc14093c6",
+      "afterSha256": "7649a08c8e9e1be6bf4ab9f50b66f3b946ca4b850dfab28152c068cefbb03f30"
+    },
+    {
+      "path": "frontend/playwright.repair.config.ts",
+      "status": "ADDED",
+      "beforeSha256": null,
+      "afterSha256": "16942b25ad2e30cc361a13ccfc6e41a087a81fac81fd06f61a6c8a343e69451e"
+    },
+    {
+      "path": "frontend/tools/run-repair-003.py",
+      "status": "ADDED",
+      "beforeSha256": null,
+      "afterSha256": "4b8b436bab1e75d142777d580b1d199a8496b5868d3a1471c01d1c4f2e8d8bc1"
+    },
+    {
+      "path": "frontend/tools/serve-dialog-harness.mjs",
+      "status": "ADDED",
+      "beforeSha256": null,
+      "afterSha256": "2713534b970b62d6d89dbb57be2653d295fd8a9420e5f1cb0daed2385c1005a8"
+    },
+    {
+      "path": "frontend/tests/browser/foundation-repairs.spec.ts",
+      "status": "ADDED",
+      "beforeSha256": null,
+      "afterSha256": "c2865c15b136b76a82eaa75c42f79a03455c035a6ce219f28d63592a46534efc"
+    },
+    {
+      "path": "frontend/tests/browser/foundations.spec.ts",
+      "status": "CHANGED",
+      "beforeSha256": "36cdb09ead438f853011f94201f3f40edd5c4cdc1acffdde8423b89c93eff375",
+      "afterSha256": "0e6a61da597c5e52c84f94af71d121d723a362f865e153e6c19940878294598c"
+    },
+    {
+      "path": "frontend/tests/browser/target-audit.ts",
+      "status": "ADDED",
+      "beforeSha256": null,
+      "afterSha256": "4c38464cb1654ea21dc22dcc6eea81c835c4c2231b4feb8fc394c874b07dc5f1"
+    },
+    {
+      "path": "frontend/tests/harness/dialog/index.html",
+      "status": "ADDED",
+      "beforeSha256": null,
+      "afterSha256": "5b800b44992579784377e7f867668503bea8330b73432cf11ad0786895be57aa"
+    },
+    {
+      "path": "frontend/tests/harness/dialog/main.tsx",
+      "status": "ADDED",
+      "beforeSha256": null,
+      "afterSha256": "ef72e0fd493cefe289d5a1eac72473c915ac3b37d3681d073500596bc4a3951d"
+    },
+    {
+      "path": "frontend/packages/design-system/src/primitives.tsx",
+      "status": "CHANGED",
+      "beforeSha256": "e8a9f030675511f8b1b477404c8e335020091b63d3d6ad423f7e7d86fc9f168a",
+      "afterSha256": "24a348abad246bf624d84d1f97369b5c1477f7fa665e508d4d66ae38cbef16dc"
+    },
+    {
+      "path": "frontend/packages/design-system/src/styles.css",
+      "status": "CHANGED",
+      "beforeSha256": "0db5833b0a1c2ee5b8b6540766adcc5394d2ac04bd5e644b556b8fe66d99c41c",
+      "afterSha256": "28457879166a2d0cb0c4981327383ef75d42be78e2c795b58c88704adba66ed8"
+    },
+    {
+      "path": "frontend/apps/backoffice/src/main.tsx",
+      "status": "CHANGED",
+      "beforeSha256": "7c05d8418c430b0cf2672dd721485ad5c74231c8005b761e2eedad46207e4840",
+      "afterSha256": "94356c0dbbfcbefb932747af8c09dfbfc7be54982d815236a56f94be2ac547b8"
+    },
+    {
+      "path": "frontend/apps/agent-portal/src/main.tsx",
+      "status": "CHANGED",
+      "beforeSha256": "7dbe641353fffa00da5901b0b41b778b0e6995de8db014ff6f047dcd75abc8c6",
+      "afterSha256": "d2945c4fb2ceefcb6dacafd270a07e92540b18a4eecfcdff9f1acf6fa280348e"
+    }
+  ],
+  "finalInputManifestSha256": "4584e99af9d95f4621822864ee4be7f05886512be9fdf42d8676894c3ad29ca9",
+  "buildIdentity": [
+    {
+      "path": "frontend/apps/saas-admin/dist/index.html",
+      "sha256": "6e9f5e0f488f1675e798881abd66f11b71c2fc3e393f8e82e7d58bb344ccaf64"
+    },
+    {
+      "path": "frontend/apps/saas-admin/dist/.vite/manifest.json",
+      "sha256": "ac1f9e3edd630c8d45bce5520e5323ce6583fbf3b2fff61d56ab30a3d63645d5"
+    },
+    {
+      "path": "frontend/apps/saas-admin/dist/assets/index-CJNlSKFb.js",
+      "sha256": "7bcbc45d76ceb9cc227bcc610df47354bc245cf1142c9121a099b763864cc6ae"
+    },
+    {
+      "path": "frontend/apps/saas-admin/dist/assets/index-CTwHi46r.css",
+      "sha256": "ab783a3453143cf3596767eecd2a6534594a4777b9af5f371ceb5c30e8a6b887"
+    },
+    {
+      "path": "frontend/apps/iframe-checkout/dist/index.html",
+      "sha256": "0c5e3ee5f739ecfd29ab47ac286e869c4562dda9318e29a9415075e0aea4b1cc"
+    },
+    {
+      "path": "frontend/apps/iframe-checkout/dist/.vite/manifest.json",
+      "sha256": "c641e343082582948ab6bf0a9c5a81c0a95c889108b3f35b8df209e5046fceb2"
+    },
+    {
+      "path": "frontend/apps/iframe-checkout/dist/assets/index-BO4J4IMS.js",
+      "sha256": "64a9fa174eb29011c2607196af4cea519f2f7852932a973e113bc5829939c473"
+    },
+    {
+      "path": "frontend/apps/iframe-checkout/dist/assets/index-CTwHi46r.css",
+      "sha256": "ab783a3453143cf3596767eecd2a6534594a4777b9af5f371ceb5c30e8a6b887"
+    },
+    {
+      "path": "frontend/apps/backoffice/dist/index.html",
+      "sha256": "bfc7ab2c6b145355ff2ac1e64f2c67c0ae71c4ea01414725679a531977c725ae"
+    },
+    {
+      "path": "frontend/apps/backoffice/dist/.vite/manifest.json",
+      "sha256": "9c2980ae5f500fc059489893c51756660c36df669fa4d5ce7825bf37b4838e63"
+    },
+    {
+      "path": "frontend/apps/backoffice/dist/assets/index-CTwHi46r.css",
+      "sha256": "ab783a3453143cf3596767eecd2a6534594a4777b9af5f371ceb5c30e8a6b887"
+    },
+    {
+      "path": "frontend/apps/backoffice/dist/assets/index-Ift33eDW.js",
+      "sha256": "92adf50499132509cc16625e7afa09d589ad6c1af52d375cfbbec43c3bc6ced9"
+    },
+    {
+      "path": "frontend/apps/agent-portal/dist/index.html",
+      "sha256": "eff33a54b18c65f7f31c77470efe40bfad185cb424b662d8cbd1b50017d120be"
+    },
+    {
+      "path": "frontend/apps/agent-portal/dist/.vite/manifest.json",
+      "sha256": "385980b9bb765ef70563f83c0a75bd75bc672647fc74cf15b270373b992409c1"
+    },
+    {
+      "path": "frontend/apps/agent-portal/dist/assets/index-CdiTAM44.js",
+      "sha256": "3c6b4c584edc5b0ef5ba2d659e109a8d292eb4f57d7a37b5075d18d985f1f853"
+    },
+    {
+      "path": "frontend/apps/agent-portal/dist/assets/index-CTwHi46r.css",
+      "sha256": "ab783a3453143cf3596767eecd2a6534594a4777b9af5f371ceb5c30e8a6b887"
+    }
+  ],
+  "currentInputsMatch": true,
+  "BRetest": "PENDING"
+}

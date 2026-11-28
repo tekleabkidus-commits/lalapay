@@ -1,0 +1,146 @@
+{
+  "schema_version": 1,
+  "at_utc": "2026-09-09T03:19:32.740862+00:00",
+  "status": "NOT_READY_ISSUANCE_DISABLED",
+  "exit_code": 2,
+  "candidate_identity": {
+    "candidate": "3.0.0-r3",
+    "security_owner_version": "2.0.0",
+    "source_status": "NOT_ADOPTED",
+    "contract_sha256": "f14adfb6c3a0786f3c52ff77ba4d30f885254b4ec8cc93384d7bfa29cdc878b5",
+    "owner_sha256": "f93a72344cb6e1f51a39379e73e273cb74552ef81d1df46d113519da1273a43e",
+    "active_source_release": "2.1.0",
+    "source_or_runtime_acceptance": "NOT_GRANTED"
+  },
+  "precheck_code_sha256": "7f3a0e4a27ec7e04a7bad509dd9825efda4f536202651ee57debfd7dee7a85f1",
+  "host": {
+    "system": "Windows",
+    "release": "11",
+    "machine": "AMD64",
+    "python": "3.14.3 (tags/v3.14.3:323c59a, Feb  3 2026, 16:04:56) [MSC v.1944 64 bit (AMD64)]",
+    "python_executable": "C:\\Users\\Kidus\\Documents\\ChatGPT\\Lapay\\work\\.venv\\Scripts\\python.exe"
+  },
+  "runtime_discovery": {
+    "docker_client": {
+      "path": "C:\\Program Files\\Docker\\Docker\\resources\\bin\\docker.exe",
+      "sha256": "5c077f7e830dd07109dd062b99c0ad9154714a2a5baf4ec3dcbd44ff9545972d"
+    },
+    "observations": [
+      {
+        "label": "daemon",
+        "argv": [
+          "C:\\Program Files\\Docker\\Docker\\resources\\bin\\docker.exe",
+          "info",
+          "--format",
+          "{\"ServerVersion\":{{json .ServerVersion}},\"OperatingSystem\":{{json .OperatingSystem}},\"OSType\":{{json .OSType}},\"Architecture\":{{json .Architecture}},\"KernelVersion\":{{json .KernelVersion}},\"CgroupVersion\":{{json .CgroupVersion}},\"SecurityOptions\":{{json .SecurityOptions}}}"
+        ],
+        "started_at_utc": "2026-09-09T03:19:31.799378+00:00",
+        "exit_code": 0,
+        "status": "OBSERVED_METADATA",
+        "metadata": {
+          "ServerVersion": "29.7.2",
+          "OperatingSystem": "Docker Desktop",
+          "OSType": "linux",
+          "Architecture": "x86_64",
+          "KernelVersion": "6.6.87.2-microsoft-standard-WSL2",
+          "CgroupVersion": "2",
+          "SecurityOptions": [
+            "name=seccomp,profile=builtin",
+            "name=cgroupns"
+          ]
+        },
+        "log": "daemon.log",
+        "log_sha256": "8c15faa51be60b5e8f8c8337c8e7e6af81b7708a2cc8a90d764d95db69ba936f",
+        "log_hash_basis": "Exact saved subprocess bytes",
+        "finished_at_utc": "2026-09-09T03:19:32.399596+00:00"
+      },
+      {
+        "label": "existing-image",
+        "argv": [
+          "C:\\Program Files\\Docker\\Docker\\resources\\bin\\docker.exe",
+          "image",
+          "inspect",
+          "sha256:18cfe3ef5e6815560c98237d6216d1e5119702fb0f3894c8785dd58b8bbe5d73",
+          "--format",
+          "{\"Id\":{{json .Id}},\"RepoDigests\":{{json .RepoDigests}},\"Created\":{{json .Created}},\"Os\":{{json .Os}},\"Architecture\":{{json .Architecture}}}"
+        ],
+        "started_at_utc": "2026-09-09T03:19:32.399644+00:00",
+        "exit_code": 0,
+        "status": "OBSERVED_METADATA",
+        "metadata": {
+          "Id": "sha256:18cfe3ef5e6815560c98237d6216d1e5119702fb0f3894c8785dd58b8bbe5d73",
+          "RepoDigests": [
+            "postgres@sha256:18cfe3ef5e6815560c98237d6216d1e5119702fb0f3894c8785dd58b8bbe5d73"
+          ],
+          "Created": "2026-08-13T19:17:35.122910679Z",
+          "Os": "linux",
+          "Architecture": "amd64"
+        },
+        "log": "existing-image.log",
+        "log_sha256": "a87b6a3cfefc4b355049f71296dc8b4daee593423126e4a5c57be95ab79b0bf2",
+        "log_hash_basis": "Exact saved subprocess bytes",
+        "finished_at_utc": "2026-09-09T03:19:32.676213+00:00"
+      }
+    ],
+    "requested_existing_image_id": "sha256:18cfe3ef5e6815560c98237d6216d1e5119702fb0f3894c8785dd58b8bbe5d73",
+    "inspection_boundary": "Read-only info and existing-image metadata only. No pull/run/create/exec/start or container/volume/network mutation."
+  },
+  "required_controls": {
+    "source_adoption_and_qualified_quorum": {
+      "status": "NOT_VERIFIED",
+      "reason": "NOT_GRANTED; exact architecture/security roles and DB-owner review required."
+    },
+    "exact_material_bearing_run_authority": {
+      "status": "NOT_VERIFIED",
+      "reason": "NOT_GRANTED; no issuance flag or implicit approval input exists."
+    },
+    "runner_image_and_libraries": {
+      "status": "NOT_VERIFIED",
+      "reason": "Base-image metadata observed only; launcher/harness, PostgreSQL/libpq/OpenSSL binaries and providers not inspected or qualified."
+    },
+    "network_mount_pid_tmpfs_isolation": {
+      "status": "NOT_VERIFIED",
+      "reason": "Not created or tested; daemon metadata does not prove workload isolation."
+    },
+    "swap_core_hibernation_trace_exclusion": {
+      "status": "NOT_VERIFIED",
+      "reason": "No verified host guarantee; WSL2/host memory policy requires qualified evidence."
+    },
+    "launch_uid_pidfd_capability_binding": {
+      "status": "NOT_VERIFIED",
+      "reason": "Launcher not implemented or executed; exact process identity and capability behavior unverified."
+    },
+    "persistent_broker_protocol": {
+      "status": "NOT_VERIFIED",
+      "reason": "No broker socket opened; native and harness profiles remain unqualified."
+    },
+    "native_lease_launch_profiles": {
+      "status": "NOT_VERIFIED",
+      "reason": "No native process, lease or child tree launched; binary/syscall compatibility unverified."
+    },
+    "encrypted_store_and_root_custody": {
+      "status": "NOT_VERIFIED",
+      "reason": "No cryptographic material or store created; actual implementation/known-answer/tamper tests pending."
+    },
+    "durable_audit_before_release": {
+      "status": "NOT_VERIFIED",
+      "reason": "No material-bearing audit sink created; durable fsync/permission/failure behavior unqualified."
+    },
+    "watchdog_cleanup_and_recovery": {
+      "status": "NOT_VERIFIED",
+      "reason": "No fixture resources or watchdog started; real expiry/cleanup/restart evidence pending."
+    },
+    "tls_roles_and_database_behaviour": {
+      "status": "NOT_VERIFIED",
+      "reason": "No TLS/certificate/password/verifier/database activity; FX01\u201313 remain NOT_RUN."
+    }
+  },
+  "fixture_execution": "DISABLED",
+  "operational_material_generated": false,
+  "fixture_process_or_service_started": false,
+  "read_only_cli_invocations_attempted": 2,
+  "read_only_cli_processes_completed": 2,
+  "qualified_approval": "NOT_GRANTED",
+  "G004_A_B_C": "OPEN",
+  "next": "Review exact disabled code and observed metadata, supply qualified host guarantees and implement/review remaining controls before any separate material-bearing run request."
+}

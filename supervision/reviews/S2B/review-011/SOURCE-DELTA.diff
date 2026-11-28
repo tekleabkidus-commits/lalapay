@@ -1,0 +1,307 @@
+--- REQ010/frontend/apps/agent-portal/src/app-copy.ts
++++ REQ011/frontend/apps/agent-portal/src/app-copy.ts
+@@ -0,0 +1,96 @@
++/** Existing English fixture presentation; caller-supplied overrides only. */
++export const appCopy={
++  "app": "Agent portal",
++  "environment": "U0 · Contract fixtures",
++  "eyebrow": "Foundation review / Agent workspace",
++  "title": "A clear view of every action",
++  "lead": "Review the shared components, financial confirmations and recovery states used across the agent workspace.",
++  "components": "Components",
++  "dialogs": "Financial dialogs",
++  "states": "Data states",
++  "refresh": "Refresh fixture",
++  "updated": "Fixture refreshed. No server request was made.",
++  "empty": "No matching assignments",
++  "emptyBody": "There are no assignments in this fixture. Your filters remain selected.",
++  "stale": "Connection unavailable",
++  "staleBody": "Last known information is shown. Reconnect before taking an action.",
++  "notfound": "This record is unavailable",
++  "notfoundBody": "Check the reference or return to your assignments.",
++  "denied": "Your access has changed",
++  "deniedBody": "The previous record has been cleared. Sign in again to continue.",
++  "paymentSubmitted": "Payment submitted",
++  "reviewExactAmount": "Review exact amount",
++  "localComponentReview": "Local component review",
++  "allRecordsAreContractOnlyFixturesNo": "All records are contract-only fixtures. No identity, permission, payment, upload or provider connection is active.",
++  "availableFloat": "Available float",
++  "awaitingAnAuthoritativeAccountProjection": "Awaiting an authoritative account projection",
++  "trueZeroDisplayFixture": "True zero · display fixture",
++  "aSuppliedZeroRemainsAZero": "A supplied zero remains a zero",
++  "statementRevision": "Statement revision",
++  "sharedComponents": "Shared components",
++  "visibleLabelsExactDecimalDisplay": "Visible labels · exact decimal display",
++  "componentExamples": "Component examples",
++  "formsValidation": "Forms & validation",
++  "paymentInformation": "Payment information",
++  "reviewTheAmount": "Review the amount",
++  "useADecimalAmountForExample1000": "Use a decimal amount, for example 1000.00.",
++  "amountEtb": "Amount (ETB)",
++  "exactDecimalTextNoFinancialCalculationIs": "Exact decimal text. No financial calculation is performed.",
++  "enterADecimalAmount": "Enter a decimal amount.",
++  "paymentMethod": "Payment method",
++  "bankTransferFixture": "Bank transfer · fixture",
++  "checkInputFormat": "Check input format",
++  "proofAndProtectedData": "Proof and protected data",
++  "attachedProofMustFinishUploadingBeforeFunding": "Attached proof must finish uploading before funding submission. Scan status has its own review gate.",
++  "fundingProofFixture": "Funding proof · fixture",
++  "revealAccount": "Reveal account",
++  "revealNeedsTheAuthorizedServerProjectionAnd": "Reveal needs the authorized server projection and audit contract.",
++  "openNotificationDrawer": "Open notification drawer",
++  "statusHistory": "Status & history",
++  "statementPublication": "Statement publication",
++  "open": "Open",
++  "closing": "Closing",
++  "final": "Final",
++  "theDayHasEndedWeAreChecking": "The day has ended; we are checking that all entries are included.",
++  "fundingRequestTimeline": "Funding request timeline",
++  "fundingRequestFixture": "Funding request fixture",
++  "submitted": "Submitted",
++  "theRequestHasBeenRecorded": "The request has been recorded.",
++  "underReview": "Under review",
++  "financeReviewIsPendingFloatHasNot": "Finance review is pending. Float has not changed.",
++  "writtenOff": "Written off",
++  "recovered": "Recovered",
++  "financialConfirmation": "Financial confirmation",
++  "frontend024Fixture": "frontend/02 §4 · fixture",
++  "depositReview": "Deposit review",
++  "reference": "Reference",
++  "requestedAmount": "Requested amount",
++  "status": "Status",
++  "action": "Action",
++  "dataAndRecoveryStates": "Data and recovery states",
++  "reviewDataState": "Review data state",
++  "loadingAuthorizedInformation": "Loading authorized information…",
++  "readyForReview": "Ready for review",
++  "thisFixtureContainsNoAuthenticatedFinancialData": "This fixture contains no authenticated financial data.",
++  "financialActionUnavailable": "Financial action unavailable",
++  "confirmTheExactAmount": "Confirm the exact amount",
++  "confirmOnlyAfterVerifyingThatThisExact": "Confirm only after verifying that this exact amount arrived in your account.",
++  "iVerifiedThisExactAmountArrivedIn": "I verified this exact amount arrived in my account",
++  "aLiveConfirmationMustBeAuthorizedAnd": "A live confirmation must be authorized and recorded in the audit trail. This review sends no command.",
++  "cancel": "Cancel",
++  "reviewConfirmation": "Review confirmation",
++  "confirmationInteractionReviewedNoPaymentWasSubmitted": "Confirmation interaction reviewed. No payment was submitted.",
++  "notifications": "Notifications",
++  "contractOnlyNotificationCenterNoRealtimeConnection": "Contract-only notification center. No realtime connection is active.",
++  "noNewNotifications": "No new notifications",
++  "newAssignmentsAndUpdatesAppearHere": "New assignments and updates appear here.",
++  "viewingSavedRevision": "Viewing saved revision {revision}",
++  "stateReady": "ready",
++  "stateLoading": "loading",
++  "stateEmpty": "empty",
++  "stateStale": "stale",
++  "stateNotfound": "notfound",
++  "stateDenied": "denied",
++  "playerMethod": "Player {player} · {method}",
++  "bankTransfer": "Bank transfer"
++};
+
+--- REQ010/frontend/apps/agent-portal/src/App.tsx
++++ REQ011/frontend/apps/agent-portal/src/App.tsx
+@@ -0,0 +1,31 @@
++import {appCopy} from './app-copy';
++import {interactionCopy} from './interaction-copy';
++import React, {useState} from 'react';
++import {AppFrame,Button,ChoiceField,DangerousDialog,AmountField,Field,ErrorSummary,MaskedValue,Metric,Notice,ResponsiveTable,RevisionNotice,Skeleton,StatusBadge,Tabs,Timeline,UploadRow,Drawer} from '@lalapay/design-system';
++import {createTranslator,formatMoney} from '@lalapay/shared-utils';
++import '@lalapay/design-system/styles.css';
++import {InteractionGallery} from './InteractionGallery';
++import {FoundationInputs} from './FoundationInputs';
++import {CollectionExample} from './CollectionExample';
++
++
++export function App({copyPack={},interactionCopyPack={}}:{copyPack?:Partial<Record<keyof typeof appCopy,string>>;interactionCopyPack?:Partial<Record<keyof typeof interactionCopy,string>>}){const t=createTranslator(appCopy,copyPack);
++ const [dialog,setDialog]=useState(false),[drawer,setDrawer]=useState(false),[notice,setNotice]=useState(''),[state,setState]=useState('ready'),[amount,setAmount]=useState('1000.00'),[error,setError]=useState(false),[revision,setRevision]=useState('1');
++ const stateLabels={ready:t('stateReady'),loading:t('stateLoading'),empty:t('stateEmpty'),stale:t('stateStale'),notfound:t('stateNotfound'),denied:t('stateDenied')};
++ const recordRows=[{key:'fixture-1',cells:[<strong>DP-FIXTURE-01</strong>,formatMoney('1000.00','ETB'),<StatusBadge label={t('paymentSubmitted')} tone="warning"/>,<Button onClick={()=>setDialog(true)}>{t('reviewExactAmount')}</Button>]}];
++ return <AppFrame appName={t('app')} environmentLabel={t('environment')} nav={<><a href="#components" aria-current="page">{t('components')}</a><a href="#financial-dialogs">{t('dialogs')}</a><a href="#data-states">{t('states')}</a></>}>
++  <div className="page-heading"><div><p className="eyebrow">{t('eyebrow')}</p><h1>{t('title')}</h1><p className="lead">{t('lead')}</p></div><Button onClick={()=>setNotice(t('updated'))}>{t('refresh')}</Button></div>
++  <Notice title={t('localComponentReview')}><p>{t('allRecordsAreContractOnlyFixturesNo')}</p></Notice>
++  <p className="hint" role="status">{notice}</p>
++  <div className="grid grid--three"><Metric label={t('availableFloat')} amount={null} currency="ETB" state="UNAVAILABLE" basis={t('awaitingAnAuthoritativeAccountProjection')}/><Metric label={t('trueZeroDisplayFixture')} amount="0.00" currency="ETB" state="AVAILABLE" basis={t('aSuppliedZeroRemainsAZero')}/><Metric label={t('statementRevision')} amount={null} currency="ETB" state="UNAVAILABLE" basis={t('viewingSavedRevision',{revision})}/></div>
++  <section id="components"><div className="section-heading"><h2>{t('sharedComponents')}</h2><span className="micro">{t('visibleLabelsExactDecimalDisplay')}</span></div>
++  <Tabs label={t('componentExamples')} items={[{id:'forms',label:t('formsValidation'),content:<div className="grid"><div className="panel"><h3>{t('paymentInformation')}</h3>{error&&<ErrorSummary title={t('reviewTheAmount')} errors={[{id:'amount',text:t('useADecimalAmountForExample1000')}]}/>}<AmountField id="amount" label={t('amountEtb')} hint={t('exactDecimalTextNoFinancialCalculationIs')} value={amount} onChange={e=>{setAmount(e.target.value);setError(false);}} error={error?t('enterADecimalAmount'):undefined}/><ChoiceField label={t('paymentMethod')} value="fixture-bank" options={[{value:'fixture-bank',label:t('bankTransferFixture')}]} onChange={()=>{}}/><Button onClick={()=>setError(!/^\d+(\.\d+)?$/.test(amount))}>{t('checkInputFormat')}</Button></div><div className="panel"><h3>{t('proofAndProtectedData')}</h3><p className="hint">{t('attachedProofMustFinishUploadingBeforeFunding')}</p><UploadRow filename={t('fundingProofFixture')} state="SCAN_PENDING"/><MaskedValue masked="•••• 1234" label={t('revealAccount')}/><p className="hint">{t('revealNeedsTheAuthorizedServerProjectionAnd')}</p><Button onClick={()=>setDrawer(true)}>{t('openNotificationDrawer')}</Button></div></div>},{id:'status',label:t('statusHistory'),content:<div className="grid"><div className="panel"><h3>{t('statementPublication')}</h3><div className="inline"><StatusBadge label={t('open')}/><StatusBadge label={t('closing')} tone="warning"/><StatusBadge label={t('final')} tone="positive"/></div><p className="hint">{t('theDayHasEndedWeAreChecking')}</p><RevisionNotice current="1" newer="2" onViewCurrent={()=>setRevision('1')} onViewNewer={()=>setRevision('2')}/></div><div className="panel"><h3>{t('fundingRequestTimeline')}</h3><Timeline label={t('fundingRequestFixture')} entries={[{label:t('submitted'),detail:t('theRequestHasBeenRecorded')},{label:t('underReview'),detail:t('financeReviewIsPendingFloatHasNot')}]}/><div className="inline"><StatusBadge label={t('writtenOff')}/><StatusBadge label={t('recovered')} tone="positive"/></div></div></div>}]} />
++  </section>
++  <section id="financial-dialogs"><div className="section-heading"><h2>{t('financialConfirmation')}</h2><span className="micro">{t('frontend024Fixture')}</span></div><ResponsiveTable caption={t('depositReview')} columns={[t('reference'),t('requestedAmount'),t('status'),t('action')]} rows={recordRows}/></section>
++  <section id="data-states"><div className="section-heading"><h2>{t('dataAndRecoveryStates')}</h2></div><div className="panel"><ChoiceField label={t('reviewDataState')} value={state} options={['ready','loading','empty','stale','notfound','denied'].map(value=>({value,label:stateLabels[value as keyof typeof stateLabels]}))} onChange={setState}/>
++    {state==='loading'?<Skeleton label={t('loadingAuthorizedInformation')}/>:state==='empty'?<Notice title={t('empty')}>{t('emptyBody')}</Notice>:state==='stale'?<Notice title={t('stale')} tone="warning">{t('staleBody')}</Notice>:state==='notfound'?<Notice title={t('notfound')}>{t('notfoundBody')}</Notice>:state==='denied'?<Notice title={t('denied')}>{t('deniedBody')}</Notice>:<Notice title={t('readyForReview')}>{t('thisFixtureContainsNoAuthenticatedFinancialData')}</Notice>}
++    <Button disabled>{t('financialActionUnavailable')}</Button></div></section>
++  <DangerousDialog reviewedContextId={JSON.stringify(['fixture-deposit-01-preview-1',t('confirmOnlyAfterVerifyingThatThisExact'),t('playerMethod',{player:'•••• 4321',method:t('bankTransfer')}),t('iVerifiedThisExactAmountArrivedIn')])} open={dialog} title={t('confirmTheExactAmount')} consequence={t('confirmOnlyAfterVerifyingThatThisExact')} context={<><p><strong>{formatMoney('1000.00','ETB')}</strong></p><p>{t('playerMethod',{player:'•••• 4321',method:t('bankTransfer')})}</p></>} affirmation={t('iVerifiedThisExactAmountArrivedIn')} auditNotice={t('aLiveConfirmationMustBeAuthorizedAnd')} cancelLabel={t('cancel')} confirmLabel={t('reviewConfirmation')} onClose={()=>setDialog(false)} onConfirm={()=>{setDialog(false);setNotice(t('confirmationInteractionReviewedNoPaymentWasSubmitted'));}}/>
++  <Drawer open={drawer} title={t('notifications')} description={t('contractOnlyNotificationCenterNoRealtimeConnection')} onClose={()=>setDrawer(false)}><Notice title={t('noNewNotifications')}>{t('newAssignmentsAndUpdatesAppearHere')}</Notice></Drawer>
++ <InteractionGallery copyPack={interactionCopyPack}/><FoundationInputs/><CollectionExample/></AppFrame>;
++}
+
+--- REQ010/frontend/apps/agent-portal/src/interaction-copy.ts
++++ REQ011/frontend/apps/agent-portal/src/interaction-copy.ts
+@@ -0,0 +1,30 @@
++/** Existing English fixture presentation; caller-supplied overrides only. */
++export const interactionCopy={
++  "intentAndErrorInteractionStandard": "Intent and error interaction standard",
++  "u004SyntheticTransitions": "U0.04 · synthetic transitions",
++  "contractOnlyStateMachine": "Contract-only state machine",
++  "controlsBelowDriveInMemoryTestFixtures": "Controls below drive in-memory test fixtures. They perform no request, MFA verification or financial action.",
++  "oneUnchangedIntent": "One unchanged intent",
++  "fixtureIntentPhase": "Fixture intent phase",
++  "startFixtureIntent": "Start fixture intent",
++  "submitFixture": "Submit fixture",
++  "simulateResponseLoss": "Simulate response loss",
++  "retryUnchangedFixture": "Retry unchanged fixture",
++  "simulateMfaRequirement": "Simulate MFA requirement",
++  "simulateMfaContinuation": "Simulate MFA continuation",
++  "simulateVersionConflict": "Simulate version conflict",
++  "reconfirmRefreshedFixture": "Reconfirm refreshed fixture",
++  "purgeFixtureSession": "Purge fixture session",
++  "requestKeysAndVersionsRemainPrivateA": "Request keys and versions remain private. A refreshed record does not replay the command.",
++  "catalogErrorBehavior": "Catalog error behavior",
++  "errorCatalogCode": "Error catalog code",
++  "supportDetails": "Support details",
++  "fixtureDataState": "Fixture data state",
++  "phaseIdle": "idle",
++  "phaseConfirming": "confirming",
++  "phaseInFlight": "in-flight",
++  "phaseCheckingResult": "checking-result",
++  "phaseMfaRequired": "mfa-required",
++  "phaseConflict": "conflict",
++  "phaseTerminal": "terminal"
++};
+
+--- REQ010/frontend/apps/agent-portal/src/InteractionGallery.tsx
++++ REQ011/frontend/apps/agent-portal/src/InteractionGallery.tsx
+@@ -1,21 +1,23 @@
++import {createTranslator} from '@lalapay/shared-utils';
++import {interactionCopy} from './interaction-copy';
+ import {useState} from 'react';
+ import {AuthorityStore,IntentController,ERROR_CATALOG,mapProblem,STATE_FIXTURES,type Submission} from '@lalapay/api-client';
+ import {Button,ChoiceField,Notice,StatusBadge} from '@lalapay/design-system';
+ function createFixture(){const store=new AuthorityStore('agent-portal');const intent=new IntentController(store);return {store,intent,submission:undefined as Submission|undefined};}
+-export function InteractionGallery(){
++export function InteractionGallery({copyPack={}}:{copyPack?:Partial<Record<keyof typeof interactionCopy,string>>}){const t=createTranslator(interactionCopy,copyPack);const phaseLabels={'idle':t('phaseIdle'),'confirming':t('phaseConfirming'),'in-flight':t('phaseInFlight'),'checking-result':t('phaseCheckingResult'),'mfa-required':t('phaseMfaRequired'),'conflict':t('phaseConflict'),'terminal':t('phaseTerminal')};
+  const [fixture]=useState(createFixture),[view,setView]=useState(fixture.intent.snapshot()),[problem,setProblem]=useState('STALE_RESOURCE_VERSION'),[dataState,setDataState]=useState<string>(STATE_FIXTURES[0].id);
+  const refresh=()=>{fixture.store.acceptResource(fixture.store.beginRead(),'fixture-record',{data:{amount:'1000.00',currency:'ETB'},versions:{resource_version:2},fetchedAt:'2026-09-08T21:00:00Z'});};
+  const apply=(operation:()=>void)=>{operation();setView(fixture.intent.snapshot());};
+  const stateFixture=STATE_FIXTURES.find(f=>f.id===dataState)!;const safe=mapProblem({code:problem,correlation_id:'fixture-support-reference'});
+- return <section id="interaction-standard"><div className="section-heading"><h2>Intent and error interaction standard</h2><span className="micro">U0.04 · synthetic transitions</span></div><Notice title="Contract-only state machine">Controls below drive in-memory test fixtures. They perform no request, MFA verification or financial action.</Notice><div className="grid"><div className="panel"><h3>One unchanged intent</h3><p role="status" aria-label="Fixture intent phase"><StatusBadge label={view.phase}/></p><div className="inline">
+- <Button onClick={()=>apply(()=>{fixture.store.switchAuthority({tenant:'fixture-tenant',subject:'fixture-agent',sessionInstance:'fixture-session'});refresh();fixture.intent.begin({amount:'1000.00',currency:'ETB'});})}>Start fixture intent</Button>
+- <Button disabled={view.phase!=='confirming'} onClick={()=>apply(()=>{fixture.submission=fixture.intent.submit('fixture-record');})}>Submit fixture</Button>
+- <Button disabled={view.phase!=='in-flight'} onClick={()=>apply(()=>{fixture.intent.uncertain(fixture.submission!);})}>Simulate response loss</Button>
+- <Button disabled={view.phase!=='checking-result'} onClick={()=>apply(()=>{fixture.submission=fixture.intent.retryUnchanged();})}>Retry unchanged fixture</Button>
+- <Button disabled={view.phase!=='in-flight'} onClick={()=>apply(()=>{fixture.intent.requireMfa(fixture.submission!);})}>Simulate MFA requirement</Button>
+- <Button disabled={view.phase!=='mfa-required'} onClick={()=>apply(()=>{fixture.submission=fixture.intent.continueMfa();})}>Simulate MFA continuation</Button>
+- <Button disabled={view.phase!=='in-flight'} onClick={()=>apply(()=>{fixture.intent.conflict(fixture.submission!);refresh();})}>Simulate version conflict</Button>
+- <Button disabled={view.phase!=='conflict'} onClick={()=>apply(()=>{fixture.intent.confirmRefreshed({amount:'1000.00',currency:'ETB'});})}>Reconfirm refreshed fixture</Button>
+- <Button onClick={()=>apply(()=>{fixture.store.clearAuthority();})}>Purge fixture session</Button></div><p className="hint">Request keys and versions remain private. A refreshed record does not replay the command.</p></div>
+- <div className="panel"><h3>Catalog error behavior</h3><ChoiceField label="Error catalog code" value={problem} onChange={setProblem} options={Object.keys(ERROR_CATALOG).map(code=>({value:code,label:code}))}/><Notice title={safe.title}>{safe.guidance}</Notice><details><summary>Support details</summary><p>{safe.supportCorrelationId}</p></details><ChoiceField label="Fixture data state" value={dataState} onChange={setDataState} options={STATE_FIXTURES.map(f=>({value:f.id,label:f.title}))}/><Notice title={stateFixture.title}>{stateFixture.detail}</Notice></div></div></section>;
++ return <section id="interaction-standard"><div className="section-heading"><h2>{t('intentAndErrorInteractionStandard')}</h2><span className="micro">{t('u004SyntheticTransitions')}</span></div><Notice title={t('contractOnlyStateMachine')}>{t('controlsBelowDriveInMemoryTestFixtures')}</Notice><div className="grid"><div className="panel"><h3>{t('oneUnchangedIntent')}</h3><p role="status" aria-label={t('fixtureIntentPhase')}><StatusBadge label={phaseLabels[view.phase]}/></p><div className="inline">
++ <Button onClick={()=>apply(()=>{fixture.store.switchAuthority({tenant:'fixture-tenant',subject:'fixture-agent',sessionInstance:'fixture-session'});refresh();fixture.intent.begin({amount:'1000.00',currency:'ETB'});})}>{t('startFixtureIntent')}</Button>
++ <Button disabled={view.phase!=='confirming'} onClick={()=>apply(()=>{fixture.submission=fixture.intent.submit('fixture-record');})}>{t('submitFixture')}</Button>
++ <Button disabled={view.phase!=='in-flight'} onClick={()=>apply(()=>{fixture.intent.uncertain(fixture.submission!);})}>{t('simulateResponseLoss')}</Button>
++ <Button disabled={view.phase!=='checking-result'} onClick={()=>apply(()=>{fixture.submission=fixture.intent.retryUnchanged();})}>{t('retryUnchangedFixture')}</Button>
++ <Button disabled={view.phase!=='in-flight'} onClick={()=>apply(()=>{fixture.intent.requireMfa(fixture.submission!);})}>{t('simulateMfaRequirement')}</Button>
++ <Button disabled={view.phase!=='mfa-required'} onClick={()=>apply(()=>{fixture.submission=fixture.intent.continueMfa();})}>{t('simulateMfaContinuation')}</Button>
++ <Button disabled={view.phase!=='in-flight'} onClick={()=>apply(()=>{fixture.intent.conflict(fixture.submission!);refresh();})}>{t('simulateVersionConflict')}</Button>
++ <Button disabled={view.phase!=='conflict'} onClick={()=>apply(()=>{fixture.intent.confirmRefreshed({amount:'1000.00',currency:'ETB'});})}>{t('reconfirmRefreshedFixture')}</Button>
++ <Button onClick={()=>apply(()=>{fixture.store.clearAuthority();})}>{t('purgeFixtureSession')}</Button></div><p className="hint">{t('requestKeysAndVersionsRemainPrivateA')}</p></div>
++ <div className="panel"><h3>{t('catalogErrorBehavior')}</h3><ChoiceField label={t('errorCatalogCode')} value={problem} onChange={setProblem} options={Object.keys(ERROR_CATALOG).map(code=>({value:code,label:code}))}/><Notice title={safe.title}>{safe.guidance}</Notice><details><summary>{t('supportDetails')}</summary><p>{safe.supportCorrelationId}</p></details><ChoiceField label={t('fixtureDataState')} value={dataState} onChange={setDataState} options={STATE_FIXTURES.map(f=>({value:f.id,label:f.title}))}/><Notice title={stateFixture.title}>{stateFixture.detail}</Notice></div></div></section>;
+ }
+
+--- REQ010/frontend/apps/agent-portal/src/main.tsx
++++ REQ011/frontend/apps/agent-portal/src/main.tsx
+@@ -1,30 +1,4 @@
+-import React, {useState} from 'react';
+-import {createRoot} from 'react-dom/client';
+-import {AppFrame,Button,ChoiceField,DangerousDialog,AmountField,Field,ErrorSummary,MaskedValue,Metric,Notice,ResponsiveTable,RevisionNotice,Skeleton,StatusBadge,Tabs,Timeline,UploadRow,Drawer} from '@lalapay/design-system';
+-import {createTranslator,formatMoney} from '@lalapay/shared-utils';
+-import '@lalapay/design-system/styles.css';
+-import {InteractionGallery} from './InteractionGallery';
+-import {FoundationInputs} from './FoundationInputs';
+-import {CollectionExample} from './CollectionExample';
+-
+-const t=createTranslator({app:'Agent portal',environment:'U0 · Contract fixtures',eyebrow:'Foundation review / Agent workspace',title:'A clear view of every action',lead:'Review the shared components, financial confirmations and recovery states used across the agent workspace.',components:'Components',dialogs:'Financial dialogs',states:'Data states',refresh:'Refresh fixture',updated:'Fixture refreshed. No server request was made.',empty:'No matching assignments',emptyBody:'There are no assignments in this fixture. Your filters remain selected.',stale:'Connection unavailable',staleBody:'Last known information is shown. Reconnect before taking an action.',notfound:'This record is unavailable',notfoundBody:'Check the reference or return to your assignments.',denied:'Your access has changed',deniedBody:'The previous record has been cleared. Sign in again to continue.'});
+-function App(){
+- const [dialog,setDialog]=useState(false),[drawer,setDrawer]=useState(false),[notice,setNotice]=useState(''),[state,setState]=useState('ready'),[amount,setAmount]=useState('1000.00'),[error,setError]=useState(false),[revision,setRevision]=useState('1');
+- const recordRows=[{key:'fixture-1',cells:[<strong>DP-FIXTURE-01</strong>,formatMoney('1000.00','ETB'),<StatusBadge label="Payment submitted" tone="warning"/>,<Button onClick={()=>setDialog(true)}>Review exact amount</Button>]}];
+- return <AppFrame appName={t('app')} environmentLabel={t('environment')} nav={<><a href="#components" aria-current="page">{t('components')}</a><a href="#financial-dialogs">{t('dialogs')}</a><a href="#data-states">{t('states')}</a></>}>
+-  <div className="page-heading"><div><p className="eyebrow">{t('eyebrow')}</p><h1>{t('title')}</h1><p className="lead">{t('lead')}</p></div><Button onClick={()=>setNotice(t('updated'))}>{t('refresh')}</Button></div>
+-  <Notice title="Local component review"><p>All records are contract-only fixtures. No identity, permission, payment, upload or provider connection is active.</p></Notice>
+-  <p className="hint" role="status">{notice}</p>
+-  <div className="grid grid--three"><Metric label="Available float" amount={null} currency="ETB" state="UNAVAILABLE" basis="Awaiting an authoritative account projection"/><Metric label="True zero · display fixture" amount="0.00" currency="ETB" state="AVAILABLE" basis="A supplied zero remains a zero"/><Metric label="Statement revision" amount={null} currency="ETB" state="UNAVAILABLE" basis={`Viewing saved revision ${revision}`}/></div>
+-  <section id="components"><div className="section-heading"><h2>Shared components</h2><span className="micro">Visible labels · exact decimal display</span></div>
+-  <Tabs label="Component examples" items={[{id:'forms',label:'Forms & validation',content:<div className="grid"><div className="panel"><h3>Payment information</h3>{error&&<ErrorSummary title="Review the amount" errors={[{id:'amount',text:'Use a decimal amount, for example 1000.00.'}]}/>}<AmountField id="amount" label="Amount (ETB)" hint="Exact decimal text. No financial calculation is performed." value={amount} onChange={e=>{setAmount(e.target.value);setError(false);}} error={error?'Enter a decimal amount.':undefined}/><ChoiceField label="Payment method" value="fixture-bank" options={[{value:'fixture-bank',label:'Bank transfer · fixture'}]} onChange={()=>{}}/><Button onClick={()=>setError(!/^\d+(\.\d+)?$/.test(amount))}>Check input format</Button></div><div className="panel"><h3>Proof and protected data</h3><p className="hint">Attached proof must finish uploading before funding submission. Scan status has its own review gate.</p><UploadRow filename="Funding proof · fixture" state="SCAN_PENDING"/><MaskedValue masked="•••• 1234" label="Reveal account"/><p className="hint">Reveal needs the authorized server projection and audit contract.</p><Button onClick={()=>setDrawer(true)}>Open notification drawer</Button></div></div>},{id:'status',label:'Status & history',content:<div className="grid"><div className="panel"><h3>Statement publication</h3><div className="inline"><StatusBadge label="Open"/><StatusBadge label="Closing" tone="warning"/><StatusBadge label="Final" tone="positive"/></div><p className="hint">The day has ended; we are checking that all entries are included.</p><RevisionNotice current="1" newer="2" onViewCurrent={()=>setRevision('1')} onViewNewer={()=>setRevision('2')}/></div><div className="panel"><h3>Funding request timeline</h3><Timeline label="Funding request fixture" entries={[{label:'Submitted',detail:'The request has been recorded.'},{label:'Under review',detail:'Finance review is pending. Float has not changed.'}]}/><div className="inline"><StatusBadge label="Written off"/><StatusBadge label="Recovered" tone="positive"/></div></div></div>}]} />
+-  </section>
+-  <section id="financial-dialogs"><div className="section-heading"><h2>Financial confirmation</h2><span className="micro">frontend/02 §4 · fixture</span></div><ResponsiveTable caption="Deposit review" columns={['Reference','Requested amount','Status','Action']} rows={recordRows}/></section>
+-  <section id="data-states"><div className="section-heading"><h2>Data and recovery states</h2></div><div className="panel"><ChoiceField label="Review data state" value={state} options={['ready','loading','empty','stale','notfound','denied'].map(value=>({value,label:value}))} onChange={setState}/>
+-    {state==='loading'?<Skeleton label="Loading authorized information…"/>:state==='empty'?<Notice title={t('empty')}>{t('emptyBody')}</Notice>:state==='stale'?<Notice title={t('stale')} tone="warning">{t('staleBody')}</Notice>:state==='notfound'?<Notice title={t('notfound')}>{t('notfoundBody')}</Notice>:state==='denied'?<Notice title={t('denied')}>{t('deniedBody')}</Notice>:<Notice title="Ready for review">This fixture contains no authenticated financial data.</Notice>}
+-    <Button disabled>Financial action unavailable</Button></div></section>
+-  <DangerousDialog reviewedContextId="fixture-deposit-01-preview-1" open={dialog} title="Confirm the exact amount" consequence="Confirm only after verifying that this exact amount arrived in your account." context={<><p><strong>{formatMoney('1000.00','ETB')}</strong></p><p>Player •••• 4321 · Bank transfer</p></>} affirmation="I verified this exact amount arrived in my account" auditNotice="A live confirmation must be authorized and recorded in the audit trail. This review sends no command." cancelLabel="Cancel" confirmLabel="Review confirmation" onClose={()=>setDialog(false)} onConfirm={()=>{setDialog(false);setNotice('Confirmation interaction reviewed. No payment was submitted.');}}/>
+-  <Drawer open={drawer} title="Notifications" description="Contract-only notification center. No realtime connection is active." onClose={()=>setDrawer(false)}><Notice title="No new notifications">New assignments and updates appear here.</Notice></Drawer>
+- <InteractionGallery/><FoundationInputs/><CollectionExample/></AppFrame>;
+-}
+-createRoot(document.getElementById('root')!).render(<React.StrictMode><App/></React.StrictMode>);
++import React from 'react';
++import {createRoot} from 'react-dom/client';
++import {App} from './App';
++createRoot(document.getElementById('root')!).render(<React.StrictMode><App/></React.StrictMode>);
+
+--- REQ010/frontend/tests/browser/agent-copy.spec.ts
++++ REQ011/frontend/tests/browser/agent-copy.spec.ts
+@@ -0,0 +1,21 @@
++import {test,expect} from '@playwright/test';
++import AxeBuilder from '@axe-core/playwright';
++import {interactiveTargets,undersizedTargets} from './target-audit';
++const twice=(value:string)=>`${value} ${value}`;
++for(const width of [390,800,1280])test(`agent root/gallery copy ${width}px: doubled packs preserve keyboard, state and exact values`,async({page},testInfo)=>{
++ await page.setViewportSize({width:1280,height:900});await page.emulateMedia({reducedMotion:'reduce'});await page.goto('http://127.0.0.1:4320/?appcopy=agent-portal&expanded');
++ await page.locator('#large-collection').getByRole('radio',{name:'Paged view',exact:true}).check();const controls=()=>page.locator(interactiveTargets).evaluateAll(nodes=>nodes.map(n=>n.getAttribute('aria-label')||n.textContent));const desktop=await controls();await page.setViewportSize({width,height:900});expect(await controls()).toEqual(desktop);
++ await expect(page.getByRole('heading',{level:1})).toHaveText(twice('A clear view of every action'));const amount=page.getByRole('textbox',{name:twice('Amount (ETB)'),exact:true});await amount.fill('invalid');await page.getByRole('button',{name:twice('Check input format'),exact:true}).click();await page.getByRole('link',{name:twice('Use a decimal amount, for example 1000.00.'),exact:true}).click();await expect(amount).toBeFocused();await expect(amount).toHaveAttribute('aria-invalid','true');
++ const drawerOpener=page.getByRole('button',{name:twice('Open notification drawer'),exact:true});await drawerOpener.click();await page.getByRole('dialog').getByRole('button',{name:twice('Close'),exact:true}).click();await expect(drawerOpener).toBeFocused();
++ await page.getByRole('tab',{name:twice('Forms & validation'),exact:true}).focus();await page.keyboard.press('ArrowRight');await expect(page.getByRole('tab',{name:twice('Status & history'),exact:true})).toBeFocused();await page.getByRole('button',{name:twice('View revision 2'),exact:true}).click();await expect(page.getByText(twice('Viewing saved revision 2'),{exact:true})).toBeVisible();
++ const financial=page.locator('#financial-dialogs');await expect(financial.getByText('DP-FIXTURE-01',{exact:true})).toBeVisible();await expect(financial.getByRole('cell',{name:'1,000.00 ETB',exact:true})).toBeVisible();const opener=financial.getByRole('button',{name:twice('Review exact amount'),exact:true});await opener.click();const dialog=page.getByRole('dialog'),confirm=dialog.getByRole('button',{name:twice('Review confirmation'),exact:true});
++ await expect(confirm).toHaveAccessibleDescription(twice('Confirm only after verifying that this exact amount arrived in your account.'));await expect(dialog.getByText('1,000.00 ETB',{exact:true})).toBeVisible();await expect(dialog.getByText(twice(`Player •••• 4321 · ${twice('Bank transfer')}`),{exact:true})).toBeVisible();await dialog.getByRole('checkbox').check();await confirm.scrollIntoViewIfNeeded();expect(await dialog.evaluate(el=>el.scrollWidth<=el.clientWidth)).toBe(true);let audit=await new AxeBuilder({page}).withTags(['wcag2a','wcag2aa','wcag21aa']).analyze();expect(audit.violations.filter(v=>v.impact==='serious'||v.impact==='critical')).toEqual([]);await dialog.screenshot({path:testInfo.outputPath(`agent-dialog-copy-${width}.png`)});await page.keyboard.press('Escape');await expect(opener).toBeFocused();
++ const states=page.locator('#data-states');for(const value of ['loading','empty','stale','notfound','denied','ready']){await states.getByRole('combobox',{name:twice('Review data state'),exact:true}).selectOption(value);await expect(states.getByRole('button',{name:twice('Financial action unavailable'),exact:true})).toBeDisabled();}
++ const gallery=page.locator('#interaction-standard'),phase=gallery.getByRole('status',{name:twice('Fixture intent phase'),exact:true});const click=async(text:string)=>gallery.getByRole('button',{name:twice(text),exact:true}).click();await click('Start fixture intent');await click('Submit fixture');await click('Simulate response loss');await expect(phase).toHaveText(twice('checking-result'));await page.getByRole('button',{name:twice('Refresh fixture'),exact:true}).click();await expect(phase).toHaveText(twice('checking-result'));await click('Retry unchanged fixture');await click('Simulate MFA requirement');await expect(phase).toHaveText(twice('mfa-required'));await click('Simulate MFA continuation');await click('Simulate version conflict');await expect(phase).toHaveText(twice('conflict'));await click('Reconfirm refreshed fixture');await click('Purge fixture session');await expect(phase).toHaveText(twice('idle'));
++ expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);expect(await undersizedTargets(page)).toEqual([]);audit=await new AxeBuilder({page}).withTags(['wcag2a','wcag2aa','wcag21aa']).analyze();expect(audit.violations.filter(v=>v.impact==='serious'||v.impact==='critical')).toEqual([]);await page.screenshot({path:testInfo.outputPath(`agent-copy-${width}.png`),fullPage:true});
++});
++test('agent changed reviewed copy clears consent while keeping the local draft',async({page})=>{
++ await page.goto('http://127.0.0.1:4320/?appcopy=agent-portal');await page.getByRole('textbox',{name:'Amount (ETB)',exact:true}).fill('999.00');await page.getByRole('button',{name:'Review exact amount',exact:true}).click();await page.getByRole('dialog').getByRole('checkbox').check();await page.evaluate(()=>window.dispatchEvent(new Event('fixture-copy-toggle')));
++ const dialog=page.getByRole('dialog');await expect(dialog.getByRole('checkbox')).not.toBeChecked();await expect(dialog.getByRole('button',{name:twice('Review confirmation'),exact:true})).toBeDisabled();await expect(dialog.getByRole('button',{name:twice('Cancel'),exact:true})).toBeFocused();await page.keyboard.press('Escape');await expect(page.getByRole('button',{name:twice('Review exact amount'),exact:true})).toBeFocused();await expect(page.getByRole('textbox',{name:twice('Amount (ETB)'),exact:true})).toHaveValue('999.00');
++ await page.evaluate(()=>window.dispatchEvent(new Event('fixture-copy-toggle')));await expect(page.getByRole('heading',{level:1})).toHaveText('A clear view of every action');await expect(page.getByRole('textbox',{name:'Amount (ETB)',exact:true})).toHaveValue('999.00');
++});
+
+--- REQ010/frontend/tests/harness/dialog/AppCopyHarness.tsx
++++ REQ011/frontend/tests/harness/dialog/AppCopyHarness.tsx
+@@ -1,15 +1,18 @@
+-import {useEffect,useState} from 'react';
+-import {DesignSystemCopyProvider,componentCopy} from '@lalapay/design-system';
+-import {App as Backoffice} from '../../../apps/backoffice/src/App';
+-import {appCopy as backofficeCopy} from '../../../apps/backoffice/src/app-copy';
+-import {App as Administration} from '../../../apps/saas-admin/src/App';
+-import {appCopy as adminCopy} from '../../../apps/saas-admin/src/app-copy';
+-import {Checkout} from '../../../apps/iframe-checkout/src/App';
+-import {appCopy as checkoutCopy} from '../../../apps/iframe-checkout/src/app-copy';
+-const expand=(copy:Record<string,string>)=>Object.fromEntries(Object.entries(copy).map(([key,value])=>[key,`${value} ${value}`]));
+-/** Test-only prop replacement; no tenant-language/runtime pack provider is asserted. */
+-export function AppCopyHarness(){
+- const params=new URLSearchParams(location.search),[expanded,setExpanded]=useState(params.has('expanded'));
+- useEffect(()=>{const toggle=()=>setExpanded(value=>!value);window.addEventListener('fixture-copy-toggle',toggle);return()=>window.removeEventListener('fixture-copy-toggle',toggle);},[]);
+- return <DesignSystemCopyProvider pack={expanded?expand(componentCopy):{}}>{params.get('appcopy')==='backoffice'?<Backoffice copyPack={expanded?expand(backofficeCopy):{}}/>:params.get('appcopy')==='saas-admin'?<Administration copyPack={expanded?expand(adminCopy):{}}/>:<Checkout copyPack={expanded?expand(checkoutCopy):{}}/>}</DesignSystemCopyProvider>;
+-}
++import {App as Agent} from '../../../apps/agent-portal/src/App';
++import {appCopy as agentCopy} from '../../../apps/agent-portal/src/app-copy';
++import {interactionCopy} from '../../../apps/agent-portal/src/interaction-copy';
++import {useEffect,useState} from 'react';
++import {DesignSystemCopyProvider,componentCopy} from '@lalapay/design-system';
++import {App as Backoffice} from '../../../apps/backoffice/src/App';
++import {appCopy as backofficeCopy} from '../../../apps/backoffice/src/app-copy';
++import {App as Administration} from '../../../apps/saas-admin/src/App';
++import {appCopy as adminCopy} from '../../../apps/saas-admin/src/app-copy';
++import {Checkout} from '../../../apps/iframe-checkout/src/App';
++import {appCopy as checkoutCopy} from '../../../apps/iframe-checkout/src/app-copy';
++const expand=(copy:Record<string,string>)=>Object.fromEntries(Object.entries(copy).map(([key,value])=>[key,`${value} ${value}`]));
++/** Test-only prop replacement; no tenant-language/runtime pack provider is asserted. */
++export function AppCopyHarness(){
++ const params=new URLSearchParams(location.search),[expanded,setExpanded]=useState(params.has('expanded'));
++ useEffect(()=>{const toggle=()=>setExpanded(value=>!value);window.addEventListener('fixture-copy-toggle',toggle);return()=>window.removeEventListener('fixture-copy-toggle',toggle);},[]);
++ return <DesignSystemCopyProvider pack={expanded?expand(componentCopy):{}}>{params.get('appcopy')==='agent-portal'?<Agent copyPack={expanded?expand(agentCopy):{}} interactionCopyPack={expanded?expand(interactionCopy):{}}/>:params.get('appcopy')==='backoffice'?<Backoffice copyPack={expanded?expand(backofficeCopy):{}}/>:params.get('appcopy')==='saas-admin'?<Administration copyPack={expanded?expand(adminCopy):{}}/>:<Checkout copyPack={expanded?expand(checkoutCopy):{}}/>}</DesignSystemCopyProvider>;
++}

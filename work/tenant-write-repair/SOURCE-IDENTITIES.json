@@ -1,0 +1,46 @@
+{
+  "sources": [
+    {
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/backend/07-TENANT-CONTEXT.md",
+      "bytes": 10079,
+      "sha256": "2e27f5ad492ed4c31af19cb01f7ce883f067dbe81cc8f9844cb13cc6443919b3",
+      "copy": "work/tenant-write-repair/sources/07-TENANT-CONTEXT.md",
+      "approved_inventory_join": true
+    },
+    {
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/backend/02-LARAVEL-MODULE-STRUCTURE.md",
+      "bytes": 9071,
+      "sha256": "de44e99b1edb71ea9aea5cd381bcf78b5ef950f5d11a0cfa5d245f722be5b781",
+      "copy": "work/tenant-write-repair/sources/02-LARAVEL-MODULE-STRUCTURE.md",
+      "approved_inventory_join": true
+    },
+    {
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/api/09-ERROR-CATALOG.md",
+      "bytes": 8032,
+      "sha256": "a42c1ce2b9e943f4794ec365a60476b689711afa9aa5fa0aae33ed67c5380557",
+      "copy": "work/tenant-write-repair/sources/09-ERROR-CATALOG.md",
+      "approved_inventory_join": true
+    }
+  ],
+  "actual_framework_inputs": [
+    {
+      "path": "application/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Model.php",
+      "bytes": 81880,
+      "sha256": "ce1a8b5f13bcab6457b5d1cd0316bf957050cebbe00572df0b31a2e3c508d6a9",
+      "copy": "work/tenant-write-repair/framework/Eloquent/Model.php"
+    },
+    {
+      "path": "application/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Builder.php",
+      "bytes": 70153,
+      "sha256": "c4613c5480c40289af99647cd0c11ba8bc355e729e90bd18b9047c4b0c8cb9ac",
+      "copy": "work/tenant-write-repair/framework/Eloquent/Builder.php"
+    },
+    {
+      "path": "application/vendor/laravel/framework/src/Illuminate/Database/Query/Builder.php",
+      "bytes": 151018,
+      "sha256": "71ad1b8f043d710ab17cef4cf1902311ec2c737df17b44d5dacb8a1fc97da5a7",
+      "copy": "work/tenant-write-repair/framework/Query/Builder.php"
+    }
+  ],
+  "scope": "Actual governing clauses and Laravel ordinary mutation entry points reviewed; no source mutation or full dependency/runtime certification"
+}

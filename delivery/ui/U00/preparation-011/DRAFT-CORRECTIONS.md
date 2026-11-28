@@ -1,0 +1,7 @@
+# Draft inspection corrections
+
+Before any integration or execution, static inspection found that four existing camelCase translator-key arguments were misclassified as English copy. The draft produced nested translator calls and four spurious catalog entries. The extractor now skips arguments of existing t() calls. Original generated files/ledger remain in draft-extraction-01. Live frontend was unchanged.
+
+Prototype20260909T040341Z passed1newbrowser case and failed3breakpoint cases at an invalid exact text locator for the amount cell. The native cell has an aria-hidden mobile card-label span plus the amount text, so its full DOM text is not the amount alone; the retained AX context shows the exact cell name 1,000.00 ETB. The test now targets that exact accessible cell name. No application or component source changed. Original failed reports/traces/input set remain. The final test title now claims only the draft state it actually checks.
+
+After prototype040535Zpassed4/4, review separated the already-masked player fixture from the catalog into a Player {player} · {method} template and a method display key. Default wording is unchanged, masked data remains an application projection, and the same rendered context binds consent. With the test pack doubling every key, both the outer sentence and inner method label expand; its expected text therefore needs both expansions. The040814Zrun was already launched with the earlier expected sentence; preserve its actual outcome separately. The next canonical test expects the exact expanded nested copy.

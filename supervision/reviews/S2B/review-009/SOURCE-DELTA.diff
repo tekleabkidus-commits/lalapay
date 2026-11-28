@@ -1,0 +1,431 @@
+--- REQ008/frontend/apps/backoffice/src/confirmation-copy.ts
++++ REQ009/frontend/apps/backoffice/src/confirmation-copy.ts
+@@ -0,0 +1,10 @@
++export const confirmationCopy={
++ heading:'Typed confirmation examples',intro:'Block, reversal and emergency controls require stronger confirmation. These local examples exercise that interaction without an authenticated action or policy.',
++ block:'Block example',reversal:'Reversal example',emergency:'Emergency example',
++ blockTitle:'Review block confirmation pattern',reversalTitle:'Review reversal confirmation pattern',emergencyTitle:'Review emergency confirmation pattern',
++ blockConsequence:'Reviewing this local example does not block an agent.',reversalConsequence:'Reviewing this local example does not reverse a payment or change a ledger.',emergencyConsequence:'Reviewing this local example does not activate or deactivate an emergency control.',
++ context:'The live action needs its exact owner-supplied context, consequences, permission and current MFA. This is component preparation only.',
++ affirmation:'I reviewed this local example.',notice:'No command, approval or audit event is submitted by this example.',cancel:'Cancel',confirm:'Complete local review',
++ challengeLabel:'Type the displayed review word',challengeHint:'Type {word} exactly, then affirm the reviewed context.',challengeWord:'REVIEW',challengeError:'Enter the displayed word exactly.',
++ result:'The {kind} interaction was reviewed locally. No financial or administrative action was submitted.',resultLabel:'Typed confirmation result'
++};
+
+--- REQ008/frontend/apps/backoffice/src/ConfirmationExamples.tsx
++++ REQ009/frontend/apps/backoffice/src/ConfirmationExamples.tsx
+@@ -0,0 +1,13 @@
++import {useState} from 'react';
++import {Button,TypedConfirmationDialog} from '@lalapay/design-system';
++import {createTranslator} from '@lalapay/shared-utils';
++import {confirmationCopy} from './confirmation-copy';
++const t=createTranslator(confirmationCopy);
++type Kind='block'|'reversal'|'emergency';
++export function ConfirmationExamples(){
++ const [selected,setSelected]=useState<Kind|null>(null),[result,setResult]=useState('');
++ return <section id="typed-confirmations" className="panel spaced-panel"><h2>{t('heading')}</h2><p>{t('intro')}</p><div className="inline">{(['block','reversal','emergency'] as const).map(kind=><Button key={kind} onClick={()=>setSelected(kind)}>{t(kind)}</Button>)}</div><p role="status" aria-label={t('resultLabel')}>{result}</p>
++  {selected&&<TypedConfirmationDialog reviewedContextId={`local-typed-${selected}-1`} open title={t(`${selected}Title`)} consequence={t(`${selected}Consequence`)} context={<p>{t('context')}</p>} affirmation={t('affirmation')} auditNotice={t('notice')} cancelLabel={t('cancel')} confirmLabel={t('confirm')}
++   challenge={{label:t('challengeLabel'),hint:t('challengeHint',{word:t('challengeWord')}),expected:t('challengeWord'),error:t('challengeError')}} onClose={()=>setSelected(null)} onConfirm={()=>{setResult(t('result',{kind:t(selected)}));setSelected(null);}}/>}
++ </section>;
++}
+
+--- REQ008/frontend/apps/backoffice/src/main.tsx
++++ REQ009/frontend/apps/backoffice/src/main.tsx
+@@ -1,12 +1,13 @@
+-import React,{useState} from 'react';
+-import {createRoot} from 'react-dom/client';
+-import {AppFrame,Button,DangerousDialog,Notice,StatusBadge,Timeline,ResponsiveTable} from '@lalapay/design-system';
+-import '@lalapay/design-system/styles.css';
+-function App(){const [open,setOpen]=useState(false),[reviewed,setReviewed]=useState(false),[density,setDensity]=useState('comfortable');return <AppFrame appName="Tenant backoffice" environmentLabel="U0 · Contract fixtures" nav={<><a href="#review" aria-current="page">Review workbench</a><a href="#history">History pattern</a></>}>
+- <div className="page-heading"><div><p className="eyebrow">Foundation review / Tenant staff</p><h1>Consequences before confirmation</h1><p className="lead">A focused review pattern for sensitive staff actions, with explicit context and safe cancellation.</p></div><StatusBadge label="Contract review"/></div>
+- <Notice title="Local component review">No staff session, permission or approved loss policy is active. These components do not execute an action.</Notice>
+- <section id="review" className="grid"><div className="panel"><p className="eyebrow">Severe confirmation pattern</p><h2>Debt write-off review</h2><p>The confirmation must explain the effect on the obligation and distinguish it from recovery or a float credit.</p><Notice title="Access and float do not change">Writing off debt does not record recovered money and does not automatically unblock the agent.</Notice><Button onClick={()=>setOpen(true)}>Review severe confirmation</Button><p className="hint" role="status">{reviewed?'Confirmation interaction reviewed. No approval or write-off was created.':''}</p></div><div className="panel"><h2>Authority and approval</h2><Timeline label="Required live gates" entries={[{label:'Permission and current MFA',detail:'Server authorization required for the exact command.'},{label:'Distinct maker and checker',detail:'Approvals must bind the sealed payload.'},{label:'Approved policy',detail:'Required before the mechanism can be enabled.'}]}/><StatusBadge label="Not enabled" tone="warning"/></div></section>
+- <section id="history" data-density={density}><div className="section-heading"><h2>History and density</h2><Button onClick={()=>setDensity(density==='comfortable'?'compact':'comfortable')}>{density==='comfortable'?'Use compact rows':'Use comfortable rows'}</Button></div><ResponsiveTable caption="Obligation display states · fixture" columns={['Disposition','Meaning','Float effect']} rows={[{key:'writtenoff',cells:[<StatusBadge label="Written off"/>,'Policy-approved loss resolution','No float change']},{key:'recovered',cells:[<StatusBadge label="Recovered" tone="positive"/>,'Separately verified external receipt','No float credit']}]}/></section>
+- <DangerousDialog reviewedContextId="fixture-writeoff-01-preview-1" severe open={open} title="Review full debt write-off" consequence="This resolves the selected obligation as written off. It does not recover money, change float or unblock the agent." context={<p>Selected obligation · Contract-only example</p>} affirmation="I understand that access and float do not change" auditNotice="A live request requires approved policy, current MFA, distinct approval and an immutable audit record." cancelLabel="Cancel" confirmLabel="Review affirmation" onClose={()=>setOpen(false)} onConfirm={()=>{setOpen(false);setReviewed(true);}}/>
+- </AppFrame>;}
+-createRoot(document.getElementById('root')!).render(<React.StrictMode><App/></React.StrictMode>);
++import React,{useState} from 'react';
++import {createRoot} from 'react-dom/client';
++import {AppFrame,Button,DangerousDialog,Notice,StatusBadge,Timeline,ResponsiveTable} from '@lalapay/design-system';
++import '@lalapay/design-system/styles.css';
++import {ConfirmationExamples} from './ConfirmationExamples';
++function App(){const [open,setOpen]=useState(false),[reviewed,setReviewed]=useState(false),[density,setDensity]=useState('comfortable');return <AppFrame appName="Tenant backoffice" environmentLabel="U0 · Contract fixtures" nav={<><a href="#review" aria-current="page">Review workbench</a><a href="#history">History pattern</a></>}>
++ <div className="page-heading"><div><p className="eyebrow">Foundation review / Tenant staff</p><h1>Consequences before confirmation</h1><p className="lead">A focused review pattern for sensitive staff actions, with explicit context and safe cancellation.</p></div><StatusBadge label="Contract review"/></div>
++ <Notice title="Local component review">No staff session, permission or approved loss policy is active. These components do not execute an action.</Notice>
++ <section id="review" className="grid"><div className="panel"><p className="eyebrow">Severe confirmation pattern</p><h2>Debt write-off review</h2><p>The confirmation must explain the effect on the obligation and distinguish it from recovery or a float credit.</p><Notice title="Access and float do not change">Writing off debt does not record recovered money and does not automatically unblock the agent.</Notice><Button onClick={()=>setOpen(true)}>Review severe confirmation</Button><p className="hint" role="status">{reviewed?'Confirmation interaction reviewed. No approval or write-off was created.':''}</p></div><div className="panel"><h2>Authority and approval</h2><Timeline label="Required live gates" entries={[{label:'Permission and current MFA',detail:'Server authorization required for the exact command.'},{label:'Distinct maker and checker',detail:'Approvals must bind the sealed payload.'},{label:'Approved policy',detail:'Required before the mechanism can be enabled.'}]}/><StatusBadge label="Not enabled" tone="warning"/></div></section>
++ <section id="history" data-density={density}><div className="section-heading"><h2>History and density</h2><Button onClick={()=>setDensity(density==='comfortable'?'compact':'comfortable')}>{density==='comfortable'?'Use compact rows':'Use comfortable rows'}</Button></div><ResponsiveTable caption="Obligation display states · fixture" columns={['Disposition','Meaning','Float effect']} rows={[{key:'writtenoff',cells:[<StatusBadge label="Written off"/>,'Policy-approved loss resolution','No float change']},{key:'recovered',cells:[<StatusBadge label="Recovered" tone="positive"/>,'Separately verified external receipt','No float credit']}]}/></section>
++ <DangerousDialog reviewedContextId="fixture-writeoff-01-preview-1" severe open={open} title="Review full debt write-off" consequence="This resolves the selected obligation as written off. It does not recover money, change float or unblock the agent." context={<p>Selected obligation · Contract-only example</p>} affirmation="I understand that access and float do not change" auditNotice="A live request requires approved policy, current MFA, distinct approval and an immutable audit record." cancelLabel="Cancel" confirmLabel="Review affirmation" onClose={()=>setOpen(false)} onConfirm={()=>{setOpen(false);setReviewed(true);}}/>
++ <ConfirmationExamples/></AppFrame>;}
++createRoot(document.getElementById('root')!).render(<React.StrictMode><App/></React.StrictMode>);
+
+--- REQ008/frontend/packages/design-system/src/component-copy.tsx
++++ REQ009/frontend/packages/design-system/src/component-copy.tsx
+@@ -0,0 +1,17 @@
++import {createContext,useContext,useMemo,type ReactNode} from 'react';
++import {createTranslator} from '@lalapay/shared-utils';
++
++/** Existing English component copy. Callers may supply reviewed translations; no language catalog is inferred. */
++export const componentCopy={
++ close:'Close',unavailable:'Unavailable',notConfigured:'Not configured',stale:'Stale',
++ severeKeyboard:'Escape cancels. Use Space to activate a focused button; Enter will not confirm.',checkingResult:'Checking result…',
++ uploadIncomplete:'Upload incomplete',uploadScanPending:'Upload complete · scan pending',uploadClean:'Scan complete',uploadRejected:'File rejected',
++ revisionTitle:'A corrected statement is available',revisionBody:'The displayed revision remains unchanged.',revisionAction:'View revision {revision}',
++ skip:'Skip to content',home:'LalaPay home',brand:'LalaPay',brandMark:'L'
++};
++export type ComponentCopyPack=Partial<Record<keyof typeof componentCopy,string>>;
++const CopyContext=createContext<ComponentCopyPack>({});
++export function DesignSystemCopyProvider({pack,children}:{pack:ComponentCopyPack;children:ReactNode}){
++ return <CopyContext.Provider value={pack}>{children}</CopyContext.Provider>;
++}
++export function useComponentText(){const pack=useContext(CopyContext);return useMemo(()=>createTranslator(componentCopy,pack),[pack]);}
+
+--- REQ008/frontend/packages/design-system/src/index.ts
++++ REQ009/frontend/packages/design-system/src/index.ts
+@@ -1,3 +1,5 @@
+ export * from './primitives';
+ export * from './SearchableCombobox';
+ export * from './VirtualizedTable';
++export * from './component-copy';
++export * from './TypedConfirmationDialog';
+
+--- REQ008/frontend/packages/design-system/src/primitives.tsx
++++ REQ009/frontend/packages/design-system/src/primitives.tsx
+@@ -1,106 +1,107 @@
+-import { useEffect, useId, useRef, useState, type ReactNode, type ButtonHTMLAttributes, type InputHTMLAttributes } from 'react';
+-import { formatMoney } from '@lalapay/shared-utils';
+-
+-export function Button({kind = 'secondary', ...props}: ButtonHTMLAttributes<HTMLButtonElement> & {kind?: 'primary'|'secondary'|'danger'|'quiet'}) {
+-  return <button type="button" {...props} className={`button button--${kind} ${props.className ?? ''}`}/>;
+-}
+-export function Field({label, hint, error, ...props}: InputHTMLAttributes<HTMLInputElement> & {label:string; hint?:string; error?:string}) {
+-  const uid = useId(); const id = props.id ?? uid;
+-  return <div className="field"><label htmlFor={id}>{label}{props.required && <span aria-hidden="true"> *</span>}</label>
+-    {hint && <p id={`${id}-hint`} className="hint">{hint}</p>}
+-    <input {...props} id={id} aria-invalid={error ? true : undefined} aria-describedby={[hint && `${id}-hint`, error && `${id}-error`].filter(Boolean).join(' ') || undefined}/>
+-    {error && <p className="field-error" id={`${id}-error`} role="alert">{error}</p>}</div>;
+-}
+-export function AmountField(props: Omit<Parameters<typeof Field>[0], 'type'|'inputMode'>) {
+-  return <Field {...props} type="text" inputMode="decimal" autoComplete="off"/>;
+-}
+-export function ChoiceField({label, value, options, onChange, disabled = false}: {label:string; value:string; options:readonly {value:string;label:string}[]; onChange:(value:string)=>void; disabled?:boolean}) {
+-  const id = useId(); return <div className="field"><label htmlFor={id}>{label}</label><select id={id} value={value} disabled={disabled} onChange={e=>onChange(e.target.value)}>{options.map(o=><option key={o.value} value={o.value}>{o.label}</option>)}</select></div>;
+-}
+-export function StatusBadge({label,tone='neutral'}:{label:string;tone?:'neutral'|'positive'|'warning'|'danger'}) {
+-  return <span className={`badge badge--${tone}`}><span aria-hidden="true" className="badge-dot"/>{label}</span>;
+-}
+-export function Notice({title,children,tone='neutral'}:{title:string;children?:ReactNode;tone?:'neutral'|'warning'|'danger'}) {
+-  return <section className={`notice notice--${tone}`}><strong>{title}</strong>{children && <div>{children}</div>}</section>;
+-}
+-export function Skeleton({label}:{label:string}) {return <div className="skeleton" role="status"><span>{label}</span><i aria-hidden="true"/><i aria-hidden="true"/></div>;}
+-export function Metric({label,amount,currency,state,asOf,basis}:{label:string;amount:string|null;currency:string;state:'AVAILABLE'|'STALE'|'NOT_CONFIGURED'|'UNAVAILABLE';asOf?:string;basis:string}) {
+-  const valid = (state === 'AVAILABLE' || state === 'STALE') && amount !== null;
+-  return <article className="metric"><p>{label}</p><strong className="metric-value">{valid ? formatMoney(amount,currency) : state === 'NOT_CONFIGURED' ? 'Not configured' : 'Unavailable'}</strong><p className="hint">{basis}</p>{state === 'STALE' && <StatusBadge label="Stale" tone="warning"/>}{asOf && <p className="hint">{asOf}</p>}</article>;
+-}
+-export function ErrorSummary({title,errors}:{title:string;errors:readonly {id:string;text:string}[]}) {
+-  return <div className="notice notice--danger error-summary" role="alert"><strong>{title}</strong><ul>{errors.map(e=><li key={e.id}><a href={`#${e.id}`} onClick={()=>document.getElementById(e.id)?.focus()}>{e.text}</a></li>)}</ul></div>;
+-}
+-export function Tabs({label,items}:{label:string;items:readonly {id:string;label:string;content:ReactNode}[]}) {
+-  const uid=useId(); const [current,setCurrent]=useState(items[0]?.id); const refs=useRef<(HTMLButtonElement|null)[]>([]);
+-  return <div className="tabs"><div role="tablist" aria-label={label}>{items.map((item,index)=><button className="tab" key={item.id} ref={el=>{refs.current[index]=el;}} role="tab" id={`${uid}-${item.id}`} aria-controls={`${uid}-${item.id}-panel`} aria-selected={current===item.id} tabIndex={current===item.id?0:-1} onClick={()=>setCurrent(item.id)} onKeyDown={event=>{
+-    let next:number|undefined; if(event.key==='ArrowRight') next=(index+1)%items.length; if(event.key==='ArrowLeft') next=(index-1+items.length)%items.length; if(event.key==='Home') next=0; if(event.key==='End') next=items.length-1;
+-    if(next!==undefined){event.preventDefault();setCurrent(items[next].id);refs.current[next]?.focus();}
+-  }}>{item.label}</button>)}</div>{items.map(item=><section key={item.id} role="tabpanel" tabIndex={0} id={`${uid}-${item.id}-panel`} aria-labelledby={`${uid}-${item.id}`} hidden={current!==item.id}>{item.content}</section>)}</div>;
+-}
+-export function Timeline({label,entries}:{label:string;entries:readonly {label:string;detail:string}[]}) {
+-  return <ol className="timeline" aria-label={label}>{entries.map((entry,i)=><li key={i}><strong>{entry.label}</strong><p className="hint">{entry.detail}</p></li>)}</ol>;
+-}
+-export function ResponsiveTable({caption,columns,rows}:{caption:string;columns:readonly string[];rows:readonly {key:string;cells:readonly ReactNode[]}[]}) {
+-  return <div className="table-frame"><table><caption>{caption}</caption><thead><tr>{columns.map(c=><th scope="col" key={c}>{c}</th>)}</tr></thead><tbody>{rows.map(row=><tr key={row.key}>{row.cells.map((cell,i)=><td key={i}><span className="card-label" aria-hidden="true">{columns[i]}</span>{cell}</td>)}</tr>)}</tbody></table></div>;
+-}
+-
+-type DialogProps = {open:boolean;title:string;description:string;children?:ReactNode;onClose:()=>void};
+-export function Drawer({open,title,description,children,onClose}:DialogProps) {
+-  return <Modal open={open} title={title} description={description} onClose={onClose} drawer>{children}<Button onClick={onClose}>Close</Button></Modal>;
+-}
+-function Modal({open,title,description,children,onClose,drawer=false,severe=false}:{drawer?:boolean;severe?:boolean}&DialogProps) {
+-  const id=useId();const ref=useRef<HTMLDialogElement>(null);const opener=useRef<HTMLElement|null>(null);
+-  useEffect(()=>{ const dialog=ref.current;if(!dialog)return;
+-    if(open && !dialog.open){opener.current=document.activeElement instanceof HTMLElement?document.activeElement:null;dialog.showModal();dialog.querySelector<HTMLButtonElement>('[data-cancel]')?.focus();}
+-    if(!open && dialog.open){dialog.close();opener.current?.focus();}
+-    return ()=>{if(dialog.open){dialog.close();opener.current?.focus();}};
+-  },[open]);
+-  return <dialog ref={ref} className={drawer?'dialog drawer':'dialog'} aria-labelledby={`${id}-title`} aria-describedby={`${id}-description`} onCancel={e=>{e.preventDefault();onClose();}} onKeyDown={e=>{
+-    if(severe && e.key==='Enter'){e.preventDefault();e.stopPropagation();}
+-    if(e.key==='Tab'){
+-      const controls=Array.from(e.currentTarget.querySelectorAll<HTMLElement>('button:not(:disabled),input:not(:disabled),select:not(:disabled),textarea:not(:disabled),a[href],[tabindex="0"]')).filter(el=>el.getClientRects().length>0);
+-      const first=controls[0],last=controls.at(-1);
+-      if(e.shiftKey&&document.activeElement===first){e.preventDefault();last?.focus();}
+-      if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first?.focus();}
+-    }
+-  }}>
+-    <div className="dialog-content"><h2 id={`${id}-title`}>{title}</h2><p id={`${id}-description`}>{description}</p>{children}</div></dialog>;
+-}
+-type DangerousDialogProps = {
+-  reviewedContextId:string;open:boolean;title:string;consequence:string;context:ReactNode;affirmation:string;auditNotice:string;cancelLabel:string;confirmLabel:string;onClose:()=>void;onConfirm:()=>void;severe?:boolean;busy?:boolean;
+-};
+-/**
+- * Stable identity for the exact reviewed intent/preview and its consequences.
+- * Callers change it when amount, recipient, authority, preview or consequences change.
+- * It is not a ReactNode identity, request credential or proof of server authorization.
+- * Replacing the keyed dialog synchronously discards consent and focuses Cancel again.
+- */
+-export function DangerousDialog(props:DangerousDialogProps) {
+-  return <ReviewedDangerousDialog key={props.reviewedContextId} {...props}/>;
+-}
+-function ReviewedDangerousDialog({open,title,consequence,context,affirmation,auditNotice,cancelLabel,confirmLabel,onClose,onConfirm,severe=false,busy=false}:DangerousDialogProps) {
+-  const [affirmed,setAffirmed]=useState(false);const id=useId();
+-  useEffect(()=>{if(!open)setAffirmed(false);},[open]);
+-  return <Modal open={open} title={title} description={consequence} onClose={onClose} severe={severe}>
+-    <div className="dialog-context">{context}</div><p id={`${id}-consequence`}>{consequence}</p>
+-    <label className="check-label"><input type="checkbox" checked={affirmed} disabled={busy} onChange={e=>setAffirmed(e.target.checked)}/><span>{affirmation}</span></label>
+-    <p className="hint">{auditNotice}</p>{severe && <p className="hint">Escape cancels. Use Space to activate a focused button; Enter will not confirm.</p>}
+-    <div className="dialog-actions"><Button data-cancel="true" onClick={onClose} disabled={busy}>{cancelLabel}</Button><Button kind="danger" disabled={!affirmed||busy} onClick={()=>{if(affirmed&&!busy)onConfirm();}} aria-describedby={`${id}-consequence`}>{busy?'Checking result…':confirmLabel}</Button></div>
+-  </Modal>;
+-}
+-/** The caller supplies only the server-masked projection; no hidden secret in DOM. */
+-export function MaskedValue({masked,label,onReveal,disabled=true}:{masked:string;label:string;onReveal?:()=>void;disabled?:boolean}) {
+-  return <div className="inline"><span>{masked}</span><Button disabled={disabled} onClick={onReveal} aria-label={label}>{label}</Button></div>;
+-}
+-/** Contract-only file row: never opens, uploads or previews data. */
+-export function UploadRow({filename,state}:{filename:string;state:'UPLOADING'|'SCAN_PENDING'|'CLEAN'|'REJECTED'}) {
+-  const labels={UPLOADING:'Upload incomplete',SCAN_PENDING:'Upload complete · scan pending',CLEAN:'Scan complete',REJECTED:'File rejected'};
+-  return <div className="upload-row"><strong>{filename}</strong><StatusBadge label={labels[state]} tone={state==='REJECTED'?'danger':'neutral'}/></div>;
+-}
+-export function RevisionNotice({current,newer,onViewCurrent,onViewNewer}:{current:string;newer:string;onViewCurrent:()=>void;onViewNewer:()=>void}) {
+-  return <Notice title="A corrected statement is available"><p>The displayed revision remains unchanged.</p><div className="inline"><Button onClick={onViewCurrent}>View revision {current}</Button><Button onClick={onViewNewer}>View revision {newer}</Button></div></Notice>;
+-}
+-export function AppFrame({appName,children,nav,environmentLabel}:{appName:string;children:ReactNode;nav:ReactNode;environmentLabel:string}) {
+-  return <div className="app-frame"><a className="skip-link" href="#main">Skip to content</a><aside className="sidebar"><a className="brand" href="/" aria-label="LalaPay home"><span className="brand-symbol" aria-hidden="true">L</span>LalaPay</a><p className="app-name">{appName}</p><nav aria-label={appName}>{nav}</nav><p className="sidebar-foot">{environmentLabel}</p></aside><div className="workspace"><header className="topbar"><span>{appName}</span><span className="review-label">{environmentLabel}</span></header><main id="main" tabIndex={-1}>{children}</main></div></div>;
+-}
++import { useEffect, useId, useRef, useState, type ReactNode, type ButtonHTMLAttributes, type InputHTMLAttributes } from 'react';
++import { formatMoney } from '@lalapay/shared-utils';
++import {useComponentText} from './component-copy';
++
++export function Button({kind = 'secondary', ...props}: ButtonHTMLAttributes<HTMLButtonElement> & {kind?: 'primary'|'secondary'|'danger'|'quiet'}) {
++  return <button type="button" {...props} className={`button button--${kind} ${props.className ?? ''}`}/>;
++}
++export function Field({label, hint, error, ...props}: InputHTMLAttributes<HTMLInputElement> & {label:string; hint?:string; error?:string}) {
++  const uid = useId(); const id = props.id ?? uid;
++  return <div className="field"><label htmlFor={id}>{label}{props.required && <span aria-hidden="true"> *</span>}</label>
++    {hint && <p id={`${id}-hint`} className="hint">{hint}</p>}
++    <input {...props} id={id} aria-invalid={error ? true : undefined} aria-describedby={[hint && `${id}-hint`, error && `${id}-error`].filter(Boolean).join(' ') || undefined}/>
++    {error && <p className="field-error" id={`${id}-error`} role="alert">{error}</p>}</div>;
++}
++export function AmountField(props: Omit<Parameters<typeof Field>[0], 'type'|'inputMode'>) {
++  return <Field {...props} type="text" inputMode="decimal" autoComplete="off"/>;
++}
++export function ChoiceField({label, value, options, onChange, disabled = false}: {label:string; value:string; options:readonly {value:string;label:string}[]; onChange:(value:string)=>void; disabled?:boolean}) {
++  const id = useId(); return <div className="field"><label htmlFor={id}>{label}</label><select id={id} value={value} disabled={disabled} onChange={e=>onChange(e.target.value)}>{options.map(o=><option key={o.value} value={o.value}>{o.label}</option>)}</select></div>;
++}
++export function StatusBadge({label,tone='neutral'}:{label:string;tone?:'neutral'|'positive'|'warning'|'danger'}) {
++  return <span className={`badge badge--${tone}`}><span aria-hidden="true" className="badge-dot"/>{label}</span>;
++}
++export function Notice({title,children,tone='neutral'}:{title:string;children?:ReactNode;tone?:'neutral'|'warning'|'danger'}) {
++  return <section className={`notice notice--${tone}`}><strong>{title}</strong>{children && <div>{children}</div>}</section>;
++}
++export function Skeleton({label}:{label:string}) {return <div className="skeleton" role="status"><span>{label}</span><i aria-hidden="true"/><i aria-hidden="true"/></div>;}
++export function Metric({label,amount,currency,state,asOf,basis}:{label:string;amount:string|null;currency:string;state:'AVAILABLE'|'STALE'|'NOT_CONFIGURED'|'UNAVAILABLE';asOf?:string;basis:string}) {
++  const t=useComponentText();const valid = (state === 'AVAILABLE' || state === 'STALE') && amount !== null;
++  return <article className="metric"><p>{label}</p><strong className="metric-value">{valid ? formatMoney(amount,currency) : state === 'NOT_CONFIGURED' ? t('notConfigured') : t('unavailable')}</strong><p className="hint">{basis}</p>{state === 'STALE' && <StatusBadge label={t('stale')} tone="warning"/>}{asOf && <p className="hint">{asOf}</p>}</article>;
++}
++export function ErrorSummary({title,errors}:{title:string;errors:readonly {id:string;text:string}[]}) {
++  return <div className="notice notice--danger error-summary" role="alert"><strong>{title}</strong><ul>{errors.map(e=><li key={e.id}><a href={`#${e.id}`} onClick={()=>document.getElementById(e.id)?.focus()}>{e.text}</a></li>)}</ul></div>;
++}
++export function Tabs({label,items}:{label:string;items:readonly {id:string;label:string;content:ReactNode}[]}) {
++  const uid=useId(); const [current,setCurrent]=useState(items[0]?.id); const refs=useRef<(HTMLButtonElement|null)[]>([]);
++  return <div className="tabs"><div role="tablist" aria-label={label}>{items.map((item,index)=><button className="tab" key={item.id} ref={el=>{refs.current[index]=el;}} role="tab" id={`${uid}-${item.id}`} aria-controls={`${uid}-${item.id}-panel`} aria-selected={current===item.id} tabIndex={current===item.id?0:-1} onClick={()=>setCurrent(item.id)} onKeyDown={event=>{
++    let next:number|undefined; if(event.key==='ArrowRight') next=(index+1)%items.length; if(event.key==='ArrowLeft') next=(index-1+items.length)%items.length; if(event.key==='Home') next=0; if(event.key==='End') next=items.length-1;
++    if(next!==undefined){event.preventDefault();setCurrent(items[next].id);refs.current[next]?.focus();}
++  }}>{item.label}</button>)}</div>{items.map(item=><section key={item.id} role="tabpanel" tabIndex={0} id={`${uid}-${item.id}-panel`} aria-labelledby={`${uid}-${item.id}`} hidden={current!==item.id}>{item.content}</section>)}</div>;
++}
++export function Timeline({label,entries}:{label:string;entries:readonly {label:string;detail:string}[]}) {
++  return <ol className="timeline" aria-label={label}>{entries.map((entry,i)=><li key={i}><strong>{entry.label}</strong><p className="hint">{entry.detail}</p></li>)}</ol>;
++}
++export function ResponsiveTable({caption,columns,rows}:{caption:string;columns:readonly string[];rows:readonly {key:string;cells:readonly ReactNode[]}[]}) {
++  return <div className="table-frame"><table><caption>{caption}</caption><thead><tr>{columns.map(c=><th scope="col" key={c}>{c}</th>)}</tr></thead><tbody>{rows.map(row=><tr key={row.key}>{row.cells.map((cell,i)=><td key={i}><span className="card-label" aria-hidden="true">{columns[i]}</span>{cell}</td>)}</tr>)}</tbody></table></div>;
++}
++
++type DialogProps = {open:boolean;title:string;description:string;children?:ReactNode;onClose:()=>void};
++export function Drawer({open,title,description,children,onClose}:DialogProps) {
++  const t=useComponentText();return <Modal open={open} title={title} description={description} onClose={onClose} drawer>{children}<Button onClick={onClose}>{t('close')}</Button></Modal>;
++}
++function Modal({open,title,description,children,onClose,drawer=false,severe=false}:{drawer?:boolean;severe?:boolean}&DialogProps) {
++  const id=useId();const ref=useRef<HTMLDialogElement>(null);const opener=useRef<HTMLElement|null>(null);
++  useEffect(()=>{ const dialog=ref.current;if(!dialog)return;
++    if(open && !dialog.open){opener.current=document.activeElement instanceof HTMLElement?document.activeElement:null;dialog.showModal();dialog.querySelector<HTMLButtonElement>('[data-cancel]')?.focus();}
++    if(!open && dialog.open){dialog.close();opener.current?.focus();}
++    return ()=>{if(dialog.open){dialog.close();opener.current?.focus();}};
++  },[open]);
++  return <dialog ref={ref} className={drawer?'dialog drawer':'dialog'} aria-labelledby={`${id}-title`} aria-describedby={`${id}-description`} onCancel={e=>{e.preventDefault();onClose();}} onKeyDown={e=>{
++    if(severe && e.key==='Enter'){e.preventDefault();e.stopPropagation();}
++    if(e.key==='Tab'){
++      const controls=Array.from(e.currentTarget.querySelectorAll<HTMLElement>('button:not(:disabled),input:not(:disabled),select:not(:disabled),textarea:not(:disabled),a[href],[tabindex="0"]')).filter(el=>el.getClientRects().length>0);
++      const first=controls[0],last=controls.at(-1);
++      if(e.shiftKey&&document.activeElement===first){e.preventDefault();last?.focus();}
++      if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first?.focus();}
++    }
++  }}>
++    <div className="dialog-content"><h2 id={`${id}-title`}>{title}</h2><p id={`${id}-description`}>{description}</p>{children}</div></dialog>;
++}
++type DangerousDialogProps = {
++  reviewedContextId:string;open:boolean;title:string;consequence:string;context:ReactNode;affirmation:string;auditNotice:string;cancelLabel:string;confirmLabel:string;onClose:()=>void;onConfirm:()=>void;severe?:boolean;busy?:boolean;confirmDisabled?:boolean;
++};
++/**
++ * Stable identity for the exact reviewed intent/preview and its consequences.
++ * Callers change it when amount, recipient, authority, preview or consequences change.
++ * It is not a ReactNode identity, request credential or proof of server authorization.
++ * Replacing the keyed dialog synchronously discards consent and focuses Cancel again.
++ */
++export function DangerousDialog(props:DangerousDialogProps) {
++  return <ReviewedDangerousDialog key={props.reviewedContextId} {...props}/>;
++}
++function ReviewedDangerousDialog({open,title,consequence,context,affirmation,auditNotice,cancelLabel,confirmLabel,onClose,onConfirm,severe=false,busy=false,confirmDisabled=false}:DangerousDialogProps) {
++  const t=useComponentText();const [affirmed,setAffirmed]=useState(false);const id=useId();
++  useEffect(()=>{if(!open)setAffirmed(false);},[open]);
++  return <Modal open={open} title={title} description={consequence} onClose={onClose} severe={severe}>
++    <div className="dialog-context">{context}</div><p id={`${id}-consequence`}>{consequence}</p>
++    <label className="check-label"><input type="checkbox" checked={affirmed} disabled={busy} onChange={e=>setAffirmed(e.target.checked)}/><span>{affirmation}</span></label>
++    <p className="hint">{auditNotice}</p>{severe && <p className="hint">{t('severeKeyboard')}</p>}
++    <div className="dialog-actions"><Button data-cancel="true" onClick={onClose} disabled={busy}>{cancelLabel}</Button><Button kind="danger" disabled={!affirmed||busy||confirmDisabled} onClick={()=>{if(affirmed&&!busy&&!confirmDisabled)onConfirm();}} aria-describedby={`${id}-consequence`}>{busy?t('checkingResult'):confirmLabel}</Button></div>
++  </Modal>;
++}
++/** The caller supplies only the server-masked projection; no hidden secret in DOM. */
++export function MaskedValue({masked,label,onReveal,disabled=true}:{masked:string;label:string;onReveal?:()=>void;disabled?:boolean}) {
++  return <div className="inline"><span>{masked}</span><Button disabled={disabled} onClick={onReveal} aria-label={label}>{label}</Button></div>;
++}
++/** Contract-only file row: never opens, uploads or previews data. */
++export function UploadRow({filename,state}:{filename:string;state:'UPLOADING'|'SCAN_PENDING'|'CLEAN'|'REJECTED'}) {
++  const t=useComponentText();const labels={UPLOADING:t('uploadIncomplete'),SCAN_PENDING:t('uploadScanPending'),CLEAN:t('uploadClean'),REJECTED:t('uploadRejected')};
++  return <div className="upload-row"><strong>{filename}</strong><StatusBadge label={labels[state]} tone={state==='REJECTED'?'danger':'neutral'}/></div>;
++}
++export function RevisionNotice({current,newer,onViewCurrent,onViewNewer}:{current:string;newer:string;onViewCurrent:()=>void;onViewNewer:()=>void}) {
++  const t=useComponentText();return <Notice title={t('revisionTitle')}><p>{t('revisionBody')}</p><div className="inline"><Button onClick={onViewCurrent}>{t('revisionAction',{revision:current})}</Button><Button onClick={onViewNewer}>{t('revisionAction',{revision:newer})}</Button></div></Notice>;
++}
++export function AppFrame({appName,children,nav,environmentLabel}:{appName:string;children:ReactNode;nav:ReactNode;environmentLabel:string}) {
++  const t=useComponentText();return <div className="app-frame"><a className="skip-link" href="#main">{t('skip')}</a><aside className="sidebar"><a className="brand" href="/" aria-label={t('home')}><span className="brand-symbol" aria-hidden="true">{t('brandMark')}</span>{t('brand')}</a><p className="app-name">{appName}</p><nav aria-label={appName}>{nav}</nav><p className="sidebar-foot">{environmentLabel}</p></aside><div className="workspace"><header className="topbar"><span>{appName}</span><span className="review-label">{environmentLabel}</span></header><main id="main" tabIndex={-1}>{children}</main></div></div>;
++}
+
+--- REQ008/frontend/packages/design-system/src/TypedConfirmationDialog.tsx
++++ REQ009/frontend/packages/design-system/src/TypedConfirmationDialog.tsx
+@@ -0,0 +1,14 @@
++import {useEffect,useState,type ComponentProps} from 'react';
++import {DangerousDialog,Field} from './primitives';
++
++type Props=Omit<ComponentProps<typeof DangerousDialog>,'severe'> & {
++ challenge:{label:string;hint:string;expected:string;error:string};
++};
++/** Caller-defined challenge; no action, permission, MFA or financial authority is granted by matching text. */
++export function TypedConfirmationDialog(props:Props){return <ReviewedTypedConfirmation key={JSON.stringify([props.reviewedContextId,props.challenge.expected])} {...props}/>;}
++function ReviewedTypedConfirmation({challenge,context,confirmDisabled=false,...props}:Props){
++ const [typed,setTyped]=useState('');
++ useEffect(()=>{if(!props.open)setTyped('');},[props.open]);
++ const matches=challenge.expected.trim().length>0&&typed===challenge.expected;
++ return <DangerousDialog {...props} severe confirmDisabled={confirmDisabled||!matches} context={<>{context}<Field label={challenge.label} hint={challenge.hint} required value={typed} disabled={props.busy} error={typed&&!matches?challenge.error:undefined} autoComplete="off" onChange={event=>setTyped(event.target.value)}/></>}/>;
++}
+
+--- REQ008/frontend/tests/browser/typed-confirmation.spec.ts
++++ REQ009/frontend/tests/browser/typed-confirmation.spec.ts
+@@ -0,0 +1,43 @@
++import {test,expect} from '@playwright/test';
++import AxeBuilder from '@axe-core/playwright';
++import {undersizedTargets} from './target-audit';
++
++test('typed confirmation needs exact text and checkbox; severe Enter never confirms',async({page})=>{
++ await page.goto('http://127.0.0.1:4311');const section=page.locator('#typed-confirmations'),opener=section.getByRole('button',{name:'Block example'});await opener.click();const dialog=page.getByRole('dialog'),confirm=dialog.getByRole('button',{name:'Complete local review'}),input=dialog.getByRole('textbox');
++ await expect(dialog.getByRole('button',{name:'Cancel',exact:true})).toBeFocused();await expect(confirm).toBeDisabled();await dialog.getByRole('checkbox').check();await expect(confirm).toBeDisabled();
++ await input.fill('review');await expect(input).toHaveAttribute('aria-invalid','true');await expect(confirm).toBeDisabled();await input.fill('REVIEW');await expect(confirm).toBeEnabled();
++ await confirm.focus();await page.keyboard.press('Enter');await expect(dialog).toBeVisible();await expect(section.getByRole('status')).toHaveText('');await page.keyboard.press('Space');await expect(dialog).not.toBeVisible();await expect(opener).toBeFocused();await expect(section.getByRole('status')).toContainText('No financial or administrative action was submitted.');
++});
++
++test('typed and checkbox consent reset on changed context/challenge and reopen, but survive ordinary rerender',async({page})=>{
++ await page.goto('http://127.0.0.1:4320/?typed');const opener=page.getByRole('button',{name:'Open typed confirmation'});await opener.click();const dialog=page.getByRole('dialog'),input=dialog.getByRole('textbox'),checkbox=dialog.getByRole('checkbox'),confirm=dialog.getByRole('button',{name:'Confirm local review'});
++ await input.fill('REVIEW');await checkbox.check();await dialog.getByRole('button',{name:'Rerender unchanged context'}).click();await expect(input).toHaveValue('REVIEW');await expect(checkbox).toBeChecked();await expect(confirm).toBeEnabled();
++ await dialog.getByRole('button',{name:'Change reviewed context'}).click();await expect(dialog.getByRole('button',{name:'Cancel',exact:true})).toBeFocused();await expect(input).toHaveValue('');await expect(checkbox).not.toBeChecked();await expect(confirm).toBeDisabled();
++ await input.fill('REVIEW');await checkbox.check();await dialog.getByRole('button',{name:'Change challenge'}).click();await expect(input).toHaveValue('');await expect(checkbox).not.toBeChecked();await expect(confirm).toBeDisabled();await expect(input).toHaveAccessibleDescription('Type ARCHIVE exactly.');
++ await input.fill('ARCHIVE');await checkbox.check();await page.keyboard.press('Escape');await expect(dialog).not.toBeVisible();await expect(opener).toBeFocused();await opener.click();await expect(input).toHaveValue('');await expect(checkbox).not.toBeChecked();
++});
++
++test('external restriction and busy state prevent confirmation without erasing unchanged review',async({page})=>{
++ await page.goto('http://127.0.0.1:4320/?typed');await page.getByRole('button',{name:'Open typed confirmation'}).click();const dialog=page.getByRole('dialog'),input=dialog.getByRole('textbox'),checkbox=dialog.getByRole('checkbox'),confirm=dialog.getByRole('button',{name:'Confirm local review'});
++ await input.fill('REVIEW');await checkbox.check();await dialog.getByRole('button',{name:'Toggle confirmation restriction'}).click();await expect(confirm).toBeDisabled();await confirm.dispatchEvent('click');await expect(page.getByRole('status')).toHaveText('Confirmations: 0');
++ await dialog.getByRole('button',{name:'Toggle confirmation restriction'}).click();await expect(confirm).toBeEnabled();await dialog.getByRole('button',{name:'Toggle busy'}).click();await expect(input).toBeDisabled();await expect(checkbox).toBeDisabled();await expect(dialog.getByRole('button',{name:'Checking result…',exact:true})).toBeDisabled();
++ await dialog.getByRole('button',{name:'Toggle busy'}).click();await expect(input).toHaveValue('REVIEW');await expect(checkbox).toBeChecked();await expect(confirm).toBeEnabled();
++});
++
++test('shared copy pack updates built-in labels and interpolation without declaring a tenant language',async({page})=>{
++ await page.goto('http://127.0.0.1:4320/?typed');await page.getByRole('button',{name:'Toggle expanded component copy'}).click();
++ await expect(page.getByText('Not configured Not configured',{exact:true})).toBeVisible();await expect(page.getByText('Unavailable Unavailable',{exact:true})).toBeVisible();await expect(page.getByText('Stale Stale',{exact:true})).toBeVisible();await expect(page.getByText('Upload complete · scan pending Upload complete · scan pending',{exact:true})).toBeVisible();
++ await expect(page.getByRole('button',{name:'View revision 1 View revision 1',exact:true})).toBeVisible();await page.getByRole('button',{name:'Open copy drawer'}).click();await page.getByRole('dialog').getByRole('button',{name:'Close Close',exact:true}).click();await expect(page.getByRole('dialog')).not.toBeVisible();
++ await page.getByRole('button',{name:'Open typed confirmation'}).click();await expect(page.getByText('Escape cancels. Use Space to activate a focused button; Enter will not confirm. Escape cancels. Use Space to activate a focused button; Enter will not confirm.',{exact:true})).toBeVisible();
++});
++
++for(const width of [390,800,1280])test(`typed confirmation ${width}px: all classes, keyboard targets, sheets and axe`,async({page},testInfo)=>{
++ await page.setViewportSize({width,height:900});await page.emulateMedia({reducedMotion:'reduce'});await page.goto('http://127.0.0.1:4311');
++ for(const kind of ['Block','Reversal','Emergency']){
++  const opener=page.locator('#typed-confirmations').getByRole('button',{name:`${kind} example`});await opener.click();const dialog=page.getByRole('dialog');await expect(dialog).toBeVisible();expect(await undersizedTargets(page)).toEqual([]);
++  await dialog.getByRole('textbox').fill('REVIEW');await dialog.getByRole('checkbox').check();await expect(dialog.getByRole('button',{name:'Complete local review'})).toHaveAccessibleDescription(/Reviewing this local example/);
++  const axe=await new AxeBuilder({page}).withTags(['wcag2a','wcag2aa','wcag21aa']).analyze();expect(axe.violations.filter(v=>v.impact==='serious'||v.impact==='critical')).toEqual([]);
++  if(width<640){const box=await dialog.boundingBox();expect(box?.width).toBe(width);expect(box?.height).toBe(900);}
++  await dialog.screenshot({path:testInfo.outputPath(`typed-${kind}-${width}.png`)});await page.keyboard.press('Escape');await expect(dialog).not.toBeVisible();await expect(opener).toBeFocused();
++ }
++});
+
+--- REQ008/frontend/tests/harness/dialog/main.tsx
++++ REQ009/frontend/tests/harness/dialog/main.tsx
+@@ -1,18 +1,19 @@
+-import React,{useState} from 'react';
+-import {createRoot} from 'react-dom/client';
+-import {Button,DangerousDialog} from '@lalapay/design-system';
+-import '@lalapay/design-system/styles.css';
+-import {ComboboxHarness} from './ComboboxHarness';
+-import {CollectionRepairHarness} from './CollectionRepairHarness';
+-
+-/** Isolated synthetic regression harness; never included in any app build. */
+-function Harness(){
+- const [open,setOpen]=useState(false),[preview,setPreview]=useState('A'),[revision,setRevision]=useState(0),[renders,setRenders]=useState(0),[confirmations,setConfirmations]=useState(0);
+- const severe=new URLSearchParams(location.search).get('severe')==='true';
+- return <main><h1>DangerousDialog regression harness</h1><Button onClick={()=>setOpen(true)}>Open confirmation</Button><p role="status">Confirmations: {confirmations}</p>
+-  <DangerousDialog open={open} severe={severe} reviewedContextId={`synthetic-intent:${preview}:consequence:${revision}`} title="Review current preview" consequence={revision?'The revised preview has a greater recovery consequence.':'Review the amount and recipient before confirming.'}
+-   context={<><p>{preview==='A'?'100.00 ETB · Recipient A':'200.00 ETB · Recipient B'}</p><p>Rerenders: {renders}</p><p>Consequence revision: {revision}</p><div className="inline"><Button onClick={()=>setRenders(n=>n+1)}>Rerender unchanged preview</Button><Button onClick={()=>setPreview('B')}>Apply changed preview</Button><Button onClick={()=>setPreview('A')}>Restore earlier preview</Button><Button onClick={()=>setRevision(n=>n+1)}>Apply worse consequence</Button></div></>}
+-   affirmation="I reviewed this exact context" auditNotice="Synthetic component test; no request is sent." cancelLabel="Cancel" confirmLabel="Confirm current preview" onClose={()=>setOpen(false)} onConfirm={()=>{setConfirmations(n=>n+1);setOpen(false);}}/>
+- </main>;
+-}
+-createRoot(document.getElementById('root')!).render(new URLSearchParams(location.search).has('collection')?<CollectionRepairHarness/>:<React.StrictMode>{new URLSearchParams(location.search).has('combobox')?<ComboboxHarness/>:<Harness/>}</React.StrictMode>);
++import React,{useState} from 'react';
++import {createRoot} from 'react-dom/client';
++import {Button,DangerousDialog} from '@lalapay/design-system';
++import '@lalapay/design-system/styles.css';
++import {ComboboxHarness} from './ComboboxHarness';
++import {CollectionRepairHarness} from './CollectionRepairHarness';
++import {TypedHarness} from './TypedHarness';
++
++/** Isolated synthetic regression harness; never included in any app build. */
++function Harness(){
++ const [open,setOpen]=useState(false),[preview,setPreview]=useState('A'),[revision,setRevision]=useState(0),[renders,setRenders]=useState(0),[confirmations,setConfirmations]=useState(0);
++ const severe=new URLSearchParams(location.search).get('severe')==='true';
++ return <main><h1>DangerousDialog regression harness</h1><Button onClick={()=>setOpen(true)}>Open confirmation</Button><p role="status">Confirmations: {confirmations}</p>
++  <DangerousDialog open={open} severe={severe} reviewedContextId={`synthetic-intent:${preview}:consequence:${revision}`} title="Review current preview" consequence={revision?'The revised preview has a greater recovery consequence.':'Review the amount and recipient before confirming.'}
++   context={<><p>{preview==='A'?'100.00 ETB · Recipient A':'200.00 ETB · Recipient B'}</p><p>Rerenders: {renders}</p><p>Consequence revision: {revision}</p><div className="inline"><Button onClick={()=>setRenders(n=>n+1)}>Rerender unchanged preview</Button><Button onClick={()=>setPreview('B')}>Apply changed preview</Button><Button onClick={()=>setPreview('A')}>Restore earlier preview</Button><Button onClick={()=>setRevision(n=>n+1)}>Apply worse consequence</Button></div></>}
++   affirmation="I reviewed this exact context" auditNotice="Synthetic component test; no request is sent." cancelLabel="Cancel" confirmLabel="Confirm current preview" onClose={()=>setOpen(false)} onConfirm={()=>{setConfirmations(n=>n+1);setOpen(false);}}/>
++ </main>;
++}
++createRoot(document.getElementById('root')!).render(new URLSearchParams(location.search).has('typed')?<TypedHarness/>:new URLSearchParams(location.search).has('collection')?<CollectionRepairHarness/>:<React.StrictMode>{new URLSearchParams(location.search).has('combobox')?<ComboboxHarness/>:<Harness/>}</React.StrictMode>);
+
+--- REQ008/frontend/tests/harness/dialog/TypedHarness.tsx
++++ REQ009/frontend/tests/harness/dialog/TypedHarness.tsx
+@@ -0,0 +1,15 @@
++import {useState} from 'react';
++import {AppFrame,Button,DesignSystemCopyProvider,Drawer,Metric,RevisionNotice,TypedConfirmationDialog,UploadRow,componentCopy} from '@lalapay/design-system';
++const expandedPack=Object.fromEntries(Object.entries(componentCopy).map(([key,value])=>[key,`${value} ${value}`]));
++/** Test-only local interaction harness, excluded from the four application builds. */
++export function TypedHarness(){
++ const [open,setOpen]=useState(false),[drawer,setDrawer]=useState(false),[context,setContext]=useState('A'),[expected,setExpected]=useState('REVIEW'),[busy,setBusy]=useState(false),[blocked,setBlocked]=useState(false),[renders,setRenders]=useState(0),[confirmations,setConfirmations]=useState(0),[expanded,setExpanded]=useState(false);
++ return <DesignSystemCopyProvider pack={expanded?expandedPack:{}}><AppFrame appName="Copy and typed confirmation harness" environmentLabel="Synthetic tests" nav={<a href="#examples">Examples</a>}><h1>Typed confirmation harness</h1><Button onClick={()=>setOpen(true)}>Open typed confirmation</Button><Button onClick={()=>setExpanded(!expanded)}>Toggle expanded component copy</Button><Button onClick={()=>setDrawer(true)}>Open copy drawer</Button><p role="status">Confirmations: {confirmations}</p>
++  <div id="examples"><Metric label="Unconfigured example" amount={null} currency="ETB" state="NOT_CONFIGURED" basis="Supplied example basis"/><Metric label="Missing example" amount={null} currency="ETB" state="UNAVAILABLE" basis="Supplied example basis"/><Metric label="Stale example" amount="0.00" currency="ETB" state="STALE" basis="Supplied example basis"/>
++   <UploadRow filename="example.txt" state="SCAN_PENDING"/><RevisionNotice current="1" newer="2" onViewCurrent={()=>{}} onViewNewer={()=>{}}/>
++  </div>
++  <Drawer open={drawer} title="Copy drawer" description="Review the translated close label." onClose={()=>setDrawer(false)}/>
++  <TypedConfirmationDialog reviewedContextId={`context-${context}`} open={open} title="Review typed context" consequence="This synthetic review sends no command." context={<><p>Context {context} · rerenders {renders}</p><div className="inline"><Button onClick={()=>setContext('B')}>Change reviewed context</Button><Button onClick={()=>setExpected('ARCHIVE')}>Change challenge</Button><Button onClick={()=>setRenders(value=>value+1)}>Rerender unchanged context</Button><Button onClick={()=>setBusy(!busy)}>Toggle busy</Button><Button onClick={()=>setBlocked(!blocked)}>Toggle confirmation restriction</Button></div></>}
++   challenge={{label:'Confirmation word',hint:`Type ${expected} exactly.`,expected,error:'Type the current word exactly.'}} affirmation="I reviewed this exact context" auditNotice="No permission or audit action is active." cancelLabel="Cancel" confirmLabel="Confirm local review" busy={busy} confirmDisabled={blocked} onClose={()=>setOpen(false)} onConfirm={()=>{setConfirmations(value=>value+1);setOpen(false);}}/>
++ </AppFrame></DesignSystemCopyProvider>;
++}

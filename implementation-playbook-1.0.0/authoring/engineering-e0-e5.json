@@ -1,0 +1,2010 @@
+{
+  "stages": [
+    {
+      "id": "E0",
+      "title": "Foundation, documentation baseline and delivery pipeline",
+      "objective": "Create an executable modular-monolith foundation and a repeatable evidence pipeline before tenant or financial behavior is exposed.",
+      "dependencies": [],
+      "sources": [
+        "implementation/01",
+        "implementation/02",
+        "implementation/03",
+        "implementation/04",
+        "implementation/05",
+        "implementation/08",
+        "backend/01",
+        "backend/02",
+        "database/11",
+        "security/12",
+        "infrastructure/01"
+      ],
+      "risks": [
+        "A documentation integrity PASS can be mistaken for application correctness; evidence must record documentary, static, model and runtime classes separately.",
+        "Framework defaults can dispatch side effects before commit or omit tenant context in workers.",
+        "An unreviewed dependency or destructive migration can establish an unsafe baseline before financial code exists."
+      ],
+      "gates": [
+        "Root live documentation manifest is pinned to library 2.1.0 and package integrity is verified without modifying historical evidence.",
+        "Module, migration, secret, dependency and documentation checks reject their intentional negative fixtures.",
+        "A health vertical slice runs through build, deployment and rollback rehearsal in a non-production environment; runtime credentials cannot migrate schema.",
+        "No tenant financial functionality is represented as complete by this stage."
+      ],
+      "substages": [
+        {
+          "id": "E0.01",
+          "title": "Pin and verify the authoritative documentation baseline",
+          "summary": "Register the 2.1.0 release as the requirement baseline, preserve its archive and distinguish document checks from future runtime evidence.",
+          "dependencies": [],
+          "sources": [
+            "implementation/03",
+            "implementation/08",
+            "00-README",
+            "97",
+            "98",
+            "CHANGELOG"
+          ],
+          "deliverables": [
+            "Baseline identity record containing release, root-manifest path, checksum and package inventory identity.",
+            "CI invocation of the existing documentation verifier and its regression suite.",
+            "Requirement-to-work-item and decision-register import rules with explicit unresolved status.",
+            "Evidence record template including baseline, tool revision, checks run, NOT_RUN checks and limitations."
+          ],
+          "steps": [
+            "Inventory the root live manifest and compare all live document paths, IDs, versions and hashes with the 160-document package.",
+            "Verify PACKAGE-CONTENTS-SHA256 coverage separately, including companions and historical files excluded from the live count.",
+            "Run the existing verifier from the package root; name a previous baseline only when available and report comparative checks NOT_RUN otherwise.",
+            "Run negative and positive regressions against temporary copies for historical-manifest substitution, count changes, missing companion hashes and metadata-only bumps.",
+            "Validate OpenAPI fixtures, derive totals independently with exact arithmetic, verify RFC8785 digests and check linked approval vocabulary.",
+            "Record open decisions and normative-owner precedence; preserve the release bytes and exclude the interactive demo from all requirements and examples."
+          ],
+          "tests": [
+            "Replacing the root manifest with the historical archive inventory fails verification.",
+            "Adding a tooling or archive file to the live count fails while retaining the untouched archive passes.",
+            "Mutating a statement row while retaining stale totals fails even if the digest is recomputed.",
+            "FINAL with null totals, missing required fields or a corrupt canonical digest fails.",
+            "Adding CANCELLED to the shared approval state CHECK fails; legitimate withdrawal CANCELLED remains valid."
+          ],
+          "ui_handoff": [
+            "Provide source links and evidence-state vocabulary for later UI implementation briefs; no end-user screen is delivered.",
+            "Use only authoritative frontend documents for later screen definitions."
+          ],
+          "boundary": "This establishes document integrity and planning traceability; it does not claim that application migrations, financial invariants or production tests have run."
+        },
+        {
+          "id": "E0.02",
+          "title": "Scaffold the modular Laravel application and dependency rules",
+          "summary": "Create module boundaries, application command/query conventions and enforced ownership so later financial code has one designated writer.",
+          "dependencies": [
+            "E0.01"
+          ],
+          "sources": [
+            "backend/01",
+            "backend/02",
+            "backend/03",
+            "implementation/02",
+            "implementation/03"
+          ],
+          "deliverables": [
+            "Laravel module skeleton matching the canonical module inventory and namespace layout.",
+            "Module registration and service-provider conventions with explicit contracts.",
+            "Thin controller, Form Request, Policy, immutable DTO and query-handler examples.",
+            "Dependency-lint configuration and intentionally invalid import fixtures."
+          ],
+          "steps": [
+            "Create the Laravel project in the agreed application directory and record exact runtime/dependency versions in lockfiles.",
+            "Translate the canonical layer graph into module namespaces without moving business rules into Shared Support.",
+            "Register module contracts and one harmless health/query example through the application layer.",
+            "Implement strict typing, explicit writable-field lists and parameterized repository conventions.",
+            "Encode same-layer exceptions, read-only reporting boundaries, FloatLedger-only append ownership and FeatureGate-only feature checks.",
+            "Add ownership rules for financial, security, cross-tenant and migration code so relevant reviews are visible in the delivery workflow."
+          ],
+          "tests": [
+            "A controller containing a query or transaction is rejected by the architectural review/static rule.",
+            "A foreign Eloquent-model import across module ownership fails dependency lint.",
+            "A Reporting write to a financial table fails the read-side boundary fixture.",
+            "A financial observer with writes and a queued listener that mutates money fail lint.",
+            "The permitted application-to-lower-contract health example resolves without circular module loading."
+          ],
+          "ui_handoff": [
+            "Publish API contract generation location and the module owning each surface.",
+            "Reserve separate agent portal, tenant backoffice, SaaS administration and checkout applications as specified; no functional payment screen is built."
+          ],
+          "boundary": "Module names and allowed edges come from the baseline; do not create upward dependencies temporarily to unblock a feature."
+        },
+        {
+          "id": "E0.03",
+          "title": "Configure local, CI and non-production environments",
+          "summary": "Make runtime configuration reproducible, isolate secrets and establish the target environment's network, database and worker assumptions.",
+          "dependencies": [
+            "E0.02"
+          ],
+          "sources": [
+            "infrastructure/01",
+            "infrastructure/02",
+            "infrastructure/03",
+            "infrastructure/04",
+            "infrastructure/05",
+            "infrastructure/06",
+            "security/09",
+            "implementation/03"
+          ],
+          "deliverables": [
+            "Sanitized environment-variable reference with purpose, owner and required/optional status.",
+            "Local and CI service definitions for PostgreSQL, Redis and object-storage test substitutes.",
+            "Secret-store references and rotation-ready configuration contracts.",
+            "Environment isolation and startup/readiness checks for application and future workers."
+          ],
+          "steps": [
+            "Record supported PHP extensions, Composer, Node, PostgreSQL and Redis compatibility before choosing locked versions.",
+            "Use config files as the only readers of environment variables and supply safe example values without credentials.",
+            "Separate the canonical local, ci, staging and production infrastructure planes and their connection identities, storage, secrets and callback URLs. SANDBOX/PRODUCTION is separate provider-integration metadata, not an additional long-lived infrastructure plane; local/ci use FakeProvider, and production integration rows are confined to production.",
+            "Configure PostgreSQL application, migration and read-only connections independently; require TLS and target-compatible pooling settings where applicable.",
+            "Define queue timeout/retry margins, timezone/UTC settings, storage prefixes and logging destinations as configuration.",
+            "Boot the health slice under local and CI configurations and document non-production deployment prerequisites without assuming external accounts are already provisioned."
+          ],
+          "tests": [
+            "Config caching preserves application behavior and runtime code contains no env() calls outside config.",
+            "A missing required secret fails startup clearly without printing its value.",
+            "Test credentials cannot authenticate to production-like endpoints or storage namespaces.",
+            "Database or Redis unavailability produces the documented readiness/degraded status rather than an unhandled secret-bearing trace.",
+            "UTC timestamp handling is stable when the host timezone differs from the tenant timezone."
+          ],
+          "ui_handoff": [
+            "Provide environment labels and base URL configuration for each frontend build.",
+            "Sandbox indicators must be explicit in future administrative and checkout surfaces; no live credentials appear in browser assets."
+          ],
+          "boundary": "This stage configures delivery infrastructure; it does not authorize production traffic or invent real provider endpoint details."
+        },
+        {
+          "id": "E0.04",
+          "title": "Establish PostgreSQL roles and migration safety",
+          "summary": "Implement the database delivery contract before domain migrations, with role separation and rolling-deployment tolerance.",
+          "dependencies": [
+            "E0.03"
+          ],
+          "sources": [
+            "database/01",
+            "database/02",
+            "database/10",
+            "database/11",
+            "infrastructure/11"
+          ],
+          "deliverables": [
+            "Baseline PostgreSQL role/grant migrations for app_rw, app_migrate and app_ro and documented specialized-role extension points.",
+            "Migration classification template for EXPAND, TOLERATE, ENABLE and CONTRACT.",
+            "Migration lint for money types, state CHECK catalogs and protected financial history.",
+            "Forward deployment/rollback rehearsal procedure and migration evidence template."
+          ],
+          "steps": [
+            "Create separate runtime and migration identities with minimum required schema privileges.",
+            "Standardize bigint/composite tenant identifiers, UTC TIMESTAMPTZ fields and TEXT plus CHECK state columns from schema owners.",
+            "Implement lint rejecting floating money columns, native ENUM state machines and destructive changes to protected financial or dedup tables.",
+            "Require each change to name its compatibility phase, old-reader tolerance and enablement condition.",
+            "Provide concurrent-index and backfill patterns with bounded batches and no invented historical data.",
+            "Rehearse fresh install, repeated migration invocation and application rollback against the expanded schema."
+          ],
+          "tests": [
+            "app_rw cannot CREATE, ALTER or DROP schema objects.",
+            "app_ro cannot insert, update or delete a runtime-owned test record.",
+            "A REAL amount, native ENUM state machine or financial-table destructive migration fails lint.",
+            "Old application code remains operational against a harmless EXPAND fixture.",
+            "A failed migration leaves a recoverable state and is not falsely recorded as successful."
+          ],
+          "ui_handoff": [
+            "Document that unfamiliar states are rendered safely without offered mutations during mixed-version rollout.",
+            "No end-user database administration screen is required."
+          ],
+          "boundary": "Apply only foundation migrations here; domain tables follow their owning substages and destructive financial-history rollback is prohibited."
+        },
+        {
+          "id": "E0.05",
+          "title": "Create shared errors, correlation, audit and transactional outbox append contracts",
+          "summary": "Give every future command a stable response/error vocabulary and a pure-database audit/outbox write path.",
+          "dependencies": [
+            "E0.04"
+          ],
+          "sources": [
+            "api/01",
+            "api/09",
+            "backend/03",
+            "backend/05",
+            "backend/10",
+            "domains/21",
+            "database/09",
+            "infrastructure/08"
+          ],
+          "deliverables": [
+            "Error envelope mapper with typed domain exceptions and safe validation detail.",
+            "Correlation middleware propagated into command DTOs, structured logs and event envelopes.",
+            "Append-only audit and transaction-state-event writer interfaces plus minimal schema needed by foundation commands.",
+            "Transactional outbox append interface/storage contract; transport publication explicitly scheduled in E5."
+          ],
+          "steps": [
+            "Map known validation, forbidden, tenant mismatch, stale version and infrastructure exceptions to existing catalog codes.",
+            "Establish server-generated correlation identifiers and safe propagation rules for inbound identifiers.",
+            "Build JSON logging with redaction at the logging boundary for secrets, authorization headers, PII and raw bodies.",
+            "Create the audit write API with actor realm, tenant, reason, evidence references and before/after snapshots where relevant.",
+            "Provide a DB-only outbox insert operation that can participate in the caller's transaction without invoking a queue.",
+            "Write a test command that commits its owned state, audit and outbox record together and returns the standard envelope."
+          ],
+          "tests": [
+            "Invalid input returns the stable catalog envelope without SQL, stack traces or secrets.",
+            "Rollback of the test command removes its state, audit and outbox insert together.",
+            "A committed command records the same correlation ID in response, log and audit.",
+            "An authorization header or raw payment identifier in input is redacted in diagnostic output.",
+            "A direct queue dispatch or network call from the transaction fixture is rejected."
+          ],
+          "ui_handoff": [
+            "Publish typed success/error envelopes and safe field-validation examples for frontend API clients.",
+            "Provide correlation/support reference display rules and distinguish retryable failures from commands needing refreshed state."
+          ],
+          "boundary": "E0 supplies DB write contracts and basic storage needed by later stages; publisher workers and domain-specific financial event catalogs are delivered by their owners."
+        },
+        {
+          "id": "E0.06",
+          "title": "Complete continuous integration and the first deployment rehearsal",
+          "summary": "Make every foundation rule demonstrable and ship a harmless health vertical slice through the full non-production delivery path.",
+          "dependencies": [
+            "E0.05"
+          ],
+          "sources": [
+            "implementation/03",
+            "implementation/04",
+            "implementation/05",
+            "security/12",
+            "qa/01",
+            "qa/03",
+            "infrastructure/08",
+            "infrastructure/11"
+          ],
+          "deliverables": [
+            "CI lanes for unit, PostgreSQL integration, architecture, migration, documentation and security checks.",
+            "Locked-dependency audit, secret scan and static analysis output artifacts.",
+            "Health/readiness endpoints, structured metrics scaffold and non-production deployment configuration.",
+            "Foundation completion record with command outputs, build revision, environment identity and unresolved infrastructure prerequisites."
+          ],
+          "steps": [
+            "Run tests against PostgreSQL rather than substituting SQLite for constraint and locking behavior.",
+            "Add secret/dependency/SAST scans and enforce required checks on proposed changes.",
+            "Publish machine-readable test and lint reports with revision identities instead of handwritten PASS claims.",
+            "Deploy the health slice to the configured non-production target through the same migration-role separation used by CI.",
+            "Exercise failed readiness, application rollback and missing configuration behavior.",
+            "Review every E0 gate and leave any environment-dependent check explicitly pending until it is executed."
+          ],
+          "tests": [
+            "A seeded secret and known disallowed dependency fixture block the check pipeline.",
+            "A unit pass cannot conceal a failed PostgreSQL integration lane.",
+            "The deployed health endpoint reports only safe operational data.",
+            "Application rollback after a harmless EXPAND migration succeeds.",
+            "The completion record distinguishes proposed, implemented, executed and passed checks and contains no fabricated runtime evidence."
+          ],
+          "ui_handoff": [
+            "Deliver API health behavior and frontend build integration notes.",
+            "No user-visible payment workflow should be claimed; later UI substages receive a stable backend integration target."
+          ],
+          "boundary": "A health deployment is foundation evidence only; no financial, authentication or production-readiness gate is waived."
+        }
+      ]
+    },
+    {
+      "id": "E1",
+      "title": "Tenancy, historical settings and feature-gate infrastructure",
+      "objective": "Make tenant context unavoidable in every execution mode and provide versioned tenant configuration with safe feature defaults before protected business workflows.",
+      "dependencies": [
+        "E0"
+      ],
+      "sources": [
+        "domains/01",
+        "backend/07",
+        "security/04",
+        "database/02",
+        "domains/24",
+        "domains/28",
+        "qa/07"
+      ],
+      "risks": [
+        "Long-lived workers can retain the previous tenant unless context is cleared on all paths.",
+        "A current timezone or setting can corrupt historical cap windows if used to recalculate old membership.",
+        "Feature enablement can be mistaken for permission or provider capability; these remain separate gates.",
+        "Onboarding depends on later IAM/provider/agent artifacts; an incomplete checklist must not activate a tenant."
+      ],
+      "gates": [
+        "Every tenant model and entry point demonstrates context derivation, missing-context rejection, composite-FK consistency and uniform foreign-resource 404 behavior.",
+        "Tenant creation is resumable/idempotent and seeded-artifact verification is available; activation remains checklist-gated.",
+        "Settings history and contiguous historical day-window validation preserve old windows and prevent timezone allowance resets.",
+        "The closed 11-key feature catalog matches the baseline, including explicit ON defaults and default-OFF money-adjacent keys.",
+        "Protected mutations use an E2 authorization integration before deployment; E1 test adapters deny by default."
+      ],
+      "substages": [
+        {
+          "id": "E1.01",
+          "title": "Enforce TenantContext in HTTP, jobs, schedulers and CLI",
+          "summary": "Implement the four tenant-isolation defenses and prove context cannot leak between requests or reused workers.",
+          "dependencies": [
+            "E0"
+          ],
+          "sources": [
+            "backend/07",
+            "backend/02",
+            "security/04",
+            "qa/07",
+            "database/02"
+          ],
+          "deliverables": [
+            "Container-scoped TenantContext binding/clearing API and BelongsToTenant model scope.",
+            "Credential-derived middleware contracts for agent, tenant staff, provider and checkout session surfaces.",
+            "TenantAwareJob, scheduler iteration and explicit CLI context base classes.",
+            "Uniform scoped resource binding and composite-tenant relationship test harness."
+          ],
+          "steps": [
+            "Derive tenant identity from authenticated server-side credentials/session rows before any controller or tenant query.",
+            "Reject a disagreeing payload/header tenant ID and record a security event instead of changing context.",
+            "Apply a throwing global scope and fill/validate tenant_id on every tenant-scoped write.",
+            "Restrict raw SQL to parameterized tenant-aware repositories and verify model-to-tenant-table parity.",
+            "Bind context once per request/job/chunk and clear it in finally paths, including exceptions and cancellation.",
+            "Require explicit --tenant or audited SaaSContext for operational commands and add tenant prefixes to cache/storage/channel helpers."
+          ],
+          "tests": [
+            "A tenant-scoped query without context throws MissingTenantContext rather than returning empty or all rows.",
+            "A foreign-tenant ID and a nonexistent ID have indistinguishable safe 404 responses.",
+            "A mismatched tenant relationship fails its composite FK even if application validation is bypassed.",
+            "A failed tenant-A job followed by tenant-B work on the same worker exposes no A data.",
+            "A request-supplied tenant header cannot override the credential-derived context."
+          ],
+          "ui_handoff": [
+            "Publish tenant-mismatch and uniform-not-found behavior without exposing foreign tenant identifiers.",
+            "Frontend bootstraps receive only the authenticated tenant projection; users cannot select tenant identity through URL parameters."
+          ],
+          "boundary": "E2 supplies real authentication; until then synthetic credential adapters are confined to tests and protected endpoints remain unavailable."
+        },
+        {
+          "id": "E1.02",
+          "title": "Create idempotent tenant provisioning and seed verification",
+          "summary": "Provision currency/timezone, settings and onboarding seed contracts atomically while retaining honest readiness status for later dependencies.",
+          "dependencies": [
+            "E1.01"
+          ],
+          "sources": [
+            "domains/01",
+            "database/02",
+            "api/03",
+            "backend/11",
+            "security/13",
+            "domains/11"
+          ],
+          "deliverables": [
+            "Tenant/currency/branding/settings baseline migrations and composite constraints.",
+            "Idempotent provisioning command with persisted seed-version/checklist records.",
+            "Verification response listing completed, absent and failed seed groups.",
+            "Synthetic two-tenant fixtures without production credentials or invented provider certification."
+          ],
+          "steps": [
+            "Create tenant identity with one enabled operating currency; seed the catalog but enable only ETB for V1.",
+            "Validate timezone identifiers and currency immutability after tenant creation.",
+            "Define seed groups for protected withdrawal reasons, default templates, settings, method adoption, grant boundaries, branding and report-checkpoint bootstrap.",
+            "Execute available seed groups transactionally and make reruns complete missing artifacts without rewriting existing policy history.",
+            "Expose itemized verification through the internal/SaaS contract using owner-defined permissions once E2 is integrated.",
+            "Represent provider certification, two-person coverage, origins and agent onboarding as future checklist prerequisites rather than pre-marking them complete."
+          ],
+          "tests": [
+            "Repeating tenant creation with the same intent produces one tenant and no duplicate protected seeds.",
+            "A failure midway through an atomic seed group rolls back that group and a retry completes safely.",
+            "A disabled currency or unsupported column scale cannot be selected.",
+            "Changing operating currency after creation is rejected.",
+            "An onboarding verification response reports missing certification and authorization coverage and cannot activate the tenant."
+          ],
+          "ui_handoff": [
+            "Provide the SaaS onboarding checklist with seed results, missing prerequisite descriptions and safe retry behavior.",
+            "Show operating currency as immutable after creation and distinguish saved configuration from readiness."
+          ],
+          "boundary": "Reason catalogs and role mechanisms owned by E2/E7 are registered as seed contracts here; this stage cannot claim full tenant activation before those owners deliver."
+        },
+        {
+          "id": "E1.03",
+          "title": "Implement typed settings, effective history and historical day windows",
+          "summary": "Persist financial configuration changes and validated effective UTC windows so caps and statements never depend on mutable current settings.",
+          "dependencies": [
+            "E1.02"
+          ],
+          "sources": [
+            "domains/01",
+            "domains/24",
+            "domains/20",
+            "database/01",
+            "database/02",
+            "api/03"
+          ],
+          "deliverables": [
+            "Typed settings validators, optimistic versions and append-only settings history.",
+            "Effective-setting resolver returning source version and binding time.",
+            "Stored reporting/cap day windows with timezone, local label and UTC bounds.",
+            "Timezone-change preview/validation contract with transition protection and audit."
+          ],
+          "steps": [
+            "Inventory every financially relevant setting and its consuming flow's snapshot moment from owner documents.",
+            "Persist each accepted edit with before/after, actor, version and effective time rather than updating history.",
+            "Resolve historical settings using the event/binding time supplied by the owning operation.",
+            "Schedule timezone changes no earlier than the next old-zone midnight and validate contiguous UTC windows.",
+            "Reject overlapping windows, omitted intervals, ambiguous duplicate labels and repeated edits during transition protection.",
+            "Expose the stricter inherited/new-window headroom inputs for the Limits module; do not move or rewrite prior consumption."
+          ],
+          "tests": [
+            "Changing expiry or reassignment settings leaves an already bound transaction fixture's snapshot unchanged.",
+            "A 23-hour and 25-hour local day each produces exactly one stored window.",
+            "Eastward and westward timezone changes cannot replenish current daily headroom.",
+            "An overlapping/duplicate-label transition is rejected with actionable validation detail.",
+            "Concurrent settings edits using one version allow one update and return stale-version feedback for the other."
+          ],
+          "ui_handoff": [
+            "Show current value, effective date, pending timezone change and historical version where relevant.",
+            "Timezone preview must display stored UTC boundaries and explain why a transition is refused; do not calculate historical membership in the browser."
+          ],
+          "boundary": "E1 stores and validates history; E3 Limits and E14 capture consumers perform their own serialized decisions against that history."
+        },
+        {
+          "id": "E1.04",
+          "title": "Provide tenant method adoption, structured branding and audited SaaS context",
+          "summary": "Deliver non-financial tenant configuration and the narrowly scoped cross-tenant access mechanism required for administration.",
+          "dependencies": [
+            "E1.03"
+          ],
+          "sources": [
+            "domains/01",
+            "backend/07",
+            "backend/09",
+            "security/04",
+            "security/08",
+            "api/03",
+            "frontend/04",
+            "frontend/09"
+          ],
+          "deliverables": [
+            "SaaS payment-method catalog and tenant adoption/configuration models.",
+            "Structured branding schema with asset references and safe validation.",
+            "CrossTenantRepository/SaaSContext contract with explicit capability and audit requirements.",
+            "Tenant-scoped cache, object-key and download-authorization helper contracts."
+          ],
+          "steps": [
+            "Keep global method definitions separate from tenant enablement and validate only adopted enabled methods.",
+            "Accept branding text/color/asset fields from an allowlist and reject raw HTML/script content.",
+            "Declare private environment/class/tenant/entity/UUID file-key and Files upload/read interfaces only; real branding uploads remain unavailable until E2.07 provides the authorized upload, synchronous immutable digest and scanned-availability service.",
+            "Implement audited explicit single-tenant impersonation/context binding and dedicated cross-tenant read repositories.",
+            "Keep ordinary tenant scopes active inside SaaSContext; enumerate permitted SaaS mutation commands separately.",
+            "Wire capability checks to the E2 authorization adapter when available and fail closed in its absence."
+          ],
+          "tests": [
+            "Disabling a tenant method does not mutate an existing payment-account or transaction snapshot fixture.",
+            "HTML/script-bearing branding input is rejected or safely handled by its defined field contract.",
+            "A tenant-A signed-download request cannot access a tenant-B object key.",
+            "An unprivileged SaaS actor cannot enter cross-tenant reads.",
+            "A legitimate cross-tenant read records actor, capability, reason and filters while normal tenant repositories remain scoped."
+          ],
+          "ui_handoff": [
+            "Provide separate global-catalog and tenant-method views and preview-safe branding fields.",
+            "Administrative tenant switching must be explicit and visibly bounded; no selector silently grants cross-tenant permission."
+          ],
+          "boundary": "E1 declares the branding Files interface only. E2.07 supplies the secure generic upload/evidence lifecycle and E5 its running scan/cleanup transport; no unauthenticated, unscanned or public-bucket branding upload/read is enabled here, and SaaS visibility is not financial mutation authority."
+        },
+        {
+          "id": "E1.05",
+          "title": "Implement the centralized feature catalog and effective-feature projection",
+          "summary": "Build the baseline's exact 11-key feature model early, with versioning, dependencies, allowance contracts and entry-only semantics.",
+          "dependencies": [
+            "E1.04"
+          ],
+          "sources": [
+            "domains/28",
+            "database/02",
+            "security/03",
+            "security/13",
+            "api/09",
+            "98"
+          ],
+          "deliverables": [
+            "Feature catalog, boundaries, tenant feature/history and agent allowance schema.",
+            "Single FeatureGate resolver with dependency and allowance interfaces.",
+            "Effective-feature bootstrap projection containing enabled/effective state and safe reason codes.",
+            "Catalog-generated parity, entry-gating and permission-inertness tests."
+          ],
+          "steps": [
+            "Seed exactly the documented keys and defaults, preserving ON player-protective/read-only defaults and OFF manual, PSP and funding/transfer entries.",
+            "Resolve platform boundary, tenant setting, declared dependencies and optional agent allowance in the documented order.",
+            "Use PostgreSQL for dangerous action evaluation; make any cache epoch-based and latency-only.",
+            "Run Policy checks before feature checks and leave permission grants untouched when a feature is OFF.",
+            "Implement optimistic configuration writes, audit, tenant.feature_changed outbox events and effective-vs-enabled discrepancy data.",
+            "Expose fail-closed dependency contracts for provider, Files and agent authorization until their owning stages are ready; forbid inline feature checks elsewhere."
+          ],
+          "tests": [
+            "A key absent from the boundary is effectively OFF even when its tenant setting remains ON.",
+            "Turning OFF an entry gate does not delete permissions or stop a modeled in-flight recovery.",
+            "An unmet capability or Files dependency prevents enablement and identifies the missing dependency.",
+            "A tenant ON plus agent allowance OFF rejects an agent-only entry.",
+            "All 11 catalog defaults match domains/28, including parent_subagent_transfers OFF and player_withdrawal_cancel ON.",
+            "Debt write-off and CORE reversal/recovery behavior cannot be added as casual feature switches."
+          ],
+          "ui_handoff": [
+            "Supply effective features in bootstrap/sync projections with stale-version/FEATURE_DISABLED refresh behavior.",
+            "Hide unavailable initiation controls and show an agent-facing change banner explaining which new uses stop and that in-flight work continues."
+          ],
+          "boundary": "E1 does not implement feature workflows or bypass E2 Policies; optional policy-gated features remain non-executing until later dedicated gates pass."
+        },
+        {
+          "id": "E1.06",
+          "title": "Implement tenant lifecycle guards and isolation acceptance",
+          "summary": "Make suspension and offboarding safe entry controls with explicit unfinished prerequisites and retained financial history.",
+          "dependencies": [
+            "E1.05"
+          ],
+          "sources": [
+            "domains/01",
+            "backend/07",
+            "security/13",
+            "qa/07",
+            "operations/01",
+            "domains/06",
+            "domains/30"
+          ],
+          "deliverables": [
+            "CAS-protected tenant lifecycle command contract and entry guard.",
+            "Activation/offboarding checklist evaluator with owner-provided readiness interfaces.",
+            "Retention/access-state contracts for terminated tenants.",
+            "E1 isolation evidence matrix across scaffolded endpoints, commands, jobs and configuration."
+          ],
+          "steps": [
+            "Implement the documented lifecycle transitions with SaaS authorization adapter, reason and audit.",
+            "Gate new sessions, deposits, withdrawals and normal transfer drafts on tenant state while preserving in-flight completion machinery.",
+            "Keep recovery, expiry, reconciliation and permitted wind-down administration available under their own rules.",
+            "Require readiness checks for certified integration, seeded configuration and mandatory dual-action coverage before activation.",
+            "Require disposition of non-terminal transactions, obligations, residual float, exports and retention before termination.",
+            "Exercise two-tenant scenarios across every delivered execution surface and register future endpoint isolation obligations for later stages."
+          ],
+          "tests": [
+            "Suspension refuses a new entry while a pre-existing submitted-work fixture can complete.",
+            "Scheduled recovery/expiry work is not paused by tenant suspension.",
+            "Offboarding with an outstanding PendingReversal and no approved disposition policy is rejected.",
+            "A tenant with one mandatory-dual holder cannot pass activation after E2 wiring.",
+            "Terminated history is retained and inaccessible through ordinary tenant credentials.",
+            "CAS racing suspension/reactivation yields one accepted transition and a safe stale-state rejection."
+          ],
+          "ui_handoff": [
+            "Provide suspension/read-only banners, itemized activation/offboarding blockers and lifecycle confirmation content.",
+            "Show obligation and retention blockers honestly; never offer a bulk delete or claim suspension freezes all financial processing."
+          ],
+          "boundary": "Final activation/offboarding scenario completion awaits the owning transaction/provider/authorization stages; E1 supplies mechanisms and demonstrable scaffold coverage."
+        }
+      ]
+    },
+    {
+      "id": "E2",
+      "title": "Identity, permissions, approvals and secure evidence",
+      "objective": "Establish separated actor realms and server-enforced authorization, then deliver exact-payload two-person approval before any protected financial command is exposed. Deliver the shared Files/evidence lifecycle under tenant authority, with secure upload completion, scanning, quarantine, authorized access and retention.",
+      "dependencies": [
+        "E1"
+      ],
+      "sources": [
+        "backend/08",
+        "security/03",
+        "security/13",
+        "database/07",
+        "database/02",
+        "qa/09",
+        "frontend/09",
+        "backend/09",
+        "security/08",
+        "infrastructure/07"
+      ],
+      "risks": [
+        "Role names can be mistaken for permission grants, or an Owner can accidentally self-approve.",
+        "Cached permission results can remain active after boundary removal unless dangerous actions re-resolve from PostgreSQL.",
+        "Shared approval statuses can drift into subject-specific names; only the canonical five-state catalog is valid.",
+        "Agent suspension session revocation must not remove the documented ability to reauthenticate and complete permitted in-flight work."
+      ],
+      "gates": [
+        "Agent, tenant staff and SaaS guards, tables, sessions and permissions remain separate.",
+        "Deny overrides and platform boundaries prevail on every protected endpoint; no undocumented permission string is seeded.",
+        "Dangerous actions demand fresh session-bound MFA and mandatory-dual actions reject self-approval, stale payload and revoked authority.",
+        "The shared approval state set is PENDING/APPROVED/REJECTED/EXPIRED/EXECUTED and execution consumes approval atomically.",
+        "Core tenant activation checks require two eligible ACTIVE MFA-enrolled holders for every mandatory-dual core action and an emergency operator.",
+        "E1 FeatureGate/SaaS adapters are replaced by real authorization before any protected administration is enabled.",
+        "Files uploads remain private and entity-authorized; authoritative immutable-byte digests exist at completion, PENDING/quarantined files are never served, and required-evidence decisions wait for AVAILABLE status.",
+        "Real file scan/cleanup completion requires E5 worker integration; missing retention/scanning-platform decisions do not permit evidence deletion or unsafe upload enablement."
+      ],
+      "substages": [
+        {
+          "id": "E2.01",
+          "title": "Implement realm-separated authentication and revocable sessions",
+          "summary": "Deliver login, reset, lockout and session management using server-side sessions with tenant derivation and uniform identity errors.",
+          "dependencies": [
+            "E1"
+          ],
+          "sources": [
+            "backend/08",
+            "backend/07",
+            "database/07",
+            "security/01",
+            "security/09",
+            "frontend/09"
+          ],
+          "deliverables": [
+            "Separate agent, tenant-user and SaaS-user identity/guard implementations.",
+            "Server-side session visibility, rotation and revocation endpoints.",
+            "Password reset and account/IP throttling mechanisms with audit.",
+            "Realm-by-surface authentication contract and session error fixtures."
+          ],
+          "steps": [
+            "Create distinct identity tables/guards and bind tenant context from the authenticated principal.",
+            "Use session-cookie SPA authentication with secure cookie/CSRF settings and no JS-accessible persistent bearer secrets.",
+            "Implement framework-supported password hashing, breach screening and uniform login/reset responses.",
+            "Store reset tokens hashed, short-lived and single-use; rotate sessions on login and privilege changes.",
+            "Configure absolute/idle lifetimes per realm and provide current-session/revoke-others records.",
+            "Create lifecycle event consumer contracts that revoke existing agent sessions, while every request still checks current lifecycle through E4 integration."
+          ],
+          "tests": [
+            "An agent session cannot authenticate a tenant-staff or SaaS endpoint.",
+            "Existing and nonexistent usernames return indistinguishable reset/login failure envelopes.",
+            "Successful login replaces a supplied pre-login session ID.",
+            "A reset token cannot be replayed after use or expiry.",
+            "Revoked sessions fail immediately at the server; session-store failure has no sessionless fallback."
+          ],
+          "ui_handoff": [
+            "Provide distinct login, forgotten-password and active-session flows for the three human surfaces.",
+            "Keep error copy enumeration-safe and return users to their intended protected route only after successful authentication."
+          ],
+          "boundary": "Checkout opaque sessions and provider signing are separate machine/player contracts delivered by E5/E9; this work cannot unify identities for convenience."
+        },
+        {
+          "id": "E2.02",
+          "title": "Build the canonical permission catalog and effective resolver",
+          "summary": "Make permission decisions deterministic across boundaries, multiple roles and explicit overrides, with PostgreSQL authority for dangerous actions.",
+          "dependencies": [
+            "E2.01"
+          ],
+          "sources": [
+            "security/03",
+            "security/13",
+            "database/07",
+            "backend/03",
+            "qa/09"
+          ],
+          "deliverables": [
+            "Canonical permission seed/constants with realm, dangerous and dual metadata.",
+            "Effective-permission resolver with provenance and deny/boundary precedence.",
+            "Versioned cache invalidation and direct-database dangerous-action path.",
+            "Policy/route registry and generated endpoint authorization matrix."
+          ],
+          "steps": [
+            "Seed only canonical Spec/register strings, expanding documented shorthand through security/13 mappings.",
+            "Compute role union plus ALLOW overrides, subtract DENY overrides, then intersect the platform grant boundary.",
+            "Keep SaaS capabilities and agent allowance strings outside tenant staff roles.",
+            "Centralize Policy calls and object-level tenant checks; deny any route lacking explicit permission metadata.",
+            "Use tenant-prefixed cache keys with epoch bump on role/override/boundary edits; bypass cache for dangerous and dual execution.",
+            "Connect the E1 feature and SaaS authorization contracts without changing feature settings or expanding grants."
+          ],
+          "tests": [
+            "Role ALLOW plus override DENY yields denial.",
+            "An ALLOW override outside the platform boundary yields denial.",
+            "Boundary removal affects the next dangerous action despite a stale cached set.",
+            "Redis failure falls back to PostgreSQL authorization and never grants access.",
+            "Every route missing a Policy or dangerous step-up declaration fails the architecture scan."
+          ],
+          "ui_handoff": [
+            "Return effective permission projections and safe reason metadata to shared permission components.",
+            "View, export, sensitive-data view and correction controls remain separately gated; hidden controls never constitute API enforcement."
+          ],
+          "boundary": "Permission seeds cannot include invented convenience strings; any required extension must follow the existing register/change-control mechanism."
+        },
+        {
+          "id": "E2.03",
+          "title": "Seed role templates and enforce administration safeguards",
+          "summary": "Deliver tenant role/user management with boundary-limited cloning, anti-self-escalation and visible separation-of-duties conflicts.",
+          "dependencies": [
+            "E2.02"
+          ],
+          "sources": [
+            "security/13",
+            "security/03",
+            "database/07",
+            "domains/01",
+            "api/09"
+          ],
+          "deliverables": [
+            "OWN/ADM/FIN/AGM/RSK/SUP/RPT/RO template clones and separate AGT/SUB allowance defaults.",
+            "Role/user/override administration contracts with immutable change audit.",
+            "SOD_CONFLICT detection/report data without unauthorized grant blocking.",
+            "Core and optional dual-control coverage evaluator for onboarding and nightly monitoring."
+          ],
+          "steps": [
+            "Clone the canonical template matrix into each tenant intersected with its grant boundary.",
+            "Persist template origin/version and show differences when roles are customized.",
+            "Reject edits to the acting user's own role assignments or overrides in both Policy and handler.",
+            "Keep deactivated roles/history instead of deleting evidence and invalidate all affected permission epochs.",
+            "Emit SOD_CONFLICT for documented incompatible combinations while retaining owner/custom-role semantics; do not invent hard denials.",
+            "Count distinct ACTIVE MFA-enrolled permission holders for core activation and enabled optional-action coverage."
+          ],
+          "tests": [
+            "ADM has no money-moving grant in the seeded template.",
+            "An Owner cannot alter their own override through the general administration API.",
+            "Role stacking that combines fund/restrict grants emits a conflict event as specified.",
+            "One or one-MFA-unenrolled core approver blocks activation; two eligible holders satisfy that item.",
+            "Disabled optional transfers/debt policy do not block unrelated tenant onboarding.",
+            "Every seed string and dangerous flag matches the canonical matrix, including release-2.0 extensions."
+          ],
+          "ui_handoff": [
+            "Provide role matrix, boundary-limited permission picker, provenance/difference view and SoD warning data.",
+            "Show missing-holder activation blockers with exact permissions; never suggest auto-promoting an operator to pass coverage."
+          ],
+          "boundary": "Template defaults remain the baseline's interim defaults, not a claim of business-owner approval; no automatic extra grants or role stacking is performed."
+        },
+        {
+          "id": "E2.04",
+          "title": "Implement MFA enrollment, recovery and intent-preserving step-up",
+          "summary": "Protect authentication and dangerous actions with auditable session-bound second-factor verification and safe recovery.",
+          "dependencies": [
+            "E2.03"
+          ],
+          "sources": [
+            "backend/08",
+            "security/03",
+            "security/13",
+            "security/09",
+            "api/09",
+            "frontend/08"
+          ],
+          "deliverables": [
+            "TOTP, WebAuthn/SaaS policy and hashed one-time recovery-code flows.",
+            "mfa_reauth_events and session-bound step-up validator.",
+            "Dangerous-action replay contract preserving the original intent/idempotency key.",
+            "Staff-assisted enrollment reset procedure hooks and security telemetry."
+          ],
+          "steps": [
+            "Implement enrollment confirmation, verification throttles and one-time hashed recovery codes.",
+            "Require login MFA for staff/SaaS and the baseline's mandatory agent-grant floor.",
+            "Support WebAuthn/security-key requirements for SaaS without silently substituting a weaker fallback.",
+            "Bind fresh step-up evidence to session, principal, verification time and auditable event ID.",
+            "Return MFA_REAUTH_REQUIRED before a dangerous command mutates its subject, then replay the same accepted intent after verification.",
+            "Require protected/audited enrollment changes and explicitly governed staff-assisted reset with session rotation."
+          ],
+          "tests": [
+            "Expired step-up at the default configured window boundary rejects the dangerous command.",
+            "A verification event from another session or principal cannot authorize execution.",
+            "One recovery code succeeds once and rejects every replay.",
+            "An agent without enrolled MFA cannot receive a grant requiring the MFA floor.",
+            "A cancelled step-up leaves the subject unchanged; successful retry retains the same idempotency intent.",
+            "SaaS WebAuthn-unavailable clients cannot silently bypass required authentication strength."
+          ],
+          "ui_handoff": [
+            "Provide accessible enrollment, code recovery, security-key and step-up dialogs with focus restoration.",
+            "Keep form intent during reauthentication; do not generate a new financial request or automatically submit a changed amount."
+          ],
+          "boundary": "MFA proves recent authentication; it supplies neither missing permission nor second-person approval."
+        },
+        {
+          "id": "E2.05",
+          "title": "Implement exact-payload dual approval and atomic execution",
+          "summary": "Build the shared approval mechanism once with canonical states, independent eligible checkers and transactionally consumed authority.",
+          "dependencies": [
+            "E2.04"
+          ],
+          "sources": [
+            "security/03",
+            "security/13",
+            "database/02",
+            "database/07",
+            "backend/04",
+            "api/08",
+            "implementation/03"
+          ],
+          "deliverables": [
+            "dual_approval_requests schema and shared state-transition service.",
+            "Canonical payload/hash binding and initiator/checker/evidence audit contracts.",
+            "Execution-validation interface that participates in the owning command's transaction.",
+            "Expiry/rejection settlement rules and deterministic replay/race tests."
+          ],
+          "steps": [
+            "Use only PENDING, APPROVED, REJECTED, EXPIRED and EXECUTED in the shared table; keep subject-specific states in subject tables.",
+            "Persist exact action, subject/version, payload hash, initiator, evidence and required permission(s).",
+            "Require a distinct eligible checker with current permission and fresh MFA; validate conditional extra permissions for their action.",
+            "Revalidate both actors, status, expiry and exact payload immediately before the owner executes.",
+            "Mark EXECUTED in the same database transaction as the subject effect; use the owner's lock order, never approval-first then account.",
+            "Settle withdrawn/rejected unexecuted authority as REJECTED with typed subject audit reason, and stale pending authority as EXPIRED; preserve immutable evidence."
+          ],
+          "tests": [
+            "Initiator equals checker is rejected even when the actor holds OWN or multiple roles.",
+            "An APPROVED request with changed amount, policy, evidence or subject version cannot execute.",
+            "Two concurrent executions produce one subject effect and one EXECUTED transition.",
+            "Revoked boundary/permission or inactive checker at execution causes safe rejection.",
+            "Rolling back the subject effect also rolls back approval consumption.",
+            "Shared-table CANCELLED is invalid while a withdrawal subject may legitimately be CANCELLED."
+          ],
+          "ui_handoff": [
+            "Provide generic proposal, pending review, checker comparison, rejection, expiry and executed-receipt projections.",
+            "Show immutable approved payload differences and require a new proposal for changed consequences; never display approval as completed money movement."
+          ],
+          "boundary": "Synthetic DB commands prove the mechanism here; each financial/report/debt owner must add action-specific eligibility, lock-order and finality tests."
+        },
+        {
+          "id": "E2.06",
+          "title": "Complete security audit, sensitive-access controls and surface integration",
+          "summary": "Wire the foundation into actual administration surfaces and prove authorization remains correct under revocation, cache loss and realm boundaries.",
+          "dependencies": [
+            "E2.05"
+          ],
+          "sources": [
+            "domains/21",
+            "security/08",
+            "security/03",
+            "backend/08",
+            "qa/09",
+            "qa/07",
+            "frontend/01",
+            "frontend/09"
+          ],
+          "deliverables": [
+            "Audit-category view enforcement and safe security-event records.",
+            "Sensitive-data view/export distinction with audited access hooks.",
+            "Authentication/bootstrap endpoints for agent, backoffice and SaaS frontends.",
+            "E2 route/permission/MFA/dual coverage evidence and E1 authorization integration record."
+          ],
+          "steps": [
+            "Ensure every grant, override, boundary, login, reset, step-up and approval action records correlation and correct actor realm.",
+            "Apply sensitive-view and export checks separately from ordinary resource view permissions.",
+            "Generate per-endpoint positive/negative tests from the permission catalog and add self-escalation cases.",
+            "Exercise context-derived tenant binding through the real guards and replace E1 test-only authorization adapters.",
+            "Test revocation and lifecycle adapter behavior under duplicate events and stale session state; leave E4 fan-out completion explicitly pending.",
+            "Review auth response/log redaction, enumerate unprotected routes and close any protected route lacking its Policy."
+          ],
+          "tests": [
+            "A report/view permission cannot export or reveal masked fields.",
+            "Cross-tenant resource access remains a uniform 404 through authenticated routes.",
+            "An audit-category restriction hides unrelated security/financial categories.",
+            "Permission changes invalidate bootstrap affordances and the server denies stale-client actions.",
+            "Duplicate session-revocation events are harmless and do not restore a session.",
+            "SUSPENDED session revocation can be followed by only the lifecycle-permitted login/completion rights once E4 is integrated."
+          ],
+          "ui_handoff": [
+            "Deliver shared permission/feature bootstrap, session-expired routing and forbidden/not-found states.",
+            "Provide staff audit timelines and sensitive-data disclosure indicators without embedding secrets or raw evidence in generic logs."
+          ],
+          "boundary": "E2 completion covers delivered routes and generic approvals; later stages must extend catalog-driven tests for each new protected endpoint and domain action."
+        },
+        {
+          "id": "E2.07",
+          "title": "Implement private Files service, immutable evidence and scanned availability",
+          "summary": "Deliver the reusable Files module for proof, branding, export and evidence classes, with authorized upload/completion/read contracts, synchronous digest sealing, asynchronous scanning and policy-governed retention.",
+          "dependencies": [
+            "E2.06"
+          ],
+          "sources": [
+            "backend/09",
+            "security/08",
+            "security/09",
+            "infrastructure/07",
+            "infrastructure/02",
+            "backend/05",
+            "database/02",
+            "domains/29",
+            "domains/30",
+            "domains/20",
+            "qa/07",
+            "qa/09",
+            "qa/12"
+          ],
+          "deliverables": [
+            "Files-owned upload-intent, completion and current entity-authorized read/download services; no direct storage SDK usage in feature modules.",
+            "Private environment-separated buckets and least-privilege runtime, lifecycle/hygiene and scan-role policies with exact environment/class/tenant/entity/UUID keys.",
+            "Immutable file-version metadata and authoritative persisted-byte SHA-256 returned at completion, independently of asynchronous scan state.",
+            "UPLOADED/PENDING, AVAILABLE/PASSED and QUARANTINED/FAILED lifecycle handling, idempotent scan jobs and backlog recovery.",
+            "Owner-specific proof/evidence availability gates and immutable digest bindings for funding, debt/recovery, reviews and certification artifacts.",
+            "Class-based retention/orphan/missing-object controls, reference-preserving expiry, sensitive-access audit and operational metrics."
+          ],
+          "steps": [
+            "Register only the proof, branding, export and evidence classes from backend/09. Proof and externally sourced evidence require scanning, branding follows its upload-time scan policy, and internally generated exports use the documented no-malware-scan path after successful generation. Classify sensitive proof/evidence as C3 and resolve permission from the referencing entity/action rather than inventing a blanket Files permission; client uploads cannot masquerade as internally generated exports.",
+            "Provision one private bucket per canonical infrastructure plane with public access blocked, provider encryption and the documented role split: runtime has no LIST/DELETE, lifecycle has policy-prefix LIST/DELETE and scan workers can read sealed pending objects. Use write-once UUID keys with environment, class, authenticated tenant and entity binding; original filenames remain safe metadata.",
+            "Authorize upload initiation against current tenant, actor and owning entity/assignment, validate class/type/size/rate limits and return a short-lived signed PUT bound to the exact destination, content type and size ceiling, or the documented small direct-upload path. Do not enable anonymous branding or generic user storage listing.",
+            "At upload completion, inspect actual persisted bytes and size/MIME/content rather than trusting headers or client hashes. Perform required validation, image re-encoding/EXIF removal and permitted transformations before sealing the final persisted object/version. Compute authoritative SHA-256 synchronously over those final immutable bytes and persist/return the digest with the completion receipt.",
+            "Treat completion and scan availability as separate facts: a sealed upload is UPLOADED with scan_status PENDING and a usable digest for owner payload binding, but it is not servable or sufficient for an owner requiring AVAILABLE evidence. Duplicate completion of the same intent returns the same immutable file/version/digest without replacing bytes or generating a different bound receipt.",
+            "Persist scan work through the durable DB/outbox contract and execute on the maintenance scan lane once E5 transport is integrated. Scan the exact sealed bytes and mark PASSED/AVAILABLE or FAILED/QUARANTINED; scanners never rewrite digest-bound proof/evidence. A desired post-sealing transform quarantines it; permitted branding derivatives use new keys.",
+            "Enforce each source workflow's exact evidence checkpoint. Ordinary deposit optional-proof outage behavior may continue as its owner allows. Funding submission waits for completed upload and its authoritative digest, but may proceed while scanning is PENDING; funding review and approval require supplied proof to be AVAILABLE, and QUARANTINED automatically rejects with the source-defined non-resubmittable blocklist behavior. A permitted proofless funding request uses the canonical null digest. Frozen/debt/recovery and other evidence-required actions wait for AVAILABLE at their own documented checkpoint. Immutable approval payloads bind the sealed version/digest and later corrections add evidence rather than overwriting it.",
+            "Authorize each new download issuance against current tenant, referencing entity, actor and sensitive-view/export policy. Serve only AVAILABLE objects with short-lived single-object signed GET URLs; generated exports are requester-bound and branding uses a bounded private delivery policy. Audit sensitive URL issuance while redacting URLs, object credentials and raw PII from logs, errors and browser-persistent storage.",
+            "Apply approved per-class retention values and any retained reference, submitted proof/evidence, pending case, legal/offboarding or artifact-lifetime obligations before lifecycle deletion; missing policy values remain explicit decisions, never guessed short TTLs. Preserve DB reference trails and expired-state rendering. Statement canonical bytes/revisions remain in PostgreSQL even when a named-revision CSV/PDF rendering expires.",
+            "Implement grace-window orphan reporting/policy deletion, premature missing-object integrity alerts, prefix-scoped audited offboarding export/purge and scan/storage outage recovery. Reconcile PENDING backlog and safely replay duplicate scan/completion jobs, distinguishing an identical proof digest used in another source from permission to merge file identities or bypass fraud checks.",
+            "Record upload, scan, quarantine, issuance, backlog, storage and lifecycle metrics. Prove the selected storage/scanning platform supports the required controls before enabling real uploads; E1 branding remains an interface-only contract until these controls are available, and production scan/cleanup acceptance additionally requires the E5 worker integration."
+          ],
+          "tests": [
+            "Anonymous GET/LIST on every bucket fails; runtime cannot LIST/DELETE and lifecycle rights cannot delete outside approved prefixes.",
+            "A forged cross-tenant entity/key, wrong environment prefix or different assignment cannot obtain upload or download authorization; foreign and nonexistent entities return uniform safe not-found behavior.",
+            "A signed PUT used for another key, oversized content or disallowed actual MIME/content is rejected and cannot create an AVAILABLE file.",
+            "Completion computes SHA-256 from final stored bytes after allowed pre-sealing transformation; a false client digest is never authoritative, and the digest exists before the asynchronous scanner finishes.",
+            "Repeating upload completion produces the same file/version/digest receipt; attempting to replace sealed bytes or rebind that receipt to different content fails.",
+            "PENDING and QUARANTINED objects cannot be downloaded or pass a checkpoint requiring AVAILABLE. Funding can submit with a sealed authoritative digest while scan is PENDING, but cannot enter review or approve supplied proof until AVAILABLE; quarantine automatically rejects with the required non-resubmittable digest blocklist and security signal. A configured proofless request requires no nonexistent file.",
+            "Scanner outage leaves uploads sealed and pending with backlog alarms: an owner-permitted optional-proof deposit path remains usable, while required funding/debt/recovery decisions wait without losing their draft or creating duplicate effects.",
+            "A scanner that wants to rewrite sealed proof bytes must quarantine rather than mutate them; a legitimate branding derivative uses another immutable key and leaves the original digest unchanged.",
+            "Permission revocation after upload denies every new signed-URL issuance; issued links remain bounded by their configured short TTL and cannot fetch another object. Sensitive issuance is audited without logging the signed URL.",
+            "Identical proof bytes in separate authorized submissions retain distinct entity/file bindings and can feed duplicate-evidence signals; they do not expose another tenant's file or automatically establish valid funding.",
+            "Retention expiry preserves the DB reference and expired UI state, pending retained evidence is not prematurely purged, and deleting a disposable statement export leaves its canonical PostgreSQL revision/digest intact.",
+            "Storage loss before approved retention raises an integrity alert; orphan cleanup waits its grace/policy checks and scan/completion retries after worker restart are idempotent.",
+            "Storage outage returns safe non-cacheable read/upload errors; evidence-independent financial recovery continues while evidence-required actions fail closed at their documented checkpoint.",
+            "A browser upload cannot claim the internally generated export exemption; a valid requester-authorized generated export becomes available only after successful generation with its revision metadata, while expiry removes no canonical statement data."
+          ],
+          "ui_handoff": [
+            "Provide authorized file-class/size/type constraints, upload intent/progress/completion digest, scanning, available, quarantine, failed upload, expired and missing-integrity states.",
+            "Separate Uploaded and Processing from Ready to use; explain a mandatory evidence blocker without a bypass, preserve draft data during scan/storage outage and allow optional-proof continuation only when the source workflow allows it.",
+            "Evidence previews and downloads use current permissioned application endpoints; do not expose raw storage keys, public buckets or reusable long-lived signed URLs.",
+            "Bind approval previews to the immutable file version/digest and show later attachments as new evidence history; exports identify the source statement revision and their own availability/expiry."
+          ],
+          "boundary": "This is the full reusable Files/evidence service, distinct from E4's column-value PII vault. It introduces no public upload/read surface or interactive hard-delete action for financial evidence. E1 branding stays interface-only until this service is ready; E5 supplies running scan/outbox/cleanup transport before runtime file availability and operational completion can be claimed."
+        }
+      ]
+    },
+    {
+      "id": "E3",
+      "title": "Exact Money, immutable float ledger and financial safety primitives",
+      "objective": "Implement the sole financial writer, reservations, reversals, obligation evaluation, cap arithmetic and 2.1 writer-admission contract before any payment workflow can spend float.",
+      "dependencies": [
+        "E2"
+      ],
+      "sources": [
+        "backend/04",
+        "backend/11",
+        "database/01",
+        "database/02",
+        "database/03",
+        "domains/05",
+        "domains/06",
+        "domains/24",
+        "domains/26",
+        "domains/30",
+        "domains/31",
+        "qa/05",
+        "qa/06"
+      ],
+      "risks": [
+        "Using ledger balance as spendable float, binary floating arithmetic or stale cache values can overcommit an account.",
+        "A timeout can leave provider execution unknown; no later flow may equate transport failure with business failure.",
+        "An event-only risk freeze would leave a period where new obligations can be created; the account/agent restriction must commit atomically.",
+        "Timestamp cutoffs, per-statement timeouts and elapsed G cannot prove statement completeness.",
+        "Advanced transfer and debt workflows require later hierarchy, Files and policies; implementing primitives must not expose their entry points early."
+      ],
+      "gates": [
+        "One Money value object and one FloatLedger append API own arithmetic and posting; exact replay and non-negative balance/AVAILABLE properties pass on PostgreSQL.",
+        "Financial closures are DB-only, acquire tenant admission then canonical gates/rows, and sample admitted event time after serialization.",
+        "Every delivered staff primitive has permanent reference/payload binding; HTTP exposure additionally waits for E5 Kind-1 idempotency integration.",
+        "PendingReversal creation/freeze and credit-first full-or-stop recovery are atomic; explicit release is never automatic.",
+        "Limits tests cover resolution, per-key bases, historical day windows and serialized boundaries without Redis authority.",
+        "Transfer/debt primitives and tolerant schema are ready for later E8/E13 orchestration; default policies/features remain non-executing."
+      ],
+      "substages": [
+        {
+          "id": "E3.01",
+          "title": "Implement Money, Rate, Percent and wire exactness",
+          "summary": "Make currency-scale exact arithmetic the only representation accepted by financial modules, APIs and adapter contracts.",
+          "dependencies": [
+            "E2"
+          ],
+          "sources": [
+            "backend/11",
+            "database/02",
+            "api/01",
+            "implementation/03",
+            "qa/02",
+            "qa/05"
+          ],
+          "deliverables": [
+            "Immutable Money, Rate, Percent and currency-catalog interfaces.",
+            "Exact-scale input/output validation and safe minor-unit conversion.",
+            "HALF_UP and deterministic largest-remainder allocation implementation.",
+            "Money lint and property-test corpus covering scale, precision and currency mismatch."
+          ],
+          "steps": [
+            "Use decimal strings/integer minor units and bcmath or an approved exact library; isolate all bc operations in the Money implementation.",
+            "Normalize internal Money values but require the exact enabled currency scale on wire input.",
+            "Implement same-currency addition/subtraction/comparison and one final HALF_UP rounding after sufficient intermediate precision.",
+            "Implement Percent at four decimals and Rate at up to six decimals without storing them in money columns.",
+            "Enforce V1 ETB-only enablement and refuse a currency whose minor units exceed any financial column scale.",
+            "Publish typed serialization and forbid PHP/JavaScript floats in every financial arithmetic path."
+          ],
+          "tests": [
+            "Addition/subtraction remain exact and associative across randomized valid amounts.",
+            "HALF_UP handles .005/.015 and negative-half boundaries once at final rounding.",
+            "Largest-remainder allocation is deterministic and its parts sum exactly to the input.",
+            "ETB '1500.00' is accepted while JSON number 1500 and wire '1500.0' are rejected.",
+            "Cross-currency arithmetic fails as a programming error; a three-decimal currency cannot be enabled before schema widening.",
+            "Unauthorized bc calls or float Money signatures fail static lint."
+          ],
+          "ui_handoff": [
+            "Provide exact decimal-string/currency schemas and formatting-only helpers for UI briefs.",
+            "Displayed localized money must never be parsed back or used to calculate spendable balances."
+          ],
+          "boundary": "This is arithmetic infrastructure, not FX, automatic commission calculation or a settlement engine."
+        },
+        {
+          "id": "E3.02",
+          "title": "Create append-only ledger, account, obligation and reference schema",
+          "summary": "Land the financial storage constraints and required reference foundations in migration-safe order before posting code.",
+          "dependencies": [
+            "E3.01"
+          ],
+          "sources": [
+            "database/02",
+            "database/03",
+            "database/06",
+            "database/11",
+            "domains/05",
+            "domains/06",
+            "domains/31"
+          ],
+          "deliverables": [
+            "Float-account, ledger, exposure, hold, PendingReversal and external-reference migrations.",
+            "The canonical twelve-entry-type CHECK catalog with sign, finality and transfer-link constraints.",
+            "Runtime grants and immutability triggers for ledger, audit, snapshots and state events.",
+            "Constraint mapping and minimal non-routable identity/source-reference fixtures for primitive integration tests."
+          ],
+          "steps": [
+            "Create required agent identity and reference-table foundations in FK-safe order without implementing E4 lifecycle/hierarchy orchestration.",
+            "Add composite tenant FKs, account/sequence uniqueness, balance non-negativity and entry-type sign checks.",
+            "Enforce finality uniqueness, staff operation_reference uniqueness, reversal-of integrity and one obligation per original.",
+            "Create exposure/hold lifecycle constraints and permanent external-reference registry with scoped normalization policy metadata.",
+            "Add transfer/debt tolerant fields and deferred cyclic FKs only after both target tables exist; keep any writer requiring unfinished constraints disabled.",
+            "Revoke runtime update/delete on immutable records and prove the thin trigger backstop also rejects privileged accidental mutation."
+          ],
+          "tests": [
+            "A cross-tenant account/ledger/source link fails at the database layer.",
+            "A duplicate account sequence, finality effect or staff operation reference cannot commit.",
+            "Every entry-type/wrong-sign combination is rejected.",
+            "A CONVERTED hold without its unique ledger link fails.",
+            "Runtime UPDATE/DELETE on ledger history fails and a direct trigger test preserves append-only behavior.",
+            "A transfer leg without a matching POSTED pair cannot commit once the deferred pair constraints are installed."
+          ],
+          "ui_handoff": [
+            "Publish the four balance concepts, immutable ledger row schema and typed entry/status vocabulary.",
+            "Unknown future entries must render as read-only history; no generic edit/delete action exists."
+          ],
+          "boundary": "Foundational identity rows are test/non-routable infrastructure, not completed Agents onboarding. Payment/provider workflows and their finality constraints are enabled only when their owners land."
+        },
+        {
+          "id": "E3.03",
+          "title": "Implement tenant writer admission and ordered financial transaction wrapper",
+          "summary": "Apply the 2.1 admission/drain protocol to all financial/report-affecting writes and make canonical lock order mechanically testable.",
+          "dependencies": [
+            "E3.02"
+          ],
+          "sources": [
+            "backend/04",
+            "database/01",
+            "database/02",
+            "domains/20",
+            "infrastructure/12",
+            "qa/06"
+          ],
+          "deliverables": [
+            "Shared tenant report-admission advisory gate and registered operation-lock keys.",
+            "Financial transaction wrapper enforcing gate/row order and bounded connection settings.",
+            "Admitted event-time helper using greatest(clock_timestamp(), checkpoint.safe_through).",
+            "Writer inventory and full-scope capture integration contract for E14/E16."
+          ],
+          "steps": [
+            "Derive the admission key only from TenantContext and acquire it before operation advisory gates and resource locks.",
+            "Identify all transaction rows and all account IDs before locking; order transaction rows and accounts ascending, then lifecycle and subordinate rows.",
+            "Sample one admitted event time after relevant locks and reuse it for ledger/finality/obligation/report events; preserve provider occurrence time separately.",
+            "Wrap retryable pure-DB closures so every retry reacquires admission/locks, rechecks guards and samples fresh time.",
+            "Configure and verify lock/statement/idle bounds without treating them as total-transaction or completeness proof.",
+            "Register migration, import, admin, provider-finality, recovery, transfer and obligation writers; provide correction-request hooks for canonical-field changes and refuse unregistered publication coverage."
+          ],
+          "tests": [
+            "A multi-statement writer older than G still prevents an exclusive closer from falsely declaring completeness.",
+            "A waiting writer crossing midnight receives its after-lock admitted time rather than transaction-start now().",
+            "Retry after lock timeout reacquires the gate and uses fresh guards/time.",
+            "Two-account callers cannot acquire their second account after obligation or ledger writes.",
+            "A writer concurrent with exclusive capture is either drained before capture or admitted after its safe_through floor.",
+            "A post-terminal canonical-field update records a correction request even when finalized_at does not change."
+          ],
+          "ui_handoff": [
+            "Provide busy/retryable and CLOSING/refused-completeness error semantics to later statement UI work.",
+            "No end-user control can bypass writer admission or manually mark a report FINAL."
+          ],
+          "boundary": "E3 implements writer participation. E14 owns complete bounded-scope capture/artifacts; E16 proves R54–R58/watchdog behavior. Timestamp-only deltas and outside-gate backfills are prohibited."
+        },
+        {
+          "id": "E3.04",
+          "title": "Implement account serialization, AVAILABLE and reservation primitives",
+          "summary": "Centralize the four balance projections and reservation transitions so all future debit-direction decisions are serialized against PostgreSQL.",
+          "dependencies": [
+            "E3.03"
+          ],
+          "sources": [
+            "backend/04",
+            "database/03",
+            "domains/05",
+            "qa/05",
+            "qa/06"
+          ],
+          "deliverables": [
+            "Account-lock and balance projection service returning ledger/exposure/hold/available values.",
+            "Exposure and hard-hold creation/swap/release/convert primitives.",
+            "Closed AVAILABLE-check catalog mapped to all debit-direction flow families.",
+            "Readback/drill-down contracts and reservation hygiene detector queries."
+          ],
+          "steps": [
+            "Compute AVAILABLE as ledger balance minus active exposure minus active holds under the account lock.",
+            "Expose one guard for every operation on backend/04's closed list, including future transfer/correction debit.",
+            "Implement exposure-to-hold swaps and downward partial-conversion accounting in one transaction.",
+            "Require account locking for releases combined with debit; use conservative lock-free releases only with a documented owner proof.",
+            "Keep withdrawal provider holds distinct from agent float hard holds; pending withdrawals never increase AVAILABLE.",
+            "Add terminal-parent/active-reservation and converted-link consistency detectors with alert metadata."
+          ],
+          "tests": [
+            "With balance 100, exposure 30 and hold 20, spendable availability is exactly 50.",
+            "Two parallel 40-unit debits against 50 AVAILABLE permit at most one.",
+            "Exposure 100 converted to hold 100 leaves AVAILABLE unchanged.",
+            "A downward exposure split preserves exposure amount = hold amount + released amount.",
+            "Releasing a reservation while another guarded debit runs never creates negative availability.",
+            "A withdrawal's pending provider hold does not add agent float or create an agent deposit hold."
+          ],
+          "ui_handoff": [
+            "Return server-computed Balance, Reserved for assigned deposits, Locked pending confirmation and Available now.",
+            "Provide per-component source drill-down; a one-number widget must use Available now."
+          ],
+          "boundary": "This stage supplies account/reservation primitives; E6–E8 own transaction state transitions and must extend tests at each actual call site."
+        },
+        {
+          "id": "E3.05",
+          "title": "Implement staff funding, adjustments and manual commission posting",
+          "summary": "Deliver Flows 17–20 as exact audited primitives with permanent intent identity, explicit directions and manual commission evidence.",
+          "dependencies": [
+            "E3.04"
+          ],
+          "sources": [
+            "backend/04",
+            "domains/05",
+            "security/03",
+            "security/13",
+            "api/08",
+            "database/03",
+            "98"
+          ],
+          "deliverables": [
+            "ADMIN_TOPUP, ADMIN_DEDUCTION, ADJUSTMENT_CREDIT/DEBIT and COMMISSION_CREDIT command services.",
+            "Immutable permanent-operation receipt/payload binding and replay behavior.",
+            "Reason/evidence/calculation-period requirements and optional-dual threshold adapter.",
+            "Read/history/report classification contracts including manual externally calculated commission."
+          ],
+          "steps": [
+            "Authorize canonical agents.topup_balance, agents.deduct_balance, ledger.adjust and commission.post permissions with fresh MFA.",
+            "Require amount/currency/direction, stable operation_reference and exact payload binding; reserve agent/period batch identity for commission.",
+            "Require the documented reason/evidence fields and commission calculation-period reference; record off-platform funding reference hygiene.",
+            "Apply optional dual approval only when the configured threshold/policy requires it, consuming approval in the executing transaction.",
+            "Acquire admission and canonical account locks, guard debit AVAILABLE, append once and update projection/audit/outbox together.",
+            "Expose through ratified API contracts after E5 response-idempotency middleware is integrated; flag any commission route omitted by compact API catalogs for owner contract completion."
+          ],
+          "tests": [
+            "Replaying a top-up after cache expiry with the same permanent reference appends nothing.",
+            "Reusing a staff reference with a changed direction or amount fails payload binding.",
+            "A deduction exceeding AVAILABLE is rejected rather than queued or converted to negative balance.",
+            "Duplicate commission batch/agent-period execution creates one credit only.",
+            "A debit adjustment records mandatory evidence and leaves no partial audit/ledger state on rollback.",
+            "Funding, commission and correction types remain separately classified and excluded from performance metrics as specified."
+          ],
+          "ui_handoff": [
+            "Supply explicit credit/debit confirmation content, exact amount, reason/evidence fields, current four balances and immutable receipt.",
+            "Commission UI accepts an externally calculated amount/period and history; no automatic formula or engine is implied."
+          ],
+          "boundary": "No platform cash custody, physical-liquidity tracking, settlement engine or automatic commission engine is introduced. HTTP mutations remain closed until both idempotency kinds are integrated."
+        },
+        {
+          "id": "E3.06",
+          "title": "Implement direct reversal and atomic PendingReversal creation",
+          "summary": "Deliver Flows 21–22 with full-amount eligibility, exclusive reversal paths and a committed risk restriction when immediate recovery cannot fit.",
+          "dependencies": [
+            "E3.05"
+          ],
+          "sources": [
+            "backend/04",
+            "domains/06",
+            "domains/02",
+            "database/03",
+            "security/05",
+            "qa/05",
+            "qa/06"
+          ],
+          "deliverables": [
+            "Full direct-reversal command and original-entry eligibility validator.",
+            "PendingReversal creation primitive with immutable original/reason/evidence.",
+            "Minimal lower-layer agent risk-state contract needed for atomic freeze persistence.",
+            "P1 creation event, audit/outbox payload and later E4 disposition integration contract."
+          ],
+          "steps": [
+            "Validate risk permission, MFA, original ownership and absence of any existing reversal or obligation path.",
+            "Exclude REVERSAL originals and either TRANSFER leg from generic reversal eligibility.",
+            "For debit reversal, compare the full original amount against AVAILABLE under account serialization.",
+            "If insufficient, create one OUTSTANDING obligation and persist RISK_FROZEN through the same-transaction lower-layer agent contract, with audit and P1 outbox.",
+            "Keep original ledger entries immutable and retain all started provider operation completion rights.",
+            "Record the account/lifecycle dependency as a minimal substrate contract; E4 later provides full lifecycle API and fan-out without making E3 depend on its hierarchy."
+          ],
+          "tests": [
+            "Two simultaneous reversal/obligation attempts against one original produce exactly one valid path.",
+            "Book balance sufficient but AVAILABLE insufficient creates an obligation rather than an unsafe debit.",
+            "An obligation creation rollback also rolls back risk-state persistence and its events.",
+            "A reversal or transfer leg cannot be reversed through the generic command.",
+            "OUTSTANDING or WRITTEN_OFF history prevents a later direct reversal of the same original.",
+            "A committed risk freeze prevents new reservation creation through the primitive guard."
+          ],
+          "ui_handoff": [
+            "Provide original-entry picker eligibility, fixed full amount, evidence requirements and freeze-consequence preview.",
+            "Outstanding obligations appear separately from spendable balance, with no edit/delete/partial-post action."
+          ],
+          "boundary": "An event alone is not the atomic risk freeze. E4 owns session/disposition fan-out; E13 owns approved debt case orchestration, and no loss policy is inferred here."
+        },
+        {
+          "id": "E3.07",
+          "title": "Implement credit-first obligation recovery and explicit evaluation receipts",
+          "summary": "Deliver Flow 23 for every credit family and the authorized no-fabricated-credit evaluation trigger, without automatic unfreezing.",
+          "dependencies": [
+            "E3.06"
+          ],
+          "sources": [
+            "domains/06",
+            "backend/04",
+            "database/02",
+            "database/03",
+            "domains/30",
+            "operations/10",
+            "qa/05"
+          ],
+          "deliverables": [
+            "Shared credit-posting hook and oldest-first full-or-stop evaluator.",
+            "Permanent obligation_evaluation_runs receipt service for explicit staff evaluation.",
+            "Recovery/readback events distinguishing POSTED, OUTSTANDING and WRITTEN_OFF.",
+            "Aging-only sweep contract and zero-outstanding release-precondition query."
+          ],
+          "steps": [
+            "Post the independently due credit first in the same account-locked transaction.",
+            "Lock OUTSTANDING obligations in created_at/id order and recover only a full prefix fitting AVAILABLE.",
+            "Stop at the first unfit obligation; never skip to a smaller newer item or partially collect.",
+            "Invoke the hook for withdrawal, top-up, commission, adjustment, credit reversal, exception and future transfer/correction credits.",
+            "Implement ledger.reverse/MFA staff evaluation with a permanent operation_reference and immutable no-op or posted-entry receipt; replay returns that receipt without rescan.",
+            "Exclude WRITTEN_OFF rows, keep risk lifecycle unchanged and let aging workers alert only."
+          ],
+          "tests": [
+            "With obligations 4000 then 1500 and available 3500, nothing posts even though the second would fit.",
+            "A subsequent credit yielding 5500 posts 4000 then 1500 atomically and leaves zero.",
+            "Two credits racing one obligation recover it once while retaining both legitimately due credits.",
+            "A crashed credit/evaluation transaction commits neither half of the operation.",
+            "Replaying an earlier no-op evaluation receipt after a new obligation exists does not evaluate that new obligation.",
+            "Zero outstanding debt does not automatically unblock or remove an unrelated restriction."
+          ],
+          "ui_handoff": [
+            "Expose separate recovery and write-off status labels, linked reversal receipts and an explicit evaluate-existing-availability action.",
+            "Release UI displays a freshly checked zero-outstanding result and still requires the separate agents.release_risk_freeze permission."
+          ],
+          "boundary": "No background poster, synthetic top-up, selective obligation collection or automatic lifecycle release is permitted."
+        },
+        {
+          "id": "E3.08",
+          "title": "Implement Limits resolution, consumption windows and serialization",
+          "summary": "Provide the canonical per-key cap engine before deposit, withdrawal, manual, on-behalf and transfer orchestration calls it.",
+          "dependencies": [
+            "E3.07"
+          ],
+          "sources": [
+            "domains/24",
+            "database/02",
+            "database/06",
+            "database/10",
+            "backend/04",
+            "backend/11",
+            "qa/06"
+          ],
+          "deliverables": [
+            "Closed limit-key catalog and agent→tenant→SaaS resolver with method specificity.",
+            "Historical window resolver and source-specific cap-consumption contracts.",
+            "Agent/player/staff serialization helpers using the registered gate order.",
+            "Per-key boundary/release/race matrix and safe LIMIT_EXCEEDED/CAP_EXCEEDED result schema."
+          ],
+          "steps": [
+            "Resolve the first present level and method specificity under deciding locks, recording value and provenance.",
+            "Use account locks for agent caps and registered player/tenant-staff advisory gates before rows; never use Redis counters as authority.",
+            "Sample event_at after admission/locks and preserve cap_day, history version and UTC bounds on the consumption source.",
+            "Keep assignment/manual/customization rows as agent sources and cap_consumptions as player/staff sources without double counting.",
+            "Implement the owner consumption/release table, including never-released assignment counts and confirmation-day positive customized deltas.",
+            "Provide a separate transfer-policy min/max/daily amount/count contract, with correction neither consuming again nor refunding allowance."
+          ],
+          "tests": [
+            "Agent method-specific override beats the correct tenant/SaaS fallback and records its source.",
+            "A 2000 Monday assignment increased to 2500 Tuesday consumes only 500 Tuesday.",
+            "With Tuesday headroom 400, that increase rejects before hold/provider intent and retains the original 2000 exposure.",
+            "A decrease to 1500 releases 500 on the original assignment day and creates no new-day allowance.",
+            "Two staff users racing tenant on-behalf headroom cannot both consume its final unit.",
+            "Timezone transition, DST and midnight wait tests preserve the stored windows and never reset headroom merely on edit."
+          ],
+          "ui_handoff": [
+            "Return limit key, safe bound, window kind/end and timezone/version for reset messaging.",
+            "UI explains cap rejection while preserving original submitted amount/state; it must not suggest understating real received money to pass a cap."
+          ],
+          "boundary": "Each later transaction stage must connect actual source rows and prove every key's consumption/release/race scenario; this primitive stage is not full payment-cap acceptance."
+        },
+        {
+          "id": "E3.09",
+          "title": "Prepare two-account transfers, debt resolution and control-total contracts",
+          "summary": "Extend the financial core for 2.0/2.1 consumers while keeping advanced orchestration gated on its later owners and policies.",
+          "dependencies": [
+            "E3.08"
+          ],
+          "sources": [
+            "domains/31",
+            "domains/30",
+            "domains/26",
+            "domains/20",
+            "backend/04",
+            "database/02",
+            "database/03",
+            "implementation/02"
+          ],
+          "deliverables": [
+            "FloatLedger two-account posting/correction contract and deferred pair-integrity checks.",
+            "Full obligation-resolution/no-ledger primitive and exclusive recovery lock contract.",
+            "Twelve-entry control-total/read-model projection specification and writer source-version hooks.",
+            "Explicit later-package handoff for E8 transfer/funding and E13 debt/risk orchestration with disabled entry defaults."
+          ],
+          "steps": [
+            "Identify both accounts before locking and require ascending account order independent of transfer direction.",
+            "Define one atomic equal/opposite TRANSFER_OUT/IN posting with permanent FT intent/leg references, recipient Flow23 and bidirectional pair constraints.",
+            "Exclude generic single-leg reversal and partial correction; the later correction owner invokes one full linked countertransfer.",
+            "Implement the account→obligation→case→approval resolution boundary with full-amount exclusivity, no ledger/float effect and no lifecycle release.",
+            "Publish a rebuildable owned control projection over all twelve ledger types, keeping gross transfers visible and tenant transfer net zero.",
+            "Preserve historical admitted-time/source-version inputs for E14 and document that complete bounded capture, policy approval, hierarchy eligibility, Files evidence and normal UI execution land later."
+          ],
+          "tests": [
+            "Opposite-direction two-account primitive calls serialize without lock inversion or created tenant value.",
+            "A POSTED transfer with one leg, wrong account/currency, mismatched reference or orphan leg fails deferred integrity.",
+            "Recipient obligation recovery shares the same commit as both transfer legs.",
+            "A write-off primitive racing Flow23 has one resolution winner and creates no compensating ledger row.",
+            "Transfer types are excluded from provider-wallet finality totals while remaining visible in transfer/control classifications.",
+            "Read-side projection credentials cannot mutate ledger, obligation or transaction source tables."
+          ],
+          "ui_handoff": [
+            "Provide draft transfer preview fields, changed-consequence reconfirmation and full-correction receipt schemas to later UI work.",
+            "Debt UI distinguishes obligation resolution, ledger recovery and separately recorded external receipts; policy-unavailable state remains non-executing."
+          ],
+          "boundary": "E3 has no dependency on E4 hierarchy or later Files/orchestration. Production parent transfers, debt execution, correction, commercial policy and FINAL statement publication remain disabled until the named later packages pass their own gates."
+        }
+      ]
+    },
+    {
+      "id": "E4",
+      "title": "Agents, hierarchy and versioned payment accounts",
+      "objective": "Implement agent lifecycle and per-action capability rules, independent agent accounts, historical hierarchy and secure approved payment-account versions.",
+      "dependencies": [
+        "E3"
+      ],
+      "sources": [
+        "domains/02",
+        "domains/03",
+        "domains/04",
+        "database/06",
+        "backend/04",
+        "backend/08",
+        "security/13",
+        "frontend/02",
+        "frontend/03"
+      ],
+      "risks": [
+        "Activation can be incorrectly coupled to deposit routability or physical cash assumptions.",
+        "Lifecycle/event delays can permit stale actor actions unless every command rechecks current guards.",
+        "Reparenting can rewrite historical attribution or create transfer eligibility through a stale preview.",
+        "Payment-account version or approval races can expose unapproved destination details to a player."
+      ],
+      "gates": [
+        "Every capability×status cell is represented in one AgentCapabilityGate with tests; later payment stages add actual state-machine integrations.",
+        "Activation and deposit-routing eligibility remain distinct, and pre-funding PENDING agents is allowed only through staff-ledger rules.",
+        "Hierarchy changes serialize with the canonical hierarchy gate, reject cycles and preserve immutable assignment/transfer lineage snapshots.",
+        "Payment accounts are vaulted, versioned, approved by a distinct eligible checker and ceiling-checked under a per-agent serialization lock.",
+        "Blocking/freezing revokes actor access and emits required dispositions while already-started provider finality remains completable.",
+        "Normal parent transfers remain default OFF until the later transfer package and approved policy are ready."
+      ],
+      "substages": [
+        {
+          "id": "E4.01",
+          "title": "Implement agent identity, onboarding and float-account provisioning",
+          "summary": "Expand E3's minimal identity foundation into usable agent management without confusing activation, funding and routing eligibility.",
+          "dependencies": [
+            "E3"
+          ],
+          "sources": [
+            "domains/02",
+            "database/06",
+            "database/02",
+            "domains/05",
+            "backend/08",
+            "api/05"
+          ],
+          "deliverables": [
+            "Agent profile/create/edit contracts and PENDING onboarding workflow.",
+            "Idempotent exactly-one float-account provisioning linked to the E3 core.",
+            "Activation checklist with distinct routability-readiness projection.",
+            "Agent detail read model with profile, lifecycle, balances and onboarding prerequisites."
+          ],
+          "steps": [
+            "Create agents as PENDING under agents.create with allowed profile fields and tenant-consistent identity.",
+            "Provision the one V1 operating-currency float account once; reuse existing E3 account foundations safely.",
+            "Issue credentials through Identity and retain optional Telegram linkage as a later integration requirement.",
+            "Support staff pre-funding via E3 Flow17 while rejecting PENDING agent financial self-service.",
+            "Implement activation under agents.activate with owner-defined identity/onboarding checks.",
+            "Report lack of an ACTIVE approved method account as deposit-unroutability, not an invented blanket activation ban."
+          ],
+          "tests": [
+            "Repeated provisioning creates one float account for the agent.",
+            "Agent and account currency/tenant mismatch fails before activation.",
+            "A PENDING agent can receive an authorized staff top-up but cannot create a manual deposit or route a payment.",
+            "An otherwise eligible activation is not falsely blocked merely because deposit routability is absent.",
+            "Agent creation/edit cannot mass-assign staff permissions, balance or lifecycle fields."
+          ],
+          "ui_handoff": [
+            "Provide onboarding progress, profile, credentials setup and separate Activated/Ready for deposit routing indicators.",
+            "Balance widgets use E3's four server-provided amounts; pre-funding is a staff action."
+          ],
+          "boundary": "Do not infer physical cash or introduce shared parent float. Actual payment routing remains in E10."
+        },
+        {
+          "id": "E4.02",
+          "title": "Implement lifecycle transitions and the single capability matrix",
+          "summary": "Centralize all status-dependent actions with CAS, current-state guards and explicit system-completion overrides.",
+          "dependencies": [
+            "E4.01"
+          ],
+          "sources": [
+            "domains/02",
+            "domains/06",
+            "backend/04",
+            "backend/08",
+            "security/13",
+            "qa/04",
+            "qa/06"
+          ],
+          "deliverables": [
+            "AgentCapabilityGate generated from the canonical five-status disposition matrix.",
+            "Permissioned activation/suspension/block/risk-freeze/release command handlers.",
+            "Atomic E3 risk-state contract integration and status-change audit/outbox.",
+            "Lifecycle transition/version errors and action-availability projection."
+          ],
+          "steps": [
+            "Implement PENDING, ACTIVE, SUSPENDED, BLOCKED and RISK_FROZEN capabilities without inline status checks elsewhere.",
+            "Validate each transition's canonical permission, required reason/evidence and current-status CAS.",
+            "Acquire account(s) before agent rows whenever both are needed; never invert the financial lock order.",
+            "Check zero OUTSTANDING obligations in the release transaction and preserve unrelated restrictions.",
+            "Allow SUSPENDED documented in-flight completions while preventing new bindings; refuse BLOCKED/RISK_FROZEN actor rights.",
+            "Restrict fraud automation structurally to BLOCKED/RISK_FROZEN and let already-started provider operations complete through system finality."
+          ],
+          "tests": [
+            "Every matrix cell has an allow/deny or explicit system-disposition assertion.",
+            "Two simultaneous staff transitions yield one success and one INVALID_STATE_TRANSITION.",
+            "Risk release fails with one OUTSTANDING obligation and is not triggered by write-off/recovery alone.",
+            "Fraud-facing mutation cannot activate or unsuspend an agent.",
+            "A started provider-finality fixture remains completable after block/freeze.",
+            "No action creates a new hold/exposure or PAYOUT_CLAIMED transition while outstanding-obligation restrictions apply."
+          ],
+          "ui_handoff": [
+            "Supply server-calculated action availability, precise status banners and transition reason/evidence forms.",
+            "Distinguish already-started system completion from forbidden agent actions; do not offer a generic unblock shortcut."
+          ],
+          "boundary": "Matrix unit/contract coverage is not proof of E6/E7 transaction integration; real workflow race evidence lands with those stages."
+        },
+        {
+          "id": "E4.03",
+          "title": "Implement hierarchy, reparenting and immutable lineage",
+          "summary": "Model organizational relationships with cycle/depth protection while retaining independent permissions, balances and historical attribution.",
+          "dependencies": [
+            "E4.02"
+          ],
+          "sources": [
+            "domains/03",
+            "domains/31",
+            "database/02",
+            "backend/04",
+            "database/01",
+            "qa/06"
+          ],
+          "deliverables": [
+            "Hierarchy current/history tables and single HierarchyService writer.",
+            "Cycle, depth, same-tenant and permitted-parent validators.",
+            "EffectiveParentAt/subtree read contracts and assignment snapshot integration.",
+            "Reparent/transfer shared-gate concurrency fixtures and cycle detector."
+          ],
+          "steps": [
+            "Represent one nullable parent per agent and enforce the configured multi-level/depth policy.",
+            "Require agents.reparent, reason and audit for relationship changes.",
+            "Acquire tenant report admission then the registered hierarchy advisory gate before agent/account/resource rows.",
+            "Validate the full ancestor chain under the gate and close/open history ranges atomically.",
+            "Provide immutable effective-parent snapshots at transaction/transfer binding moments rather than joining current hierarchy later.",
+            "Expose direct-child eligibility data for the later transfer package without granting money movement, on-behalf authority or sensitive visibility."
+          ],
+          "tests": [
+            "Self-parent, direct cycle and deep-cycle attempts fail.",
+            "Cross-tenant parent and disallowed sub-agent-as-parent relationships fail.",
+            "Concurrent reparents cannot both create a cycle.",
+            "Reparenting leaves a prior assignment snapshot and report attribution unchanged.",
+            "Historical ranges have no overlap or unexplained gap for a relationship.",
+            "A reparent racing future transfer confirmation yields a stable relationship snapshot or stale-preview rejection."
+          ],
+          "ui_handoff": [
+            "Provide tree, parent selector, history timeline and explicit reparent impact preview.",
+            "Parent dashboards receive only permitted aggregate scopes; no inherited role editor or act-as-child control is implied."
+          ],
+          "boundary": "Hierarchy alone never grants transfer permission, shares balances, establishes parent liability or changes routing weight."
+        },
+        {
+          "id": "E4.04",
+          "title": "Implement private payment-account vaulting and immutable versions",
+          "summary": "Store agent bank/mobile-money identifiers safely and make every identifier/holder change a new auditable version.",
+          "dependencies": [
+            "E4.03"
+          ],
+          "sources": [
+            "domains/04",
+            "database/02",
+            "security/08",
+            "security/09",
+            "backend/09",
+            "api/04",
+            "api/05"
+          ],
+          "deliverables": [
+            "Account entity/version migrations and atomic current-version pointer update.",
+            "Encrypted identifier storage, keyed-HMAC search token and masked display.",
+            "Account create/edit/remove APIs with ownership/permission enforcement.",
+            "Immutable routing snapshot DTO and sensitive-view audit integration."
+          ],
+          "steps": [
+            "Accept only tenant-enabled payment methods and explicit holder/identifier fields.",
+            "Encrypt full identifiers in the PII vault and generate masked displays plus versioned normalization/HMAC tokens.",
+            "Create PENDING_APPROVAL accounts and new immutable versions for holder/identifier edits.",
+            "Swap current version atomically without altering old snapshots or approval evidence.",
+            "Enforce agent self-ownership/staff permissions and audit every authorized unmasked view.",
+            "Soft-remove accounts from future routing while preserving account/version history and published transaction snapshots."
+          ],
+          "tests": [
+            "Changing an identifier creates a new version and cannot UPDATE the previous version.",
+            "A masked API response contains no full account identifier or reversible raw secret.",
+            "Unauthorized unmasking is denied while authorized access creates an audit event.",
+            "Removing/editing an account leaves an already-bound deposit snapshot unchanged.",
+            "Duplicate normalized tokens across agents can produce a fraud signal without raw-value comparison.",
+            "Tenant-A users cannot discover or reveal tenant-B identifiers."
+          ],
+          "ui_handoff": [
+            "Provide masked account list, version history, new-version editing and limited reveal controls.",
+            "Show that changes apply to future assignments and present approval status distinctly from active selection."
+          ],
+          "boundary": "The account is a real-world payment destination record, not an in-platform wallet or cash balance; no public storage exposure is allowed."
+        },
+        {
+          "id": "E4.05",
+          "title": "Implement independent approval, ceilings and active-account selection",
+          "summary": "Make account approval and activation race-safe, with baseline ceilings and a safe schema path for any configured cardinality change.",
+          "dependencies": [
+            "E4.04"
+          ],
+          "sources": [
+            "domains/04",
+            "database/02",
+            "security/13",
+            "qa/06",
+            "frontend/02",
+            "frontend/03"
+          ],
+          "deliverables": [
+            "Approval/decline decision records tied to the exact account version.",
+            "AccountCeilingGuard and active/inactive selection handlers.",
+            "Default one-active-per-method partial unique constraint and controlled configuration migration plan.",
+            "Pending-approval age/coverage/churn metrics and account drift detector."
+          ],
+          "steps": [
+            "Require agent_payment_accounts.approve, current dangerous-action MFA and a checker distinct from the exact version creator.",
+            "Keep trusted-agent auto-approval default OFF and apply it only under documented tenant configuration.",
+            "Serialize account count and active selection under the per-agent lock consistent with account-before-agent ordering when both are needed.",
+            "Enforce baseline maximum six stored per method, three ACTIVE total and one ACTIVE per method.",
+            "Handle activate/deactivate/remove/approve races with current status/version checks and the DB uniqueness backstop.",
+            "Treat any policy allowing multiple active accounts per method as reviewed EXPAND/TOLERATE configuration work, never a runtime hot-drop of the default index."
+          ],
+          "tests": [
+            "The creator of a version cannot approve it even with both role grants.",
+            "Two simultaneous activations for one method cannot violate the unique constraint.",
+            "The seventh stored account or fourth active account fails the applicable baseline ceiling.",
+            "An approval racing removal cannot resurrect a removed account.",
+            "Switching active account while an assignment snapshots it yields one stable approved version.",
+            "A config variant is not enabled while its database enforcement still contradicts the configured ceiling."
+          ],
+          "ui_handoff": [
+            "Provide account approval queue, version/evidence comparison, independent-checker feedback and ceiling-specific validation.",
+            "Agent selection controls show pending/inactive/active states and preserve a pending operation during stale-version refresh without blind resubmit."
+          ],
+          "boundary": "Account approval is separate from generic dual approval unless explicitly required by its owner; the distinct creator/checker rule always applies."
+        },
+        {
+          "id": "E4.06",
+          "title": "Integrate lifecycle fan-out, disposition detection and agent surface contracts",
+          "summary": "Connect lifecycle to sessions and future transaction consumers, and prove a missed event cannot silently leave unsafe work undispositioned.",
+          "dependencies": [
+            "E4.05"
+          ],
+          "sources": [
+            "domains/02",
+            "backend/05",
+            "backend/08",
+            "domains/10",
+            "domains/12",
+            "qa/06",
+            "operations/02"
+          ],
+          "deliverables": [
+            "Idempotent status-change consumers for session revocation and presence ineligibility.",
+            "Named freeze/redirect consumer contracts for E7 transactions and a disposition-completeness sweep specification.",
+            "Agent/backoffice bootstrap and detail contracts for lifecycle, hierarchy, accounts and balances.",
+            "E4 capability/PII/ceiling/hierarchy integration evidence matrix."
+          ],
+          "steps": [
+            "Consume agent.status_changed by event ID and revoke affected existing sessions safely on duplicate delivery.",
+            "Force non-ACTIVE agents ineligible for new routing while requiring presence re-establishment after reactivation.",
+            "Register per-withdrawal CAS consumers for AGENT_ASSIGNED redirect and PROCESSING freeze on BLOCKED/RISK_FROZEN.",
+            "Define the compensating disposition sweep so published-but-lost fan-out is detectable/repairable through owning E7 commands.",
+            "Propagate account coverage, approval age, status dwell and fan-out latency metrics to Health contracts.",
+            "Exercise portal/backoffice lifecycle/account views through real E2 permissions and document which future transaction cases remain pending."
+          ],
+          "tests": [
+            "Duplicate lifecycle events do not produce duplicate revocation, freeze or redirect effects.",
+            "A lost fan-out event is found by the disposition-completeness fixture.",
+            "A stale live session cannot execute a blocked action while waiting for asynchronous revocation.",
+            "Suspended users can reauthenticate only into the permitted read/completion posture.",
+            "Reactivation alone does not restore presence or receive new routing immediately.",
+            "The actual E6/E7 dispositions remain marked integration-pending until tested with their completed state machines."
+          ],
+          "ui_handoff": [
+            "Deliver lifecycle banners, read/completion mode, account readiness and stale-state refresh contracts.",
+            "Show specific system disposition progress to authorized staff without falsely claiming every transaction is already terminal."
+          ],
+          "boundary": "E5 supplies running outbox transport and E7/E10 supply real financial/presence consumers; their integration gates must close before production lifecycle fan-out is considered complete."
+        }
+      ]
+    },
+    {
+      "id": "E5",
+      "title": "Provider abstraction, FakeProvider, idempotency and durable messaging",
+      "objective": "Build provider-independent integration primitives with explicit capabilities, recoverable ambiguity and durable deduplication so payment workflows can be developed against a deterministic fake.",
+      "dependencies": [
+        "E1"
+      ],
+      "sources": [
+        "domains/19",
+        "api/07",
+        "api/08",
+        "database/08",
+        "backend/05",
+        "backend/06",
+        "qa/08",
+        "security/06",
+        "security/09"
+      ],
+      "risks": [
+        "A timeout, HTTP 2xx acknowledgement or NOT_FOUND result can be falsely treated as financial finality.",
+        "Cache expiry or credential rotation can expose a second execution if permanent intent guards are absent.",
+        "A provider request inside a retried database closure can execute twice.",
+        "Async callbacks and original responses can race; all outcomes must converge through one owned CAS finality path.",
+        "FakeProvider success is not real-provider sandbox certification, and Paydrom behavior cannot be invented."
+      ],
+      "gates": [
+        "Every capability is explicitly declared/versioned and missing or uncertified semantics disable the affected integration behavior.",
+        "ProviderOperation intent/key/payload is durable before Phase B, and ambiguous outcomes preserve recoverable journal state.",
+        "Kind-1 claims and Kind-2 permanent guards survive races, cache expiry, response loss and credential rotation.",
+        "Inbound transport validation, inbox dedup, content matching and acknowledgement semantics are proven independently.",
+        "Outbox and job consumers are at-least-once safe, tenant-scoped and isolated by the documented queues.",
+        "FakeProvider passes the full applicable contract battery; real adapters remain uncertified until E17 evidence.",
+        "Parallel E5 development uses safe contract fixtures; real protected financial endpoints additionally require E2 authorization and E3 writer-admission/Money integration before E6/E7 join."
+      ],
+      "substages": [
+        {
+          "id": "E5.01",
+          "title": "Implement integration configuration and explicit capability gates",
+          "summary": "Represent provider facts and environments without guessing missing behavior or treating tenant feature choices as capabilities.",
+          "dependencies": [
+            "E1"
+          ],
+          "sources": [
+            "domains/19",
+            "database/08",
+            "database/02",
+            "api/03",
+            "security/09",
+            "domains/28"
+          ],
+          "deliverables": [
+            "Provider definitions, adapter versions, integrations and capability migrations.",
+            "ProviderAdapter intent/result interfaces and one CapabilityGate resolver.",
+            "Sandbox/production credential-reference and timeout/rate configuration contracts.",
+            "Capability-impact and certification-status projection for administration/Health."
+          ],
+          "steps": [
+            "Define lookup, balance, credit, hold, confirm, release, refund and status contracts using exact serialized amount/currency fields.",
+            "Persist withdrawal_mode, lookup visibility, ack semantics, idempotency, refund safety, currency and numeric-representation facts.",
+            "Include hold lifetime/renewal, transaction-list and reversal/revocation event capabilities with versioned evidence.",
+            "Treat missing capabilities as unavailable and feed declared dependencies into E1 FeatureGate.",
+            "Store KMS references/credential metadata only, separate environments and make capability tightening effective immediately.",
+            "Provide an uncertified Paydrom stub that refuses financial operations until confirmed documentation supports an E17 adapter."
+          ],
+          "tests": [
+            "Missing withdrawal mode or unsupported tenant currency makes an integration unusable.",
+            "RECEIVED_ONLY without a finality mechanism disables PSP callback deposits.",
+            "DEBIT_AND_REFUND without both usable refund protection alternatives follows the documented disabled default.",
+            "Removing a capability makes dependent features effectively OFF without rewriting tenant settings.",
+            "Database/config/log dumps contain no plaintext signing or provider secret.",
+            "Paydrom stub refuses every financial adapter operation."
+          ],
+          "ui_handoff": [
+            "Provide integration capability matrix, environment label, credential metadata and certification status.",
+            "Show enabled-versus-effective feature impact and exact missing prerequisites; never provide fabricated connection settings."
+          ],
+          "boundary": "The adapter remains a pure client with no database access or state decisions; E17 alone certifies real-provider behavior."
+        },
+        {
+          "id": "E5.02",
+          "title": "Implement claim-first response idempotency and permanent intent identity",
+          "summary": "Separate expiring response convenience from permanent safety and make duplicate intent behavior deterministic on every required surface.",
+          "dependencies": [
+            "E5.01"
+          ],
+          "sources": [
+            "api/08",
+            "database/02",
+            "backend/03",
+            "backend/04",
+            "qa/06"
+          ],
+          "deliverables": [
+            "IdempotencyStore/middleware with claim-first unique arbitration.",
+            "Canonical request hash and stable scope mapping per endpoint family.",
+            "Permanent provider intent and domain-reference integration contracts.",
+            "In-flight-claim recovery, terminal replay and TTL purge mechanisms."
+          ],
+          "steps": [
+            "Scope mandatory opaque keys by authenticated credential/session/actor plus operation type according to api/08.",
+            "Claim the unique key row before executing a handler; return processing-in-progress with Retry-After for an active claim.",
+            "Hash canonical financial payload including amount, currency, references and versions while excluding volatile metadata.",
+            "Replay matching terminal results verbatim with Idempotent-Replay and reject same-key changed payload with 422.",
+            "Bind permanent provider/domain intent identities independently of expiring cache and credential version.",
+            "Recover a crash after handler commit but before response storage from committed state/receipt without executing its financial action again."
+          ],
+          "tests": [
+            "Same key/hash double-submit yields one handler effect and the recorded replay.",
+            "Same key with changed amount/version returns IDEMPOTENCY_PAYLOAD_MISMATCH and no second effect.",
+            "Concurrent first arrivals arbitrate one claim rather than check-then-act twice.",
+            "Cache expiry cannot create another provider intent or E3 staff ledger operation.",
+            "A rotated credential misses Kind-1 as designed but permanent intent binding still prevents a second effect.",
+            "Missing mandatory header returns the defined 400 validation response and never enters the handler."
+          ],
+          "ui_handoff": [
+            "Document one idempotency key per user intent retained across retry and MFA step-up.",
+            "Provide processing/Retry-After, exact replay and payload-mismatch handling; changed intent needs deliberate new submission."
+          ],
+          "boundary": "System worker safety remains CAS plus permanent uniqueness; a queue unique-job feature or cache TTL is never financial protection."
+        },
+        {
+          "id": "E5.03",
+          "title": "Implement durable ProviderOperation journal and separated execution phases",
+          "summary": "Persist every provider financial intent before transport and converge request, callback and recovery outcomes through a shared finality contract.",
+          "dependencies": [
+            "E5.02"
+          ],
+          "sources": [
+            "domains/19",
+            "backend/04",
+            "database/08",
+            "database/03",
+            "backend/05",
+            "qa/08"
+          ],
+          "deliverables": [
+            "ProviderOperation state/attempt/payload-reference schema and repository.",
+            "ProviderExecutor with PENDING/IN_FLIGHT/SUCCESS/FAILED/AMBIGUOUS normalization.",
+            "Separate Phase-A intent, Phase-B transport and Phase-C finality command boundaries.",
+            "Journal-to-owner finality contract with admission and source-version integration requirements."
+          ],
+          "steps": [
+            "Commit one PENDING operation with stable idempotency key, exact payload hash and our reference before any provider HTTP.",
+            "CAS the attempt to IN_FLIGHT with count/time while preserving the original persisted key.",
+            "Perform exactly one configured transport attempt outside every database transaction; adapters cannot retry business operations internally.",
+            "Normalize results to SUCCESS, DEFINITIVE_FAILURE or AMBIGUOUS; unclassifiable/transport/timeout results remain unknown.",
+            "Pass finality to the owning E6/E7 CAS command; a journal executor never writes ledger directly.",
+            "Ensure journal report-affecting finality/resource-version writes adopt E3 admission/time discipline before payment integration, retaining provider occurrence time as evidence."
+          ],
+          "tests": [
+            "A crash before intent commit sends no external request.",
+            "A provider spy sees no open DB transaction during Phase B.",
+            "Deadlock retry of Phase A/C does not send another provider request.",
+            "A lost successful response leaves AMBIGUOUS with its original durable key.",
+            "Original response and authenticated callback racing finality invoke one winning owned effect.",
+            "A rollback cannot leave SUCCESS recorded without the corresponding owned state/ledger effect once integrated."
+          ],
+          "ui_handoff": [
+            "Expose PENDING/IN_FLIGHT/AMBIGUOUS statuses with attempt metadata and safe support references.",
+            "Do not label unknown outcome as Failed or offer a fresh-payment retry that creates a new intent."
+          ],
+          "boundary": "E5 can exercise a synthetic finality owner independently; actual payment finality and ledger coupling are accepted only with E3/E6/E7 integrations."
+        },
+        {
+          "id": "E5.04",
+          "title": "Implement signed callback inbox, acknowledgement and webhook transport",
+          "summary": "Authenticate raw callback bytes, deduplicate transport and validate financial contents before dispatch; keep outbound notifications independent from financial truth.",
+          "dependencies": [
+            "E5.03"
+          ],
+          "sources": [
+            "api/07",
+            "domains/19",
+            "domains/25",
+            "database/08",
+            "security/06",
+            "security/09",
+            "qa/09"
+          ],
+          "deliverables": [
+            "Raw-body signature/replay-window verifier and durable inbound inbox.",
+            "Content-to-intent mismatch/unknown-reference quarantine and audit results.",
+            "Per-integration acknowledgement policy including bounded synchronous-finality exception.",
+            "Signed outbound delivery configuration/attempt logs, SSRF guards and event-version contracts."
+          ],
+          "steps": [
+            "Resolve integration/credential to TenantContext and verify raw-body signatures in constant time with configured timestamp window.",
+            "Reject invalid signatures before inbox creation and apply dual-secret overlap rules during rotation.",
+            "Insert unique integration/event reference; route processing by inbox ID/tenant/schema version and preserve unprocessed recovery state.",
+            "Match amount, currency, our reference and player binding to the persisted intent; store MISMATCH/AMBIGUOUS and P1 instead of applying different contents.",
+            "Return RECEIVED_ONLY after durable inbox commit; for provider-required synchronous FINANCIAL_FINALITY wait for the bounded owned Phase-C commit before acknowledging.",
+            "Implement outbound HTTPS signing, configuration/send-time private-range/DNS-pinning checks, retry/delivery logs and same-event manual redelivery; keep transfer/debt private and statement-v2 notices out of v1 transaction envelopes."
+          ],
+          "tests": [
+            "Body/timestamp/signature tampering cannot create an actionable inbox row.",
+            "An in-window duplicate event reference acknowledges according to the declared policy without reprocessing.",
+            "A signature-valid wrong amount/currency/player/reference creates a contradiction and no financial effect.",
+            "Crash after RECEIVED_ONLY acknowledgement is recovered by the unprocessed-inbox sweep.",
+            "An unknown transaction reference is retained/alerted and never guessed onto another transaction.",
+            "Outbound DNS/private-address bypass is refused both when configured and when sent; redelivery retains event_id."
+          ],
+          "ui_handoff": [
+            "Provide masked callback/delivery logs with mismatch, duplicate, pending-processing and retry status.",
+            "A delivery HTTP success is receipt status, not a payment confirmation; display capability-defined semantics."
+          ],
+          "boundary": "E6/E7/E13 own business event/reversal dispositions. Callback code does not append ledger directly, and optional outbound webhooks remain notifications."
+        },
+        {
+          "id": "E5.05",
+          "title": "Implement ambiguity recovery, stale attempts and circuit breakers",
+          "summary": "Recover unknown execution safely using certified evidence while keeping new-entry circuit behavior separate from in-flight completion.",
+          "dependencies": [
+            "E5.04"
+          ],
+          "sources": [
+            "domains/19",
+            "backend/04",
+            "backend/05",
+            "operations/04",
+            "operations/05",
+            "infrastructure/06",
+            "qa/08"
+          ],
+          "deliverables": [
+            "Recovery ladder and per-operation retry/backoff state.",
+            "Stale IN_FLIGHT CAS scanner and operation-class timeout/margin configuration.",
+            "Integration/operation-class circuit breaker and safe half-open probes.",
+            "Contradiction cases, P1 alert data and RECOVERY_PENDING staff runbook handoff."
+          ],
+          "steps": [
+            "Scan PENDING/AMBIGUOUS and stale IN_FLIGHT rows with tenant-bound jobs and bounded batches.",
+            "CAS stale IN_FLIGHT beyond class timeout plus margin to AMBIGUOUS before normal recovery.",
+            "Prefer status lookup; only ACCEPTED_AND_COMPLETED NOT_FOUND proves non-execution.",
+            "Retry the same persisted key only for NATIVE or certified EMULATED idempotency; NONE forbids blind retry.",
+            "Let authenticated finality outweigh non-final NOT_FOUND, but preserve genuine finality-grade contradictions as AMBIGUOUS/P1 for verification.",
+            "Open circuits for new entries after budget failure, continue in-flight recovery and use status-only half-open probes."
+          ],
+          "tests": [
+            "COMPLETED_ONLY NOT_FOUND retains AMBIGUOUS and its protective hold contract.",
+            "ACCEPTED_AND_COMPLETED NOT_FOUND can produce the declared definitive non-execution outcome.",
+            "NATIVE/certified EMULATED retries reuse one key; NONE sends no blind second attempt.",
+            "A crashed stale IN_FLIGHT operation eventually enters recovery instead of remaining stranded.",
+            "Success callback versus non-final NOT_FOUND preserves stronger finality; success versus explicit final failure raises contradiction.",
+            "Circuit OPEN blocks new sessions but does not abandon existing recovery, and half-open creates no financial intent."
+          ],
+          "ui_handoff": [
+            "Provide recoverability state, last verified evidence, aging and authorized runbook links.",
+            "Staff actions must distinguish look up/reconcile from initiate a new business attempt; no Force Failed shortcut exists."
+          ],
+          "boundary": "No automatic choice resolves contradictory finality, and circuit state cannot delete holds or change ledger balances."
+        },
+        {
+          "id": "E5.06",
+          "title": "Run durable outbox publishers, isolated queues and scheduler infrastructure",
+          "summary": "Complete E0's transactional append contract with at-least-once transport, tenant-safe consumers and observable bounded failure handling.",
+          "dependencies": [
+            "E5.05"
+          ],
+          "sources": [
+            "backend/05",
+            "backend/06",
+            "database/02",
+            "infrastructure/06",
+            "operations/08",
+            "qa/06",
+            "qa/12"
+          ],
+          "deliverables": [
+            "SKIP LOCKED publisher, fan-out/event registry and durable consumer dedup.",
+            "financial-recovery/fanout/notifications/telegram/reports/maintenance queue configurations.",
+            "PlatformJob payload enforcement and tenant-safe scheduler base contracts.",
+            "Outbox lag/DEAD/queue age/scheduler heartbeat metrics and replay runbook."
+          ],
+          "steps": [
+            "Claim due PENDING/FAILED outbox rows in ordered bounded SKIP LOCKED batches and map event types without business logic.",
+            "Allow duplicate publish but require event_id dedup and resource-version/CAS checks for each consumer.",
+            "Enforce IDs, tenant_id and schema_version payloads; prohibit serialized financial Eloquent models and clear context in finally.",
+            "Configure worker timeouts and retry_after with margins, isolate provider/realtime/Telegram/report workloads and apply tenant fairness.",
+            "Back off retryable infrastructure failures with jitter, complete obsolete guard outcomes as no-ops and retain/alert DEAD messages.",
+            "Register owner-defined sweeps/cadences and missed-run catch-up contracts; publish source-stage pending entries for expiry, hold horizon, dispositions, ranking and reporting rather than fabricating implementations."
+          ],
+          "tests": [
+            "Parallel publishers claim safely and duplicate dispatch yields one consumer effect.",
+            "Crash after dispatch before PUBLISHED is harmless on replay.",
+            "Queue outage accumulates durable outbox records without rolling back committed financial state.",
+            "A poison event reaches DEAD after its bounded policy and remains inspectable.",
+            "A reused worker does not retain tenant context after a failed job.",
+            "Bare dispatch inside a financial closure and stale Eloquent payloads fail architecture checks."
+          ],
+          "ui_handoff": [
+            "Provide operational lag, delivery/dead-letter and reconnect-safe state metadata.",
+            "Financial receipt screens must not wait for Telegram/webhook delivery to establish committed success."
+          ],
+          "boundary": "Transport readiness does not claim that every later-domain consumer exists. Domain-specific repair/closing jobs retain owner rules; PendingReversal aging never posts and transfer legs never use separate jobs."
+        },
+        {
+          "id": "E5.07",
+          "title": "Certify FakeProvider and publish the payment integration harness",
+          "summary": "Provide deterministic provider behavior, fault injection and a reusable evidence-producing contract battery before real adapter work.",
+          "dependencies": [
+            "E5.06"
+          ],
+          "sources": [
+            "qa/08",
+            "domains/19",
+            "backend/11",
+            "api/07",
+            "api/08",
+            "docs-external/integration/03",
+            "docs-external/integration/04",
+            "qa/12"
+          ],
+          "deliverables": [
+            "Deterministic FakeProvider implementing all adapter methods and the full capability matrix.",
+            "Scriptable success/failure/timeout/lost-response/callback-order/reversal/hold-revocation fixtures.",
+            "Contract runner with adapter-version/capability evidence and exact amount round-trip corpus.",
+            "E6/E7 integration handoff, unresolved real-provider questions and E17 certification template."
+          ],
+          "steps": [
+            "Parameterize FakeProvider across RESERVE_CONFIRM_RELEASE, DEBIT_AND_REFUND and PSP_CALLBACK without assuming any real provider semantics.",
+            "Record fake executions/key collisions/references so tests prove actual one-effect behavior rather than checking only responses.",
+            "Support COMPLETED_ONLY and ACCEPTED_AND_COMPLETED lookup, both acknowledgement meanings and certified/absent idempotency modes.",
+            "Inject crashes, duplicate callbacks, contradictory contents, response loss and late definitive finality at every operation class.",
+            "Run the full normalization/idempotency/lookup/ack/refund/reference/error/amount/reversal battery, including 10000 random exact-scale amount round trips.",
+            "Record independent fake, model, PostgreSQL integration and future real-sandbox evidence separately; hand real-provider questionnaire gaps to E17 and keep Paydrom uncertified."
+          ],
+          "tests": [
+            "Every withdrawal mode exercises its own cancellation/release/refund-safe path.",
+            "Same-key double-send for every financial method produces the declared one execution.",
+            "10000 amounts including .01/.99 and configured maxima round-trip byte-identically with no float conversion.",
+            "Hold revocation/credit reversal capability fixtures reach the correct owner contract and mismatches never apply.",
+            "Response loss followed by recovery converges on one finality effect in the integrated E6/E7 harness.",
+            "An unproven real-provider capability cannot inherit PASS from FakeProvider or documentation fixtures."
+          ],
+          "ui_handoff": [
+            "Publish stable fake scenarios for loading, ambiguity, declined capability, stale state and recovery UI tests.",
+            "Sandbox UI must identify simulated operations; future live integration status depends on recorded real certification."
+          ],
+          "boundary": "FakeProvider unblocks development only. Production adapter enablement requires E17 confirmed documentation and provider sandbox evidence, plus the joined E2/E3/payment gates."
+        }
+      ]
+    }
+  ]
+}

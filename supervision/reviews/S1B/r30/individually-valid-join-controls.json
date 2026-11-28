@@ -1,0 +1,133 @@
+[
+  {
+    "component": "run",
+    "case": "individually_valid_wrong_plane",
+    "denied": true
+  },
+  {
+    "component": "native",
+    "case": "individually_valid_wrong_plane",
+    "denied": true
+  },
+  {
+    "component": "catalog",
+    "case": "individually_valid_wrong_plane",
+    "denied": true
+  },
+  {
+    "component": "native",
+    "case": "launcher_pid",
+    "denied": true
+  },
+  {
+    "component": "native",
+    "case": "launcher_start_ticks",
+    "denied": true
+  },
+  {
+    "component": "catalog",
+    "case": "launcher_pid",
+    "denied": true
+  },
+  {
+    "component": "catalog",
+    "case": "launcher_start_ticks",
+    "denied": true
+  },
+  {
+    "component": "catalog",
+    "case": "permuted_launch_ids",
+    "permutation": [
+      0,
+      2,
+      1
+    ],
+    "denied": true
+  },
+  {
+    "component": "catalog",
+    "case": "permuted_launch_ids",
+    "permutation": [
+      1,
+      0,
+      2
+    ],
+    "denied": true
+  },
+  {
+    "component": "catalog",
+    "case": "permuted_launch_ids",
+    "permutation": [
+      1,
+      2,
+      0
+    ],
+    "denied": true
+  },
+  {
+    "component": "catalog",
+    "case": "permuted_launch_ids",
+    "permutation": [
+      2,
+      0,
+      1
+    ],
+    "denied": true
+  },
+  {
+    "component": "catalog",
+    "case": "permuted_launch_ids",
+    "permutation": [
+      2,
+      1,
+      0
+    ],
+    "denied": true
+  },
+  {
+    "case": "same_uid1102_swap",
+    "lease": true,
+    "family": false,
+    "standalone_catalog_valid": true,
+    "denied": true
+  },
+  {
+    "case": "same_uid1102_swap",
+    "lease": false,
+    "family": true,
+    "standalone_catalog_valid": true,
+    "denied": true
+  },
+  {
+    "case": "same_uid1102_swap",
+    "lease": true,
+    "family": true,
+    "standalone_catalog_valid": true,
+    "denied": true
+  },
+  {
+    "case": "missing_broker_or_harness",
+    "uid": 1100,
+    "denied": true
+  },
+  {
+    "case": "missing_broker_or_harness",
+    "uid": 1103,
+    "denied": true
+  },
+  {
+    "case": "missing_broker_or_harness",
+    "uid": 1104,
+    "denied": true
+  },
+  {
+    "case": "missing_broker_or_harness",
+    "uid": 1105,
+    "denied": true
+  },
+  {
+    "case": "missing_broker_or_harness",
+    "uid": 1106,
+    "denied": true
+  }
+]

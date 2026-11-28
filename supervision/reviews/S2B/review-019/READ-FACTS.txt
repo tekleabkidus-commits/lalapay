@@ -1,0 +1,1049 @@
+UISEM-019-SRC072-U0004-F01
+authority | Policy-gated server-side
+Every backoffice action is server Policy-gated; PermissionGate only controls rendering and cannot authorize a command.
+Authorized tenant staff within effective grant boundary, deny-wins permissions and action-specific MFA/dual-control; no cross-realm or self-escalation authority
+Owner: security/03, frontend/01/06/08 and server Policy owners
+Context: SRC070-U0014, SRC070-U0015, SRC070-U0016, SRC072-U0042, SRC125-U0012, SRC125-U0010, SRC125-U0011, SRC125-U0031, SRC125-U0032, SRC125-U0033, SRC125-U0034, SRC125-U0035, SRC125-U0036, SRC125-U0037, SRC125-U0038, SRC125-U0039, SRC125-U0040, SRC125-U0041, SRC125-U0042, SRC125-U0043, SRC011-U0004, SRC011-U0005, SRC011-U0006, SRC011-U0007, SRC011-U0008, SRC011-U0009
+
+UISEM-019-SRC072-U0004-F02
+authority | `security/03 §3`
+Permission strings come from the security03 staff catalog rather than a UI-created role or grant.
+Authorized tenant staff within effective grant boundary, deny-wins permissions and action-specific MFA/dual-control; no cross-realm or self-escalation authority
+Owner: security/03, frontend/01/06/08 and server Policy owners
+Context: SRC070-U0014, SRC070-U0015, SRC070-U0016, SRC072-U0042, SRC125-U0012, SRC125-U0010, SRC125-U0011, SRC125-U0031, SRC125-U0032, SRC125-U0033, SRC125-U0034, SRC125-U0035, SRC125-U0036, SRC125-U0037, SRC125-U0038, SRC125-U0039, SRC125-U0040, SRC125-U0041, SRC125-U0042, SRC125-U0043, SRC011-U0004, SRC011-U0005, SRC011-U0006, SRC011-U0007, SRC011-U0008, SRC011-U0009
+
+UISEM-019-SRC072-U0004-F03
+realtime | staff channel
+The application inherits the staff realtime channel and frontend06/08 reconciliation rules.
+Authorized tenant staff within effective grant boundary, deny-wins permissions and action-specific MFA/dual-control; no cross-realm or self-escalation authority
+Owner: security/03, frontend/01/06/08 and server Policy owners
+Context: SRC070-U0014, SRC070-U0015, SRC070-U0016, SRC072-U0042, SRC125-U0012, SRC125-U0010, SRC125-U0011, SRC125-U0031, SRC125-U0032, SRC125-U0033, SRC125-U0034, SRC125-U0035, SRC125-U0036, SRC125-U0037, SRC125-U0038, SRC125-U0039, SRC125-U0040, SRC125-U0041, SRC125-U0042, SRC125-U0043, SRC011-U0004, SRC011-U0005, SRC011-U0006, SRC011-U0007, SRC011-U0008, SRC011-U0009
+
+UISEM-019-SRC072-U0009-F01
+field | tenant identity, environment badge
+Show the owning tenant identity and environment badge in the staff header.
+Authorized tenant staff within effective grant boundary, deny-wins permissions and action-specific MFA/dual-control; no cross-realm or self-escalation authority
+Owner: frontend/06/08, api/05 and staff-scope projection owners
+Context: SRC072-U0004, SRC070-U0014, SRC070-U0015, SRC070-U0016, SRC072-U0042, SRC125-U0012, SRC125-U0010, SRC125-U0011, SRC125-U0031, SRC125-U0032, SRC125-U0033, SRC125-U0034, SRC125-U0035, SRC125-U0036, SRC125-U0037, SRC125-U0038, SRC125-U0039, SRC125-U0040, SRC125-U0041, SRC125-U0042, SRC125-U0043, SRC011-U0004, SRC011-U0005, SRC011-U0006, SRC011-U0007, SRC011-U0008, SRC011-U0009
+
+UISEM-019-SRC072-U0009-F02
+action | staff notification bell
+Provide the staff notification bell for staff-channel families.
+Authorized tenant staff within effective grant boundary, deny-wins permissions and action-specific MFA/dual-control; no cross-realm or self-escalation authority
+Owner: frontend/06/08, api/05 and staff-scope projection owners
+Context: SRC072-U0004, SRC070-U0014, SRC070-U0015, SRC070-U0016, SRC072-U0042, SRC125-U0012, SRC125-U0010, SRC125-U0011, SRC125-U0031, SRC125-U0032, SRC125-U0033, SRC125-U0034, SRC125-U0035, SRC125-U0036, SRC125-U0037, SRC125-U0038, SRC125-U0039, SRC125-U0040, SRC125-U0041, SRC125-U0042, SRC125-U0043, SRC011-U0004, SRC011-U0005, SRC011-U0006, SRC011-U0007, SRC011-U0008, SRC011-U0009
+
+UISEM-019-SRC072-U0009-F03
+action | global search (refs: DP-/WD-/MD-/agent)
+Global search supports the named reference families and agent lookup within authorized scope.
+Authorized tenant staff within effective grant boundary, deny-wins permissions and action-specific MFA/dual-control; no cross-realm or self-escalation authority
+Owner: frontend/06/08, api/05 and staff-scope projection owners
+Context: SRC072-U0004, SRC070-U0014, SRC070-U0015, SRC070-U0016, SRC072-U0042, SRC125-U0012, SRC125-U0010, SRC125-U0011, SRC125-U0031, SRC125-U0032, SRC125-U0033, SRC125-U0034, SRC125-U0035, SRC125-U0036, SRC125-U0037, SRC125-U0038, SRC125-U0039, SRC125-U0040, SRC125-U0041, SRC125-U0042, SRC125-U0043, SRC011-U0004, SRC011-U0005, SRC011-U0006, SRC011-U0007, SRC011-U0008, SRC011-U0009
+
+UISEM-019-SRC072-U0009-F04
+state | Updated Ns ago
+Display actual supplied freshness, not a synthetic timestamp represented as live data.
+Authorized tenant staff within effective grant boundary, deny-wins permissions and action-specific MFA/dual-control; no cross-realm or self-escalation authority
+Owner: frontend/06/08, api/05 and staff-scope projection owners
+Context: SRC072-U0004, SRC070-U0014, SRC070-U0015, SRC070-U0016, SRC072-U0042, SRC125-U0012, SRC125-U0010, SRC125-U0011, SRC125-U0031, SRC125-U0032, SRC125-U0033, SRC125-U0034, SRC125-U0035, SRC125-U0036, SRC125-U0037, SRC125-U0038, SRC125-U0039, SRC125-U0040, SRC125-U0041, SRC125-U0042, SRC125-U0043, SRC011-U0004, SRC011-U0005, SRC011-U0006, SRC011-U0007, SRC011-U0008, SRC011-U0009
+
+UISEM-019-SRC072-U0009-F05
+action | Refresh
+Expose manual refresh through the owning reconciliation contract.
+Authorized tenant staff within effective grant boundary, deny-wins permissions and action-specific MFA/dual-control; no cross-realm or self-escalation authority
+Owner: frontend/06/08, api/05 and staff-scope projection owners
+Context: SRC072-U0004, SRC070-U0014, SRC070-U0015, SRC070-U0016, SRC072-U0042, SRC125-U0012, SRC125-U0010, SRC125-U0011, SRC125-U0031, SRC125-U0032, SRC125-U0033, SRC125-U0034, SRC125-U0035, SRC125-U0036, SRC125-U0037, SRC125-U0038, SRC125-U0039, SRC125-U0040, SRC125-U0041, SRC125-U0042, SRC125-U0043, SRC011-U0004, SRC011-U0005, SRC011-U0006, SRC011-U0007, SRC011-U0008, SRC011-U0009
+
+UISEM-019-SRC072-U0009-F06
+navigation | Operate
+The Operate group contains Dashboard, Deposits, Manual Deposits, Withdrawals, Frozen Reviews, Pending Reversals and Debt Write-offs.
+Authorized tenant staff within effective grant boundary, deny-wins permissions and action-specific MFA/dual-control; no cross-realm or self-escalation authority
+Owner: frontend/06/08, api/05 and staff-scope projection owners
+Context: SRC072-U0004, SRC070-U0014, SRC070-U0015, SRC070-U0016, SRC072-U0042, SRC125-U0012, SRC125-U0010, SRC125-U0011, SRC125-U0031, SRC125-U0032, SRC125-U0033, SRC125-U0034, SRC125-U0035, SRC125-U0036, SRC125-U0037, SRC125-U0038, SRC125-U0039, SRC125-U0040, SRC125-U0041, SRC125-U0042, SRC125-U0043, SRC011-U0004, SRC011-U0005, SRC011-U0006, SRC011-U0007, SRC011-U0008, SRC011-U0009
+
+UISEM-019-SRC072-U0009-F07
+navigation | **Agents**
+The Agents group contains Agents, Payment Accounts, Hierarchy, Float Management and Float Transfers.
+Authorized tenant staff within effective grant boundary, deny-wins permissions and action-specific MFA/dual-control; no cross-realm or self-escalation authority
+Owner: frontend/06/08, api/05 and staff-scope projection owners
+Context: SRC072-U0004, SRC070-U0014, SRC070-U0015, SRC070-U0016, SRC072-U0042, SRC125-U0012, SRC125-U0010, SRC125-U0011, SRC125-U0031, SRC125-U0032, SRC125-U0033, SRC125-U0034, SRC125-U0035, SRC125-U0036, SRC125-U0037, SRC125-U0038, SRC125-U0039, SRC125-U0040, SRC125-U0041, SRC125-U0042, SRC125-U0043, SRC011-U0004, SRC011-U0005, SRC011-U0006, SRC011-U0007, SRC011-U0008, SRC011-U0009
+
+UISEM-019-SRC072-U0009-F08
+navigation | Configure
+The Configure group contains Withdrawal Reasons, Routing, Presence, Ranking, Payment Methods, Notifications, Telegram, Branding and Settings.
+Authorized tenant staff within effective grant boundary, deny-wins permissions and action-specific MFA/dual-control; no cross-realm or self-escalation authority
+Owner: frontend/06/08, api/05 and staff-scope projection owners
+Context: SRC072-U0004, SRC070-U0014, SRC070-U0015, SRC070-U0016, SRC072-U0042, SRC125-U0012, SRC125-U0010, SRC125-U0011, SRC125-U0031, SRC125-U0032, SRC125-U0033, SRC125-U0034, SRC125-U0035, SRC125-U0036, SRC125-U0037, SRC125-U0038, SRC125-U0039, SRC125-U0040, SRC125-U0041, SRC125-U0042, SRC125-U0043, SRC011-U0004, SRC011-U0005, SRC011-U0006, SRC011-U0007, SRC011-U0008, SRC011-U0009
+
+UISEM-019-SRC072-U0009-F09
+navigation | Risk & Insight
+The Risk and Insight group contains Fraud and Risk, Reports, Support Lookup and Audit.
+Authorized tenant staff within effective grant boundary, deny-wins permissions and action-specific MFA/dual-control; no cross-realm or self-escalation authority
+Owner: frontend/06/08, api/05 and staff-scope projection owners
+Context: SRC072-U0004, SRC070-U0014, SRC070-U0015, SRC070-U0016, SRC072-U0042, SRC125-U0012, SRC125-U0010, SRC125-U0011, SRC125-U0031, SRC125-U0032, SRC125-U0033, SRC125-U0034, SRC125-U0035, SRC125-U0036, SRC125-U0037, SRC125-U0038, SRC125-U0039, SRC125-U0040, SRC125-U0041, SRC125-U0042, SRC125-U0043, SRC011-U0004, SRC011-U0005, SRC011-U0006, SRC011-U0007, SRC011-U0008, SRC011-U0009
+
+UISEM-019-SRC072-U0009-F10
+navigation | Admin
+The Admin group contains Users, Roles, Permissions, Emergency Controls and System Health.
+Authorized tenant staff within effective grant boundary, deny-wins permissions and action-specific MFA/dual-control; no cross-realm or self-escalation authority
+Owner: frontend/06/08, api/05 and staff-scope projection owners
+Context: SRC072-U0004, SRC070-U0014, SRC070-U0015, SRC070-U0016, SRC072-U0042, SRC125-U0012, SRC125-U0010, SRC125-U0011, SRC125-U0031, SRC125-U0032, SRC125-U0033, SRC125-U0034, SRC125-U0035, SRC125-U0036, SRC125-U0037, SRC125-U0038, SRC125-U0039, SRC125-U0040, SRC125-U0041, SRC125-U0042, SRC125-U0043, SRC011-U0004, SRC011-U0005, SRC011-U0006, SRC011-U0007, SRC011-U0008, SRC011-U0009
+
+UISEM-019-SRC072-U0012-F01
+field | tenant KPIs (volumes, funnel, SLA breaches, no-agent rate)
+Dashboard displays the four named tenant KPI families from owner projections.
+Authorized tenant staff within effective grant boundary, deny-wins permissions and action-specific MFA/dual-control; no cross-realm or self-escalation authority
+Owner: api/05 dashboard/health projection owners
+Context: SRC072-U0004, SRC070-U0014, SRC070-U0015, SRC070-U0016, SRC072-U0042, SRC125-U0012, SRC125-U0010, SRC125-U0011, SRC125-U0031, SRC125-U0032, SRC125-U0033, SRC125-U0034, SRC125-U0035, SRC125-U0036, SRC125-U0037, SRC125-U0038, SRC125-U0039, SRC125-U0040, SRC125-U0041, SRC125-U0042, SRC125-U0043, SRC011-U0004, SRC011-U0005, SRC011-U0006, SRC011-U0007, SRC011-U0008, SRC011-U0009
+
+UISEM-019-SRC072-U0012-F02
+field | health strip (frozen count+age, recovery-pending, obligations, outbox/provider health)
+Dashboard shows the named health indicators without deriving financial truth in the client.
+Authorized tenant staff within effective grant boundary, deny-wins permissions and action-specific MFA/dual-control; no cross-realm or self-escalation authority
+Owner: api/05 dashboard/health projection owners
+Context: SRC072-U0004, SRC070-U0014, SRC070-U0015, SRC070-U0016, SRC072-U0042, SRC125-U0012, SRC125-U0010, SRC125-U0011, SRC125-U0031, SRC125-U0032, SRC125-U0033, SRC125-U0034, SRC125-U0035, SRC125-U0036, SRC125-U0037, SRC125-U0038, SRC125-U0039, SRC125-U0040, SRC125-U0041, SRC125-U0042, SRC125-U0043, SRC011-U0004, SRC011-U0005, SRC011-U0006, SRC011-U0007, SRC011-U0008, SRC011-U0009
+
+UISEM-019-SRC072-U0012-F03
+field | alert feed
+Include the operational alert feed.
+Authorized tenant staff within effective grant boundary, deny-wins permissions and action-specific MFA/dual-control; no cross-realm or self-escalation authority
+Owner: api/05 dashboard/health projection owners
+Context: SRC072-U0004, SRC070-U0014, SRC070-U0015, SRC070-U0016, SRC072-U0042, SRC125-U0012, SRC125-U0010, SRC125-U0011, SRC125-U0031, SRC125-U0032, SRC125-U0033, SRC125-U0034, SRC125-U0035, SRC125-U0036, SRC125-U0037, SRC125-U0038, SRC125-U0039, SRC125-U0040, SRC125-U0041, SRC125-U0042, SRC125-U0043, SRC011-U0004, SRC011-U0005, SRC011-U0006, SRC011-U0007, SRC011-U0008, SRC011-U0009
+
+UISEM-019-SRC072-U0012-F04
+action | jump-ins only
+Dashboard actions navigate to the appropriate work; this row does not authorize direct financial mutations.
+Authorized tenant staff within effective grant boundary, deny-wins permissions and action-specific MFA/dual-control; no cross-realm or self-escalation authority
+Owner: api/05 dashboard/health projection owners
+Context: SRC072-U0004, SRC070-U0014, SRC070-U0015, SRC070-U0016, SRC072-U0042, SRC125-U0012, SRC125-U0010, SRC125-U0011, SRC125-U0031, SRC125-U0032, SRC125-U0033, SRC125-U0034, SRC125-U0035, SRC125-U0036, SRC125-U0037, SRC125-U0038, SRC125-U0039, SRC125-U0040, SRC125-U0041, SRC125-U0042, SRC125-U0043, SRC011-U0004, SRC011-U0005, SRC011-U0006, SRC011-U0007, SRC011-U0008, SRC011-U0009
+
+UISEM-019-SRC072-U0013-F01
+field | ref, status, amount R/C, method, agent, player masked, timers
+Deposit rows show reference, status, requested/confirmed supplied amounts, method, agent, masked player and owner-defined timers; submitted deposits never auto-expire.
+Authorized tenant staff within effective grant boundary, deny-wins permissions and action-specific MFA/dual-control; no cross-realm or self-escalation authority
+Owner: api/05, domains/07–08, security/03 and Files/dual-control owners
+Context: SRC072-U0004, SRC070-U0014, SRC070-U0015, SRC070-U0016, SRC072-U0042, SRC125-U0012, SRC125-U0010, SRC125-U0011, SRC125-U0031, SRC125-U0032, SRC125-U0033, SRC125-U0034, SRC125-U0035, SRC125-U0036, SRC125-U0037, SRC125-U0038, SRC125-U0039, SRC125-U0040, SRC125-U0041, SRC125-U0042, SRC125-U0043, SRC011-U0004, SRC011-U0005, SRC011-U0006, SRC011-U0007, SRC011-U0008, SRC011-U0009, SRC045-U0033, SRC045-U0039, SRC045-U0048, SRC045-U0053, SRC045-U0054, SRC045-U0055, SRC045-U0057, SRC072-U0040, SRC011-U0016
+
+UISEM-019-SRC072-U0013-F02
+query | filters: status/method/agent/date/customization/resolved-by-staff
+Support the six named server-filter dimensions, including customization and staff resolution.
+Authorized tenant staff within effective grant boundary, deny-wins permissions and action-specific MFA/dual-control; no cross-realm or self-escalation authority
+Owner: api/05, domains/07–08, security/03 and Files/dual-control owners
+Context: SRC072-U0004, SRC070-U0014, SRC070-U0015, SRC070-U0016, SRC072-U0042, SRC125-U0012, SRC125-U0010, SRC125-U0011, SRC125-U0031, SRC125-U0032, SRC125-U0033, SRC125-U0034, SRC125-U0035, SRC125-U0036, SRC125-U0037, SRC125-U0038, SRC125-U0039, SRC125-U0040, SRC125-U0041, SRC125-U0042, SRC125-U0043, SRC011-U0004, SRC011-U0005, SRC011-U0006, SRC011-U0007, SRC011-U0008, SRC011-U0009, SRC045-U0033, SRC045-U0039, SRC045-U0048, SRC045-U0053, SRC045-U0054, SRC045-U0055, SRC045-U0057, SRC072-U0040, SRC011-U0016
+
+UISEM-019-SRC072-U0013-F03
+navigation | row → Deposit Detail
+The selected row opens its authorized deposit detail, without treating a reference as permission.
+Authorized tenant staff within effective grant boundary, deny-wins permissions and action-specific MFA/dual-control; no cross-realm or self-escalation authority
+Owner: api/05, domains/07–08, security/03 and Files/dual-control owners
+Context: SRC072-U0004, SRC070-U0014, SRC070-U0015, SRC070-U0016, SRC072-U0042, SRC125-U0012, SRC125-U0010, SRC125-U0011, SRC125-U0031, SRC125-U0032, SRC125-U0033, SRC125-U0034, SRC125-U0035, SRC125-U0036, SRC125-U0037, SRC125-U0038, SRC125-U0039, SRC125-U0040, SRC125-U0041, SRC125-U0042, SRC125-U0043, SRC011-U0004, SRC011-U0005, SRC011-U0006, SRC011-U0007, SRC011-U0008, SRC011-U0009, SRC045-U0033, SRC045-U0039, SRC045-U0048, SRC045-U0053, SRC045-U0054, SRC045-U0055, SRC045-U0057, SRC072-U0040, SRC011-U0016
+
+UISEM-019-SRC072-U0013-F04
+field | full timeline
+The detail includes the full authorized timeline.
+Authorized tenant staff within effective grant boundary, deny-wins permissions and action-specific MFA/dual-control; no cross-realm or self-escalation authority
+Owner: api/05, domains/07–08, security/03 and Files/dual-control owners
+Context: SRC072-U0004, SRC070-U0014, SRC070-U0015, SRC070-U0016, SRC072-U0042, SRC125-U0012, SRC125-U0010, SRC125-U0011, SRC125-U0031, SRC125-U0032, SRC125-U0033, SRC125-U0034, SRC125-U0035, SRC125-U0036, SRC125-U0037, SRC125-U0038, SRC125-U0039, SRC125-U0040, SRC125-U0041, SRC125-U0042, SRC125-U0043, SRC011-U0004, SRC011-U0005, SRC011-U0006, SRC011-U0007, SRC011-U0008, SRC011-U0009, SRC045-U0033, SRC045-U0039, SRC045-U0048, SRC045-U0053, SRC045-U0054, SRC045-U0055, SRC045-U0057, SRC072-U0040, SRC011-U0016
+
+UISEM-019-SRC072-U0013-F05
+field | submission block incl. proof view
+Provide submission details and the permission-gated proof view through the owning Files/projection contract.
+Authorized tenant staff within effective grant boundary, deny-wins permissions and action-specific MFA/dual-control; no cross-realm or self-escalation authority
+Owner: api/05, domains/07–08, security/03 and Files/dual-control owners
+Context: SRC072-U0004, SRC070-U0014, SRC070-U0015, SRC070-U0016, SRC072-U0042, SRC125-U0012, SRC125-U0010, SRC125-U0011, SRC125-U0031, SRC125-U0032, SRC125-U0033, SRC125-U0034, SRC125-U0035, SRC125-U0036, SRC125-U0037, SRC125-U0038, SRC125-U0039, SRC125-U0040, SRC125-U0041, SRC125-U0042, SRC125-U0043, SRC011-U0004, SRC011-U0005, SRC011-U0006, SRC011-U0007, SRC011-U0008, SRC011-U0009, SRC045-U0033, SRC045-U0039, SRC045-U0048, SRC045-U0053, SRC045-U0054, SRC045-U0055, SRC045-U0057, SRC072-U0040, SRC011-U0016
+
+UISEM-019-SRC072-U0013-F06
+privacy | `deposits.view_player_details`/`deposits.view_payment_proof`
+Unmasked player details and payment proof require their respective named permissions; the slash does not mean either permission grants both.
+Authorized tenant staff within effective grant boundary, deny-wins permissions and action-specific MFA/dual-control; no cross-realm or self-escalation authority
+Owner: api/05, domains/07–08, security/03 and Files/dual-control owners
+Context: SRC072-U0004, SRC070-U0014, SRC070-U0015, SRC070-U0016, SRC072-U0042, SRC125-U0012, SRC125-U0010, SRC125-U0011, SRC125-U0031, SRC125-U0032, SRC125-U0033, SRC125-U0034, SRC125-U0035, SRC125-U0036, SRC125-U0037, SRC125-U0038, SRC125-U0039, SRC125-U0040, SRC125-U0041, SRC125-U0042, SRC125-U0043, SRC011-U0004, SRC011-U0005, SRC011-U0006, SRC011-U0007, SRC011-U0008, SRC011-U0009, SRC045-U0033, SRC045-U0039, SRC045-U0048, SRC045-U0053, SRC045-U0054, SRC045-U0055, SRC045-U0057, SRC072-U0040, SRC011-U0016
+
+UISEM-019-SRC072-U0013-F07
+field | snapshot copy
+Show the assignment/submission snapshot copy supplied by its owner.
+Authorized tenant staff within effective grant boundary, deny-wins permissions and action-specific MFA/dual-control; no cross-realm or self-escalation authority
+Owner: api/05, domains/07–08, security/03 and Files/dual-control owners
+Context: SRC072-U0004, SRC070-U0014, SRC070-U0015, SRC070-U0016, SRC072-U0042, SRC125-U0012, SRC125-U0010, SRC125-U0011, SRC125-U0031, SRC125-U0032, SRC125-U0033, SRC125-U0034, SRC125-U0035, SRC125-U0036, SRC125-U0037, SRC125-U0038, SRC125-U0039, SRC125-U0040, SRC125-U0041, SRC125-U0042, SRC125-U0043, SRC011-U0004, SRC011-U0005, SRC011-U0006, SRC011-U0007, SRC011-U0008, SRC011-U0009, SRC045-U0033, SRC045-U0039, SRC045-U0048, SRC045-U0053, SRC045-U0054, SRC045-U0055, SRC045-U0057, SRC072-U0040, SRC011-U0016
+
+UISEM-019-SRC072-U0013-F08
+authority | `deposits.resolve_on_behalf_confirm` dual
+On-behalf confirm/custom uses its named permission and dual control with the section5 evidence/consequence contract.
+Authorized tenant staff within effective grant boundary, deny-wins permissions and action-specific MFA/dual-control; no cross-realm or self-escalation authority
+Owner: api/05, domains/07–08, security/03 and Files/dual-control owners
+Context: SRC072-U0004, SRC070-U0014, SRC070-U0015, SRC070-U0016, SRC072-U0042, SRC125-U0012, SRC125-U0010, SRC125-U0011, SRC125-U0031, SRC125-U0032, SRC125-U0033, SRC125-U0034, SRC125-U0035, SRC125-U0036, SRC125-U0037, SRC125-U0038, SRC125-U0039, SRC125-U0040, SRC125-U0041, SRC125-U0042, SRC125-U0043, SRC011-U0004, SRC011-U0005, SRC011-U0006, SRC011-U0007, SRC011-U0008, SRC011-U0009, SRC045-U0033, SRC045-U0039, SRC045-U0048, SRC045-U0053, SRC045-U0054, SRC045-U0055, SRC045-U0057, SRC072-U0040, SRC011-U0016
+
+UISEM-019-SRC072-U0013-F09
+authority | `…_pnf` single
+On-behalf PNF uses the separate PNF permission and single-approver flow, with the section5 and domain evidence qualifications retained.
+Authorized tenant staff within effective grant boundary, deny-wins permissions and action-specific MFA/dual-control; no cross-realm or self-escalation authority
+Owner: api/05, domains/07–08, security/03 and Files/dual-control owners
+Context: SRC072-U0004, SRC070-U0014, SRC070-U0015, SRC070-U0016, SRC072-U0042, SRC125-U0012, SRC125-U0010, SRC125-U0011, SRC125-U0031, SRC125-U0032, SRC125-U0033, SRC125-U0034, SRC125-U0035, SRC125-U0036, SRC125-U0037, SRC125-U0038, SRC125-U0039, SRC125-U0040, SRC125-U0041, SRC125-U0042, SRC125-U0043, SRC011-U0004, SRC011-U0005, SRC011-U0006, SRC011-U0007, SRC011-U0008, SRC011-U0009, SRC045-U0033, SRC045-U0039, SRC045-U0048, SRC045-U0053, SRC045-U0054, SRC045-U0055, SRC045-U0057, SRC072-U0040, SRC011-U0016
+
+UISEM-019-SRC072-U0014-F01
+structure | separate table
+Manual deposits remain structurally separate from standard deposits under domains09 section8.
+Authorized tenant staff within effective grant boundary, deny-wins permissions and action-specific MFA/dual-control; no cross-realm or self-escalation authority
+Owner: api/05 and domains/09 structural/report projection owners
+Context: SRC072-U0004, SRC070-U0014, SRC070-U0015, SRC070-U0016, SRC072-U0042, SRC125-U0012, SRC125-U0010, SRC125-U0011, SRC125-U0031, SRC125-U0032, SRC125-U0033, SRC125-U0034, SRC125-U0035, SRC125-U0036, SRC125-U0037, SRC125-U0038, SRC125-U0039, SRC125-U0040, SRC125-U0041, SRC125-U0042, SRC125-U0043, SRC011-U0004, SRC011-U0005, SRC011-U0006, SRC011-U0007, SRC011-U0008, SRC011-U0009
+
+UISEM-019-SRC072-U0014-F02
+query | supersede-flagged
+Manual-deposit filters include the supersede flag.
+Authorized tenant staff within effective grant boundary, deny-wins permissions and action-specific MFA/dual-control; no cross-realm or self-escalation authority
+Owner: api/05 and domains/09 structural/report projection owners
+Context: SRC072-U0004, SRC070-U0014, SRC070-U0015, SRC070-U0016, SRC072-U0042, SRC125-U0012, SRC125-U0010, SRC125-U0011, SRC125-U0031, SRC125-U0032, SRC125-U0033, SRC125-U0034, SRC125-U0035, SRC125-U0036, SRC125-U0037, SRC125-U0038, SRC125-U0039, SRC125-U0040, SRC125-U0041, SRC125-U0042, SRC125-U0043, SRC011-U0004, SRC011-U0005, SRC011-U0006, SRC011-U0007, SRC011-U0008, SRC011-U0009
+
+UISEM-019-SRC072-U0014-F03
+action | read + report links
+This inventory row supplies read and report navigation, not a generic staff manual-deposit command.
+Authorized tenant staff within effective grant boundary, deny-wins permissions and action-specific MFA/dual-control; no cross-realm or self-escalation authority
+Owner: api/05 and domains/09 structural/report projection owners
+Context: SRC072-U0004, SRC070-U0014, SRC070-U0015, SRC070-U0016, SRC072-U0042, SRC125-U0012, SRC125-U0010, SRC125-U0011, SRC125-U0031, SRC125-U0032, SRC125-U0033, SRC125-U0034, SRC125-U0035, SRC125-U0036, SRC125-U0037, SRC125-U0038, SRC125-U0039, SRC125-U0040, SRC125-U0041, SRC125-U0042, SRC125-U0043, SRC011-U0004, SRC011-U0005, SRC011-U0006, SRC011-U0007, SRC011-U0008, SRC011-U0009
+
+UISEM-019-SRC072-U0015-F01
+field | ref, status, amount, method, agent, version/redirect count, ages
+Withdrawal rows show the named supplied identity/state/money/assignment/version/age fields.
+Authorized tenant staff within effective grant boundary, deny-wins permissions and action-specific MFA/dual-control; no cross-realm or self-escalation authority
+Owner: api/05, domains/10–11, security/03 and staff exception owners
+Context: SRC072-U0004, SRC070-U0014, SRC070-U0015, SRC070-U0016, SRC072-U0042, SRC125-U0012, SRC125-U0010, SRC125-U0011, SRC125-U0031, SRC125-U0032, SRC125-U0033, SRC125-U0034, SRC125-U0035, SRC125-U0036, SRC125-U0037, SRC125-U0038, SRC125-U0039, SRC125-U0040, SRC125-U0041, SRC125-U0042, SRC125-U0043, SRC011-U0004, SRC011-U0005, SRC011-U0006, SRC011-U0007, SRC011-U0008, SRC011-U0009, SRC048-U0073, SRC048-U0074, SRC011-U0017
+
+UISEM-019-SRC072-U0015-F02
+query | status families
+Filters include the owner-defined status families.
+Authorized tenant staff within effective grant boundary, deny-wins permissions and action-specific MFA/dual-control; no cross-realm or self-escalation authority
+Owner: api/05, domains/10–11, security/03 and staff exception owners
+Context: SRC072-U0004, SRC070-U0014, SRC070-U0015, SRC070-U0016, SRC072-U0042, SRC125-U0012, SRC125-U0010, SRC125-U0011, SRC125-U0031, SRC125-U0032, SRC125-U0033, SRC125-U0034, SRC125-U0035, SRC125-U0036, SRC125-U0037, SRC125-U0038, SRC125-U0039, SRC125-U0040, SRC125-U0041, SRC125-U0042, SRC125-U0043, SRC011-U0004, SRC011-U0005, SRC011-U0006, SRC011-U0007, SRC011-U0008, SRC011-U0009, SRC048-U0073, SRC048-U0074, SRC011-U0017
+
+UISEM-019-SRC072-U0015-F03
+field | timeline
+Withdrawal detail includes the authorized timeline.
+Authorized tenant staff within effective grant boundary, deny-wins permissions and action-specific MFA/dual-control; no cross-realm or self-escalation authority
+Owner: api/05, domains/10–11, security/03 and staff exception owners
+Context: SRC072-U0004, SRC070-U0014, SRC070-U0015, SRC070-U0016, SRC072-U0042, SRC125-U0012, SRC125-U0010, SRC125-U0011, SRC125-U0031, SRC125-U0032, SRC125-U0033, SRC125-U0034, SRC125-U0035, SRC125-U0036, SRC125-U0037, SRC125-U0038, SRC125-U0039, SRC125-U0040, SRC125-U0041, SRC125-U0042, SRC125-U0043, SRC011-U0004, SRC011-U0005, SRC011-U0006, SRC011-U0007, SRC011-U0008, SRC011-U0009, SRC048-U0073, SRC048-U0074, SRC011-U0017
+
+UISEM-019-SRC072-U0015-F04
+privacy | destination masked
+Payout destination is masked by default.
+Authorized tenant staff within effective grant boundary, deny-wins permissions and action-specific MFA/dual-control; no cross-realm or self-escalation authority
+Owner: api/05, domains/10–11, security/03 and staff exception owners
+Context: SRC072-U0004, SRC070-U0014, SRC070-U0015, SRC070-U0016, SRC072-U0042, SRC125-U0012, SRC125-U0010, SRC125-U0011, SRC125-U0031, SRC125-U0032, SRC125-U0033, SRC125-U0034, SRC125-U0035, SRC125-U0036, SRC125-U0037, SRC125-U0038, SRC125-U0039, SRC125-U0040, SRC125-U0041, SRC125-U0042, SRC125-U0043, SRC011-U0004, SRC011-U0005, SRC011-U0006, SRC011-U0007, SRC011-U0008, SRC011-U0009, SRC048-U0073, SRC048-U0074, SRC011-U0017
+
+UISEM-019-SRC072-U0015-F05
+authority | `withdrawals.view_sensitive`, audited
+Unmask requires the named permission and an audited reveal operation.
+Authorized tenant staff within effective grant boundary, deny-wins permissions and action-specific MFA/dual-control; no cross-realm or self-escalation authority
+Owner: api/05, domains/10–11, security/03 and staff exception owners
+Context: SRC072-U0004, SRC070-U0014, SRC070-U0015, SRC070-U0016, SRC072-U0042, SRC125-U0012, SRC125-U0010, SRC125-U0011, SRC125-U0031, SRC125-U0032, SRC125-U0033, SRC125-U0034, SRC125-U0035, SRC125-U0036, SRC125-U0037, SRC125-U0038, SRC125-U0039, SRC125-U0040, SRC125-U0041, SRC125-U0042, SRC125-U0043, SRC011-U0004, SRC011-U0005, SRC011-U0006, SRC011-U0007, SRC011-U0008, SRC011-U0009, SRC048-U0073, SRC048-U0074, SRC011-U0017
+
+UISEM-019-SRC072-U0015-F06
+field | reason snapshots per assignment
+Show the historical reason snapshot for each assignment, not a replacement using current configuration.
+Authorized tenant staff within effective grant boundary, deny-wins permissions and action-specific MFA/dual-control; no cross-realm or self-escalation authority
+Owner: api/05, domains/10–11, security/03 and staff exception owners
+Context: SRC072-U0004, SRC070-U0014, SRC070-U0015, SRC070-U0016, SRC072-U0042, SRC125-U0012, SRC125-U0010, SRC125-U0011, SRC125-U0031, SRC125-U0032, SRC125-U0033, SRC125-U0034, SRC125-U0035, SRC125-U0036, SRC125-U0037, SRC125-U0038, SRC125-U0039, SRC125-U0040, SRC125-U0041, SRC125-U0042, SRC125-U0043, SRC011-U0004, SRC011-U0005, SRC011-U0006, SRC011-U0007, SRC011-U0008, SRC011-U0009, SRC048-U0073, SRC048-U0074, SRC011-U0017
+
+UISEM-019-SRC072-U0015-F07
+field | claim block (payout ref)
+The detail includes the claim's payout reference block.
+Authorized tenant staff within effective grant boundary, deny-wins permissions and action-specific MFA/dual-control; no cross-realm or self-escalation authority
+Owner: api/05, domains/10–11, security/03 and staff exception owners
+Context: SRC072-U0004, SRC070-U0014, SRC070-U0015, SRC070-U0016, SRC072-U0042, SRC125-U0012, SRC125-U0010, SRC125-U0011, SRC125-U0031, SRC125-U0032, SRC125-U0033, SRC125-U0034, SRC125-U0035, SRC125-U0036, SRC125-U0037, SRC125-U0038, SRC125-U0039, SRC125-U0040, SRC125-U0041, SRC125-U0042, SRC125-U0043, SRC011-U0004, SRC011-U0005, SRC011-U0006, SRC011-U0007, SRC011-U0008, SRC011-U0009, SRC048-U0073, SRC048-U0074, SRC011-U0017
+
+UISEM-019-SRC072-U0015-F08
+authority | `withdrawals.cancel`
+Cancel-with-reason requires withdrawals.cancel and the PROCESSING already-sent/unpaid guard where applicable.
+Authorized tenant staff within effective grant boundary, deny-wins permissions and action-specific MFA/dual-control; no cross-realm or self-escalation authority
+Owner: api/05, domains/10–11, security/03 and staff exception owners
+Context: SRC072-U0004, SRC070-U0014, SRC070-U0015, SRC070-U0016, SRC072-U0042, SRC125-U0012, SRC125-U0010, SRC125-U0011, SRC125-U0031, SRC125-U0032, SRC125-U0033, SRC125-U0034, SRC125-U0035, SRC125-U0036, SRC125-U0037, SRC125-U0038, SRC125-U0039, SRC125-U0040, SRC125-U0041, SRC125-U0042, SRC125-U0043, SRC011-U0004, SRC011-U0005, SRC011-U0006, SRC011-U0007, SRC011-U0008, SRC011-U0009, SRC048-U0073, SRC048-U0074, SRC011-U0017
+
+UISEM-019-SRC072-U0015-F09
+authority | `withdrawals.freeze`, PROCESSING only
+Manual freeze is restricted to PROCESSING and requires withdrawals.freeze; the row does not allow generic freeze from every state.
+Authorized tenant staff within effective grant boundary, deny-wins permissions and action-specific MFA/dual-control; no cross-realm or self-escalation authority
+Owner: api/05, domains/10–11, security/03 and staff exception owners
+Context: SRC072-U0004, SRC070-U0014, SRC070-U0015, SRC070-U0016, SRC072-U0042, SRC125-U0012, SRC125-U0010, SRC125-U0011, SRC125-U0031, SRC125-U0032, SRC125-U0033, SRC125-U0034, SRC125-U0035, SRC125-U0036, SRC125-U0037, SRC125-U0038, SRC125-U0039, SRC125-U0040, SRC125-U0041, SRC125-U0042, SRC125-U0043, SRC011-U0004, SRC011-U0005, SRC011-U0006, SRC011-U0007, SRC011-U0008, SRC011-U0009, SRC048-U0073, SRC048-U0074, SRC011-U0017
+
+UISEM-019-SRC072-U0015-F10
+authority | `withdrawals.resolve_post_payout_exception`, runbook-linked
+Post-payout exception entry requires its named permission and links the owning runbook rather than exposing ordinary cancel/reassign controls.
+Authorized tenant staff within effective grant boundary, deny-wins permissions and action-specific MFA/dual-control; no cross-realm or self-escalation authority
+Owner: api/05, domains/10–11, security/03 and staff exception owners
+Context: SRC072-U0004, SRC070-U0014, SRC070-U0015, SRC070-U0016, SRC072-U0042, SRC125-U0012, SRC125-U0010, SRC125-U0011, SRC125-U0031, SRC125-U0032, SRC125-U0033, SRC125-U0034, SRC125-U0035, SRC125-U0036, SRC125-U0037, SRC125-U0038, SRC125-U0039, SRC125-U0040, SRC125-U0041, SRC125-U0042, SRC125-U0043, SRC011-U0004, SRC011-U0005, SRC011-U0006, SRC011-U0007, SRC011-U0008, SRC011-U0009, SRC048-U0073, SRC048-U0074, SRC011-U0017
+
+UISEM-019-SRC072-U0016-F01
+structure | dedicated queue
+Frozen reviews have a dedicated operational queue.
+Authorized tenant staff within effective grant boundary, deny-wins permissions and action-specific MFA/dual-control; no cross-realm or self-escalation authority
+Owner: domains/10 section8, api/05 dual-control and Files/evidence owners
+Context: SRC072-U0004, SRC070-U0014, SRC070-U0015, SRC070-U0016, SRC072-U0042, SRC125-U0012, SRC125-U0010, SRC125-U0011, SRC125-U0031, SRC125-U0032, SRC125-U0033, SRC125-U0034, SRC125-U0035, SRC125-U0036, SRC125-U0037, SRC125-U0038, SRC125-U0039, SRC125-U0040, SRC125-U0041, SRC125-U0042, SRC125-U0043, SRC011-U0004, SRC011-U0005, SRC011-U0006, SRC011-U0007, SRC011-U0008, SRC011-U0009, SRC072-U0035, SRC072-U0036, SRC072-U0037, SRC072-U0038, SRC048-U0080, SRC048-U0081, SRC048-U0082, SRC048-U0083, SRC048-U0084, SRC048-U0085, SRC048-U0086, SRC048-U0087, SRC048-U0088, SRC048-U0089, SRC048-U0090, SRC048-U0091, SRC048-U0092, SRC048-U0093, SRC048-U0094, SRC048-U0095
+
+UISEM-019-SRC072-U0016-F02
+state | age escalation badges (P2/P1)
+The queue shows owner-defined frozen-age escalation badges, including P2 and P1.
+Authorized tenant staff within effective grant boundary, deny-wins permissions and action-specific MFA/dual-control; no cross-realm or self-escalation authority
+Owner: domains/10 section8, api/05 dual-control and Files/evidence owners
+Context: SRC072-U0004, SRC070-U0014, SRC070-U0015, SRC070-U0016, SRC072-U0042, SRC125-U0012, SRC125-U0010, SRC125-U0011, SRC125-U0031, SRC125-U0032, SRC125-U0033, SRC125-U0034, SRC125-U0035, SRC125-U0036, SRC125-U0037, SRC125-U0038, SRC125-U0039, SRC125-U0040, SRC125-U0041, SRC125-U0042, SRC125-U0043, SRC011-U0004, SRC011-U0005, SRC011-U0006, SRC011-U0007, SRC011-U0008, SRC011-U0009, SRC072-U0035, SRC072-U0036, SRC072-U0037, SRC072-U0038, SRC048-U0080, SRC048-U0081, SRC048-U0082, SRC048-U0083, SRC048-U0084, SRC048-U0085, SRC048-U0086, SRC048-U0087, SRC048-U0088, SRC048-U0089, SRC048-U0090, SRC048-U0091, SRC048-U0092, SRC048-U0093, SRC048-U0094, SRC048-U0095
+
+UISEM-019-SRC072-U0016-F03
+field | agent claim data, timeline, attachments
+Each case has an evidence workspace with claim data, timeline and attachments.
+Authorized tenant staff within effective grant boundary, deny-wins permissions and action-specific MFA/dual-control; no cross-realm or self-escalation authority
+Owner: domains/10 section8, api/05 dual-control and Files/evidence owners
+Context: SRC072-U0004, SRC070-U0014, SRC070-U0015, SRC070-U0016, SRC072-U0042, SRC125-U0012, SRC125-U0010, SRC125-U0011, SRC125-U0031, SRC125-U0032, SRC125-U0033, SRC125-U0034, SRC125-U0035, SRC125-U0036, SRC125-U0037, SRC125-U0038, SRC125-U0039, SRC125-U0040, SRC125-U0041, SRC125-U0042, SRC125-U0043, SRC011-U0004, SRC011-U0005, SRC011-U0006, SRC011-U0007, SRC011-U0008, SRC011-U0009, SRC072-U0035, SRC072-U0036, SRC072-U0037, SRC072-U0038, SRC048-U0080, SRC048-U0081, SRC048-U0082, SRC048-U0083, SRC048-U0084, SRC048-U0085, SRC048-U0086, SRC048-U0087, SRC048-U0088, SRC048-U0089, SRC048-U0090, SRC048-U0091, SRC048-U0092, SRC048-U0093, SRC048-U0094, SRC048-U0095
+
+UISEM-019-SRC072-U0016-F04
+action | the three exits as separate flows
+Expose exactly the three section4 financial exits as separate flows; this does not suppress required evidence/read controls.
+Authorized tenant staff within effective grant boundary, deny-wins permissions and action-specific MFA/dual-control; no cross-realm or self-escalation authority
+Owner: domains/10 section8, api/05 dual-control and Files/evidence owners
+Context: SRC072-U0004, SRC070-U0014, SRC070-U0015, SRC070-U0016, SRC072-U0042, SRC125-U0012, SRC125-U0010, SRC125-U0011, SRC125-U0031, SRC125-U0032, SRC125-U0033, SRC125-U0034, SRC125-U0035, SRC125-U0036, SRC125-U0037, SRC125-U0038, SRC125-U0039, SRC125-U0040, SRC125-U0041, SRC125-U0042, SRC125-U0043, SRC011-U0004, SRC011-U0005, SRC011-U0006, SRC011-U0007, SRC011-U0008, SRC011-U0009, SRC072-U0035, SRC072-U0036, SRC072-U0037, SRC072-U0038, SRC048-U0080, SRC048-U0081, SRC048-U0082, SRC048-U0083, SRC048-U0084, SRC048-U0085, SRC048-U0086, SRC048-U0087, SRC048-U0088, SRC048-U0089, SRC048-U0090, SRC048-U0091, SRC048-U0092, SRC048-U0093, SRC048-U0094, SRC048-U0095
+
+UISEM-019-SRC072-U0017-F01
+field | agent, original entry link, amount, age, status, posted link
+Pending reversals list the six named obligation fields and entry links from domains06.
+Authorized tenant staff within effective grant boundary, deny-wins permissions and action-specific MFA/dual-control; no cross-realm or self-escalation authority
+Owner: domains/06/30, api/05 and lifecycle/recovery owners
+Context: SRC072-U0004, SRC070-U0014, SRC070-U0015, SRC070-U0016, SRC072-U0042, SRC125-U0012, SRC125-U0010, SRC125-U0011, SRC125-U0031, SRC125-U0032, SRC125-U0033, SRC125-U0034, SRC125-U0035, SRC125-U0036, SRC125-U0037, SRC125-U0038, SRC125-U0039, SRC125-U0040, SRC125-U0041, SRC125-U0042, SRC125-U0043, SRC011-U0004, SRC011-U0005, SRC011-U0006, SRC011-U0007, SRC011-U0008, SRC011-U0009, SRC072-U0052, SRC072-U0053, SRC072-U0054, SRC011-U0015, SRC011-U0046, SRC011-U0062
+
+UISEM-019-SRC072-U0017-F02
+field | eligible-entry picker, full-amount prefill, evidence; MFA
+Creating an obligation uses an eligible-entry picker, full amount, evidence and MFA.
+Authorized tenant staff within effective grant boundary, deny-wins permissions and action-specific MFA/dual-control; no cross-realm or self-escalation authority
+Owner: domains/06/30, api/05 and lifecycle/recovery owners
+Context: SRC072-U0004, SRC070-U0014, SRC070-U0015, SRC070-U0016, SRC072-U0042, SRC125-U0012, SRC125-U0010, SRC125-U0011, SRC125-U0031, SRC125-U0032, SRC125-U0033, SRC125-U0034, SRC125-U0035, SRC125-U0036, SRC125-U0037, SRC125-U0038, SRC125-U0039, SRC125-U0040, SRC125-U0041, SRC125-U0042, SRC125-U0043, SRC011-U0004, SRC011-U0005, SRC011-U0006, SRC011-U0007, SRC011-U0008, SRC011-U0009, SRC072-U0052, SRC072-U0053, SRC072-U0054, SRC011-U0015, SRC011-U0046, SRC011-U0062
+
+UISEM-019-SRC072-U0017-F03
+authority | `ledger.create_pending_reversal`
+Obligation creation requires the named ledger permission.
+Authorized tenant staff within effective grant boundary, deny-wins permissions and action-specific MFA/dual-control; no cross-realm or self-escalation authority
+Owner: domains/06/30, api/05 and lifecycle/recovery owners
+Context: SRC072-U0004, SRC070-U0014, SRC070-U0015, SRC070-U0016, SRC072-U0042, SRC125-U0012, SRC125-U0010, SRC125-U0011, SRC125-U0031, SRC125-U0032, SRC125-U0033, SRC125-U0034, SRC125-U0035, SRC125-U0036, SRC125-U0037, SRC125-U0038, SRC125-U0039, SRC125-U0040, SRC125-U0041, SRC125-U0042, SRC125-U0043, SRC011-U0004, SRC011-U0005, SRC011-U0006, SRC011-U0007, SRC011-U0008, SRC011-U0009, SRC072-U0052, SRC072-U0053, SRC072-U0054, SRC011-U0015, SRC011-U0046, SRC011-U0062
+
+UISEM-019-SRC072-U0017-F04
+navigation | linked debt-resolution case entry
+Provide navigation to the associated debt-resolution case.
+Authorized tenant staff within effective grant boundary, deny-wins permissions and action-specific MFA/dual-control; no cross-realm or self-escalation authority
+Owner: domains/06/30, api/05 and lifecycle/recovery owners
+Context: SRC072-U0004, SRC070-U0014, SRC070-U0015, SRC070-U0016, SRC072-U0042, SRC125-U0012, SRC125-U0010, SRC125-U0011, SRC125-U0031, SRC125-U0032, SRC125-U0033, SRC125-U0034, SRC125-U0035, SRC125-U0036, SRC125-U0037, SRC125-U0038, SRC125-U0039, SRC125-U0040, SRC125-U0041, SRC125-U0042, SRC125-U0043, SRC011-U0004, SRC011-U0005, SRC011-U0006, SRC011-U0007, SRC011-U0008, SRC011-U0009, SRC072-U0052, SRC072-U0053, SRC072-U0054, SRC011-U0015, SRC011-U0046, SRC011-U0062
+
+UISEM-019-SRC072-U0017-F05
+state | separate OUTSTANDING, POSTED (recovered) and WRITTEN_OFF outcome filters
+Keep outstanding, recovered and written-off outcome filters separate.
+Authorized tenant staff within effective grant boundary, deny-wins permissions and action-specific MFA/dual-control; no cross-realm or self-escalation authority
+Owner: domains/06/30, api/05 and lifecycle/recovery owners
+Context: SRC072-U0004, SRC070-U0014, SRC070-U0015, SRC070-U0016, SRC072-U0042, SRC125-U0012, SRC125-U0010, SRC125-U0011, SRC125-U0031, SRC125-U0032, SRC125-U0033, SRC125-U0034, SRC125-U0035, SRC125-U0036, SRC125-U0037, SRC125-U0038, SRC125-U0039, SRC125-U0040, SRC125-U0041, SRC125-U0042, SRC125-U0043, SRC011-U0004, SRC011-U0005, SRC011-U0006, SRC011-U0007, SRC011-U0008, SRC011-U0009, SRC072-U0052, SRC072-U0053, SRC072-U0054, SRC011-U0015, SRC011-U0046, SRC011-U0062
+
+UISEM-019-SRC072-U0017-F06
+financial | never combining written-off amounts with recovery
+Written-off amounts must not be counted or labeled as recovered money.
+Authorized tenant staff within effective grant boundary, deny-wins permissions and action-specific MFA/dual-control; no cross-realm or self-escalation authority
+Owner: domains/06/30, api/05 and lifecycle/recovery owners
+Context: SRC072-U0004, SRC070-U0014, SRC070-U0015, SRC070-U0016, SRC072-U0042, SRC125-U0012, SRC125-U0010, SRC125-U0011, SRC125-U0031, SRC125-U0032, SRC125-U0033, SRC125-U0034, SRC125-U0035, SRC125-U0036, SRC125-U0037, SRC125-U0038, SRC125-U0039, SRC125-U0040, SRC125-U0041, SRC125-U0042, SRC125-U0043, SRC011-U0004, SRC011-U0005, SRC011-U0006, SRC011-U0007, SRC011-U0008, SRC011-U0009, SRC072-U0052, SRC072-U0053, SRC072-U0054, SRC011-U0015, SRC011-U0046, SRC011-U0062
+
+UISEM-019-SRC072-U0017-F07
+authority | `agents.release_risk_freeze`
+Release-risk-freeze requires its own permission and is a separate action from obligation resolution.
+Authorized tenant staff within effective grant boundary, deny-wins permissions and action-specific MFA/dual-control; no cross-realm or self-escalation authority
+Owner: domains/06/30, api/05 and lifecycle/recovery owners
+Context: SRC072-U0004, SRC070-U0014, SRC070-U0015, SRC070-U0016, SRC072-U0042, SRC125-U0012, SRC125-U0010, SRC125-U0011, SRC125-U0031, SRC125-U0032, SRC125-U0033, SRC125-U0034, SRC125-U0035, SRC125-U0036, SRC125-U0037, SRC125-U0038, SRC125-U0039, SRC125-U0040, SRC125-U0041, SRC125-U0042, SRC125-U0043, SRC011-U0004, SRC011-U0005, SRC011-U0006, SRC011-U0007, SRC011-U0008, SRC011-U0009, SRC072-U0052, SRC072-U0053, SRC072-U0054, SRC011-U0015, SRC011-U0046, SRC011-U0062
+
+UISEM-019-SRC072-U0017-F08
+action | zero-outstanding verification and a separate reason/decision
+The release screen checks zero outstanding and captures a separate reason/decision; satisfying an obligation does not automatically release restrictions.
+Authorized tenant staff within effective grant boundary, deny-wins permissions and action-specific MFA/dual-control; no cross-realm or self-escalation authority
+Owner: domains/06/30, api/05 and lifecycle/recovery owners
+Context: SRC072-U0004, SRC070-U0014, SRC070-U0015, SRC070-U0016, SRC072-U0042, SRC125-U0012, SRC125-U0010, SRC125-U0011, SRC125-U0031, SRC125-U0032, SRC125-U0033, SRC125-U0034, SRC125-U0035, SRC125-U0036, SRC125-U0037, SRC125-U0038, SRC125-U0039, SRC125-U0040, SRC125-U0041, SRC125-U0042, SRC125-U0043, SRC011-U0004, SRC011-U0005, SRC011-U0006, SRC011-U0007, SRC011-U0008, SRC011-U0009, SRC072-U0052, SRC072-U0053, SRC072-U0054, SRC011-U0015, SRC011-U0046, SRC011-U0062
+
+UISEM-019-SRC072-U0018-F01
+field | status, presence, AVAILABLE, open work, rank
+The agent roster presents the five supplied operational fields and filters.
+Authorized tenant staff within effective grant boundary, deny-wins permissions and action-specific MFA/dual-control; no cross-realm or self-escalation authority
+Owner: domains/02–05, api/05 and lifecycle/agent-detail owners
+Context: SRC072-U0004, SRC070-U0014, SRC070-U0015, SRC070-U0016, SRC072-U0042, SRC125-U0012, SRC125-U0010, SRC125-U0011, SRC125-U0031, SRC125-U0032, SRC125-U0033, SRC125-U0034, SRC125-U0035, SRC125-U0036, SRC125-U0037, SRC125-U0038, SRC125-U0039, SRC125-U0040, SRC125-U0041, SRC125-U0042, SRC125-U0043, SRC011-U0004, SRC011-U0005, SRC011-U0006, SRC011-U0007, SRC011-U0008, SRC011-U0009
+
+UISEM-019-SRC072-U0018-F02
+navigation | profile, lifecycle
+Agent detail includes profile and lifecycle tabs.
+Authorized tenant staff within effective grant boundary, deny-wins permissions and action-specific MFA/dual-control; no cross-realm or self-escalation authority
+Owner: domains/02–05, api/05 and lifecycle/agent-detail owners
+Context: SRC072-U0004, SRC070-U0014, SRC070-U0015, SRC070-U0016, SRC072-U0042, SRC125-U0012, SRC125-U0010, SRC125-U0011, SRC125-U0031, SRC125-U0032, SRC125-U0033, SRC125-U0034, SRC125-U0035, SRC125-U0036, SRC125-U0037, SRC125-U0038, SRC125-U0039, SRC125-U0040, SRC125-U0041, SRC125-U0042, SRC125-U0043, SRC011-U0004, SRC011-U0005, SRC011-U0006, SRC011-U0007, SRC011-U0008, SRC011-U0009
+
+UISEM-019-SRC072-U0018-F03
+action | transition buttons per `domains/02 §2` matrix
+Lifecycle actions follow the owner transition matrix and reason-dialog requirements.
+Authorized tenant staff within effective grant boundary, deny-wins permissions and action-specific MFA/dual-control; no cross-realm or self-escalation authority
+Owner: domains/02–05, api/05 and lifecycle/agent-detail owners
+Context: SRC072-U0004, SRC070-U0014, SRC070-U0015, SRC070-U0016, SRC072-U0042, SRC125-U0012, SRC125-U0010, SRC125-U0011, SRC125-U0031, SRC125-U0032, SRC125-U0033, SRC125-U0034, SRC125-U0035, SRC125-U0036, SRC125-U0037, SRC125-U0038, SRC125-U0039, SRC125-U0040, SRC125-U0041, SRC125-U0042, SRC125-U0043, SRC011-U0004, SRC011-U0005, SRC011-U0006, SRC011-U0007, SRC011-U0008, SRC011-U0009
+
+UISEM-019-SRC072-U0018-F04
+safety | block/risk-freeze dangerous-framed
+Blocking and risk freezing use the dangerous-action frame.
+Authorized tenant staff within effective grant boundary, deny-wins permissions and action-specific MFA/dual-control; no cross-realm or self-escalation authority
+Owner: domains/02–05, api/05 and lifecycle/agent-detail owners
+Context: SRC072-U0004, SRC070-U0014, SRC070-U0015, SRC070-U0016, SRC072-U0042, SRC125-U0012, SRC125-U0010, SRC125-U0011, SRC125-U0031, SRC125-U0032, SRC125-U0033, SRC125-U0034, SRC125-U0035, SRC125-U0036, SRC125-U0037, SRC125-U0038, SRC125-U0039, SRC125-U0040, SRC125-U0041, SRC125-U0042, SRC125-U0043, SRC011-U0004, SRC011-U0005, SRC011-U0006, SRC011-U0007, SRC011-U0008, SRC011-U0009
+
+UISEM-019-SRC072-U0018-F05
+field | float (four numbers + statement + staff ops entry)
+The float tab shows four owner-defined figures, statement and staff-operations navigation.
+Authorized tenant staff within effective grant boundary, deny-wins permissions and action-specific MFA/dual-control; no cross-realm or self-escalation authority
+Owner: domains/02–05, api/05 and lifecycle/agent-detail owners
+Context: SRC072-U0004, SRC070-U0014, SRC070-U0015, SRC070-U0016, SRC072-U0042, SRC125-U0012, SRC125-U0010, SRC125-U0011, SRC125-U0031, SRC125-U0032, SRC125-U0033, SRC125-U0034, SRC125-U0035, SRC125-U0036, SRC125-U0037, SRC125-U0038, SRC125-U0039, SRC125-U0040, SRC125-U0041, SRC125-U0042, SRC125-U0043, SRC011-U0004, SRC011-U0005, SRC011-U0006, SRC011-U0007, SRC011-U0008, SRC011-U0009
+
+UISEM-019-SRC072-U0018-F06
+navigation | limits/overrides, hierarchy, Telegram
+Provide the named account/configuration/relationship integrations as tabs, subject to their separate gates.
+Authorized tenant staff within effective grant boundary, deny-wins permissions and action-specific MFA/dual-control; no cross-realm or self-escalation authority
+Owner: domains/02–05, api/05 and lifecycle/agent-detail owners
+Context: SRC072-U0004, SRC070-U0014, SRC070-U0015, SRC070-U0016, SRC072-U0042, SRC125-U0012, SRC125-U0010, SRC125-U0011, SRC125-U0031, SRC125-U0032, SRC125-U0033, SRC125-U0034, SRC125-U0035, SRC125-U0036, SRC125-U0037, SRC125-U0038, SRC125-U0039, SRC125-U0040, SRC125-U0041, SRC125-U0042, SRC125-U0043, SRC011-U0004, SRC011-U0005, SRC011-U0006, SRC011-U0007, SRC011-U0008, SRC011-U0009
+
+UISEM-019-SRC072-U0018-F07
+action | sessions (revoke)
+The sessions area provides owner-gated revocation.
+Authorized tenant staff within effective grant boundary, deny-wins permissions and action-specific MFA/dual-control; no cross-realm or self-escalation authority
+Owner: domains/02–05, api/05 and lifecycle/agent-detail owners
+Context: SRC072-U0004, SRC070-U0014, SRC070-U0015, SRC070-U0016, SRC072-U0042, SRC125-U0012, SRC125-U0010, SRC125-U0011, SRC125-U0031, SRC125-U0032, SRC125-U0033, SRC125-U0034, SRC125-U0035, SRC125-U0036, SRC125-U0037, SRC125-U0038, SRC125-U0039, SRC125-U0040, SRC125-U0041, SRC125-U0042, SRC125-U0043, SRC011-U0004, SRC011-U0005, SRC011-U0006, SRC011-U0007, SRC011-U0008, SRC011-U0009
+
+UISEM-019-SRC072-U0018-F08
+field | performance, risk flags
+Expose authorized performance and risk flags in agent detail.
+Authorized tenant staff within effective grant boundary, deny-wins permissions and action-specific MFA/dual-control; no cross-realm or self-escalation authority
+Owner: domains/02–05, api/05 and lifecycle/agent-detail owners
+Context: SRC072-U0004, SRC070-U0014, SRC070-U0015, SRC070-U0016, SRC072-U0042, SRC125-U0012, SRC125-U0010, SRC125-U0011, SRC125-U0031, SRC125-U0032, SRC125-U0033, SRC125-U0034, SRC125-U0035, SRC125-U0036, SRC125-U0037, SRC125-U0038, SRC125-U0039, SRC125-U0040, SRC125-U0041, SRC125-U0042, SRC125-U0043, SRC011-U0004, SRC011-U0005, SRC011-U0006, SRC011-U0007, SRC011-U0008, SRC011-U0009
+
+UISEM-019-SRC072-U0019-F01
+action | top-up / deduction / adjustment / reversal forms
+Float Management supplies separate forms for the four named ledger operation types.
+Authorized tenant staff within effective grant boundary, deny-wins permissions and action-specific MFA/dual-control; no cross-realm or self-escalation authority
+Owner: domains/05–06, api/05, security/03 and configured dual-control owners
+Context: SRC072-U0004, SRC070-U0014, SRC070-U0015, SRC070-U0016, SRC072-U0042, SRC125-U0012, SRC125-U0010, SRC125-U0011, SRC125-U0031, SRC125-U0032, SRC125-U0033, SRC125-U0034, SRC125-U0035, SRC125-U0036, SRC125-U0037, SRC125-U0038, SRC125-U0039, SRC125-U0040, SRC125-U0041, SRC125-U0042, SRC125-U0043, SRC011-U0004, SRC011-U0005, SRC011-U0006, SRC011-U0007, SRC011-U0008, SRC011-U0009, SRC011-U0014
+
+UISEM-019-SRC072-U0019-F02
+field | per-type required fields from `domains/05 §6`
+Required fields follow the owning operation type rather than a generic free-form ledger edit.
+Authorized tenant staff within effective grant boundary, deny-wins permissions and action-specific MFA/dual-control; no cross-realm or self-escalation authority
+Owner: domains/05–06, api/05, security/03 and configured dual-control owners
+Context: SRC072-U0004, SRC070-U0014, SRC070-U0015, SRC070-U0016, SRC072-U0042, SRC125-U0012, SRC125-U0010, SRC125-U0011, SRC125-U0031, SRC125-U0032, SRC125-U0033, SRC125-U0034, SRC125-U0035, SRC125-U0036, SRC125-U0037, SRC125-U0038, SRC125-U0039, SRC125-U0040, SRC125-U0041, SRC125-U0042, SRC125-U0043, SRC011-U0004, SRC011-U0005, SRC011-U0006, SRC011-U0007, SRC011-U0008, SRC011-U0009, SRC011-U0014
+
+UISEM-019-SRC072-U0019-F03
+authority | MFA step-up
+Staff ledger operations require the prescribed MFA step-up.
+Authorized tenant staff within effective grant boundary, deny-wins permissions and action-specific MFA/dual-control; no cross-realm or self-escalation authority
+Owner: domains/05–06, api/05, security/03 and configured dual-control owners
+Context: SRC072-U0004, SRC070-U0014, SRC070-U0015, SRC070-U0016, SRC072-U0042, SRC125-U0012, SRC125-U0010, SRC125-U0011, SRC125-U0031, SRC125-U0032, SRC125-U0033, SRC125-U0034, SRC125-U0035, SRC125-U0036, SRC125-U0037, SRC125-U0038, SRC125-U0039, SRC125-U0040, SRC125-U0041, SRC125-U0042, SRC125-U0043, SRC011-U0004, SRC011-U0005, SRC011-U0006, SRC011-U0007, SRC011-U0008, SRC011-U0009, SRC011-U0014
+
+UISEM-019-SRC072-U0019-F04
+authority | optional dual-approval flow when threshold configured
+When the applicable threshold is configured, the owner-defined dual flow applies; the UI cannot decide a new threshold or bypass it.
+Authorized tenant staff within effective grant boundary, deny-wins permissions and action-specific MFA/dual-control; no cross-realm or self-escalation authority
+Owner: domains/05–06, api/05, security/03 and configured dual-control owners
+Context: SRC072-U0004, SRC070-U0014, SRC070-U0015, SRC070-U0016, SRC072-U0042, SRC125-U0012, SRC125-U0010, SRC125-U0011, SRC125-U0031, SRC125-U0032, SRC125-U0033, SRC125-U0034, SRC125-U0035, SRC125-U0036, SRC125-U0037, SRC125-U0038, SRC125-U0039, SRC125-U0040, SRC125-U0041, SRC125-U0042, SRC125-U0043, SRC011-U0004, SRC011-U0005, SRC011-U0006, SRC011-U0007, SRC011-U0008, SRC011-U0009, SRC011-U0014
+
+UISEM-019-SRC072-U0019-F05
+navigation | pending-approvals inbox included
+Include the pending-approvals inbox for applicable operations.
+Authorized tenant staff within effective grant boundary, deny-wins permissions and action-specific MFA/dual-control; no cross-realm or self-escalation authority
+Owner: domains/05–06, api/05, security/03 and configured dual-control owners
+Context: SRC072-U0004, SRC070-U0014, SRC070-U0015, SRC070-U0016, SRC072-U0042, SRC125-U0012, SRC125-U0010, SRC125-U0011, SRC125-U0031, SRC125-U0032, SRC125-U0033, SRC125-U0034, SRC125-U0035, SRC125-U0036, SRC125-U0037, SRC125-U0038, SRC125-U0039, SRC125-U0040, SRC125-U0041, SRC125-U0042, SRC125-U0043, SRC011-U0004, SRC011-U0005, SRC011-U0006, SRC011-U0007, SRC011-U0008, SRC011-U0009, SRC011-U0014
+
+UISEM-019-SRC072-U0019-F06
+navigation | funding reports links
+Provide links to funding reports.
+Authorized tenant staff within effective grant boundary, deny-wins permissions and action-specific MFA/dual-control; no cross-realm or self-escalation authority
+Owner: domains/05–06, api/05, security/03 and configured dual-control owners
+Context: SRC072-U0004, SRC070-U0014, SRC070-U0015, SRC070-U0016, SRC072-U0042, SRC125-U0012, SRC125-U0010, SRC125-U0011, SRC125-U0031, SRC125-U0032, SRC125-U0033, SRC125-U0034, SRC125-U0035, SRC125-U0036, SRC125-U0037, SRC125-U0038, SRC125-U0039, SRC125-U0040, SRC125-U0041, SRC125-U0042, SRC125-U0043, SRC011-U0004, SRC011-U0005, SRC011-U0006, SRC011-U0007, SRC011-U0008, SRC011-U0009, SRC011-U0014
+
+UISEM-019-SRC072-U0020-F01
+authority | `agent_payment_accounts.approve`
+The payment-account approval queue requires its named approval permission.
+Authorized tenant staff within effective grant boundary, deny-wins permissions and action-specific MFA/dual-control; no cross-realm or self-escalation authority
+Owner: domains/04, api/05 and payment-account approval/ceiling owners
+Context: SRC072-U0004, SRC070-U0014, SRC070-U0015, SRC070-U0016, SRC072-U0042, SRC125-U0012, SRC125-U0010, SRC125-U0011, SRC125-U0031, SRC125-U0032, SRC125-U0033, SRC125-U0034, SRC125-U0035, SRC125-U0036, SRC125-U0037, SRC125-U0038, SRC125-U0039, SRC125-U0040, SRC125-U0041, SRC125-U0042, SRC125-U0043, SRC011-U0004, SRC011-U0005, SRC011-U0006, SRC011-U0007, SRC011-U0008, SRC011-U0009
+
+UISEM-019-SRC072-U0020-F02
+state | SLA aging
+Show the owner-defined age/SLA state for queued account reviews.
+Authorized tenant staff within effective grant boundary, deny-wins permissions and action-specific MFA/dual-control; no cross-realm or self-escalation authority
+Owner: domains/04, api/05 and payment-account approval/ceiling owners
+Context: SRC072-U0004, SRC070-U0014, SRC070-U0015, SRC070-U0016, SRC072-U0042, SRC125-U0012, SRC125-U0010, SRC125-U0011, SRC125-U0031, SRC125-U0032, SRC125-U0033, SRC125-U0034, SRC125-U0035, SRC125-U0036, SRC125-U0037, SRC125-U0038, SRC125-U0039, SRC125-U0040, SRC125-U0041, SRC125-U0042, SRC125-U0043, SRC011-U0004, SRC011-U0005, SRC011-U0006, SRC011-U0007, SRC011-U0008, SRC011-U0009
+
+UISEM-019-SRC072-U0020-F03
+navigation | account browser
+Provide the authorized payment-account browser.
+Authorized tenant staff within effective grant boundary, deny-wins permissions and action-specific MFA/dual-control; no cross-realm or self-escalation authority
+Owner: domains/04, api/05 and payment-account approval/ceiling owners
+Context: SRC072-U0004, SRC070-U0014, SRC070-U0015, SRC070-U0016, SRC072-U0042, SRC125-U0012, SRC125-U0010, SRC125-U0011, SRC125-U0031, SRC125-U0032, SRC125-U0033, SRC125-U0034, SRC125-U0035, SRC125-U0036, SRC125-U0037, SRC125-U0038, SRC125-U0039, SRC125-U0040, SRC125-U0041, SRC125-U0042, SRC125-U0043, SRC011-U0004, SRC011-U0005, SRC011-U0006, SRC011-U0007, SRC011-U0008, SRC011-U0009
+
+UISEM-019-SRC072-U0020-F04
+navigation | ceiling-config view
+Provide the ceiling configuration view without inventing an edit permission from this row.
+Authorized tenant staff within effective grant boundary, deny-wins permissions and action-specific MFA/dual-control; no cross-realm or self-escalation authority
+Owner: domains/04, api/05 and payment-account approval/ceiling owners
+Context: SRC072-U0004, SRC070-U0014, SRC070-U0015, SRC070-U0016, SRC072-U0042, SRC125-U0012, SRC125-U0010, SRC125-U0011, SRC125-U0031, SRC125-U0032, SRC125-U0033, SRC125-U0034, SRC125-U0035, SRC125-U0036, SRC125-U0037, SRC125-U0038, SRC125-U0039, SRC125-U0040, SRC125-U0041, SRC125-U0042, SRC125-U0043, SRC011-U0004, SRC011-U0005, SRC011-U0006, SRC011-U0007, SRC011-U0008, SRC011-U0009
+
+UISEM-019-SRC072-U0021-F01
+field | code, label, category, action, impact, active, version, protected-lock icon
+The reason table shows all eight named configuration fields/indicators.
+Authorized tenant staff within effective grant boundary, deny-wins permissions and action-specific MFA/dual-control; no cross-realm or self-escalation authority
+Owner: domains/11, api/05, security/03 and protected catalog owners
+Context: SRC072-U0004, SRC070-U0014, SRC070-U0015, SRC070-U0016, SRC072-U0042, SRC125-U0012, SRC125-U0010, SRC125-U0011, SRC125-U0031, SRC125-U0032, SRC125-U0033, SRC125-U0034, SRC125-U0035, SRC125-U0036, SRC125-U0037, SRC125-U0038, SRC125-U0039, SRC125-U0040, SRC125-U0041, SRC125-U0042, SRC125-U0043, SRC011-U0004, SRC011-U0005, SRC011-U0006, SRC011-U0007, SRC011-U0008, SRC011-U0009, SRC049-U0014, SRC049-U0015, SRC049-U0016, SRC049-U0017, SRC049-U0018, SRC049-U0019, SRC049-U0020, SRC049-U0021, SRC049-U0022, SRC049-U0023, SRC049-U0024, SRC049-U0030, SRC049-U0031, SRC049-U0032, SRC049-U0033, SRC049-U0034, SRC049-U0035, SRC049-U0036, SRC049-U0037, SRC049-U0038, SRC049-U0078, SRC049-U0079, SRC049-U0080, SRC049-U0081, SRC049-U0082, SRC049-U0083, SRC049-U0084, SRC049-U0085
+
+UISEM-019-SRC072-U0021-F02
+action | create/edit dialogs
+Provide distinct create/edit reason dialogs through the reason owner's contract.
+Authorized tenant staff within effective grant boundary, deny-wins permissions and action-specific MFA/dual-control; no cross-realm or self-escalation authority
+Owner: domains/11, api/05, security/03 and protected catalog owners
+Context: SRC072-U0004, SRC070-U0014, SRC070-U0015, SRC070-U0016, SRC072-U0042, SRC125-U0012, SRC125-U0010, SRC125-U0011, SRC125-U0031, SRC125-U0032, SRC125-U0033, SRC125-U0034, SRC125-U0035, SRC125-U0036, SRC125-U0037, SRC125-U0038, SRC125-U0039, SRC125-U0040, SRC125-U0041, SRC125-U0042, SRC125-U0043, SRC011-U0004, SRC011-U0005, SRC011-U0006, SRC011-U0007, SRC011-U0008, SRC011-U0009, SRC049-U0014, SRC049-U0015, SRC049-U0016, SRC049-U0017, SRC049-U0018, SRC049-U0019, SRC049-U0020, SRC049-U0021, SRC049-U0022, SRC049-U0023, SRC049-U0024, SRC049-U0030, SRC049-U0031, SRC049-U0032, SRC049-U0033, SRC049-U0034, SRC049-U0035, SRC049-U0036, SRC049-U0037, SRC049-U0038, SRC049-U0078, SRC049-U0079, SRC049-U0080, SRC049-U0081, SRC049-U0082, SRC049-U0083, SRC049-U0084, SRC049-U0085
+
+UISEM-019-SRC072-U0021-F03
+authority | action/impact changes MFA-framed
+Action and impact changes receive MFA framing, with server authority still decisive.
+Authorized tenant staff within effective grant boundary, deny-wins permissions and action-specific MFA/dual-control; no cross-realm or self-escalation authority
+Owner: domains/11, api/05, security/03 and protected catalog owners
+Context: SRC072-U0004, SRC070-U0014, SRC070-U0015, SRC070-U0016, SRC072-U0042, SRC125-U0012, SRC125-U0010, SRC125-U0011, SRC125-U0031, SRC125-U0032, SRC125-U0033, SRC125-U0034, SRC125-U0035, SRC125-U0036, SRC125-U0037, SRC125-U0038, SRC125-U0039, SRC125-U0040, SRC125-U0041, SRC125-U0042, SRC125-U0043, SRC011-U0004, SRC011-U0005, SRC011-U0006, SRC011-U0007, SRC011-U0008, SRC011-U0009, SRC049-U0014, SRC049-U0015, SRC049-U0016, SRC049-U0017, SRC049-U0018, SRC049-U0019, SRC049-U0020, SRC049-U0021, SRC049-U0022, SRC049-U0023, SRC049-U0024, SRC049-U0030, SRC049-U0031, SRC049-U0032, SRC049-U0033, SRC049-U0034, SRC049-U0035, SRC049-U0036, SRC049-U0037, SRC049-U0038, SRC049-U0078, SRC049-U0079, SRC049-U0080, SRC049-U0081, SRC049-U0082, SRC049-U0083, SRC049-U0084, SRC049-U0085
+
+UISEM-019-SRC072-U0021-F04
+state | version-bump notice
+Explain the version change caused by relevant edits.
+Authorized tenant staff within effective grant boundary, deny-wins permissions and action-specific MFA/dual-control; no cross-realm or self-escalation authority
+Owner: domains/11, api/05, security/03 and protected catalog owners
+Context: SRC072-U0004, SRC070-U0014, SRC070-U0015, SRC070-U0016, SRC072-U0042, SRC125-U0012, SRC125-U0010, SRC125-U0011, SRC125-U0031, SRC125-U0032, SRC125-U0033, SRC125-U0034, SRC125-U0035, SRC125-U0036, SRC125-U0037, SRC125-U0038, SRC125-U0039, SRC125-U0040, SRC125-U0041, SRC125-U0042, SRC125-U0043, SRC011-U0004, SRC011-U0005, SRC011-U0006, SRC011-U0007, SRC011-U0008, SRC011-U0009, SRC049-U0014, SRC049-U0015, SRC049-U0016, SRC049-U0017, SRC049-U0018, SRC049-U0019, SRC049-U0020, SRC049-U0021, SRC049-U0022, SRC049-U0023, SRC049-U0024, SRC049-U0030, SRC049-U0031, SRC049-U0032, SRC049-U0033, SRC049-U0034, SRC049-U0035, SRC049-U0036, SRC049-U0037, SRC049-U0038, SRC049-U0078, SRC049-U0079, SRC049-U0080, SRC049-U0081, SRC049-U0082, SRC049-U0083, SRC049-U0084, SRC049-U0085
+
+UISEM-019-SRC072-U0021-F05
+authority | protected rows read-only on action
+Protected reason actions cannot be edited, including the protected addenda reasons.
+Authorized tenant staff within effective grant boundary, deny-wins permissions and action-specific MFA/dual-control; no cross-realm or self-escalation authority
+Owner: domains/11, api/05, security/03 and protected catalog owners
+Context: SRC072-U0004, SRC070-U0014, SRC070-U0015, SRC070-U0016, SRC072-U0042, SRC125-U0012, SRC125-U0010, SRC125-U0011, SRC125-U0031, SRC125-U0032, SRC125-U0033, SRC125-U0034, SRC125-U0035, SRC125-U0036, SRC125-U0037, SRC125-U0038, SRC125-U0039, SRC125-U0040, SRC125-U0041, SRC125-U0042, SRC125-U0043, SRC011-U0004, SRC011-U0005, SRC011-U0006, SRC011-U0007, SRC011-U0008, SRC011-U0009, SRC049-U0014, SRC049-U0015, SRC049-U0016, SRC049-U0017, SRC049-U0018, SRC049-U0019, SRC049-U0020, SRC049-U0021, SRC049-U0022, SRC049-U0023, SRC049-U0024, SRC049-U0030, SRC049-U0031, SRC049-U0032, SRC049-U0033, SRC049-U0034, SRC049-U0035, SRC049-U0036, SRC049-U0037, SRC049-U0038, SRC049-U0078, SRC049-U0079, SRC049-U0080, SRC049-U0081, SRC049-U0082, SRC049-U0083, SRC049-U0084, SRC049-U0085
+
+UISEM-019-SRC072-U0021-F06
+localization | text-customizable
+Protected reason text may be customized without unlocking its fixed action.
+Authorized tenant staff within effective grant boundary, deny-wins permissions and action-specific MFA/dual-control; no cross-realm or self-escalation authority
+Owner: domains/11, api/05, security/03 and protected catalog owners
+Context: SRC072-U0004, SRC070-U0014, SRC070-U0015, SRC070-U0016, SRC072-U0042, SRC125-U0012, SRC125-U0010, SRC125-U0011, SRC125-U0031, SRC125-U0032, SRC125-U0033, SRC125-U0034, SRC125-U0035, SRC125-U0036, SRC125-U0037, SRC125-U0038, SRC125-U0039, SRC125-U0040, SRC125-U0041, SRC125-U0042, SRC125-U0043, SRC011-U0004, SRC011-U0005, SRC011-U0006, SRC011-U0007, SRC011-U0008, SRC011-U0009, SRC049-U0014, SRC049-U0015, SRC049-U0016, SRC049-U0017, SRC049-U0018, SRC049-U0019, SRC049-U0020, SRC049-U0021, SRC049-U0022, SRC049-U0023, SRC049-U0024, SRC049-U0030, SRC049-U0031, SRC049-U0032, SRC049-U0033, SRC049-U0034, SRC049-U0035, SRC049-U0036, SRC049-U0037, SRC049-U0038, SRC049-U0078, SRC049-U0079, SRC049-U0080, SRC049-U0081, SRC049-U0082, SRC049-U0083, SRC049-U0084, SRC049-U0085
+
+UISEM-019-SRC072-U0021-F07
+action | reorder drag with sort-only note
+Reordering shows the sort-only distinction; it is not a financial behavior change.
+Authorized tenant staff within effective grant boundary, deny-wins permissions and action-specific MFA/dual-control; no cross-realm or self-escalation authority
+Owner: domains/11, api/05, security/03 and protected catalog owners
+Context: SRC072-U0004, SRC070-U0014, SRC070-U0015, SRC070-U0016, SRC072-U0042, SRC125-U0012, SRC125-U0010, SRC125-U0011, SRC125-U0031, SRC125-U0032, SRC125-U0033, SRC125-U0034, SRC125-U0035, SRC125-U0036, SRC125-U0037, SRC125-U0038, SRC125-U0039, SRC125-U0040, SRC125-U0041, SRC125-U0042, SRC125-U0043, SRC011-U0004, SRC011-U0005, SRC011-U0006, SRC011-U0007, SRC011-U0008, SRC011-U0009, SRC049-U0014, SRC049-U0015, SRC049-U0016, SRC049-U0017, SRC049-U0018, SRC049-U0019, SRC049-U0020, SRC049-U0021, SRC049-U0022, SRC049-U0023, SRC049-U0024, SRC049-U0030, SRC049-U0031, SRC049-U0032, SRC049-U0033, SRC049-U0034, SRC049-U0035, SRC049-U0036, SRC049-U0037, SRC049-U0038, SRC049-U0078, SRC049-U0079, SRC049-U0080, SRC049-U0081, SRC049-U0082, SRC049-U0083, SRC049-U0084, SRC049-U0085
+
+UISEM-019-SRC072-U0022-F01
+field | policy editors (weights, thresholds, caps)
+Routing, presence and ranking editors show the owner-defined weights, thresholds and caps without inventing values.
+Authorized tenant staff within effective grant boundary, deny-wins permissions and action-specific MFA/dual-control; no cross-realm or self-escalation authority
+Owner: domains/12–14, api/05 and configuration/version owners
+Context: SRC072-U0004, SRC070-U0014, SRC070-U0015, SRC070-U0016, SRC072-U0042, SRC125-U0012, SRC125-U0010, SRC125-U0011, SRC125-U0031, SRC125-U0032, SRC125-U0033, SRC125-U0034, SRC125-U0035, SRC125-U0036, SRC125-U0037, SRC125-U0038, SRC125-U0039, SRC125-U0040, SRC125-U0041, SRC125-U0042, SRC125-U0043, SRC011-U0004, SRC011-U0005, SRC011-U0006, SRC011-U0007, SRC011-U0008, SRC011-U0009
+
+UISEM-019-SRC072-U0022-F02
+state | config-version display
+Display the configuration version being reviewed.
+Authorized tenant staff within effective grant boundary, deny-wins permissions and action-specific MFA/dual-control; no cross-realm or self-escalation authority
+Owner: domains/12–14, api/05 and configuration/version owners
+Context: SRC072-U0004, SRC070-U0014, SRC070-U0015, SRC070-U0016, SRC072-U0042, SRC125-U0012, SRC125-U0010, SRC125-U0011, SRC125-U0031, SRC125-U0032, SRC125-U0033, SRC125-U0034, SRC125-U0035, SRC125-U0036, SRC125-U0037, SRC125-U0038, SRC125-U0039, SRC125-U0040, SRC125-U0041, SRC125-U0042, SRC125-U0043, SRC011-U0004, SRC011-U0005, SRC011-U0006, SRC011-U0007, SRC011-U0008, SRC011-U0009
+
+UISEM-019-SRC072-U0022-F03
+audit | audited saves
+Configuration saves are audited operations.
+Authorized tenant staff within effective grant boundary, deny-wins permissions and action-specific MFA/dual-control; no cross-realm or self-escalation authority
+Owner: domains/12–14, api/05 and configuration/version owners
+Context: SRC072-U0004, SRC070-U0014, SRC070-U0015, SRC070-U0016, SRC072-U0042, SRC125-U0012, SRC125-U0010, SRC125-U0011, SRC125-U0031, SRC125-U0032, SRC125-U0033, SRC125-U0034, SRC125-U0035, SRC125-U0036, SRC125-U0037, SRC125-U0038, SRC125-U0039, SRC125-U0040, SRC125-U0041, SRC125-U0042, SRC125-U0043, SRC011-U0004, SRC011-U0005, SRC011-U0006, SRC011-U0007, SRC011-U0008, SRC011-U0009
+
+UISEM-019-SRC072-U0022-F04
+state | `STALE_RESOURCE_VERSION` handling
+Handle stale configuration versions through the owning refresh/review contract rather than overwriting silently.
+Authorized tenant staff within effective grant boundary, deny-wins permissions and action-specific MFA/dual-control; no cross-realm or self-escalation authority
+Owner: domains/12–14, api/05 and configuration/version owners
+Context: SRC072-U0004, SRC070-U0014, SRC070-U0015, SRC070-U0016, SRC072-U0042, SRC125-U0012, SRC125-U0010, SRC125-U0011, SRC125-U0031, SRC125-U0032, SRC125-U0033, SRC125-U0034, SRC125-U0035, SRC125-U0036, SRC125-U0037, SRC125-U0038, SRC125-U0039, SRC125-U0040, SRC125-U0041, SRC125-U0042, SRC125-U0043, SRC011-U0004, SRC011-U0005, SRC011-U0006, SRC011-U0007, SRC011-U0008, SRC011-U0009
+
+UISEM-019-SRC072-U0022-F05
+authority | `ranking.run_now`
+The ranking run-now control requires its named permission.
+Authorized tenant staff within effective grant boundary, deny-wins permissions and action-specific MFA/dual-control; no cross-realm or self-escalation authority
+Owner: domains/12–14, api/05 and configuration/version owners
+Context: SRC072-U0004, SRC070-U0014, SRC070-U0015, SRC070-U0016, SRC072-U0042, SRC125-U0012, SRC125-U0010, SRC125-U0011, SRC125-U0031, SRC125-U0032, SRC125-U0033, SRC125-U0034, SRC125-U0035, SRC125-U0036, SRC125-U0037, SRC125-U0038, SRC125-U0039, SRC125-U0040, SRC125-U0041, SRC125-U0042, SRC125-U0043, SRC011-U0004, SRC011-U0005, SRC011-U0006, SRC011-U0007, SRC011-U0008, SRC011-U0009
+
+UISEM-019-SRC072-U0022-F06
+navigation | runs history
+Provide ranking run history.
+Authorized tenant staff within effective grant boundary, deny-wins permissions and action-specific MFA/dual-control; no cross-realm or self-escalation authority
+Owner: domains/12–14, api/05 and configuration/version owners
+Context: SRC072-U0004, SRC070-U0014, SRC070-U0015, SRC070-U0016, SRC072-U0042, SRC125-U0012, SRC125-U0010, SRC125-U0011, SRC125-U0031, SRC125-U0032, SRC125-U0033, SRC125-U0034, SRC125-U0035, SRC125-U0036, SRC125-U0037, SRC125-U0038, SRC125-U0039, SRC125-U0040, SRC125-U0041, SRC125-U0042, SRC125-U0043, SRC011-U0004, SRC011-U0005, SRC011-U0006, SRC011-U0007, SRC011-U0008, SRC011-U0009
+
+UISEM-019-SRC072-U0022-F07
+authority | `ranking.override_agent` / `ranking.remove_override`
+Creating and removing ranking overrides use their respective named permissions.
+Authorized tenant staff within effective grant boundary, deny-wins permissions and action-specific MFA/dual-control; no cross-realm or self-escalation authority
+Owner: domains/12–14, api/05 and configuration/version owners
+Context: SRC072-U0004, SRC070-U0014, SRC070-U0015, SRC070-U0016, SRC072-U0042, SRC125-U0012, SRC125-U0010, SRC125-U0011, SRC125-U0031, SRC125-U0032, SRC125-U0033, SRC125-U0034, SRC125-U0035, SRC125-U0036, SRC125-U0037, SRC125-U0038, SRC125-U0039, SRC125-U0040, SRC125-U0041, SRC125-U0042, SRC125-U0043, SRC011-U0004, SRC011-U0005, SRC011-U0006, SRC011-U0007, SRC011-U0008, SRC011-U0009
+
+UISEM-019-SRC072-U0022-F08
+field | expiry note, badge preview
+The override editor explains expiry and previews the badge.
+Authorized tenant staff within effective grant boundary, deny-wins permissions and action-specific MFA/dual-control; no cross-realm or self-escalation authority
+Owner: domains/12–14, api/05 and configuration/version owners
+Context: SRC072-U0004, SRC070-U0014, SRC070-U0015, SRC070-U0016, SRC072-U0042, SRC125-U0012, SRC125-U0010, SRC125-U0011, SRC125-U0031, SRC125-U0032, SRC125-U0033, SRC125-U0034, SRC125-U0035, SRC125-U0036, SRC125-U0037, SRC125-U0038, SRC125-U0039, SRC125-U0040, SRC125-U0041, SRC125-U0042, SRC125-U0043, SRC011-U0004, SRC011-U0005, SRC011-U0006, SRC011-U0007, SRC011-U0008, SRC011-U0009
+
+UISEM-019-SRC072-U0023-F01
+field | signal feed
+Fraud and Risk contains the authorized signal feed.
+Authorized tenant staff within effective grant boundary, deny-wins permissions and action-specific MFA/dual-control; no cross-realm or self-escalation authority
+Owner: domains/11/15, api/05 and fraud/security owners
+Context: SRC072-U0004, SRC070-U0014, SRC070-U0015, SRC070-U0016, SRC072-U0042, SRC125-U0012, SRC125-U0010, SRC125-U0011, SRC125-U0031, SRC125-U0032, SRC125-U0033, SRC125-U0034, SRC125-U0035, SRC125-U0036, SRC125-U0037, SRC125-U0038, SRC125-U0039, SRC125-U0040, SRC125-U0041, SRC125-U0042, SRC125-U0043, SRC011-U0004, SRC011-U0005, SRC011-U0006, SRC011-U0007, SRC011-U0008, SRC011-U0009
+
+UISEM-019-SRC072-U0023-F02
+query | rule, subject, severity
+The signal feed supports the three named filter dimensions.
+Authorized tenant staff within effective grant boundary, deny-wins permissions and action-specific MFA/dual-control; no cross-realm or self-escalation authority
+Owner: domains/11/15, api/05 and fraud/security owners
+Context: SRC072-U0004, SRC070-U0014, SRC070-U0015, SRC070-U0016, SRC072-U0042, SRC125-U0012, SRC125-U0010, SRC125-U0011, SRC125-U0031, SRC125-U0032, SRC125-U0033, SRC125-U0034, SRC125-U0035, SRC125-U0036, SRC125-U0037, SRC125-U0038, SRC125-U0039, SRC125-U0040, SRC125-U0041, SRC125-U0042, SRC125-U0043, SRC011-U0004, SRC011-U0005, SRC011-U0006, SRC011-U0007, SRC011-U0008, SRC011-U0009
+
+UISEM-019-SRC072-U0023-F03
+action | open/review/confirm/dismiss with notes
+Flag workflow exposes the four named stages/actions with notes under owner transitions.
+Authorized tenant staff within effective grant boundary, deny-wins permissions and action-specific MFA/dual-control; no cross-realm or self-escalation authority
+Owner: domains/11/15, api/05 and fraud/security owners
+Context: SRC072-U0004, SRC070-U0014, SRC070-U0015, SRC070-U0016, SRC072-U0042, SRC125-U0012, SRC125-U0010, SRC125-U0011, SRC125-U0031, SRC125-U0032, SRC125-U0033, SRC125-U0034, SRC125-U0035, SRC125-U0036, SRC125-U0037, SRC125-U0038, SRC125-U0039, SRC125-U0040, SRC125-U0041, SRC125-U0042, SRC125-U0043, SRC011-U0004, SRC011-U0005, SRC011-U0006, SRC011-U0007, SRC011-U0008, SRC011-U0009
+
+UISEM-019-SRC072-U0023-F04
+authority | `fraud.rules.edit` / `fraud.thresholds.edit`
+Rule and threshold editing require their respective permissions.
+Authorized tenant staff within effective grant boundary, deny-wins permissions and action-specific MFA/dual-control; no cross-realm or self-escalation authority
+Owner: domains/11/15, api/05 and fraud/security owners
+Context: SRC072-U0004, SRC070-U0014, SRC070-U0015, SRC070-U0016, SRC072-U0042, SRC125-U0012, SRC125-U0010, SRC125-U0011, SRC125-U0031, SRC125-U0032, SRC125-U0033, SRC125-U0034, SRC125-U0035, SRC125-U0036, SRC125-U0037, SRC125-U0038, SRC125-U0039, SRC125-U0040, SRC125-U0041, SRC125-U0042, SRC125-U0043, SRC011-U0004, SRC011-U0005, SRC011-U0006, SRC011-U0007, SRC011-U0008, SRC011-U0009
+
+UISEM-019-SRC072-U0023-F05
+navigation | cherry-picking cases view
+Include the domains11 section9 cherry-picking cases view.
+Authorized tenant staff within effective grant boundary, deny-wins permissions and action-specific MFA/dual-control; no cross-realm or self-escalation authority
+Owner: domains/11/15, api/05 and fraud/security owners
+Context: SRC072-U0004, SRC070-U0014, SRC070-U0015, SRC070-U0016, SRC072-U0042, SRC125-U0012, SRC125-U0010, SRC125-U0011, SRC125-U0031, SRC125-U0032, SRC125-U0033, SRC125-U0034, SRC125-U0035, SRC125-U0036, SRC125-U0037, SRC125-U0038, SRC125-U0039, SRC125-U0040, SRC125-U0041, SRC125-U0042, SRC125-U0043, SRC011-U0004, SRC011-U0005, SRC011-U0006, SRC011-U0007, SRC011-U0008, SRC011-U0009
+
+UISEM-019-SRC072-U0024-F01
+structure | catalog per `domains/20`
+Reports follow the owner report catalog, not a UI-invented report list.
+Authorized tenant staff within effective grant boundary, deny-wins permissions and action-specific MFA/dual-control; no cross-realm or self-escalation authority
+Owner: domains/20, api/02/03/05 and statement/Files owners
+Context: SRC072-U0004, SRC070-U0014, SRC070-U0015, SRC070-U0016, SRC072-U0042, SRC125-U0012, SRC125-U0010, SRC125-U0011, SRC125-U0031, SRC125-U0032, SRC125-U0033, SRC125-U0034, SRC125-U0035, SRC125-U0036, SRC125-U0037, SRC125-U0038, SRC125-U0039, SRC125-U0040, SRC125-U0041, SRC125-U0042, SRC125-U0043, SRC011-U0004, SRC011-U0005, SRC011-U0006, SRC011-U0007, SRC011-U0008, SRC011-U0009, SRC072-U0048, SRC072-U0049, SRC011-U0066
+
+UISEM-019-SRC072-U0024-F02
+field | amount basis
+Every report labels its amount basis.
+Authorized tenant staff within effective grant boundary, deny-wins permissions and action-specific MFA/dual-control; no cross-realm or self-escalation authority
+Owner: domains/20, api/02/03/05 and statement/Files owners
+Context: SRC072-U0004, SRC070-U0014, SRC070-U0015, SRC070-U0016, SRC072-U0042, SRC125-U0012, SRC125-U0010, SRC125-U0011, SRC125-U0031, SRC125-U0032, SRC125-U0033, SRC125-U0034, SRC125-U0035, SRC125-U0036, SRC125-U0037, SRC125-U0038, SRC125-U0039, SRC125-U0040, SRC125-U0041, SRC125-U0042, SRC125-U0043, SRC011-U0004, SRC011-U0005, SRC011-U0006, SRC011-U0007, SRC011-U0008, SRC011-U0009, SRC072-U0048, SRC072-U0049, SRC011-U0066
+
+UISEM-019-SRC072-U0024-F03
+field | creation/finality date basis
+Every report labels whether its dates reflect creation or finality; those windows need not coincide.
+Authorized tenant staff within effective grant boundary, deny-wins permissions and action-specific MFA/dual-control; no cross-realm or self-escalation authority
+Owner: domains/20, api/02/03/05 and statement/Files owners
+Context: SRC072-U0004, SRC070-U0014, SRC070-U0015, SRC070-U0016, SRC072-U0042, SRC125-U0012, SRC125-U0010, SRC125-U0011, SRC125-U0031, SRC125-U0032, SRC125-U0033, SRC125-U0034, SRC125-U0035, SRC125-U0036, SRC125-U0037, SRC125-U0038, SRC125-U0039, SRC125-U0040, SRC125-U0041, SRC125-U0042, SRC125-U0043, SRC011-U0004, SRC011-U0005, SRC011-U0006, SRC011-U0007, SRC011-U0008, SRC011-U0009, SRC072-U0048, SRC072-U0049, SRC011-U0066
+
+UISEM-019-SRC072-U0024-F04
+field | currency and source separation
+Reports label currency and preserve the separation of financial sources.
+Authorized tenant staff within effective grant boundary, deny-wins permissions and action-specific MFA/dual-control; no cross-realm or self-escalation authority
+Owner: domains/20, api/02/03/05 and statement/Files owners
+Context: SRC072-U0004, SRC070-U0014, SRC070-U0015, SRC070-U0016, SRC072-U0042, SRC125-U0012, SRC125-U0010, SRC125-U0011, SRC125-U0031, SRC125-U0032, SRC125-U0033, SRC125-U0034, SRC125-U0035, SRC125-U0036, SRC125-U0037, SRC125-U0038, SRC125-U0039, SRC125-U0040, SRC125-U0041, SRC125-U0042, SRC125-U0043, SRC011-U0004, SRC011-U0005, SRC011-U0006, SRC011-U0007, SRC011-U0008, SRC011-U0009, SRC072-U0048, SRC072-U0049, SRC011-U0066
+
+UISEM-019-SRC072-U0024-F05
+state | OPEN/CLOSING/FINAL and revision notices
+Daily statements expose their persisted state and revision notices under section6A; provisional data must not be labeled final.
+Authorized tenant staff within effective grant boundary, deny-wins permissions and action-specific MFA/dual-control; no cross-realm or self-escalation authority
+Owner: domains/20, api/02/03/05 and statement/Files owners
+Context: SRC072-U0004, SRC070-U0014, SRC070-U0015, SRC070-U0016, SRC072-U0042, SRC125-U0012, SRC125-U0010, SRC125-U0011, SRC125-U0031, SRC125-U0032, SRC125-U0033, SRC125-U0034, SRC125-U0035, SRC125-U0036, SRC125-U0037, SRC125-U0038, SRC125-U0039, SRC125-U0040, SRC125-U0041, SRC125-U0042, SRC125-U0043, SRC011-U0004, SRC011-U0005, SRC011-U0006, SRC011-U0007, SRC011-U0008, SRC011-U0009, SRC072-U0048, SRC072-U0049, SRC011-U0066
+
+UISEM-019-SRC072-U0024-F06
+authority | `reports.<id>.export`
+Report export requires the specific catalog report export permission; the placeholder is not a literal grant.
+Authorized tenant staff within effective grant boundary, deny-wins permissions and action-specific MFA/dual-control; no cross-realm or self-escalation authority
+Owner: domains/20, api/02/03/05 and statement/Files owners
+Context: SRC072-U0004, SRC070-U0014, SRC070-U0015, SRC070-U0016, SRC072-U0042, SRC125-U0012, SRC125-U0010, SRC125-U0011, SRC125-U0031, SRC125-U0032, SRC125-U0033, SRC125-U0034, SRC125-U0035, SRC125-U0036, SRC125-U0037, SRC125-U0038, SRC125-U0039, SRC125-U0040, SRC125-U0041, SRC125-U0042, SRC125-U0043, SRC011-U0004, SRC011-U0005, SRC011-U0006, SRC011-U0007, SRC011-U0008, SRC011-U0009, SRC072-U0048, SRC072-U0049, SRC011-U0066
+
+UISEM-019-SRC072-U0024-F07
+audit | audited, tenant-scoped artifacts
+Export requests are audited and their artifacts stay tenant-scoped.
+Authorized tenant staff within effective grant boundary, deny-wins permissions and action-specific MFA/dual-control; no cross-realm or self-escalation authority
+Owner: domains/20, api/02/03/05 and statement/Files owners
+Context: SRC072-U0004, SRC070-U0014, SRC070-U0015, SRC070-U0016, SRC072-U0042, SRC125-U0012, SRC125-U0010, SRC125-U0011, SRC125-U0031, SRC125-U0032, SRC125-U0033, SRC125-U0034, SRC125-U0035, SRC125-U0036, SRC125-U0037, SRC125-U0038, SRC125-U0039, SRC125-U0040, SRC125-U0041, SRC125-U0042, SRC125-U0043, SRC011-U0004, SRC011-U0005, SRC011-U0006, SRC011-U0007, SRC011-U0008, SRC011-U0009, SRC072-U0048, SRC072-U0049, SRC011-U0066
+
+UISEM-019-SRC072-U0025-F01
+action | unified ref/player search
+Support Lookup searches references and players within authorized scope.
+Authorized tenant staff within effective grant boundary, deny-wins permissions and action-specific MFA/dual-control; no cross-realm or self-escalation authority
+Owner: api/05 and security/03 support timeline/privacy owners
+Context: SRC072-U0004, SRC070-U0014, SRC070-U0015, SRC070-U0016, SRC072-U0042, SRC125-U0012, SRC125-U0010, SRC125-U0011, SRC125-U0031, SRC125-U0032, SRC125-U0033, SRC125-U0034, SRC125-U0035, SRC125-U0036, SRC125-U0037, SRC125-U0038, SRC125-U0039, SRC125-U0040, SRC125-U0041, SRC125-U0042, SRC125-U0043, SRC011-U0004, SRC011-U0005, SRC011-U0006, SRC011-U0007, SRC011-U0008, SRC011-U0009
+
+UISEM-019-SRC072-U0025-F02
+field | immutable timeline view
+Search opens the supplied immutable timeline view.
+Authorized tenant staff within effective grant boundary, deny-wins permissions and action-specific MFA/dual-control; no cross-realm or self-escalation authority
+Owner: api/05 and security/03 support timeline/privacy owners
+Context: SRC072-U0004, SRC070-U0014, SRC070-U0015, SRC070-U0016, SRC072-U0042, SRC125-U0012, SRC125-U0010, SRC125-U0011, SRC125-U0031, SRC125-U0032, SRC125-U0033, SRC125-U0034, SRC125-U0035, SRC125-U0036, SRC125-U0037, SRC125-U0038, SRC125-U0039, SRC125-U0040, SRC125-U0041, SRC125-U0042, SRC125-U0043, SRC011-U0004, SRC011-U0005, SRC011-U0006, SRC011-U0007, SRC011-U0008, SRC011-U0009
+
+UISEM-019-SRC072-U0025-F03
+authority | `support_lookup.view_sensitive`
+Sensitive expansions require the named permission; ordinary lookup does not authorize unmasking.
+Authorized tenant staff within effective grant boundary, deny-wins permissions and action-specific MFA/dual-control; no cross-realm or self-escalation authority
+Owner: api/05 and security/03 support timeline/privacy owners
+Context: SRC072-U0004, SRC070-U0014, SRC070-U0015, SRC070-U0016, SRC072-U0042, SRC125-U0012, SRC125-U0010, SRC125-U0011, SRC125-U0031, SRC125-U0032, SRC125-U0033, SRC125-U0034, SRC125-U0035, SRC125-U0036, SRC125-U0037, SRC125-U0038, SRC125-U0039, SRC125-U0040, SRC125-U0041, SRC125-U0042, SRC125-U0043, SRC011-U0004, SRC011-U0005, SRC011-U0006, SRC011-U0007, SRC011-U0008, SRC011-U0009
+
+UISEM-019-SRC072-U0026-F01
+query | actor/entity/action/time filters
+The audit browser supports the four named filter dimensions.
+Authorized tenant staff within effective grant boundary, deny-wins permissions and action-specific MFA/dual-control; no cross-realm or self-escalation authority
+Owner: api/05 and security audit/export owners
+Context: SRC072-U0004, SRC070-U0014, SRC070-U0015, SRC070-U0016, SRC072-U0042, SRC125-U0012, SRC125-U0010, SRC125-U0011, SRC125-U0031, SRC125-U0032, SRC125-U0033, SRC125-U0034, SRC125-U0035, SRC125-U0036, SRC125-U0037, SRC125-U0038, SRC125-U0039, SRC125-U0040, SRC125-U0041, SRC125-U0042, SRC125-U0043, SRC011-U0004, SRC011-U0005, SRC011-U0006, SRC011-U0007, SRC011-U0008, SRC011-U0009
+
+UISEM-019-SRC072-U0026-F02
+field | before/after diff view
+Provide the audit event's before/after difference view.
+Authorized tenant staff within effective grant boundary, deny-wins permissions and action-specific MFA/dual-control; no cross-realm or self-escalation authority
+Owner: api/05 and security audit/export owners
+Context: SRC072-U0004, SRC070-U0014, SRC070-U0015, SRC070-U0016, SRC072-U0042, SRC125-U0012, SRC125-U0010, SRC125-U0011, SRC125-U0031, SRC125-U0032, SRC125-U0033, SRC125-U0034, SRC125-U0035, SRC125-U0036, SRC125-U0037, SRC125-U0038, SRC125-U0039, SRC125-U0040, SRC125-U0041, SRC125-U0042, SRC125-U0043, SRC011-U0004, SRC011-U0005, SRC011-U0006, SRC011-U0007, SRC011-U0008, SRC011-U0009
+
+UISEM-019-SRC072-U0026-F03
+authority | export gated
+Audit export remains permission-gated; this row does not supply a new permission string.
+Authorized tenant staff within effective grant boundary, deny-wins permissions and action-specific MFA/dual-control; no cross-realm or self-escalation authority
+Owner: api/05 and security audit/export owners
+Context: SRC072-U0004, SRC070-U0014, SRC070-U0015, SRC070-U0016, SRC072-U0042, SRC125-U0012, SRC125-U0010, SRC125-U0011, SRC125-U0031, SRC125-U0032, SRC125-U0033, SRC125-U0034, SRC125-U0035, SRC125-U0036, SRC125-U0037, SRC125-U0038, SRC125-U0039, SRC125-U0040, SRC125-U0041, SRC125-U0042, SRC125-U0043, SRC011-U0004, SRC011-U0005, SRC011-U0006, SRC011-U0007, SRC011-U0008, SRC011-U0009
+
+UISEM-019-SRC072-U0027-F01
+authority | grant-boundary view
+Role editing is bounded by the tenant's owning grant boundary.
+Authorized tenant staff within effective grant boundary, deny-wins permissions and action-specific MFA/dual-control; no cross-realm or self-escalation authority
+Owner: security/03/13, api/05 and org/dual-control owners
+Context: SRC072-U0004, SRC070-U0014, SRC070-U0015, SRC070-U0016, SRC072-U0042, SRC125-U0012, SRC125-U0010, SRC125-U0011, SRC125-U0031, SRC125-U0032, SRC125-U0033, SRC125-U0034, SRC125-U0035, SRC125-U0036, SRC125-U0037, SRC125-U0038, SRC125-U0039, SRC125-U0040, SRC125-U0041, SRC125-U0042, SRC125-U0043, SRC011-U0004, SRC011-U0005, SRC011-U0006, SRC011-U0007, SRC011-U0008, SRC011-U0009
+
+UISEM-019-SRC072-U0027-F02
+state | not granted to your tenant
+Render out-of-boundary permissions locked with the stated explanation.
+Authorized tenant staff within effective grant boundary, deny-wins permissions and action-specific MFA/dual-control; no cross-realm or self-escalation authority
+Owner: security/03/13, api/05 and org/dual-control owners
+Context: SRC072-U0004, SRC070-U0014, SRC070-U0015, SRC070-U0016, SRC072-U0042, SRC125-U0012, SRC125-U0010, SRC125-U0011, SRC125-U0031, SRC125-U0032, SRC125-U0033, SRC125-U0034, SRC125-U0035, SRC125-U0036, SRC125-U0037, SRC125-U0038, SRC125-U0039, SRC125-U0040, SRC125-U0041, SRC125-U0042, SRC125-U0043, SRC011-U0004, SRC011-U0005, SRC011-U0006, SRC011-U0007, SRC011-U0008, SRC011-U0009
+
+UISEM-019-SRC072-U0027-F03
+authority | no-self rule surfaced
+The user overrides editor visibly surfaces the no-self rule and relies on server enforcement.
+Authorized tenant staff within effective grant boundary, deny-wins permissions and action-specific MFA/dual-control; no cross-realm or self-escalation authority
+Owner: security/03/13, api/05 and org/dual-control owners
+Context: SRC072-U0004, SRC070-U0014, SRC070-U0015, SRC070-U0016, SRC072-U0042, SRC125-U0012, SRC125-U0010, SRC125-U0011, SRC125-U0031, SRC125-U0032, SRC125-U0033, SRC125-U0034, SRC125-U0035, SRC125-U0036, SRC125-U0037, SRC125-U0038, SRC125-U0039, SRC125-U0040, SRC125-U0041, SRC125-U0042, SRC125-U0043, SRC011-U0004, SRC011-U0005, SRC011-U0006, SRC011-U0007, SRC011-U0008, SRC011-U0009
+
+UISEM-019-SRC072-U0027-F04
+authority | dangerous grants MFA-framed
+Dangerous grants use the required MFA frame.
+Authorized tenant staff within effective grant boundary, deny-wins permissions and action-specific MFA/dual-control; no cross-realm or self-escalation authority
+Owner: security/03/13, api/05 and org/dual-control owners
+Context: SRC072-U0004, SRC070-U0014, SRC070-U0015, SRC070-U0016, SRC072-U0042, SRC125-U0012, SRC125-U0010, SRC125-U0011, SRC125-U0031, SRC125-U0032, SRC125-U0033, SRC125-U0034, SRC125-U0035, SRC125-U0036, SRC125-U0037, SRC125-U0038, SRC125-U0039, SRC125-U0040, SRC125-U0041, SRC125-U0042, SRC125-U0043, SRC011-U0004, SRC011-U0005, SRC011-U0006, SRC011-U0007, SRC011-U0008, SRC011-U0009
+
+UISEM-019-SRC072-U0027-F05
+navigation | dual-approval inbox for maker/checker items
+Maker/checker items appear in the user/role area and contextually in their originating workflows.
+Authorized tenant staff within effective grant boundary, deny-wins permissions and action-specific MFA/dual-control; no cross-realm or self-escalation authority
+Owner: security/03/13, api/05 and org/dual-control owners
+Context: SRC072-U0004, SRC070-U0014, SRC070-U0015, SRC070-U0016, SRC072-U0042, SRC125-U0012, SRC125-U0010, SRC125-U0011, SRC125-U0031, SRC125-U0032, SRC125-U0033, SRC125-U0034, SRC125-U0035, SRC125-U0036, SRC125-U0037, SRC125-U0038, SRC125-U0039, SRC125-U0040, SRC125-U0041, SRC125-U0042, SRC125-U0043, SRC011-U0004, SRC011-U0005, SRC011-U0006, SRC011-U0007, SRC011-U0008, SRC011-U0009
+
+UISEM-019-SRC072-U0028-F01
+structure | catalog-driven list rendered from the effective-feature projection
+The feature list renders the owner effective-feature projection and its catalog.
+Authorized tenant staff within effective grant boundary, deny-wins permissions and action-specific MFA/dual-control; no cross-realm or self-escalation authority
+Owner: domains/28, api/05 and feature catalog/boundary owners
+Context: SRC072-U0004, SRC070-U0014, SRC070-U0015, SRC070-U0016, SRC072-U0042, SRC125-U0012, SRC125-U0010, SRC125-U0011, SRC125-U0031, SRC125-U0032, SRC125-U0033, SRC125-U0034, SRC125-U0035, SRC125-U0036, SRC125-U0037, SRC125-U0038, SRC125-U0039, SRC125-U0040, SRC125-U0041, SRC125-U0042, SRC125-U0043, SRC011-U0004, SRC011-U0005, SRC011-U0006, SRC011-U0007, SRC011-U0008, SRC011-U0009, SRC067-U0047
+
+UISEM-019-SRC072-U0028-F02
+authority | not available to your tenant
+An excised boundary feature is locked with the stated tenant-availability explanation.
+Authorized tenant staff within effective grant boundary, deny-wins permissions and action-specific MFA/dual-control; no cross-realm or self-escalation authority
+Owner: domains/28, api/05 and feature catalog/boundary owners
+Context: SRC072-U0004, SRC070-U0014, SRC070-U0015, SRC070-U0016, SRC072-U0042, SRC125-U0012, SRC125-U0010, SRC125-U0011, SRC125-U0031, SRC125-U0032, SRC125-U0033, SRC125-U0034, SRC125-U0035, SRC125-U0036, SRC125-U0037, SRC125-U0038, SRC125-U0039, SRC125-U0040, SRC125-U0041, SRC125-U0042, SRC125-U0043, SRC011-U0004, SRC011-U0005, SRC011-U0006, SRC011-U0007, SRC011-U0008, SRC011-U0009, SRC067-U0047
+
+UISEM-019-SRC072-U0028-F03
+field | tenant setting, per-key config
+Show the tenant setting and each key's owner-defined configuration.
+Authorized tenant staff within effective grant boundary, deny-wins permissions and action-specific MFA/dual-control; no cross-realm or self-escalation authority
+Owner: domains/28, api/05 and feature catalog/boundary owners
+Context: SRC072-U0004, SRC070-U0014, SRC070-U0015, SRC070-U0016, SRC072-U0042, SRC125-U0012, SRC125-U0010, SRC125-U0011, SRC125-U0031, SRC125-U0032, SRC125-U0033, SRC125-U0034, SRC125-U0035, SRC125-U0036, SRC125-U0037, SRC125-U0038, SRC125-U0039, SRC125-U0040, SRC125-U0041, SRC125-U0042, SRC125-U0043, SRC011-U0004, SRC011-U0005, SRC011-U0006, SRC011-U0007, SRC011-U0008, SRC011-U0009, SRC067-U0047
+
+UISEM-019-SRC072-U0028-F04
+financial | proof threshold as string money
+Money-valued proof thresholds remain decimal strings, not browser float calculations.
+Authorized tenant staff within effective grant boundary, deny-wins permissions and action-specific MFA/dual-control; no cross-realm or self-escalation authority
+Owner: domains/28, api/05 and feature catalog/boundary owners
+Context: SRC072-U0004, SRC070-U0014, SRC070-U0015, SRC070-U0016, SRC072-U0042, SRC125-U0012, SRC125-U0010, SRC125-U0011, SRC125-U0031, SRC125-U0032, SRC125-U0033, SRC125-U0034, SRC125-U0035, SRC125-U0036, SRC125-U0037, SRC125-U0038, SRC125-U0039, SRC125-U0040, SRC125-U0041, SRC125-U0042, SRC125-U0043, SRC011-U0004, SRC011-U0005, SRC011-U0006, SRC011-U0007, SRC011-U0008, SRC011-U0009, SRC067-U0047
+
+UISEM-019-SRC072-U0028-F05
+state | effectively off: <dependency>
+Show the effective dependency-off explanation for unavailable dependent features.
+Authorized tenant staff within effective grant boundary, deny-wins permissions and action-specific MFA/dual-control; no cross-realm or self-escalation authority
+Owner: domains/28, api/05 and feature catalog/boundary owners
+Context: SRC072-U0004, SRC070-U0014, SRC070-U0015, SRC070-U0016, SRC072-U0042, SRC125-U0012, SRC125-U0010, SRC125-U0011, SRC125-U0031, SRC125-U0032, SRC125-U0033, SRC125-U0034, SRC125-U0035, SRC125-U0036, SRC125-U0037, SRC125-U0038, SRC125-U0039, SRC125-U0040, SRC125-U0041, SRC125-U0042, SRC125-U0043, SRC011-U0004, SRC011-U0005, SRC011-U0006, SRC011-U0007, SRC011-U0008, SRC011-U0009, SRC067-U0047
+
+UISEM-019-SRC072-U0028-F06
+authority | `settings.features.edit`
+Feature setting changes require the named permission.
+Authorized tenant staff within effective grant boundary, deny-wins permissions and action-specific MFA/dual-control; no cross-realm or self-escalation authority
+Owner: domains/28, api/05 and feature catalog/boundary owners
+Context: SRC072-U0004, SRC070-U0014, SRC070-U0015, SRC070-U0016, SRC072-U0042, SRC125-U0012, SRC125-U0010, SRC125-U0011, SRC125-U0031, SRC125-U0032, SRC125-U0033, SRC125-U0034, SRC125-U0035, SRC125-U0036, SRC125-U0037, SRC125-U0038, SRC125-U0039, SRC125-U0040, SRC125-U0041, SRC125-U0042, SRC125-U0043, SRC011-U0004, SRC011-U0005, SRC011-U0006, SRC011-U0007, SRC011-U0008, SRC011-U0009, SRC067-U0047
+
+UISEM-019-SRC072-U0028-F07
+authority | MFA-framed for money-adjacent keys
+Money-adjacent keys use the applicable MFA frame.
+Authorized tenant staff within effective grant boundary, deny-wins permissions and action-specific MFA/dual-control; no cross-realm or self-escalation authority
+Owner: domains/28, api/05 and feature catalog/boundary owners
+Context: SRC072-U0004, SRC070-U0014, SRC070-U0015, SRC070-U0016, SRC072-U0042, SRC125-U0012, SRC125-U0010, SRC125-U0011, SRC125-U0031, SRC125-U0032, SRC125-U0033, SRC125-U0034, SRC125-U0035, SRC125-U0036, SRC125-U0037, SRC125-U0038, SRC125-U0039, SRC125-U0040, SRC125-U0041, SRC125-U0042, SRC125-U0043, SRC011-U0004, SRC011-U0005, SRC011-U0006, SRC011-U0007, SRC011-U0008, SRC011-U0009, SRC067-U0047
+
+UISEM-019-SRC072-U0028-F08
+state | in-flight work continues
+Every change shows the in-flight-work notice; UI toggles do not imply cancellation of existing work.
+Authorized tenant staff within effective grant boundary, deny-wins permissions and action-specific MFA/dual-control; no cross-realm or self-escalation authority
+Owner: domains/28, api/05 and feature catalog/boundary owners
+Context: SRC072-U0004, SRC070-U0014, SRC070-U0015, SRC070-U0016, SRC072-U0042, SRC125-U0012, SRC125-U0010, SRC125-U0011, SRC125-U0031, SRC125-U0032, SRC125-U0033, SRC125-U0034, SRC125-U0035, SRC125-U0036, SRC125-U0037, SRC125-U0038, SRC125-U0039, SRC125-U0040, SRC125-U0041, SRC125-U0042, SRC125-U0043, SRC011-U0004, SRC011-U0005, SRC011-U0006, SRC011-U0007, SRC011-U0008, SRC011-U0009, SRC067-U0047
+
+UISEM-019-SRC072-U0028-F09
+state | `STALE_RESOURCE_VERSION` refetch
+Version conflict triggers the owning refetch/review path.
+Authorized tenant staff within effective grant boundary, deny-wins permissions and action-specific MFA/dual-control; no cross-realm or self-escalation authority
+Owner: domains/28, api/05 and feature catalog/boundary owners
+Context: SRC072-U0004, SRC070-U0014, SRC070-U0015, SRC070-U0016, SRC072-U0042, SRC125-U0012, SRC125-U0010, SRC125-U0011, SRC125-U0031, SRC125-U0032, SRC125-U0033, SRC125-U0034, SRC125-U0035, SRC125-U0036, SRC125-U0037, SRC125-U0038, SRC125-U0039, SRC125-U0040, SRC125-U0041, SRC125-U0042, SRC125-U0043, SRC011-U0004, SRC011-U0005, SRC011-U0006, SRC011-U0007, SRC011-U0008, SRC011-U0009, SRC067-U0047
+
+UISEM-019-SRC072-U0028-F10
+structure | never lists a key absent from the catalog
+Do not list or fabricate a feature key missing from the catalog.
+Authorized tenant staff within effective grant boundary, deny-wins permissions and action-specific MFA/dual-control; no cross-realm or self-escalation authority
+Owner: domains/28, api/05 and feature catalog/boundary owners
+Context: SRC072-U0004, SRC070-U0014, SRC070-U0015, SRC070-U0016, SRC072-U0042, SRC125-U0012, SRC125-U0010, SRC125-U0011, SRC125-U0031, SRC125-U0032, SRC125-U0033, SRC125-U0034, SRC125-U0035, SRC125-U0036, SRC125-U0037, SRC125-U0038, SRC125-U0039, SRC125-U0040, SRC125-U0041, SRC125-U0042, SRC125-U0043, SRC011-U0004, SRC011-U0005, SRC011-U0006, SRC011-U0007, SRC011-U0008, SRC011-U0009, SRC067-U0047
+
+UISEM-019-SRC072-U0029-F01
+field | closing statement per tenant-local day/month
+Float Control presents the owner statement for the applicable tenant-local day/month, preserving persisted historical windows.
+Authorized tenant staff within effective grant boundary, deny-wins permissions and action-specific MFA/dual-control; no cross-realm or self-escalation authority
+Owner: domains/26/20, api/05 and float-control statement/export owners
+Context: SRC072-U0004, SRC070-U0014, SRC070-U0015, SRC070-U0016, SRC072-U0042, SRC125-U0012, SRC125-U0010, SRC125-U0011, SRC125-U0031, SRC125-U0032, SRC125-U0033, SRC125-U0034, SRC125-U0035, SRC125-U0036, SRC125-U0037, SRC125-U0038, SRC125-U0039, SRC125-U0040, SRC125-U0041, SRC125-U0042, SRC125-U0043, SRC011-U0004, SRC011-U0005, SRC011-U0006, SRC011-U0007, SRC011-U0008, SRC011-U0009, SRC072-U0048, SRC072-U0049
+
+UISEM-019-SRC072-U0029-F02
+navigation | twelve-type drill-down to entries
+Provide drill-down from the twelve owner entry types to their entries.
+Authorized tenant staff within effective grant boundary, deny-wins permissions and action-specific MFA/dual-control; no cross-realm or self-escalation authority
+Owner: domains/26/20, api/05 and float-control statement/export owners
+Context: SRC072-U0004, SRC070-U0014, SRC070-U0015, SRC070-U0016, SRC072-U0042, SRC125-U0012, SRC125-U0010, SRC125-U0011, SRC125-U0031, SRC125-U0032, SRC125-U0033, SRC125-U0034, SRC125-U0035, SRC125-U0036, SRC125-U0037, SRC125-U0038, SRC125-U0039, SRC125-U0040, SRC125-U0041, SRC125-U0042, SRC125-U0043, SRC011-U0004, SRC011-U0005, SRC011-U0006, SRC011-U0007, SRC011-U0008, SRC011-U0009, SRC072-U0048, SRC072-U0049
+
+UISEM-019-SRC072-U0029-F03
+financial | memo lines (never netted)
+Memo lines remain separate and are never netted into balances or totals.
+Authorized tenant staff within effective grant boundary, deny-wins permissions and action-specific MFA/dual-control; no cross-realm or self-escalation authority
+Owner: domains/26/20, api/05 and float-control statement/export owners
+Context: SRC072-U0004, SRC070-U0014, SRC070-U0015, SRC070-U0016, SRC072-U0042, SRC125-U0012, SRC125-U0010, SRC125-U0011, SRC125-U0031, SRC125-U0032, SRC125-U0033, SRC125-U0034, SRC125-U0035, SRC125-U0036, SRC125-U0037, SRC125-U0038, SRC125-U0039, SRC125-U0040, SRC125-U0041, SRC125-U0042, SRC125-U0043, SRC011-U0004, SRC011-U0005, SRC011-U0006, SRC011-U0007, SRC011-U0008, SRC011-U0009, SRC072-U0048, SRC072-U0049
+
+UISEM-019-SRC072-U0029-F04
+navigation | outstanding-obligations list
+Memo lines link to the outstanding-obligations list.
+Authorized tenant staff within effective grant boundary, deny-wins permissions and action-specific MFA/dual-control; no cross-realm or self-escalation authority
+Owner: domains/26/20, api/05 and float-control statement/export owners
+Context: SRC072-U0004, SRC070-U0014, SRC070-U0015, SRC070-U0016, SRC072-U0042, SRC125-U0012, SRC125-U0010, SRC125-U0011, SRC125-U0031, SRC125-U0032, SRC125-U0033, SRC125-U0034, SRC125-U0035, SRC125-U0036, SRC125-U0037, SRC125-U0038, SRC125-U0039, SRC125-U0040, SRC125-U0041, SRC125-U0042, SRC125-U0043, SRC011-U0004, SRC011-U0005, SRC011-U0006, SRC011-U0007, SRC011-U0008, SRC011-U0009, SRC072-U0048, SRC072-U0049
+
+UISEM-019-SRC072-U0029-F05
+field | evidence-coverage gauge
+Show the supplied evidence-coverage gauge.
+Authorized tenant staff within effective grant boundary, deny-wins permissions and action-specific MFA/dual-control; no cross-realm or self-escalation authority
+Owner: domains/26/20, api/05 and float-control statement/export owners
+Context: SRC072-U0004, SRC070-U0014, SRC070-U0015, SRC070-U0016, SRC072-U0042, SRC125-U0012, SRC125-U0010, SRC125-U0011, SRC125-U0031, SRC125-U0032, SRC125-U0033, SRC125-U0034, SRC125-U0035, SRC125-U0036, SRC125-U0037, SRC125-U0038, SRC125-U0039, SRC125-U0040, SRC125-U0041, SRC125-U0042, SRC125-U0043, SRC011-U0004, SRC011-U0005, SRC011-U0006, SRC011-U0007, SRC011-U0008, SRC011-U0009, SRC072-U0048, SRC072-U0049
+
+UISEM-019-SRC072-U0029-F06
+authority | `reports.float_control.export`, dangerous class, masked, string money
+Float-control export uses the named permission and dangerous class, masked data and decimal-string money.
+Authorized tenant staff within effective grant boundary, deny-wins permissions and action-specific MFA/dual-control; no cross-realm or self-escalation authority
+Owner: domains/26/20, api/05 and float-control statement/export owners
+Context: SRC072-U0004, SRC070-U0014, SRC070-U0015, SRC070-U0016, SRC072-U0042, SRC125-U0012, SRC125-U0010, SRC125-U0011, SRC125-U0031, SRC125-U0032, SRC125-U0033, SRC125-U0034, SRC125-U0035, SRC125-U0036, SRC125-U0037, SRC125-U0038, SRC125-U0039, SRC125-U0040, SRC125-U0041, SRC125-U0042, SRC125-U0043, SRC011-U0004, SRC011-U0005, SRC011-U0006, SRC011-U0007, SRC011-U0008, SRC011-U0009, SRC072-U0048, SRC072-U0049
+
+UISEM-019-SRC072-U0029-F07
+state | data as of
+Show the projector-supplied data-as-of label.
+Authorized tenant staff within effective grant boundary, deny-wins permissions and action-specific MFA/dual-control; no cross-realm or self-escalation authority
+Owner: domains/26/20, api/05 and float-control statement/export owners
+Context: SRC072-U0004, SRC070-U0014, SRC070-U0015, SRC070-U0016, SRC072-U0042, SRC125-U0012, SRC125-U0010, SRC125-U0011, SRC125-U0031, SRC125-U0032, SRC125-U0033, SRC125-U0034, SRC125-U0035, SRC125-U0036, SRC125-U0037, SRC125-U0038, SRC125-U0039, SRC125-U0040, SRC125-U0041, SRC125-U0042, SRC125-U0043, SRC011-U0004, SRC011-U0005, SRC011-U0006, SRC011-U0007, SRC011-U0008, SRC011-U0009, SRC072-U0048, SRC072-U0049
+
+UISEM-019-SRC072-U0030-F01
+state | review-SLA countdown
+The finance queue shows the owner review-SLA countdown.
+Authorized tenant staff within effective grant boundary, deny-wins permissions and action-specific MFA/dual-control; no cross-realm or self-escalation authority
+Owner: domains/29, api/05, security/03/13 and funding/Files/dual-control owners
+Context: SRC072-U0004, SRC070-U0014, SRC070-U0015, SRC070-U0016, SRC072-U0042, SRC125-U0012, SRC125-U0010, SRC125-U0011, SRC125-U0031, SRC125-U0032, SRC125-U0033, SRC125-U0034, SRC125-U0035, SRC125-U0036, SRC125-U0037, SRC125-U0038, SRC125-U0039, SRC125-U0040, SRC125-U0041, SRC125-U0042, SRC125-U0043, SRC011-U0004, SRC011-U0005, SRC011-U0006, SRC011-U0007, SRC011-U0008, SRC011-U0009, SRC067-U0021, SRC067-U0030, SRC067-U0031, SRC067-U0069, SRC067-U0073, SRC067-U0074, SRC067-U0034, SRC067-U0035, SRC067-U0036, SRC011-U0026
+
+UISEM-019-SRC072-U0030-F02
+action | claim-for-review
+Provide the owner-gated claim-for-review action.
+Authorized tenant staff within effective grant boundary, deny-wins permissions and action-specific MFA/dual-control; no cross-realm or self-escalation authority
+Owner: domains/29, api/05, security/03/13 and funding/Files/dual-control owners
+Context: SRC072-U0004, SRC070-U0014, SRC070-U0015, SRC070-U0016, SRC072-U0042, SRC125-U0012, SRC125-U0010, SRC125-U0011, SRC125-U0031, SRC125-U0032, SRC125-U0033, SRC125-U0034, SRC125-U0035, SRC125-U0036, SRC125-U0037, SRC125-U0038, SRC125-U0039, SRC125-U0040, SRC125-U0041, SRC125-U0042, SRC125-U0043, SRC011-U0004, SRC011-U0005, SRC011-U0006, SRC011-U0007, SRC011-U0008, SRC011-U0009, SRC067-U0021, SRC067-U0030, SRC067-U0031, SRC067-U0069, SRC067-U0073, SRC067-U0074, SRC067-U0034, SRC067-U0035, SRC067-U0036, SRC011-U0026
+
+UISEM-019-SRC072-U0030-F03
+privacy | scanned proof only
+The evidence viewer shows only scanned proof admitted by the funding owner; this does not define admission policy for unrelated upload types.
+Authorized tenant staff within effective grant boundary, deny-wins permissions and action-specific MFA/dual-control; no cross-realm or self-escalation authority
+Owner: domains/29, api/05, security/03/13 and funding/Files/dual-control owners
+Context: SRC072-U0004, SRC070-U0014, SRC070-U0015, SRC070-U0016, SRC072-U0042, SRC125-U0012, SRC125-U0010, SRC125-U0011, SRC125-U0031, SRC125-U0032, SRC125-U0033, SRC125-U0034, SRC125-U0035, SRC125-U0036, SRC125-U0037, SRC125-U0038, SRC125-U0039, SRC125-U0040, SRC125-U0041, SRC125-U0042, SRC125-U0043, SRC011-U0004, SRC011-U0005, SRC011-U0006, SRC011-U0007, SRC011-U0008, SRC011-U0009, SRC067-U0021, SRC067-U0030, SRC067-U0031, SRC067-U0069, SRC067-U0073, SRC067-U0074, SRC067-U0034, SRC067-U0035, SRC067-U0036, SRC011-U0026
+
+UISEM-019-SRC072-U0030-F04
+state | proof digest reuse flagged
+Flag reused proof digests from owner detection.
+Authorized tenant staff within effective grant boundary, deny-wins permissions and action-specific MFA/dual-control; no cross-realm or self-escalation authority
+Owner: domains/29, api/05, security/03/13 and funding/Files/dual-control owners
+Context: SRC072-U0004, SRC070-U0014, SRC070-U0015, SRC070-U0016, SRC072-U0042, SRC125-U0012, SRC125-U0010, SRC125-U0011, SRC125-U0031, SRC125-U0032, SRC125-U0033, SRC125-U0034, SRC125-U0035, SRC125-U0036, SRC125-U0037, SRC125-U0038, SRC125-U0039, SRC125-U0040, SRC125-U0041, SRC125-U0042, SRC125-U0043, SRC011-U0004, SRC011-U0005, SRC011-U0006, SRC011-U0007, SRC011-U0008, SRC011-U0009, SRC067-U0021, SRC067-U0030, SRC067-U0031, SRC067-U0069, SRC067-U0073, SRC067-U0074, SRC067-U0034, SRC067-U0035, SRC067-U0036, SRC011-U0026
+
+UISEM-019-SRC072-U0030-F05
+authority | approve (MFA; dual where D-50.9/DEC-022 requires
+Approval uses MFA and the required D-50.9/DEC-022 dual-control conditions; the UI does not invent threshold values.
+Authorized tenant staff within effective grant boundary, deny-wins permissions and action-specific MFA/dual-control; no cross-realm or self-escalation authority
+Owner: domains/29, api/05, security/03/13 and funding/Files/dual-control owners
+Context: SRC072-U0004, SRC070-U0014, SRC070-U0015, SRC070-U0016, SRC072-U0042, SRC125-U0012, SRC125-U0010, SRC125-U0011, SRC125-U0031, SRC125-U0032, SRC125-U0033, SRC125-U0034, SRC125-U0035, SRC125-U0036, SRC125-U0037, SRC125-U0038, SRC125-U0039, SRC125-U0040, SRC125-U0041, SRC125-U0042, SRC125-U0043, SRC011-U0004, SRC011-U0005, SRC011-U0006, SRC011-U0007, SRC011-U0008, SRC011-U0009, SRC067-U0021, SRC067-U0030, SRC067-U0031, SRC067-U0069, SRC067-U0073, SRC067-U0074, SRC067-U0034, SRC067-U0035, SRC067-U0036, SRC011-U0026
+
+UISEM-019-SRC072-U0030-F06
+navigation | dual inbox item surfaces here
+Applicable dual-approval items appear in the funding queue context.
+Authorized tenant staff within effective grant boundary, deny-wins permissions and action-specific MFA/dual-control; no cross-realm or self-escalation authority
+Owner: domains/29, api/05, security/03/13 and funding/Files/dual-control owners
+Context: SRC072-U0004, SRC070-U0014, SRC070-U0015, SRC070-U0016, SRC072-U0042, SRC125-U0012, SRC125-U0010, SRC125-U0011, SRC125-U0031, SRC125-U0032, SRC125-U0033, SRC125-U0034, SRC125-U0035, SRC125-U0036, SRC125-U0037, SRC125-U0038, SRC125-U0039, SRC125-U0040, SRC125-U0041, SRC125-U0042, SRC125-U0043, SRC011-U0004, SRC011-U0005, SRC011-U0006, SRC011-U0007, SRC011-U0008, SRC011-U0009, SRC067-U0021, SRC067-U0030, SRC067-U0031, SRC067-U0069, SRC067-U0073, SRC067-U0074, SRC067-U0034, SRC067-U0035, SRC067-U0036, SRC011-U0026
+
+UISEM-019-SRC072-U0030-F07
+action | reject with reason
+Rejection requires a reason.
+Authorized tenant staff within effective grant boundary, deny-wins permissions and action-specific MFA/dual-control; no cross-realm or self-escalation authority
+Owner: domains/29, api/05, security/03/13 and funding/Files/dual-control owners
+Context: SRC072-U0004, SRC070-U0014, SRC070-U0015, SRC070-U0016, SRC072-U0042, SRC125-U0012, SRC125-U0010, SRC125-U0011, SRC125-U0031, SRC125-U0032, SRC125-U0033, SRC125-U0034, SRC125-U0035, SRC125-U0036, SRC125-U0037, SRC125-U0038, SRC125-U0039, SRC125-U0040, SRC125-U0041, SRC125-U0042, SRC125-U0043, SRC011-U0004, SRC011-U0005, SRC011-U0006, SRC011-U0007, SRC011-U0008, SRC011-U0009, SRC067-U0021, SRC067-U0030, SRC067-U0031, SRC067-U0069, SRC067-U0073, SRC067-U0074, SRC067-U0034, SRC067-U0035, SRC067-U0036, SRC011-U0026
+
+UISEM-019-SRC072-U0030-F08
+authority | approve control is disabled for the request's reviewer on cash-outs
+A cash-out reviewer cannot approve that request; the control visibly reflects the owner segregation rule.
+Authorized tenant staff within effective grant boundary, deny-wins permissions and action-specific MFA/dual-control; no cross-realm or self-escalation authority
+Owner: domains/29, api/05, security/03/13 and funding/Files/dual-control owners
+Context: SRC072-U0004, SRC070-U0014, SRC070-U0015, SRC070-U0016, SRC072-U0042, SRC125-U0012, SRC125-U0010, SRC125-U0011, SRC125-U0031, SRC125-U0032, SRC125-U0033, SRC125-U0034, SRC125-U0035, SRC125-U0036, SRC125-U0037, SRC125-U0038, SRC125-U0039, SRC125-U0040, SRC125-U0041, SRC125-U0042, SRC125-U0043, SRC011-U0004, SRC011-U0005, SRC011-U0006, SRC011-U0007, SRC011-U0008, SRC011-U0009, SRC067-U0021, SRC067-U0030, SRC067-U0031, SRC067-U0069, SRC067-U0073, SRC067-U0074, SRC067-U0034, SRC067-U0035, SRC067-U0036, SRC011-U0026
+
+UISEM-019-SRC072-U0030-F09
+financial | resulting `AVAILABLE` impact line
+Show the supplied resulting AVAILABLE consequence of approval.
+Authorized tenant staff within effective grant boundary, deny-wins permissions and action-specific MFA/dual-control; no cross-realm or self-escalation authority
+Owner: domains/29, api/05, security/03/13 and funding/Files/dual-control owners
+Context: SRC072-U0004, SRC070-U0014, SRC070-U0015, SRC070-U0016, SRC072-U0042, SRC125-U0012, SRC125-U0010, SRC125-U0011, SRC125-U0031, SRC125-U0032, SRC125-U0033, SRC125-U0034, SRC125-U0035, SRC125-U0036, SRC125-U0037, SRC125-U0038, SRC125-U0039, SRC125-U0040, SRC125-U0041, SRC125-U0042, SRC125-U0043, SRC011-U0004, SRC011-U0005, SRC011-U0006, SRC011-U0007, SRC011-U0008, SRC011-U0009, SRC067-U0021, SRC067-U0030, SRC067-U0031, SRC067-U0069, SRC067-U0073, SRC067-U0074, SRC067-U0034, SRC067-U0035, SRC067-U0036, SRC011-U0026
+
+UISEM-019-SRC072-U0030-F10
+state | never renders a float balance change before `EXECUTED`
+Do not render an executed float change while a funding request remains in a pre-execution state.
+Authorized tenant staff within effective grant boundary, deny-wins permissions and action-specific MFA/dual-control; no cross-realm or self-escalation authority
+Owner: domains/29, api/05, security/03/13 and funding/Files/dual-control owners
+Context: SRC072-U0004, SRC070-U0014, SRC070-U0015, SRC070-U0016, SRC072-U0042, SRC125-U0012, SRC125-U0010, SRC125-U0011, SRC125-U0031, SRC125-U0032, SRC125-U0033, SRC125-U0034, SRC125-U0035, SRC125-U0036, SRC125-U0037, SRC125-U0038, SRC125-U0039, SRC125-U0040, SRC125-U0041, SRC125-U0042, SRC125-U0043, SRC011-U0004, SRC011-U0005, SRC011-U0006, SRC011-U0007, SRC011-U0008, SRC011-U0009, SRC067-U0021, SRC067-U0030, SRC067-U0031, SRC067-U0069, SRC067-U0073, SRC067-U0074, SRC067-U0034, SRC067-U0035, SRC067-U0036, SRC011-U0026
+
+UISEM-019-SRC072-U0031-F01
+field | event content vs original credit
+The provider-reversal workbench compares event content with the original credit.
+Authorized tenant staff within effective grant boundary, deny-wins permissions and action-specific MFA/dual-control; no cross-realm or self-escalation authority
+Owner: domains/25, api/05 and provider-reversal/lifecycle owners
+Context: SRC072-U0004, SRC070-U0014, SRC070-U0015, SRC070-U0016, SRC072-U0042, SRC125-U0012, SRC125-U0010, SRC125-U0011, SRC125-U0031, SRC125-U0032, SRC125-U0033, SRC125-U0034, SRC125-U0035, SRC125-U0036, SRC125-U0037, SRC125-U0038, SRC125-U0039, SRC125-U0040, SRC125-U0041, SRC125-U0042, SRC125-U0043, SRC011-U0004, SRC011-U0005, SRC011-U0006, SRC011-U0007, SRC011-U0008, SRC011-U0009, SRC011-U0029
+
+UISEM-019-SRC072-U0031-F02
+field | player/agent history
+Include the authorized player and agent history.
+Authorized tenant staff within effective grant boundary, deny-wins permissions and action-specific MFA/dual-control; no cross-realm or self-escalation authority
+Owner: domains/25, api/05 and provider-reversal/lifecycle owners
+Context: SRC072-U0004, SRC070-U0014, SRC070-U0015, SRC070-U0016, SRC072-U0042, SRC125-U0012, SRC125-U0010, SRC125-U0011, SRC125-U0031, SRC125-U0032, SRC125-U0033, SRC125-U0034, SRC125-U0035, SRC125-U0036, SRC125-U0037, SRC125-U0038, SRC125-U0039, SRC125-U0040, SRC125-U0041, SRC125-U0042, SRC125-U0043, SRC011-U0004, SRC011-U0005, SRC011-U0006, SRC011-U0007, SRC011-U0008, SRC011-U0009, SRC011-U0029
+
+UISEM-019-SRC072-U0031-F03
+authority | `RESOLVED_AGENT_RECREDITED` — dual, MFA, evidence mandatory
+The agent-recredit verdict requires evidence, MFA and independent dual control through its owner flow.
+Authorized tenant staff within effective grant boundary, deny-wins permissions and action-specific MFA/dual-control; no cross-realm or self-escalation authority
+Owner: domains/25, api/05 and provider-reversal/lifecycle owners
+Context: SRC072-U0004, SRC070-U0014, SRC070-U0015, SRC070-U0016, SRC072-U0042, SRC125-U0012, SRC125-U0010, SRC125-U0011, SRC125-U0031, SRC125-U0032, SRC125-U0033, SRC125-U0034, SRC125-U0035, SRC125-U0036, SRC125-U0037, SRC125-U0038, SRC125-U0039, SRC125-U0040, SRC125-U0041, SRC125-U0042, SRC125-U0043, SRC011-U0004, SRC011-U0005, SRC011-U0006, SRC011-U0007, SRC011-U0008, SRC011-U0009, SRC011-U0029
+
+UISEM-019-SRC072-U0031-F04
+action | `RESOLVED_NO_RECREDIT` — case outcome + lifecycle action
+The no-recredit verdict records its case outcome and applicable lifecycle action, not an inferred direct ledger edit.
+Authorized tenant staff within effective grant boundary, deny-wins permissions and action-specific MFA/dual-control; no cross-realm or self-escalation authority
+Owner: domains/25, api/05 and provider-reversal/lifecycle owners
+Context: SRC072-U0004, SRC070-U0014, SRC070-U0015, SRC070-U0016, SRC072-U0042, SRC125-U0012, SRC125-U0010, SRC125-U0011, SRC125-U0031, SRC125-U0032, SRC125-U0033, SRC125-U0034, SRC125-U0035, SRC125-U0036, SRC125-U0037, SRC125-U0038, SRC125-U0039, SRC125-U0040, SRC125-U0041, SRC125-U0042, SRC125-U0043, SRC011-U0004, SRC011-U0005, SRC011-U0006, SRC011-U0007, SRC011-U0008, SRC011-U0009, SRC011-U0029
+
+UISEM-019-SRC072-U0031-F05
+structure | no direct ledger control exists on this screen
+Do not expose direct ledger controls on the provider-reversal case workbench.
+Authorized tenant staff within effective grant boundary, deny-wins permissions and action-specific MFA/dual-control; no cross-realm or self-escalation authority
+Owner: domains/25, api/05 and provider-reversal/lifecycle owners
+Context: SRC072-U0004, SRC070-U0014, SRC070-U0015, SRC070-U0016, SRC072-U0042, SRC125-U0012, SRC125-U0010, SRC125-U0011, SRC125-U0031, SRC125-U0032, SRC125-U0033, SRC125-U0034, SRC125-U0035, SRC125-U0036, SRC125-U0037, SRC125-U0038, SRC125-U0039, SRC125-U0040, SRC125-U0041, SRC125-U0042, SRC125-U0043, SRC011-U0004, SRC011-U0005, SRC011-U0006, SRC011-U0007, SRC011-U0008, SRC011-U0009, SRC011-U0029
+
+UISEM-019-SRC072-U0032-F01
+scope | per method/direction/provider/all
+Tenant emergency controls support the owner-defined method, direction, provider and all scopes.
+Authorized tenant staff within effective grant boundary, deny-wins permissions and action-specific MFA/dual-control; no cross-realm or self-escalation authority
+Owner: domains/23, api/03/05 and emergency scope owners
+Context: SRC072-U0004, SRC070-U0014, SRC070-U0015, SRC070-U0016, SRC072-U0042, SRC125-U0012, SRC125-U0010, SRC125-U0011, SRC125-U0031, SRC125-U0032, SRC125-U0033, SRC125-U0034, SRC125-U0035, SRC125-U0036, SRC125-U0037, SRC125-U0038, SRC125-U0039, SRC125-U0040, SRC125-U0041, SRC125-U0042, SRC125-U0043, SRC011-U0004, SRC011-U0005, SRC011-U0006, SRC011-U0007, SRC011-U0008, SRC011-U0009, SRC061-U0023, SRC011-U0023
+
+UISEM-019-SRC072-U0032-F02
+scope | **agent**
+The owner-defined agent scope is supported.
+Authorized tenant staff within effective grant boundary, deny-wins permissions and action-specific MFA/dual-control; no cross-realm or self-escalation authority
+Owner: domains/23, api/03/05 and emergency scope owners
+Context: SRC072-U0004, SRC070-U0014, SRC070-U0015, SRC070-U0016, SRC072-U0042, SRC125-U0012, SRC125-U0010, SRC125-U0011, SRC125-U0031, SRC125-U0032, SRC125-U0033, SRC125-U0034, SRC125-U0035, SRC125-U0036, SRC125-U0037, SRC125-U0038, SRC125-U0039, SRC125-U0040, SRC125-U0041, SRC125-U0042, SRC125-U0043, SRC011-U0004, SRC011-U0005, SRC011-U0006, SRC011-U0007, SRC011-U0008, SRC011-U0009, SRC061-U0023, SRC011-U0023
+
+UISEM-019-SRC072-U0032-F03
+financial | `block_above`/`block_below` as string money
+Threshold controls use the named comparisons with decimal-string money.
+Authorized tenant staff within effective grant boundary, deny-wins permissions and action-specific MFA/dual-control; no cross-realm or self-escalation authority
+Owner: domains/23, api/03/05 and emergency scope owners
+Context: SRC072-U0004, SRC070-U0014, SRC070-U0015, SRC070-U0016, SRC072-U0042, SRC125-U0012, SRC125-U0010, SRC125-U0011, SRC125-U0031, SRC125-U0032, SRC125-U0033, SRC125-U0034, SRC125-U0035, SRC125-U0036, SRC125-U0037, SRC125-U0038, SRC125-U0039, SRC125-U0040, SRC125-U0041, SRC125-U0042, SRC125-U0043, SRC011-U0004, SRC011-U0005, SRC011-U0006, SRC011-U0007, SRC011-U0008, SRC011-U0009, SRC061-U0023, SRC011-U0023
+
+UISEM-019-SRC072-U0032-F04
+scope | platform surface only — **rail**
+Rail scope belongs only to the platform surface and is not exposed as a tenant control.
+Authorized tenant staff within effective grant boundary, deny-wins permissions and action-specific MFA/dual-control; no cross-realm or self-escalation authority
+Owner: domains/23, api/03/05 and emergency scope owners
+Context: SRC072-U0004, SRC070-U0014, SRC070-U0015, SRC070-U0016, SRC072-U0042, SRC125-U0012, SRC125-U0010, SRC125-U0011, SRC125-U0031, SRC125-U0032, SRC125-U0033, SRC125-U0034, SRC125-U0035, SRC125-U0036, SRC125-U0037, SRC125-U0038, SRC125-U0039, SRC125-U0040, SRC125-U0041, SRC125-U0042, SRC125-U0043, SRC011-U0004, SRC011-U0005, SRC011-U0006, SRC011-U0007, SRC011-U0008, SRC011-U0009, SRC061-U0023, SRC011-U0023
+
+UISEM-019-SRC072-U0032-F05
+field | impact preview
+Show the supplied emergency impact preview before action.
+Authorized tenant staff within effective grant boundary, deny-wins permissions and action-specific MFA/dual-control; no cross-realm or self-escalation authority
+Owner: domains/23, api/03/05 and emergency scope owners
+Context: SRC072-U0004, SRC070-U0014, SRC070-U0015, SRC070-U0016, SRC072-U0042, SRC125-U0012, SRC125-U0010, SRC125-U0011, SRC125-U0031, SRC125-U0032, SRC125-U0033, SRC125-U0034, SRC125-U0035, SRC125-U0036, SRC125-U0037, SRC125-U0038, SRC125-U0039, SRC125-U0040, SRC125-U0041, SRC125-U0042, SRC125-U0043, SRC011-U0004, SRC011-U0005, SRC011-U0006, SRC011-U0007, SRC011-U0008, SRC011-U0009, SRC061-U0023, SRC011-U0023
+
+UISEM-019-SRC072-U0032-F06
+field | reason mandatory
+Emergency activation/deactivation requires a reason.
+Authorized tenant staff within effective grant boundary, deny-wins permissions and action-specific MFA/dual-control; no cross-realm or self-escalation authority
+Owner: domains/23, api/03/05 and emergency scope owners
+Context: SRC072-U0004, SRC070-U0014, SRC070-U0015, SRC070-U0016, SRC072-U0042, SRC125-U0012, SRC125-U0010, SRC125-U0011, SRC125-U0031, SRC125-U0032, SRC125-U0033, SRC125-U0034, SRC125-U0035, SRC125-U0036, SRC125-U0037, SRC125-U0038, SRC125-U0039, SRC125-U0040, SRC125-U0041, SRC125-U0042, SRC125-U0043, SRC011-U0004, SRC011-U0005, SRC011-U0006, SRC011-U0007, SRC011-U0008, SRC011-U0009, SRC061-U0023, SRC011-U0023
+
+UISEM-019-SRC072-U0032-F07
+authority | `emergency.activate/deactivate`
+Activation and deactivation use their respective owner permissions.
+Authorized tenant staff within effective grant boundary, deny-wins permissions and action-specific MFA/dual-control; no cross-realm or self-escalation authority
+Owner: domains/23, api/03/05 and emergency scope owners
+Context: SRC072-U0004, SRC070-U0014, SRC070-U0015, SRC070-U0016, SRC072-U0042, SRC125-U0012, SRC125-U0010, SRC125-U0011, SRC125-U0031, SRC125-U0032, SRC125-U0033, SRC125-U0034, SRC125-U0035, SRC125-U0036, SRC125-U0037, SRC125-U0038, SRC125-U0039, SRC125-U0040, SRC125-U0041, SRC125-U0042, SRC125-U0043, SRC011-U0004, SRC011-U0005, SRC011-U0006, SRC011-U0007, SRC011-U0008, SRC011-U0009, SRC061-U0023, SRC011-U0023
+
+UISEM-019-SRC072-U0032-F08
+safety | frozen-exemption notice
+Every cancellation-affecting control shows the frozen-exemption/allowlist notice required by the source.
+Authorized tenant staff within effective grant boundary, deny-wins permissions and action-specific MFA/dual-control; no cross-realm or self-escalation authority
+Owner: domains/23, api/03/05 and emergency scope owners
+Context: SRC072-U0004, SRC070-U0014, SRC070-U0015, SRC070-U0016, SRC072-U0042, SRC125-U0012, SRC125-U0010, SRC125-U0011, SRC125-U0031, SRC125-U0032, SRC125-U0033, SRC125-U0034, SRC125-U0035, SRC125-U0036, SRC125-U0037, SRC125-U0038, SRC125-U0039, SRC125-U0040, SRC125-U0041, SRC125-U0042, SRC125-U0043, SRC011-U0004, SRC011-U0005, SRC011-U0006, SRC011-U0007, SRC011-U0008, SRC011-U0009, SRC061-U0023, SRC011-U0023
+
+UISEM-019-SRC072-U0033-F01
+scope | tenant-visible Health Center
+System/Integration Health presents only the tenant-visible health projection.
+Authorized tenant staff within effective grant boundary, deny-wins permissions and action-specific MFA/dual-control; no cross-realm or self-escalation authority
+Owner: api/05 and tenant health projection owners
+Context: SRC072-U0004, SRC070-U0014, SRC070-U0015, SRC070-U0016, SRC072-U0042, SRC125-U0012, SRC125-U0010, SRC125-U0011, SRC125-U0031, SRC125-U0032, SRC125-U0033, SRC125-U0034, SRC125-U0035, SRC125-U0036, SRC125-U0037, SRC125-U0038, SRC125-U0039, SRC125-U0040, SRC125-U0041, SRC125-U0042, SRC125-U0043, SRC011-U0004, SRC011-U0005, SRC011-U0006, SRC011-U0007, SRC011-U0008, SRC011-U0009
+
+UISEM-019-SRC072-U0033-F02
+field | provider circuits, callback lag, outbox lag, queue depths, no-agent rate
+Show the five named provider and queue health families.
+Authorized tenant staff within effective grant boundary, deny-wins permissions and action-specific MFA/dual-control; no cross-realm or self-escalation authority
+Owner: api/05 and tenant health projection owners
+Context: SRC072-U0004, SRC070-U0014, SRC070-U0015, SRC070-U0016, SRC072-U0042, SRC125-U0012, SRC125-U0010, SRC125-U0011, SRC125-U0031, SRC125-U0032, SRC125-U0033, SRC125-U0034, SRC125-U0035, SRC125-U0036, SRC125-U0037, SRC125-U0038, SRC125-U0039, SRC125-U0040, SRC125-U0041, SRC125-U0042, SRC125-U0043, SRC011-U0004, SRC011-U0005, SRC011-U0006, SRC011-U0007, SRC011-U0008, SRC011-U0009
+
+UISEM-019-SRC072-U0033-F03
+field | frozen/recovery/obligation gauges with thresholds
+Show the supplied frozen, recovery and obligation gauges and thresholds without inventing numeric policy.
+Authorized tenant staff within effective grant boundary, deny-wins permissions and action-specific MFA/dual-control; no cross-realm or self-escalation authority
+Owner: api/05 and tenant health projection owners
+Context: SRC072-U0004, SRC070-U0014, SRC070-U0015, SRC070-U0016, SRC072-U0042, SRC125-U0012, SRC125-U0010, SRC125-U0011, SRC125-U0031, SRC125-U0032, SRC125-U0033, SRC125-U0034, SRC125-U0035, SRC125-U0036, SRC125-U0037, SRC125-U0038, SRC125-U0039, SRC125-U0040, SRC125-U0041, SRC125-U0042, SRC125-U0043, SRC011-U0004, SRC011-U0005, SRC011-U0006, SRC011-U0007, SRC011-U0008, SRC011-U0009

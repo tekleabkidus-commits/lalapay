@@ -1,0 +1,11 @@
+--- verify_r38_acceptance.py
++++ verify_r38_acceptance_corrected.py
+@@ -7,7 +7,7 @@
+ for row in a['live']:
+  prior=(Q/row['path']).read_bytes();raw=(P/row['path']).read_bytes();assert len(prior)==row['before_bytes'] and hashlib.sha256(prior).hexdigest()==row['before_sha256']
+  assert raw[:row['before_bytes']]==prior and hashlib.sha256(raw[:row['after_bytes']]).hexdigest()==row['after_sha256']
+- assert raw[row['before_bytes']:row['after_bytes']].strip()==body.strip()
++ assert raw[row['before_bytes']:row['after_bytes']].replace(b'\r\n',b'\n').strip()==body.replace(b'\r\n',b'\n').strip()
+  rows.append({'path':row['path'],'REQ038_prefix_preserved':True,'A45_prefix_bytes':row['after_bytes'],'A45_prefix_sha256':row['after_sha256']})
+ assert len(rows)==15
+ index=B/'REVIEW-INDEX-20260909T0830.json';assert sha(index)=='bb2fd48f1b3536370c25b0863b5fb4d9654e0def863eef0a542358c4bf3e07dd'

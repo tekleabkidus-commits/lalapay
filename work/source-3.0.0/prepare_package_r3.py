@@ -1,0 +1,27 @@
+from pathlib import Path
+R=Path(__file__).resolve().parent
+s=(R/'package_candidate_r2.py').read_text(encoding='utf-8')
+s=s.replace("OLD=ROOT/'candidate-documentation-3.0.0';C=ROOT/'candidate-documentation-3.0.0-r2'", "OLD=ROOT/'candidate-documentation-3.0.0-r2';C=ROOT/'candidate-documentation-3.0.0-r3'")
+s=s.replace("out=ROOT/'evidence/source-candidate-3.0.0/r2'", "out=ROOT/'evidence/source-candidate-3.0.0/r3'")
+start=s.index("sec=C/'docs-engineering/security/09-SECRETS-KEY-MANAGEMENT.md';")
+end=s.index('# Regenerate exact heading',start)
+s=s[:start]+"sec=C/'docs-engineering/security/09-SECRETS-KEY-MANAGEMENT.md'\n"+s[end:]
+s=s.replace("for section in ['9.1','9.2']:","for section in ['9.3']:")
+s=s.replace("'SUP-010 explicit encrypted-object/root-key custody; no exemption or qualified/runtime approval inferred'", "'S1B-SRC-014-F01 repeat resolution and disjoint native lease launch/profile repair; no runtime or qualified approval inferred'")
+s=s.replace('CANDIDATE-R2-DIFF.patch','CANDIDATE-R3-DIFF.patch').replace("fromfile='candidate-r1/'", "fromfile='candidate-r2/'")
+s=s.replace("tofile='candidate-r2/'", "tofile='candidate-r3/'").replace('3.0.0-candidate-r2/','3.0.0-candidate-r3/')
+s=s.replace("'candidate':'3.0.0-r2'","'candidate':'3.0.0-r3'")
+s=s.replace("'static_contract_tests':14,'actual_section_mappings':24", "'static_contract_tests':18,'actual_section_mappings':25")
+s=s.replace("'F01':'FIXED_PENDING_AGENT_RETEST'", "'S1B-SRC-011-F01':'CLOSED_SCOPED_DOCUMENTARY_RETEST_R14','S1B-SRC-014-F01':'FIXED_PENDING_AGENT_RETEST'")
+s=s.replace("'Q01':'SUP-010 no exemption; explicit encrypted-store/root contract prepared; qualified conformance pending'", "'Q01':'SUP-010 encrypted-store/root proposal independently reviewed in r14; qualified conformance pending'")
+s=s.replace("'failure_history':'Original2.1.0-pinned probe failure and all REQ011/R11 inputs retained; r2 introduced no operational material'", "'failure_history':'Original literal-version failure, r1/r2 immutable candidates and r14 lifecycle finding retained; no operational material introduced'")
+s=s.replace('Outside package at evidence/source-candidate-3.0.0/r2','Outside package at evidence/source-candidate-3.0.0/r3')
+s=s.replace("assert sha(ROOT/'outputs/LalaPay-3.0.0-Candidate-Documentation.zip')==verification['first_candidate_zip_preserved_sha256']", "assert sha(ROOT/'outputs/LalaPay-3.0.0-Candidate-Documentation.zip')==verification['first_candidate_zip_preserved_sha256']\nassert sha(ROOT/'outputs/LalaPay-3.0.0-Candidate-r2-Documentation.zip')=='cdd8a11dfed7e5100de8f087b65f559a4b4898a6ad55dcb38261d7d8db04d629'")
+s=s.replace('LalaPay-3.0.0-Candidate-r2-Documentation','LalaPay-3.0.0-Candidate-r3-Documentation')
+# Restore the explicit preserved-r2 assertion after the broad output name replacement.
+s=s.replace("assert sha(ROOT/'outputs/LalaPay-3.0.0-Candidate-r3-Documentation.zip')=='cdd8a11", "assert sha(ROOT/'outputs/LalaPay-3.0.0-Candidate-r2-Documentation.zip')=='cdd8a11")
+s=s.replace('LalaPay-3.0.0-Candidate-r2-Verification-Summary','LalaPay-3.0.0-Candidate-r3-Verification-Summary')
+s=s.replace("'first_candidate_members_unchanged':len(old_hashes)","'r2_candidate_members_unchanged':len(old_hashes)")
+s=s.replace("print('R2'", "print('R3'")
+p=R/'package_candidate_r3.py';assert not p.exists();p.write_bytes(s.encode())
+print('Wrote one-time r3 packaging script.')

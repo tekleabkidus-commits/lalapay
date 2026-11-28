@@ -1,0 +1,103 @@
+--- REQ019/PROTOCOL.md
++++ REQ020/PROTOCOL.md
+@@ -21,4 +21,6 @@
+ | §11 watchdog/cleanup | Close state plus fixed failure callback only | Actual watchdog, process/resource identity, expiry/reconciliation and cleanup-pending enforcement |
+ | §12 qualification | All source/qualified/runtime gates remain open | Actual people/roles, complete code/runner/library identities and bounded material-bearing run authority |
+ 
+-Run `python -B candidate-fixture/test_protocol.py` for the19 protocol methods. All values are fixed inert markers, and no socket, crypto, key/certificate/password/verifier or database operation is performed. Previous precheck's independent9+13 test evidence remains separate. This additive module does not modify the frozen r3 source package or the accepted precheck snapshot.
++Run `python -B candidate-fixture/test_protocol.py` for the21 protocol methods. All values are fixed inert markers, and no socket, crypto, key/certificate/password/verifier or database operation is performed. Previous precheck's independent9+13 test evidence remains separate. This additive module does not modify the frozen r3 source package or the accepted precheck snapshot.
++
++R19 review repairs: the second audit event is now explicitly a validated response **pending final checks**, never a completed exchange. A retained-spy test covers exchange/run expiry, phase sealing and append-then-sink-error; all deny return/sequence advance without leaving a false completion event. The eventual transport adapter still owns honest sent/uncertain delivery recording. Numeric time validation also rejects values that cannot be represented by math.isfinite, such as10**400, through safe constructor rejection or terminal channel failure. Restoring a valid clock cannot reopen that channel. Earlier flawed event/overflow evidence remains preserved in REQ019 and B/r19.
+--- REQ019/protocol.py
++++ REQ020/protocol.py
+@@ -32,6 +32,15 @@
+ 
+ class ProtocolFailure(RuntimeError):
+     """A fixed code, never a raw packet, secret, parser exception or untrusted reason."""
++
++
++def _finite_time(value):
++    if type(value) not in (int, float):
++        return False
++    try:
++        return math.isfinite(value)
++    except (OverflowError, TypeError, ValueError):
++        return False
+ 
+ 
+ def _pairs(items):
+@@ -159,7 +168,7 @@
+                 or principal.consumer not in SOCKET_UIDS or principal.uid != SOCKET_UIDS[principal.consumer]
+                 or any(type(n) is not int or n <= 0 for n in (principal.pid, principal.uid, principal.gid, principal.start_ticks))
+                 or type(principal.executable_sha256) is not str or not HEX_SHA.fullmatch(principal.executable_sha256)
+-                or any(type(n) not in (int, float) or not math.isfinite(n) for n in (started, deadline))
++                or any(not _finite_time(n) for n in (started, deadline))
+                 or not 0 < deadline - started <= 1800):
+             raise ProtocolFailure('INVALID_LAUNCH')
+         self.plane, self.run_id, self.principal = plane, run_id, principal
+@@ -192,7 +201,7 @@
+             now, phase = self.clock(), self.phase()
+         except Exception:
+             self._fail('STATE_UNAVAILABLE')
+-        if type(now) not in (int, float) or not math.isfinite(now) or now < self.last_time or now >= self.deadline:
++        if not _finite_time(now) or now < self.last_time or now >= self.deadline:
+             self._fail('RUN_EXPIRED_OR_CLOCK_INVALID')
+         if phase not in PHASES or PHASES.index(phase) < self.last_phase_index or phase == 'DESTROYED':
+             self._fail('PHASE_INVALID_OR_SEALED')
+@@ -258,7 +267,7 @@
+             value = parse_response(response, request)
+         except ProtocolFailure as error:
+             self._fail(str(error))
+-        self._audit(request, phase, 'INERT_EXCHANGE_COMPLETED_NO_MATERIAL_ISSUANCE')
++        self._audit(request, phase, 'INERT_RESPONSE_VALIDATED_PENDING_FINAL_CHECKS_NO_ISSUANCE')
+         after_audit, current_phase = self._state()
+         if (after_audit - self.pending_since >= 5
+                 or (request.namespace, request.item, self.principal.consumer, current_phase) not in SOCKET_GRANTS):
+--- REQ019/test_protocol.py
++++ REQ020/test_protocol.py
+@@ -244,6 +244,45 @@
+             with self.assertRaises(ProtocolFailure):
+                 c.finish_inert_exchange(reply(request)) if finish else c.begin(frame(), self.peer)
+ 
++    def test_retained_audit_attempt_does_not_claim_failed_exchange_completed(self):
++        for fault in ['exchange-expiry', 'run-expiry', 'phase-sealing', 'append-then-error']:
++            c = self.channel()
++            request = c.begin(frame(), self.peer)
++            def retained(event):
++                self.audit.events.append(event)
++                if fault == 'exchange-expiry':
++                    self.now = 105.0
++                elif fault == 'run-expiry':
++                    self.now = 1900.0
++                elif fault == 'phase-sealing':
++                    self.phase = 'TEARDOWN'
++                else:
++                    raise RuntimeError('inert append succeeded then sink failed')
++            self.audit.append_and_sync = retained
++            with self.subTest(fault=fault), self.assertRaises(ProtocolFailure):
++                c.finish_inert_exchange(reply(request))
++            self.assertEqual('INERT_RESPONSE_VALIDATED_PENDING_FINAL_CHECKS_NO_ISSUANCE', self.audit.events[-1]['outcome'])
++            self.assertFalse(any('COMPLETED' in event['outcome'] for event in self.audit.events))
++            self.assertEqual(1, c.next_sequence)
++            self.assertTrue(c.closed)
++
++    def test_nonrepresentable_clock_closes_begin_finish_and_rejects_launch(self):
++        for finish in [False, True]:
++            c = self.channel()
++            request = c.begin(frame(), self.peer) if finish else None
++            self.now = 10**400
++            with self.assertRaisesRegex(ProtocolFailure, '^RUN_EXPIRED_OR_CLOCK_INVALID$'):
++                c.finish_inert_exchange(reply(request)) if finish else c.begin(frame(), self.peer)
++            self.assertTrue(c.closed)
++            self.now = 100.0
++            with self.assertRaisesRegex(ProtocolFailure, '^CHANNEL_CLOSED$'):
++                c.begin(frame(), self.peer)
++            self.assertEqual(1, len(self.failures))
++        for started, deadline in [(10**400, 10**400+1800), (100.0, 10**400), (-10**400, 100.0)]:
++            with self.assertRaisesRegex(ProtocolFailure, '^INVALID_LAUNCH$'):
++                Channel(plane='ci', run_id=RUN, principal=Principal('db.runtime',4105,1105,1105,42,'f'*64),
++                        started=started, deadline=deadline, clock=lambda:100.0, phase=lambda:'TEST')
++
+ 
+ if __name__ == '__main__':
+     unittest.main(verbosity=2)

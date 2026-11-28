@@ -1,0 +1,30 @@
+{
+    "scope": "Actual Laravel PostgreSQL grammar and pretend capture; insertGetId return is explicitly simulated; no DB execution",
+    "pdo_calls": 0,
+    "observations": {
+        "get_id": [
+            {
+                "query": "insert into \"mutation_repair_probe\" (\"counter\", \"tenant_id\") values (3, 21) returning \"id\"",
+                "bindings": [
+                    3,
+                    21
+                ],
+                "time": 0,
+                "readWriteType": null
+            }
+        ],
+        "ignore_returning": [
+            {
+                "query": "insert into \"mutation_repair_probe\" (\"counter\", \"tenant_id\") values (4, 21), (5, 21) on conflict (\"id\") do nothing returning \"id\"",
+                "bindings": [
+                    4,
+                    21,
+                    5,
+                    21
+                ],
+                "time": 0,
+                "readWriteType": null
+            }
+        ]
+    }
+}

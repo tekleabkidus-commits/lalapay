@@ -1,0 +1,140 @@
+--- REQ024/RUN-LIFECYCLE.md
++++ REQ026/RUN-LIFECYCLE.md
+@@ -28,4 +28,7 @@
+ | §11 | Immediate revocation, orderly admin-only metadata path, pending cleanup and in-process no-reuse | Independent watchdog, exact resource deletion/recovery, persistent reconciliation and verified destruction |
+ | §12 | Unconditional no-issuance boundary and evidence labels | Source adoption, actual qualified quorum/run authorization and FX01–13 |
+ 
+-Run `python -B candidate-fixture/test_run_lifecycle.py` for24 executable inert tests. They cover exact descriptor/launch rejection, all12 metadata grants, ordered phases/inventory, record binding/tickets/deletion, nonce concurrency, expiry and audit boundaries, callback reentry, pending cleanup/run reuse, serialization denial and Channel revocation. They create no material, socket, native process, container, database or Linux filesystem sink. Source2.1.0/Kit1.0.1 remain active; r3 remains NOT_ADOPTED; G004-A/B/C, FX01–13, full fixture/E0/UI/hosted/qualified gates remain open.
++Run `python -B candidate-fixture/test_run_lifecycle.py` for29 executable inert tests. They cover exact descriptor/launch rejection, all12 metadata grants, ordered phases/inventory, record binding/tickets/deletion, nonce concurrency, expiry and audit boundaries, callback reentry, pending cleanup/run reuse, serialization denial and Channel revocation. They create no material, socket, native process, container, database or Linux filesystem sink. Source2.1.0/Kit1.0.1 remain active; r3 remains NOT_ADOPTED; G004-A/B/C, FX01–13, full fixture/E0/UI/hosted/qualified gates remain open.
++
++
++REQ026 repair of S1B-LFC-024-F01/F02: immediate revoke exposes CLEANUP_PENDING to the Channel phase callback, so it cannot be mistaken for the still-live orderly TEARDOWN administration grant. Tests cover pending and fresh admin exchanges across local/ci and preserve the positive orderly transition. Lifecycle event sequence IDs are now reserved before adapter invocation, including before-retention errors. Failed attempts leave an honest gap or retained uncertain event; later cleanup never reuses that identity. Eight uncertain audit boundaries preserve original event bytes and distinct later IDs. This is the lifecycle producer's sequence, not a replacement for the sole durable journal's global ordering. A terminally failed real journal stays unavailable; the repair does not reactivate it or prove actual cleanup/durability.
+--- REQ024/run_lifecycle.py
++++ REQ026/run_lifecycle.py
+@@ -210,8 +210,10 @@
+         if entry is not None:
+             metadata.update(reference=entry['ticket'].expected.reference, class_id=entry['ticket'].expected.class_id,
+                             nonce_counter=entry['ticket'].nonce_counter)
++        # Reserve before calling the adapter: even an uncertain/retained append
++        # consumes this identity. Cleanup must never reuse it for another event.
++        self._audit_sequence += 1
+         self._audit.append_and_sync(metadata)
+-        self._audit_sequence += 1
+ 
+     def _fail(self):
+         self._revoked = True
+@@ -344,8 +346,9 @@
+             self._nonces.disable()
+             for entry in self._entries.values():
+                 entry['record'], entry['state'] = None, 'REMOVED'
+-            if self._phase != 'CLEANUP_PENDING':
+-                self._phase = 'TEARDOWN'
++            # Channel consumes phase directly. TEARDOWN retains a live admin grant
++            # only for begin_teardown; immediate revocation must expose no grant.
++            self._phase = 'CLEANUP_PENDING'
+             self._registry.cleanup_pending(self._token)
+ 
+     def begin_teardown(self):
+--- REQ024/test_run_lifecycle.py
++++ REQ026/test_run_lifecycle.py
+@@ -63,7 +63,7 @@
+     def controller(self, **kwargs):
+         self.now, self.wall = 100.0, 1_000_000
+         self.audit, self.effects, self.registry = InertAudit(), InertEffects(), RunRegistry()
+-        return DisabledRunController(descriptor(), registry=self.registry, clock=lambda:self.now,
++        return DisabledRunController(descriptor(plane=kwargs.get('plane','ci')), registry=self.registry, clock=lambda:self.now,
+                                      wall_clock_ms=lambda:self.wall, audit=kwargs.get('audit', self.audit),
+                                      effects=kwargs.get('effects', self.effects))
+ 
+@@ -351,5 +351,91 @@
+         self.assertTrue(channel.closed)
+         self.assertIsNone(channel.pending)
+ 
++    def admin_channel(self, run, ticket, plane):
++        channel = Channel(plane=plane, run_id=RUN, principal=Principal('db.provision',4103,1103,1103,42,'f'*64),
++                          started=100.0, deadline=1900.0, clock=lambda:self.now, phase=lambda:run.phase, audit=InertAudit())
++        peer = MessageEvidence(4103,1103,1103,42,'f'*64,live_pidfd=True,fixed_real_effective_saved_ids=True,
++                               no_capabilities_or_elevation=True,custody_profile_verified=True)
++        request = dict(version=1,run_id=RUN,request_seq=1,reference=ticket.expected.reference,operation='read',correlation_id='inert-admin')
++        response = {k:v for k,v in request.items() if k!='operation'}
++        response.update(outcome='OK',value=base64.b64encode(b'INERT').decode())
++        return channel,peer,json.dumps(request).encode(),json.dumps(response).encode()
++
++    def test_admin_pending_response_is_denied_after_immediate_revocation(self):
++        for plane in ['local','ci']:
++            for prior in ['PROVISION','TEARDOWN']:
++                run=self.controller(plane=plane);tickets=self.through(run,'PROVISION')
++                if prior=='TEARDOWN':run.begin_teardown()
++                channel,peer,raw,response=self.admin_channel(run,tickets[('database-bootstrap','password')],plane)
++                channel.begin(raw,peer);run.revoke()
++                with self.subTest(plane=plane,prior=prior),self.assertRaises(Exception):channel.finish_inert_exchange(response)
++                self.assertEqual('CLEANUP_PENDING',run.phase)
++                self.assertTrue(channel.closed);self.assertIsNone(channel.pending)
++
++    def test_admin_new_request_is_denied_after_revocation_from_every_live_phase(self):
++        for plane in ['local','ci']:
++            for prior in ['PROVISION','TEST','TEARDOWN']:
++                run=self.controller(plane=plane);tickets=self.through(run,'TEST' if prior=='TEST' else 'PROVISION')
++                if prior=='TEARDOWN':run.begin_teardown()
++                channel,peer,raw,response=self.admin_channel(run,tickets[('database-bootstrap','password')],plane)
++                run.revoke()
++                with self.subTest(plane=plane,prior=prior),self.assertRaises(Exception):channel.begin(raw,peer)
++                self.assertTrue(channel.closed);self.assertIsNone(channel.pending)
++                with self.assertRaises(LifecycleFailure):run.inspect_unverified(tickets[('database-bootstrap','password')],'db.provision')
++
++    def test_live_orderly_admin_channel_remains_valid_before_explicit_revocation(self):
++        for plane in ['local','ci']:
++            run=self.controller(plane=plane);tickets=self.through(run,'PROVISION')
++            channel,peer,raw,response=self.admin_channel(run,tickets[('database-bootstrap','password')],plane)
++            channel.begin(raw,peer);run.begin_teardown()
++            self.assertEqual(b'INERT',channel.finish_inert_exchange(response))
++            self.assertFalse(channel.closed);self.assertFalse(run.revoked)
++            self.assertEqual('TEARDOWN',run.phase)
++
++    def test_uncertain_audit_ids_are_burned_across_eight_cleanup_boundaries(self):
++        boundaries=['advance_attempt','advance_ack','reserve','stage','inspect','remove','cleanup_attempt','cleanup_ack']
++        for boundary in boundaries:
++            run=self.controller()
++            if boundary in ['reserve','stage']:
++                for phase in ['AUDIT_READY','ROOT_READY','CERTIFICATE_ISSUE']:run.advance(phase)
++                if boundary=='stage':ticket=run.reserve_object('database-tls-server','private-key')
++            if boundary in ['inspect','remove']:
++                ticket=self.through(run,'TEST')[('database-app-rw','password')]
++            if boundary.startswith('cleanup'):run.revoke()
++            def matches(event):
++                if boundary=='advance_attempt':return event['operation']=='phase.leave'
++                if boundary=='advance_ack':return event['operation']=='phase.enter'
++                if boundary=='cleanup_attempt':return event['operation']=='run.destroy' and event['outcome']=='INERT_ATTEMPT_NO_ISSUANCE'
++                if boundary=='cleanup_ack':return event['operation']=='run.destroy' and event['outcome']=='INERT_CLEANUP_ACKNOWLEDGED_NO_MATERIAL'
++                return event['operation']=='object.'+boundary
++            def fail(event):
++                if matches(event):raise RuntimeError('inert retained append uncertainty')
++            self.audit.hook=fail
++            with self.subTest(boundary=boundary),self.assertRaises(LifecycleFailure):
++                if boundary.startswith('advance'):run.advance('AUDIT_READY')
++                elif boundary=='reserve':run.reserve_object('database-tls-server','private-key')
++                elif boundary=='stage':run.stage_unverified(ticket,raw_record(ticket))
++                elif boundary=='inspect':run.inspect_unverified(ticket,'db.runtime')
++                elif boundary=='remove':run.remove_object(ticket)
++                else:run.finish_cleanup()
++            retained=json.dumps(self.audit.events,sort_keys=True)
++            count=len(self.audit.events);failed_id=self.audit.events[-1]['sequence']
++            self.assertEqual(failed_id,run._audit_sequence)
++            self.audit.hook=None;run.finish_cleanup()
++            self.assertEqual(retained,json.dumps(self.audit.events[:count],sort_keys=True))
++            self.assertTrue(all(e['sequence']>failed_id for e in self.audit.events[count:]))
++            ids=[e['sequence'] for e in self.audit.events]
++            self.assertEqual(sorted(set(ids)),ids)
++            self.assertEqual('DESTROYED',run.phase)  # Inert cleanup acknowledgment only.
++
++    def test_failed_append_before_retention_leaves_a_sequence_gap_not_reuse(self):
++        run=self.controller();original=self.audit.append_and_sync
++        def fail_before(event):raise RuntimeError('inert failure before retention')
++        self.audit.append_and_sync=fail_before
++        with self.assertRaises(LifecycleFailure):run.advance('AUDIT_READY')
++        self.assertEqual(1,run._audit_sequence);self.assertEqual([],self.audit.events)
++        self.audit.append_and_sync=original;run.finish_cleanup()
++        self.assertEqual([2,3],[e['sequence'] for e in self.audit.events])
++
+ 
+ if __name__ == '__main__': unittest.main(verbosity=2)

@@ -1,0 +1,33 @@
+--- prototype-deposit-test
++++ canonical-deposit-test
+@@ -1,8 +1,17 @@
+-import {test,expect} from '@playwright/test';
++import {test as base,expect} from '@playwright/test';
+ import AxeBuilder from '@axe-core/playwright';
+ import {undersizedTargets} from './target-audit';
+-const url='http://127.0.0.1:4986';
++const url='http://127.0.0.1:4320';
+ const twice=(text:string)=>`${text} ${text}`;
++const test=base.extend<{clientErrors:void}>({clientErrors:[async({page},use)=>{
++ const errors:string[]=[];page.on('pageerror',error=>errors.push(error.message));page.on('console',message=>{if(message.type()==='error')errors.push(message.text());});
++ await page.route('**/favicon.ico',route=>route.fulfill({status:204}));await use();expect(errors).toEqual([]);
++},{auto:true}]});
++
++test('exact review uses requested value and current checkbox without changing the deposit',async({page})=>{
++ await page.goto(`${url}/?deposit=upward`);const section=page.locator('#deposit-dialog-examples'),opener=section.getByRole('button',{name:'Review exact confirmation',exact:true});await opener.click();const dialog=page.getByRole('dialog'),confirm=dialog.getByRole('button',{name:'Complete local deposit review',exact:true});
++ await expect(dialog).toHaveAccessibleDescription('Confirm only after verifying that the requested 1,000.00 ETB arrived in your account.');await expect(dialog.getByRole('textbox')).toHaveCount(0);await expect(confirm).toBeDisabled();await dialog.getByRole('checkbox',{name:'I verified this exact amount arrived in my account.',exact:true}).check();await confirm.click();await expect(dialog).not.toBeVisible();await expect(opener).toBeFocused();await expect(section.getByText('Payment submitted',{exact:true})).toBeVisible();await expect(section.getByRole('status')).toContainText('No deposit confirmation or financial action was submitted.');
++});
+ 
+ test('editable confirmation clears consent without losing native draft focus or reviving earlier values',async({page})=>{
+  await page.goto(`${url}/?deposit=downward`);const section=page.locator('#deposit-dialog-examples');await section.getByRole('button',{name:'Review different amount',exact:true}).click();const dialog=page.getByRole('dialog'),amount=dialog.getByRole('textbox',{name:'Amount received',exact:true}),check=dialog.getByRole('checkbox'),confirm=dialog.getByRole('button',{name:'Complete local deposit review',exact:true});
+@@ -52,6 +61,9 @@
+  for(const [kind,label] of [['custom','Review different amount'],['pnf','Review payment not found']]){
+   const opener=section.getByRole('button',{name:twice(label),exact:true});await opener.click();const dialog=page.getByRole('dialog');await expect(dialog.getByRole('button',{name:twice('Cancel'),exact:true})).toBeFocused();await dialog.getByRole('textbox').fill(kind==='custom'?'1200.00':'Local optional note');
+   expect(await undersizedTargets(page)).toEqual([]);expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);const audit=await new AxeBuilder({page}).withTags(['wcag2a','wcag2aa','wcag21aa']).analyze();expect(audit.violations.filter(v=>v.impact==='serious'||v.impact==='critical')).toEqual([]);
+-  await dialog.screenshot({path:info.outputPath(`deposit-${kind}-${width}.png`)});await page.keyboard.press('Escape');await expect(dialog).not.toBeVisible();await expect(opener).toBeFocused();
++  await dialog.screenshot({path:info.outputPath(`deposit-${kind}-${width}.png`)});
++  for(let step=0;step<(kind==='custom'?3:2);step++)await page.keyboard.press('Tab');
++  const cancel=dialog.getByRole('button',{name:twice('Cancel'),exact:true});await expect(cancel).toBeFocused();const box=await cancel.boundingBox();expect(box?.y).toBeGreaterThanOrEqual(0);expect((box?.y??0)+(box?.height??0)).toBeLessThanOrEqual(901);
++  await dialog.screenshot({path:info.outputPath(`deposit-${kind}-actions-${width}.png`)});await page.keyboard.press('Escape');await expect(dialog).not.toBeVisible();await expect(opener).toBeFocused();
+  }
+ });

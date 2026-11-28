@@ -1,0 +1,205 @@
+{
+  "records": [
+    {
+      "unitId": "SRC071-U0052",
+      "docId": "frontend/02",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/frontend/02-AGENT-PORTAL-UX.md",
+      "fileSha256": "b899d432d6aff05a828ec0f8136264832d5655e7d4296c9dda8279f9ceafb236",
+      "startLine": 86,
+      "endLine": 86,
+      "text": "**Funding Request wizard** (features `agent_topup_requests` / `agent_cashout_requests`, `domains/29 §7`): (1) kind (top-up / cash-out — each rendered only when its key is effective for this agent, `domains/28 §5.4`); (2) amount (string money, `frontend/08`), bank/transfer reference, proof upload when required by policy or voluntarily attached (Files pipeline; an attached upload must **complete** before submit is enabled — its returned content digest is what the payload hash seals, `domains/29 §3` RV-002; the scan may still be pending: a scan-pending badge is shown and gates finance review, not submission; a policy-permitted proofless request seals a null proof digest and does not wait for a nonexistent upload); (3) review — the exact payload that will be hashed; (4) MFA step-up → submit (intent key rules `frontend/08 §5`). **Status timeline** per request (SUBMITTED → UNDER_REVIEW → APPROVED/REJECTED → EXECUTED; WITHDRAWN); a `SUBMITTED`, `UNDER_REVIEW`, or first-approved (`APPROVED`) request may be withdrawn from the timeline (RV-003); `NORMATIVE:` the portal never shows a float change until the request is `EXECUTED` (the realtime `agent.float_changed` event drives the balance, not the request status); `NORMATIVE:` one open request per kind — the wizard is disabled while one is open (server enforces `ux_ffr_one_open_per_agent_kind`). `NORMATIVE:` a REJECTED request renders the reviewer's reason and, from `rejection_resubmittable`, either \"you may resubmit with the same proof\" or \"this proof cannot be used again\" (R4-002).",
+      "textSha256": "9cc84e7005966c1a49997d2f7efa6dfd148e8202dda6c195d13ab4bea1236090"
+    },
+    {
+      "unitId": "SRC067-U0011",
+      "docId": "domains/29",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/domains/29-AGENT-FUNDING-REQUESTS.md",
+      "fileSha256": "b78f75a31a71fbf6ba5dfb73b06b1d7ac10fb0ed4efcb05aed9cd9ac5ca03674",
+      "startLine": 28,
+      "endLine": 28,
+      "text": "A **funding request** is a non-financial workflow row (`float_funding_requests`) with `kind ∈ {TOPUP, CASHOUT}`, an `amount` at currency scale (`backend/11`), the agent's stated off-platform reference (`agent_bank_ref` — the transfer/slip id the agent says they used or want paid to), an optional-by-config proof object, and an immutable `payload_hash` **sealed at submission** over `(kind, amount, currency, agent_bank_ref, proof_digest)`. Sealing is only possible because the digest already exists: the upload step persists the proof and returns its content digest synchronously (`backend/09 §5` digest rule, RV-002 — proof objects are byte-stable after persist; the scan never rewrites them), so submission carries the authoritative digest even while the scan is still pending. A request can never be submitted with a proof still uploading; scan state gates **review**, not submission, and `QUARANTINED` auto-rejects (`rejection_resubmittable = false`, §6). Rules:",
+      "textSha256": "9f4f45e737c0a619f09727fe86fe3d9a19674147fe3f7f34793931f94a9b0687"
+    },
+    {
+      "unitId": "SRC067-U0034",
+      "docId": "domains/29",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/domains/29-AGENT-FUNDING-REQUESTS.md",
+      "fileSha256": "b78f75a31a71fbf6ba5dfb73b06b1d7ac10fb0ed4efcb05aed9cd9ac5ca03674",
+      "startLine": 73,
+      "endLine": 73,
+      "text": "- Proofs go through the `backend/09` Files pipeline (`proof` class, `entity_type = funding_request`); a request with a proof is reviewable only when that proof is `AVAILABLE` (scan passed); a permitted proofless request skips this file-state guard; a `QUARANTINED` proof rejects the request automatically with a security signal.",
+      "textSha256": "0dff0f026c71abd0e55c3b5665d2f4d069c645d6918ae6b74425de67eecfff4a"
+    },
+    {
+      "unitId": "SRC067-U0035",
+      "docId": "domains/29",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/domains/29-AGENT-FUNDING-REQUESTS.md",
+      "fileSha256": "b78f75a31a71fbf6ba5dfb73b06b1d7ac10fb0ed4efcb05aed9cd9ac5ca03674",
+      "startLine": 74,
+      "endLine": 74,
+      "text": "- **Digest dedup:** the upload-persist step records the object's authoritative content digest; scanning verifies the same byte-stable object; `ux_ffr_proof_digest (tenant_id, proof_digest)` over rows in `SUBMITTED/UNDER_REVIEW/APPROVED/EXECUTED` makes it structurally impossible for one proof to back more than one live or executed request; a rejected insert is signal S22 (`domains/15`) and the agent sees \"this proof was already used\". A proof becomes reusable only once every prior request carrying it is `WITHDRAWN` or `REJECTED` **with `rejection_resubmittable = true`** (R4-002 — a timing rejection such as \"transfer not yet visible, resubmit tomorrow\" must not burn a legitimate slip). `rejection_resubmittable = false` is **enforced, not advisory** (RV-005): the rejecting commit inserts the digest into `funding_proof_blocklist (tenant_id, proof_digest)` (`database/02 §5.16`), and every submission takes `pg_advisory_xact_lock(hashtext(tenant_id||':proofdigest:'||digest))` — as does the blocklisting rejection — then checks the blocklist inside the transaction, so a blocked digest is rejected at submission (`VALIDATION_FAILED`, `fields.proof = 'PROOF_BLOCKED'`, tenant-wide, any agent) with no race against a concurrent rejection (`qa/06` R44); a resubmission (same digest, any agent) is rendered to the reviewer with the digest-match flag listing every prior request and its outcome, and cross-agent reuse of a rejected proof is S22 with elevated severity. Digest equality against deposit proof objects is signal S23 (flag-only).",
+      "textSha256": "6199807ea5b8212ef3f7ccbdaae87eb26234f5b1e5e12ea52c6d6d19fa60a61c"
+    },
+    {
+      "unitId": "SRC025-U0027",
+      "docId": "backend/09",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/backend/09-FILE-STORAGE.md",
+      "fileSha256": "5e3155ac61c54b218cf76bae83db65d1b73597ed55ec949c6996d43cfd31c1af",
+      "startLine": 55,
+      "endLine": 74,
+      "text": "```text\n1. Client requests upload intent (authenticated, permissioned endpoint)\n   → server validates: class, entity binding, content-type allowlist,\n     max size per class (Spec §37.5 limits), tenant context\n2. Server issues short-lived signed PUT (or accepts direct upload ≤ small-size\n   threshold through the app) bound to the exact key + content-type + size cap\n3. Client uploads; server records the file row status=UPLOADED, scan_status=PENDING\n4. Scan job (queue: maintenance/scan lane, backend/05) runs malware/content scan\n   → PASSED: status=AVAILABLE   → FAILED: status=QUARANTINED + security signal\n   Digest rule (CHG-0006 / RV-002): the object's content digest (sha256) is computed\n   SYNCHRONOUSLY at upload completion, over the bytes as PERSISTED — any validation,\n   stripping, or re-encoding happens BEFORE persist, and for digest-consuming classes\n   (proof) the stored object is byte-stable thereafter: the scan reads those bytes and\n   NEVER rewrites the object (a transform it would want = QUARANTINED instead). The\n   digest is stored on the file row at persist time and returned to the client with the\n   upload result, so consumers can bind it before any scan finishes (funding-request\n   payload hash, domains/29 §3/§6; signal S23, domains/15). Scan state gates USE\n   (review/serve), never the digest's existence.\n5. Only AVAILABLE files are ever servable; PENDING renders as \"processing\"\n```",
+      "textSha256": "56f1a5a5d3894c6f9bd8675634ae9e214c1a48ab25f62068f04bafb43b8dceb5"
+    },
+    {
+      "unitId": "SRC025-U0028",
+      "docId": "backend/09",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/backend/09-FILE-STORAGE.md",
+      "fileSha256": "5e3155ac61c54b218cf76bae83db65d1b73597ed55ec949c6996d43cfd31c1af",
+      "startLine": 76,
+      "endLine": 76,
+      "text": "Rules: signed-PUT is the default (keeps large bodies off app compute); the signature binds key/type/size so a client cannot upload something else under the grant; upload intents expire in minutes; per-agent/per-session upload rate limits apply (Spec §37.6). Image validation/re-encoding/EXIF removal occurs before immutable upload completion and digest calculation. The scanner reads sealed bytes; it never replaces digest-bound proof/evidence. Branding derivatives may use new object keys under their class policy.",
+      "textSha256": "00a4a6b7249de5c87546f7dedb27773797f442db09a7567cdd1b13398c36e6cd"
+    },
+    {
+      "unitId": "SRC025-U0030",
+      "docId": "backend/09",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/backend/09-FILE-STORAGE.md",
+      "fileSha256": "5e3155ac61c54b218cf76bae83db65d1b73597ed55ec949c6996d43cfd31c1af",
+      "startLine": 80,
+      "endLine": 80,
+      "text": "1. Every read goes through a permissioned application endpoint that authorizes the *referencing entity* (e.g., `deposits.view_payment_proof` on that deposit, tenant-scoped) — never authorization-by-key-knowledge.",
+      "textSha256": "5ea3135f0a0b9aed09de8a2c9bac73e20ca021ea825f2ee1a020fad0f6605ea1"
+    },
+    {
+      "unitId": "SRC025-U0031",
+      "docId": "backend/09",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/backend/09-FILE-STORAGE.md",
+      "fileSha256": "5e3155ac61c54b218cf76bae83db65d1b73597ed55ec949c6996d43cfd31c1af",
+      "startLine": 81,
+      "endLine": 81,
+      "text": "2. The endpoint returns a **short-lived signed GET URL** (minutes) scoped to the single object (Spec §37.5); the app never streams large files through itself except for the small-size direct path.",
+      "textSha256": "e902c1ac9ac7c88ec12b4e6f382d068444fda754edeee575015d8ae7c55b2d61"
+    },
+    {
+      "unitId": "SRC025-U0032",
+      "docId": "backend/09",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/backend/09-FILE-STORAGE.md",
+      "fileSha256": "5e3155ac61c54b218cf76bae83db65d1b73597ed55ec949c6996d43cfd31c1af",
+      "startLine": 82,
+      "endLine": 82,
+      "text": "3. Signed-URL issuance is auditable for sensitive classes (proof/evidence views appear in audit per Spec §35's proof-viewing intent); URLs are excluded from logs (redaction boundary, Spec §32).",
+      "textSha256": "b874bccbaccf2c60134c5965eac40d3625de6b30f3969617cba6f5b70b92822b"
+    },
+    {
+      "unitId": "SRC025-U0040",
+      "docId": "backend/09",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/backend/09-FILE-STORAGE.md",
+      "fileSha256": "5e3155ac61c54b218cf76bae83db65d1b73597ed55ec949c6996d43cfd31c1af",
+      "startLine": 94,
+      "endLine": 94,
+      "text": "Orphan sweep (scheduler, `backend/06` template): objects without DB rows past a grace window ⇒ report + policy delete; DB rows whose objects are missing before retention expiry ⇒ P2 integrity alert. Scan-service outage: uploads accept, files stay PENDING (unservable) — ordinary deposit submission may continue with optional proof (Spec §12.9); funding requests with required proof and debt write-off/recovery decisions requiring evidence wait for the required available, scanned evidence. Backlog alarms. Storage outage: uploads fail gracefully with retry UX; reads fail with a non-cacheable error; evidence-independent financial recovery continues. A decision whose owner requires evidence fails closed until the sealed evidence is available and verified; it cannot bypass the requirement during an outage. Signed-URL leak: bounded by TTL + single-object scope; sensitive-class issuance audit gives forensics.",
+      "textSha256": "7a99bf88152c94b6e97feb2f6939aff8e1c5db1931bb5da1bde55cc992b43dd0"
+    },
+    {
+      "unitId": "SRC025-U0042",
+      "docId": "backend/09",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/backend/09-FILE-STORAGE.md",
+      "fileSha256": "5e3155ac61c54b218cf76bae83db65d1b73597ed55ec949c6996d43cfd31c1af",
+      "startLine": 98,
+      "endLine": 98,
+      "text": "Upload: permissioned per class + entity (agent uploads proof only to own assigned deposit's submission; staff evidence per workbench permissions). Read: entity-level permission each time (§6.1). Admin/list surfaces are permission-filtered DB queries — storage listing APIs are never exposed to users.",
+      "textSha256": "95f8da9e217681860f77102675386aa8cc5c30a431f499d1defe6a450d18ec7f"
+    },
+    {
+      "unitId": "SRC067-U0036",
+      "docId": "domains/29",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/domains/29-AGENT-FUNDING-REQUESTS.md",
+      "fileSha256": "b78f75a31a71fbf6ba5dfb73b06b1d7ac10fb0ed4efcb05aed9cd9ac5ca03674",
+      "startLine": 75,
+      "endLine": 75,
+      "text": "- **No OCR-as-truth:** the amount on the proof is never parsed automatically; the reviewer compares by eye and the approver attests by MFA. Any future assistive extraction is advisory rendering only.",
+      "textSha256": "defda73533ad361e288e8224fc8bffeb561f02c04d6c468cc73264e371677466"
+    },
+    {
+      "unitId": "SRC067-U0037",
+      "docId": "domains/29",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/domains/29-AGENT-FUNDING-REQUESTS.md",
+      "fileSha256": "b78f75a31a71fbf6ba5dfb73b06b1d7ac10fb0ed4efcb05aed9cd9ac5ca03674",
+      "startLine": 76,
+      "endLine": 76,
+      "text": "- **Immutable payload:** `payload_hash` binds kind, amount, currency, bank reference, and proof digest at submission; the approve command re-computes and compares before posting; a mismatch (a tampered row, a swapped proof key) fails the approval (`DUAL_APPROVAL_INVALID`-class) and raises an S-event. Changing anything = withdraw + new request.",
+      "textSha256": "dd4de715ab285bcbfeb7789a4f79daefe2ffbfcddd9e17ef970d70d61f97a34f"
+    },
+    {
+      "unitId": "SRC067-U0047",
+      "docId": "domains/29",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/domains/29-AGENT-FUNDING-REQUESTS.md",
+      "fileSha256": "b78f75a31a71fbf6ba5dfb73b06b1d7ac10fb0ed4efcb05aed9cd9ac5ca03674",
+      "startLine": 92,
+      "endLine": 92,
+      "text": "Both keys: boundary enableable, SaaS default **OFF** (money-adjacent), agent allowance required (`funding_requests.create`), dependencies: Files pipeline (`agent_topup_requests`); `agent_cashout_requests` additionally depends on `agent_topup_requests` being enableable in the boundary (it reuses the framework tables) — enabling cash-out with top-up excised ⇒ `VALIDATION_FAILED` naming the dependency. **OFF ⇒ no new requests** from agents (`FEATURE_DISABLED`, uniform); the wizard disappears from the portal. **What continues when OFF:** SUBMITTED/UNDER_REVIEW/APPROVED requests remain reviewable and *approvable* — finance may still execute or reject them. *Justification:* the control on money movement is the money-moving permission plus MFA/dual control, not the feature; the feature only gates **agent entry** (`domains/28 §5.1`), and turning it OFF must never strand a request whose proof and approval work are already done (the same principle that lets a frozen-review case resolve during an emergency). Evaluation is live at each action (`domains/28 §5.2`); nothing is snapshotted except `review_sla_at`. Emergency agent-stop (`domains/23 §3.1`) refuses new requests independently of the toggle.",
+      "textSha256": "4f6058e71a13c16757ea3e720f4c3fdb0afa5f3493e09c769df165a0c9703f77"
+    },
+    {
+      "unitId": "SRC067-U0049",
+      "docId": "domains/29",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/domains/29-AGENT-FUNDING-REQUESTS.md",
+      "fileSha256": "b78f75a31a71fbf6ba5dfb73b06b1d7ac10fb0ed4efcb05aed9cd9ac5ca03674",
+      "startLine": 96,
+      "endLine": 96,
+      "text": "Permissions per `security/13 §4`: `funding_requests.view` (FIN, AGM, SUP, RSK, RPT, RO, OWN, ADM), `funding_requests.review` (FIN, AGM, SUP, OWN), `funding_requests.approve` (FIN, OWN — dangerous, MFA, dual per §5; implies the money-moving capability for that request only, without granting `agents.topup_balance`/`agents.deduct_balance` generally), agent allowance `funding_requests.create`. SoD: `security/13 §5` rule 7. Errors: `FEATURE_DISABLED`, `VALIDATION_FAILED`, `INVALID_STATE_TRANSITION`, `INSUFFICIENT_AVAILABLE_FLOAT`, `DUAL_APPROVAL_REQUIRED`/`DUAL_APPROVAL_INVALID`, `MFA_REAUTH_REQUIRED`, `SERVICE_UNAVAILABLE` (emergency stop) — all existing codes (`api/09`). Audit: every transition writes an audit row in-commit (actor, before/after status, reason, proof key, IP/device); the execution audit is the Flow 17/18 audit row itself, linked by `executed_ledger_entry_id`.",
+      "textSha256": "6d2fec64181a0a06bf6001be1ffb73537431ec1e6f5edc551d037dc3e6160ed9"
+    },
+    {
+      "unitId": "SRC072-U0030",
+      "docId": "frontend/03",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/frontend/03-TENANT-BACKOFFICE-UX.md",
+      "fileSha256": "ce28d3ade44f8b56a9caf0c86117e2d9d78b2ce8f10a334f1817b192d12d9285",
+      "startLine": 66,
+      "endLine": 66,
+      "text": "**Funding Requests queue** (CHG-0005, `domains/29 §7`) — finance queue with review-SLA countdown, claim-for-review, evidence viewer (scanned proof only; proof digest reuse flagged), approve (MFA; dual where D-50.9/DEC-022 requires — the dual inbox item surfaces here) / reject with reason; `NORMATIVE:` the approve control is disabled for the request's reviewer on cash-outs and shows the resulting `AVAILABLE` impact line; the queue never renders a float balance change before `EXECUTED`.",
+      "textSha256": "a271f322a9ea0adbec52ff4d38f1f91dce5bbdf53251fd96b96adb3f3db211c2"
+    },
+    {
+      "unitId": "SRC078-U0020",
+      "docId": "frontend/09",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/frontend/09-FRONTEND-SECURITY.md",
+      "fileSha256": "75f4abbcb115671d28ec82a451b674419dd82a8987d3555857c08b0991450414",
+      "startLine": 53,
+      "endLine": 53,
+      "text": "No PII/financial values in: URLs (route params are public refs only), document titles, browser history state, console logs (prod log-stripping), error reports (client telemetry redacts payloads — correlation_id only), clipboard beyond the sanctioned copy affordances (`frontend/02 §9`), or any persistent storage (§4 + `frontend/07 §9` scan). Print styles mask by default.",
+      "textSha256": "d15b6112a0b25724a6f1c941f43afc4a1062d25ecb739bd32d2c61906dbbead9"
+    },
+    {
+      "unitId": "SRC077-U0028",
+      "docId": "frontend/08",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/frontend/08-FRONTEND-STATE-MANAGEMENT.md",
+      "fileSha256": "bd7b9d3ff37c8d349ca039c741aff17b532d92c564a57b3ad40c558e5d80f11a",
+      "startLine": 61,
+      "endLine": 61,
+      "text": "On logout/session-expiry: purge all caches, drafts, keys. On tenant-branding/user switch (SaaS impersonation): full cache namespace reset (tenant-keyed cache namespaces prevent bleed — mirror of `security/04 §3.6` client-side). Memory bounds: LRU caps per store; list virtualization pairs with windowed cache retention.",
+      "textSha256": "18620633100ddae247fa3194aa27e715d52c311beddc29660520b6e31028356e"
+    },
+    {
+      "unitId": "SRC079-U0009",
+      "docId": "frontend/10",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/frontend/10-FRONTEND-ACCESSIBILITY-RESPONSIVENESS.md",
+      "fileSha256": "69e0317322e786cf836d838fdd48f6d4a8a690c4f589a5300b4aae54b2d773af",
+      "startLine": 24,
+      "endLine": 24,
+      "text": "Full keyboard operability: every interactive element reachable/actionable (Tab order = visual order; roving tabindex in composite widgets); visible focus indicators always (never `outline: none` without replacement — lint); dialogs/drawers trap focus, restore to invoker on close, Esc closes (except severe-tier DangerousDialog where Esc = cancel explicitly announced); skip-to-content links on staff apps; keyboard shortcuts (if any) discoverable + remappable-later architecture, never overriding AT keys.",
+      "textSha256": "c46139343be268305b45c01cac7263fd4139df1fc3ac83c21d040cd6d36ced9e"
+    },
+    {
+      "unitId": "SRC079-U0011",
+      "docId": "frontend/10",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/frontend/10-FRONTEND-ACCESSIBILITY-RESPONSIVENESS.md",
+      "fileSha256": "69e0317322e786cf836d838fdd48f6d4a8a690c4f589a5300b4aae54b2d773af",
+      "startLine": 28,
+      "endLine": 28,
+      "text": "Native elements first (button/a/input/select) — ARIA only where composites require (tables with sort state, tabs, comboboxes per APG patterns from the design system); landmark structure per app shell (header/nav/main); status badges carry text, never color-only meaning; live regions: realtime list updates announce politely (debounced summaries — \"2 new assignments\", not per-event chatter), Manual Refresh outcome announced, form errors `role=alert`; icons decorative-by-default with labeled exceptions.",
+      "textSha256": "815350cf75e8ac82170c31409d9203008be7303cdc06a475adc2830d4bc24ecd"
+    }
+  ],
+  "boundary": "Five bounded funding attachment aspects with20 full owner contexts."
+}

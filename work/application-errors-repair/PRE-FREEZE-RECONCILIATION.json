@@ -1,0 +1,4198 @@
+{
+  "at_utc": "2026-09-09T20:14:03.564629+00:00",
+  "pins": {
+    "supervision/reviews/S1B/r45/S1B-REV-045.md": "5e276cbb46310177ac956659cd6863962725842d489c4470cd0305f3cca831e5",
+    "supervision/reviews/S1B/r45/REVIEW-EVIDENCE-SHA256.json": "adcc95c1f8afbfd47ec49cc2fc31c4f953c5b38bdb0b7724b08d8459a77a5a4e",
+    "supervision/reviews/S1B/REVIEW-INDEX-20260909T2002.json": "0d5df8fd42a289217a77e84b0f7aa0b80371f773930e8dfeab297a287581712c",
+    "supervision/reviews/S1B/coordination/r45-public-example-verified.json": "7ff82cb508ce32d777bb8edf87ee481614cda1af7b4d25bf034828a0bb12c6b5",
+    "work/FOUNDATION-DB-PROOF-WORKSHEET.md": "07d51e6b2aa7ba308c1f760f21bbd1ba5ce7a26fad194f05f4225d39d18c84d7",
+    "work/foundation-db-proof/SOURCE-IDENTITIES.json": "e33d85334390759da578ba5c41da3c810a6263f83a965fd845752f6725e10656"
+  },
+  "r45_sealed_evidence_verified": 51,
+  "original045_frozen_members_preserved": 2373,
+  "unchanged045_current_members_verified": 2371,
+  "modified_old_application_files": [
+    "application/app/Kernel/Diagnostics/SafeLogManager.php",
+    "application/tests/Architecture/EnvironmentInventoryTest.php"
+  ],
+  "newly_admitted_application_files": [
+    "application/.env.example",
+    "application/app/Kernel/Diagnostics/SafeLogger.php",
+    "application/tests/Feature/LogEventBoundaryTest.php"
+  ],
+  "application_files": [
+    {
+      "path": "application/.env.example",
+      "bytes": 202,
+      "sha256": "464604db82e6fb659097ace370e64441101db982e30ed824e3771f8ed3faa433"
+    },
+    {
+      "path": "application/.gitignore",
+      "bytes": 150,
+      "sha256": "5b44cf78f3d4b95839c5df39110e3f6f2671d1a12ae88ef5a07b864982215bbc"
+    },
+    {
+      "path": "application/app/Console/Commands/MakeModule.php",
+      "bytes": 2457,
+      "sha256": "c7bc2d1eb77ddbaa7ed981e236445ed71f139433556e62ed11d20f09b2a85211"
+    },
+    {
+      "path": "application/app/Kernel/Clock/Clock.php",
+      "bytes": 139,
+      "sha256": "5e81915f24685c7678d4874423b542261bf83667857dd5ffc63c6005eea5eecb"
+    },
+    {
+      "path": "application/app/Kernel/Clock/SystemClock.php",
+      "bytes": 250,
+      "sha256": "a36483c05dd22eeca249d7bdfedada29e191d6b82723e943163e7d78f1023bfa"
+    },
+    {
+      "path": "application/app/Kernel/Correlation/CorrelationId.php",
+      "bytes": 1108,
+      "sha256": "3c9755a49eabe505bbc3b8df7dcc759e719d115e48d4755183bf64d84d218330"
+    },
+    {
+      "path": "application/app/Kernel/Correlation/CorrelationMiddleware.php",
+      "bytes": 1327,
+      "sha256": "23fcb17a4cff7cac2a3e40623f53f9a8e396543f8b32d71772ff0a8c8aab74a7"
+    },
+    {
+      "path": "application/app/Kernel/Diagnostics/DiagnosticCause.php",
+      "bytes": 979,
+      "sha256": "5018beab75e2fc967004d5282fedc3b72f57fdd914e779fe1b0eb7289a8703ef"
+    },
+    {
+      "path": "application/app/Kernel/Diagnostics/DiagnosticContext.php",
+      "bytes": 733,
+      "sha256": "7f2ff66be3ca0f073bf0afa4199be35a91ea9c7834d9752e047cdccca0d68c4d"
+    },
+    {
+      "path": "application/app/Kernel/Diagnostics/SafeJsonFormatter.php",
+      "bytes": 1950,
+      "sha256": "36d4ac5e0ed8879965640abc4902e6749922e29964d5d0f3471a2bfb144aae84"
+    },
+    {
+      "path": "application/app/Kernel/Diagnostics/SafeLogger.php",
+      "bytes": 2340,
+      "sha256": "734081cabd7065221532cd190ea1b21416a003bdf86782b077afb8cb8bea9107"
+    },
+    {
+      "path": "application/app/Kernel/Diagnostics/SafeLogManager.php",
+      "bytes": 2066,
+      "sha256": "ce3c075dfcd7da0dd84f1be3c005904ce1bacd4335d53dfaea0dac83c40aa147"
+    },
+    {
+      "path": "application/app/Kernel/Errors/.gitkeep",
+      "bytes": 2,
+      "sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6"
+    },
+    {
+      "path": "application/app/Kernel/Errors/ApplicationException.php",
+      "bytes": 346,
+      "sha256": "55565e1e0111dcf7bbd91081ff03e5a4a409a2610e063c037f3db120f77d29d6"
+    },
+    {
+      "path": "application/app/Kernel/Errors/ErrorCode.php",
+      "bytes": 2391,
+      "sha256": "f12decebb236c240546f837a20cf7c7aa1a579929a98fa87e641c666fc047bc3"
+    },
+    {
+      "path": "application/app/Kernel/Errors/MissingTenantContextException.php",
+      "bytes": 246,
+      "sha256": "2cf02f15f8a7c862c63f579043d9d242fd2b1067b5014769823d64218c795167"
+    },
+    {
+      "path": "application/app/Kernel/Errors/ProblemMapper.php",
+      "bytes": 3632,
+      "sha256": "20be91b353db32c9426df2060cfd3a1844cf89da9b8c9b7d70cd47c2afe144ca"
+    },
+    {
+      "path": "application/app/Kernel/Errors/ProblemResponse.php",
+      "bytes": 231,
+      "sha256": "411c58de9e0855911130df6996dafd46e6bb2d74917eeca02ad815164573c596"
+    },
+    {
+      "path": "application/app/Kernel/Errors/SafeExceptionHandler.php",
+      "bytes": 1580,
+      "sha256": "23c06e3f2b8cc80297455c60eec23c84396bb6c6fa2e5b7f94e02f189e75c66c"
+    },
+    {
+      "path": "application/app/Kernel/Errors/StateConflictException.php",
+      "bytes": 571,
+      "sha256": "2659384fb060107604c8a3680bb88f250b7881b1f20a19440baa755af33d1fa6"
+    },
+    {
+      "path": "application/app/Kernel/Errors/TransientInfraException.php",
+      "bytes": 384,
+      "sha256": "bf5c5caea4601b4b8627cfa8c865b5f2de5f6543a90dd3ebc7e1112ae46598ca"
+    },
+    {
+      "path": "application/app/Kernel/Events/.gitkeep",
+      "bytes": 2,
+      "sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6"
+    },
+    {
+      "path": "application/app/Kernel/Financial/.gitkeep",
+      "bytes": 2,
+      "sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6"
+    },
+    {
+      "path": "application/app/Kernel/Http/ResponseData.php",
+      "bytes": 263,
+      "sha256": "49e0277ee0e36d549a1efa6b91c5298eb1503ad5eb6dc22b6dbaf0b41c4e68a7"
+    },
+    {
+      "path": "application/app/Kernel/Http/SuccessResponse.php",
+      "bytes": 369,
+      "sha256": "ba8d72695c670b0abd22933c033c233b1735ed1e516b9aabb008527bcaa27de0"
+    },
+    {
+      "path": "application/app/Kernel/Secrets/EnvironmentPlane.php",
+      "bytes": 211,
+      "sha256": "8fd8a02acbbc3a35f019a1c6c534393c301cd8d48eae775609a4a9b67906d3bb"
+    },
+    {
+      "path": "application/app/Kernel/Secrets/InMemoryLocalSecretStore.php",
+      "bytes": 2185,
+      "sha256": "8f5a6fb58fbade1c9d1fc9407166ffc5b7c448f543a009531d10a8854e911255"
+    },
+    {
+      "path": "application/app/Kernel/Secrets/InvalidSecretReferenceException.php",
+      "bytes": 139,
+      "sha256": "69f80e32b5afc22a9b1c7e010078500dbd709f08df6477148bcb57c477f20648"
+    },
+    {
+      "path": "application/app/Kernel/Secrets/ReferenceEncrypter.php",
+      "bytes": 4098,
+      "sha256": "57836b761dd8020b4c514c1850f6112200f83bae85356065938bc4e072efa5cc"
+    },
+    {
+      "path": "application/app/Kernel/Secrets/SecretAccessAuditor.php",
+      "bytes": 316,
+      "sha256": "053bfd78c49c39351b1e5fb49220c3f1d300500b73e1ea3e59433e20c8af5fb8"
+    },
+    {
+      "path": "application/app/Kernel/Secrets/SecretAccessContext.php",
+      "bytes": 577,
+      "sha256": "930a389b4e78f417550ace502e711e7dee56c1da78aa73cbefb3f282fc0a3476"
+    },
+    {
+      "path": "application/app/Kernel/Secrets/SecretAccessDeniedException.php",
+      "bytes": 135,
+      "sha256": "573d6d331ca8647e3e235fab15ef4ee27eca2f5fdb13196c27c6b8372d17e255"
+    },
+    {
+      "path": "application/app/Kernel/Secrets/SecretNamespacePolicy.php",
+      "bytes": 1359,
+      "sha256": "69a260fe63ab2fb6794f44c8d26724d7c9eb389ea9f9455656ba2d9beec8ba76"
+    },
+    {
+      "path": "application/app/Kernel/Secrets/SecretReference.php",
+      "bytes": 1168,
+      "sha256": "8be3e44739866f71993033212bd27172f5617182788090eaacab7e02c80b1726"
+    },
+    {
+      "path": "application/app/Kernel/Secrets/SecretResolver.php",
+      "bytes": 2010,
+      "sha256": "b7148b4b65fb110895aed11d87946e5484f9b8337440a8204c6e952bb395a39f"
+    },
+    {
+      "path": "application/app/Kernel/Secrets/SecretStore.php",
+      "bytes": 340,
+      "sha256": "859a0d4f8f40b298262397797ae2bf8a1db7118e17e3de89911be09ff345f71c"
+    },
+    {
+      "path": "application/app/Kernel/Secrets/SecretUnavailableException.php",
+      "bytes": 134,
+      "sha256": "6f1f3fc33075b8e0b1daf7cf1d403ba0a79782ad13c040d6996d1409f19a79fc"
+    },
+    {
+      "path": "application/app/Kernel/Secrets/SecretValue.php",
+      "bytes": 1443,
+      "sha256": "5d1e44a80f4ac8cea725b74b9e37de77f69c04507610a62f28265c4476b27dc7"
+    },
+    {
+      "path": "application/app/Kernel/Secrets/UnavailableSecretAccessAuditor.php",
+      "bytes": 376,
+      "sha256": "e9aa7c0055010f3ccf6854ba3934657e6fe209fd9ee02cc8419e0968c71b3d52"
+    },
+    {
+      "path": "application/app/Kernel/Secrets/UnavailableSecretStore.php",
+      "bytes": 366,
+      "sha256": "d71b96f8664eacb18bb92b96549286d49a128afaed00b78d662b859334742b66"
+    },
+    {
+      "path": "application/app/Kernel/Shared/Money/.gitkeep",
+      "bytes": 2,
+      "sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6"
+    },
+    {
+      "path": "application/app/Kernel/Tenancy/.gitkeep",
+      "bytes": 2,
+      "sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6"
+    },
+    {
+      "path": "application/app/Modules/AgentDebtWriteOffs/Application/Commands/.gitkeep",
+      "bytes": 2,
+      "sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6"
+    },
+    {
+      "path": "application/app/Modules/AgentDebtWriteOffs/Application/DTOs/.gitkeep",
+      "bytes": 2,
+      "sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6"
+    },
+    {
+      "path": "application/app/Modules/AgentDebtWriteOffs/Application/Handlers/.gitkeep",
+      "bytes": 2,
+      "sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6"
+    },
+    {
+      "path": "application/app/Modules/AgentDebtWriteOffs/Application/Queries/.gitkeep",
+      "bytes": 2,
+      "sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6"
+    },
+    {
+      "path": "application/app/Modules/AgentDebtWriteOffs/Domain/Events/.gitkeep",
+      "bytes": 2,
+      "sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6"
+    },
+    {
+      "path": "application/app/Modules/AgentDebtWriteOffs/Domain/Models/.gitkeep",
+      "bytes": 2,
+      "sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6"
+    },
+    {
+      "path": "application/app/Modules/AgentDebtWriteOffs/Domain/Rules/.gitkeep",
+      "bytes": 2,
+      "sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6"
+    },
+    {
+      "path": "application/app/Modules/AgentDebtWriteOffs/Domain/ValueObjects/.gitkeep",
+      "bytes": 2,
+      "sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6"
+    },
+    {
+      "path": "application/app/Modules/AgentDebtWriteOffs/Http/Controllers/.gitkeep",
+      "bytes": 2,
+      "sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6"
+    },
+    {
+      "path": "application/app/Modules/AgentDebtWriteOffs/Http/Requests/.gitkeep",
+      "bytes": 2,
+      "sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6"
+    },
+    {
+      "path": "application/app/Modules/AgentDebtWriteOffs/Http/Resources/.gitkeep",
+      "bytes": 2,
+      "sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6"
+    },
+    {
+      "path": "application/app/Modules/AgentDebtWriteOffs/Http/Routes/.gitkeep",
+      "bytes": 2,
+      "sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6"
+    },
+    {
+      "path": "application/app/Modules/AgentDebtWriteOffs/Infrastructure/Adapters/.gitkeep",
+      "bytes": 2,
+      "sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6"
+    },
+    {
+      "path": "application/app/Modules/AgentDebtWriteOffs/Infrastructure/Eloquent/.gitkeep",
+      "bytes": 2,
+      "sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6"
+    },
+    {
+      "path": "application/app/Modules/AgentDebtWriteOffs/Infrastructure/Jobs/.gitkeep",
+      "bytes": 2,
+      "sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6"
+    },
+    {
+      "path": "application/app/Modules/AgentDebtWriteOffs/Infrastructure/Repositories/.gitkeep",
+      "bytes": 2,
+      "sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6"
+    },
+    {
+      "path": "application/app/Modules/AgentDebtWriteOffs/Providers/AgentDebtWriteOffsServiceProvider.php",
+      "bytes": 271,
+      "sha256": "3bfbeed6c4503090f06edb269a1d08bfcc484b784e1ff3f6cd0632a4283168f4"
+    },
+    {
+      "path": "application/app/Modules/AgentDebtWriteOffs/README.md",
+      "bytes": 237,
+      "sha256": "3230ddf695383ba09c60257ba22854164702515afef08d2c11c4c7e4899d487d"
+    },
+    {
+      "path": "application/app/Modules/AgentHierarchy/Application/Commands/.gitkeep",
+      "bytes": 2,
+      "sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6"
+    },
+    {
+      "path": "application/app/Modules/AgentHierarchy/Application/DTOs/.gitkeep",
+      "bytes": 2,
+      "sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6"
+    },
+    {
+      "path": "application/app/Modules/AgentHierarchy/Application/Handlers/.gitkeep",
+      "bytes": 2,
+      "sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6"
+    },
+    {
+      "path": "application/app/Modules/AgentHierarchy/Application/Queries/.gitkeep",
+      "bytes": 2,
+      "sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6"
+    },
+    {
+      "path": "application/app/Modules/AgentHierarchy/Domain/Events/.gitkeep",
+      "bytes": 2,
+      "sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6"
+    },
+    {
+      "path": "application/app/Modules/AgentHierarchy/Domain/Models/.gitkeep",
+      "bytes": 2,
+      "sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6"
+    },
+    {
+      "path": "application/app/Modules/AgentHierarchy/Domain/Rules/.gitkeep",
+      "bytes": 2,
+      "sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6"
+    },
+    {
+      "path": "application/app/Modules/AgentHierarchy/Domain/ValueObjects/.gitkeep",
+      "bytes": 2,
+      "sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6"
+    },
+    {
+      "path": "application/app/Modules/AgentHierarchy/Http/Controllers/.gitkeep",
+      "bytes": 2,
+      "sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6"
+    },
+    {
+      "path": "application/app/Modules/AgentHierarchy/Http/Requests/.gitkeep",
+      "bytes": 2,
+      "sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6"
+    },
+    {
+      "path": "application/app/Modules/AgentHierarchy/Http/Resources/.gitkeep",
+      "bytes": 2,
+      "sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6"
+    },
+    {
+      "path": "application/app/Modules/AgentHierarchy/Http/Routes/.gitkeep",
+      "bytes": 2,
+      "sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6"
+    },
+    {
+      "path": "application/app/Modules/AgentHierarchy/Infrastructure/Adapters/.gitkeep",
+      "bytes": 2,
+      "sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6"
+    },
+    {
+      "path": "application/app/Modules/AgentHierarchy/Infrastructure/Eloquent/.gitkeep",
+      "bytes": 2,
+      "sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6"
+    },
+    {
+      "path": "application/app/Modules/AgentHierarchy/Infrastructure/Jobs/.gitkeep",
+      "bytes": 2,
+      "sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6"
+    },
+    {
+      "path": "application/app/Modules/AgentHierarchy/Infrastructure/Repositories/.gitkeep",
+      "bytes": 2,
+      "sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6"
+    },
+    {
+      "path": "application/app/Modules/AgentHierarchy/Providers/AgentHierarchyServiceProvider.php",
+      "bytes": 259,
+      "sha256": "509d9a2b583a1f35e44885957a22a6ffa0a127e6fed48fdfb384ab9043a5816c"
+    },
+    {
+      "path": "application/app/Modules/AgentHierarchy/README.md",
+      "bytes": 233,
+      "sha256": "44ce9665c2b0bb5b3929167ff7676516bcfc89115770c9bdc01030400a5f8643"
+    },
+    {
+      "path": "application/app/Modules/AgentPaymentAccounts/Application/Commands/.gitkeep",
+      "bytes": 2,
+      "sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6"
+    },
+    {
+      "path": "application/app/Modules/AgentPaymentAccounts/Application/DTOs/.gitkeep",
+      "bytes": 2,
+      "sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6"
+    },
+    {
+      "path": "application/app/Modules/AgentPaymentAccounts/Application/Handlers/.gitkeep",
+      "bytes": 2,
+      "sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6"
+    },
+    {
+      "path": "application/app/Modules/AgentPaymentAccounts/Application/Queries/.gitkeep",
+      "bytes": 2,
+      "sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6"
+    },
+    {
+      "path": "application/app/Modules/AgentPaymentAccounts/Domain/Events/.gitkeep",
+      "bytes": 2,
+      "sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6"
+    },
+    {
+      "path": "application/app/Modules/AgentPaymentAccounts/Domain/Models/.gitkeep",
+      "bytes": 2,
+      "sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6"
+    },
+    {
+      "path": "application/app/Modules/AgentPaymentAccounts/Domain/Rules/.gitkeep",
+      "bytes": 2,
+      "sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6"
+    },
+    {
+      "path": "application/app/Modules/AgentPaymentAccounts/Domain/ValueObjects/.gitkeep",
+      "bytes": 2,
+      "sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6"
+    },
+    {
+      "path": "application/app/Modules/AgentPaymentAccounts/Http/Controllers/.gitkeep",
+      "bytes": 2,
+      "sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6"
+    },
+    {
+      "path": "application/app/Modules/AgentPaymentAccounts/Http/Requests/.gitkeep",
+      "bytes": 2,
+      "sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6"
+    },
+    {
+      "path": "application/app/Modules/AgentPaymentAccounts/Http/Resources/.gitkeep",
+      "bytes": 2,
+      "sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6"
+    },
+    {
+      "path": "application/app/Modules/AgentPaymentAccounts/Http/Routes/.gitkeep",
+      "bytes": 2,
+      "sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6"
+    },
+    {
+      "path": "application/app/Modules/AgentPaymentAccounts/Infrastructure/Adapters/.gitkeep",
+      "bytes": 2,
+      "sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6"
+    },
+    {
+      "path": "application/app/Modules/AgentPaymentAccounts/Infrastructure/Eloquent/.gitkeep",
+      "bytes": 2,
+      "sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6"
+    },
+    {
+      "path": "application/app/Modules/AgentPaymentAccounts/Infrastructure/Jobs/.gitkeep",
+      "bytes": 2,
+      "sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6"
+    },
+    {
+      "path": "application/app/Modules/AgentPaymentAccounts/Infrastructure/Repositories/.gitkeep",
+      "bytes": 2,
+      "sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6"
+    },
+    {
+      "path": "application/app/Modules/AgentPaymentAccounts/Providers/AgentPaymentAccountsServiceProvider.php",
+      "bytes": 277,
+      "sha256": "565c2e32d12fde15ed1372e3aa07496ba37f70911ab2f2f15cb156b0eab9c056"
+    },
+    {
+      "path": "application/app/Modules/AgentPaymentAccounts/README.md",
+      "bytes": 239,
+      "sha256": "222b3ea3a005148c6763ddb2a3aa5c3befd9f9aa58d66081fcfba6f533842233"
+    },
+    {
+      "path": "application/app/Modules/Agents/Application/Commands/.gitkeep",
+      "bytes": 2,
+      "sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6"
+    },
+    {
+      "path": "application/app/Modules/Agents/Application/DTOs/.gitkeep",
+      "bytes": 2,
+      "sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6"
+    },
+    {
+      "path": "application/app/Modules/Agents/Application/Handlers/.gitkeep",
+      "bytes": 2,
+      "sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6"
+    },
+    {
+      "path": "application/app/Modules/Agents/Application/Queries/.gitkeep",
+      "bytes": 2,
+      "sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6"
+    },
+    {
+      "path": "application/app/Modules/Agents/Domain/Events/.gitkeep",
+      "bytes": 2,
+      "sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6"
+    },
+    {
+      "path": "application/app/Modules/Agents/Domain/Models/.gitkeep",
+      "bytes": 2,
+      "sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6"
+    },
+    {
+      "path": "application/app/Modules/Agents/Domain/Rules/.gitkeep",
+      "bytes": 2,
+      "sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6"
+    },
+    {
+      "path": "application/app/Modules/Agents/Domain/ValueObjects/.gitkeep",
+      "bytes": 2,
+      "sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6"
+    },
+    {
+      "path": "application/app/Modules/Agents/Http/Controllers/.gitkeep",
+      "bytes": 2,
+      "sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6"
+    },
+    {
+      "path": "application/app/Modules/Agents/Http/Requests/.gitkeep",
+      "bytes": 2,
+      "sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6"
+    },
+    {
+      "path": "application/app/Modules/Agents/Http/Resources/.gitkeep",
+      "bytes": 2,
+      "sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6"
+    },
+    {
+      "path": "application/app/Modules/Agents/Http/Routes/.gitkeep",
+      "bytes": 2,
+      "sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6"
+    },
+    {
+      "path": "application/app/Modules/Agents/Infrastructure/Adapters/.gitkeep",
+      "bytes": 2,
+      "sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6"
+    },
+    {
+      "path": "application/app/Modules/Agents/Infrastructure/Eloquent/.gitkeep",
+      "bytes": 2,
+      "sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6"
+    },
+    {
+      "path": "application/app/Modules/Agents/Infrastructure/Jobs/.gitkeep",
+      "bytes": 2,
+      "sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6"
+    },
+    {
+      "path": "application/app/Modules/Agents/Infrastructure/Repositories/.gitkeep",
+      "bytes": 2,
+      "sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6"
+    },
+    {
+      "path": "application/app/Modules/Agents/Providers/AgentsServiceProvider.php",
+      "bytes": 235,
+      "sha256": "a3d2800ab790464c59b371aac5626ebf51c37d046c8db3ef2aa314f794c6f788"
+    },
+    {
+      "path": "application/app/Modules/Agents/README.md",
+      "bytes": 225,
+      "sha256": "9ba5ff17ee5bb9d11d33798cdd4f3e8a377fd7912c3d9ea15f9759e0b019c24e"
+    },
+    {
+      "path": "application/app/Modules/Audit/Application/Commands/.gitkeep",
+      "bytes": 2,
+      "sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6"
+    },
+    {
+      "path": "application/app/Modules/Audit/Application/DTOs/.gitkeep",
+      "bytes": 2,
+      "sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6"
+    },
+    {
+      "path": "application/app/Modules/Audit/Application/Handlers/.gitkeep",
+      "bytes": 2,
+      "sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6"
+    },
+    {
+      "path": "application/app/Modules/Audit/Application/Queries/.gitkeep",
+      "bytes": 2,
+      "sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6"
+    },
+    {
+      "path": "application/app/Modules/Audit/Domain/Events/.gitkeep",
+      "bytes": 2,
+      "sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6"
+    },
+    {
+      "path": "application/app/Modules/Audit/Domain/Models/.gitkeep",
+      "bytes": 2,
+      "sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6"
+    },
+    {
+      "path": "application/app/Modules/Audit/Domain/Rules/.gitkeep",
+      "bytes": 2,
+      "sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6"
+    },
+    {
+      "path": "application/app/Modules/Audit/Domain/ValueObjects/.gitkeep",
+      "bytes": 2,
+      "sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6"
+    },
+    {
+      "path": "application/app/Modules/Audit/Http/Controllers/.gitkeep",
+      "bytes": 2,
+      "sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6"
+    },
+    {
+      "path": "application/app/Modules/Audit/Http/Requests/.gitkeep",
+      "bytes": 2,
+      "sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6"
+    },
+    {
+      "path": "application/app/Modules/Audit/Http/Resources/.gitkeep",
+      "bytes": 2,
+      "sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6"
+    },
+    {
+      "path": "application/app/Modules/Audit/Http/Routes/.gitkeep",
+      "bytes": 2,
+      "sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6"
+    },
+    {
+      "path": "application/app/Modules/Audit/Infrastructure/Adapters/.gitkeep",
+      "bytes": 2,
+      "sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6"
+    },
+    {
+      "path": "application/app/Modules/Audit/Infrastructure/Eloquent/.gitkeep",
+      "bytes": 2,
+      "sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6"
+    },
+    {
+      "path": "application/app/Modules/Audit/Infrastructure/Jobs/.gitkeep",
+      "bytes": 2,
+      "sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6"
+    },
+    {
+      "path": "application/app/Modules/Audit/Infrastructure/Repositories/.gitkeep",
+      "bytes": 2,
+      "sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6"
+    },
+    {
+      "path": "application/app/Modules/Audit/Providers/AuditServiceProvider.php",
+      "bytes": 232,
+      "sha256": "9129cfc7dff6aa32ae0c3051edd28a0e7d9253e902a43ee11d5dce6e0bb25786"
+    },
+    {
+      "path": "application/app/Modules/Audit/README.md",
+      "bytes": 224,
+      "sha256": "2911986b8e971adba28a8e04436eae1d25b4ee59b8e55da6a16fd70b5049bf6c"
+    },
+    {
+      "path": "application/app/Modules/Authorization/Application/Commands/.gitkeep",
+      "bytes": 2,
+      "sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6"
+    },
+    {
+      "path": "application/app/Modules/Authorization/Application/DTOs/.gitkeep",
+      "bytes": 2,
+      "sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6"
+    },
+    {
+      "path": "application/app/Modules/Authorization/Application/Handlers/.gitkeep",
+      "bytes": 2,
+      "sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6"
+    },
+    {
+      "path": "application/app/Modules/Authorization/Application/Queries/.gitkeep",
+      "bytes": 2,
+      "sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6"
+    },
+    {
+      "path": "application/app/Modules/Authorization/Domain/Events/.gitkeep",
+      "bytes": 2,
+      "sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6"
+    },
+    {
+      "path": "application/app/Modules/Authorization/Domain/Models/.gitkeep",
+      "bytes": 2,
+      "sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6"
+    },
+    {
+      "path": "application/app/Modules/Authorization/Domain/Rules/.gitkeep",
+      "bytes": 2,
+      "sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6"
+    },
+    {
+      "path": "application/app/Modules/Authorization/Domain/ValueObjects/.gitkeep",
+      "bytes": 2,
+      "sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6"
+    },
+    {
+      "path": "application/app/Modules/Authorization/Http/Controllers/.gitkeep",
+      "bytes": 2,
+      "sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6"
+    },
+    {
+      "path": "application/app/Modules/Authorization/Http/Requests/.gitkeep",
+      "bytes": 2,
+      "sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6"
+    },
+    {
+      "path": "application/app/Modules/Authorization/Http/Resources/.gitkeep",
+      "bytes": 2,
+      "sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6"
+    },
+    {
+      "path": "application/app/Modules/Authorization/Http/Routes/.gitkeep",
+      "bytes": 2,
+      "sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6"
+    },
+    {
+      "path": "application/app/Modules/Authorization/Infrastructure/Adapters/.gitkeep",
+      "bytes": 2,
+      "sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6"
+    },
+    {
+      "path": "application/app/Modules/Authorization/Infrastructure/Eloquent/.gitkeep",
+      "bytes": 2,
+      "sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6"
+    },
+    {
+      "path": "application/app/Modules/Authorization/Infrastructure/Jobs/.gitkeep",
+      "bytes": 2,
+      "sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6"
+    },
+    {
+      "path": "application/app/Modules/Authorization/Infrastructure/Repositories/.gitkeep",
+      "bytes": 2,
+      "sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6"
+    },
+    {
+      "path": "application/app/Modules/Authorization/Providers/AuthorizationServiceProvider.php",
+      "bytes": 256,
+      "sha256": "25720de73ae9880fd33211aa1b25d43fbf572a213547b4558d3bca8806b67e29"
+    },
+    {
+      "path": "application/app/Modules/Authorization/README.md",
+      "bytes": 232,
+      "sha256": "2d4f408538ea510774879d81d63678818e04ca7beadd10a2affb3f44888fe078"
+    },
+    {
+      "path": "application/app/Modules/CustomizedDeposits/Application/Commands/.gitkeep",
+      "bytes": 2,
+      "sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6"
+    },
+    {
+      "path": "application/app/Modules/CustomizedDeposits/Application/DTOs/.gitkeep",
+      "bytes": 2,
+      "sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6"
+    },
+    {
+      "path": "application/app/Modules/CustomizedDeposits/Application/Handlers/.gitkeep",
+      "bytes": 2,
+      "sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6"
+    },
+    {
+      "path": "application/app/Modules/CustomizedDeposits/Application/Queries/.gitkeep",
+      "bytes": 2,
+      "sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6"
+    },
+    {
+      "path": "application/app/Modules/CustomizedDeposits/Domain/Events/.gitkeep",
+      "bytes": 2,
+      "sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6"
+    },
+    {
+      "path": "application/app/Modules/CustomizedDeposits/Domain/Models/.gitkeep",
+      "bytes": 2,
+      "sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6"
+    },
+    {
+      "path": "application/app/Modules/CustomizedDeposits/Domain/Rules/.gitkeep",
+      "bytes": 2,
+      "sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6"
+    },
+    {
+      "path": "application/app/Modules/CustomizedDeposits/Domain/ValueObjects/.gitkeep",
+      "bytes": 2,
+      "sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6"
+    },
+    {
+      "path": "application/app/Modules/CustomizedDeposits/Http/Controllers/.gitkeep",
+      "bytes": 2,
+      "sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6"
+    },
+    {
+      "path": "application/app/Modules/CustomizedDeposits/Http/Requests/.gitkeep",
+      "bytes": 2,
+      "sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6"
+    },
+    {
+      "path": "application/app/Modules/CustomizedDeposits/Http/Resources/.gitkeep",
+      "bytes": 2,
+      "sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6"
+    },
+    {
+      "path": "application/app/Modules/CustomizedDeposits/Http/Routes/.gitkeep",
+      "bytes": 2,
+      "sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6"
+    },
+    {
+      "path": "application/app/Modules/CustomizedDeposits/Infrastructure/Adapters/.gitkeep",
+      "bytes": 2,
+      "sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6"
+    },
+    {
+      "path": "application/app/Modules/CustomizedDeposits/Infrastructure/Eloquent/.gitkeep",
+      "bytes": 2,
+      "sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6"
+    },
+    {
+      "path": "application/app/Modules/CustomizedDeposits/Infrastructure/Jobs/.gitkeep",
+      "bytes": 2,
+      "sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6"
+    },
+    {
+      "path": "application/app/Modules/CustomizedDeposits/Infrastructure/Repositories/.gitkeep",
+      "bytes": 2,
+      "sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6"
+    },
+    {
+      "path": "application/app/Modules/CustomizedDeposits/Providers/CustomizedDepositsServiceProvider.php",
+      "bytes": 271,
+      "sha256": "fe9f9aec0fcb455aec536d85c1bee330394245aaf96773f5b603f453933e3b0e"
+    },
+    {
+      "path": "application/app/Modules/CustomizedDeposits/README.md",
+      "bytes": 237,
+      "sha256": "eb65d6c3e13017d8713a577272ebe2fc22b80241e131bf578ab079a3a9fb7f67"
+    },
+    {
+      "path": "application/app/Modules/Deposits/Application/Commands/.gitkeep",
+      "bytes": 2,
+      "sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6"
+    },
+    {
+      "path": "application/app/Modules/Deposits/Application/DTOs/.gitkeep",
+      "bytes": 2,
+      "sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6"
+    },
+    {
+      "path": "application/app/Modules/Deposits/Application/Handlers/.gitkeep",
+      "bytes": 2,
+      "sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6"
+    },
+    {
+      "path": "application/app/Modules/Deposits/Application/Queries/.gitkeep",
+      "bytes": 2,
+      "sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6"
+    },
+    {
+      "path": "application/app/Modules/Deposits/Domain/Events/.gitkeep",
+      "bytes": 2,
+      "sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6"
+    },
+    {
+      "path": "application/app/Modules/Deposits/Domain/Models/.gitkeep",
+      "bytes": 2,
+      "sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6"
+    },
+    {
+      "path": "application/app/Modules/Deposits/Domain/Rules/.gitkeep",
+      "bytes": 2,
+      "sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6"
+    },
+    {
+      "path": "application/app/Modules/Deposits/Domain/ValueObjects/.gitkeep",
+      "bytes": 2,
+      "sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6"
+    },
+    {
+      "path": "application/app/Modules/Deposits/Http/Controllers/.gitkeep",
+      "bytes": 2,
+      "sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6"
+    },
+    {
+      "path": "application/app/Modules/Deposits/Http/Requests/.gitkeep",
+      "bytes": 2,
+      "sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6"
+    },
+    {
+      "path": "application/app/Modules/Deposits/Http/Resources/.gitkeep",
+      "bytes": 2,
+      "sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6"
+    },
+    {
+      "path": "application/app/Modules/Deposits/Http/Routes/.gitkeep",
+      "bytes": 2,
+      "sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6"
+    },
+    {
+      "path": "application/app/Modules/Deposits/Infrastructure/Adapters/.gitkeep",
+      "bytes": 2,
+      "sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6"
+    },
+    {
+      "path": "application/app/Modules/Deposits/Infrastructure/Eloquent/.gitkeep",
+      "bytes": 2,
+      "sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6"
+    },
+    {
+      "path": "application/app/Modules/Deposits/Infrastructure/Jobs/.gitkeep",
+      "bytes": 2,
+      "sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6"
+    },
+    {
+      "path": "application/app/Modules/Deposits/Infrastructure/Repositories/.gitkeep",
+      "bytes": 2,
+      "sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6"
+    },
+    {
+      "path": "application/app/Modules/Deposits/Providers/DepositsServiceProvider.php",
+      "bytes": 241,
+      "sha256": "d244f7404e5cd093edf0cedffaa2fb4d48441aa0cf8ad0af35f95dd70528d87c"
+    },
+    {
+      "path": "application/app/Modules/Deposits/README.md",
+      "bytes": 227,
+      "sha256": "416a1ef9c5667a11a2ce03549676e2df6fb70ee5b7d2a37afaf749b9bfd8eda8"
+    },
+    {
+      "path": "application/app/Modules/EmergencyControls/Application/Commands/.gitkeep",
+      "bytes": 2,
+      "sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6"
+    },
+    {
+      "path": "application/app/Modules/EmergencyControls/Application/DTOs/.gitkeep",
+      "bytes": 2,
+      "sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6"
+    },
+    {
+      "path": "application/app/Modules/EmergencyControls/Application/Handlers/.gitkeep",
+      "bytes": 2,
+      "sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6"
+    },
+    {
+      "path": "application/app/Modules/EmergencyControls/Application/Queries/.gitkeep",
+      "bytes": 2,
+      "sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6"
+    },
+    {
+      "path": "application/app/Modules/EmergencyControls/Domain/Events/.gitkeep",
+      "bytes": 2,
+      "sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6"
+    },
+    {
+      "path": "application/app/Modules/EmergencyControls/Domain/Models/.gitkeep",
+      "bytes": 2,
+      "sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6"
+    },
+    {
+      "path": "application/app/Modules/EmergencyControls/Domain/Rules/.gitkeep",
+      "bytes": 2,
+      "sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6"
+    },
+    {
+      "path": "application/app/Modules/EmergencyControls/Domain/ValueObjects/.gitkeep",
+      "bytes": 2,
+      "sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6"
+    },
+    {
+      "path": "application/app/Modules/EmergencyControls/Http/Controllers/.gitkeep",
+      "bytes": 2,
+      "sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6"
+    },
+    {
+      "path": "application/app/Modules/EmergencyControls/Http/Requests/.gitkeep",
+      "bytes": 2,
+      "sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6"
+    },
+    {
+      "path": "application/app/Modules/EmergencyControls/Http/Resources/.gitkeep",
+      "bytes": 2,
+      "sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6"
+    },
+    {
+      "path": "application/app/Modules/EmergencyControls/Http/Routes/.gitkeep",
+      "bytes": 2,
+      "sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6"
+    },
+    {
+      "path": "application/app/Modules/EmergencyControls/Infrastructure/Adapters/.gitkeep",
+      "bytes": 2,
+      "sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6"
+    },
+    {
+      "path": "application/app/Modules/EmergencyControls/Infrastructure/Eloquent/.gitkeep",
+      "bytes": 2,
+      "sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6"
+    },
+    {
+      "path": "application/app/Modules/EmergencyControls/Infrastructure/Jobs/.gitkeep",
+      "bytes": 2,
+      "sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6"
+    },
+    {
+      "path": "application/app/Modules/EmergencyControls/Infrastructure/Repositories/.gitkeep",
+      "bytes": 2,
+      "sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6"
+    },
+    {
+      "path": "application/app/Modules/EmergencyControls/Providers/EmergencyControlsServiceProvider.php",
+      "bytes": 268,
+      "sha256": "90d804ee8d51d7d63e231787fa62d5bd2f82bb7fd8e9e2c1b495432a45c2abcf"
+    },
+    {
+      "path": "application/app/Modules/EmergencyControls/README.md",
+      "bytes": 236,
+      "sha256": "8139097549be7f394a2b0120e63b398aed40d24bb4a29831bfaed87711be50de"
+    },
+    {
+      "path": "application/app/Modules/FeatureToggles/Application/Commands/.gitkeep",
+      "bytes": 2,
+      "sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6"
+    },
+    {
+      "path": "application/app/Modules/FeatureToggles/Application/DTOs/.gitkeep",
+      "bytes": 2,
+      "sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6"
+    },
+    {
+      "path": "application/app/Modules/FeatureToggles/Application/Handlers/.gitkeep",
+      "bytes": 2,
+      "sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6"
+    },
+    {
+      "path": "application/app/Modules/FeatureToggles/Application/Queries/.gitkeep",
+      "bytes": 2,
+      "sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6"
+    },
+    {
+      "path": "application/app/Modules/FeatureToggles/Domain/Events/.gitkeep",
+      "bytes": 2,
+      "sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6"
+    },
+    {
+      "path": "application/app/Modules/FeatureToggles/Domain/Models/.gitkeep",
+      "bytes": 2,
+      "sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6"
+    },
+    {
+      "path": "application/app/Modules/FeatureToggles/Domain/Rules/.gitkeep",
+      "bytes": 2,
+      "sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6"
+    },
+    {
+      "path": "application/app/Modules/FeatureToggles/Domain/ValueObjects/.gitkeep",
+      "bytes": 2,
+      "sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6"
+    },
+    {
+      "path": "application/app/Modules/FeatureToggles/Http/Controllers/.gitkeep",
+      "bytes": 2,
+      "sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6"
+    },
+    {
+      "path": "application/app/Modules/FeatureToggles/Http/Requests/.gitkeep",
+      "bytes": 2,
+      "sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6"
+    },
+    {
+      "path": "application/app/Modules/FeatureToggles/Http/Resources/.gitkeep",
+      "bytes": 2,
+      "sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6"
+    },
+    {
+      "path": "application/app/Modules/FeatureToggles/Http/Routes/.gitkeep",
+      "bytes": 2,
+      "sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6"
+    },
+    {
+      "path": "application/app/Modules/FeatureToggles/Infrastructure/Adapters/.gitkeep",
+      "bytes": 2,
+      "sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6"
+    },
+    {
+      "path": "application/app/Modules/FeatureToggles/Infrastructure/Eloquent/.gitkeep",
+      "bytes": 2,
+      "sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6"
+    },
+    {
+      "path": "application/app/Modules/FeatureToggles/Infrastructure/Jobs/.gitkeep",
+      "bytes": 2,
+      "sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6"
+    },
+    {
+      "path": "application/app/Modules/FeatureToggles/Infrastructure/Repositories/.gitkeep",
+      "bytes": 2,
+      "sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6"
+    },
+    {
+      "path": "application/app/Modules/FeatureToggles/Providers/FeatureTogglesServiceProvider.php",
+      "bytes": 259,
+      "sha256": "de688f0b1bd4eec7a6a34182161ced7e5fecaf876cd091f6e51c47d0cb194c57"
+    },
+    {
+      "path": "application/app/Modules/FeatureToggles/README.md",
+      "bytes": 233,
+      "sha256": "09e45faddfa5dccf6b39a1913aa352cad666f2996a493a6454aaaff191310ca4"
+    },
+    {
+      "path": "application/app/Modules/Files/Application/Commands/.gitkeep",
+      "bytes": 2,
+      "sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6"
+    },
+    {
+      "path": "application/app/Modules/Files/Application/DTOs/.gitkeep",
+      "bytes": 2,
+      "sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6"
+    },
+    {
+      "path": "application/app/Modules/Files/Application/Handlers/.gitkeep",
+      "bytes": 2,
+      "sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6"
+    },
+    {
+      "path": "application/app/Modules/Files/Application/Queries/.gitkeep",
+      "bytes": 2,
+      "sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6"
+    },
+    {
+      "path": "application/app/Modules/Files/Domain/Events/.gitkeep",
+      "bytes": 2,
+      "sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6"
+    },
+    {
+      "path": "application/app/Modules/Files/Domain/Models/.gitkeep",
+      "bytes": 2,
+      "sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6"
+    },
+    {
+      "path": "application/app/Modules/Files/Domain/Rules/.gitkeep",
+      "bytes": 2,
+      "sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6"
+    },
+    {
+      "path": "application/app/Modules/Files/Domain/ValueObjects/.gitkeep",
+      "bytes": 2,
+      "sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6"
+    },
+    {
+      "path": "application/app/Modules/Files/Http/Controllers/.gitkeep",
+      "bytes": 2,
+      "sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6"
+    },
+    {
+      "path": "application/app/Modules/Files/Http/Requests/.gitkeep",
+      "bytes": 2,
+      "sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6"
+    },
+    {
+      "path": "application/app/Modules/Files/Http/Resources/.gitkeep",
+      "bytes": 2,
+      "sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6"
+    },
+    {
+      "path": "application/app/Modules/Files/Http/Routes/.gitkeep",
+      "bytes": 2,
+      "sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6"
+    },
+    {
+      "path": "application/app/Modules/Files/Infrastructure/Adapters/.gitkeep",
+      "bytes": 2,
+      "sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6"
+    },
+    {
+      "path": "application/app/Modules/Files/Infrastructure/Eloquent/.gitkeep",
+      "bytes": 2,
+      "sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6"
+    },
+    {
+      "path": "application/app/Modules/Files/Infrastructure/Jobs/.gitkeep",
+      "bytes": 2,
+      "sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6"
+    },
+    {
+      "path": "application/app/Modules/Files/Infrastructure/Repositories/.gitkeep",
+      "bytes": 2,
+      "sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6"
+    },
+    {
+      "path": "application/app/Modules/Files/Providers/FilesServiceProvider.php",
+      "bytes": 232,
+      "sha256": "85cc6cd3d59b8289157ded135c303334a5bebd289ab8c808fac1d9691921e037"
+    },
+    {
+      "path": "application/app/Modules/Files/README.md",
+      "bytes": 224,
+      "sha256": "c7648222453ce94326c3386d14f290dc8f8308da76722c8e2a58f76d179a65a0"
+    },
+    {
+      "path": "application/app/Modules/FloatControl/Application/Commands/.gitkeep",
+      "bytes": 2,
+      "sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6"
+    },
+    {
+      "path": "application/app/Modules/FloatControl/Application/DTOs/.gitkeep",
+      "bytes": 2,
+      "sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6"
+    },
+    {
+      "path": "application/app/Modules/FloatControl/Application/Handlers/.gitkeep",
+      "bytes": 2,
+      "sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6"
+    },
+    {
+      "path": "application/app/Modules/FloatControl/Application/Queries/.gitkeep",
+      "bytes": 2,
+      "sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6"
+    },
+    {
+      "path": "application/app/Modules/FloatControl/Domain/Events/.gitkeep",
+      "bytes": 2,
+      "sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6"
+    },
+    {
+      "path": "application/app/Modules/FloatControl/Domain/Models/.gitkeep",
+      "bytes": 2,
+      "sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6"
+    },
+    {
+      "path": "application/app/Modules/FloatControl/Domain/Rules/.gitkeep",
+      "bytes": 2,
+      "sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6"
+    },
+    {
+      "path": "application/app/Modules/FloatControl/Domain/ValueObjects/.gitkeep",
+      "bytes": 2,
+      "sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6"
+    },
+    {
+      "path": "application/app/Modules/FloatControl/Http/Controllers/.gitkeep",
+      "bytes": 2,
+      "sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6"
+    },
+    {
+      "path": "application/app/Modules/FloatControl/Http/Requests/.gitkeep",
+      "bytes": 2,
+      "sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6"
+    },
+    {
+      "path": "application/app/Modules/FloatControl/Http/Resources/.gitkeep",
+      "bytes": 2,
+      "sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6"
+    },
+    {
+      "path": "application/app/Modules/FloatControl/Http/Routes/.gitkeep",
+      "bytes": 2,
+      "sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6"
+    },
+    {
+      "path": "application/app/Modules/FloatControl/Infrastructure/Adapters/.gitkeep",
+      "bytes": 2,
+      "sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6"
+    },
+    {
+      "path": "application/app/Modules/FloatControl/Infrastructure/Eloquent/.gitkeep",
+      "bytes": 2,
+      "sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6"
+    },
+    {
+      "path": "application/app/Modules/FloatControl/Infrastructure/Jobs/.gitkeep",
+      "bytes": 2,
+      "sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6"
+    },
+    {
+      "path": "application/app/Modules/FloatControl/Infrastructure/Repositories/.gitkeep",
+      "bytes": 2,
+      "sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6"
+    },
+    {
+      "path": "application/app/Modules/FloatControl/Providers/FloatControlServiceProvider.php",
+      "bytes": 253,
+      "sha256": "b838ab510e9b5c7fc9a7b767e887fde575858c27bfc6be578e2fbba1f0feaded"
+    },
+    {
+      "path": "application/app/Modules/FloatControl/README.md",
+      "bytes": 231,
+      "sha256": "2a8258db19705e21304867f65ffead4ffd539ac928f65a41d54a1219ec432e18"
+    },
+    {
+      "path": "application/app/Modules/FloatLedger/Application/Commands/.gitkeep",
+      "bytes": 2,
+      "sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6"
+    },
+    {
+      "path": "application/app/Modules/FloatLedger/Application/DTOs/.gitkeep",
+      "bytes": 2,
+      "sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6"
+    },
+    {
+      "path": "application/app/Modules/FloatLedger/Application/Handlers/.gitkeep",
+      "bytes": 2,
+      "sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6"
+    },
+    {
+      "path": "application/app/Modules/FloatLedger/Application/Queries/.gitkeep",
+      "bytes": 2,
+      "sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6"
+    },
+    {
+      "path": "application/app/Modules/FloatLedger/Domain/Events/.gitkeep",
+      "bytes": 2,
+      "sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6"
+    },
+    {
+      "path": "application/app/Modules/FloatLedger/Domain/Models/.gitkeep",
+      "bytes": 2,
+      "sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6"
+    },
+    {
+      "path": "application/app/Modules/FloatLedger/Domain/Rules/.gitkeep",
+      "bytes": 2,
+      "sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6"
+    },
+    {
+      "path": "application/app/Modules/FloatLedger/Domain/ValueObjects/.gitkeep",
+      "bytes": 2,
+      "sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6"
+    },
+    {
+      "path": "application/app/Modules/FloatLedger/Http/Controllers/.gitkeep",
+      "bytes": 2,
+      "sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6"
+    },
+    {
+      "path": "application/app/Modules/FloatLedger/Http/Requests/.gitkeep",
+      "bytes": 2,
+      "sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6"
+    },
+    {
+      "path": "application/app/Modules/FloatLedger/Http/Resources/.gitkeep",
+      "bytes": 2,
+      "sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6"
+    },
+    {
+      "path": "application/app/Modules/FloatLedger/Http/Routes/.gitkeep",
+      "bytes": 2,
+      "sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6"
+    },
+    {
+      "path": "application/app/Modules/FloatLedger/Infrastructure/Adapters/.gitkeep",
+      "bytes": 2,
+      "sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6"
+    },
+    {
+      "path": "application/app/Modules/FloatLedger/Infrastructure/Eloquent/.gitkeep",
+      "bytes": 2,
+      "sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6"
+    },
+    {
+      "path": "application/app/Modules/FloatLedger/Infrastructure/Jobs/.gitkeep",
+      "bytes": 2,
+      "sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6"
+    },
+    {
+      "path": "application/app/Modules/FloatLedger/Infrastructure/Repositories/.gitkeep",
+      "bytes": 2,
+      "sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6"
+    },
+    {
+      "path": "application/app/Modules/FloatLedger/Providers/FloatLedgerServiceProvider.php",
+      "bytes": 250,
+      "sha256": "19e0249388061372d3102c168feb19e9d4b06a502a7f6d8e81f1ccdcf01ca408"
+    },
+    {
+      "path": "application/app/Modules/FloatLedger/README.md",
+      "bytes": 230,
+      "sha256": "c6ac134f23a091c84398ebe11b73443673af320aa6822636286a2fbdc6fb88b6"
+    },
+    {
+      "path": "application/app/Modules/FloatTransfers/Application/Commands/.gitkeep",
+      "bytes": 2,
+      "sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6"
+    },
+    {
+      "path": "application/app/Modules/FloatTransfers/Application/DTOs/.gitkeep",
+      "bytes": 2,
+      "sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6"
+    },
+    {
+      "path": "application/app/Modules/FloatTransfers/Application/Handlers/.gitkeep",
+      "bytes": 2,
+      "sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6"
+    },
+    {
+      "path": "application/app/Modules/FloatTransfers/Application/Queries/.gitkeep",
+      "bytes": 2,
+      "sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6"
+    },
+    {
+      "path": "application/app/Modules/FloatTransfers/Domain/Events/.gitkeep",
+      "bytes": 2,
+      "sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6"
+    },
+    {
+      "path": "application/app/Modules/FloatTransfers/Domain/Models/.gitkeep",
+      "bytes": 2,
+      "sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6"
+    },
+    {
+      "path": "application/app/Modules/FloatTransfers/Domain/Rules/.gitkeep",
+      "bytes": 2,
+      "sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6"
+    },
+    {
+      "path": "application/app/Modules/FloatTransfers/Domain/ValueObjects/.gitkeep",
+      "bytes": 2,
+      "sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6"
+    },
+    {
+      "path": "application/app/Modules/FloatTransfers/Http/Controllers/.gitkeep",
+      "bytes": 2,
+      "sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6"
+    },
+    {
+      "path": "application/app/Modules/FloatTransfers/Http/Requests/.gitkeep",
+      "bytes": 2,
+      "sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6"
+    },
+    {
+      "path": "application/app/Modules/FloatTransfers/Http/Resources/.gitkeep",
+      "bytes": 2,
+      "sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6"
+    },
+    {
+      "path": "application/app/Modules/FloatTransfers/Http/Routes/.gitkeep",
+      "bytes": 2,
+      "sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6"
+    },
+    {
+      "path": "application/app/Modules/FloatTransfers/Infrastructure/Adapters/.gitkeep",
+      "bytes": 2,
+      "sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6"
+    },
+    {
+      "path": "application/app/Modules/FloatTransfers/Infrastructure/Eloquent/.gitkeep",
+      "bytes": 2,
+      "sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6"
+    },
+    {
+      "path": "application/app/Modules/FloatTransfers/Infrastructure/Jobs/.gitkeep",
+      "bytes": 2,
+      "sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6"
+    },
+    {
+      "path": "application/app/Modules/FloatTransfers/Infrastructure/Repositories/.gitkeep",
+      "bytes": 2,
+      "sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6"
+    },
+    {
+      "path": "application/app/Modules/FloatTransfers/Providers/FloatTransfersServiceProvider.php",
+      "bytes": 259,
+      "sha256": "b929dba49bd50f10072ddcc8b786a572aedb29dc6daf0cc8bdf6fdc3726a37fc"
+    },
+    {
+      "path": "application/app/Modules/FloatTransfers/README.md",
+      "bytes": 233,
+      "sha256": "7648939599ced697bf0201b40030a9954ba6801f7f1b811a098594b1e400664a"
+    },
+    {
+      "path": "application/app/Modules/Fraud/Application/Commands/.gitkeep",
+      "bytes": 2,
+      "sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6"
+    },
+    {
+      "path": "application/app/Modules/Fraud/Application/DTOs/.gitkeep",
+      "bytes": 2,
+      "sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6"
+    },
+    {
+      "path": "application/app/Modules/Fraud/Application/Handlers/.gitkeep",
+      "bytes": 2,
+      "sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6"
+    },
+    {
+      "path": "application/app/Modules/Fraud/Application/Queries/.gitkeep",
+      "bytes": 2,
+      "sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6"
+    },
+    {
+      "path": "application/app/Modules/Fraud/Domain/Events/.gitkeep",
+      "bytes": 2,
+      "sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6"
+    },
+    {
+      "path": "application/app/Modules/Fraud/Domain/Models/.gitkeep",
+      "bytes": 2,
+      "sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6"
+    },
+    {
+      "path": "application/app/Modules/Fraud/Domain/Rules/.gitkeep",
+      "bytes": 2,
+      "sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6"
+    },
+    {
+      "path": "application/app/Modules/Fraud/Domain/ValueObjects/.gitkeep",
+      "bytes": 2,
+      "sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6"
+    },
+    {
+      "path": "application/app/Modules/Fraud/Http/Controllers/.gitkeep",
+      "bytes": 2,
+      "sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6"
+    },
+    {
+      "path": "application/app/Modules/Fraud/Http/Requests/.gitkeep",
+      "bytes": 2,
+      "sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6"
+    },
+    {
+      "path": "application/app/Modules/Fraud/Http/Resources/.gitkeep",
+      "bytes": 2,
+      "sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6"
+    },
+    {
+      "path": "application/app/Modules/Fraud/Http/Routes/.gitkeep",
+      "bytes": 2,
+      "sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6"
+    },
+    {
+      "path": "application/app/Modules/Fraud/Infrastructure/Adapters/.gitkeep",
+      "bytes": 2,
+      "sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6"
+    },
+    {
+      "path": "application/app/Modules/Fraud/Infrastructure/Eloquent/.gitkeep",
+      "bytes": 2,
+      "sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6"
+    },
+    {
+      "path": "application/app/Modules/Fraud/Infrastructure/Jobs/.gitkeep",
+      "bytes": 2,
+      "sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6"
+    },
+    {
+      "path": "application/app/Modules/Fraud/Infrastructure/Repositories/.gitkeep",
+      "bytes": 2,
+      "sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6"
+    },
+    {
+      "path": "application/app/Modules/Fraud/Providers/FraudServiceProvider.php",
+      "bytes": 232,
+      "sha256": "023fd374983f9939131b671467225b813c657221e82fbd7224e83130f1a6673b"
+    },
+    {
+      "path": "application/app/Modules/Fraud/README.md",
+      "bytes": 224,
+      "sha256": "0a59f9a02cd750308553ec2230627fc2213b63553d00ad1e9e8af46b9467d38c"
+    },
+    {
+      "path": "application/app/Modules/FundingRequests/Application/Commands/.gitkeep",
+      "bytes": 2,
+      "sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6"
+    },
+    {
+      "path": "application/app/Modules/FundingRequests/Application/DTOs/.gitkeep",
+      "bytes": 2,
+      "sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6"
+    },
+    {
+      "path": "application/app/Modules/FundingRequests/Application/Handlers/.gitkeep",
+      "bytes": 2,
+      "sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6"
+    },
+    {
+      "path": "application/app/Modules/FundingRequests/Application/Queries/.gitkeep",
+      "bytes": 2,
+      "sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6"
+    },
+    {
+      "path": "application/app/Modules/FundingRequests/Domain/Events/.gitkeep",
+      "bytes": 2,
+      "sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6"
+    },
+    {
+      "path": "application/app/Modules/FundingRequests/Domain/Models/.gitkeep",
+      "bytes": 2,
+      "sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6"
+    },
+    {
+      "path": "application/app/Modules/FundingRequests/Domain/Rules/.gitkeep",
+      "bytes": 2,
+      "sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6"
+    },
+    {
+      "path": "application/app/Modules/FundingRequests/Domain/ValueObjects/.gitkeep",
+      "bytes": 2,
+      "sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6"
+    },
+    {
+      "path": "application/app/Modules/FundingRequests/Http/Controllers/.gitkeep",
+      "bytes": 2,
+      "sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6"
+    },
+    {
+      "path": "application/app/Modules/FundingRequests/Http/Requests/.gitkeep",
+      "bytes": 2,
+      "sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6"
+    },
+    {
+      "path": "application/app/Modules/FundingRequests/Http/Resources/.gitkeep",
+      "bytes": 2,
+      "sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6"
+    },
+    {
+      "path": "application/app/Modules/FundingRequests/Http/Routes/.gitkeep",
+      "bytes": 2,
+      "sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6"
+    },
+    {
+      "path": "application/app/Modules/FundingRequests/Infrastructure/Adapters/.gitkeep",
+      "bytes": 2,
+      "sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6"
+    },
+    {
+      "path": "application/app/Modules/FundingRequests/Infrastructure/Eloquent/.gitkeep",
+      "bytes": 2,
+      "sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6"
+    },
+    {
+      "path": "application/app/Modules/FundingRequests/Infrastructure/Jobs/.gitkeep",
+      "bytes": 2,
+      "sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6"
+    },
+    {
+      "path": "application/app/Modules/FundingRequests/Infrastructure/Repositories/.gitkeep",
+      "bytes": 2,
+      "sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6"
+    },
+    {
+      "path": "application/app/Modules/FundingRequests/Providers/FundingRequestsServiceProvider.php",
+      "bytes": 262,
+      "sha256": "524e5212bb6484ae832248348d0d192e14d59a945ff4e8e4bdb651d9da81a117"
+    },
+    {
+      "path": "application/app/Modules/FundingRequests/README.md",
+      "bytes": 234,
+      "sha256": "e65b4d6a39cf3251db396c49379f7a5f3ccef6653da20350bb6e5b93516ee845"
+    },
+    {
+      "path": "application/app/Modules/Idempotency/Application/Commands/.gitkeep",
+      "bytes": 2,
+      "sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6"
+    },
+    {
+      "path": "application/app/Modules/Idempotency/Application/DTOs/.gitkeep",
+      "bytes": 2,
+      "sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6"
+    },
+    {
+      "path": "application/app/Modules/Idempotency/Application/Handlers/.gitkeep",
+      "bytes": 2,
+      "sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6"
+    },
+    {
+      "path": "application/app/Modules/Idempotency/Application/Queries/.gitkeep",
+      "bytes": 2,
+      "sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6"
+    },
+    {
+      "path": "application/app/Modules/Idempotency/Domain/Events/.gitkeep",
+      "bytes": 2,
+      "sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6"
+    },
+    {
+      "path": "application/app/Modules/Idempotency/Domain/Models/.gitkeep",
+      "bytes": 2,
+      "sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6"
+    },
+    {
+      "path": "application/app/Modules/Idempotency/Domain/Rules/.gitkeep",
+      "bytes": 2,
+      "sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6"
+    },
+    {
+      "path": "application/app/Modules/Idempotency/Domain/ValueObjects/.gitkeep",
+      "bytes": 2,
+      "sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6"
+    },
+    {
+      "path": "application/app/Modules/Idempotency/Http/Controllers/.gitkeep",
+      "bytes": 2,
+      "sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6"
+    },
+    {
+      "path": "application/app/Modules/Idempotency/Http/Requests/.gitkeep",
+      "bytes": 2,
+      "sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6"
+    },
+    {
+      "path": "application/app/Modules/Idempotency/Http/Resources/.gitkeep",
+      "bytes": 2,
+      "sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6"
+    },
+    {
+      "path": "application/app/Modules/Idempotency/Http/Routes/.gitkeep",
+      "bytes": 2,
+      "sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6"
+    },
+    {
+      "path": "application/app/Modules/Idempotency/Infrastructure/Adapters/.gitkeep",
+      "bytes": 2,
+      "sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6"
+    },
+    {
+      "path": "application/app/Modules/Idempotency/Infrastructure/Eloquent/.gitkeep",
+      "bytes": 2,
+      "sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6"
+    },
+    {
+      "path": "application/app/Modules/Idempotency/Infrastructure/Jobs/.gitkeep",
+      "bytes": 2,
+      "sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6"
+    },
+    {
+      "path": "application/app/Modules/Idempotency/Infrastructure/Repositories/.gitkeep",
+      "bytes": 2,
+      "sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6"
+    },
+    {
+      "path": "application/app/Modules/Idempotency/Providers/IdempotencyServiceProvider.php",
+      "bytes": 250,
+      "sha256": "77dbb5a0b646cac42364236b8f38ba43f9718c130b3e3f8d3cf439295d66605a"
+    },
+    {
+      "path": "application/app/Modules/Idempotency/README.md",
+      "bytes": 230,
+      "sha256": "9cffd0f7e4a64b7201e45aac9c3cbe73c336f8c8e57c8006ff6c330fcdc32084"
+    },
+    {
+      "path": "application/app/Modules/Identity/Application/Commands/.gitkeep",
+      "bytes": 2,
+      "sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6"
+    },
+    {
+      "path": "application/app/Modules/Identity/Application/DTOs/.gitkeep",
+      "bytes": 2,
+      "sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6"
+    },
+    {
+      "path": "application/app/Modules/Identity/Application/Handlers/.gitkeep",
+      "bytes": 2,
+      "sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6"
+    },
+    {
+      "path": "application/app/Modules/Identity/Application/Queries/.gitkeep",
+      "bytes": 2,
+      "sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6"
+    },
+    {
+      "path": "application/app/Modules/Identity/Domain/Events/.gitkeep",
+      "bytes": 2,
+      "sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6"
+    },
+    {
+      "path": "application/app/Modules/Identity/Domain/Models/.gitkeep",
+      "bytes": 2,
+      "sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6"
+    },
+    {
+      "path": "application/app/Modules/Identity/Domain/Rules/.gitkeep",
+      "bytes": 2,
+      "sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6"
+    },
+    {
+      "path": "application/app/Modules/Identity/Domain/ValueObjects/.gitkeep",
+      "bytes": 2,
+      "sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6"
+    },
+    {
+      "path": "application/app/Modules/Identity/Http/Controllers/.gitkeep",
+      "bytes": 2,
+      "sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6"
+    },
+    {
+      "path": "application/app/Modules/Identity/Http/Requests/.gitkeep",
+      "bytes": 2,
+      "sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6"
+    },
+    {
+      "path": "application/app/Modules/Identity/Http/Resources/.gitkeep",
+      "bytes": 2,
+      "sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6"
+    },
+    {
+      "path": "application/app/Modules/Identity/Http/Routes/.gitkeep",
+      "bytes": 2,
+      "sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6"
+    },
+    {
+      "path": "application/app/Modules/Identity/Infrastructure/Adapters/.gitkeep",
+      "bytes": 2,
+      "sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6"
+    },
+    {
+      "path": "application/app/Modules/Identity/Infrastructure/Eloquent/.gitkeep",
+      "bytes": 2,
+      "sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6"
+    },
+    {
+      "path": "application/app/Modules/Identity/Infrastructure/Jobs/.gitkeep",
+      "bytes": 2,
+      "sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6"
+    },
+    {
+      "path": "application/app/Modules/Identity/Infrastructure/Repositories/.gitkeep",
+      "bytes": 2,
+      "sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6"
+    },
+    {
+      "path": "application/app/Modules/Identity/Providers/IdentityServiceProvider.php",
+      "bytes": 241,
+      "sha256": "2b2e005e4e7100225cb25f8be15e04b8c8d8d1e70bd6625c873c15337cdd6989"
+    },
+    {
+      "path": "application/app/Modules/Identity/README.md",
+      "bytes": 227,
+      "sha256": "a96caad69c395611d1e50cada9f0644107e5a19acbcd5018b5003e38fdc74396"
+    },
+    {
+      "path": "application/app/Modules/Iframe/Application/Commands/.gitkeep",
+      "bytes": 2,
+      "sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6"
+    },
+    {
+      "path": "application/app/Modules/Iframe/Application/DTOs/.gitkeep",
+      "bytes": 2,
+      "sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6"
+    },
+    {
+      "path": "application/app/Modules/Iframe/Application/Handlers/.gitkeep",
+      "bytes": 2,
+      "sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6"
+    },
+    {
+      "path": "application/app/Modules/Iframe/Application/Queries/.gitkeep",
+      "bytes": 2,
+      "sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6"
+    },
+    {
+      "path": "application/app/Modules/Iframe/Domain/Events/.gitkeep",
+      "bytes": 2,
+      "sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6"
+    },
+    {
+      "path": "application/app/Modules/Iframe/Domain/Models/.gitkeep",
+      "bytes": 2,
+      "sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6"
+    },
+    {
+      "path": "application/app/Modules/Iframe/Domain/Rules/.gitkeep",
+      "bytes": 2,
+      "sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6"
+    },
+    {
+      "path": "application/app/Modules/Iframe/Domain/ValueObjects/.gitkeep",
+      "bytes": 2,
+      "sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6"
+    },
+    {
+      "path": "application/app/Modules/Iframe/Http/Controllers/.gitkeep",
+      "bytes": 2,
+      "sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6"
+    },
+    {
+      "path": "application/app/Modules/Iframe/Http/Requests/.gitkeep",
+      "bytes": 2,
+      "sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6"
+    },
+    {
+      "path": "application/app/Modules/Iframe/Http/Resources/.gitkeep",
+      "bytes": 2,
+      "sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6"
+    },
+    {
+      "path": "application/app/Modules/Iframe/Http/Routes/.gitkeep",
+      "bytes": 2,
+      "sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6"
+    },
+    {
+      "path": "application/app/Modules/Iframe/Infrastructure/Adapters/.gitkeep",
+      "bytes": 2,
+      "sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6"
+    },
+    {
+      "path": "application/app/Modules/Iframe/Infrastructure/Eloquent/.gitkeep",
+      "bytes": 2,
+      "sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6"
+    },
+    {
+      "path": "application/app/Modules/Iframe/Infrastructure/Jobs/.gitkeep",
+      "bytes": 2,
+      "sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6"
+    },
+    {
+      "path": "application/app/Modules/Iframe/Infrastructure/Repositories/.gitkeep",
+      "bytes": 2,
+      "sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6"
+    },
+    {
+      "path": "application/app/Modules/Iframe/Providers/IframeServiceProvider.php",
+      "bytes": 235,
+      "sha256": "c1ee121a92b92102cd6aa08983eb93c827986209651a2234cb75615e70bee627"
+    },
+    {
+      "path": "application/app/Modules/Iframe/README.md",
+      "bytes": 225,
+      "sha256": "fbd907bba5639a6733ef207299e898067cbaae6e9e3d6d32c47bc6206b99ae94"
+    },
+    {
+      "path": "application/app/Modules/Limits/Application/Commands/.gitkeep",
+      "bytes": 2,
+      "sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6"
+    },
+    {
+      "path": "application/app/Modules/Limits/Application/DTOs/.gitkeep",
+      "bytes": 2,
+      "sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6"
+    },
+    {
+      "path": "application/app/Modules/Limits/Application/Handlers/.gitkeep",
+      "bytes": 2,
+      "sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6"
+    },
+    {
+      "path": "application/app/Modules/Limits/Application/Queries/.gitkeep",
+      "bytes": 2,
+      "sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6"
+    },
+    {
+      "path": "application/app/Modules/Limits/Domain/Events/.gitkeep",
+      "bytes": 2,
+      "sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6"
+    },
+    {
+      "path": "application/app/Modules/Limits/Domain/Models/.gitkeep",
+      "bytes": 2,
+      "sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6"
+    },
+    {
+      "path": "application/app/Modules/Limits/Domain/Rules/.gitkeep",
+      "bytes": 2,
+      "sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6"
+    },
+    {
+      "path": "application/app/Modules/Limits/Domain/ValueObjects/.gitkeep",
+      "bytes": 2,
+      "sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6"
+    },
+    {
+      "path": "application/app/Modules/Limits/Http/Controllers/.gitkeep",
+      "bytes": 2,
+      "sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6"
+    },
+    {
+      "path": "application/app/Modules/Limits/Http/Requests/.gitkeep",
+      "bytes": 2,
+      "sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6"
+    },
+    {
+      "path": "application/app/Modules/Limits/Http/Resources/.gitkeep",
+      "bytes": 2,
+      "sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6"
+    },
+    {
+      "path": "application/app/Modules/Limits/Http/Routes/.gitkeep",
+      "bytes": 2,
+      "sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6"
+    },
+    {
+      "path": "application/app/Modules/Limits/Infrastructure/Adapters/.gitkeep",
+      "bytes": 2,
+      "sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6"
+    },
+    {
+      "path": "application/app/Modules/Limits/Infrastructure/Eloquent/.gitkeep",
+      "bytes": 2,
+      "sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6"
+    },
+    {
+      "path": "application/app/Modules/Limits/Infrastructure/Jobs/.gitkeep",
+      "bytes": 2,
+      "sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6"
+    },
+    {
+      "path": "application/app/Modules/Limits/Infrastructure/Repositories/.gitkeep",
+      "bytes": 2,
+      "sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6"
+    },
+    {
+      "path": "application/app/Modules/Limits/Providers/LimitsServiceProvider.php",
+      "bytes": 235,
+      "sha256": "5013cec22c39c67bae1e438851de73e0bdc5dd9487de60194517cb247608167a"
+    },
+    {
+      "path": "application/app/Modules/Limits/README.md",
+      "bytes": 225,
+      "sha256": "4ffc98fc3efa0dfcc6d019c91ea5322d77ff6e81097517f5a84029390c425d3e"
+    },
+    {
+      "path": "application/app/Modules/ManualDeposits/Application/Commands/.gitkeep",
+      "bytes": 2,
+      "sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6"
+    },
+    {
+      "path": "application/app/Modules/ManualDeposits/Application/DTOs/.gitkeep",
+      "bytes": 2,
+      "sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6"
+    },
+    {
+      "path": "application/app/Modules/ManualDeposits/Application/Handlers/.gitkeep",
+      "bytes": 2,
+      "sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6"
+    },
+    {
+      "path": "application/app/Modules/ManualDeposits/Application/Queries/.gitkeep",
+      "bytes": 2,
+      "sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6"
+    },
+    {
+      "path": "application/app/Modules/ManualDeposits/Domain/Events/.gitkeep",
+      "bytes": 2,
+      "sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6"
+    },
+    {
+      "path": "application/app/Modules/ManualDeposits/Domain/Models/.gitkeep",
+      "bytes": 2,
+      "sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6"
+    },
+    {
+      "path": "application/app/Modules/ManualDeposits/Domain/Rules/.gitkeep",
+      "bytes": 2,
+      "sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6"
+    },
+    {
+      "path": "application/app/Modules/ManualDeposits/Domain/ValueObjects/.gitkeep",
+      "bytes": 2,
+      "sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6"
+    },
+    {
+      "path": "application/app/Modules/ManualDeposits/Http/Controllers/.gitkeep",
+      "bytes": 2,
+      "sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6"
+    },
+    {
+      "path": "application/app/Modules/ManualDeposits/Http/Requests/.gitkeep",
+      "bytes": 2,
+      "sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6"
+    },
+    {
+      "path": "application/app/Modules/ManualDeposits/Http/Resources/.gitkeep",
+      "bytes": 2,
+      "sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6"
+    },
+    {
+      "path": "application/app/Modules/ManualDeposits/Http/Routes/.gitkeep",
+      "bytes": 2,
+      "sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6"
+    },
+    {
+      "path": "application/app/Modules/ManualDeposits/Infrastructure/Adapters/.gitkeep",
+      "bytes": 2,
+      "sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6"
+    },
+    {
+      "path": "application/app/Modules/ManualDeposits/Infrastructure/Eloquent/.gitkeep",
+      "bytes": 2,
+      "sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6"
+    },
+    {
+      "path": "application/app/Modules/ManualDeposits/Infrastructure/Jobs/.gitkeep",
+      "bytes": 2,
+      "sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6"
+    },
+    {
+      "path": "application/app/Modules/ManualDeposits/Infrastructure/Repositories/.gitkeep",
+      "bytes": 2,
+      "sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6"
+    },
+    {
+      "path": "application/app/Modules/ManualDeposits/Providers/ManualDepositsServiceProvider.php",
+      "bytes": 259,
+      "sha256": "335574731b99d5140d2997ef8db74d6680cf1536527b9e4a5b16900618d53447"
+    },
+    {
+      "path": "application/app/Modules/ManualDeposits/README.md",
+      "bytes": 233,
+      "sha256": "80497cffc41edc04eff90147ca10d5f3a1f00f34afdef5a7b9807672d8fbefec"
+    },
+    {
+      "path": "application/app/Modules/Notifications/Application/Commands/.gitkeep",
+      "bytes": 2,
+      "sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6"
+    },
+    {
+      "path": "application/app/Modules/Notifications/Application/DTOs/.gitkeep",
+      "bytes": 2,
+      "sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6"
+    },
+    {
+      "path": "application/app/Modules/Notifications/Application/Handlers/.gitkeep",
+      "bytes": 2,
+      "sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6"
+    },
+    {
+      "path": "application/app/Modules/Notifications/Application/Queries/.gitkeep",
+      "bytes": 2,
+      "sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6"
+    },
+    {
+      "path": "application/app/Modules/Notifications/Domain/Events/.gitkeep",
+      "bytes": 2,
+      "sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6"
+    },
+    {
+      "path": "application/app/Modules/Notifications/Domain/Models/.gitkeep",
+      "bytes": 2,
+      "sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6"
+    },
+    {
+      "path": "application/app/Modules/Notifications/Domain/Rules/.gitkeep",
+      "bytes": 2,
+      "sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6"
+    },
+    {
+      "path": "application/app/Modules/Notifications/Domain/ValueObjects/.gitkeep",
+      "bytes": 2,
+      "sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6"
+    },
+    {
+      "path": "application/app/Modules/Notifications/Http/Controllers/.gitkeep",
+      "bytes": 2,
+      "sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6"
+    },
+    {
+      "path": "application/app/Modules/Notifications/Http/Requests/.gitkeep",
+      "bytes": 2,
+      "sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6"
+    },
+    {
+      "path": "application/app/Modules/Notifications/Http/Resources/.gitkeep",
+      "bytes": 2,
+      "sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6"
+    },
+    {
+      "path": "application/app/Modules/Notifications/Http/Routes/.gitkeep",
+      "bytes": 2,
+      "sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6"
+    },
+    {
+      "path": "application/app/Modules/Notifications/Infrastructure/Adapters/.gitkeep",
+      "bytes": 2,
+      "sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6"
+    },
+    {
+      "path": "application/app/Modules/Notifications/Infrastructure/Eloquent/.gitkeep",
+      "bytes": 2,
+      "sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6"
+    },
+    {
+      "path": "application/app/Modules/Notifications/Infrastructure/Jobs/.gitkeep",
+      "bytes": 2,
+      "sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6"
+    },
+    {
+      "path": "application/app/Modules/Notifications/Infrastructure/Repositories/.gitkeep",
+      "bytes": 2,
+      "sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6"
+    },
+    {
+      "path": "application/app/Modules/Notifications/Providers/NotificationsServiceProvider.php",
+      "bytes": 256,
+      "sha256": "6fc4a6d66a06d60b0d77aaf7c168e3bbe396cd2b1e794b76865d4bf99edf5c49"
+    },
+    {
+      "path": "application/app/Modules/Notifications/README.md",
+      "bytes": 232,
+      "sha256": "a941ff42a66c5a94354e9acaf7892a1ef8796cf06c73c33ee24de9420a975459"
+    },
+    {
+      "path": "application/app/Modules/Presence/Application/Commands/.gitkeep",
+      "bytes": 2,
+      "sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6"
+    },
+    {
+      "path": "application/app/Modules/Presence/Application/DTOs/.gitkeep",
+      "bytes": 2,
+      "sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6"
+    },
+    {
+      "path": "application/app/Modules/Presence/Application/Handlers/.gitkeep",
+      "bytes": 2,
+      "sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6"
+    },
+    {
+      "path": "application/app/Modules/Presence/Application/Queries/.gitkeep",
+      "bytes": 2,
+      "sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6"
+    },
+    {
+      "path": "application/app/Modules/Presence/Domain/Events/.gitkeep",
+      "bytes": 2,
+      "sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6"
+    },
+    {
+      "path": "application/app/Modules/Presence/Domain/Models/.gitkeep",
+      "bytes": 2,
+      "sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6"
+    },
+    {
+      "path": "application/app/Modules/Presence/Domain/Rules/.gitkeep",
+      "bytes": 2,
+      "sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6"
+    },
+    {
+      "path": "application/app/Modules/Presence/Domain/ValueObjects/.gitkeep",
+      "bytes": 2,
+      "sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6"
+    },
+    {
+      "path": "application/app/Modules/Presence/Http/Controllers/.gitkeep",
+      "bytes": 2,
+      "sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6"
+    },
+    {
+      "path": "application/app/Modules/Presence/Http/Requests/.gitkeep",
+      "bytes": 2,
+      "sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6"
+    },
+    {
+      "path": "application/app/Modules/Presence/Http/Resources/.gitkeep",
+      "bytes": 2,
+      "sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6"
+    },
+    {
+      "path": "application/app/Modules/Presence/Http/Routes/.gitkeep",
+      "bytes": 2,
+      "sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6"
+    },
+    {
+      "path": "application/app/Modules/Presence/Infrastructure/Adapters/.gitkeep",
+      "bytes": 2,
+      "sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6"
+    },
+    {
+      "path": "application/app/Modules/Presence/Infrastructure/Eloquent/.gitkeep",
+      "bytes": 2,
+      "sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6"
+    },
+    {
+      "path": "application/app/Modules/Presence/Infrastructure/Jobs/.gitkeep",
+      "bytes": 2,
+      "sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6"
+    },
+    {
+      "path": "application/app/Modules/Presence/Infrastructure/Repositories/.gitkeep",
+      "bytes": 2,
+      "sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6"
+    },
+    {
+      "path": "application/app/Modules/Presence/Providers/PresenceServiceProvider.php",
+      "bytes": 241,
+      "sha256": "3b619180c4f372db4af517868069be22fc7ccfb7856ba7675c4aeb68d2b72f1f"
+    },
+    {
+      "path": "application/app/Modules/Presence/README.md",
+      "bytes": 227,
+      "sha256": "c0df49540d41254320e47e99bff7c23b4d21b637c6e767a759931ece8b689ed0"
+    },
+    {
+      "path": "application/app/Modules/ProviderIntegrations/Application/Commands/.gitkeep",
+      "bytes": 2,
+      "sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6"
+    },
+    {
+      "path": "application/app/Modules/ProviderIntegrations/Application/DTOs/.gitkeep",
+      "bytes": 2,
+      "sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6"
+    },
+    {
+      "path": "application/app/Modules/ProviderIntegrations/Application/Handlers/.gitkeep",
+      "bytes": 2,
+      "sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6"
+    },
+    {
+      "path": "application/app/Modules/ProviderIntegrations/Application/Queries/.gitkeep",
+      "bytes": 2,
+      "sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6"
+    },
+    {
+      "path": "application/app/Modules/ProviderIntegrations/Domain/Events/.gitkeep",
+      "bytes": 2,
+      "sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6"
+    },
+    {
+      "path": "application/app/Modules/ProviderIntegrations/Domain/Models/.gitkeep",
+      "bytes": 2,
+      "sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6"
+    },
+    {
+      "path": "application/app/Modules/ProviderIntegrations/Domain/Rules/.gitkeep",
+      "bytes": 2,
+      "sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6"
+    },
+    {
+      "path": "application/app/Modules/ProviderIntegrations/Domain/ValueObjects/.gitkeep",
+      "bytes": 2,
+      "sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6"
+    },
+    {
+      "path": "application/app/Modules/ProviderIntegrations/Http/Controllers/.gitkeep",
+      "bytes": 2,
+      "sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6"
+    },
+    {
+      "path": "application/app/Modules/ProviderIntegrations/Http/Requests/.gitkeep",
+      "bytes": 2,
+      "sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6"
+    },
+    {
+      "path": "application/app/Modules/ProviderIntegrations/Http/Resources/.gitkeep",
+      "bytes": 2,
+      "sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6"
+    },
+    {
+      "path": "application/app/Modules/ProviderIntegrations/Http/Routes/.gitkeep",
+      "bytes": 2,
+      "sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6"
+    },
+    {
+      "path": "application/app/Modules/ProviderIntegrations/Infrastructure/Adapters/.gitkeep",
+      "bytes": 2,
+      "sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6"
+    },
+    {
+      "path": "application/app/Modules/ProviderIntegrations/Infrastructure/Eloquent/.gitkeep",
+      "bytes": 2,
+      "sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6"
+    },
+    {
+      "path": "application/app/Modules/ProviderIntegrations/Infrastructure/Jobs/.gitkeep",
+      "bytes": 2,
+      "sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6"
+    },
+    {
+      "path": "application/app/Modules/ProviderIntegrations/Infrastructure/Repositories/.gitkeep",
+      "bytes": 2,
+      "sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6"
+    },
+    {
+      "path": "application/app/Modules/ProviderIntegrations/Providers/ProviderIntegrationsServiceProvider.php",
+      "bytes": 277,
+      "sha256": "b841dca609f4b1179a0e7a21551d53bb47cc495a1b1a3827d7c5e2a8d1a87f10"
+    },
+    {
+      "path": "application/app/Modules/ProviderIntegrations/README.md",
+      "bytes": 239,
+      "sha256": "3446a0079113a1750ab44485882dab44452ceb3edf889d7462264898b812ed90"
+    },
+    {
+      "path": "application/app/Modules/ProviderReversals/Application/Commands/.gitkeep",
+      "bytes": 2,
+      "sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6"
+    },
+    {
+      "path": "application/app/Modules/ProviderReversals/Application/DTOs/.gitkeep",
+      "bytes": 2,
+      "sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6"
+    },
+    {
+      "path": "application/app/Modules/ProviderReversals/Application/Handlers/.gitkeep",
+      "bytes": 2,
+      "sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6"
+    },
+    {
+      "path": "application/app/Modules/ProviderReversals/Application/Queries/.gitkeep",
+      "bytes": 2,
+      "sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6"
+    },
+    {
+      "path": "application/app/Modules/ProviderReversals/Domain/Events/.gitkeep",
+      "bytes": 2,
+      "sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6"
+    },
+    {
+      "path": "application/app/Modules/ProviderReversals/Domain/Models/.gitkeep",
+      "bytes": 2,
+      "sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6"
+    },
+    {
+      "path": "application/app/Modules/ProviderReversals/Domain/Rules/.gitkeep",
+      "bytes": 2,
+      "sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6"
+    },
+    {
+      "path": "application/app/Modules/ProviderReversals/Domain/ValueObjects/.gitkeep",
+      "bytes": 2,
+      "sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6"
+    },
+    {
+      "path": "application/app/Modules/ProviderReversals/Http/Controllers/.gitkeep",
+      "bytes": 2,
+      "sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6"
+    },
+    {
+      "path": "application/app/Modules/ProviderReversals/Http/Requests/.gitkeep",
+      "bytes": 2,
+      "sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6"
+    },
+    {
+      "path": "application/app/Modules/ProviderReversals/Http/Resources/.gitkeep",
+      "bytes": 2,
+      "sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6"
+    },
+    {
+      "path": "application/app/Modules/ProviderReversals/Http/Routes/.gitkeep",
+      "bytes": 2,
+      "sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6"
+    },
+    {
+      "path": "application/app/Modules/ProviderReversals/Infrastructure/Adapters/.gitkeep",
+      "bytes": 2,
+      "sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6"
+    },
+    {
+      "path": "application/app/Modules/ProviderReversals/Infrastructure/Eloquent/.gitkeep",
+      "bytes": 2,
+      "sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6"
+    },
+    {
+      "path": "application/app/Modules/ProviderReversals/Infrastructure/Jobs/.gitkeep",
+      "bytes": 2,
+      "sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6"
+    },
+    {
+      "path": "application/app/Modules/ProviderReversals/Infrastructure/Repositories/.gitkeep",
+      "bytes": 2,
+      "sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6"
+    },
+    {
+      "path": "application/app/Modules/ProviderReversals/Providers/ProviderReversalsServiceProvider.php",
+      "bytes": 268,
+      "sha256": "3240b6dd061612388e97c9b047c7f495b47f3ac2f08738908e1963b3c33fa0a5"
+    },
+    {
+      "path": "application/app/Modules/ProviderReversals/README.md",
+      "bytes": 236,
+      "sha256": "50653690544d44a3f417929b9cee1f6569939d0f315bec510d46ba4bb4e66e72"
+    },
+    {
+      "path": "application/app/Modules/Ranking/Application/Commands/.gitkeep",
+      "bytes": 2,
+      "sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6"
+    },
+    {
+      "path": "application/app/Modules/Ranking/Application/DTOs/.gitkeep",
+      "bytes": 2,
+      "sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6"
+    },
+    {
+      "path": "application/app/Modules/Ranking/Application/Handlers/.gitkeep",
+      "bytes": 2,
+      "sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6"
+    },
+    {
+      "path": "application/app/Modules/Ranking/Application/Queries/.gitkeep",
+      "bytes": 2,
+      "sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6"
+    },
+    {
+      "path": "application/app/Modules/Ranking/Domain/Events/.gitkeep",
+      "bytes": 2,
+      "sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6"
+    },
+    {
+      "path": "application/app/Modules/Ranking/Domain/Models/.gitkeep",
+      "bytes": 2,
+      "sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6"
+    },
+    {
+      "path": "application/app/Modules/Ranking/Domain/Rules/.gitkeep",
+      "bytes": 2,
+      "sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6"
+    },
+    {
+      "path": "application/app/Modules/Ranking/Domain/ValueObjects/.gitkeep",
+      "bytes": 2,
+      "sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6"
+    },
+    {
+      "path": "application/app/Modules/Ranking/Http/Controllers/.gitkeep",
+      "bytes": 2,
+      "sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6"
+    },
+    {
+      "path": "application/app/Modules/Ranking/Http/Requests/.gitkeep",
+      "bytes": 2,
+      "sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6"
+    },
+    {
+      "path": "application/app/Modules/Ranking/Http/Resources/.gitkeep",
+      "bytes": 2,
+      "sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6"
+    },
+    {
+      "path": "application/app/Modules/Ranking/Http/Routes/.gitkeep",
+      "bytes": 2,
+      "sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6"
+    },
+    {
+      "path": "application/app/Modules/Ranking/Infrastructure/Adapters/.gitkeep",
+      "bytes": 2,
+      "sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6"
+    },
+    {
+      "path": "application/app/Modules/Ranking/Infrastructure/Eloquent/.gitkeep",
+      "bytes": 2,
+      "sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6"
+    },
+    {
+      "path": "application/app/Modules/Ranking/Infrastructure/Jobs/.gitkeep",
+      "bytes": 2,
+      "sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6"
+    },
+    {
+      "path": "application/app/Modules/Ranking/Infrastructure/Repositories/.gitkeep",
+      "bytes": 2,
+      "sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6"
+    },
+    {
+      "path": "application/app/Modules/Ranking/Providers/RankingServiceProvider.php",
+      "bytes": 238,
+      "sha256": "b6ff27351d1d36acab72f5cfb4fe48bfb36046020323253376ef1a49fd19f47b"
+    },
+    {
+      "path": "application/app/Modules/Ranking/README.md",
+      "bytes": 226,
+      "sha256": "c637ca3f4532da909887732142c8552fb9e04141db46f97dc4385a6b4ae5617b"
+    },
+    {
+      "path": "application/app/Modules/Realtime/Application/Commands/.gitkeep",
+      "bytes": 2,
+      "sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6"
+    },
+    {
+      "path": "application/app/Modules/Realtime/Application/DTOs/.gitkeep",
+      "bytes": 2,
+      "sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6"
+    },
+    {
+      "path": "application/app/Modules/Realtime/Application/Handlers/.gitkeep",
+      "bytes": 2,
+      "sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6"
+    },
+    {
+      "path": "application/app/Modules/Realtime/Application/Queries/.gitkeep",
+      "bytes": 2,
+      "sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6"
+    },
+    {
+      "path": "application/app/Modules/Realtime/Domain/Events/.gitkeep",
+      "bytes": 2,
+      "sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6"
+    },
+    {
+      "path": "application/app/Modules/Realtime/Domain/Models/.gitkeep",
+      "bytes": 2,
+      "sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6"
+    },
+    {
+      "path": "application/app/Modules/Realtime/Domain/Rules/.gitkeep",
+      "bytes": 2,
+      "sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6"
+    },
+    {
+      "path": "application/app/Modules/Realtime/Domain/ValueObjects/.gitkeep",
+      "bytes": 2,
+      "sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6"
+    },
+    {
+      "path": "application/app/Modules/Realtime/Http/Controllers/.gitkeep",
+      "bytes": 2,
+      "sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6"
+    },
+    {
+      "path": "application/app/Modules/Realtime/Http/Requests/.gitkeep",
+      "bytes": 2,
+      "sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6"
+    },
+    {
+      "path": "application/app/Modules/Realtime/Http/Resources/.gitkeep",
+      "bytes": 2,
+      "sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6"
+    },
+    {
+      "path": "application/app/Modules/Realtime/Http/Routes/.gitkeep",
+      "bytes": 2,
+      "sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6"
+    },
+    {
+      "path": "application/app/Modules/Realtime/Infrastructure/Adapters/.gitkeep",
+      "bytes": 2,
+      "sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6"
+    },
+    {
+      "path": "application/app/Modules/Realtime/Infrastructure/Eloquent/.gitkeep",
+      "bytes": 2,
+      "sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6"
+    },
+    {
+      "path": "application/app/Modules/Realtime/Infrastructure/Jobs/.gitkeep",
+      "bytes": 2,
+      "sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6"
+    },
+    {
+      "path": "application/app/Modules/Realtime/Infrastructure/Repositories/.gitkeep",
+      "bytes": 2,
+      "sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6"
+    },
+    {
+      "path": "application/app/Modules/Realtime/Providers/RealtimeServiceProvider.php",
+      "bytes": 241,
+      "sha256": "3821126d169228ade2ef421660ba8890bf3f9b615cc2177318a8e27860d90885"
+    },
+    {
+      "path": "application/app/Modules/Realtime/README.md",
+      "bytes": 227,
+      "sha256": "d9599975574aabc87ca098d3c15bf15f3b13847e006d831b2b7e0e429ea0f9df"
+    },
+    {
+      "path": "application/app/Modules/Reconciliation/Application/Commands/.gitkeep",
+      "bytes": 2,
+      "sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6"
+    },
+    {
+      "path": "application/app/Modules/Reconciliation/Application/DTOs/.gitkeep",
+      "bytes": 2,
+      "sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6"
+    },
+    {
+      "path": "application/app/Modules/Reconciliation/Application/Handlers/.gitkeep",
+      "bytes": 2,
+      "sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6"
+    },
+    {
+      "path": "application/app/Modules/Reconciliation/Application/Queries/.gitkeep",
+      "bytes": 2,
+      "sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6"
+    },
+    {
+      "path": "application/app/Modules/Reconciliation/Domain/Events/.gitkeep",
+      "bytes": 2,
+      "sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6"
+    },
+    {
+      "path": "application/app/Modules/Reconciliation/Domain/Models/.gitkeep",
+      "bytes": 2,
+      "sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6"
+    },
+    {
+      "path": "application/app/Modules/Reconciliation/Domain/Rules/.gitkeep",
+      "bytes": 2,
+      "sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6"
+    },
+    {
+      "path": "application/app/Modules/Reconciliation/Domain/ValueObjects/.gitkeep",
+      "bytes": 2,
+      "sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6"
+    },
+    {
+      "path": "application/app/Modules/Reconciliation/Http/Controllers/.gitkeep",
+      "bytes": 2,
+      "sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6"
+    },
+    {
+      "path": "application/app/Modules/Reconciliation/Http/Requests/.gitkeep",
+      "bytes": 2,
+      "sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6"
+    },
+    {
+      "path": "application/app/Modules/Reconciliation/Http/Resources/.gitkeep",
+      "bytes": 2,
+      "sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6"
+    },
+    {
+      "path": "application/app/Modules/Reconciliation/Http/Routes/.gitkeep",
+      "bytes": 2,
+      "sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6"
+    },
+    {
+      "path": "application/app/Modules/Reconciliation/Infrastructure/Adapters/.gitkeep",
+      "bytes": 2,
+      "sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6"
+    },
+    {
+      "path": "application/app/Modules/Reconciliation/Infrastructure/Eloquent/.gitkeep",
+      "bytes": 2,
+      "sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6"
+    },
+    {
+      "path": "application/app/Modules/Reconciliation/Infrastructure/Jobs/.gitkeep",
+      "bytes": 2,
+      "sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6"
+    },
+    {
+      "path": "application/app/Modules/Reconciliation/Infrastructure/Repositories/.gitkeep",
+      "bytes": 2,
+      "sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6"
+    },
+    {
+      "path": "application/app/Modules/Reconciliation/Providers/ReconciliationServiceProvider.php",
+      "bytes": 259,
+      "sha256": "3249344af69c8adbdec66fbfe2e2c0194cff880356ea28ce1f64309c965690e9"
+    },
+    {
+      "path": "application/app/Modules/Reconciliation/README.md",
+      "bytes": 233,
+      "sha256": "358f63121e3267adf6a64695056731119708614ab28a271f1bee94ac5ac3e448"
+    },
+    {
+      "path": "application/app/Modules/ReconciliationFeed/Application/Commands/.gitkeep",
+      "bytes": 2,
+      "sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6"
+    },
+    {
+      "path": "application/app/Modules/ReconciliationFeed/Application/DTOs/.gitkeep",
+      "bytes": 2,
+      "sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6"
+    },
+    {
+      "path": "application/app/Modules/ReconciliationFeed/Application/Handlers/.gitkeep",
+      "bytes": 2,
+      "sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6"
+    },
+    {
+      "path": "application/app/Modules/ReconciliationFeed/Application/Queries/.gitkeep",
+      "bytes": 2,
+      "sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6"
+    },
+    {
+      "path": "application/app/Modules/ReconciliationFeed/Domain/Events/.gitkeep",
+      "bytes": 2,
+      "sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6"
+    },
+    {
+      "path": "application/app/Modules/ReconciliationFeed/Domain/Models/.gitkeep",
+      "bytes": 2,
+      "sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6"
+    },
+    {
+      "path": "application/app/Modules/ReconciliationFeed/Domain/Rules/.gitkeep",
+      "bytes": 2,
+      "sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6"
+    },
+    {
+      "path": "application/app/Modules/ReconciliationFeed/Domain/ValueObjects/.gitkeep",
+      "bytes": 2,
+      "sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6"
+    },
+    {
+      "path": "application/app/Modules/ReconciliationFeed/Http/Controllers/.gitkeep",
+      "bytes": 2,
+      "sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6"
+    },
+    {
+      "path": "application/app/Modules/ReconciliationFeed/Http/Requests/.gitkeep",
+      "bytes": 2,
+      "sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6"
+    },
+    {
+      "path": "application/app/Modules/ReconciliationFeed/Http/Resources/.gitkeep",
+      "bytes": 2,
+      "sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6"
+    },
+    {
+      "path": "application/app/Modules/ReconciliationFeed/Http/Routes/.gitkeep",
+      "bytes": 2,
+      "sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6"
+    },
+    {
+      "path": "application/app/Modules/ReconciliationFeed/Infrastructure/Adapters/.gitkeep",
+      "bytes": 2,
+      "sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6"
+    },
+    {
+      "path": "application/app/Modules/ReconciliationFeed/Infrastructure/Eloquent/.gitkeep",
+      "bytes": 2,
+      "sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6"
+    },
+    {
+      "path": "application/app/Modules/ReconciliationFeed/Infrastructure/Jobs/.gitkeep",
+      "bytes": 2,
+      "sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6"
+    },
+    {
+      "path": "application/app/Modules/ReconciliationFeed/Infrastructure/Repositories/.gitkeep",
+      "bytes": 2,
+      "sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6"
+    },
+    {
+      "path": "application/app/Modules/ReconciliationFeed/Providers/ReconciliationFeedServiceProvider.php",
+      "bytes": 271,
+      "sha256": "51fc09c244e836e270e32234285383e690cd31e563bde17a03e4abe5281dcfd0"
+    },
+    {
+      "path": "application/app/Modules/ReconciliationFeed/README.md",
+      "bytes": 237,
+      "sha256": "d852e78b27f7464a59f2a8ee5c30138be0aa5e72b5d1a880bb456cb698559eee"
+    },
+    {
+      "path": "application/app/Modules/Reporting/Application/Commands/.gitkeep",
+      "bytes": 2,
+      "sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6"
+    },
+    {
+      "path": "application/app/Modules/Reporting/Application/DTOs/.gitkeep",
+      "bytes": 2,
+      "sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6"
+    },
+    {
+      "path": "application/app/Modules/Reporting/Application/Handlers/.gitkeep",
+      "bytes": 2,
+      "sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6"
+    },
+    {
+      "path": "application/app/Modules/Reporting/Application/Queries/.gitkeep",
+      "bytes": 2,
+      "sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6"
+    },
+    {
+      "path": "application/app/Modules/Reporting/Domain/Events/.gitkeep",
+      "bytes": 2,
+      "sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6"
+    },
+    {
+      "path": "application/app/Modules/Reporting/Domain/Models/.gitkeep",
+      "bytes": 2,
+      "sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6"
+    },
+    {
+      "path": "application/app/Modules/Reporting/Domain/Rules/.gitkeep",
+      "bytes": 2,
+      "sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6"
+    },
+    {
+      "path": "application/app/Modules/Reporting/Domain/ValueObjects/.gitkeep",
+      "bytes": 2,
+      "sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6"
+    },
+    {
+      "path": "application/app/Modules/Reporting/Http/Controllers/.gitkeep",
+      "bytes": 2,
+      "sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6"
+    },
+    {
+      "path": "application/app/Modules/Reporting/Http/Requests/.gitkeep",
+      "bytes": 2,
+      "sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6"
+    },
+    {
+      "path": "application/app/Modules/Reporting/Http/Resources/.gitkeep",
+      "bytes": 2,
+      "sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6"
+    },
+    {
+      "path": "application/app/Modules/Reporting/Http/Routes/.gitkeep",
+      "bytes": 2,
+      "sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6"
+    },
+    {
+      "path": "application/app/Modules/Reporting/Infrastructure/Adapters/.gitkeep",
+      "bytes": 2,
+      "sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6"
+    },
+    {
+      "path": "application/app/Modules/Reporting/Infrastructure/Eloquent/.gitkeep",
+      "bytes": 2,
+      "sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6"
+    },
+    {
+      "path": "application/app/Modules/Reporting/Infrastructure/Jobs/.gitkeep",
+      "bytes": 2,
+      "sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6"
+    },
+    {
+      "path": "application/app/Modules/Reporting/Infrastructure/Repositories/.gitkeep",
+      "bytes": 2,
+      "sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6"
+    },
+    {
+      "path": "application/app/Modules/Reporting/Providers/ReportingServiceProvider.php",
+      "bytes": 244,
+      "sha256": "bd381c4fc3802b27a91136f2b529676346ac3a13dd76f1fc3a6fc0b2898c766f"
+    },
+    {
+      "path": "application/app/Modules/Reporting/README.md",
+      "bytes": 228,
+      "sha256": "88fab1ef282993b937fe690cbd667f294c21fc77e8dae90337217ebcc7c0df22"
+    },
+    {
+      "path": "application/app/Modules/Routing/Application/Commands/.gitkeep",
+      "bytes": 2,
+      "sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6"
+    },
+    {
+      "path": "application/app/Modules/Routing/Application/DTOs/.gitkeep",
+      "bytes": 2,
+      "sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6"
+    },
+    {
+      "path": "application/app/Modules/Routing/Application/Handlers/.gitkeep",
+      "bytes": 2,
+      "sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6"
+    },
+    {
+      "path": "application/app/Modules/Routing/Application/Queries/.gitkeep",
+      "bytes": 2,
+      "sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6"
+    },
+    {
+      "path": "application/app/Modules/Routing/Domain/Events/.gitkeep",
+      "bytes": 2,
+      "sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6"
+    },
+    {
+      "path": "application/app/Modules/Routing/Domain/Models/.gitkeep",
+      "bytes": 2,
+      "sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6"
+    },
+    {
+      "path": "application/app/Modules/Routing/Domain/Rules/.gitkeep",
+      "bytes": 2,
+      "sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6"
+    },
+    {
+      "path": "application/app/Modules/Routing/Domain/ValueObjects/.gitkeep",
+      "bytes": 2,
+      "sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6"
+    },
+    {
+      "path": "application/app/Modules/Routing/Http/Controllers/.gitkeep",
+      "bytes": 2,
+      "sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6"
+    },
+    {
+      "path": "application/app/Modules/Routing/Http/Requests/.gitkeep",
+      "bytes": 2,
+      "sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6"
+    },
+    {
+      "path": "application/app/Modules/Routing/Http/Resources/.gitkeep",
+      "bytes": 2,
+      "sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6"
+    },
+    {
+      "path": "application/app/Modules/Routing/Http/Routes/.gitkeep",
+      "bytes": 2,
+      "sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6"
+    },
+    {
+      "path": "application/app/Modules/Routing/Infrastructure/Adapters/.gitkeep",
+      "bytes": 2,
+      "sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6"
+    },
+    {
+      "path": "application/app/Modules/Routing/Infrastructure/Eloquent/.gitkeep",
+      "bytes": 2,
+      "sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6"
+    },
+    {
+      "path": "application/app/Modules/Routing/Infrastructure/Jobs/.gitkeep",
+      "bytes": 2,
+      "sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6"
+    },
+    {
+      "path": "application/app/Modules/Routing/Infrastructure/Repositories/.gitkeep",
+      "bytes": 2,
+      "sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6"
+    },
+    {
+      "path": "application/app/Modules/Routing/Providers/RoutingServiceProvider.php",
+      "bytes": 238,
+      "sha256": "e280da95a8d3975f085369dc59f07374629d8c3538220dd88e298c4e1214a6a9"
+    },
+    {
+      "path": "application/app/Modules/Routing/README.md",
+      "bytes": 226,
+      "sha256": "e468fd264dd934777005ef34705c91a3eefab27bfff9d3c0248e8b9b2143ca23"
+    },
+    {
+      "path": "application/app/Modules/SystemHealth/Application/Commands/.gitkeep",
+      "bytes": 2,
+      "sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6"
+    },
+    {
+      "path": "application/app/Modules/SystemHealth/Application/DTOs/.gitkeep",
+      "bytes": 2,
+      "sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6"
+    },
+    {
+      "path": "application/app/Modules/SystemHealth/Application/DTOs/HealthSummary.php",
+      "bytes": 584,
+      "sha256": "2442274724ed9212f69e67f77b413d26ca2880aed41a147111f1c80916fa7e8e"
+    },
+    {
+      "path": "application/app/Modules/SystemHealth/Application/Handlers/.gitkeep",
+      "bytes": 2,
+      "sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6"
+    },
+    {
+      "path": "application/app/Modules/SystemHealth/Application/Handlers/HealthQueryHandler.php",
+      "bytes": 802,
+      "sha256": "b9285e6b853753fdcfc715b673c0851d13f0cbc9a86d5e30ec7c96ff7d1ec7f6"
+    },
+    {
+      "path": "application/app/Modules/SystemHealth/Application/Queries/.gitkeep",
+      "bytes": 2,
+      "sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6"
+    },
+    {
+      "path": "application/app/Modules/SystemHealth/Application/Queries/HealthQuery.php",
+      "bytes": 248,
+      "sha256": "e938e592119441e45a7690ced70a6fa84342ac639fb0a29b44ca6942d3c7440a"
+    },
+    {
+      "path": "application/app/Modules/SystemHealth/Domain/Events/.gitkeep",
+      "bytes": 2,
+      "sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6"
+    },
+    {
+      "path": "application/app/Modules/SystemHealth/Domain/Models/.gitkeep",
+      "bytes": 2,
+      "sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6"
+    },
+    {
+      "path": "application/app/Modules/SystemHealth/Domain/Rules/.gitkeep",
+      "bytes": 2,
+      "sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6"
+    },
+    {
+      "path": "application/app/Modules/SystemHealth/Domain/ValueObjects/.gitkeep",
+      "bytes": 2,
+      "sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6"
+    },
+    {
+      "path": "application/app/Modules/SystemHealth/Http/Controllers/.gitkeep",
+      "bytes": 2,
+      "sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6"
+    },
+    {
+      "path": "application/app/Modules/SystemHealth/Http/Controllers/HealthController.php",
+      "bytes": 714,
+      "sha256": "dcbc7567c05b848ecf382f05b68444c57689bf3803c59bd0e44996b81f7c6aa9"
+    },
+    {
+      "path": "application/app/Modules/SystemHealth/Http/Policies/HealthPolicy.php",
+      "bytes": 427,
+      "sha256": "d083171b8333981f657dfb609057308351050b17452a731c90e765ca0d87e1a9"
+    },
+    {
+      "path": "application/app/Modules/SystemHealth/Http/Requests/.gitkeep",
+      "bytes": 2,
+      "sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6"
+    },
+    {
+      "path": "application/app/Modules/SystemHealth/Http/Requests/HealthRequest.php",
+      "bytes": 450,
+      "sha256": "762793499aa4040fb034340e324ae5747162e54606dd15fd5ccfb4a2c172f811"
+    },
+    {
+      "path": "application/app/Modules/SystemHealth/Http/Resources/.gitkeep",
+      "bytes": 2,
+      "sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6"
+    },
+    {
+      "path": "application/app/Modules/SystemHealth/Http/Routes/.gitkeep",
+      "bytes": 2,
+      "sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6"
+    },
+    {
+      "path": "application/app/Modules/SystemHealth/Http/Routes/internal.php",
+      "bytes": 217,
+      "sha256": "1167371e54a174d692dc75ddbb7ef09063f539d4736b19944f8b5059a62d96a1"
+    },
+    {
+      "path": "application/app/Modules/SystemHealth/Infrastructure/Adapters/.gitkeep",
+      "bytes": 2,
+      "sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6"
+    },
+    {
+      "path": "application/app/Modules/SystemHealth/Infrastructure/Eloquent/.gitkeep",
+      "bytes": 2,
+      "sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6"
+    },
+    {
+      "path": "application/app/Modules/SystemHealth/Infrastructure/Jobs/.gitkeep",
+      "bytes": 2,
+      "sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6"
+    },
+    {
+      "path": "application/app/Modules/SystemHealth/Infrastructure/Repositories/.gitkeep",
+      "bytes": 2,
+      "sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6"
+    },
+    {
+      "path": "application/app/Modules/SystemHealth/Providers/SystemHealthServiceProvider.php",
+      "bytes": 253,
+      "sha256": "3aa688588d1cc3eb477e5d617137ee7f86512f330f850bdfefea6b63e3f74adf"
+    },
+    {
+      "path": "application/app/Modules/SystemHealth/README.md",
+      "bytes": 231,
+      "sha256": "ca655806b7b69dfbf227513edca6ffc6f24d7b17fb16e7a769a4569909996237"
+    },
+    {
+      "path": "application/app/Modules/Telegram/Application/Commands/.gitkeep",
+      "bytes": 2,
+      "sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6"
+    },
+    {
+      "path": "application/app/Modules/Telegram/Application/DTOs/.gitkeep",
+      "bytes": 2,
+      "sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6"
+    },
+    {
+      "path": "application/app/Modules/Telegram/Application/Handlers/.gitkeep",
+      "bytes": 2,
+      "sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6"
+    },
+    {
+      "path": "application/app/Modules/Telegram/Application/Queries/.gitkeep",
+      "bytes": 2,
+      "sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6"
+    },
+    {
+      "path": "application/app/Modules/Telegram/Domain/Events/.gitkeep",
+      "bytes": 2,
+      "sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6"
+    },
+    {
+      "path": "application/app/Modules/Telegram/Domain/Models/.gitkeep",
+      "bytes": 2,
+      "sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6"
+    },
+    {
+      "path": "application/app/Modules/Telegram/Domain/Rules/.gitkeep",
+      "bytes": 2,
+      "sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6"
+    },
+    {
+      "path": "application/app/Modules/Telegram/Domain/ValueObjects/.gitkeep",
+      "bytes": 2,
+      "sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6"
+    },
+    {
+      "path": "application/app/Modules/Telegram/Http/Controllers/.gitkeep",
+      "bytes": 2,
+      "sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6"
+    },
+    {
+      "path": "application/app/Modules/Telegram/Http/Requests/.gitkeep",
+      "bytes": 2,
+      "sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6"
+    },
+    {
+      "path": "application/app/Modules/Telegram/Http/Resources/.gitkeep",
+      "bytes": 2,
+      "sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6"
+    },
+    {
+      "path": "application/app/Modules/Telegram/Http/Routes/.gitkeep",
+      "bytes": 2,
+      "sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6"
+    },
+    {
+      "path": "application/app/Modules/Telegram/Infrastructure/Adapters/.gitkeep",
+      "bytes": 2,
+      "sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6"
+    },
+    {
+      "path": "application/app/Modules/Telegram/Infrastructure/Eloquent/.gitkeep",
+      "bytes": 2,
+      "sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6"
+    },
+    {
+      "path": "application/app/Modules/Telegram/Infrastructure/Jobs/.gitkeep",
+      "bytes": 2,
+      "sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6"
+    },
+    {
+      "path": "application/app/Modules/Telegram/Infrastructure/Repositories/.gitkeep",
+      "bytes": 2,
+      "sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6"
+    },
+    {
+      "path": "application/app/Modules/Telegram/Providers/TelegramServiceProvider.php",
+      "bytes": 241,
+      "sha256": "71efd87133dfe8c8af183afc0839909e6062e80e5e5e0f35218205541cfbc581"
+    },
+    {
+      "path": "application/app/Modules/Telegram/README.md",
+      "bytes": 227,
+      "sha256": "d8130b722ffd9bc813ee0ca2e4d63291aaed335f1039eaa164787aeca01dfab7"
+    },
+    {
+      "path": "application/app/Modules/Tenancy/Application/Commands/.gitkeep",
+      "bytes": 2,
+      "sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6"
+    },
+    {
+      "path": "application/app/Modules/Tenancy/Application/DTOs/.gitkeep",
+      "bytes": 2,
+      "sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6"
+    },
+    {
+      "path": "application/app/Modules/Tenancy/Application/Handlers/.gitkeep",
+      "bytes": 2,
+      "sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6"
+    },
+    {
+      "path": "application/app/Modules/Tenancy/Application/Queries/.gitkeep",
+      "bytes": 2,
+      "sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6"
+    },
+    {
+      "path": "application/app/Modules/Tenancy/Domain/Events/.gitkeep",
+      "bytes": 2,
+      "sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6"
+    },
+    {
+      "path": "application/app/Modules/Tenancy/Domain/Models/.gitkeep",
+      "bytes": 2,
+      "sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6"
+    },
+    {
+      "path": "application/app/Modules/Tenancy/Domain/Rules/.gitkeep",
+      "bytes": 2,
+      "sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6"
+    },
+    {
+      "path": "application/app/Modules/Tenancy/Domain/ValueObjects/.gitkeep",
+      "bytes": 2,
+      "sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6"
+    },
+    {
+      "path": "application/app/Modules/Tenancy/Http/Controllers/.gitkeep",
+      "bytes": 2,
+      "sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6"
+    },
+    {
+      "path": "application/app/Modules/Tenancy/Http/Requests/.gitkeep",
+      "bytes": 2,
+      "sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6"
+    },
+    {
+      "path": "application/app/Modules/Tenancy/Http/Resources/.gitkeep",
+      "bytes": 2,
+      "sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6"
+    },
+    {
+      "path": "application/app/Modules/Tenancy/Http/Routes/.gitkeep",
+      "bytes": 2,
+      "sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6"
+    },
+    {
+      "path": "application/app/Modules/Tenancy/Infrastructure/Adapters/.gitkeep",
+      "bytes": 2,
+      "sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6"
+    },
+    {
+      "path": "application/app/Modules/Tenancy/Infrastructure/Eloquent/.gitkeep",
+      "bytes": 2,
+      "sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6"
+    },
+    {
+      "path": "application/app/Modules/Tenancy/Infrastructure/Jobs/.gitkeep",
+      "bytes": 2,
+      "sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6"
+    },
+    {
+      "path": "application/app/Modules/Tenancy/Infrastructure/Repositories/.gitkeep",
+      "bytes": 2,
+      "sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6"
+    },
+    {
+      "path": "application/app/Modules/Tenancy/Providers/TenancyServiceProvider.php",
+      "bytes": 238,
+      "sha256": "68425f97344b9acba2dcbac81d15d27d24f0fbbc851276c6fe114b0d3dffa4b3"
+    },
+    {
+      "path": "application/app/Modules/Tenancy/README.md",
+      "bytes": 226,
+      "sha256": "f71a382fa262ee784029c06065eacffb75a87df5a738ed05898d1192b9fdfc7b"
+    },
+    {
+      "path": "application/app/Modules/WithdrawalReasons/Application/Commands/.gitkeep",
+      "bytes": 2,
+      "sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6"
+    },
+    {
+      "path": "application/app/Modules/WithdrawalReasons/Application/DTOs/.gitkeep",
+      "bytes": 2,
+      "sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6"
+    },
+    {
+      "path": "application/app/Modules/WithdrawalReasons/Application/Handlers/.gitkeep",
+      "bytes": 2,
+      "sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6"
+    },
+    {
+      "path": "application/app/Modules/WithdrawalReasons/Application/Queries/.gitkeep",
+      "bytes": 2,
+      "sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6"
+    },
+    {
+      "path": "application/app/Modules/WithdrawalReasons/Domain/Events/.gitkeep",
+      "bytes": 2,
+      "sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6"
+    },
+    {
+      "path": "application/app/Modules/WithdrawalReasons/Domain/Models/.gitkeep",
+      "bytes": 2,
+      "sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6"
+    },
+    {
+      "path": "application/app/Modules/WithdrawalReasons/Domain/Rules/.gitkeep",
+      "bytes": 2,
+      "sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6"
+    },
+    {
+      "path": "application/app/Modules/WithdrawalReasons/Domain/ValueObjects/.gitkeep",
+      "bytes": 2,
+      "sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6"
+    },
+    {
+      "path": "application/app/Modules/WithdrawalReasons/Http/Controllers/.gitkeep",
+      "bytes": 2,
+      "sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6"
+    },
+    {
+      "path": "application/app/Modules/WithdrawalReasons/Http/Requests/.gitkeep",
+      "bytes": 2,
+      "sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6"
+    },
+    {
+      "path": "application/app/Modules/WithdrawalReasons/Http/Resources/.gitkeep",
+      "bytes": 2,
+      "sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6"
+    },
+    {
+      "path": "application/app/Modules/WithdrawalReasons/Http/Routes/.gitkeep",
+      "bytes": 2,
+      "sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6"
+    },
+    {
+      "path": "application/app/Modules/WithdrawalReasons/Infrastructure/Adapters/.gitkeep",
+      "bytes": 2,
+      "sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6"
+    },
+    {
+      "path": "application/app/Modules/WithdrawalReasons/Infrastructure/Eloquent/.gitkeep",
+      "bytes": 2,
+      "sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6"
+    },
+    {
+      "path": "application/app/Modules/WithdrawalReasons/Infrastructure/Jobs/.gitkeep",
+      "bytes": 2,
+      "sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6"
+    },
+    {
+      "path": "application/app/Modules/WithdrawalReasons/Infrastructure/Repositories/.gitkeep",
+      "bytes": 2,
+      "sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6"
+    },
+    {
+      "path": "application/app/Modules/WithdrawalReasons/Providers/WithdrawalReasonsServiceProvider.php",
+      "bytes": 268,
+      "sha256": "66a8d76baa00429c4853a7cadcd5c9f863d7aa56a0749ef5706967b00f67dc7d"
+    },
+    {
+      "path": "application/app/Modules/WithdrawalReasons/README.md",
+      "bytes": 236,
+      "sha256": "0925eca0fe9fb6251168d9110ece64d2dfd03ca1ac1044153976c258c965f3c3"
+    },
+    {
+      "path": "application/app/Modules/Withdrawals/Application/Commands/.gitkeep",
+      "bytes": 2,
+      "sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6"
+    },
+    {
+      "path": "application/app/Modules/Withdrawals/Application/DTOs/.gitkeep",
+      "bytes": 2,
+      "sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6"
+    },
+    {
+      "path": "application/app/Modules/Withdrawals/Application/Handlers/.gitkeep",
+      "bytes": 2,
+      "sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6"
+    },
+    {
+      "path": "application/app/Modules/Withdrawals/Application/Queries/.gitkeep",
+      "bytes": 2,
+      "sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6"
+    },
+    {
+      "path": "application/app/Modules/Withdrawals/Domain/Events/.gitkeep",
+      "bytes": 2,
+      "sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6"
+    },
+    {
+      "path": "application/app/Modules/Withdrawals/Domain/Models/.gitkeep",
+      "bytes": 2,
+      "sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6"
+    },
+    {
+      "path": "application/app/Modules/Withdrawals/Domain/Rules/.gitkeep",
+      "bytes": 2,
+      "sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6"
+    },
+    {
+      "path": "application/app/Modules/Withdrawals/Domain/ValueObjects/.gitkeep",
+      "bytes": 2,
+      "sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6"
+    },
+    {
+      "path": "application/app/Modules/Withdrawals/Http/Controllers/.gitkeep",
+      "bytes": 2,
+      "sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6"
+    },
+    {
+      "path": "application/app/Modules/Withdrawals/Http/Requests/.gitkeep",
+      "bytes": 2,
+      "sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6"
+    },
+    {
+      "path": "application/app/Modules/Withdrawals/Http/Resources/.gitkeep",
+      "bytes": 2,
+      "sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6"
+    },
+    {
+      "path": "application/app/Modules/Withdrawals/Http/Routes/.gitkeep",
+      "bytes": 2,
+      "sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6"
+    },
+    {
+      "path": "application/app/Modules/Withdrawals/Infrastructure/Adapters/.gitkeep",
+      "bytes": 2,
+      "sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6"
+    },
+    {
+      "path": "application/app/Modules/Withdrawals/Infrastructure/Eloquent/.gitkeep",
+      "bytes": 2,
+      "sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6"
+    },
+    {
+      "path": "application/app/Modules/Withdrawals/Infrastructure/Jobs/.gitkeep",
+      "bytes": 2,
+      "sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6"
+    },
+    {
+      "path": "application/app/Modules/Withdrawals/Infrastructure/Repositories/.gitkeep",
+      "bytes": 2,
+      "sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6"
+    },
+    {
+      "path": "application/app/Modules/Withdrawals/Providers/WithdrawalsServiceProvider.php",
+      "bytes": 250,
+      "sha256": "d26b6edc89f8f4a36d28036e8753571acd3848a5db52ae462a22f289027fa35f"
+    },
+    {
+      "path": "application/app/Modules/Withdrawals/README.md",
+      "bytes": 230,
+      "sha256": "6a8f8983bfcad80a58cd3921c33aa0000cfbe44c1eb5ce9bc9e5a2b91dc51483"
+    },
+    {
+      "path": "application/app/Providers/AppServiceProvider.php",
+      "bytes": 528,
+      "sha256": "4bfb21fd23dabd25dddc34af8f08c6f23fbebb94a62c7b4e0549261d1bb5116c"
+    },
+    {
+      "path": "application/app/Providers/SecretsServiceProvider.php",
+      "bytes": 2211,
+      "sha256": "4da80f9c3630102ae53bf96e9ecd0221e32b7bcc1bdaa604c9bdfd33466815c9"
+    },
+    {
+      "path": "application/app/Support/InternalAccess.php",
+      "bytes": 361,
+      "sha256": "f755717a0f3870ab4fbdf8d36343120896595dd3c6aea63a6c6c3da749a65a5f"
+    },
+    {
+      "path": "application/app/Support/ModuleServiceProvider.php",
+      "bytes": 838,
+      "sha256": "1500ea10c7535ec1f7bcd43b00c93723a8f1171489897b72fc051b2b65e6db21"
+    },
+    {
+      "path": "application/app/Support/SurfaceDisabled.php",
+      "bytes": 298,
+      "sha256": "2146762b688d0e927324def745be201751b191e7e60db71c67eb0d3ae9af97c9"
+    },
+    {
+      "path": "application/architecture/modules.json",
+      "bytes": 1022,
+      "sha256": "883e01ab736d5e284c7377b40c642c3236a9043bbd680a2a6b52d4702a694cb4"
+    },
+    {
+      "path": "application/artisan",
+      "bytes": 471,
+      "sha256": "efd3464003aa1515ae38f81ecccfc056001a8b486b6e7c3e00bb9cd8fb06f221"
+    },
+    {
+      "path": "application/bootstrap/app.php",
+      "bytes": 1449,
+      "sha256": "806966069c533510740780666586b30cc21d9f6dd89e5de4340ea9743d0c087e"
+    },
+    {
+      "path": "application/bootstrap/providers.php",
+      "bytes": 2849,
+      "sha256": "c1e89732653a00c2fb58479fd96e5b07329ceda615a926c464b61c5bd5ce09e3"
+    },
+    {
+      "path": "application/composer.json",
+      "bytes": 1545,
+      "sha256": "032660bc24b51272879e4d2fdd9a0424bdff2d575a73c343e3e5e5f1a5c4a182"
+    },
+    {
+      "path": "application/composer.lock",
+      "bytes": 289964,
+      "sha256": "e7896e6c09a7a0122b74a9625615e96c73b07ee0498edc0d33400480fe13d834"
+    },
+    {
+      "path": "application/config/app.php",
+      "bytes": 362,
+      "sha256": "3d9b6ec6043418451c534aa1e82602685db7f4d368e461c26fbb94dff93e7bf2"
+    },
+    {
+      "path": "application/config/auth.php",
+      "bytes": 155,
+      "sha256": "d3a8fc0c05fba954de9724bde3a1503d4de3ddb5d3fa62b0fe924e6884cc4ca0"
+    },
+    {
+      "path": "application/config/cache.php",
+      "bytes": 147,
+      "sha256": "733fa6d9f73438a7e8500697025f0e12e134d633b8e13c13ed25832ba3021886"
+    },
+    {
+      "path": "application/config/database.php",
+      "bytes": 278,
+      "sha256": "26221c044aa55fbcffcd0be470e8d034332f4417d4062fffe2caa7a0992d2d1c"
+    },
+    {
+      "path": "application/config/filesystems.php",
+      "bytes": 215,
+      "sha256": "467f34d15929dfdf806868afd04c4179a0c436b8e4a0fe0122488d2970f34d90"
+    },
+    {
+      "path": "application/config/logging.php",
+      "bytes": 250,
+      "sha256": "eae0d6bcda1d224195c92fbf7e87a4aaa36fa64cf9d1447f725b7606a619f1c3"
+    },
+    {
+      "path": "application/config/mail.php",
+      "bytes": 84,
+      "sha256": "6623e1408b61cf29864f178a0c0f133f1360fea6ef6fef213528698a49ae4b93"
+    },
+    {
+      "path": "application/config/queue.php",
+      "bytes": 210,
+      "sha256": "bc7edb89ccb4124bdb860a6bf98873a175a1d79a4d1244a6fc38630ff1cb7887"
+    },
+    {
+      "path": "application/config/secrets.php",
+      "bytes": 1928,
+      "sha256": "ce7133b4c75ab34cb28b062ef3d4d30ca051ab04fd67ae8d798e35cde0c2c779"
+    },
+    {
+      "path": "application/config/session.php",
+      "bytes": 199,
+      "sha256": "1880f7f694565d61f9a3a720c4c479c2acd3b255e11563a02536a2d535a799e9"
+    },
+    {
+      "path": "application/config/view.php",
+      "bytes": 186,
+      "sha256": "4e454fe567eaa7a93b81db0ee4f2f07ef8327abe1f7c9dd2035b82ce11ac0e05"
+    },
+    {
+      "path": "application/database/migrations/.gitkeep",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "application/docs/evidence/EVIDENCE-TEMPLATE.json",
+      "bytes": 1461,
+      "sha256": "bf1d595e789c8639f549d1be939bbc57a262458eadefea0912c112607e950a37"
+    },
+    {
+      "path": "application/docs/governance/environment-variables.json",
+      "bytes": 4533,
+      "sha256": "bb2521ad64c142d0e5a8e684ec67df69237411435a1192f7ece02d3284e58899"
+    },
+    {
+      "path": "application/docs/governance/ownership-and-open-contracts.md",
+      "bytes": 2913,
+      "sha256": "7626f59547bfd2c0b009fda99943e8b5e43955a30827e1de8ef3d49fa061930f"
+    },
+    {
+      "path": "application/docs/governance/repository-conventions.md",
+      "bytes": 2261,
+      "sha256": "51147fe7e198277df6f78d9bcb84538fe9a9d24c27b013bb4b61bd8e3d9e7023"
+    },
+    {
+      "path": "application/docs/governance/secret-contract-source-pins.json",
+      "bytes": 614,
+      "sha256": "b4ecebceb3d468be9ec36af03a702496d0adefbd7e881de418fda5be6ece5a88"
+    },
+    {
+      "path": "application/docs/governance/secrets-and-config-readiness.md",
+      "bytes": 6109,
+      "sha256": "95c77313e6611de6f2386387cabf07ea506eeed62941bf15fa83bf21044a8c29"
+    },
+    {
+      "path": "application/docs/governance/source-import-rules.md",
+      "bytes": 5040,
+      "sha256": "14572bac697dfe733fdbaebf58b1fd8743d2dc39110dde228275d1a1a0267788"
+    },
+    {
+      "path": "application/phpstan.neon",
+      "bytes": 81,
+      "sha256": "4c5e5112312fae2cb64db150bb11fcd4a26d41a38b27bb162e9fbdd5abec3bd9"
+    },
+    {
+      "path": "application/phpunit.xml",
+      "bytes": 405,
+      "sha256": "6fc2d403b8b6c25102e600f27d76b075264124ae9dd4998e26dc0c4682ddbe51"
+    },
+    {
+      "path": "application/public/index.php",
+      "bytes": 591,
+      "sha256": "bb95f5a47fff5fc8e6067e4aca93745310208ecff2fdc5b19512db59a80b6000"
+    },
+    {
+      "path": "application/README.md",
+      "bytes": 1023,
+      "sha256": "2f45ce11a2c798b180f619b9b638fb9490145a944554f96b1cfad7108f065f34"
+    },
+    {
+      "path": "application/routes/agent.php",
+      "bytes": 337,
+      "sha256": "a378b21ab89c96b11be5fdb4b5004e4f417d6dcc5d4539cb90ad351a8661580a"
+    },
+    {
+      "path": "application/routes/backoffice.php",
+      "bytes": 348,
+      "sha256": "80df4e21a2e859dd15f183de552868c3692a396b0f44c09a929f046388336b29"
+    },
+    {
+      "path": "application/routes/iframe.php",
+      "bytes": 341,
+      "sha256": "b7086adba93687d5203fb423c85d2234dee718003e89e88b7e9d261ece72a907"
+    },
+    {
+      "path": "application/routes/internal.php",
+      "bytes": 340,
+      "sha256": "205fcfb928b52330c13a735e8086d6b8719779121e8b63d2ce52652e01f95d32"
+    },
+    {
+      "path": "application/routes/provider.php",
+      "bytes": 350,
+      "sha256": "d9e7400de8fef94adf92f4a1047141df5f3b4fa836f6ff8a0876190eeef686a7"
+    },
+    {
+      "path": "application/routes/saas.php",
+      "bytes": 340,
+      "sha256": "2117f0223fb442c6eecb09222330520b99893cbbeb231ae0b6d5f7dcad3b7418"
+    },
+    {
+      "path": "application/tests/Architecture/ArchitectureScannerTest.php",
+      "bytes": 33776,
+      "sha256": "19e22ab88a0d88dcd0f83f137093d3272873e3c5ca76c4e6a423d673a28604c2"
+    },
+    {
+      "path": "application/tests/Architecture/EnvironmentInventoryTest.php",
+      "bytes": 2415,
+      "sha256": "4789dfc0df331bb21a731d1c3c90bd2b06f65263694468013ebffda324815c5d"
+    },
+    {
+      "path": "application/tests/Architecture/ReviewerSqlRegressionTest.php",
+      "bytes": 6628,
+      "sha256": "856c77a6c3dc1e782de5795b31bf321915fe4548363e9cfcde5f3915da9cec13"
+    },
+    {
+      "path": "application/tests/Architecture/SecretAccessPathTest.php",
+      "bytes": 2446,
+      "sha256": "d1d2dbef360143a9bac747825b3ba0d2534c18f62f7327bbc033fd16863c39ae"
+    },
+    {
+      "path": "application/tests/Architecture/StandardsScannerTest.php",
+      "bytes": 18064,
+      "sha256": "fe51c756c2dbfbe95b468668ac87816751596a7361e547e42ad6ef87fdb18d2c"
+    },
+    {
+      "path": "application/tests/Feature/ConfigCacheSafetyTest.php",
+      "bytes": 6288,
+      "sha256": "587f04d88c2ce47eff4e2c0ac08ea6d75b4015bb6e6da1fd76a526e1d58c648c"
+    },
+    {
+      "path": "application/tests/Feature/ErrorBoundaryTest.php",
+      "bytes": 15080,
+      "sha256": "3a4e1d0a0eb9ee1193f5b28a43f3eb34ce0fe3e71b60f4f28fad2f967e73611c"
+    },
+    {
+      "path": "application/tests/Feature/FoundationBootTest.php",
+      "bytes": 1381,
+      "sha256": "82fc9c52ea6ba24f682f0991aef57dcfd6ed793a05629afe889d0d72f826b9cb"
+    },
+    {
+      "path": "application/tests/Feature/LogEventBoundaryTest.php",
+      "bytes": 5444,
+      "sha256": "8d95ef29e91b7f91412c15604da4e5bfa68838f665810e47fb7d64a3d9458a7f"
+    },
+    {
+      "path": "application/tests/Feature/ModuleScaffoldTest.php",
+      "bytes": 1909,
+      "sha256": "177cf470171c6fcb2684bd75555668fbb43e3c32a0cd6de10858bf8154711e13"
+    },
+    {
+      "path": "application/tests/Feature/ReferenceEncrypterTest.php",
+      "bytes": 8107,
+      "sha256": "79ef9b3570c4e911cca2b9c24bb238fef308b687e446f72a089304400b543e33"
+    },
+    {
+      "path": "application/tests/TestCase.php",
+      "bytes": 133,
+      "sha256": "bc63cdac5a7bc534c55b55331a3dd50dedbc816d7c63f639af22147328b030b8"
+    },
+    {
+      "path": "application/tests/Unit/.gitkeep",
+      "bytes": 1,
+      "sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b"
+    },
+    {
+      "path": "application/tests/Unit/SecretResolverTest.php",
+      "bytes": 19764,
+      "sha256": "3f58fcdb62b3ebc977d53010337811a0bfe575346a5792c1b9c58422b1ada8fa"
+    },
+    {
+      "path": "application/tooling/baseline/baseline-2.1.0.json",
+      "bytes": 944,
+      "sha256": "afb1b533cb56fe5305ef1cbcd4b9535f8505e4c15c7ca348ba7693a66b5dfb8f"
+    },
+    {
+      "path": "application/tooling/baseline/README.md",
+      "bytes": 3352,
+      "sha256": "5f0b666781aef7bc10db01d752f2ece8fc227a061ccf10c87ccce181ac3c63c6"
+    },
+    {
+      "path": "application/tooling/baseline/requirements.lock.txt",
+      "bytes": 322,
+      "sha256": "29a4eb329c8e1d5a1329843354227a4f5847b509c54d8d0cc18dfb5206d2dc3c"
+    },
+    {
+      "path": "application/tooling/baseline/test_e001_literal_acceptance.py",
+      "bytes": 9380,
+      "sha256": "4ca661d19bb0858e1449e972f42d37d684380cdce07add0df3e6c3e56a63c35f"
+    },
+    {
+      "path": "application/tooling/baseline/test_verify_baseline_orchestration.py",
+      "bytes": 10838,
+      "sha256": "151976c4bc6f5cb8ebc27d5d7d78587fb554d15565ef4b9b7de35ae2d313800a"
+    },
+    {
+      "path": "application/tooling/baseline/verify_baseline.py",
+      "bytes": 14611,
+      "sha256": "dd4c22989ea8c4f5c647211fce3d151a5ee69c961ae437a235452f41a010ac59"
+    },
+    {
+      "path": "application/tooling/ci/README.md",
+      "bytes": 3753,
+      "sha256": "c1ddff7afdb5bb7af06cdbd4a32f0919ddd92f31d1f2ef5fd9963fc57afffb10"
+    },
+    {
+      "path": "application/tooling/ci/run_foundation.py",
+      "bytes": 9965,
+      "sha256": "3abcb601cdbc27b5564c9af4769bd7d037f22b3aac99e0dfc19dd489a2fc329e"
+    },
+    {
+      "path": "application/tooling/ci/source-pins.json",
+      "bytes": 691,
+      "sha256": "81fc526a5df23932ff89082677487051659289ad32557d0e0584098721d2d51e"
+    },
+    {
+      "path": "application/tooling/ci/test_run_foundation.py",
+      "bytes": 8078,
+      "sha256": "ee61cc40a2a5b1b4351d7c14ea0f25df95d23dd1c33ebdfeb157022808e414fd"
+    },
+    {
+      "path": "application/tooling/migrations/fixtures/2026_09_09_000001_expand_example.php",
+      "bytes": 653,
+      "sha256": "c9fbf5a61e0a92fae7024d4f5af15344ee7158386183070c454ec222077914e7"
+    },
+    {
+      "path": "application/tooling/migrations/fixtures/metadata/2026_09_09_000001_expand_example.json",
+      "bytes": 1278,
+      "sha256": "f5d6a3627a2ce747d07ed59fe459b0090448fcaf3670b52898143b16371b9373"
+    },
+    {
+      "path": "application/tooling/migrations/fixtures/sql/2026_09_09_000001_expand_example.sql",
+      "bytes": 116,
+      "sha256": "8a54471faefa16b5832dcd4b164a7c2a1c3b078399ce2e52555c64dc5f52cfc8"
+    },
+    {
+      "path": "application/tooling/migrations/migration_lint.py",
+      "bytes": 23430,
+      "sha256": "db8f6524c0c9c8e26509cf1f411345d5c3fb94645bfe6862613291ed7f1e7b1c"
+    },
+    {
+      "path": "application/tooling/migrations/provenance.json",
+      "bytes": 2578,
+      "sha256": "94d803d608b169f3b3f78cb2e45e6e42bf9fff3174b3454f7ec5ed2c2363e370"
+    },
+    {
+      "path": "application/tooling/migrations/README.md",
+      "bytes": 9446,
+      "sha256": "04d75cd4a9d0ed8a208e1ad197196b1e824d6113274d1a66fa59fefd15ccee88"
+    },
+    {
+      "path": "application/tooling/migrations/source-pins.json",
+      "bytes": 886,
+      "sha256": "b2040aa1455830a61ff1b6158df0d368e9d7be11de66cfc226694825f2658b8d"
+    },
+    {
+      "path": "application/tooling/migrations/test_migration_lint.py",
+      "bytes": 15954,
+      "sha256": "c1e470c0ee99beb539152241479ea37082c93287ad6b8ee0fc8b7dbf3e7e3cb7"
+    },
+    {
+      "path": "application/tools/architecture/ArchitectureScanner.php",
+      "bytes": 36928,
+      "sha256": "d82c522de2b5c9dcc7ded0c4bd557f15ad233a4533aa95a0d866c2ddafd7baca"
+    },
+    {
+      "path": "application/tools/architecture/check.php",
+      "bytes": 922,
+      "sha256": "67951ac52978bb12931aaa816ce56a10dee76ed2e197033fc79f4b5ee30bb0c8"
+    },
+    {
+      "path": "application/tools/architecture/policy.php",
+      "bytes": 7446,
+      "sha256": "56f4b2106585308e1c7abfffa7d4c1b1b78fae236370c7d97d910aeabd72d301"
+    },
+    {
+      "path": "application/tools/architecture/README.md",
+      "bytes": 7156,
+      "sha256": "ffa597d9b960b2db0000bc9c98342dd67b78b91ad8e9162d5b3beb2719f7ffe6"
+    },
+    {
+      "path": "application/tools/standards/check.php",
+      "bytes": 1256,
+      "sha256": "dfc94053cd8a3a9dc6d04d9e619c0a1969fcc149bbdeeb26dcffd13ad37a2175"
+    },
+    {
+      "path": "application/tools/standards/README.md",
+      "bytes": 3540,
+      "sha256": "fea4359a1388b8a96ec95230bb458fe63e51ed8ff02cdd0734a3230cb1e09d8d"
+    },
+    {
+      "path": "application/tools/standards/StandardsScanner.php",
+      "bytes": 30778,
+      "sha256": "6e6d7560a113aee23d4496c664a29c08ebac3d931467b4496d8bf09a35d5a4d4"
+    }
+  ],
+  "commands": [
+    {
+      "metadata": {
+        "path": "work/application-errors-repair/runs/20260909T200221-initial-event-repair-5faf77/command.json",
+        "bytes": 154337,
+        "sha256": "91470d7112c909888ee23745fbcc65fc86055aa6c86f6dccf2747cd8b5231cbb"
+      },
+      "raw_log": {
+        "path": "work/application-errors-repair/runs/20260909T200221-initial-event-repair-5faf77/command.log",
+        "bytes": 329,
+        "sha256": "3f28579db77ecc0cd474282eee4a5159e55d15620dc2776ca96cc0d46c6cf389"
+      },
+      "exit_code": 0,
+      "inputs": 776,
+      "helper": {
+        "path": "work/application-errors-repair/capture_run_original.py",
+        "bytes": 2367,
+        "sha256": "5c9484977b7cff25f825843f8137e34de74468f843834708491f9700c9455757"
+      },
+      "extra_inputs": []
+    },
+    {
+      "metadata": {
+        "path": "work/application-errors-repair/runs/20260909T200415-copied-reviewer-probe-05570c/command.json",
+        "bytes": 154282,
+        "sha256": "235671f65f620d94961433cfbbef0a680095752b109ed2876bac20f84c6187ee"
+      },
+      "raw_log": {
+        "path": "work/application-errors-repair/runs/20260909T200415-copied-reviewer-probe-05570c/command.log",
+        "bytes": 328,
+        "sha256": "cc3eef6f6fb608b2b0ce06232d934d440786b9e8c2d7e7c71baf76f340c3b2b8"
+      },
+      "exit_code": 0,
+      "inputs": 776,
+      "helper": {
+        "path": "work/application-errors-repair/capture_run_original.py",
+        "bytes": 2367,
+        "sha256": "5c9484977b7cff25f825843f8137e34de74468f843834708491f9700c9455757"
+      },
+      "extra_inputs": []
+    },
+    {
+      "metadata": {
+        "path": "work/application-errors-repair/runs/20260909T200510-repaired-architecture-a06fdf/command.json",
+        "bytes": 154135,
+        "sha256": "cba7137ac4dad9c8d3e5aaf82433b15c52428ebb450afd4f9dfcfa60749c6214"
+      },
+      "raw_log": {
+        "path": "work/application-errors-repair/runs/20260909T200510-repaired-architecture-a06fdf/command.log",
+        "bytes": 172,
+        "sha256": "269c4b9b5ef7725093a285f73d7cf519bfcbec300264fbd2adc873acb4a725d0"
+      },
+      "exit_code": 0,
+      "inputs": 776,
+      "helper": {
+        "path": "work/application-errors-repair/capture_run_original.py",
+        "bytes": 2367,
+        "sha256": "5c9484977b7cff25f825843f8137e34de74468f843834708491f9700c9455757"
+      },
+      "extra_inputs": []
+    },
+    {
+      "metadata": {
+        "path": "work/application-errors-repair/runs/20260909T200510-repaired-static-b40c05/command.json",
+        "bytes": 154201,
+        "sha256": "104b1996f1cdd92229112328d64c9afa3926fc2d6c6efcd8f703ac7e72d48d9f"
+      },
+      "raw_log": {
+        "path": "work/application-errors-repair/runs/20260909T200510-repaired-static-b40c05/command.log",
+        "bytes": 4566,
+        "sha256": "fbc0b0fafe11a0d6769434e48317b5bb87cab82265a486459372b6eeac889608"
+      },
+      "exit_code": 1,
+      "inputs": 776,
+      "helper": {
+        "path": "work/application-errors-repair/capture_run_original.py",
+        "bytes": 2367,
+        "sha256": "5c9484977b7cff25f825843f8137e34de74468f843834708491f9700c9455757"
+      },
+      "extra_inputs": []
+    },
+    {
+      "metadata": {
+        "path": "work/application-errors-repair/runs/20260909T200511-repaired-full-regression-580563/command.json",
+        "bytes": 154220,
+        "sha256": "bd4004e4ef83c5394c5139f2c93f40476fc7b9e1c3855a03701b465c361a5b15"
+      },
+      "raw_log": {
+        "path": "work/application-errors-repair/runs/20260909T200511-repaired-full-regression-580563/command.log",
+        "bytes": 2045,
+        "sha256": "4a9b17ccb0cc229ede65c1ccb3c92eadf9a773ebcd08f19c9ec40295ef894529"
+      },
+      "exit_code": 0,
+      "inputs": 776,
+      "helper": {
+        "path": "work/application-errors-repair/capture_run_original.py",
+        "bytes": 2367,
+        "sha256": "5c9484977b7cff25f825843f8137e34de74468f843834708491f9700c9455757"
+      },
+      "extra_inputs": []
+    },
+    {
+      "metadata": {
+        "path": "work/application-errors-repair/runs/20260909T200511-repaired-standards-494a82/command.json",
+        "bytes": 154142,
+        "sha256": "6031f7f82456e3b63c00439e17274c7fa3aca35ec9b742ff950e5ec4f92e64d1"
+      },
+      "raw_log": {
+        "path": "work/application-errors-repair/runs/20260909T200511-repaired-standards-494a82/command.log",
+        "bytes": 611,
+        "sha256": "266712613f3623c1e407e659cab42604afc69dbb7e7f4cd40fa8270af6a337f8"
+      },
+      "exit_code": 0,
+      "inputs": 776,
+      "helper": {
+        "path": "work/application-errors-repair/capture_run_original.py",
+        "bytes": 2367,
+        "sha256": "5c9484977b7cff25f825843f8137e34de74468f843834708491f9700c9455757"
+      },
+      "extra_inputs": []
+    },
+    {
+      "metadata": {
+        "path": "work/application-errors-repair/runs/20260909T200722-final-static-f79fb1/command.json",
+        "bytes": 154224,
+        "sha256": "f758b72eb2bc0e5067b75b0f0577983e9cf19c239dbec2ef46a8fb0e27a8867a"
+      },
+      "raw_log": {
+        "path": "work/application-errors-repair/runs/20260909T200722-final-static-f79fb1/command.log",
+        "bytes": 222,
+        "sha256": "3bf9fc82019e9e29f24b7ffc5d0200c74fd3f412c5f34202244fcbd2b2b62407"
+      },
+      "exit_code": 0,
+      "inputs": 776,
+      "helper": {
+        "path": "work/application-errors-repair/runs/20260909T200722-final-static-f79fb1/capture_run.py",
+        "bytes": 3005,
+        "sha256": "38d844007b9edbd761829de1f58363e226899afc043b47c8cae42a0b03a96acd"
+      },
+      "extra_inputs": []
+    },
+    {
+      "metadata": {
+        "path": "work/application-errors-repair/runs/20260909T200801-final-application-and-reviewer-regression-fc7b9f/command.json",
+        "bytes": 154626,
+        "sha256": "7ebecd87d885513906edfdf71f497ca797bcf428d974e1dd5d646f9c6fcb18d4"
+      },
+      "raw_log": {
+        "path": "work/application-errors-repair/runs/20260909T200801-final-application-and-reviewer-regression-fc7b9f/command.log",
+        "bytes": 2045,
+        "sha256": "aeb59b9b5b6a0321c9a4cfe28ef85fdb07ba9bdab3778b715599d5480004f05d"
+      },
+      "exit_code": 0,
+      "inputs": 776,
+      "helper": {
+        "path": "work/application-errors-repair/runs/20260909T200801-final-application-and-reviewer-regression-fc7b9f/capture_run.py",
+        "bytes": 3005,
+        "sha256": "38d844007b9edbd761829de1f58363e226899afc043b47c8cae42a0b03a96acd"
+      },
+      "extra_inputs": [
+        {
+          "path": "work/application-errors-repair/reviewer-probe/probes/BoundaryIndependentTest.php",
+          "bytes": 9198,
+          "sha256": "c4dc6ac48a61e91db2eb3037efad97eea0bf621121d720af6dd19df43af377bc"
+        }
+      ]
+    },
+    {
+      "metadata": {
+        "path": "work/application-errors-repair/runs/20260909T200801-final-architecture-aaa78f/command.json",
+        "bytes": 154158,
+        "sha256": "d2816aeecd1f25d2c65531517e3992e48d5eb6c8b74f61962b37ef649b730090"
+      },
+      "raw_log": {
+        "path": "work/application-errors-repair/runs/20260909T200801-final-architecture-aaa78f/command.log",
+        "bytes": 172,
+        "sha256": "269c4b9b5ef7725093a285f73d7cf519bfcbec300264fbd2adc873acb4a725d0"
+      },
+      "exit_code": 0,
+      "inputs": 776,
+      "helper": {
+        "path": "work/application-errors-repair/runs/20260909T200801-final-architecture-aaa78f/capture_run.py",
+        "bytes": 3005,
+        "sha256": "38d844007b9edbd761829de1f58363e226899afc043b47c8cae42a0b03a96acd"
+      },
+      "extra_inputs": []
+    },
+    {
+      "metadata": {
+        "path": "work/application-errors-repair/runs/20260909T200801-final-standards-a1bb3d/command.json",
+        "bytes": 154165,
+        "sha256": "721709a2880c7aa8b179074b5b07131f947797f9d41030d36f5d13182bce9b60"
+      },
+      "raw_log": {
+        "path": "work/application-errors-repair/runs/20260909T200801-final-standards-a1bb3d/command.log",
+        "bytes": 611,
+        "sha256": "266712613f3623c1e407e659cab42604afc69dbb7e7f4cd40fa8270af6a337f8"
+      },
+      "exit_code": 0,
+      "inputs": 776,
+      "helper": {
+        "path": "work/application-errors-repair/runs/20260909T200801-final-standards-a1bb3d/capture_run.py",
+        "bytes": 3005,
+        "sha256": "38d844007b9edbd761829de1f58363e226899afc043b47c8cae42a0b03a96acd"
+      },
+      "extra_inputs": []
+    }
+  ],
+  "failed_static_commands_retained": 1,
+  "expected_missing_example_child_exit": 1,
+  "restored_example_child_exit": 0,
+  "live_before": [
+    {
+      "path": "delivery/engineering/E00/EXECUTION.md",
+      "bytes": 285388,
+      "sha256": "a45fc406c3aaf3c07cfa14e9098ef2ccc90fb5ed8f310ff1dde65428852cf3d6"
+    },
+    {
+      "path": "claude-codex-stage-kit-1.0.1/CONTINUITY-REGISTER.md",
+      "bytes": 313670,
+      "sha256": "9b2f12254734817be3cd6afe82695f7a74743ed5358635d34d6f36455b40115e"
+    },
+    {
+      "path": "claude-codex-stage-kit-1.0.1/engineering/E00/SESSION-HANDOFF.md",
+      "bytes": 290583,
+      "sha256": "068bb1c9d334b94e70f943fe6465ecdccb5dbf80911930effc587377a0388b07"
+    },
+    {
+      "path": "delivery/engineering/E00/E0.01/EXECUTION.md",
+      "bytes": 260033,
+      "sha256": "7049214e15d36d175a457422af4dc69845fc6cdb19badd0b2c85ad94ca797a49"
+    },
+    {
+      "path": "claude-codex-stage-kit-1.0.1/engineering/E00/E0.01/SESSION-HANDOFF.md",
+      "bytes": 271162,
+      "sha256": "7a34803eeca8a4ab0adbcb244df985afa1620d05256a186b8f9ec3b7e7e34c7d"
+    },
+    {
+      "path": "delivery/engineering/E00/E0.02/EXECUTION.md",
+      "bytes": 261175,
+      "sha256": "70a3e92d3f96760ebad42ea63fbb8c53e600675cb3e52e859327951365d163d4"
+    },
+    {
+      "path": "claude-codex-stage-kit-1.0.1/engineering/E00/E0.02/SESSION-HANDOFF.md",
+      "bytes": 261032,
+      "sha256": "304a4654995574c1bdd792e01b0087b904da1fa31121fa7b0fe4715740c0c6e7"
+    },
+    {
+      "path": "delivery/engineering/E00/E0.03/EXECUTION.md",
+      "bytes": 267649,
+      "sha256": "86fcaa38f4e25bd6f6e63d96c4eb177b4c412deedf5aa9f7769792b16c0670ca"
+    },
+    {
+      "path": "claude-codex-stage-kit-1.0.1/engineering/E00/E0.03/SESSION-HANDOFF.md",
+      "bytes": 263560,
+      "sha256": "537b12c72a3149b210665d3e64a84c58fa65031d5453508834953f53ff1dfe61"
+    },
+    {
+      "path": "delivery/engineering/E00/E0.04/EXECUTION.md",
+      "bytes": 261880,
+      "sha256": "43bdae41c05b13baaa6691b65b79dea1dd04552169fdacacb471b95b261be3eb"
+    },
+    {
+      "path": "claude-codex-stage-kit-1.0.1/engineering/E00/E0.04/SESSION-HANDOFF.md",
+      "bytes": 263078,
+      "sha256": "66eb756483799096a2daeac8c29d67fea5d5cec5bfef79335181ba67a97cd32e"
+    },
+    {
+      "path": "delivery/engineering/E00/E0.05/EXECUTION.md",
+      "bytes": 255247,
+      "sha256": "7e18509e26c84225fbf237533f8323f5878778c036f6592455799e3011c42a12"
+    },
+    {
+      "path": "claude-codex-stage-kit-1.0.1/engineering/E00/E0.05/SESSION-HANDOFF.md",
+      "bytes": 256431,
+      "sha256": "ff8a9aadc21058a625b02e50354a357145bdd2cb3f9feda06d50d56772565400"
+    },
+    {
+      "path": "delivery/engineering/E00/E0.06/EXECUTION.md",
+      "bytes": 262537,
+      "sha256": "bee57e5d86e06bd6ff6af592e4ea2d6cdd10b732a09296e6e1614aecabf5de8e"
+    },
+    {
+      "path": "claude-codex-stage-kit-1.0.1/engineering/E00/E0.06/SESSION-HANDOFF.md",
+      "bytes": 263633,
+      "sha256": "003a66248fcf9a8d3417c43ae6120a8d2118cf341da5d48300c997bbae6793f7"
+    }
+  ],
+  "findings": {
+    "APP045-F01": "OPEN_REPAIR_PROPOSED",
+    "APP045-F02": "OPEN_REPAIR_PROPOSED"
+  },
+  "limits": "No retrospective045 public-input capture, no whole dependency/cache capture, no original archive rebuild or runtime/DB/qualified authority"
+}

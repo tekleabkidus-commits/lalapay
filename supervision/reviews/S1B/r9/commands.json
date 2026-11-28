@@ -1,0 +1,120 @@
+[
+  {
+    "name": "autoload",
+    "argv": [
+      "C:\\Users\\Kidus\\AppData\\Local\\Microsoft\\WinGet\\Packages\\PHP.PHP.8.3_Microsoft.Winget.Source_8wekyb3d8bbwe\\php.exe",
+      "-d",
+      "sys_temp_dir=C:\\Users\\Kidus\\Documents\\ChatGPT\\Lapay\\supervision\\reviews\\S1B\\r9\\temp",
+      "C:\\Users\\Kidus\\AppData\\Local\\Microsoft\\WinGet\\Packages\\PHP.PHP.8.3_Microsoft.Winget.Source_8wekyb3d8bbwe\\composer",
+      "dump-autoload",
+      "--no-scripts",
+      "--no-plugins",
+      "--strict-psr",
+      "--optimize"
+    ],
+    "cwd": "C:\\Users\\Kidus\\Documents\\ChatGPT\\Lapay\\supervision\\reviews\\S1B\\r9\\application",
+    "start": "2026-09-09T02:11:33.465898+00:00",
+    "end": "2026-09-09T02:11:40.001192+00:00",
+    "exit_code": 0,
+    "stdout_sha256": "db572e801252c23f28dbe28d4305a33857c84c348054d8be5aa72e8464521dfb",
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "name": "final-full-suite",
+    "argv": [
+      "C:\\Users\\Kidus\\AppData\\Local\\Microsoft\\WinGet\\Packages\\PHP.PHP.8.3_Microsoft.Winget.Source_8wekyb3d8bbwe\\php.exe",
+      "-d",
+      "sys_temp_dir=C:\\Users\\Kidus\\Documents\\ChatGPT\\Lapay\\supervision\\reviews\\S1B\\r9\\temp",
+      "vendor/phpunit/phpunit/phpunit",
+      "--do-not-cache-result",
+      "--log-junit",
+      "C:\\Users\\Kidus\\Documents\\ChatGPT\\Lapay\\supervision\\reviews\\S1B\\r9\\phpunit.xml"
+    ],
+    "cwd": "C:\\Users\\Kidus\\Documents\\ChatGPT\\Lapay\\supervision\\reviews\\S1B\\r9\\application",
+    "start": "2026-09-09T02:11:40.015369+00:00",
+    "end": "2026-09-09T02:11:48.232405+00:00",
+    "exit_code": 0,
+    "stdout_sha256": "34354c6fa8076b7edafd5e8f1d1d9d4d9aac8a41e6eb2245fd163a438c7ddd4a",
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "name": "final-phpstan",
+    "argv": [
+      "C:\\Users\\Kidus\\AppData\\Local\\Microsoft\\WinGet\\Packages\\PHP.PHP.8.3_Microsoft.Winget.Source_8wekyb3d8bbwe\\php.exe",
+      "-d",
+      "sys_temp_dir=C:\\Users\\Kidus\\Documents\\ChatGPT\\Lapay\\supervision\\reviews\\S1B\\r9\\temp",
+      "vendor/phpstan/phpstan/phpstan",
+      "analyse",
+      "--memory-limit=1G",
+      "--no-progress"
+    ],
+    "cwd": "C:\\Users\\Kidus\\Documents\\ChatGPT\\Lapay\\supervision\\reviews\\S1B\\r9\\application",
+    "start": "2026-09-09T02:11:48.233085+00:00",
+    "end": "2026-09-09T02:11:54.187011+00:00",
+    "exit_code": 0,
+    "stdout_sha256": "f7d04655e8846e6cbd45de3941e1646d295cf2ccfe2a4f64b5eb4e536dfd6aa3",
+    "stderr_sha256": "11e427880c4a5971442c08872bbf0703d2c4c94f9a7313807e783f956423d140"
+  },
+  {
+    "name": "final-architecture",
+    "argv": [
+      "C:\\Users\\Kidus\\AppData\\Local\\Microsoft\\WinGet\\Packages\\PHP.PHP.8.3_Microsoft.Winget.Source_8wekyb3d8bbwe\\php.exe",
+      "-d",
+      "sys_temp_dir=C:\\Users\\Kidus\\Documents\\ChatGPT\\Lapay\\supervision\\reviews\\S1B\\r9\\temp",
+      "tools/architecture/check.php",
+      "."
+    ],
+    "cwd": "C:\\Users\\Kidus\\Documents\\ChatGPT\\Lapay\\supervision\\reviews\\S1B\\r9\\application",
+    "start": "2026-09-09T02:11:54.187603+00:00",
+    "end": "2026-09-09T02:11:54.580974+00:00",
+    "exit_code": 0,
+    "stdout_sha256": "1f9f9145d276dd9a9e5dac163af0ed0ddfa7c39daa1510a4bc9ddf5fcad9a3bc",
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "name": "final-standards",
+    "argv": [
+      "C:\\Users\\Kidus\\AppData\\Local\\Microsoft\\WinGet\\Packages\\PHP.PHP.8.3_Microsoft.Winget.Source_8wekyb3d8bbwe\\php.exe",
+      "-d",
+      "sys_temp_dir=C:\\Users\\Kidus\\Documents\\ChatGPT\\Lapay\\supervision\\reviews\\S1B\\r9\\temp",
+      "tools/standards/check.php",
+      "."
+    ],
+    "cwd": "C:\\Users\\Kidus\\Documents\\ChatGPT\\Lapay\\supervision\\reviews\\S1B\\r9\\application",
+    "start": "2026-09-09T02:11:54.581415+00:00",
+    "end": "2026-09-09T02:11:54.978541+00:00",
+    "exit_code": 0,
+    "stdout_sha256": "53b5390abd77528aa4d5d1db665f0eb3c4b79962ab9b785b0c79384499048664",
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "name": "secret-class-casing",
+    "argv": [
+      "C:\\Users\\Kidus\\AppData\\Local\\Microsoft\\WinGet\\Packages\\PHP.PHP.8.3_Microsoft.Winget.Source_8wekyb3d8bbwe\\php.exe",
+      "-d",
+      "sys_temp_dir=C:\\Users\\Kidus\\Documents\\ChatGPT\\Lapay\\supervision\\reviews\\S1B\\r9\\temp",
+      "C:\\Users\\Kidus\\Documents\\ChatGPT\\Lapay\\supervision\\reviews\\S1B\\r9\\probe_case.php"
+    ],
+    "cwd": "C:\\Users\\Kidus\\Documents\\ChatGPT\\Lapay\\supervision\\reviews\\S1B\\r9\\application",
+    "start": "2026-09-09T02:11:54.979097+00:00",
+    "end": "2026-09-09T02:11:55.132302+00:00",
+    "exit_code": 1,
+    "stdout_sha256": "36c4f2104278fd6959a2651f1e738dc93493a0cbe012e2de2e3e58481e2fab9c",
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "name": "encrypter-independent",
+    "argv": [
+      "C:\\Users\\Kidus\\AppData\\Local\\Microsoft\\WinGet\\Packages\\PHP.PHP.8.3_Microsoft.Winget.Source_8wekyb3d8bbwe\\php.exe",
+      "-d",
+      "sys_temp_dir=C:\\Users\\Kidus\\Documents\\ChatGPT\\Lapay\\supervision\\reviews\\S1B\\r9\\temp",
+      "C:\\Users\\Kidus\\Documents\\ChatGPT\\Lapay\\supervision\\reviews\\S1B\\r9\\probe_encrypter.php"
+    ],
+    "cwd": "C:\\Users\\Kidus\\Documents\\ChatGPT\\Lapay\\supervision\\reviews\\S1B\\r9\\application",
+    "start": "2026-09-09T02:11:55.133338+00:00",
+    "end": "2026-09-09T02:11:55.268005+00:00",
+    "exit_code": 0,
+    "stdout_sha256": "3a59ea887d0c6ed7d0a80a2bc0d37a4c3f37adec6cbf732592b3204c3f654427",
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  }
+]

@@ -1,0 +1,57 @@
+{
+  "contexts": [
+    {
+      "unitId": "SRC058-U0067",
+      "docId": "domains/20",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/domains/20-REPORTING.md",
+      "fileSha256": "33f1edf368e45d4eb8efe7458b2cd53f781674816026315f2cc7adedd9b25c2c",
+      "startLine": 122,
+      "endLine": 122,
+      "text": "Extend the existing SaaS dashboard (`frontend/04`) and health pages; tenant transaction reports remain scoped. All metrics return `metric_id`, labeled basis/window, `currency` where relevant, `value`, `availability: AVAILABLE | STALE | NOT_CONFIGURED | UNAVAILABLE`, `as_of`, source and safe reason. No cross-currency totals. NOT_CONFIGURED/UNAVAILABLE have `value:null`; a proven zero with complete source is AVAILABLE. STALE carries the last verified value and as-of instant. Cross-tenant paths require audited SaaSContext; operational reads require `saas.business_metrics.view` plus `cross_tenant.health`, commercial reads require `saas.commercial_metrics.view` plus `cross_tenant.business_metrics` (`api/03`, `security/13`). No tenant role inherits these capabilities.",
+      "textSha256": "27647008a2db820181d07392d78957b19933a39ac6d55b929f83fb2ebd2ac187"
+    },
+    {
+      "unitId": "SRC073-U0035",
+      "docId": "frontend/04",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/frontend/04-SAAS-ADMIN-UX.md",
+      "fileSha256": "08786501be97886a1cb641ecb7d3264a0176d25ba0cca329daae3e28ee6db411",
+      "startLine": 72,
+      "endLine": 72,
+      "text": "The envelope's `availability` governs display: NOT_CONFIGURED ⇒ “Not configured,” null value and dependency explanation; UNAVAILABLE ⇒ unavailable with diagnostic correlation; STALE ⇒ last known value visibly marked stale with its timestamp; AVAILABLE with a true zero ⇒ “0.” Do not fill empty commercial cards with synthetic estimates or infer fees from payment volume. Configuration is a link to the owning policy process, not a pricing editor on this dashboard.",
+      "textSha256": "da398f9d67b5e1c763a557e2ba73951ff573a3078c0b996825125201ad7908f5"
+    }
+  ],
+  "contract": {
+    "records": [
+      {
+        "unitId": "SRC058-U0067",
+        "docId": "domains/20",
+        "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/domains/20-REPORTING.md",
+        "fileSha256": "33f1edf368e45d4eb8efe7458b2cd53f781674816026315f2cc7adedd9b25c2c",
+        "startLine": 122,
+        "endLine": 122,
+        "text": "Extend the existing SaaS dashboard (`frontend/04`) and health pages; tenant transaction reports remain scoped. All metrics return `metric_id`, labeled basis/window, `currency` where relevant, `value`, `availability: AVAILABLE | STALE | NOT_CONFIGURED | UNAVAILABLE`, `as_of`, source and safe reason. No cross-currency totals. NOT_CONFIGURED/UNAVAILABLE have `value:null`; a proven zero with complete source is AVAILABLE. STALE carries the last verified value and as-of instant. Cross-tenant paths require audited SaaSContext; operational reads require `saas.business_metrics.view` plus `cross_tenant.health`, commercial reads require `saas.commercial_metrics.view` plus `cross_tenant.business_metrics` (`api/03`, `security/13`). No tenant role inherits these capabilities.",
+        "textSha256": "27647008a2db820181d07392d78957b19933a39ac6d55b929f83fb2ebd2ac187"
+      },
+      {
+        "unitId": "SRC073-U0035",
+        "docId": "frontend/04",
+        "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/frontend/04-SAAS-ADMIN-UX.md",
+        "fileSha256": "08786501be97886a1cb641ecb7d3264a0176d25ba0cca329daae3e28ee6db411",
+        "startLine": 72,
+        "endLine": 72,
+        "text": "The envelope's `availability` governs display: NOT_CONFIGURED ⇒ “Not configured,” null value and dependency explanation; UNAVAILABLE ⇒ unavailable with diagnostic correlation; STALE ⇒ last known value visibly marked stale with its timestamp; AVAILABLE with a true zero ⇒ “0.” Do not fill empty commercial cards with synthetic estimates or infer fees from payment volume. Configuration is a link to the owning policy process, not a pricing editor on this dashboard.",
+        "textSha256": "da398f9d67b5e1c763a557e2ba73951ff573a3078c0b996825125201ad7908f5"
+      }
+    ],
+    "interpretation": "STALE retained value requires nonblank caller-supplied observation context. Local presence/type check does not validate timestamp accuracy or freshness/source completeness. Null/missing value or missing context renders localized unavailable without stale badge. Amount syntax/currency formatter contract unchanged.",
+    "currentSoftwareBase": "036",
+    "source": "2.1.0",
+    "planning": "adopted1.0.1",
+    "wholeUnitsAccepted": 0,
+    "stageAcceptance": "NOT_GRANTED"
+  },
+  "meaning": "Presence-only guard; original nonblank context displayed verbatim. Caller authenticates timestamp, source completeness and authorized availability. Existing amount formatter syntax/currency behavior unchanged. Full SaaS DTO/count/timestamp/NO_ACTIVITY/authority not implemented.",
+  "newFacts": 0,
+  "stageAcceptance": "NOT_GRANTED"
+}

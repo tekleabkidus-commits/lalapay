@@ -1,0 +1,444 @@
+--- REQ012/frontend/apps/agent-portal/src/App.tsx
++++ REQ013/frontend/apps/agent-portal/src/App.tsx
+@@ -1,5 +1,6 @@
+-import {appCopy} from './app-copy';
+-import {interactionCopy} from './interaction-copy';
++import type {ProblemCopyPack,StateCopyPack} from '@lalapay/api-client';
++import {appCopy} from './app-copy';
++import {interactionCopy} from './interaction-copy';
+ import React, {useState} from 'react';
+ import {AppFrame,Button,ChoiceField,DangerousDialog,AmountField,Field,ErrorSummary,MaskedValue,Metric,Notice,ResponsiveTable,RevisionNotice,Skeleton,StatusBadge,Tabs,Timeline,UploadRow,Drawer} from '@lalapay/design-system';
+ import {createTranslator,formatMoney} from '@lalapay/shared-utils';
+@@ -9,14 +10,14 @@
+ import {CollectionExample} from './CollectionExample';
+ 
+ 
+-export function App({copyPack={},interactionCopyPack={}}:{copyPack?:Partial<Record<keyof typeof appCopy,string>>;interactionCopyPack?:Partial<Record<keyof typeof interactionCopy,string>>}){const t=createTranslator(appCopy,copyPack);
+- const [dialog,setDialog]=useState(false),[drawer,setDrawer]=useState(false),[notice,setNotice]=useState<'updated'|'confirmationInteractionReviewedNoPaymentWasSubmitted'|null>(null),[state,setState]=useState('ready'),[amount,setAmount]=useState('1000.00'),[error,setError]=useState(false),[revision,setRevision]=useState('1');
+- const stateLabels={ready:t('stateReady'),loading:t('stateLoading'),empty:t('stateEmpty'),stale:t('stateStale'),notfound:t('stateNotfound'),denied:t('stateDenied')};
++export function App({copyPack={},interactionCopyPack={},problemCopy={},stateCopy={}}:{copyPack?:Partial<Record<keyof typeof appCopy,string>>;interactionCopyPack?:Partial<Record<keyof typeof interactionCopy,string>>;problemCopy?:ProblemCopyPack;stateCopy?:StateCopyPack}){const t=createTranslator(appCopy,copyPack);
++ const [dialog,setDialog]=useState(false),[drawer,setDrawer]=useState(false),[notice,setNotice]=useState<'updated'|'confirmationInteractionReviewedNoPaymentWasSubmitted'|null>(null),[state,setState]=useState('ready'),[amount,setAmount]=useState('1000.00'),[error,setError]=useState(false),[revision,setRevision]=useState('1');
++ const stateLabels={ready:t('stateReady'),loading:t('stateLoading'),empty:t('stateEmpty'),stale:t('stateStale'),notfound:t('stateNotfound'),denied:t('stateDenied')};
+  const recordRows=[{key:'fixture-1',cells:[<strong>DP-FIXTURE-01</strong>,formatMoney('1000.00','ETB'),<StatusBadge label={t('paymentSubmitted')} tone="warning"/>,<Button onClick={()=>setDialog(true)}>{t('reviewExactAmount')}</Button>]}];
+  return <AppFrame appName={t('app')} environmentLabel={t('environment')} nav={<><a href="#components" aria-current="page">{t('components')}</a><a href="#financial-dialogs">{t('dialogs')}</a><a href="#data-states">{t('states')}</a></>}>
+-  <div className="page-heading"><div><p className="eyebrow">{t('eyebrow')}</p><h1>{t('title')}</h1><p className="lead">{t('lead')}</p></div><Button onClick={()=>setNotice('updated')}>{t('refresh')}</Button></div>
++  <div className="page-heading"><div><p className="eyebrow">{t('eyebrow')}</p><h1>{t('title')}</h1><p className="lead">{t('lead')}</p></div><Button onClick={()=>setNotice('updated')}>{t('refresh')}</Button></div>
+   <Notice title={t('localComponentReview')}><p>{t('allRecordsAreContractOnlyFixturesNo')}</p></Notice>
+-  <p className="hint" role="status">{notice?t(notice):''}</p>
++  <p className="hint" role="status">{notice?t(notice):''}</p>
+   <div className="grid grid--three"><Metric label={t('availableFloat')} amount={null} currency="ETB" state="UNAVAILABLE" basis={t('awaitingAnAuthoritativeAccountProjection')}/><Metric label={t('trueZeroDisplayFixture')} amount="0.00" currency="ETB" state="AVAILABLE" basis={t('aSuppliedZeroRemainsAZero')}/><Metric label={t('statementRevision')} amount={null} currency="ETB" state="UNAVAILABLE" basis={t('viewingSavedRevision',{revision})}/></div>
+   <section id="components"><div className="section-heading"><h2>{t('sharedComponents')}</h2><span className="micro">{t('visibleLabelsExactDecimalDisplay')}</span></div>
+   <Tabs label={t('componentExamples')} items={[{id:'forms',label:t('formsValidation'),content:<div className="grid"><div className="panel"><h3>{t('paymentInformation')}</h3>{error&&<ErrorSummary title={t('reviewTheAmount')} errors={[{id:'amount',text:t('useADecimalAmountForExample1000')}]}/>}<AmountField id="amount" label={t('amountEtb')} hint={t('exactDecimalTextNoFinancialCalculationIs')} value={amount} onChange={e=>{setAmount(e.target.value);setError(false);}} error={error?t('enterADecimalAmount'):undefined}/><ChoiceField label={t('paymentMethod')} value="fixture-bank" options={[{value:'fixture-bank',label:t('bankTransferFixture')}]} onChange={()=>{}}/><Button onClick={()=>setError(!/^\d+(\.\d+)?$/.test(amount))}>{t('checkInputFormat')}</Button></div><div className="panel"><h3>{t('proofAndProtectedData')}</h3><p className="hint">{t('attachedProofMustFinishUploadingBeforeFunding')}</p><UploadRow filename={t('fundingProofFixture')} state="SCAN_PENDING"/><MaskedValue masked="•••• 1234" label={t('revealAccount')}/><p className="hint">{t('revealNeedsTheAuthorizedServerProjectionAnd')}</p><Button onClick={()=>setDrawer(true)}>{t('openNotificationDrawer')}</Button></div></div>},{id:'status',label:t('statusHistory'),content:<div className="grid"><div className="panel"><h3>{t('statementPublication')}</h3><div className="inline"><StatusBadge label={t('open')}/><StatusBadge label={t('closing')} tone="warning"/><StatusBadge label={t('final')} tone="positive"/></div><p className="hint">{t('theDayHasEndedWeAreChecking')}</p><RevisionNotice current="1" newer="2" onViewCurrent={()=>setRevision('1')} onViewNewer={()=>setRevision('2')}/></div><div className="panel"><h3>{t('fundingRequestTimeline')}</h3><Timeline label={t('fundingRequestFixture')} entries={[{label:t('submitted'),detail:t('theRequestHasBeenRecorded')},{label:t('underReview'),detail:t('financeReviewIsPendingFloatHasNot')}]}/><div className="inline"><StatusBadge label={t('writtenOff')}/><StatusBadge label={t('recovered')} tone="positive"/></div></div></div>}]} />
+@@ -25,7 +26,7 @@
+   <section id="data-states"><div className="section-heading"><h2>{t('dataAndRecoveryStates')}</h2></div><div className="panel"><ChoiceField label={t('reviewDataState')} value={state} options={['ready','loading','empty','stale','notfound','denied'].map(value=>({value,label:stateLabels[value as keyof typeof stateLabels]}))} onChange={setState}/>
+     {state==='loading'?<Skeleton label={t('loadingAuthorizedInformation')}/>:state==='empty'?<Notice title={t('empty')}>{t('emptyBody')}</Notice>:state==='stale'?<Notice title={t('stale')} tone="warning">{t('staleBody')}</Notice>:state==='notfound'?<Notice title={t('notfound')}>{t('notfoundBody')}</Notice>:state==='denied'?<Notice title={t('denied')}>{t('deniedBody')}</Notice>:<Notice title={t('readyForReview')}>{t('thisFixtureContainsNoAuthenticatedFinancialData')}</Notice>}
+     <Button disabled>{t('financialActionUnavailable')}</Button></div></section>
+-  <DangerousDialog reviewedContextId={JSON.stringify(['fixture-deposit-01-preview-1',t('confirmOnlyAfterVerifyingThatThisExact'),t('playerMethod',{player:'•••• 4321',method:t('bankTransfer')}),t('iVerifiedThisExactAmountArrivedIn')])} open={dialog} title={t('confirmTheExactAmount')} consequence={t('confirmOnlyAfterVerifyingThatThisExact')} context={<><p><strong>{formatMoney('1000.00','ETB')}</strong></p><p>{t('playerMethod',{player:'•••• 4321',method:t('bankTransfer')})}</p></>} affirmation={t('iVerifiedThisExactAmountArrivedIn')} auditNotice={t('aLiveConfirmationMustBeAuthorizedAnd')} cancelLabel={t('cancel')} confirmLabel={t('reviewConfirmation')} onClose={()=>setDialog(false)} onConfirm={()=>{setDialog(false);setNotice('confirmationInteractionReviewedNoPaymentWasSubmitted');}}/>
++  <DangerousDialog reviewedContextId={JSON.stringify(['fixture-deposit-01-preview-1',t('confirmOnlyAfterVerifyingThatThisExact'),t('playerMethod',{player:'•••• 4321',method:t('bankTransfer')}),t('iVerifiedThisExactAmountArrivedIn')])} open={dialog} title={t('confirmTheExactAmount')} consequence={t('confirmOnlyAfterVerifyingThatThisExact')} context={<><p><strong>{formatMoney('1000.00','ETB')}</strong></p><p>{t('playerMethod',{player:'•••• 4321',method:t('bankTransfer')})}</p></>} affirmation={t('iVerifiedThisExactAmountArrivedIn')} auditNotice={t('aLiveConfirmationMustBeAuthorizedAnd')} cancelLabel={t('cancel')} confirmLabel={t('reviewConfirmation')} onClose={()=>setDialog(false)} onConfirm={()=>{setDialog(false);setNotice('confirmationInteractionReviewedNoPaymentWasSubmitted');}}/>
+   <Drawer open={drawer} title={t('notifications')} description={t('contractOnlyNotificationCenterNoRealtimeConnection')} onClose={()=>setDrawer(false)}><Notice title={t('noNewNotifications')}>{t('newAssignmentsAndUpdatesAppearHere')}</Notice></Drawer>
+- <InteractionGallery copyPack={interactionCopyPack}/><FoundationInputs/><CollectionExample/></AppFrame>;
++ <InteractionGallery copyPack={interactionCopyPack} problemCopy={problemCopy} stateCopy={stateCopy}/><FoundationInputs/><CollectionExample/></AppFrame>;
+ }
+
+--- REQ012/frontend/apps/agent-portal/src/InteractionGallery.tsx
++++ REQ013/frontend/apps/agent-portal/src/InteractionGallery.tsx
+@@ -1,23 +1,23 @@
+-import {createTranslator} from '@lalapay/shared-utils';
+-import {interactionCopy} from './interaction-copy';
+-import {useState} from 'react';
+-import {AuthorityStore,IntentController,ERROR_CATALOG,mapProblem,STATE_FIXTURES,type Submission} from '@lalapay/api-client';
+-import {Button,ChoiceField,Notice,StatusBadge} from '@lalapay/design-system';
+-function createFixture(){const store=new AuthorityStore('agent-portal');const intent=new IntentController(store);return {store,intent,submission:undefined as Submission|undefined};}
+-export function InteractionGallery({copyPack={}}:{copyPack?:Partial<Record<keyof typeof interactionCopy,string>>}){const t=createTranslator(interactionCopy,copyPack);const phaseLabels={'idle':t('phaseIdle'),'confirming':t('phaseConfirming'),'in-flight':t('phaseInFlight'),'checking-result':t('phaseCheckingResult'),'mfa-required':t('phaseMfaRequired'),'conflict':t('phaseConflict'),'terminal':t('phaseTerminal')};
+- const [fixture]=useState(createFixture),[view,setView]=useState(fixture.intent.snapshot()),[problem,setProblem]=useState('STALE_RESOURCE_VERSION'),[dataState,setDataState]=useState<string>(STATE_FIXTURES[0].id);
+- const refresh=()=>{fixture.store.acceptResource(fixture.store.beginRead(),'fixture-record',{data:{amount:'1000.00',currency:'ETB'},versions:{resource_version:2},fetchedAt:'2026-09-08T21:00:00Z'});};
+- const apply=(operation:()=>void)=>{operation();setView(fixture.intent.snapshot());};
+- const stateFixture=STATE_FIXTURES.find(f=>f.id===dataState)!;const safe=mapProblem({code:problem,correlation_id:'fixture-support-reference'});
+- return <section id="interaction-standard"><div className="section-heading"><h2>{t('intentAndErrorInteractionStandard')}</h2><span className="micro">{t('u004SyntheticTransitions')}</span></div><Notice title={t('contractOnlyStateMachine')}>{t('controlsBelowDriveInMemoryTestFixtures')}</Notice><div className="grid"><div className="panel"><h3>{t('oneUnchangedIntent')}</h3><p role="status" aria-label={t('fixtureIntentPhase')}><StatusBadge label={phaseLabels[view.phase]}/></p><div className="inline">
+- <Button onClick={()=>apply(()=>{fixture.store.switchAuthority({tenant:'fixture-tenant',subject:'fixture-agent',sessionInstance:'fixture-session'});refresh();fixture.intent.begin({amount:'1000.00',currency:'ETB'});})}>{t('startFixtureIntent')}</Button>
+- <Button disabled={view.phase!=='confirming'} onClick={()=>apply(()=>{fixture.submission=fixture.intent.submit('fixture-record');})}>{t('submitFixture')}</Button>
+- <Button disabled={view.phase!=='in-flight'} onClick={()=>apply(()=>{fixture.intent.uncertain(fixture.submission!);})}>{t('simulateResponseLoss')}</Button>
+- <Button disabled={view.phase!=='checking-result'} onClick={()=>apply(()=>{fixture.submission=fixture.intent.retryUnchanged();})}>{t('retryUnchangedFixture')}</Button>
+- <Button disabled={view.phase!=='in-flight'} onClick={()=>apply(()=>{fixture.intent.requireMfa(fixture.submission!);})}>{t('simulateMfaRequirement')}</Button>
+- <Button disabled={view.phase!=='mfa-required'} onClick={()=>apply(()=>{fixture.submission=fixture.intent.continueMfa();})}>{t('simulateMfaContinuation')}</Button>
+- <Button disabled={view.phase!=='in-flight'} onClick={()=>apply(()=>{fixture.intent.conflict(fixture.submission!);refresh();})}>{t('simulateVersionConflict')}</Button>
+- <Button disabled={view.phase!=='conflict'} onClick={()=>apply(()=>{fixture.intent.confirmRefreshed({amount:'1000.00',currency:'ETB'});})}>{t('reconfirmRefreshedFixture')}</Button>
+- <Button onClick={()=>apply(()=>{fixture.store.clearAuthority();})}>{t('purgeFixtureSession')}</Button></div><p className="hint">{t('requestKeysAndVersionsRemainPrivateA')}</p></div>
+- <div className="panel"><h3>{t('catalogErrorBehavior')}</h3><ChoiceField label={t('errorCatalogCode')} value={problem} onChange={setProblem} options={Object.keys(ERROR_CATALOG).map(code=>({value:code,label:code}))}/><Notice title={safe.title}>{safe.guidance}</Notice><details><summary>{t('supportDetails')}</summary><p>{safe.supportCorrelationId}</p></details><ChoiceField label={t('fixtureDataState')} value={dataState} onChange={setDataState} options={STATE_FIXTURES.map(f=>({value:f.id,label:f.title}))}/><Notice title={stateFixture.title}>{stateFixture.detail}</Notice></div></div></section>;
+-}
++import {createTranslator} from '@lalapay/shared-utils';
++import {interactionCopy} from './interaction-copy';
++import {useState} from 'react';
++import {AuthorityStore,IntentController,ERROR_CATALOG,mapProblem,STATE_FIXTURES,stateFixtures,type ProblemCopyPack,type StateCopyPack,type Submission} from '@lalapay/api-client';
++import {Button,ChoiceField,Notice,StatusBadge} from '@lalapay/design-system';
++function createFixture(){const store=new AuthorityStore('agent-portal');const intent=new IntentController(store);return {store,intent,submission:undefined as Submission|undefined};}
++export function InteractionGallery({copyPack={},problemCopy={},stateCopy={}}:{copyPack?:Partial<Record<keyof typeof interactionCopy,string>>;problemCopy?:ProblemCopyPack;stateCopy?:StateCopyPack}){const t=createTranslator(interactionCopy,copyPack);const phaseLabels={'idle':t('phaseIdle'),'confirming':t('phaseConfirming'),'in-flight':t('phaseInFlight'),'checking-result':t('phaseCheckingResult'),'mfa-required':t('phaseMfaRequired'),'conflict':t('phaseConflict'),'terminal':t('phaseTerminal')};
++ const [fixture]=useState(createFixture),[view,setView]=useState(fixture.intent.snapshot()),[problem,setProblem]=useState('STALE_RESOURCE_VERSION'),[dataState,setDataState]=useState<string>(STATE_FIXTURES[0].id);
++ const refresh=()=>{fixture.store.acceptResource(fixture.store.beginRead(),'fixture-record',{data:{amount:'1000.00',currency:'ETB'},versions:{resource_version:2},fetchedAt:'2026-09-08T21:00:00Z'});};
++ const apply=(operation:()=>void)=>{operation();setView(fixture.intent.snapshot());};
++ const displayStates=stateFixtures(stateCopy);const stateFixture=displayStates.find(f=>f.id===dataState)!;const safe=mapProblem({code:problem,correlation_id:'fixture-support-reference'},[],problemCopy);
++ return <section id="interaction-standard"><div className="section-heading"><h2>{t('intentAndErrorInteractionStandard')}</h2><span className="micro">{t('u004SyntheticTransitions')}</span></div><Notice title={t('contractOnlyStateMachine')}>{t('controlsBelowDriveInMemoryTestFixtures')}</Notice><div className="grid"><div className="panel"><h3>{t('oneUnchangedIntent')}</h3><p role="status" aria-label={t('fixtureIntentPhase')}><StatusBadge label={phaseLabels[view.phase]}/></p><div className="inline">
++ <Button onClick={()=>apply(()=>{fixture.store.switchAuthority({tenant:'fixture-tenant',subject:'fixture-agent',sessionInstance:'fixture-session'});refresh();fixture.intent.begin({amount:'1000.00',currency:'ETB'});})}>{t('startFixtureIntent')}</Button>
++ <Button disabled={view.phase!=='confirming'} onClick={()=>apply(()=>{fixture.submission=fixture.intent.submit('fixture-record');})}>{t('submitFixture')}</Button>
++ <Button disabled={view.phase!=='in-flight'} onClick={()=>apply(()=>{fixture.intent.uncertain(fixture.submission!);})}>{t('simulateResponseLoss')}</Button>
++ <Button disabled={view.phase!=='checking-result'} onClick={()=>apply(()=>{fixture.submission=fixture.intent.retryUnchanged();})}>{t('retryUnchangedFixture')}</Button>
++ <Button disabled={view.phase!=='in-flight'} onClick={()=>apply(()=>{fixture.intent.requireMfa(fixture.submission!);})}>{t('simulateMfaRequirement')}</Button>
++ <Button disabled={view.phase!=='mfa-required'} onClick={()=>apply(()=>{fixture.submission=fixture.intent.continueMfa();})}>{t('simulateMfaContinuation')}</Button>
++ <Button disabled={view.phase!=='in-flight'} onClick={()=>apply(()=>{fixture.intent.conflict(fixture.submission!);refresh();})}>{t('simulateVersionConflict')}</Button>
++ <Button disabled={view.phase!=='conflict'} onClick={()=>apply(()=>{fixture.intent.confirmRefreshed({amount:'1000.00',currency:'ETB'});})}>{t('reconfirmRefreshedFixture')}</Button>
++ <Button onClick={()=>apply(()=>{fixture.store.clearAuthority();})}>{t('purgeFixtureSession')}</Button></div><p className="hint">{t('requestKeysAndVersionsRemainPrivateA')}</p></div>
++ <div className="panel"><h3>{t('catalogErrorBehavior')}</h3><ChoiceField label={t('errorCatalogCode')} value={problem} onChange={setProblem} options={Object.keys(ERROR_CATALOG).map(code=>({value:code,label:code}))}/><Notice title={safe.title}>{safe.guidance}</Notice><details><summary>{t('supportDetails')}</summary><p>{safe.supportCorrelationId}</p></details><ChoiceField label={t('fixtureDataState')} value={dataState} onChange={setDataState} options={displayStates.map(f=>({value:f.id,label:f.title}))}/><Notice title={stateFixture.title}>{stateFixture.detail}</Notice></div></div></section>;
++}
+
+--- REQ012/frontend/packages/api-client/src/errors.ts
++++ REQ013/frontend/packages/api-client/src/errors.ts
+@@ -1,83 +1,93 @@
+-/** Complete named api/09 v1.4.0 catalog, including entries explicitly NOT HTTP errors. */
+-type Recovery = 'refetch-and-confirm' | 'correct-input' | 'same-intent-after-delay' | 'wait-for-change' | 'approval' | 'sign-in' | 'step-up-same-intent' | 'restart' | 'none';
+-type CacheEffect = 'invalidate-resource' | 'remove-resource' | 'purge-authority' | 'invalidate-features' | 'none';
+-type HttpRule = Readonly<{ channel: 'http'; http: number; recovery: Recovery; cacheEffect: CacheEffect; title: string; guidance: string }>;
+-type NonHttpRule = Readonly<{ channel: 'state' | 'internal' | 'informational' | 'alert' }>;
+-const http = (status: number, recovery: Recovery, cacheEffect: CacheEffect, title: string, guidance: string): HttpRule =>
+-  Object.freeze({ channel: 'http', http: status, recovery, cacheEffect, title, guidance });
+-export const ERROR_CATALOG = Object.freeze({
+-  INVALID_STATE_TRANSITION: http(409, 'refetch-and-confirm', 'invalidate-resource', 'This action is no longer available', 'Refresh the record and review its current state.'),
+-  STALE_ASSIGNMENT_VERSION: http(409, 'refetch-and-confirm', 'invalidate-resource', 'The assignment changed', 'Refresh to see the current assignment before confirming again.'),
+-  REASON_CONFIGURATION_CHANGED: http(409, 'refetch-and-confirm', 'invalidate-resource', 'The available reasons changed', 'Refresh the reasons and confirm the action again.'),
+-  STALE_RESOURCE_VERSION: http(409, 'refetch-and-confirm', 'invalidate-resource', 'The record changed', 'Refresh and review the latest information before confirming again.'),
+-  UNPAID_CONFIRMATION_REQUIRED: http(422, 'correct-input', 'none', 'Confirmation is required', 'Review the payment context and explicitly confirm the required statement.'),
+-  PROCESSING_IN_PROGRESS: http(409, 'same-intent-after-delay', 'none', 'The request is still processing', 'Wait for the retry interval, then check or retry the unchanged intent.'),
+-  INSUFFICIENT_AVAILABLE_FLOAT: http(422, 'wait-for-change', 'invalidate-resource', 'Available float is insufficient', 'Refresh the current available float before considering a new confirmation.'),
+-  EXTERNAL_REFERENCE_ALREADY_USED: http(409, 'correct-input', 'invalidate-resource', 'The reference cannot be used', 'Check the reference or contact support.'),
+-  IDEMPOTENCY_PAYLOAD_MISMATCH: http(422, 'none', 'none', 'The request could not be safely matched', 'Stop this attempt and contact support. Do not retry it automatically.'),
+-  LIMIT_EXCEEDED: http(422, 'none', 'invalidate-resource', 'A limit was reached', 'Review the current limits and their server-provided reset window.'),
+-  CAP_EXCEEDED: http(422, 'none', 'invalidate-resource', 'A cap was reached', 'Review the current caps and their server-provided reset window.'),
+-  RELATED_DEPOSIT_INELIGIBLE: http(422, 'correct-input', 'none', 'The related deposit cannot be used', 'Review the selected deposit and the available options.'),
+-  DUAL_APPROVAL_REQUIRED: http(403, 'approval', 'invalidate-resource', 'Another approval is required', 'Review the approval status before continuing.'),
+-  DUAL_APPROVAL_INVALID: http(409, 'none', 'invalidate-resource', 'The approval is no longer valid', 'Refresh the approval details. This attempt cannot continue.'),
+-  UNAUTHENTICATED: http(401, 'sign-in', 'purge-authority', 'Sign in to continue', 'Your session has ended. Sign in again.'),
+-  FORBIDDEN: http(403, 'none', 'remove-resource', 'This action is unavailable', 'You do not have access to perform this action.'),
+-  MFA_REAUTH_REQUIRED: http(403, 'step-up-same-intent', 'none', 'Verify your identity', 'Complete verification to continue the unchanged intent.'),
+-  SESSION_INVALID: http(401, 'restart', 'purge-authority', 'The session has ended', 'Restart the flow to continue.'),
+-  TENANT_MISMATCH: http(403, 'restart', 'purge-authority', 'The request is unavailable', 'Restart the flow to continue.'),
+-  SOD_CONFLICT: Object.freeze({ channel: 'informational' } as const),
+-  RESOURCE_NOT_FOUND: http(404, 'none', 'remove-resource', 'The record is unavailable', 'The requested record cannot be displayed.'),
+-  TENANT_NOT_FOUND: http(404, 'none', 'remove-resource', 'The record is unavailable', 'The requested record cannot be displayed.'),
+-  VALIDATION_FAILED: http(422, 'correct-input', 'none', 'Check the highlighted fields', 'Review the input and try again after correcting it.'),
+-  FEATURE_DISABLED: http(403, 'none', 'invalidate-features', 'This feature is unavailable', 'Refresh to see the currently available features.'),
+-  PLAYER_NOT_FOUND: http(422, 'correct-input', 'none', 'Check the Player ID', 'The player lookup could not be completed. Check the entered ID.'),
+-  NO_AGENT_AVAILABLE: Object.freeze({ channel: 'state' } as const),
+-  ROUTING_EXHAUSTED: Object.freeze({ channel: 'internal' } as const),
+-  PROVIDER_UNAVAILABLE: http(503, 'wait-for-change', 'none', 'The service is temporarily unavailable', 'Try again later. Any existing request must be checked before starting another.'),
+-  PROVIDER_AMBIGUOUS: Object.freeze({ channel: 'internal' } as const),
+-  RATE_LIMITED: http(429, 'same-intent-after-delay', 'none', 'Please wait before trying again', 'Wait for the retry interval and preserve any pending intent.'),
+-  SERVICE_UNAVAILABLE: http(503, 'wait-for-change', 'none', 'The service is temporarily unavailable', 'Try again later. Keep any pending request unchanged.'),
+-  MISSING_TENANT_CONTEXT: http(500, 'none', 'none', 'The request could not be completed', 'Use the support reference if the problem continues.'),
+-  INTERNAL_ERROR: http(500, 'none', 'none', 'The request could not be completed', 'Use the support reference if the problem continues.'),
+-  OUTBOX_DEAD: Object.freeze({ channel: 'alert' } as const),
+-} satisfies Record<string, HttpRule | NonHttpRule>);
+-
+-export type CatalogCode = keyof typeof ERROR_CATALOG;
+-export type HttpErrorCode = { [K in CatalogCode]: typeof ERROR_CATALOG[K] extends HttpRule ? K : never }[CatalogCode];
+-export type SafeProblem = Readonly<{
+-  code: HttpErrorCode | 'UNKNOWN'; title: string; guidance: string;
+-  recovery: Recovery; cacheEffect: CacheEffect;
+-  supportCorrelationId?: string;
+-  /** Only predeclared fields are exposed; backend text and arbitrary field names are discarded. */
+-  fieldErrors: Readonly<Record<string, string>>;
+-}>;
+-
+-function record(value: unknown): Record<string, unknown> | undefined {
+-  return value !== null && typeof value === 'object' && !Array.isArray(value) ? value as Record<string, unknown> : undefined;
+-}
+-
+-/** Select only by the catalog code. HTTP status/message/detail/retryable never choose UI behavior. */
+-export function mapProblem(problem: unknown, allowedFields: readonly string[] = []): SafeProblem {
+-  const input = record(problem);
+-  const rawCode = input?.code;
+-  const rule = typeof rawCode === 'string' && Object.hasOwn(ERROR_CATALOG, rawCode) ? ERROR_CATALOG[rawCode as CatalogCode] : undefined;
+-  const safeRule = rule?.channel === 'http' ? rule : undefined;
+-  const correlation = input?.correlation_id;
+-  const supportCorrelationId = typeof correlation === 'string' && /^[A-Za-z0-9_-]{1,128}$/.test(correlation) ? correlation : undefined;
+-  const fieldErrors: Record<string, string> = {};
+-  if (rawCode === 'VALIDATION_FAILED') {
+-    const fields = record(input?.fields);
+-    for (const field of allowedFields) {
+-      if (/^[A-Za-z][A-Za-z0-9_.-]{0,63}$/.test(field) && fields && Object.hasOwn(fields, field)) fieldErrors[field] = 'Check this field.';
+-    }
+-  }
+-  return Object.freeze({
+-    code: safeRule ? rawCode as HttpErrorCode : 'UNKNOWN',
+-    title: safeRule?.title ?? 'The request could not be completed',
+-    guidance: safeRule?.guidance ?? 'Check the current request state before trying again. Use the support reference if needed.',
+-    recovery: safeRule?.recovery ?? 'none',
+-    cacheEffect: safeRule?.cacheEffect ?? 'none',
+-    ...(supportCorrelationId ? { supportCorrelationId } : {}),
+-    fieldErrors: Object.freeze(fieldErrors),
+-  });
+-}
++/** Complete named api/09 v1.4.0 catalog, including entries explicitly NOT HTTP errors. */
++type Recovery = 'refetch-and-confirm' | 'correct-input' | 'same-intent-after-delay' | 'wait-for-change' | 'approval' | 'sign-in' | 'step-up-same-intent' | 'restart' | 'none';
++type CacheEffect = 'invalidate-resource' | 'remove-resource' | 'purge-authority' | 'invalidate-features' | 'none';
++type HttpRule = Readonly<{ channel: 'http'; http: number; recovery: Recovery; cacheEffect: CacheEffect; title: string; guidance: string }>;
++type NonHttpRule = Readonly<{ channel: 'state' | 'internal' | 'informational' | 'alert' }>;
++const http = (status: number, recovery: Recovery, cacheEffect: CacheEffect, title: string, guidance: string): HttpRule =>
++  Object.freeze({ channel: 'http', http: status, recovery, cacheEffect, title, guidance });
++export const ERROR_CATALOG = Object.freeze({
++  INVALID_STATE_TRANSITION: http(409, 'refetch-and-confirm', 'invalidate-resource', 'This action is no longer available', 'Refresh the record and review its current state.'),
++  STALE_ASSIGNMENT_VERSION: http(409, 'refetch-and-confirm', 'invalidate-resource', 'The assignment changed', 'Refresh to see the current assignment before confirming again.'),
++  REASON_CONFIGURATION_CHANGED: http(409, 'refetch-and-confirm', 'invalidate-resource', 'The available reasons changed', 'Refresh the reasons and confirm the action again.'),
++  STALE_RESOURCE_VERSION: http(409, 'refetch-and-confirm', 'invalidate-resource', 'The record changed', 'Refresh and review the latest information before confirming again.'),
++  UNPAID_CONFIRMATION_REQUIRED: http(422, 'correct-input', 'none', 'Confirmation is required', 'Review the payment context and explicitly confirm the required statement.'),
++  PROCESSING_IN_PROGRESS: http(409, 'same-intent-after-delay', 'none', 'The request is still processing', 'Wait for the retry interval, then check or retry the unchanged intent.'),
++  INSUFFICIENT_AVAILABLE_FLOAT: http(422, 'wait-for-change', 'invalidate-resource', 'Available float is insufficient', 'Refresh the current available float before considering a new confirmation.'),
++  EXTERNAL_REFERENCE_ALREADY_USED: http(409, 'correct-input', 'invalidate-resource', 'The reference cannot be used', 'Check the reference or contact support.'),
++  IDEMPOTENCY_PAYLOAD_MISMATCH: http(422, 'none', 'none', 'The request could not be safely matched', 'Stop this attempt and contact support. Do not retry it automatically.'),
++  LIMIT_EXCEEDED: http(422, 'none', 'invalidate-resource', 'A limit was reached', 'Review the current limits and their server-provided reset window.'),
++  CAP_EXCEEDED: http(422, 'none', 'invalidate-resource', 'A cap was reached', 'Review the current caps and their server-provided reset window.'),
++  RELATED_DEPOSIT_INELIGIBLE: http(422, 'correct-input', 'none', 'The related deposit cannot be used', 'Review the selected deposit and the available options.'),
++  DUAL_APPROVAL_REQUIRED: http(403, 'approval', 'invalidate-resource', 'Another approval is required', 'Review the approval status before continuing.'),
++  DUAL_APPROVAL_INVALID: http(409, 'none', 'invalidate-resource', 'The approval is no longer valid', 'Refresh the approval details. This attempt cannot continue.'),
++  UNAUTHENTICATED: http(401, 'sign-in', 'purge-authority', 'Sign in to continue', 'Your session has ended. Sign in again.'),
++  FORBIDDEN: http(403, 'none', 'remove-resource', 'This action is unavailable', 'You do not have access to perform this action.'),
++  MFA_REAUTH_REQUIRED: http(403, 'step-up-same-intent', 'none', 'Verify your identity', 'Complete verification to continue the unchanged intent.'),
++  SESSION_INVALID: http(401, 'restart', 'purge-authority', 'The session has ended', 'Restart the flow to continue.'),
++  TENANT_MISMATCH: http(403, 'restart', 'purge-authority', 'The request is unavailable', 'Restart the flow to continue.'),
++  SOD_CONFLICT: Object.freeze({ channel: 'informational' } as const),
++  RESOURCE_NOT_FOUND: http(404, 'none', 'remove-resource', 'The record is unavailable', 'The requested record cannot be displayed.'),
++  TENANT_NOT_FOUND: http(404, 'none', 'remove-resource', 'The record is unavailable', 'The requested record cannot be displayed.'),
++  VALIDATION_FAILED: http(422, 'correct-input', 'none', 'Check the highlighted fields', 'Review the input and try again after correcting it.'),
++  FEATURE_DISABLED: http(403, 'none', 'invalidate-features', 'This feature is unavailable', 'Refresh to see the currently available features.'),
++  PLAYER_NOT_FOUND: http(422, 'correct-input', 'none', 'Check the Player ID', 'The player lookup could not be completed. Check the entered ID.'),
++  NO_AGENT_AVAILABLE: Object.freeze({ channel: 'state' } as const),
++  ROUTING_EXHAUSTED: Object.freeze({ channel: 'internal' } as const),
++  PROVIDER_UNAVAILABLE: http(503, 'wait-for-change', 'none', 'The service is temporarily unavailable', 'Try again later. Any existing request must be checked before starting another.'),
++  PROVIDER_AMBIGUOUS: Object.freeze({ channel: 'internal' } as const),
++  RATE_LIMITED: http(429, 'same-intent-after-delay', 'none', 'Please wait before trying again', 'Wait for the retry interval and preserve any pending intent.'),
++  SERVICE_UNAVAILABLE: http(503, 'wait-for-change', 'none', 'The service is temporarily unavailable', 'Try again later. Keep any pending request unchanged.'),
++  MISSING_TENANT_CONTEXT: http(500, 'none', 'none', 'The request could not be completed', 'Use the support reference if the problem continues.'),
++  INTERNAL_ERROR: http(500, 'none', 'none', 'The request could not be completed', 'Use the support reference if the problem continues.'),
++  OUTBOX_DEAD: Object.freeze({ channel: 'alert' } as const),
++} satisfies Record<string, HttpRule | NonHttpRule>);
++
++export type CatalogCode = keyof typeof ERROR_CATALOG;
++export type HttpErrorCode = { [K in CatalogCode]: typeof ERROR_CATALOG[K] extends HttpRule ? K : never }[CatalogCode];
++/** Existing default presentation; operational behavior always comes from ERROR_CATALOG. */
++export const problemFallbackCopy=Object.freeze({title:'The request could not be completed',guidance:'Check the current request state before trying again. Use the support reference if needed.',fieldError:'Check this field.'});
++export type ProblemCopyPack=Readonly<{
++ catalog?:Partial<Record<HttpErrorCode|'UNKNOWN',Readonly<{title?:string;guidance?:string}>>>;
++ fieldError?:string;
++}>;
++function copyText(value:unknown,fallback:string):string{return typeof value==='string'?value:fallback;}
++
++export type SafeProblem = Readonly<{
++  code: HttpErrorCode | 'UNKNOWN'; title: string; guidance: string;
++  recovery: Recovery; cacheEffect: CacheEffect;
++  supportCorrelationId?: string;
++  /** Only predeclared fields are exposed; backend text and arbitrary field names are discarded. */
++  fieldErrors: Readonly<Record<string, string>>;
++}>;
++
++function record(value: unknown): Record<string, unknown> | undefined {
++  return value !== null && typeof value === 'object' && !Array.isArray(value) ? value as Record<string, unknown> : undefined;
++}
++
++/** Select only by the catalog code. HTTP status/message/detail/retryable never choose UI behavior. */
++export function mapProblem(problem: unknown, allowedFields: readonly string[] = [], copy:ProblemCopyPack = {}): SafeProblem {
++  const input = record(problem);
++  const rawCode = input?.code;
++  const rule = typeof rawCode === 'string' && Object.hasOwn(ERROR_CATALOG, rawCode) ? ERROR_CATALOG[rawCode as CatalogCode] : undefined;
++  const safeRule = rule?.channel === 'http' ? rule : undefined;
++  const correlation = input?.correlation_id;
++  const supportCorrelationId = typeof correlation === 'string' && /^[A-Za-z0-9_-]{1,128}$/.test(correlation) ? correlation : undefined;
++  const fieldErrors: Record<string, string> = {};
++  if (rawCode === 'VALIDATION_FAILED') {
++    const fields = record(input?.fields);
++    for (const field of allowedFields) {
++      if (/^[A-Za-z][A-Za-z0-9_.-]{0,63}$/.test(field) && fields && Object.hasOwn(fields, field)) fieldErrors[field] = copyText(copy.fieldError,problemFallbackCopy.fieldError);
++    }
++  }
++  const code=safeRule ? rawCode as HttpErrorCode : 'UNKNOWN';
++  const translated=copy.catalog?.[code];
++  return Object.freeze({
++    code,
++    title: copyText(translated?.title,safeRule?.title ?? problemFallbackCopy.title),
++    guidance: copyText(translated?.guidance,safeRule?.guidance ?? problemFallbackCopy.guidance),
++    recovery: safeRule?.recovery ?? 'none',
++    cacheEffect: safeRule?.cacheEffect ?? 'none',
++    ...(supportCorrelationId ? { supportCorrelationId } : {}),
++    fieldErrors: Object.freeze(fieldErrors),
++  });
++}
+
+--- REQ012/frontend/packages/api-client/src/fixtures.ts
++++ REQ013/frontend/packages/api-client/src/fixtures.ts
+@@ -1,13 +1,24 @@
+-/** Developer fixtures only. These records never represent a server response or an authorized action. */
+-export const CONTRACT_FIXTURE_NOTICE = 'Contract fixture — no backend request or financial effect';
+-export const STATE_FIXTURES = Object.freeze([
+-  { id: 'U0.04-FX01', state: 'loading', title: 'Loading current information', detail: 'Actions remain unavailable until current authority is received.' },
+-  { id: 'U0.04-FX02', state: 'empty', title: 'No matching records', detail: 'Keep the current filters or adjust them to review other records.' },
+-  { id: 'U0.04-FX03', state: 'error', title: 'Check the highlighted fields', detail: 'The draft stays in memory while you correct the input.' },
+-  { id: 'U0.04-FX04', state: 'not-found', title: 'The record is unavailable', detail: 'The requested record cannot be displayed.' },
+-  { id: 'U0.04-FX05', state: 'permission-removed', title: 'This action is unavailable', detail: 'Previously accessible details have been removed.' },
+-  { id: 'U0.04-FX06', state: 'offline', title: 'Connection unavailable', detail: 'Last received information is shown. Actions are unavailable until it is refreshed.' },
+-  { id: 'U0.04-FX07', state: 'stale', title: 'Information may have changed', detail: 'Refresh and review the latest information before confirming.' },
+-  { id: 'U0.04-FX08', state: 'checking-result', title: 'Checking the request result', detail: 'The result is unconfirmed. Keep the original intent when checking or retrying.' },
+-] as const);
+-export const UNAVAILABLE_METRIC_FIXTURE = Object.freeze({ value: null, availability: 'unavailable' } as const);
++/** Developer fixtures only. These records never represent a server response or an authorized action. */
++export const fixtureCopy=Object.freeze({notice:'Contract fixture — no backend request or financial effect'});
++export const CONTRACT_FIXTURE_NOTICE = fixtureCopy.notice;
++export const STATE_FIXTURES = Object.freeze([
++  { id: 'U0.04-FX01', state: 'loading', title: 'Loading current information', detail: 'Actions remain unavailable until current authority is received.' },
++  { id: 'U0.04-FX02', state: 'empty', title: 'No matching records', detail: 'Keep the current filters or adjust them to review other records.' },
++  { id: 'U0.04-FX03', state: 'error', title: 'Check the highlighted fields', detail: 'The draft stays in memory while you correct the input.' },
++  { id: 'U0.04-FX04', state: 'not-found', title: 'The record is unavailable', detail: 'The requested record cannot be displayed.' },
++  { id: 'U0.04-FX05', state: 'permission-removed', title: 'This action is unavailable', detail: 'Previously accessible details have been removed.' },
++  { id: 'U0.04-FX06', state: 'offline', title: 'Connection unavailable', detail: 'Last received information is shown. Actions are unavailable until it is refreshed.' },
++  { id: 'U0.04-FX07', state: 'stale', title: 'Information may have changed', detail: 'Refresh and review the latest information before confirming.' },
++  { id: 'U0.04-FX08', state: 'checking-result', title: 'Checking the request result', detail: 'The result is unconfirmed. Keep the original intent when checking or retrying.' },
++] as const);
++export const UNAVAILABLE_METRIC_FIXTURE = Object.freeze({ value: null, availability: 'unavailable' } as const);
++
++export type StateFixtureId=(typeof STATE_FIXTURES)[number]['id'];
++export type StateCopyPack=Partial<Record<StateFixtureId,Readonly<{title?:string;detail?:string}>>>;
++/** Copy-only projection. Stable fixture ids/states remain unchanged and the base is never mutated. */
++export function stateFixtures(copy:StateCopyPack={}){
++ return Object.freeze(STATE_FIXTURES.map(fixture=>Object.freeze({...fixture,
++  title:typeof copy[fixture.id]?.title==='string'?copy[fixture.id]!.title!:fixture.title,
++  detail:typeof copy[fixture.id]?.detail==='string'?copy[fixture.id]!.detail!:fixture.detail
++ })));
++}
+
+--- REQ012/frontend/packages/shared-utils/src/index.ts
++++ REQ013/frontend/packages/shared-utils/src/index.ts
+@@ -1,25 +1,27 @@
+-/** Display-only decimal formatting. No money arithmetic or scale inference. */
+-export function formatMoney(amount: string | null, currency: string, locale = 'en-ET'): string {
+-  if (amount === null) return 'Unavailable';
+-  if (!/^[A-Z]{3}$/.test(currency) || !/^-?(?:0|[1-9]\d*)(?:\.\d+)?$/.test(amount)) {
+-    throw new Error('Invalid decimal-string display input');
+-  }
+-  const negative = amount.startsWith('-');
+-  const [whole, fraction] = amount.replace(/^-/, '').split('.');
+-  const formatter = new Intl.NumberFormat(locale, { maximumFractionDigits: 0 });
+-  const separator = new Intl.NumberFormat(locale).formatToParts(1.1).find(p => p.type === 'decimal')?.value ?? '.';
+-  const digits = new Intl.NumberFormat(locale, { useGrouping: false });
+-  const fractional = fraction === undefined ? '' : separator + [...fraction].map(d => digits.format(Number(d))).join('');
+-  return `${negative ? '−' : ''}${formatter.format(BigInt(whole))}${fractional} ${currency}`;
+-}
+-export function formatTimestamp(utc: string, timeZone: string, locale = 'en-ET'): string {
+-  if (!/Z$/.test(utc) || Number.isNaN(Date.parse(utc))) throw new Error('UTC timestamp required');
+-  return new Intl.DateTimeFormat(locale, {timeZone, dateStyle:'medium',timeStyle:'short'}).format(new Date(utc));
+-}
+-export function safeExternalUrl(value: string): string | null {
+-  try { const url = new URL(value); return ['https:', 'tel:', 'mailto:'].includes(url.protocol) ? url.href : null; } catch { return null; }
+-}
+-export function createTranslator<T extends Record<string, string>>(base: T, pack: Partial<Record<keyof T, string>> = {}) {
+-  return (key: keyof T, values: Record<string,string> = {}): string =>
+-    (pack[key] ?? base[key]).replace(/\{(\w+)\}/g, (token, name: string) => values[name] ?? token);
+-}
++export const displayCopy=Object.freeze({unavailable:'Unavailable'});
++export type DisplayCopyPack=Partial<Record<keyof typeof displayCopy,string>>;
++/** Display-only decimal formatting. No money arithmetic or scale inference. */
++export function formatMoney(amount: string | null, currency: string, locale = 'en-ET', copy:DisplayCopyPack = {}): string {
++  if (amount === null) return typeof copy.unavailable==='string'?copy.unavailable:displayCopy.unavailable;
++  if (!/^[A-Z]{3}$/.test(currency) || !/^-?(?:0|[1-9]\d*)(?:\.\d+)?$/.test(amount)) {
++    throw new Error('Invalid decimal-string display input');
++  }
++  const negative = amount.startsWith('-');
++  const [whole, fraction] = amount.replace(/^-/, '').split('.');
++  const formatter = new Intl.NumberFormat(locale, { maximumFractionDigits: 0 });
++  const separator = new Intl.NumberFormat(locale).formatToParts(1.1).find(p => p.type === 'decimal')?.value ?? '.';
++  const digits = new Intl.NumberFormat(locale, { useGrouping: false });
++  const fractional = fraction === undefined ? '' : separator + [...fraction].map(d => digits.format(Number(d))).join('');
++  return `${negative ? '−' : ''}${formatter.format(BigInt(whole))}${fractional} ${currency}`;
++}
++export function formatTimestamp(utc: string, timeZone: string, locale = 'en-ET'): string {
++  if (!/Z$/.test(utc) || Number.isNaN(Date.parse(utc))) throw new Error('UTC timestamp required');
++  return new Intl.DateTimeFormat(locale, {timeZone, dateStyle:'medium',timeStyle:'short'}).format(new Date(utc));
++}
++export function safeExternalUrl(value: string): string | null {
++  try { const url = new URL(value); return ['https:', 'tel:', 'mailto:'].includes(url.protocol) ? url.href : null; } catch { return null; }
++}
++export function createTranslator<T extends Record<string, string>>(base: T, pack: Partial<Record<keyof T, string>> = {}) {
++  return (key: keyof T, values: Record<string,string> = {}): string =>
++    (pack[key] ?? base[key]).replace(/\{(\w+)\}/g, (token, name: string) => values[name] ?? token);
++}
+
+--- REQ012/frontend/tests/browser/helper-copy.spec.ts
++++ REQ013/frontend/tests/browser/helper-copy.spec.ts
+@@ -0,0 +1,17 @@
++import {test,expect} from '@playwright/test';
++import AxeBuilder from '@axe-core/playwright';
++import {undersizedTargets} from './target-audit';
++const twice=(text:string)=>`${text} ${text}`;
++for(const width of [390,800,1280])test(`mapped helper copy ${width}px: recovery remains local and copy replacement keeps pending intent`,async({page},testInfo)=>{
++ await page.setViewportSize({width,height:900});await page.emulateMedia({reducedMotion:'reduce'});await page.goto('http://127.0.0.1:4320/?appcopy=agent-portal&expanded');await page.locator('#large-collection').getByRole('radio',{name:'Paged view',exact:true}).check();
++ const gallery=page.locator('#interaction-standard'),errors=gallery.getByRole('combobox',{name:twice('Error catalog code'),exact:true});
++ for(const [code,title] of [['STALE_RESOURCE_VERSION','The record changed'],['PROCESSING_IN_PROGRESS','The request is still processing'],['MFA_REAUTH_REQUIRED','Verify your identity'],['SOD_CONFLICT','The request could not be completed']]){await errors.selectOption(code);await expect(gallery.getByText(twice(title),{exact:true})).toBeVisible();}
++ await gallery.getByText(twice('Support details'),{exact:true}).click();await expect(gallery.getByText('fixture-support-reference',{exact:true})).toBeVisible();
++ const states=gallery.getByRole('combobox',{name:twice('Fixture data state'),exact:true});
++ const bodies=['Actions remain unavailable until current authority is received.','Keep the current filters or adjust them to review other records.','The draft stays in memory while you correct the input.','The requested record cannot be displayed.','Previously accessible details have been removed.','Last received information is shown. Actions are unavailable until it is refreshed.','Refresh and review the latest information before confirming.','The result is unconfirmed. Keep the original intent when checking or retrying.'];
++ for(const [index,body] of bodies.entries()){await states.selectOption(`U0.04-FX0${index+1}`);await expect(gallery.getByText(twice(body),{exact:true})).toBeVisible();}
++ const click=async(label:string)=>gallery.getByRole('button',{name:twice(label),exact:true}).click();await click('Start fixture intent');await click('Submit fixture');await click('Simulate response loss');await expect(gallery.getByRole('status',{name:twice('Fixture intent phase'),exact:true})).toHaveText(twice('checking-result'));
++ await page.evaluate(()=>window.dispatchEvent(new Event('fixture-copy-toggle')));await expect(gallery.getByRole('status',{name:'Fixture intent phase',exact:true})).toHaveText('checking-result');await expect(gallery.getByRole('combobox',{name:'Error catalog code',exact:true})).toHaveValue('SOD_CONFLICT');await expect(gallery.getByRole('combobox',{name:'Fixture data state',exact:true})).toHaveValue('U0.04-FX08');await expect(gallery.getByText(bodies[7],{exact:true})).toBeVisible();
++ await page.evaluate(()=>window.dispatchEvent(new Event('fixture-copy-toggle')));await expect(gallery.getByRole('status',{name:twice('Fixture intent phase'),exact:true})).toHaveText(twice('checking-result'));await click('Purge fixture session');await expect(gallery.getByRole('status',{name:twice('Fixture intent phase'),exact:true})).toHaveText(twice('idle'));
++ expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);expect(await undersizedTargets(page)).toEqual([]);const audit=await new AxeBuilder({page}).withTags(['wcag2a','wcag2aa','wcag21aa']).analyze();expect(audit.violations.filter(v=>v.impact==='serious'||v.impact==='critical')).toEqual([]);expect(await page.locator('.skip-link').evaluate(el=>el.getBoundingClientRect().bottom)).toBeLessThan(0);await gallery.screenshot({path:testInfo.outputPath(`helper-copy-${width}.png`)});await errors.scrollIntoViewIfNeeded();await page.screenshot({path:testInfo.outputPath(`helper-copy-viewport-${width}.png`)});
++});
+
+--- REQ012/frontend/tests/harness/dialog/AppCopyHarness.tsx
++++ REQ013/frontend/tests/harness/dialog/AppCopyHarness.tsx
+@@ -1,3 +1,4 @@
++import {ERROR_CATALOG,STATE_FIXTURES,problemFallbackCopy,type ProblemCopyPack,type StateCopyPack} from '@lalapay/api-client';
+ import {App as Agent} from '../../../apps/agent-portal/src/App';
+ import {appCopy as agentCopy} from '../../../apps/agent-portal/src/app-copy';
+ import {interactionCopy} from '../../../apps/agent-portal/src/interaction-copy';
+@@ -10,9 +11,11 @@
+ import {Checkout} from '../../../apps/iframe-checkout/src/App';
+ import {appCopy as checkoutCopy} from '../../../apps/iframe-checkout/src/app-copy';
+ const expand=(copy:Record<string,string>)=>Object.fromEntries(Object.entries(copy).map(([key,value])=>[key,`${value} ${value}`]));
++const expandedProblems:ProblemCopyPack={catalog:{...Object.fromEntries(Object.entries(ERROR_CATALOG).flatMap(([code,rule])=>rule.channel==='http'?[[code,{title:`${rule.title} ${rule.title}`,guidance:`${rule.guidance} ${rule.guidance}`}]]:[])),UNKNOWN:{title:`${problemFallbackCopy.title} ${problemFallbackCopy.title}`,guidance:`${problemFallbackCopy.guidance} ${problemFallbackCopy.guidance}`}},fieldError:`${problemFallbackCopy.fieldError} ${problemFallbackCopy.fieldError}`};
++const expandedStates:StateCopyPack=Object.fromEntries(STATE_FIXTURES.map(f=>[f.id,{title:`${f.title} ${f.title}`,detail:`${f.detail} ${f.detail}`} ]));
+ /** Test-only prop replacement; no tenant-language/runtime pack provider is asserted. */
+ export function AppCopyHarness(){
+  const params=new URLSearchParams(location.search),[expanded,setExpanded]=useState(params.has('expanded'));
+  useEffect(()=>{const toggle=()=>setExpanded(value=>!value);window.addEventListener('fixture-copy-toggle',toggle);return()=>window.removeEventListener('fixture-copy-toggle',toggle);},[]);
+- return <DesignSystemCopyProvider pack={expanded?expand(componentCopy):{}}>{params.get('appcopy')==='agent-portal'?<Agent copyPack={expanded?expand(agentCopy):{}} interactionCopyPack={expanded?expand(interactionCopy):{}}/>:params.get('appcopy')==='backoffice'?<Backoffice copyPack={expanded?expand(backofficeCopy):{}}/>:params.get('appcopy')==='saas-admin'?<Administration copyPack={expanded?expand(adminCopy):{}}/>:<Checkout copyPack={expanded?expand(checkoutCopy):{}}/>}</DesignSystemCopyProvider>;
++ return <DesignSystemCopyProvider pack={expanded?expand(componentCopy):{}}>{params.get('appcopy')==='agent-portal'?<Agent copyPack={expanded?expand(agentCopy):{}} interactionCopyPack={expanded?expand(interactionCopy):{}} problemCopy={expanded?expandedProblems:{}} stateCopy={expanded?expandedStates:{}}/>:params.get('appcopy')==='backoffice'?<Backoffice copyPack={expanded?expand(backofficeCopy):{}}/>:params.get('appcopy')==='saas-admin'?<Administration copyPack={expanded?expand(adminCopy):{}}/>:<Checkout copyPack={expanded?expand(checkoutCopy):{}}/>}</DesignSystemCopyProvider>;
+ }
+
+--- REQ012/frontend/tests/helper-copy.test.ts
++++ REQ013/frontend/tests/helper-copy.test.ts
+@@ -0,0 +1,30 @@
++import {describe,it,expect} from 'vitest';
++import {ERROR_CATALOG,mapProblem,problemFallbackCopy,STATE_FIXTURES,stateFixtures,type ProblemCopyPack} from '../packages/api-client/src';
++import {formatMoney} from '../packages/shared-utils/src';
++describe('copy-only helper projections',()=>{
++ it('every HTTP catalog override changes presentation only and cannot override recovery or cache behavior',()=>{
++  const original=JSON.stringify(ERROR_CATALOG);
++  for(const [code,rule] of Object.entries(ERROR_CATALOG))if(rule.channel==='http'){
++   const input={code,message:'Untrusted server prose',recovery:'invented',correlation_id:'fixture-safe-id'},baseline=mapProblem(input);
++   const copy={catalog:{[code]:{title:`Translated ${code}`,guidance:'Caller guidance',recovery:'invented',cacheEffect:'invented'}}} as ProblemCopyPack;
++   const actual=mapProblem(input,[],copy);expect(actual).toEqual({...baseline,title:`Translated ${code}`,guidance:'Caller guidance'});expect(Object.isFrozen(actual)).toBe(true);
++  }
++  expect(JSON.stringify(ERROR_CATALOG)).toBe(original);
++ });
++ it('unknown/non-HTTP codes use only UNKNOWN copy and validation still exposes only allowlisted field ids',()=>{
++  const copy:ProblemCopyPack={catalog:{UNKNOWN:{title:'Unknown copy',guidance:'Unknown guidance'}},fieldError:'Caller field guidance'};
++  for(const code of ['toString','NOT_A_CODE','SOD_CONFLICT','NO_AGENT_AVAILABLE']){
++   const problem=mapProblem({code,message:'This must not select a title',correlation_id:'<secret>'},[],copy);expect(problem.code).toBe('UNKNOWN');expect(problem.title).toBe('Unknown copy');expect(problem.recovery).toBe('none');expect(problem.cacheEffect).toBe('none');expect(problem.supportCorrelationId).toBeUndefined();
++  }
++  const invalid=mapProblem({code:'VALIDATION_FAILED',fields:{amount:'Backend amount prose',secret:'Private backend detail'}},['amount'],copy);expect(invalid.fieldErrors).toEqual({amount:'Caller field guidance'});expect(invalid.title).toBe(ERROR_CATALOG.VALIDATION_FAILED.title);
++  const malformed={catalog:{UNKNOWN:{title:42}},fieldError:42} as unknown as ProblemCopyPack;expect(mapProblem({},[],malformed).title).toBe(problemFallbackCopy.title);expect(mapProblem({code:'VALIDATION_FAILED',fields:{amount:true}},['amount'],malformed).fieldErrors.amount).toBe(problemFallbackCopy.fieldError);
++ });
++ it('fixture display overrides preserve stable ids/states, default fallback and immutable returned snapshots',()=>{
++  const before=JSON.stringify(STATE_FIXTURES),copy={'U0.04-FX01':{title:'Caller loading title',detail:'Caller loading detail'}} as const;
++  const translated=stateFixtures(copy);expect(translated[0]).toEqual({...STATE_FIXTURES[0],...copy['U0.04-FX01']});expect(translated.slice(1)).toEqual(STATE_FIXTURES.slice(1));expect(translated.map(f=>[f.id,f.state])).toEqual(STATE_FIXTURES.map(f=>[f.id,f.state]));expect(JSON.stringify(STATE_FIXTURES)).toBe(before);expect(Object.isFrozen(translated)).toBe(true);expect(translated.every(Object.isFrozen)).toBe(true);expect(stateFixtures()).toEqual(STATE_FIXTURES);
++ });
++ it('null-money copy stays distinct from zero and does not affect any non-null decimal rendering',()=>{
++  expect(formatMoney(null,'ETB','en-US',{unavailable:'No supplied value'})).toBe('No supplied value');expect(formatMoney(null,'ETB')).toBe('Unavailable');
++  for(const value of ['0.00','-0.50','999999999999999999999.123456'])expect(formatMoney(value,'ETB','en-US',{unavailable:'No supplied value'})).toBe(formatMoney(value,'ETB','en-US'));
++ });
++});

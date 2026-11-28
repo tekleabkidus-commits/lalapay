@@ -1,0 +1,1321 @@
+{
+  "queued_failures": [
+    {
+      "stream": "membership",
+      "phase": "write",
+      "all9_workers_denied_and_finished": true,
+      "sequence": 1,
+      "received_streams": [],
+      "full_target_record_retained": true
+    },
+    {
+      "stream": "membership",
+      "phase": "file_sync",
+      "all9_workers_denied_and_finished": true,
+      "sequence": 1,
+      "received_streams": [],
+      "full_target_record_retained": true
+    },
+    {
+      "stream": "membership",
+      "phase": "directory_sync",
+      "all9_workers_denied_and_finished": true,
+      "sequence": 1,
+      "received_streams": [],
+      "full_target_record_retained": true
+    },
+    {
+      "stream": "journal",
+      "phase": "write",
+      "all9_workers_denied_and_finished": true,
+      "sequence": 1,
+      "received_streams": [
+        "membership"
+      ],
+      "full_target_record_retained": true
+    },
+    {
+      "stream": "journal",
+      "phase": "file_sync",
+      "all9_workers_denied_and_finished": true,
+      "sequence": 1,
+      "received_streams": [
+        "membership"
+      ],
+      "full_target_record_retained": true
+    },
+    {
+      "stream": "journal",
+      "phase": "directory_sync",
+      "all9_workers_denied_and_finished": true,
+      "sequence": 1,
+      "received_streams": [
+        "membership"
+      ],
+      "full_target_record_retained": true
+    },
+    {
+      "stream": "expected_tip",
+      "phase": "write",
+      "all9_workers_denied_and_finished": true,
+      "sequence": 1,
+      "received_streams": [
+        "membership",
+        "journal"
+      ],
+      "full_target_record_retained": true
+    },
+    {
+      "stream": "expected_tip",
+      "phase": "file_sync",
+      "all9_workers_denied_and_finished": true,
+      "sequence": 1,
+      "received_streams": [
+        "membership",
+        "journal"
+      ],
+      "full_target_record_retained": true
+    },
+    {
+      "stream": "expected_tip",
+      "phase": "directory_sync",
+      "all9_workers_denied_and_finished": true,
+      "sequence": 1,
+      "received_streams": [
+        "membership",
+        "journal"
+      ],
+      "full_target_record_retained": true
+    },
+    {
+      "stream": "receipt_ack",
+      "phase": "write",
+      "all9_workers_denied_and_finished": true,
+      "sequence": 1,
+      "received_streams": [
+        "membership",
+        "journal",
+        "expected_tip"
+      ],
+      "full_target_record_retained": true
+    },
+    {
+      "stream": "receipt_ack",
+      "phase": "file_sync",
+      "all9_workers_denied_and_finished": true,
+      "sequence": 1,
+      "received_streams": [
+        "membership",
+        "journal",
+        "expected_tip"
+      ],
+      "full_target_record_retained": true
+    },
+    {
+      "stream": "receipt_ack",
+      "phase": "directory_sync",
+      "all9_workers_denied_and_finished": true,
+      "sequence": 1,
+      "received_streams": [
+        "membership",
+        "journal",
+        "expected_tip"
+      ],
+      "full_target_record_retained": true
+    }
+  ],
+  "swallowed_reentries": [
+    {
+      "stream": "membership",
+      "phase": "write",
+      "action": "physical_close",
+      "received": [],
+      "handles_closed_after_callback": true
+    },
+    {
+      "stream": "membership",
+      "phase": "write",
+      "action": "physical_append",
+      "received": [],
+      "handles_closed_after_callback": true
+    },
+    {
+      "stream": "membership",
+      "phase": "write",
+      "action": "owner_register",
+      "received": [
+        "membership"
+      ],
+      "handles_closed_after_callback": true
+    },
+    {
+      "stream": "membership",
+      "phase": "file_sync",
+      "action": "physical_close",
+      "received": [],
+      "handles_closed_after_callback": true
+    },
+    {
+      "stream": "membership",
+      "phase": "file_sync",
+      "action": "physical_append",
+      "received": [],
+      "handles_closed_after_callback": true
+    },
+    {
+      "stream": "membership",
+      "phase": "file_sync",
+      "action": "owner_register",
+      "received": [
+        "membership"
+      ],
+      "handles_closed_after_callback": true
+    },
+    {
+      "stream": "membership",
+      "phase": "directory_sync",
+      "action": "physical_close",
+      "received": [],
+      "handles_closed_after_callback": true
+    },
+    {
+      "stream": "membership",
+      "phase": "directory_sync",
+      "action": "physical_append",
+      "received": [],
+      "handles_closed_after_callback": true
+    },
+    {
+      "stream": "membership",
+      "phase": "directory_sync",
+      "action": "owner_register",
+      "received": [
+        "membership"
+      ],
+      "handles_closed_after_callback": true
+    },
+    {
+      "stream": "journal",
+      "phase": "write",
+      "action": "physical_close",
+      "received": [
+        "membership"
+      ],
+      "handles_closed_after_callback": true
+    },
+    {
+      "stream": "journal",
+      "phase": "write",
+      "action": "physical_append",
+      "received": [
+        "membership"
+      ],
+      "handles_closed_after_callback": true
+    },
+    {
+      "stream": "journal",
+      "phase": "write",
+      "action": "owner_register",
+      "received": [
+        "membership",
+        "journal"
+      ],
+      "handles_closed_after_callback": true
+    },
+    {
+      "stream": "journal",
+      "phase": "file_sync",
+      "action": "physical_close",
+      "received": [
+        "membership"
+      ],
+      "handles_closed_after_callback": true
+    },
+    {
+      "stream": "journal",
+      "phase": "file_sync",
+      "action": "physical_append",
+      "received": [
+        "membership"
+      ],
+      "handles_closed_after_callback": true
+    },
+    {
+      "stream": "journal",
+      "phase": "file_sync",
+      "action": "owner_register",
+      "received": [
+        "membership",
+        "journal"
+      ],
+      "handles_closed_after_callback": true
+    },
+    {
+      "stream": "journal",
+      "phase": "directory_sync",
+      "action": "physical_close",
+      "received": [
+        "membership"
+      ],
+      "handles_closed_after_callback": true
+    },
+    {
+      "stream": "journal",
+      "phase": "directory_sync",
+      "action": "physical_append",
+      "received": [
+        "membership"
+      ],
+      "handles_closed_after_callback": true
+    },
+    {
+      "stream": "journal",
+      "phase": "directory_sync",
+      "action": "owner_register",
+      "received": [
+        "membership",
+        "journal"
+      ],
+      "handles_closed_after_callback": true
+    },
+    {
+      "stream": "expected_tip",
+      "phase": "write",
+      "action": "physical_close",
+      "received": [
+        "membership",
+        "journal"
+      ],
+      "handles_closed_after_callback": true
+    },
+    {
+      "stream": "expected_tip",
+      "phase": "write",
+      "action": "physical_append",
+      "received": [
+        "membership",
+        "journal"
+      ],
+      "handles_closed_after_callback": true
+    },
+    {
+      "stream": "expected_tip",
+      "phase": "write",
+      "action": "owner_register",
+      "received": [
+        "membership",
+        "journal",
+        "expected_tip"
+      ],
+      "handles_closed_after_callback": true
+    },
+    {
+      "stream": "expected_tip",
+      "phase": "file_sync",
+      "action": "physical_close",
+      "received": [
+        "membership",
+        "journal"
+      ],
+      "handles_closed_after_callback": true
+    },
+    {
+      "stream": "expected_tip",
+      "phase": "file_sync",
+      "action": "physical_append",
+      "received": [
+        "membership",
+        "journal"
+      ],
+      "handles_closed_after_callback": true
+    },
+    {
+      "stream": "expected_tip",
+      "phase": "file_sync",
+      "action": "owner_register",
+      "received": [
+        "membership",
+        "journal",
+        "expected_tip"
+      ],
+      "handles_closed_after_callback": true
+    },
+    {
+      "stream": "expected_tip",
+      "phase": "directory_sync",
+      "action": "physical_close",
+      "received": [
+        "membership",
+        "journal"
+      ],
+      "handles_closed_after_callback": true
+    },
+    {
+      "stream": "expected_tip",
+      "phase": "directory_sync",
+      "action": "physical_append",
+      "received": [
+        "membership",
+        "journal"
+      ],
+      "handles_closed_after_callback": true
+    },
+    {
+      "stream": "expected_tip",
+      "phase": "directory_sync",
+      "action": "owner_register",
+      "received": [
+        "membership",
+        "journal",
+        "expected_tip"
+      ],
+      "handles_closed_after_callback": true
+    },
+    {
+      "stream": "receipt_ack",
+      "phase": "write",
+      "action": "physical_close",
+      "received": [
+        "membership",
+        "journal",
+        "expected_tip"
+      ],
+      "handles_closed_after_callback": true
+    },
+    {
+      "stream": "receipt_ack",
+      "phase": "write",
+      "action": "physical_append",
+      "received": [
+        "membership",
+        "journal",
+        "expected_tip"
+      ],
+      "handles_closed_after_callback": true
+    },
+    {
+      "stream": "receipt_ack",
+      "phase": "write",
+      "action": "owner_register",
+      "received": [
+        "membership",
+        "journal",
+        "expected_tip",
+        "receipt_ack"
+      ],
+      "handles_closed_after_callback": true
+    },
+    {
+      "stream": "receipt_ack",
+      "phase": "file_sync",
+      "action": "physical_close",
+      "received": [
+        "membership",
+        "journal",
+        "expected_tip"
+      ],
+      "handles_closed_after_callback": true
+    },
+    {
+      "stream": "receipt_ack",
+      "phase": "file_sync",
+      "action": "physical_append",
+      "received": [
+        "membership",
+        "journal",
+        "expected_tip"
+      ],
+      "handles_closed_after_callback": true
+    },
+    {
+      "stream": "receipt_ack",
+      "phase": "file_sync",
+      "action": "owner_register",
+      "received": [
+        "membership",
+        "journal",
+        "expected_tip",
+        "receipt_ack"
+      ],
+      "handles_closed_after_callback": true
+    },
+    {
+      "stream": "receipt_ack",
+      "phase": "directory_sync",
+      "action": "physical_close",
+      "received": [
+        "membership",
+        "journal",
+        "expected_tip"
+      ],
+      "handles_closed_after_callback": true
+    },
+    {
+      "stream": "receipt_ack",
+      "phase": "directory_sync",
+      "action": "physical_append",
+      "received": [
+        "membership",
+        "journal",
+        "expected_tip"
+      ],
+      "handles_closed_after_callback": true
+    },
+    {
+      "stream": "receipt_ack",
+      "phase": "directory_sync",
+      "action": "owner_register",
+      "received": [
+        "membership",
+        "journal",
+        "expected_tip",
+        "receipt_ack"
+      ],
+      "handles_closed_after_callback": true
+    }
+  ],
+  "identity_validation": [
+    {
+      "boundary": "root",
+      "field_position": 0,
+      "mode": "foreign_key",
+      "deleted_slots": 0,
+      "custom_hooks": 0,
+      "known_handles_closed": true
+    },
+    {
+      "boundary": "root",
+      "field_position": 0,
+      "mode": "foreign_key",
+      "deleted_slots": 256,
+      "custom_hooks": 0,
+      "known_handles_closed": true
+    },
+    {
+      "boundary": "root",
+      "field_position": 0,
+      "mode": "bool_scalar",
+      "deleted_slots": 0,
+      "custom_hooks": 0,
+      "known_handles_closed": true
+    },
+    {
+      "boundary": "root",
+      "field_position": 1,
+      "mode": "foreign_key",
+      "deleted_slots": 0,
+      "custom_hooks": 0,
+      "known_handles_closed": true
+    },
+    {
+      "boundary": "root",
+      "field_position": 1,
+      "mode": "foreign_key",
+      "deleted_slots": 256,
+      "custom_hooks": 0,
+      "known_handles_closed": true
+    },
+    {
+      "boundary": "root",
+      "field_position": 1,
+      "mode": "bool_scalar",
+      "deleted_slots": 0,
+      "custom_hooks": 0,
+      "known_handles_closed": true
+    },
+    {
+      "boundary": "root",
+      "field_position": 2,
+      "mode": "foreign_key",
+      "deleted_slots": 0,
+      "custom_hooks": 0,
+      "known_handles_closed": true
+    },
+    {
+      "boundary": "root",
+      "field_position": 2,
+      "mode": "foreign_key",
+      "deleted_slots": 256,
+      "custom_hooks": 0,
+      "known_handles_closed": true
+    },
+    {
+      "boundary": "root",
+      "field_position": 2,
+      "mode": "bool_scalar",
+      "deleted_slots": 0,
+      "custom_hooks": 0,
+      "known_handles_closed": true
+    },
+    {
+      "boundary": "root",
+      "field_position": 3,
+      "mode": "foreign_key",
+      "deleted_slots": 0,
+      "custom_hooks": 0,
+      "known_handles_closed": true
+    },
+    {
+      "boundary": "root",
+      "field_position": 3,
+      "mode": "foreign_key",
+      "deleted_slots": 256,
+      "custom_hooks": 0,
+      "known_handles_closed": true
+    },
+    {
+      "boundary": "root",
+      "field_position": 3,
+      "mode": "bool_scalar",
+      "deleted_slots": 0,
+      "custom_hooks": 0,
+      "known_handles_closed": true
+    },
+    {
+      "boundary": "root",
+      "field_position": 4,
+      "mode": "foreign_key",
+      "deleted_slots": 0,
+      "custom_hooks": 0,
+      "known_handles_closed": true
+    },
+    {
+      "boundary": "root",
+      "field_position": 4,
+      "mode": "foreign_key",
+      "deleted_slots": 256,
+      "custom_hooks": 0,
+      "known_handles_closed": true
+    },
+    {
+      "boundary": "root",
+      "field_position": 4,
+      "mode": "bool_scalar",
+      "deleted_slots": 0,
+      "custom_hooks": 0,
+      "known_handles_closed": true
+    },
+    {
+      "boundary": "pending.jsonl",
+      "field_position": 0,
+      "mode": "foreign_key",
+      "deleted_slots": 0,
+      "custom_hooks": 0,
+      "known_handles_closed": true
+    },
+    {
+      "boundary": "pending.jsonl",
+      "field_position": 0,
+      "mode": "foreign_key",
+      "deleted_slots": 256,
+      "custom_hooks": 0,
+      "known_handles_closed": true
+    },
+    {
+      "boundary": "pending.jsonl",
+      "field_position": 0,
+      "mode": "bool_scalar",
+      "deleted_slots": 0,
+      "custom_hooks": 0,
+      "known_handles_closed": true
+    },
+    {
+      "boundary": "pending.jsonl",
+      "field_position": 1,
+      "mode": "foreign_key",
+      "deleted_slots": 0,
+      "custom_hooks": 0,
+      "known_handles_closed": true
+    },
+    {
+      "boundary": "pending.jsonl",
+      "field_position": 1,
+      "mode": "foreign_key",
+      "deleted_slots": 256,
+      "custom_hooks": 0,
+      "known_handles_closed": true
+    },
+    {
+      "boundary": "pending.jsonl",
+      "field_position": 1,
+      "mode": "bool_scalar",
+      "deleted_slots": 0,
+      "custom_hooks": 0,
+      "known_handles_closed": true
+    },
+    {
+      "boundary": "pending.jsonl",
+      "field_position": 2,
+      "mode": "foreign_key",
+      "deleted_slots": 0,
+      "custom_hooks": 0,
+      "known_handles_closed": true
+    },
+    {
+      "boundary": "pending.jsonl",
+      "field_position": 2,
+      "mode": "foreign_key",
+      "deleted_slots": 256,
+      "custom_hooks": 0,
+      "known_handles_closed": true
+    },
+    {
+      "boundary": "pending.jsonl",
+      "field_position": 2,
+      "mode": "bool_scalar",
+      "deleted_slots": 0,
+      "custom_hooks": 0,
+      "known_handles_closed": true
+    },
+    {
+      "boundary": "pending.jsonl",
+      "field_position": 3,
+      "mode": "foreign_key",
+      "deleted_slots": 0,
+      "custom_hooks": 0,
+      "known_handles_closed": true
+    },
+    {
+      "boundary": "pending.jsonl",
+      "field_position": 3,
+      "mode": "foreign_key",
+      "deleted_slots": 256,
+      "custom_hooks": 0,
+      "known_handles_closed": true
+    },
+    {
+      "boundary": "pending.jsonl",
+      "field_position": 3,
+      "mode": "bool_scalar",
+      "deleted_slots": 0,
+      "custom_hooks": 0,
+      "known_handles_closed": true
+    },
+    {
+      "boundary": "pending.jsonl",
+      "field_position": 4,
+      "mode": "foreign_key",
+      "deleted_slots": 0,
+      "custom_hooks": 0,
+      "known_handles_closed": true
+    },
+    {
+      "boundary": "pending.jsonl",
+      "field_position": 4,
+      "mode": "foreign_key",
+      "deleted_slots": 256,
+      "custom_hooks": 0,
+      "known_handles_closed": true
+    },
+    {
+      "boundary": "pending.jsonl",
+      "field_position": 4,
+      "mode": "bool_scalar",
+      "deleted_slots": 0,
+      "custom_hooks": 0,
+      "known_handles_closed": true
+    },
+    {
+      "boundary": "seen-runs.jsonl",
+      "field_position": 0,
+      "mode": "foreign_key",
+      "deleted_slots": 0,
+      "custom_hooks": 0,
+      "known_handles_closed": true
+    },
+    {
+      "boundary": "seen-runs.jsonl",
+      "field_position": 0,
+      "mode": "foreign_key",
+      "deleted_slots": 256,
+      "custom_hooks": 0,
+      "known_handles_closed": true
+    },
+    {
+      "boundary": "seen-runs.jsonl",
+      "field_position": 0,
+      "mode": "bool_scalar",
+      "deleted_slots": 0,
+      "custom_hooks": 0,
+      "known_handles_closed": true
+    },
+    {
+      "boundary": "seen-runs.jsonl",
+      "field_position": 1,
+      "mode": "foreign_key",
+      "deleted_slots": 0,
+      "custom_hooks": 0,
+      "known_handles_closed": true
+    },
+    {
+      "boundary": "seen-runs.jsonl",
+      "field_position": 1,
+      "mode": "foreign_key",
+      "deleted_slots": 256,
+      "custom_hooks": 0,
+      "known_handles_closed": true
+    },
+    {
+      "boundary": "seen-runs.jsonl",
+      "field_position": 1,
+      "mode": "bool_scalar",
+      "deleted_slots": 0,
+      "custom_hooks": 0,
+      "known_handles_closed": true
+    },
+    {
+      "boundary": "seen-runs.jsonl",
+      "field_position": 2,
+      "mode": "foreign_key",
+      "deleted_slots": 0,
+      "custom_hooks": 0,
+      "known_handles_closed": true
+    },
+    {
+      "boundary": "seen-runs.jsonl",
+      "field_position": 2,
+      "mode": "foreign_key",
+      "deleted_slots": 256,
+      "custom_hooks": 0,
+      "known_handles_closed": true
+    },
+    {
+      "boundary": "seen-runs.jsonl",
+      "field_position": 2,
+      "mode": "bool_scalar",
+      "deleted_slots": 0,
+      "custom_hooks": 0,
+      "known_handles_closed": true
+    },
+    {
+      "boundary": "seen-runs.jsonl",
+      "field_position": 3,
+      "mode": "foreign_key",
+      "deleted_slots": 0,
+      "custom_hooks": 0,
+      "known_handles_closed": true
+    },
+    {
+      "boundary": "seen-runs.jsonl",
+      "field_position": 3,
+      "mode": "foreign_key",
+      "deleted_slots": 256,
+      "custom_hooks": 0,
+      "known_handles_closed": true
+    },
+    {
+      "boundary": "seen-runs.jsonl",
+      "field_position": 3,
+      "mode": "bool_scalar",
+      "deleted_slots": 0,
+      "custom_hooks": 0,
+      "known_handles_closed": true
+    },
+    {
+      "boundary": "seen-runs.jsonl",
+      "field_position": 4,
+      "mode": "foreign_key",
+      "deleted_slots": 0,
+      "custom_hooks": 0,
+      "known_handles_closed": true
+    },
+    {
+      "boundary": "seen-runs.jsonl",
+      "field_position": 4,
+      "mode": "foreign_key",
+      "deleted_slots": 256,
+      "custom_hooks": 0,
+      "known_handles_closed": true
+    },
+    {
+      "boundary": "seen-runs.jsonl",
+      "field_position": 4,
+      "mode": "bool_scalar",
+      "deleted_slots": 0,
+      "custom_hooks": 0,
+      "known_handles_closed": true
+    },
+    {
+      "boundary": "membership.jsonl",
+      "field_position": 0,
+      "mode": "foreign_key",
+      "deleted_slots": 0,
+      "custom_hooks": 0,
+      "known_handles_closed": true
+    },
+    {
+      "boundary": "membership.jsonl",
+      "field_position": 0,
+      "mode": "foreign_key",
+      "deleted_slots": 256,
+      "custom_hooks": 0,
+      "known_handles_closed": true
+    },
+    {
+      "boundary": "membership.jsonl",
+      "field_position": 0,
+      "mode": "bool_scalar",
+      "deleted_slots": 0,
+      "custom_hooks": 0,
+      "known_handles_closed": true
+    },
+    {
+      "boundary": "membership.jsonl",
+      "field_position": 1,
+      "mode": "foreign_key",
+      "deleted_slots": 0,
+      "custom_hooks": 0,
+      "known_handles_closed": true
+    },
+    {
+      "boundary": "membership.jsonl",
+      "field_position": 1,
+      "mode": "foreign_key",
+      "deleted_slots": 256,
+      "custom_hooks": 0,
+      "known_handles_closed": true
+    },
+    {
+      "boundary": "membership.jsonl",
+      "field_position": 1,
+      "mode": "bool_scalar",
+      "deleted_slots": 0,
+      "custom_hooks": 0,
+      "known_handles_closed": true
+    },
+    {
+      "boundary": "membership.jsonl",
+      "field_position": 2,
+      "mode": "foreign_key",
+      "deleted_slots": 0,
+      "custom_hooks": 0,
+      "known_handles_closed": true
+    },
+    {
+      "boundary": "membership.jsonl",
+      "field_position": 2,
+      "mode": "foreign_key",
+      "deleted_slots": 256,
+      "custom_hooks": 0,
+      "known_handles_closed": true
+    },
+    {
+      "boundary": "membership.jsonl",
+      "field_position": 2,
+      "mode": "bool_scalar",
+      "deleted_slots": 0,
+      "custom_hooks": 0,
+      "known_handles_closed": true
+    },
+    {
+      "boundary": "membership.jsonl",
+      "field_position": 3,
+      "mode": "foreign_key",
+      "deleted_slots": 0,
+      "custom_hooks": 0,
+      "known_handles_closed": true
+    },
+    {
+      "boundary": "membership.jsonl",
+      "field_position": 3,
+      "mode": "foreign_key",
+      "deleted_slots": 256,
+      "custom_hooks": 0,
+      "known_handles_closed": true
+    },
+    {
+      "boundary": "membership.jsonl",
+      "field_position": 3,
+      "mode": "bool_scalar",
+      "deleted_slots": 0,
+      "custom_hooks": 0,
+      "known_handles_closed": true
+    },
+    {
+      "boundary": "membership.jsonl",
+      "field_position": 4,
+      "mode": "foreign_key",
+      "deleted_slots": 0,
+      "custom_hooks": 0,
+      "known_handles_closed": true
+    },
+    {
+      "boundary": "membership.jsonl",
+      "field_position": 4,
+      "mode": "foreign_key",
+      "deleted_slots": 256,
+      "custom_hooks": 0,
+      "known_handles_closed": true
+    },
+    {
+      "boundary": "membership.jsonl",
+      "field_position": 4,
+      "mode": "bool_scalar",
+      "deleted_slots": 0,
+      "custom_hooks": 0,
+      "known_handles_closed": true
+    },
+    {
+      "boundary": "journal.jsonl",
+      "field_position": 0,
+      "mode": "foreign_key",
+      "deleted_slots": 0,
+      "custom_hooks": 0,
+      "known_handles_closed": true
+    },
+    {
+      "boundary": "journal.jsonl",
+      "field_position": 0,
+      "mode": "foreign_key",
+      "deleted_slots": 256,
+      "custom_hooks": 0,
+      "known_handles_closed": true
+    },
+    {
+      "boundary": "journal.jsonl",
+      "field_position": 0,
+      "mode": "bool_scalar",
+      "deleted_slots": 0,
+      "custom_hooks": 0,
+      "known_handles_closed": true
+    },
+    {
+      "boundary": "journal.jsonl",
+      "field_position": 1,
+      "mode": "foreign_key",
+      "deleted_slots": 0,
+      "custom_hooks": 0,
+      "known_handles_closed": true
+    },
+    {
+      "boundary": "journal.jsonl",
+      "field_position": 1,
+      "mode": "foreign_key",
+      "deleted_slots": 256,
+      "custom_hooks": 0,
+      "known_handles_closed": true
+    },
+    {
+      "boundary": "journal.jsonl",
+      "field_position": 1,
+      "mode": "bool_scalar",
+      "deleted_slots": 0,
+      "custom_hooks": 0,
+      "known_handles_closed": true
+    },
+    {
+      "boundary": "journal.jsonl",
+      "field_position": 2,
+      "mode": "foreign_key",
+      "deleted_slots": 0,
+      "custom_hooks": 0,
+      "known_handles_closed": true
+    },
+    {
+      "boundary": "journal.jsonl",
+      "field_position": 2,
+      "mode": "foreign_key",
+      "deleted_slots": 256,
+      "custom_hooks": 0,
+      "known_handles_closed": true
+    },
+    {
+      "boundary": "journal.jsonl",
+      "field_position": 2,
+      "mode": "bool_scalar",
+      "deleted_slots": 0,
+      "custom_hooks": 0,
+      "known_handles_closed": true
+    },
+    {
+      "boundary": "journal.jsonl",
+      "field_position": 3,
+      "mode": "foreign_key",
+      "deleted_slots": 0,
+      "custom_hooks": 0,
+      "known_handles_closed": true
+    },
+    {
+      "boundary": "journal.jsonl",
+      "field_position": 3,
+      "mode": "foreign_key",
+      "deleted_slots": 256,
+      "custom_hooks": 0,
+      "known_handles_closed": true
+    },
+    {
+      "boundary": "journal.jsonl",
+      "field_position": 3,
+      "mode": "bool_scalar",
+      "deleted_slots": 0,
+      "custom_hooks": 0,
+      "known_handles_closed": true
+    },
+    {
+      "boundary": "journal.jsonl",
+      "field_position": 4,
+      "mode": "foreign_key",
+      "deleted_slots": 0,
+      "custom_hooks": 0,
+      "known_handles_closed": true
+    },
+    {
+      "boundary": "journal.jsonl",
+      "field_position": 4,
+      "mode": "foreign_key",
+      "deleted_slots": 256,
+      "custom_hooks": 0,
+      "known_handles_closed": true
+    },
+    {
+      "boundary": "journal.jsonl",
+      "field_position": 4,
+      "mode": "bool_scalar",
+      "deleted_slots": 0,
+      "custom_hooks": 0,
+      "known_handles_closed": true
+    },
+    {
+      "boundary": "expected_tip.jsonl",
+      "field_position": 0,
+      "mode": "foreign_key",
+      "deleted_slots": 0,
+      "custom_hooks": 0,
+      "known_handles_closed": true
+    },
+    {
+      "boundary": "expected_tip.jsonl",
+      "field_position": 0,
+      "mode": "foreign_key",
+      "deleted_slots": 256,
+      "custom_hooks": 0,
+      "known_handles_closed": true
+    },
+    {
+      "boundary": "expected_tip.jsonl",
+      "field_position": 0,
+      "mode": "bool_scalar",
+      "deleted_slots": 0,
+      "custom_hooks": 0,
+      "known_handles_closed": true
+    },
+    {
+      "boundary": "expected_tip.jsonl",
+      "field_position": 1,
+      "mode": "foreign_key",
+      "deleted_slots": 0,
+      "custom_hooks": 0,
+      "known_handles_closed": true
+    },
+    {
+      "boundary": "expected_tip.jsonl",
+      "field_position": 1,
+      "mode": "foreign_key",
+      "deleted_slots": 256,
+      "custom_hooks": 0,
+      "known_handles_closed": true
+    },
+    {
+      "boundary": "expected_tip.jsonl",
+      "field_position": 1,
+      "mode": "bool_scalar",
+      "deleted_slots": 0,
+      "custom_hooks": 0,
+      "known_handles_closed": true
+    },
+    {
+      "boundary": "expected_tip.jsonl",
+      "field_position": 2,
+      "mode": "foreign_key",
+      "deleted_slots": 0,
+      "custom_hooks": 0,
+      "known_handles_closed": true
+    },
+    {
+      "boundary": "expected_tip.jsonl",
+      "field_position": 2,
+      "mode": "foreign_key",
+      "deleted_slots": 256,
+      "custom_hooks": 0,
+      "known_handles_closed": true
+    },
+    {
+      "boundary": "expected_tip.jsonl",
+      "field_position": 2,
+      "mode": "bool_scalar",
+      "deleted_slots": 0,
+      "custom_hooks": 0,
+      "known_handles_closed": true
+    },
+    {
+      "boundary": "expected_tip.jsonl",
+      "field_position": 3,
+      "mode": "foreign_key",
+      "deleted_slots": 0,
+      "custom_hooks": 0,
+      "known_handles_closed": true
+    },
+    {
+      "boundary": "expected_tip.jsonl",
+      "field_position": 3,
+      "mode": "foreign_key",
+      "deleted_slots": 256,
+      "custom_hooks": 0,
+      "known_handles_closed": true
+    },
+    {
+      "boundary": "expected_tip.jsonl",
+      "field_position": 3,
+      "mode": "bool_scalar",
+      "deleted_slots": 0,
+      "custom_hooks": 0,
+      "known_handles_closed": true
+    },
+    {
+      "boundary": "expected_tip.jsonl",
+      "field_position": 4,
+      "mode": "foreign_key",
+      "deleted_slots": 0,
+      "custom_hooks": 0,
+      "known_handles_closed": true
+    },
+    {
+      "boundary": "expected_tip.jsonl",
+      "field_position": 4,
+      "mode": "foreign_key",
+      "deleted_slots": 256,
+      "custom_hooks": 0,
+      "known_handles_closed": true
+    },
+    {
+      "boundary": "expected_tip.jsonl",
+      "field_position": 4,
+      "mode": "bool_scalar",
+      "deleted_slots": 0,
+      "custom_hooks": 0,
+      "known_handles_closed": true
+    },
+    {
+      "boundary": "receipt_ack.jsonl",
+      "field_position": 0,
+      "mode": "foreign_key",
+      "deleted_slots": 0,
+      "custom_hooks": 0,
+      "known_handles_closed": true
+    },
+    {
+      "boundary": "receipt_ack.jsonl",
+      "field_position": 0,
+      "mode": "foreign_key",
+      "deleted_slots": 256,
+      "custom_hooks": 0,
+      "known_handles_closed": true
+    },
+    {
+      "boundary": "receipt_ack.jsonl",
+      "field_position": 0,
+      "mode": "bool_scalar",
+      "deleted_slots": 0,
+      "custom_hooks": 0,
+      "known_handles_closed": true
+    },
+    {
+      "boundary": "receipt_ack.jsonl",
+      "field_position": 1,
+      "mode": "foreign_key",
+      "deleted_slots": 0,
+      "custom_hooks": 0,
+      "known_handles_closed": true
+    },
+    {
+      "boundary": "receipt_ack.jsonl",
+      "field_position": 1,
+      "mode": "foreign_key",
+      "deleted_slots": 256,
+      "custom_hooks": 0,
+      "known_handles_closed": true
+    },
+    {
+      "boundary": "receipt_ack.jsonl",
+      "field_position": 1,
+      "mode": "bool_scalar",
+      "deleted_slots": 0,
+      "custom_hooks": 0,
+      "known_handles_closed": true
+    },
+    {
+      "boundary": "receipt_ack.jsonl",
+      "field_position": 2,
+      "mode": "foreign_key",
+      "deleted_slots": 0,
+      "custom_hooks": 0,
+      "known_handles_closed": true
+    },
+    {
+      "boundary": "receipt_ack.jsonl",
+      "field_position": 2,
+      "mode": "foreign_key",
+      "deleted_slots": 256,
+      "custom_hooks": 0,
+      "known_handles_closed": true
+    },
+    {
+      "boundary": "receipt_ack.jsonl",
+      "field_position": 2,
+      "mode": "bool_scalar",
+      "deleted_slots": 0,
+      "custom_hooks": 0,
+      "known_handles_closed": true
+    },
+    {
+      "boundary": "receipt_ack.jsonl",
+      "field_position": 3,
+      "mode": "foreign_key",
+      "deleted_slots": 0,
+      "custom_hooks": 0,
+      "known_handles_closed": true
+    },
+    {
+      "boundary": "receipt_ack.jsonl",
+      "field_position": 3,
+      "mode": "foreign_key",
+      "deleted_slots": 256,
+      "custom_hooks": 0,
+      "known_handles_closed": true
+    },
+    {
+      "boundary": "receipt_ack.jsonl",
+      "field_position": 3,
+      "mode": "bool_scalar",
+      "deleted_slots": 0,
+      "custom_hooks": 0,
+      "known_handles_closed": true
+    },
+    {
+      "boundary": "receipt_ack.jsonl",
+      "field_position": 4,
+      "mode": "foreign_key",
+      "deleted_slots": 0,
+      "custom_hooks": 0,
+      "known_handles_closed": true
+    },
+    {
+      "boundary": "receipt_ack.jsonl",
+      "field_position": 4,
+      "mode": "foreign_key",
+      "deleted_slots": 256,
+      "custom_hooks": 0,
+      "known_handles_closed": true
+    },
+    {
+      "boundary": "receipt_ack.jsonl",
+      "field_position": 4,
+      "mode": "bool_scalar",
+      "deleted_slots": 0,
+      "custom_hooks": 0,
+      "known_handles_closed": true
+    }
+  ],
+  "all_workers_finished": true,
+  "scope": "Bounded simulated physical callbacks/descriptor reports only; no actual Linux/thread-external storage qualification."
+}

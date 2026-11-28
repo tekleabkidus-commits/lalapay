@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "event": "U0_REQ045_C03_PACKAGE_READY_FOR_INDEPENDENT_REVIEW",
+  "at_utc": "2026-09-11T21:43:00.000000Z",
+  "stage": "U0",
+  "request": "supervision/requests/S2A/S2A-REQ-045.md",
+  "request_sha256": "3ca3f339b854a9427ae232ddf41ea7b384c426fa3c7a6a4dd5ce51ecd79f4306",
+  "manifest": "supervision/requests/S2A/S2A-REQ-045/SNAPSHOT-MANIFEST.json",
+  "manifest_sha256": "cd125e90f3c916ab52460d45016d94c3413bbeaf019c7ca05ce811a09c70105e",
+  "manifest_entries": 188,
+  "probe": "delivery/ui/U00/consolidation-p2/independence-live-20260911T214155Z",
+  "probe_result": "exitCode 0; changedOuterInputs []",
+  "stdout_sha256": "a2e6e4ac519cc672bcb59ef378155caae23c0fa078707b808161c9e07b731ab3",
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "verifier_sha256": "837cc35aae1761911f950dbd26215811935d76a83f3fff169fa412e5c4d94312",
+  "scope": "C03 local independence-marker repair and continuity only",
+  "preservation": [
+    "REQ044 snapshot and B044 disposition preserved",
+    "Ten execution/handoff records appended with before/after hashes",
+    "No backend/Auth/Files/financial/AT/device/deployed/session-retention inference",
+    "4870 untouched"
+  ],
+  "review_routing": "S2B independent review required before any U0 disposition",
+  "acceptance": "U0_NOT_GRANTED"
+}

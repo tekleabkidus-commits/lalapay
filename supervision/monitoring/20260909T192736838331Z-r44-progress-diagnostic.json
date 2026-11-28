@@ -1,0 +1,54 @@
+{
+  "trigger_at_utc": "2026-09-09T19:26:24.183Z",
+  "observed_at_utc": "2026-09-09T19:27:36.838331+00:00",
+  "control_before_sha256": "274f54d72d6bc5c1e9c124bb992d66cb48dfdf1fe008a02891d74e807852cd1f",
+  "control_after_sha256": "329c56e93c224fcab452f68ca4ebf21a6ba31922ed965b310d0c29efcaa5c668",
+  "observations": [
+    {
+      "path": "supervision/reviews/S1B/r44/commands.json",
+      "bytes": 1736,
+      "sha256": "0c9f85a5db764752b21f532cc5669ae505541d7e300b2ca0ee0bb69768c4fdc0",
+      "mtime": "2026-09-09T19:04:24.395386+00:00"
+    },
+    {
+      "path": "application/app/Kernel/Errors/SafeExceptionHandler.php",
+      "bytes": 1339,
+      "sha256": "ab42afc4b03ac5b44e2d74c3c43c95d2d511cd6933830091a3763c5049cd61a1",
+      "mtime": "2026-09-09T19:23:11.962279+00:00"
+    },
+    {
+      "path": "application/app/Kernel/Diagnostics/SafeLogManager.php",
+      "bytes": 399,
+      "sha256": "2ed2222622e772fd959ec6c8904cd26e954e249dcea6daae3d2e71ac941b3fdb",
+      "mtime": "2026-09-09T19:23:11.960263+00:00"
+    },
+    {
+      "path": "application/app/Kernel/Correlation/CorrelationMiddleware.php",
+      "bytes": 475,
+      "sha256": "049216f785b4604a7a933e976b70d1439069af4de51481bdd36f91d7683c27a5",
+      "mtime": "2026-09-09T19:23:11.962795+00:00"
+    },
+    {
+      "path": "supervision/reviews/S2B/review-034/independent-tab-order-repair/COMMAND.json",
+      "bytes": 557,
+      "sha256": "3fe92c7615b049a1356dbe30c88518dc402e05369b72f54b311062e675f146f8",
+      "mtime": "2026-09-09T19:25:41.898749+00:00"
+    },
+    {
+      "path": "delivery/ui/U00/preparation-035/SOURCE-CONTRACT.json",
+      "bytes": 20955,
+      "sha256": "cedd3b33e8860668ee6711617761df543fd686c1fa1b84d4d25b65b92792935f",
+      "mtime": "2026-09-09T19:21:20.160621+00:00"
+    }
+  ],
+  "diagnostic": {
+    "target": "S1B",
+    "reason": "Three consecutive scheduled unchanged r44-output observations",
+    "read_thread": "Active turn, no items or error returned",
+    "action": "One precise diagnostic message delivered; no interruption/retry/retest",
+    "status": "AWAITING_RESPONSE_NO_STALL_CAUSE_INFERRED"
+  },
+  "other_progress": "Fresh actual application error/log/correlation files; UI review new probe outputs.",
+  "notification": "DONT_NOTIFY",
+  "stage_acceptance": "NOT_GRANTED"
+}

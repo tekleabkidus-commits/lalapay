@@ -1,0 +1,1055 @@
+{
+  "created_at_utc": "2026-09-09T11:47:42.115544+00:00",
+  "request_files": 955,
+  "frontend_inputs": 121,
+  "frontend_delta": [
+    {
+      "path": "frontend/tests/browser/shared-review-copy.spec.ts",
+      "beforeSha256": null,
+      "afterSha256": "0075b2f58340113ffcfa29a4860831ad0a5321f93273e69e82e5cfd70707e107"
+    },
+    {
+      "path": "frontend/tests/harness/dialog/main.tsx",
+      "beforeSha256": "a1292bfc6e230d422c4dc30573cf97f345057318fe8471842251d57b1d80c371",
+      "afterSha256": "47217b68b9ce66a278f4b6aacad32a68bd71685d2f26d16cfeef49dbca8df4dc"
+    },
+    {
+      "path": "frontend/tests/harness/dialog/ReviewCopyHarness.tsx",
+      "beforeSha256": null,
+      "afterSha256": "a06bb8f038c29ac1b5c5e28f6a9b0ef9ca1679824431d87c25ec5d0b91f015a8"
+    },
+    {
+      "path": "frontend/packages/design-system/src/primitives.tsx",
+      "beforeSha256": "a906702ac377bfe2a3eaf955d270281e69fa55289d6ae0312106b7262dbb46d0",
+      "afterSha256": "51ced73ca17afa21e9d48e000e58c1c7bc845e610d306a7211659741c2662594"
+    }
+  ],
+  "built_artifacts": 16,
+  "built_artifacts_unchanged": 10,
+  "software_identities": 137,
+  "source_units": [
+    {
+      "unitId": "SRC077-U0023",
+      "docId": "frontend/08",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/frontend/08-FRONTEND-STATE-MANAGEMENT.md",
+      "fileSha256": "bd7b9d3ff37c8d349ca039c741aff17b532d92c564a57b3ad40c558e5d80f11a",
+      "startLine": 45,
+      "endLine": 51,
+      "text": "```text\nUser intent begins (opens confirm dialog / starts wizard final step)\n→ mint key (uuid) bound to that intent instance\nRetry of the SAME intent (network error, MFA step-up replay) → SAME key\nUser cancels/edits inputs → intent ends → next attempt = NEW key\nSuccess/definitive rejection → key retired\n```",
+      "textSha256": "49d505702b66a2a3c7edabfc4e92d86131f55516c10fe33dd35a5685eeb3965c"
+    },
+    {
+      "unitId": "SRC077-U0026",
+      "docId": "frontend/08",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/frontend/08-FRONTEND-STATE-MANAGEMENT.md",
+      "fileSha256": "bd7b9d3ff37c8d349ca039c741aff17b532d92c564a57b3ad40c558e5d80f11a",
+      "startLine": 57,
+      "endLine": 57,
+      "text": "Every financial mutation renders: idle → confirming (dangerous-action dialog where classed) → in-flight (button locked, spinner, no duplicate submits — key protects anyway; UI prevents anxiety-clicks) → terminal (success invalidates affected scopes; failure maps catalog code to inline guidance). In-flight across navigation: intents survive route changes within the session; abandoned in-flight resolves via cache invalidation when the event lands.",
+      "textSha256": "559ea93d1b8ea6546af6d25a6f6f42e54929615f6d2b70c42e4c0d8b026582f5"
+    },
+    {
+      "unitId": "SRC077-U0036",
+      "docId": "frontend/08",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/frontend/08-FRONTEND-STATE-MANAGEMENT.md",
+      "fileSha256": "bd7b9d3ff37c8d349ca039c741aff17b532d92c564a57b3ad40c558e5d80f11a",
+      "startLine": 78,
+      "endLine": 78,
+      "text": "Transfer previews and debt-case approval payloads are versioned server state. Changes to amount/recipient end the transfer intent and require a fresh preview; worse recovery/availability consequences require explicit reconfirmation. Both transfers and write-offs have uncertain-response recovery via their original intent/receipt, never optimistic balance updates. A write-off result invalidates obligation totals and case status, but the UI must not invent a float balance delta or lifecycle transition.",
+      "textSha256": "b8736ac6d4efc12270e1f09e79173cffe6c7cbb938cf02fb655d8c097fbed425"
+    },
+    {
+      "unitId": "SRC078-U0018",
+      "docId": "frontend/09",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/frontend/09-FRONTEND-SECURITY.md",
+      "fileSha256": "75f4abbcb115671d28ec82a451b674419dd82a8987d3555857c08b0991450414",
+      "startLine": 49,
+      "endLine": 49,
+      "text": "Design-system `<DangerousDialog>`: consequence-first copy (what will happen, sourced from domain-doc semantics), context re-statement (amount/target inline), explicit affirmation (checkbox or type-to-confirm on the severe tier — block, reversal, emergency, frozen exits), audit notice line, no default-focused confirm button (focus lands on cancel), no Enter-key submit on severe tier. Which actions take which tier: severe = the `security/03` dual/MFA classes; standard = other mutations with irreversible effect.",
+      "textSha256": "036379fd160fd0f8441b1099edd634cccbbb19867d025f04c411d97aa71ae30a"
+    },
+    {
+      "unitId": "SRC079-U0009",
+      "docId": "frontend/10",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/frontend/10-FRONTEND-ACCESSIBILITY-RESPONSIVENESS.md",
+      "fileSha256": "69e0317322e786cf836d838fdd48f6d4a8a690c4f589a5300b4aae54b2d773af",
+      "startLine": 24,
+      "endLine": 24,
+      "text": "Full keyboard operability: every interactive element reachable/actionable (Tab order = visual order; roving tabindex in composite widgets); visible focus indicators always (never `outline: none` without replacement — lint); dialogs/drawers trap focus, restore to invoker on close, Esc closes (except severe-tier DangerousDialog where Esc = cancel explicitly announced); skip-to-content links on staff apps; keyboard shortcuts (if any) discoverable + remappable-later architecture, never overriding AT keys.",
+      "textSha256": "c46139343be268305b45c01cac7263fd4139df1fc3ac83c21d040cd6d36ced9e"
+    },
+    {
+      "unitId": "SRC079-U0013",
+      "docId": "frontend/10",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/frontend/10-FRONTEND-ACCESSIBILITY-RESPONSIVENESS.md",
+      "fileSha256": "69e0317322e786cf836d838fdd48f6d4a8a690c4f589a5300b4aae54b2d773af",
+      "startLine": 32,
+      "endLine": 32,
+      "text": "Every input labeled (visible label; placeholder never a label); required/format hints programmatically associated (`aria-describedby`); error messaging inline + summary block on submit-fail with links to fields; catalog-code error copy (`api/09`) written in plain language per code; the consequence lines in financial dialogs (`frontend/02 §4–5`) are part of the accessible name/description of the confirm control (screen-reader users hear what they're confirming).",
+      "textSha256": "9c3e81cd0a9d094a1981688108f58d1f3c43253f9d7bcfa7c851ab6601451bc1"
+    }
+  ],
+  "source_aspects": 6,
+  "new_semantic_facts": 0,
+  "representation": {
+    "facts": 828,
+    "units": 208,
+    "namedFactUnits": 147,
+    "unitsWithoutNamedFacts": 61,
+    "wholeUnitsAcceptedByThisRecord": 0
+  },
+  "legacy_identities": [
+    {
+      "path": "delivery/ui/U00/preparation-016/FACT-LEDGER.json",
+      "sha256": "7e0f26034b55bfcc1ca64fc292016feb53bf87f828ac83f5345a126f7880e81f"
+    },
+    {
+      "path": "delivery/ui/U00/preparation-016/CURRENT-REPRESENTATION.json",
+      "sha256": "7afd60cfb2b452821d7b4b8511f04fdafce7cdb1a674c0ad4ac54d52ffe8a33c"
+    },
+    {
+      "path": "delivery/ui/U00/preparation-016/NAVIGATION-DISCREPANCY.json",
+      "sha256": "b117eacecb63a392e44549de8f55d5d48b905e48d53e9d4fc90afe5676f7c83b"
+    },
+    {
+      "path": "delivery/ui/U00/preparation-019/FACT-LEDGER.json",
+      "sha256": "88ce2307e75d0b1a7758da98ac1d650a7ae7703a208067d1a53d4b804ca43cc2"
+    },
+    {
+      "path": "delivery/ui/U00/preparation-019/CURRENT-REPRESENTATION.json",
+      "sha256": "edf0c2ac3c81302dfb3d26a1a474a4b6a3cdbdfdf465d5d2c50661ae33d6d4be"
+    },
+    {
+      "path": "delivery/ui/U00/preparation-019/NAVIGATION-DISCREPANCY.json",
+      "sha256": "0733e252e8745d040b65e0d9c05b55e89b30ae561f4ee5928eb69223ce0b0228"
+    },
+    {
+      "path": "delivery/ui/U00/preparation-022/FACT-LEDGER.json",
+      "sha256": "1de32c68b4d315869a9420a26a67048c2de4bf9772cd54eb5d07e4689d35aef3"
+    },
+    {
+      "path": "delivery/ui/U00/preparation-022/CURRENT-REPRESENTATION.json",
+      "sha256": "f7a40df4d36a27ac92205c8b8e7004ca0d28d01fcd602bbfd7a04461198e9bf6"
+    },
+    {
+      "path": "delivery/ui/U00/preparation-022/NAVIGATION-DISCREPANCY.json",
+      "sha256": "d26e4a8df633756f76077097a27e85e520fe5daf668fa3823826a340afd9126f"
+    },
+    {
+      "path": "delivery/ui/U00/preparation-025/FACT-LEDGER.json",
+      "sha256": "4ed33a9ccec647ecc2486cb63f73080ab5b17e7dc57b7c72aa120a2b4c6388ae"
+    },
+    {
+      "path": "delivery/ui/U00/preparation-025/CURRENT-REPRESENTATION.json",
+      "sha256": "93a008cf49860a59791462097d8ceacde0e6243d233b4a44a908f9fb69d0afde"
+    },
+    {
+      "path": "delivery/ui/U00/preparation-025/NAVIGATION-DISCREPANCY.json",
+      "sha256": "1be25e6346b5398eb2bad873369109fe14e25e83caa3b1fb98be9087af168718"
+    },
+    {
+      "path": "delivery/ui/U00/preparation-027/FACT-LEDGER.json",
+      "sha256": "6e302dd67756c590cb5e4739e044f74a8ddc0101c79bfa06b11e52b2ccc1c924"
+    },
+    {
+      "path": "delivery/ui/U00/preparation-027/CURRENT-REPRESENTATION.json",
+      "sha256": "3867f11c2be9edd94e6bc48de37b7d00eccc0e64a6058bf3f16f45f35b0143dd"
+    },
+    {
+      "path": "delivery/ui/U00/preparation-027/NAVIGATION-DISCREPANCY.json",
+      "sha256": "25b5816c44f67888980356417730dc79d0056c15020ad137cd8c772ecfa8b974"
+    },
+    {
+      "path": "delivery/ui/U00/preparation-028/FACT-LEDGER.json",
+      "sha256": "9882bbf174d441c84a1ecedf98aee9f66d4adb006ef68cb2ce8d01677dc3139a"
+    },
+    {
+      "path": "delivery/ui/U00/preparation-028/CURRENT-REPRESENTATION.json",
+      "sha256": "bd74c7b5c932f3ce1582c378dea821f1bff73ef28db575430c9dcc2c1add50e8"
+    },
+    {
+      "path": "delivery/ui/U00/preparation-028/NAVIGATION-DISCREPANCY.json",
+      "sha256": "c446da473e882d01c854c51b1d80a275b7dbc2099e749cd4487ebb99e542486e"
+    },
+    {
+      "path": "delivery/ui/U00/preparation-029/FACT-LEDGER.json",
+      "sha256": "4230eb9737ce6a864b524e185a131d7f091843f1ac61b2197636a952864de83f"
+    },
+    {
+      "path": "delivery/ui/U00/preparation-029/CURRENT-REPRESENTATION.json",
+      "sha256": "95abb3f6896daf38c560c749f44ac9e2f72eda8d5f84c04dfc6b75d13f47ecf8"
+    },
+    {
+      "path": "delivery/ui/U00/preparation-029/NAVIGATION-DISCREPANCY.json",
+      "sha256": "0f76c2b687baf4b8a80f5c76f163d03053946573e5c8616aa7ac3bc24d1bec88"
+    },
+    {
+      "path": "delivery/ui/U00/preparation-028/REMAINDER-AUDIT.json",
+      "sha256": "70b39e72b4e9fd94bea435da30a8b31dc652c59b4bcaa128cef7ee2f3111c2cd"
+    },
+    {
+      "path": "delivery/ui/U00/semantic-004/FACT-LEDGER.json",
+      "sha256": "9f68c92739ce56c85b9510791aeb11353a1ade55cc01a6d71e71853fbfa1a753"
+    },
+    {
+      "path": "delivery/ui/U00/semantic-004/NAVIGATION-DISCREPANCY.json",
+      "sha256": "8d551fbb2020b3dcb05cbc6fa17bdaa08b3d12fc04cf25242f358ecbd29eb1f6"
+    },
+    {
+      "path": "delivery/ui/U00/U0.01/source-coverage.csv",
+      "sha256": "266bf1f1295402f79753d1ece0c93528e5900335585a8b1504bf497ba6449e05"
+    },
+    {
+      "path": "implementation-playbook-1.0.1/registers/SOURCE-UNITS.csv",
+      "sha256": "fc8487a03a9c4e16ef534fd8d5457fd2d4444fa5b0b9c88b84b1579b2e965117"
+    },
+    {
+      "path": "implementation-playbook-1.0.1/registers/SOURCE-DOCUMENTS.csv",
+      "sha256": "664bac2c58d793d984a80633a2990818ffe29e0a7c44ee8c24ad4f71e9058145"
+    }
+  ],
+  "legacy_queue_qualification": "REQ030 does not resupply semantic-004/UNIT-RECONCILIATION-QUEUE.json. Its124-gap history remains in unchanged frozen prior evidence; no new030 byte verification of that omitted file is claimed.",
+  "producer_runs": [
+    {
+      "run": "baseline-20260909T093711Z",
+      "inputs": 121,
+      "commands": [
+        {
+          "command": [
+            "npm",
+            "run",
+            "typecheck"
+          ],
+          "cwd": "C:\\Users\\Kidus\\Documents\\ChatGPT\\Lapay\\frontend\\.verification\\consent-repair-030-baseline-20260909T093711Z\\frontend",
+          "start": "2026-09-09T09:37:12.535677+00:00",
+          "end": "2026-09-09T09:37:20.096109+00:00",
+          "exitCode": 0,
+          "stdoutSha256": "920dd0a167c6bce0d87dfd7108c88d3238eb0df1815165af70b08b781bfea458",
+          "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "command": [
+            "npm",
+            "run",
+            "check:boundaries"
+          ],
+          "cwd": "C:\\Users\\Kidus\\Documents\\ChatGPT\\Lapay\\frontend\\.verification\\consent-repair-030-baseline-20260909T093711Z\\frontend",
+          "start": "2026-09-09T09:37:20.097487+00:00",
+          "end": "2026-09-09T09:37:21.981147+00:00",
+          "exitCode": 0,
+          "stdoutSha256": "10e948cdb297e0f42e3815ad075fa9b53545acea6a0420c223e9cec59a23e329",
+          "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "command": [
+            "npx",
+            "playwright",
+            "test",
+            "--config",
+            "playwright.repair.config.ts"
+          ],
+          "cwd": "C:\\Users\\Kidus\\Documents\\ChatGPT\\Lapay\\frontend\\.verification\\consent-repair-030-baseline-20260909T093711Z\\frontend",
+          "start": "2026-09-09T09:37:21.982990+00:00",
+          "end": "2026-09-09T09:38:17.222793+00:00",
+          "exitCode": 1,
+          "stdoutSha256": "0ef8d363e6d2a52d684600e480801430dba311a6c9dad5f7b4ec51c94aa78647",
+          "stderrSha256": "06e8e0668b86d48368853eee5c205e11b04cd021a1869df1d533ae9d7c8edd35"
+        }
+      ],
+      "browser_stats": {
+        "startTime": "2026-09-09T09:37:24.817Z",
+        "duration": 52318.552,
+        "expected": 0,
+        "skipped": 0,
+        "unexpected": 8,
+        "flaky": 0
+      },
+      "input_drift": []
+    },
+    {
+      "run": "fixed-20260909T093906Z",
+      "inputs": 121,
+      "commands": [
+        {
+          "command": [
+            "npm",
+            "run",
+            "typecheck"
+          ],
+          "cwd": "C:\\Users\\Kidus\\Documents\\ChatGPT\\Lapay\\frontend\\.verification\\consent-repair-030-fixed-20260909T093906Z\\frontend",
+          "start": "2026-09-09T09:39:06.709981+00:00",
+          "end": "2026-09-09T09:39:14.184781+00:00",
+          "exitCode": 0,
+          "stdoutSha256": "920dd0a167c6bce0d87dfd7108c88d3238eb0df1815165af70b08b781bfea458",
+          "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "command": [
+            "npm",
+            "run",
+            "check:boundaries"
+          ],
+          "cwd": "C:\\Users\\Kidus\\Documents\\ChatGPT\\Lapay\\frontend\\.verification\\consent-repair-030-fixed-20260909T093906Z\\frontend",
+          "start": "2026-09-09T09:39:14.186564+00:00",
+          "end": "2026-09-09T09:39:16.022260+00:00",
+          "exitCode": 0,
+          "stdoutSha256": "10e948cdb297e0f42e3815ad075fa9b53545acea6a0420c223e9cec59a23e329",
+          "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "command": [
+            "npx",
+            "playwright",
+            "test",
+            "--config",
+            "playwright.repair.config.ts"
+          ],
+          "cwd": "C:\\Users\\Kidus\\Documents\\ChatGPT\\Lapay\\frontend\\.verification\\consent-repair-030-fixed-20260909T093906Z\\frontend",
+          "start": "2026-09-09T09:39:16.023688+00:00",
+          "end": "2026-09-09T09:40:11.630406+00:00",
+          "exitCode": 1,
+          "stdoutSha256": "583cc092eaa618d4a7ca78d76ff9ac71de568498b9b99d256a6609fe5a224bec",
+          "stderrSha256": "da3283edefd7e4fc347f15e8373010e7981bde4f9762f6faa2523fe025a88982"
+        }
+      ],
+      "browser_stats": {
+        "startTime": "2026-09-09T09:39:18.872Z",
+        "duration": 52685.903000000006,
+        "expected": 0,
+        "skipped": 0,
+        "unexpected": 8,
+        "flaky": 0
+      },
+      "input_drift": []
+    },
+    {
+      "run": "fixed-20260909T094147Z",
+      "inputs": 121,
+      "commands": [
+        {
+          "command": [
+            "npm",
+            "run",
+            "typecheck"
+          ],
+          "cwd": "C:\\Users\\Kidus\\Documents\\ChatGPT\\Lapay\\frontend\\.verification\\consent-repair-030-fixed-20260909T094147Z\\frontend",
+          "start": "2026-09-09T09:41:48.295010+00:00",
+          "end": "2026-09-09T09:41:55.257883+00:00",
+          "exitCode": 0,
+          "stdoutSha256": "920dd0a167c6bce0d87dfd7108c88d3238eb0df1815165af70b08b781bfea458",
+          "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "command": [
+            "npm",
+            "run",
+            "check:boundaries"
+          ],
+          "cwd": "C:\\Users\\Kidus\\Documents\\ChatGPT\\Lapay\\frontend\\.verification\\consent-repair-030-fixed-20260909T094147Z\\frontend",
+          "start": "2026-09-09T09:41:55.259708+00:00",
+          "end": "2026-09-09T09:41:57.095588+00:00",
+          "exitCode": 0,
+          "stdoutSha256": "10e948cdb297e0f42e3815ad075fa9b53545acea6a0420c223e9cec59a23e329",
+          "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "command": [
+            "npx",
+            "playwright",
+            "test",
+            "--config",
+            "playwright.repair.config.ts"
+          ],
+          "cwd": "C:\\Users\\Kidus\\Documents\\ChatGPT\\Lapay\\frontend\\.verification\\consent-repair-030-fixed-20260909T094147Z\\frontend",
+          "start": "2026-09-09T09:41:57.096602+00:00",
+          "end": "2026-09-09T09:42:17.113550+00:00",
+          "exitCode": 0,
+          "stdoutSha256": "f16d4a56a485b2902f8a3c5329309dde1c59ee9593da1551b71e6248c174fb18",
+          "stderrSha256": "096b4eed44a3270e0806d99a1f122addce4601a5b98e8a6581d4d0ba29e94516"
+        }
+      ],
+      "browser_stats": {
+        "startTime": "2026-09-09T09:41:59.881Z",
+        "duration": 17160.162,
+        "expected": 8,
+        "skipped": 0,
+        "unexpected": 0,
+        "flaky": 0
+      },
+      "input_drift": []
+    },
+    {
+      "run": "20260909T094327Z",
+      "inputs": 121,
+      "commands": [
+        {
+          "command": [
+            "npm",
+            "run",
+            "typecheck"
+          ],
+          "cwd": "C:\\Users\\Kidus\\Documents\\ChatGPT\\Lapay\\frontend\\.verification\\preparation-030-20260909T094327Z\\frontend",
+          "start": "2026-09-09T09:43:28.021521+00:00",
+          "end": "2026-09-09T09:43:34.920596+00:00",
+          "exitCode": 0,
+          "stdout": "01-stdout.log",
+          "stdoutSha256": "920dd0a167c6bce0d87dfd7108c88d3238eb0df1815165af70b08b781bfea458",
+          "stderr": "01-stderr.log",
+          "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "command": [
+            "npm",
+            "run",
+            "check:boundaries"
+          ],
+          "cwd": "C:\\Users\\Kidus\\Documents\\ChatGPT\\Lapay\\frontend\\.verification\\preparation-030-20260909T094327Z\\frontend",
+          "start": "2026-09-09T09:43:34.921901+00:00",
+          "end": "2026-09-09T09:43:36.746115+00:00",
+          "exitCode": 0,
+          "stdout": "02-stdout.log",
+          "stdoutSha256": "10e948cdb297e0f42e3815ad075fa9b53545acea6a0420c223e9cec59a23e329",
+          "stderr": "02-stderr.log",
+          "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "command": [
+            "npm",
+            "test"
+          ],
+          "cwd": "C:\\Users\\Kidus\\Documents\\ChatGPT\\Lapay\\frontend\\.verification\\preparation-030-20260909T094327Z\\frontend",
+          "start": "2026-09-09T09:43:36.747295+00:00",
+          "end": "2026-09-09T09:43:39.489241+00:00",
+          "exitCode": 0,
+          "stdout": "03-stdout.log",
+          "stdoutSha256": "57eb4945ccf67d0fd512deaf498a753e44038bac9f4f29c1b55aef78f74c923c",
+          "stderr": "03-stderr.log",
+          "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "command": [
+            "npm",
+            "run",
+            "build"
+          ],
+          "cwd": "C:\\Users\\Kidus\\Documents\\ChatGPT\\Lapay\\frontend\\.verification\\preparation-030-20260909T094327Z\\frontend",
+          "start": "2026-09-09T09:43:39.491100+00:00",
+          "end": "2026-09-09T09:43:44.608849+00:00",
+          "exitCode": 0,
+          "stdout": "04-stdout.log",
+          "stdoutSha256": "17dfbbe6bbebc170d393346b4663f0f95db01501daf2066cfd06737a79f4944b",
+          "stderr": "04-stderr.log",
+          "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "command": [
+            "npm",
+            "run",
+            "check:artifacts"
+          ],
+          "cwd": "C:\\Users\\Kidus\\Documents\\ChatGPT\\Lapay\\frontend\\.verification\\preparation-030-20260909T094327Z\\frontend",
+          "start": "2026-09-09T09:43:44.610503+00:00",
+          "end": "2026-09-09T09:43:45.731967+00:00",
+          "exitCode": 0,
+          "stdout": "05-stdout.log",
+          "stdoutSha256": "489ab550580f19040717ba6558bc45e466aadc4aca81253c1961234ec5d4faa2",
+          "stderr": "05-stderr.log",
+          "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "command": [
+            "npm",
+            "run",
+            "test:browser"
+          ],
+          "cwd": "C:\\Users\\Kidus\\Documents\\ChatGPT\\Lapay\\frontend\\.verification\\preparation-030-20260909T094327Z\\frontend",
+          "start": "2026-09-09T09:43:45.733747+00:00",
+          "end": "2026-09-09T09:50:29.714084+00:00",
+          "exitCode": 0,
+          "stdout": "06-stdout.log",
+          "stdoutSha256": "715b044628878e8fbb6f777378de38778e68b100b15770ce858b3660a35055af",
+          "stderr": "06-stderr.log",
+          "stderrSha256": "575dd9993a691c8b222add8c94e1bb39b43f6fd7daabd06aecc3501bf3eb6547"
+        }
+      ],
+      "browser_stats": {
+        "startTime": "2026-09-09T09:43:47.923Z",
+        "duration": 401717.025,
+        "expected": 163,
+        "skipped": 0,
+        "unexpected": 0,
+        "flaky": 0
+      },
+      "input_drift": []
+    }
+  ],
+  "producer_resolution_failure_traces": [
+    {
+      "trace": "snapshot/delivery/ui/U00/preparation-030/baseline-20260909T093711Z/test-results/shared-review-copy-actual--097e4-ut-keeping-checkbox-consent/trace.zip",
+      "live_shared_module_urls": [
+        "http://127.0.0.1:4999/@fs/C:/Users/Kidus/Documents/ChatGPT/Lapay/frontend/packages/design-system/src/primitives.tsx"
+      ],
+      "qualification": "Network URL evidence supports external live module resolution; no archived response-body byte identity is claimed."
+    },
+    {
+      "trace": "snapshot/delivery/ui/U00/preparation-030/baseline-20260909T093711Z/test-results/shared-review-copy-actual--b2c57-g-the-unchanged-typed-input/trace.zip",
+      "live_shared_module_urls": [
+        "http://127.0.0.1:4999/@fs/C:/Users/Kidus/Documents/ChatGPT/Lapay/frontend/packages/design-system/src/primitives.tsx"
+      ],
+      "qualification": "Network URL evidence supports external live module resolution; no archived response-body byte identity is claimed."
+    },
+    {
+      "trace": "snapshot/delivery/ui/U00/preparation-030/baseline-20260909T093711Z/test-results/shared-review-copy-shared--06758-and-preserve-editable-draft/trace.zip",
+      "live_shared_module_urls": [
+        "http://127.0.0.1:4999/@fs/C:/Users/Kidus/Documents/ChatGPT/Lapay/frontend/packages/design-system/src/primitives.tsx"
+      ],
+      "qualification": "Network URL evidence supports external live module resolution; no archived response-body byte identity is claimed."
+    },
+    {
+      "trace": "snapshot/delivery/ui/U00/preparation-030/baseline-20260909T093711Z/test-results/shared-review-copy-shared--0718b-and-preserve-editable-draft/trace.zip",
+      "live_shared_module_urls": [
+        "http://127.0.0.1:4999/@fs/C:/Users/Kidus/Documents/ChatGPT/Lapay/frontend/packages/design-system/src/primitives.tsx"
+      ],
+      "qualification": "Network URL evidence supports external live module resolution; no archived response-body byte identity is claimed."
+    },
+    {
+      "trace": "snapshot/delivery/ui/U00/preparation-030/baseline-20260909T093711Z/test-results/shared-review-copy-shared--21cc2-and-preserve-editable-draft/trace.zip",
+      "live_shared_module_urls": [
+        "http://127.0.0.1:4999/@fs/C:/Users/Kidus/Documents/ChatGPT/Lapay/frontend/packages/design-system/src/primitives.tsx"
+      ],
+      "qualification": "Network URL evidence supports external live module resolution; no archived response-body byte identity is claimed."
+    },
+    {
+      "trace": "snapshot/delivery/ui/U00/preparation-030/baseline-20260909T093711Z/test-results/shared-review-copy-shared--687c8-and-preserve-editable-draft/trace.zip",
+      "live_shared_module_urls": [
+        "http://127.0.0.1:4999/@fs/C:/Users/Kidus/Documents/ChatGPT/Lapay/frontend/packages/design-system/src/primitives.tsx"
+      ],
+      "qualification": "Network URL evidence supports external live module resolution; no archived response-body byte identity is claimed."
+    },
+    {
+      "trace": "snapshot/delivery/ui/U00/preparation-030/baseline-20260909T093711Z/test-results/shared-review-copy-shared--af615-and-preserve-editable-draft/trace.zip",
+      "live_shared_module_urls": [
+        "http://127.0.0.1:4999/@fs/C:/Users/Kidus/Documents/ChatGPT/Lapay/frontend/packages/design-system/src/primitives.tsx"
+      ],
+      "qualification": "Network URL evidence supports external live module resolution; no archived response-body byte identity is claimed."
+    },
+    {
+      "trace": "snapshot/delivery/ui/U00/preparation-030/baseline-20260909T093711Z/test-results/shared-review-copy-shared--c93a5-and-preserve-editable-draft/trace.zip",
+      "live_shared_module_urls": [
+        "http://127.0.0.1:4999/@fs/C:/Users/Kidus/Documents/ChatGPT/Lapay/frontend/packages/design-system/src/primitives.tsx"
+      ],
+      "qualification": "Network URL evidence supports external live module resolution; no archived response-body byte identity is claimed."
+    },
+    {
+      "trace": "snapshot/delivery/ui/U00/preparation-030/fixed-20260909T093906Z/test-results/shared-review-copy-actual--097e4-ut-keeping-checkbox-consent/trace.zip",
+      "live_shared_module_urls": [
+        "http://127.0.0.1:4999/@fs/C:/Users/Kidus/Documents/ChatGPT/Lapay/frontend/packages/design-system/src/primitives.tsx"
+      ],
+      "qualification": "Network URL evidence supports external live module resolution; no archived response-body byte identity is claimed."
+    },
+    {
+      "trace": "snapshot/delivery/ui/U00/preparation-030/fixed-20260909T093906Z/test-results/shared-review-copy-actual--b2c57-g-the-unchanged-typed-input/trace.zip",
+      "live_shared_module_urls": [
+        "http://127.0.0.1:4999/@fs/C:/Users/Kidus/Documents/ChatGPT/Lapay/frontend/packages/design-system/src/primitives.tsx"
+      ],
+      "qualification": "Network URL evidence supports external live module resolution; no archived response-body byte identity is claimed."
+    },
+    {
+      "trace": "snapshot/delivery/ui/U00/preparation-030/fixed-20260909T093906Z/test-results/shared-review-copy-shared--06758-and-preserve-editable-draft/trace.zip",
+      "live_shared_module_urls": [
+        "http://127.0.0.1:4999/@fs/C:/Users/Kidus/Documents/ChatGPT/Lapay/frontend/packages/design-system/src/primitives.tsx"
+      ],
+      "qualification": "Network URL evidence supports external live module resolution; no archived response-body byte identity is claimed."
+    },
+    {
+      "trace": "snapshot/delivery/ui/U00/preparation-030/fixed-20260909T093906Z/test-results/shared-review-copy-shared--0718b-and-preserve-editable-draft/trace.zip",
+      "live_shared_module_urls": [
+        "http://127.0.0.1:4999/@fs/C:/Users/Kidus/Documents/ChatGPT/Lapay/frontend/packages/design-system/src/primitives.tsx"
+      ],
+      "qualification": "Network URL evidence supports external live module resolution; no archived response-body byte identity is claimed."
+    },
+    {
+      "trace": "snapshot/delivery/ui/U00/preparation-030/fixed-20260909T093906Z/test-results/shared-review-copy-shared--21cc2-and-preserve-editable-draft/trace.zip",
+      "live_shared_module_urls": [
+        "http://127.0.0.1:4999/@fs/C:/Users/Kidus/Documents/ChatGPT/Lapay/frontend/packages/design-system/src/primitives.tsx"
+      ],
+      "qualification": "Network URL evidence supports external live module resolution; no archived response-body byte identity is claimed."
+    },
+    {
+      "trace": "snapshot/delivery/ui/U00/preparation-030/fixed-20260909T093906Z/test-results/shared-review-copy-shared--687c8-and-preserve-editable-draft/trace.zip",
+      "live_shared_module_urls": [
+        "http://127.0.0.1:4999/@fs/C:/Users/Kidus/Documents/ChatGPT/Lapay/frontend/packages/design-system/src/primitives.tsx"
+      ],
+      "qualification": "Network URL evidence supports external live module resolution; no archived response-body byte identity is claimed."
+    },
+    {
+      "trace": "snapshot/delivery/ui/U00/preparation-030/fixed-20260909T093906Z/test-results/shared-review-copy-shared--af615-and-preserve-editable-draft/trace.zip",
+      "live_shared_module_urls": [
+        "http://127.0.0.1:4999/@fs/C:/Users/Kidus/Documents/ChatGPT/Lapay/frontend/packages/design-system/src/primitives.tsx"
+      ],
+      "qualification": "Network URL evidence supports external live module resolution; no archived response-body byte identity is claimed."
+    },
+    {
+      "trace": "snapshot/delivery/ui/U00/preparation-030/fixed-20260909T093906Z/test-results/shared-review-copy-shared--c93a5-and-preserve-editable-draft/trace.zip",
+      "live_shared_module_urls": [
+        "http://127.0.0.1:4999/@fs/C:/Users/Kidus/Documents/ChatGPT/Lapay/frontend/packages/design-system/src/primitives.tsx"
+      ],
+      "qualification": "Network URL evidence supports external live module resolution; no archived response-body byte identity is claimed."
+    }
+  ],
+  "integration": {
+    "base": "S2A-REQ-029",
+    "fixedRun": "fixed-20260909T094147Z",
+    "files": [
+      {
+        "path": "frontend/packages/design-system/src/primitives.tsx",
+        "beforeSha256": "a906702ac377bfe2a3eaf955d270281e69fa55289d6ae0312106b7262dbb46d0",
+        "draftSha256": "51ced73ca17afa21e9d48e000e58c1c7bc845e610d306a7211659741c2662594",
+        "afterSha256": "51ced73ca17afa21e9d48e000e58c1c7bc845e610d306a7211659741c2662594",
+        "differenceFromExecutedDraft": "NONE"
+      },
+      {
+        "path": "frontend/tests/harness/dialog/main.tsx",
+        "beforeSha256": "a1292bfc6e230d422c4dc30573cf97f345057318fe8471842251d57b1d80c371",
+        "draftSha256": "47217b68b9ce66a278f4b6aacad32a68bd71685d2f26d16cfeef49dbca8df4dc",
+        "afterSha256": "47217b68b9ce66a278f4b6aacad32a68bd71685d2f26d16cfeef49dbca8df4dc",
+        "differenceFromExecutedDraft": "NONE"
+      },
+      {
+        "path": "frontend/tests/harness/dialog/ReviewCopyHarness.tsx",
+        "beforeSha256": null,
+        "draftSha256": "a06bb8f038c29ac1b5c5e28f6a9b0ef9ca1679824431d87c25ec5d0b91f015a8",
+        "afterSha256": "a06bb8f038c29ac1b5c5e28f6a9b0ef9ca1679824431d87c25ec5d0b91f015a8",
+        "differenceFromExecutedDraft": "NONE"
+      },
+      {
+        "path": "frontend/tests/browser/shared-review-copy.spec.ts",
+        "beforeSha256": null,
+        "draftSha256": "6fabd3620297d29388fe6aa9f2b5d6e6b07e7ed593dcb0ca67ad707ba7cd0c73",
+        "afterSha256": "0075b2f58340113ffcfa29a4860831ad0a5321f93273e69e82e5cfd70707e107",
+        "differenceFromExecutedDraft": "4999-to4320 only"
+      }
+    ],
+    "changesBeyondFourFiles": [],
+    "packageResolution": "Corrected local package junctions; initial fixed attempt did not load draft and is preserved as failed tooling qualification."
+  },
+  "records": [
+    {
+      "path": "delivery/ui/U00/EXECUTION.md",
+      "REQ029_prefix_preserved": true,
+      "progress_prefix_verified": true,
+      "sha256": "cce2985b1d709d39c98c58f1609da3dec34462bab87f32405d4a258cb17f7bbc"
+    },
+    {
+      "path": "claude-codex-stage-kit-1.0.1/ui/U00/SESSION-HANDOFF.md",
+      "REQ029_prefix_preserved": true,
+      "progress_prefix_verified": true,
+      "sha256": "45501ef04a324d3d79417a1603e8f49e4382317037ce609a251c1c2a3871b1ed"
+    },
+    {
+      "path": "delivery/ui/U00/U0.01/EXECUTION.md",
+      "REQ029_prefix_preserved": true,
+      "progress_prefix_verified": true,
+      "sha256": "7150c36df37b038dc7f4446d87c9f0cbedd022775ae644e7856975d25f507a90"
+    },
+    {
+      "path": "claude-codex-stage-kit-1.0.1/ui/U00/U0.01/SESSION-HANDOFF.md",
+      "REQ029_prefix_preserved": true,
+      "progress_prefix_verified": true,
+      "sha256": "94a0125cc529c5ba543b9205bea74a2797671b18d8eafc8caeb64cee1e6d185c"
+    },
+    {
+      "path": "delivery/ui/U00/U0.02/EXECUTION.md",
+      "REQ029_prefix_preserved": true,
+      "progress_prefix_verified": true,
+      "sha256": "718a24e58078ff5d8d390f244e54978e67cdc0a09c29437aa45c787ee36e50db"
+    },
+    {
+      "path": "claude-codex-stage-kit-1.0.1/ui/U00/U0.02/SESSION-HANDOFF.md",
+      "REQ029_prefix_preserved": true,
+      "progress_prefix_verified": true,
+      "sha256": "e0f875ab1f84a586b1193ca34a23f1f6f48cace51b790f2b43ff52676a8ea0f8"
+    },
+    {
+      "path": "delivery/ui/U00/U0.03/EXECUTION.md",
+      "REQ029_prefix_preserved": true,
+      "progress_prefix_verified": true,
+      "sha256": "7e42c33bf0d77e24c01a5d9baec05380ae4ac95448683ed22ea784e7ae8eed1c"
+    },
+    {
+      "path": "claude-codex-stage-kit-1.0.1/ui/U00/U0.03/SESSION-HANDOFF.md",
+      "REQ029_prefix_preserved": true,
+      "progress_prefix_verified": true,
+      "sha256": "234cb033d112c960f9b5e895a5c2aed262f7337fdc926e4d4ba651a6c3e009c4"
+    },
+    {
+      "path": "delivery/ui/U00/U0.04/EXECUTION.md",
+      "REQ029_prefix_preserved": true,
+      "progress_prefix_verified": true,
+      "sha256": "c5b9af4535b898f5f614796d3032d17ab0c34e51f21aaa528a2db95f96252388"
+    },
+    {
+      "path": "claude-codex-stage-kit-1.0.1/ui/U00/U0.04/SESSION-HANDOFF.md",
+      "REQ029_prefix_preserved": true,
+      "progress_prefix_verified": true,
+      "sha256": "39b9e6f88dad8dc5fde9f95b315401c7356e2a6b631e7ddabff7906a91c2e9ca"
+    }
+  ],
+  "paired_final_appends": 5,
+  "prior_dispositions": {
+    "028": {
+      "reportPath": "supervision/reviews/S2B/review-028/S2B-SEM-028.md",
+      "reportSha256": "0cc093966d72ae6ac076fc15614c88b7818ae1903763bc11b7105b9ea1818d31",
+      "manifestPath": "supervision/reviews/S2B/review-028/REPORT-MANIFEST.json",
+      "manifestSha256": "598c0b3d55049bb3b5b31eaf7ae93652853b1fdeee1b9617d9411784886142da",
+      "factReviewPath": "supervision/reviews/S2B/review-028/FACT-REVIEW.csv",
+      "factReviewSha256": "1801eca1a471659b007f446737d9ebf853b6f6d9d51e682304bfa244a70f1800",
+      "verifiedFiles": 364,
+      "disposition": "PASS_SCOPED_74_QUALIFIED_INTERPRETATIONS_AND_80UNIT_REMAINDER_CLASSIFICATION_NO_FINDINGS",
+      "confidence": "high",
+      "evidence": "74literalASTfacts/12disjointunits/410fullcontexts21docs and80remainder texts.763facts140/208/68unnamed;19substantive61structural classifications, ofwhich12newly named/seven029pending. Allstructuralidentityretained/unnamed/open.7inside967/5outsideinside208; allpriorledgers/original967exact195/124 preserved. FirstBcapture/verifierPASS;52mappedinputs(49listedvalidationinputs)6outputs,29literalprepreplacements plus separately disclosed additionaledits. Ten027prefixes/twointermediatehashes/fivefinalpairs/B0261058/B027304verified. Same135software026/027/no newruntime checks/resources.",
+      "qualifications": "Manual externalreference/linkage/policyproof/providerfinality andMFA; funding completedupload/scanpending submission versus AVAILABLEreview/backend09broadwordingownerjoin, authoritativepersisteddigest/null/immutabletuple/dualonlyAPPROVED/withdrawatomic/oneopen/tenantdigestblocklist/cashoutadvisoryatentrybindingatexecution/noreserve. Feature/emergency/lifecycle distinction, actualmobile/presence/reveal/copy/requiredjourneys/routeandpermissioncontractsOPEN. OriginalAhashprefixfailure/no fullraw andBexploratoryglobJSON/truncatedreadhelperqualifications retained. No financial/authFiles/AT/device/locale/deployed/owner/wholeunit/U0acceptance.",
+      "AReview": "Full final report read, all364entries/exact74-row hash verified.029source and030software remain separate pending reviews."
+    },
+    "029": {
+      "reportPath": "supervision/reviews/S2B/review-029/S2B-SEM-029.md",
+      "reportSha256": "d42ded01e4801c3f2a154ba034f050e4bc3524d44cdfe747e6d3f3dd215ccfd1",
+      "manifestPath": "supervision/reviews/S2B/review-029/REPORT-MANIFEST.json",
+      "manifestSha256": "6a6ee1d838e5ce262a18fbef8c35edb9c6357dfb6104a861a71ab244001a4265",
+      "factReviewPath": "supervision/reviews/S2B/review-029/FACT-REVIEW.csv",
+      "factReviewSha256": "48b5c2d8db47a5f17e1d57f215c1e252eb217cffeed2f26acb3c9fb3771230ce",
+      "verifiedFiles": 349,
+      "disposition": "PASS_SCOPED_65_QUALIFIED_AGENT_ADDENDUM_INTERPRETATIONS_NO_FINDINGS",
+      "confidence": "high",
+      "evidence": "65literalASTfacts7disjointnewunits276fullcontexts13docs, all7outside967inside208.828facts147/20861unnamed exactB028structuralIDs; allimplementationOPEN/zero wholeunitacceptance. Original967exact195/124, allpriorledgers/allocations preserved. FirstBcapture/verifierPASS;48mappedinputs(44listedvalidationinputs)6outputs093004Z/raw;26validator16capture literaltransformations plusdeclaredadditionaledits qualified. Tenexact028prefix/fivefinalpairs/B0261058/B027304verified. Same135software/no newsoftwarechecks/resources.",
+      "qualifications": "DefaultOFF/currenthierarchy/lifecycle/explicitlimits/permission/allowance/MFA/emergency; safeparentgross/ownavailability versusprivatechilddebt/net, previewbinding versuscompactapi04DTOjoin; uncertainunchangedkey versusdefinitiverejectionfreshkey; immutablecreatorboundintent/receipt/fullcorrection/AVAILABLE/debt/refusal; perlimitday/delta/atomiccashhonesty. Api02providerlineage/playerfinality doesnotgrantagentown-accountstatementroute/DTO/permission/basis. ImmutableoldFINAL/correctionnotice/pinnedpages/truezero versusnull/unavailable/no timerproof/no walletmutation. Requirednineacceptancefacts notexhaustivesourceclosure. Readhelper nonexistentdomain/outofrange/nofullraw andunarchivedanchor qualifiers retained; historicalB028pendingtruthful. NoAuth/Files/finance/provider/AT/device/locale/deployed/owner/wholeunit/U0acceptance.",
+      "AReview": "Full finalreport read, all349entries/exact65-row hash verified.030sharedrepair remains independently pending."
+    }
+  },
+  "independent_commands": [
+    {
+      "name": "install",
+      "command": [
+        "npm.cmd",
+        "ci",
+        "--ignore-scripts",
+        "--prefer-offline",
+        "--no-audit",
+        "--cache",
+        "C:\\Users\\Kidus\\Documents\\ChatGPT\\Lapay\\supervision\\reviews\\S2B\\review-030\\npm-cache"
+      ],
+      "cwd": "C:\\Users\\Kidus\\Documents\\ChatGPT\\Lapay\\supervision\\reviews\\S2B\\review-030\\frontend",
+      "start_utc": "2026-09-09T11:31:37.923410+00:00",
+      "end_utc": "2026-09-09T11:31:40.583009+00:00",
+      "exit_code": 0,
+      "stdout": "install-stdout.log",
+      "stderr": "install-stderr.log",
+      "stdout_sha256": "386e13decdf15c74bbf6af651722ef61b20ae874671f5beccba57df514f84c85",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "resolution",
+      "command": [
+        "node",
+        "--input-type=module",
+        "-e",
+        "import {realpathSync,readFileSync} from 'node:fs';import {createHash} from 'node:crypto';import {createRequire} from 'node:module';const req=createRequire(import.meta.url);const p=realpathSync(req.resolve('@lalapay/design-system'));const h=createHash('sha256').update(readFileSync(p.replace(/index\\.tsx?$/, 'primitives.tsx'))).digest('hex');if(!p.replaceAll(String.fromCharCode(92),'/').includes('/review-030/frontend/'))throw Error(p);console.log(JSON.stringify({resolved:p,primitivesSha256:h}));"
+      ],
+      "cwd": "C:\\Users\\Kidus\\Documents\\ChatGPT\\Lapay\\supervision\\reviews\\S2B\\review-030\\frontend",
+      "start_utc": "2026-09-09T11:31:40.587342+00:00",
+      "end_utc": "2026-09-09T11:31:40.668849+00:00",
+      "exit_code": 0,
+      "stdout": "resolution-stdout.log",
+      "stderr": "resolution-stderr.log",
+      "stdout_sha256": "4cdc7898f6bbe86625d69a426e02c88952a4f7b872e8a6d45375960e47f8469b",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "types",
+      "command": [
+        "npm.cmd",
+        "run",
+        "typecheck"
+      ],
+      "cwd": "C:\\Users\\Kidus\\Documents\\ChatGPT\\Lapay\\supervision\\reviews\\S2B\\review-030\\frontend",
+      "start_utc": "2026-09-09T11:31:40.670702+00:00",
+      "end_utc": "2026-09-09T11:31:43.729346+00:00",
+      "exit_code": 0,
+      "stdout": "types-stdout.log",
+      "stderr": "types-stderr.log",
+      "stdout_sha256": "920dd0a167c6bce0d87dfd7108c88d3238eb0df1815165af70b08b781bfea458",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "boundaries",
+      "command": [
+        "npm.cmd",
+        "run",
+        "check:boundaries"
+      ],
+      "cwd": "C:\\Users\\Kidus\\Documents\\ChatGPT\\Lapay\\supervision\\reviews\\S2B\\review-030\\frontend",
+      "start_utc": "2026-09-09T11:31:43.730835+00:00",
+      "end_utc": "2026-09-09T11:31:44.674814+00:00",
+      "exit_code": 0,
+      "stdout": "boundaries-stdout.log",
+      "stderr": "boundaries-stderr.log",
+      "stdout_sha256": "10e948cdb297e0f42e3815ad075fa9b53545acea6a0420c223e9cec59a23e329",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "units",
+      "command": [
+        "npm.cmd",
+        "test"
+      ],
+      "cwd": "C:\\Users\\Kidus\\Documents\\ChatGPT\\Lapay\\supervision\\reviews\\S2B\\review-030\\frontend",
+      "start_utc": "2026-09-09T11:31:44.676185+00:00",
+      "end_utc": "2026-09-09T11:31:46.537321+00:00",
+      "exit_code": 0,
+      "stdout": "units-stdout.log",
+      "stderr": "units-stderr.log",
+      "stdout_sha256": "6c92175b203575d7247dcd2cea914986716767d85fb96f2be512862e5a2b19c1",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "build",
+      "command": [
+        "npm.cmd",
+        "run",
+        "build"
+      ],
+      "cwd": "C:\\Users\\Kidus\\Documents\\ChatGPT\\Lapay\\supervision\\reviews\\S2B\\review-030\\frontend",
+      "start_utc": "2026-09-09T11:31:46.538810+00:00",
+      "end_utc": "2026-09-09T11:31:49.885943+00:00",
+      "exit_code": 0,
+      "stdout": "build-stdout.log",
+      "stderr": "build-stderr.log",
+      "stdout_sha256": "b30c0e1d15768fc5b46187aba7f90ab27d63ebf44ac8e0aa63f202fb48a728f3",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "artifacts",
+      "command": [
+        "npm.cmd",
+        "run",
+        "check:artifacts"
+      ],
+      "cwd": "C:\\Users\\Kidus\\Documents\\ChatGPT\\Lapay\\supervision\\reviews\\S2B\\review-030\\frontend",
+      "start_utc": "2026-09-09T11:31:49.889865+00:00",
+      "end_utc": "2026-09-09T11:31:50.544395+00:00",
+      "exit_code": 0,
+      "stdout": "artifacts-stdout.log",
+      "stderr": "artifacts-stderr.log",
+      "stdout_sha256": "489ab550580f19040717ba6558bc45e466aadc4aca81253c1961234ec5d4faa2",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "browser",
+      "command": [
+        "npm.cmd",
+        "run",
+        "test:browser"
+      ],
+      "cwd": "C:\\Users\\Kidus\\Documents\\ChatGPT\\Lapay\\supervision\\reviews\\S2B\\review-030\\frontend",
+      "start_utc": "2026-09-09T11:31:50.551273+00:00",
+      "end_utc": "2026-09-09T11:38:06.140817+00:00",
+      "exit_code": 0,
+      "stdout": "browser-stdout.log",
+      "stderr": "browser-stderr.log",
+      "stdout_sha256": "3f7616e45ee2afce18a46e1b65be794c46a76cbdf7c55202908ff630e6100adb",
+      "stderr_sha256": "f074413351f50242a5307d5b47e71c04b4d764e54e6f62b84bfa7f5082bc39d8"
+    }
+  ],
+  "independent_browser_stats": {
+    "startTime": "2026-09-09T11:31:51.805Z",
+    "duration": 373832.43100000004,
+    "expected": 163,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  },
+  "B_probes": {
+    "first_stats": {
+      "startTime": "2026-09-09T11:35:26.348Z",
+      "duration": 29700.105,
+      "expected": 5,
+      "skipped": 0,
+      "unexpected": 1,
+      "flaky": 0
+    },
+    "corrected_stats": {
+      "startTime": "2026-09-09T11:37:05.370Z",
+      "duration": 50038.597,
+      "expected": 1,
+      "skipped": 0,
+      "unexpected": 0,
+      "flaky": 0
+    },
+    "observations": [
+      {
+        "test": "compound owned copy changes and literal/default restoration reset fresh consent; equal values retain review",
+        "errors": [],
+        "writes": []
+      },
+      {
+        "test": "nonsevere keyboard and unused copy preserve review; activating severe guidance and restoring it reset consent",
+        "errors": [],
+        "writes": []
+      },
+      {
+        "test": "busy and independent permission-disable gates preserve unchanged consent while preventing local completion",
+        "errors": [],
+        "writes": []
+      },
+      {
+        "test": "draft edit and return clear consent without replacing editor; unrelated React context render preserves it",
+        "errors": [],
+        "writes": []
+      },
+      {
+        "test": "external owner changes and restoration discard consent but preserve parent draft",
+        "errors": [],
+        "writes": []
+      },
+      {
+        "test": "severe Enter cannot complete; Escape and fresh mouse completion return focus without losing parent draft",
+        "errors": [],
+        "writes": []
+      },
+      {
+        "test": "draft edit and return clear consent without replacing editor; unrelated React context render preserves it",
+        "errors": [],
+        "writes": []
+      }
+    ],
+    "qualification": "One reviewer focus precondition corrected; original source/trace/raw retained. No product failure inferred."
+  },
+  "native": {
+    "transitions": [
+      {
+        "step": "changed_title",
+        "state": {
+          "checked": false,
+          "disabled": true,
+          "draft": "B030 native retained draft",
+          "focus": "Cancel B030",
+          "title": "B030 changed owned title"
+        }
+      },
+      {
+        "step": "restored_title_after_fresh_affirmation",
+        "state": {
+          "checked": false,
+          "disabled": true,
+          "draft": "B030 native retained draft",
+          "focus": "Cancel B030",
+          "title": "B030 reviewed title"
+        }
+      },
+      {
+        "step": "changed_keyboard_guidance_after_fresh_affirmation",
+        "state": {
+          "checked": false,
+          "disabled": true,
+          "draft": "B030 native retained draft",
+          "focus": "Cancel B030",
+          "title": "B030 reviewed title"
+        }
+      },
+      {
+        "step": "restored_keyboard_guidance_after_fresh_affirmation",
+        "state": {
+          "checked": false,
+          "disabled": true,
+          "draft": "B030 native retained draft",
+          "focus": "Cancel B030",
+          "title": "B030 reviewed title"
+        }
+      },
+      {
+        "step": "severe_to_standard_after_fresh_affirmation",
+        "state": {
+          "checked": false,
+          "disabled": true,
+          "draft": "B030 native retained draft",
+          "focus": "Cancel B030",
+          "title": "B030 reviewed title"
+        }
+      },
+      {
+        "step": "standard_to_severe_after_fresh_affirmation",
+        "state": {
+          "checked": false,
+          "disabled": true,
+          "draft": "B030 native retained draft",
+          "focus": "Cancel B030",
+          "title": "B030 reviewed title"
+        }
+      }
+    ],
+    "freshAffirmationBeforeEveryTransition": true
+  },
+  "native_completion": {
+    "escape": {
+      "completions": "Local completions: 0",
+      "dialogOpen": false,
+      "focus": "Open B030"
+    },
+    "reopen": {
+      "checked": false,
+      "draft": "B030 native retained draft"
+    },
+    "completion": {
+      "completions": "Local completions: 1",
+      "dialogOpen": false,
+      "focus": "Open B030"
+    },
+    "logs": [],
+    "qualification": "Native browser fixture only. No API request or real financial action is implemented."
+  },
+  "resources": {
+    "closed_tab": "24",
+    "native_server_session": 49452,
+    "native_server_exit": 1,
+    "native_server_end": "intentional Ctrl+C",
+    "ports": [
+      {
+        "port": 4310,
+        "listening": false
+      },
+      {
+        "port": 4311,
+        "listening": false
+      },
+      {
+        "port": 4312,
+        "listening": false
+      },
+      {
+        "port": 4313,
+        "listening": false
+      },
+      {
+        "port": 4320,
+        "listening": false
+      },
+      {
+        "port": 4720,
+        "listening": false
+      },
+      {
+        "port": 4721,
+        "listening": false
+      },
+      {
+        "port": 4999,
+        "listening": false
+      }
+    ],
+    "lead4870": "UNTOUCHED"
+  },
+  "scope": "Shared dialog-owned labels/tier/keyboard consent reset only; domain and editable consequences remain caller-owned; no new policy,grant,API,money,layout,dependency or primitive",
+  "disposition": "PASS_SCOPED",
+  "confirmed_findings": [],
+  "stage_acceptance": "NOT_GRANTED"
+}

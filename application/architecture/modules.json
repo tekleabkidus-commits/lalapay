@@ -1,0 +1,49 @@
+{
+  "source": "backend/01 \u00a74 + backend/02 CHG-0005; 2.1.0",
+  "modules": [
+    "Tenancy",
+    "Identity",
+    "Authorization",
+    "Agents",
+    "AgentHierarchy",
+    "AgentPaymentAccounts",
+    "FloatLedger",
+    "Deposits",
+    "CustomizedDeposits",
+    "ManualDeposits",
+    "Withdrawals",
+    "WithdrawalReasons",
+    "Routing",
+    "Presence",
+    "Ranking",
+    "Fraud",
+    "Reporting",
+    "AgentDebtWriteOffs",
+    "FloatTransfers",
+    "Audit",
+    "Notifications",
+    "Telegram",
+    "Realtime",
+    "Iframe",
+    "ProviderIntegrations",
+    "Idempotency",
+    "Reconciliation",
+    "EmergencyControls",
+    "SystemHealth",
+    "Files",
+    "FeatureToggles",
+    "FundingRequests",
+    "ReconciliationFeed",
+    "FloatControl",
+    "ProviderReversals",
+    "Limits"
+  ],
+  "disputed_graph_nodes": [
+    "SupportLookup"
+  ],
+  "disputed_edges": [
+    "ProviderReversals->Deposits",
+    "ProviderReversals->Withdrawals",
+    "ProviderReversals->Fraud"
+  ]
+}

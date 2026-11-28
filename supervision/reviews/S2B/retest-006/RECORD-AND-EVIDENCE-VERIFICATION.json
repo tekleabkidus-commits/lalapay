@@ -1,0 +1,225 @@
+{
+  "created_at_utc": "2026-09-09T02:51:29.595307+00:00",
+  "records": [
+    {
+      "path": "delivery/ui/U00/EXECUTION.md",
+      "REQ005_addendum_prefix_preserved": true,
+      "append_bytes": 3368,
+      "sha256": "46abefc6537fec3df9a6329c4ec3274f9731fa4b2d60afb0a28a73a41bdd24b4"
+    },
+    {
+      "path": "claude-codex-stage-kit-1.0.1/ui/U00/SESSION-HANDOFF.md",
+      "REQ005_addendum_prefix_preserved": true,
+      "append_bytes": 3368,
+      "sha256": "94303950af1d141e461d167bc6bba78400306213ef441ee769a07b71139595dc"
+    },
+    {
+      "path": "delivery/ui/U00/U0.01/EXECUTION.md",
+      "REQ005_addendum_prefix_preserved": true,
+      "append_bytes": 3409,
+      "sha256": "a9affe32e96ad6ec1296e029a5dfcd99d5d70f13bc76e0d1e3a9512ed2666398"
+    },
+    {
+      "path": "claude-codex-stage-kit-1.0.1/ui/U00/U0.01/SESSION-HANDOFF.md",
+      "REQ005_addendum_prefix_preserved": true,
+      "append_bytes": 3409,
+      "sha256": "535a925852c4ab6c09dd8b2edf3e54e10f1565b5b00c4b8d09a437266494f2b2"
+    },
+    {
+      "path": "delivery/ui/U00/U0.02/EXECUTION.md",
+      "REQ005_addendum_prefix_preserved": true,
+      "append_bytes": 3471,
+      "sha256": "722f0a3d84e2a22ca0e61d190915bcd80b38e33ff576a87f6c77be1e153fb486"
+    },
+    {
+      "path": "claude-codex-stage-kit-1.0.1/ui/U00/U0.02/SESSION-HANDOFF.md",
+      "REQ005_addendum_prefix_preserved": true,
+      "append_bytes": 3471,
+      "sha256": "23ce3afe6625efd5d3c65ea67f31122011ab28842b5a65393ae09d9ab2a54f39"
+    },
+    {
+      "path": "delivery/ui/U00/U0.03/EXECUTION.md",
+      "REQ005_addendum_prefix_preserved": true,
+      "append_bytes": 3388,
+      "sha256": "bc6a5b8538df797d4e75b6c4ab8da7f162a0d05a3cd82eea4698df4702145fcf"
+    },
+    {
+      "path": "claude-codex-stage-kit-1.0.1/ui/U00/U0.03/SESSION-HANDOFF.md",
+      "REQ005_addendum_prefix_preserved": true,
+      "append_bytes": 3388,
+      "sha256": "f9a80e698bb9edd0872dd672347d1f281c793f28192bfc9fd01607f25113751d"
+    },
+    {
+      "path": "delivery/ui/U00/U0.04/EXECUTION.md",
+      "REQ005_addendum_prefix_preserved": true,
+      "append_bytes": 3428,
+      "sha256": "26ac79b7e730df9a49a09e58f73ef4a8f89bc0dee81c2cb66cde2fa94e803132"
+    },
+    {
+      "path": "claude-codex-stage-kit-1.0.1/ui/U00/U0.04/SESSION-HANDOFF.md",
+      "REQ005_addendum_prefix_preserved": true,
+      "append_bytes": 3428,
+      "sha256": "97ee992d0451e2957c797cfced16cce8ec6c07b7c3a1fa3eda1020085abf352d"
+    }
+  ],
+  "paired_appends_verified": 5,
+  "frontend_inputs": 65,
+  "frontend_deltas": 2,
+  "producer_runs": [
+    {
+      "run": "20260909T024213Z",
+      "input_count": 65,
+      "command_exits": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        1
+      ],
+      "browser_stats": {
+        "startTime": "2026-09-09T02:42:30.361Z",
+        "duration": 100215.597,
+        "expected": 33,
+        "skipped": 0,
+        "unexpected": 5,
+        "flaky": 0
+      },
+      "changed_from_before": []
+    },
+    {
+      "run": "20260909T024421Z",
+      "input_count": 65,
+      "command_exits": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "browser_stats": {
+        "startTime": "2026-09-09T02:44:38.214Z",
+        "duration": 64078.182,
+        "expected": 38,
+        "skipped": 0,
+        "unexpected": 0,
+        "flaky": 0
+      },
+      "changed_from_before": [
+        "packages/design-system/src/SearchableCombobox.tsx"
+      ]
+    }
+  ],
+  "independent_browser_stats": {
+    "startTime": "2026-09-09T02:48:57.053Z",
+    "duration": 64305.314999999995,
+    "expected": 38,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  },
+  "original_B_probe_stats": {
+    "startTime": "2026-09-09T02:50:03.813Z",
+    "duration": 10304.599999999999,
+    "expected": 7,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  },
+  "B_probe_inputs_unchanged": true,
+  "probe_observations": [
+    {
+      "test": "text-navigation Control+Home returns virtual focus to input",
+      "status": "passed",
+      "observations": [
+        {
+          "before": {
+            "start": 13,
+            "end": 13,
+            "active": "_r_0_-option-1",
+            "value": "Alpha account"
+          },
+          "after": {
+            "start": 0,
+            "end": 0,
+            "active": null,
+            "value": "Alpha account"
+          },
+          "valueAfterEnter": "a",
+          "changes": "[]"
+        }
+      ]
+    },
+    {
+      "test": "text-navigation Control+ArrowLeft returns virtual focus to input",
+      "status": "passed",
+      "observations": [
+        {
+          "before": {
+            "start": 13,
+            "end": 13,
+            "active": "_r_0_-option-1",
+            "value": "Alpha account"
+          },
+          "after": {
+            "start": 6,
+            "end": 6,
+            "active": null,
+            "value": "Alpha account"
+          },
+          "valueAfterEnter": "a",
+          "changes": "[]"
+        }
+      ]
+    },
+    {
+      "test": "text-navigation Control+Shift+ArrowLeft returns virtual focus to input",
+      "status": "passed",
+      "observations": [
+        {
+          "before": {
+            "start": 13,
+            "end": 13,
+            "active": "_r_0_-option-1",
+            "value": "Alpha account"
+          },
+          "after": {
+            "start": 6,
+            "end": 13,
+            "active": null,
+            "value": "Alpha account"
+          },
+          "valueAfterEnter": "a",
+          "changes": "[]"
+        }
+      ]
+    },
+    {
+      "test": "pointer caret placement returns virtual focus to the input",
+      "status": "passed",
+      "observations": [
+        {
+          "active": null,
+          "valueAfterEnter": "a"
+        }
+      ]
+    },
+    {
+      "test": "current option disable/removal prevents commit while input keeps focus",
+      "status": "passed",
+      "observations": []
+    },
+    {
+      "test": "current option reorder preserves identity and exposes the new active DOM node",
+      "status": "passed",
+      "observations": []
+    },
+    {
+      "test": "empty/current loading state and external value do not commit an old active option",
+      "status": "passed",
+      "observations": []
+    }
+  ],
+  "stage_acceptance": "NOT_GRANTED"
+}

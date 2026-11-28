@@ -1,0 +1,19 @@
+--- r37/copy_callback_counterexample.py
++++ r38/copy_callback_retest.py
+@@ -22,8 +22,12 @@
+ def assess():
+  try:c.assess_catalog(p);out.append('returned')
+  except c.CatalogValidationFailure as e:out.append(str(e))
+-t=threading.Thread(target=assess);t.start();assert entered.wait(1)
+-blocked=t.is_alive();assert blocked and out==[] and any(x['name']=='_obj' and x['source']=='result=value.copy()' for x in stacks)
+-release.set();t.join(3);assert not t.is_alive() and out==['CATALOG_PUBLIC_SCHEMA_INVALID']
+-result={'exact_builtin_dict':True,'valid_clock_field_count':3,'deleted_slots':256,'custom_equality_called_inside_copy':key.calls,'candidate_stack':stacks,'worker_waited_in_foreign_equality_before_schema_rejection':blocked,'final_result':out,'all_workers_finished':True,'scope':'Actual Python builtin dictionary copy behavior with bounded synthetic callback; no I/O or runtime effects'}
++t=threading.Thread(target=assess);t.start()
++try:
++ t.join(1);blocked=t.is_alive();callback_entered=entered.is_set()
++finally:
++ release.set();t.join(3)
++assert not t.is_alive() and out==['CATALOG_PUBLIC_SCHEMA_INVALID']
++assert not blocked and not callback_entered and key.calls==0 and stacks==[]
++result={'exact_builtin_dict':True,'valid_clock_field_count':3,'deleted_slots':256,'custom_equality_called_inside_copy':key.calls,'candidate_stack':stacks,'worker_waited_in_foreign_equality_before_schema_rejection':blocked,'final_result':out,'all_workers_finished':True,'scope':'Exact original bounded callback input with repair expectations: rejection before callback, zero equality, empty candidate stack; no I/O or runtime effects'}
+ (R/'copy-callback-counterexample.json').write_text(json.dumps(result,indent=2)+'\n',encoding='utf-8');print(json.dumps(result,indent=2))

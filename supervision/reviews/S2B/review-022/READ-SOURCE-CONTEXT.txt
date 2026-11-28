@@ -1,0 +1,523 @@
+SRC072-U0042 frontend/03 88-88
+Dangerous actions use the design-system dangerous-dialog (type-to-confirm on the most severe: block, reversal, emergency); every mutation shows the audit note ("this action is recorded"); all lists virtualize + server-filter; every money figure uses the shared decimal renderer; masked-by-default everywhere with audited reveal components.
+
+SRC070-U0014 frontend/01 46-46
+1. **No financial truth client-side** (Spec §29.4): amounts, states, eligibility all render server data; client computes nothing money-relevant except display formatting via shared decimal utils (no float math — parity with §30.10).
+
+SRC070-U0015 frontend/01 47-47
+2. **Versions on every action:** components carry `resource_version`/`assignment_version`/`reason_version` from the last fetch into every mutation (`frontend/08 §5`); 409s auto-refetch (error-envelope `resource_version`, `api/09 §1`).
+
+SRC070-U0016 frontend/01 48-48
+3. **Idempotency keys** minted per user intent at the interaction layer (`frontend/08 §6`).
+
+SRC125-U0010 security/03 37-37
+Separate realms: SaaS permissions (SaaS users only; includes SaaSContext capabilities, `backend/07 §8`) never mix with tenant permissions; agents hold no staff permissions — agent capability is assignment/lifecycle-derived plus the explicit agent grants for manual deposits, funding requests and parent transfers (§7 and §14) below.
+
+SRC125-U0011 security/03 39-39
+## 3. Permission catalog
+
+SRC125-U0012 security/03 41-41
+Grouped; **bold = dangerous class** (§5). Tenant-side unless marked (SaaS). *Note (CHG-0005): group names below are documentation shorthand; the canonical seed strings, their assignment to the default templates, and the completed extension register are owned by `security/13 §4/§7` — the seed uses only those strings.*
+
+SRC125-U0041 security/03 78-78
+Mechanism: `dual_approval_requests` (`database/02 §5.13`) — initiator creates PENDING with exact `payload_hash`; a *different* holder of the same permission approves; the executing transaction validates APPROVED + hash match and marks EXECUTED in-commit (one approval = one execution). Expiry on PENDING (config, default 24h). Mandatory-dual core: FROZEN_FOR_REVIEW exits (Flows 14–16), confirm-type resolve-on-behalf and post-payout exception verdicts. Release 2.0 extensions are fully catalogued in §14/§14.1 and `security/13 §12`: debt policy/write-off/external-recovery, transfer correction, manual statement replacement and conditional risk-recipient policy approval. Config-optional dual: large top-up/deduction/adjustment/reversal above the ODR §50.9 threshold; PendingReversal creation if the owner opts in (`domains/06 §9`). Both approvers' identities, evidence refs, and reason are immutable audit facts.
+
+SRC058-U0009 domains/20 24-24
+1. **Basis labeling:** every monetary report declares its amount basis (requested R vs confirmed C vs both) in metadata rendered on-screen and in export headers (`domains/08 §8`).
+
+SRC058-U0010 domains/20 25-25
+2. **Source separation:** routed-deposit reports cannot include manual deposits (structural, `domains/09 §8`); combined views UNION explicitly with a source column.
+
+SRC058-U0011 domains/20 26-26
+3. **Snapshot reads only:** historical classification reads snapshots — reason snapshots (`domains/11 §8`), account snapshots, hierarchy `effective_parent` (`domains/03 §4`), ranking `config_version` context. No report joins historical transactions to current config (Spec §38.1) — static query audit item.
+
+SRC058-U0012 domains/20 27-27
+4. **Obligation separation:** PendingReversals render separately from float. Show outstanding, recovered and written-off amounts as different measures (`domains/06`, `domains/30`); a write-off reduces the outstanding obligation only and never creates a ledger recovery or float.
+
+SRC058-U0013 domains/20 28-28
+5. **Staff-resolution marking:** `resolved_on_behalf`/`resolved_by_staff` are visible dimensions; staff-resolution reports are their own family (Spec §12.13).
+
+SRC058-U0014 domains/20 29-29
+6. **Masking:** reports render masked forms; unmasked exports don't exist (support/risk work through their gated screens, not exports).
+
+SRC058-U0015 domains/20 30-30
+7. **Tenant scoping:** everything through TenantContext; cross-tenant analytics are SaaS capability paths, not "reports."
+
+SRC058-U0016 domains/20 31-31
+8. **Money display:** decimal-string fidelity end-to-end including CSV/XLSX exports (no float round-tripping — export writers use string cells for money).
+
+SRC061-U0021 domains/23 40-40
+An active control **blocks entry**: new checkout sessions in scope refused (`PROVIDER_UNAVAILABLE`/`SERVICE_UNAVAILABLE` class), new deposits/withdrawals uncreatable in scope, new routing suspended in scope; internal float-transfer entry follows §3.4. For payment routing, already-created requests park per their machines: deposits `CREATED` may go `NO_AGENT_AVAILABLE` under policy; withdrawals `PLAYER_BALANCE_HELD` wait per the routing window (`domains/10 §6.2`).
+
+SRC061-U0022 domains/23 42-42
+It **never mutates flight**: assigned/submitted/processing/claimed transactions continue their state machines; provider operations complete; recovery machinery runs; expiries run.
+
+SRC061-U0023 domains/23 44-44
+**Cancellation-type emergency policies** (where a tenant's configured incident policy includes mass-cancelling withdrawals) apply **only to `PLAYER_BALANCE_HELD` and `AGENT_ASSIGNED`**, through the normal cancel pipeline. **`PROCESSING` rows in scope are never cancelled — they transition to `FROZEN_FOR_REVIEW` with cause `EMERGENCY` (Flow 13)**, because PROCESSING is the money-in-flight window (`domains/10 §8.1`) and no system actor can supply the §16.16 unpaid attestation (audit P0-005/INV-017). Allowlist-excluded entirely: `FROZEN_FOR_REVIEW` (Spec §21 exemption, absolute — `domains/10 §8.2`), `PAYOUT_CLAIMED+`, `CANCEL_PENDING`/`PROVIDER_RELEASE_PENDING` (already resolving), `EXCEPTION_*`. Server-enforced regardless of caller or UI (`api/05 §7` test; emergency fuzz includes PROCESSING).
+
+SRC061-U0024 domains/23 46-46
+### 3.1 Agent scope — "stop one agent" (normative)
+
+SRC061-U0025 domains/23 48-48
+An agent-scoped control is an **emergency exclusion, not a lifecycle change**:
+
+SRC061-U0026 domains/23 49-49
+- Routing: immediate ineligibility via the Stage-2 hard gate `emergency_stopped` (`domains/12 §3/§4` — present in both stages per the no-Stage-1-only rule); no new deposit or withdrawal assignments; redirects never select the agent.
+
+SRC061-U0027 domains/23 50-50
+- New agent-initiated entry: manual-deposit creation, funding requests and normal float-transfer draft/confirmation involving the stopped agent as sender or recipient are refused (`SERVICE_UNAVAILABLE` class with the scope-explaining banner copy); **in-flight agent actions remain permitted** — confirm/PNF on a submitted deposit, start-processing/claim on an already-assigned withdrawal — because stopping them would strand the counterparty's money (Spec §21 "does not silently destroy already-paid/in-progress transactions"). If the incident requires stopping in-flight actions, the operator uses the lifecycle (`agents.suspend`/`agents.block`), which engages the disposition matrix (`domains/02 §3`) — the two mechanisms are deliberately different tools.
+
+SRC061-U0028 domains/23 51-51
+- Presence: displayed as `LIFECYCLE_RESTRICTED`-class "stopped" state without touching lifecycle (`domains/13 §3` derived state gains the `emergency_stopped` input).
+
+SRC061-U0029 domains/23 52-52
+- Reversible instantly; auto-expiry; audited as an agent event (visible on the agent timeline); the agent sees the banner and their in-flight work.
+
+SRC061-U0030 domains/23 53-53
+- Tenant activation: `emergency.activate` with reason; an agent-scoped control open longer than the tenant threshold alarms ("forgotten brake").
+
+SRC072-U0004 frontend/03 13-14
+**Classification:** NORMATIVE for page inventory, action gating, and the staff dialog contracts (freeze exits, resolve-on-behalf, ledger ops). Inherits `frontend/01 §4–5`, `frontend/06 §2–3` (staff channel), `frontend/08`. Permission strings: `security/03 §3`; every action below is Policy-gated server-side — UI gating is `<PermissionGate>` rendering only.
+**Source requirements:** Spec §5, §12.13, §16.15, §16.17/§47, §21, §22, §23, §25, §35, §36, §38.4; master prompt §7.8.
+
+SRC072-U0043 frontend/03 90-90
+## 7. Tests / acceptance criteria
+
+SRC072-U0044 frontend/03 92-92
+Permission-render matrix generated from `security/03 §3` (every action node × permission present/absent); dual-flow E2E incl. self-approval block and hash-drift rejection; freeze-queue exit trio journeys; on-behalf journeys; emergency-control frozen-exemption copy assertion; reason-page protected-row lock tests; reports basis-label presence scan. Acceptance: zero staff mutation reachable without its catalog permission (route×permission audit), all dialogs' consequence copy matches domain-doc semantics (fixture-linked).
+
+SRC072-U0048 frontend/03 100-100
+The report page shows each day's persisted historical timezone and UTC boundaries, **OPEN | CLOSING | FINAL**, revision, publication timestamp and download action. OPEN/Closing data is provisional and cannot be presented as a final statement. If completeness is uncertain, explain “Still closing” and link the support/ops case; do not offer “force final.” Final artifacts contain saved canonical rows and totals. Pagination and exports pin one revision. A correction publishes a new revision with supersedes link and durable notice; retain and label the old revision rather than overwriting it. Authorized staff follow the correction owner in `api/02 §8`/`api/03`, with evidence, reason and audit. Corrections change reporting, never execute a second wallet operation.
+
+SRC008-U0049 api/02 100-100
+`DailyStatement` is `{schema_version:2,canonicalization:"RFC8785",day,timezone,window:{from,to},currency,state,closed,revision,supersedes_revision,row_count,totals,rows,digest,generated_at,preview_available,correction_notice,meta}`. State is OPEN/CLOSING/FINAL; closed is exactly `(state == FINAL)` for compatibility. FINAL has revision>=1, row_count/totals/digest present and non-null. For OPEN/CLOSING, revision/supersedes_revision are null; a captured preview has provisional totals/digest and `preview_available:true`. With no complete preview, use `preview_available:false`, row_count/totals/digest null and rows[] — unavailable is not zero. `correction_notice` is null for initial publication, otherwise §8.3 shape. `meta` includes next_cursor, has_more, snapshot_id and for provisional snapshots expires_at. Page row length is distinct from whole-artifact row_count.
+
+SRC008-U0050 api/02 102-102
+All totals are **for rows whose finality is in this statement's window**, even the field named requested_amount. They are not a same-day request-creation report. The exact totals shape is:
+
+SRC008-U0059 api/02 112-112
+| withdrawals.confirmed_provider_finalized_count / confirmed_provider_finalized_amount | Confirmed rows with provider_finality FINALIZED — proven wallet-finalized subset |
+
+SRC008-U0060 api/02 113-113
+| withdrawals.confirmed_provider_unfinalized_count / confirmed_provider_unfinalized_amount | Confirmed rows with provider_finality NONE — exception subset; never label wallet-finalized |
+
+SRC008-U0064 api/02 119-119
+**Shared fixture `five-withdrawals-final-v2.json` (external integration/fixtures):** five 2,000-birr withdrawals all terminal that day, four confirmed with FINALIZED and one cancelled. row_count5; requested_amount10,000; confirmed_amount8,000; provider-finalized amount8,000; cancelled_amount2,000; counts5/4/1. Their creation dates may differ from the statement day. Fixture `zero-activity-final-v2.json`: a fully checked day with no entitled terminal rows is FINAL, row_count0, all counts0, all money `"0.00"` for ETB, rows[], and a valid digest over the empty statement content. It is not 404, missing data, or “not configured.” The third fixture adds customized deposit and exception credit for the distinct bases.
+
+SRC008-U0065 api/02 121-121
+### 8.2 Closure, canonical contents and retention
+
+SRC008-U0066 api/02 123-123
+Before window end state OPEN. After end state CLOSING until the `domains/20 §2.9` gate drains and an atomic capture with H>=window.to is verified and published. Failure stays CLOSING with ops alert/status reason; no elapsed grace or row-ID maximum establishes completeness. For an already FINAL day undergoing correction, continue serving the existing FINAL revision, mark correction pending in response metadata, and publish the replacement only when verified. Each daily capture covers one complete lineage/day (or the separate tenant-control/day), with all relevant historical source-version corrections. Oversize or cancellation leaves the day CLOSING, or the old FINAL revision available with correction pending; a day is never silently split into independently final fragments. A largest supported day that cannot meet the qualified capture budgets prevents publication enablement for that tier.
+
+SRC008-U0070 api/02 131-131
+Every published revision is immutable. A new revision supersedes, never rewrites; same scope/day/revision always gives identical rows/totals/digest. Nightly artifact verification hashes stored bytes and independently recalculates totals. Source comparison recognizes explained later mutations and schedules correction; unexplained differences are M1. `source_max_ledger_id` is an audit aid only. Scheduled/on-demand publication converge by DB uniqueness. Retain all issued revisions and notices for at least the existing 400-day availability and applicable financial retention; historical revision request outside retained availability is RESOURCE_NOT_FOUND, future day VALIDATION_FAILED.
+
+SRC008-U0071 api/02 133-133
+### 8.3 Corrections and durable notices
+
+SRC008-U0072 api/02 135-135
+`GET /v2/statement-notices?cursor=<opaque>&limit=<n>` (same feature, auth, lineage, rate/error envelope; default100/max200) returns `{data:[StatementNotice],meta:{next_cursor,has_more}}`. Notice shape: `{notice_id,day,revision,supersedes_revision,digest,published_at,reason}`; only replacement revisions (revision>=2), safe reason text without PII. Notices persist atomically with publication, ordered by a per-lineage publication sequence protected by a publication lock; a sequence allocated before commit alone is not a safe cursor. Cursor is lineage-bound and exclusive-after; response always returns the last scanned position, even with has_more:false, so it can be polled later. Starting without cursor enumerates all retained notices; retained cursor expiry returns VALIDATION_FAILED and requires rescan/dedup. Rotation inherits the same lineage.
+
+SRC008-U0073 api/02 137-137
+Consumers persist notice_id and fetched revision/digest. Fetch the specific revision, finish all pages, verify digest/totals, then transactionally remove the previous contribution and replace it with the new complete day. A repeated notice/revision is a no-op. If already on a newer revision, retain the older notice as processed without downgrading. A gap in revision sequence requires retrieving the latest and its chain; it never justifies appending both amounts. Notices never instruct a wallet credit/debit. Optional UI alerts/webhooks cannot replace this pull contract.
+
+SRC008-U0074 api/02 139-139
+Example: revision1 has a 2,000-birr exception credit with NONE. The provider later proves finalization. Revision1 remains NONE; revision2 supersedes it with FINALIZED and adjusted subset totals, while total confirmed stays2,000. The consumer replaces that row's classification; no second 2,000-birr credit occurs. A separate deposit-provider-reversal case leaves provider_reversal_status outside both revisions' row shape.
+
+SRC011-U0066 api/05 104-104
+`POST /backoffice/v1/statements/{publication_id}/corrections` accepts `{revision,source_type,source_ref,source_version,reason,evidence_refs}` with `reports.statements.correct`, MFA and Idempotency-Key; it returns the existing202 dual approval envelope. The independent checker authorizes recapture from corrected authoritative records, never arbitrary replacement rows. Automatic proven source corrections use the service path and durable source-version dedup instead. Operation state and resulting revision are read from the statement publication; a prior FINAL revision remains available while replacement is pending. Permissions, lineage/scope and revision are rechecked at execution.
+
+SRC058-U0017 domains/20 33-33
+## 2.9 Time basis, admission barrier, and publication (CHG-0007)
+
+SRC058-U0018 domains/20 35-35
+Every report declares its time basis: request `created_at` for demand/funnel views; recorded `finalized_at` for terminal financial views; ledger posting time for float movements. These are different measures. Provider event occurrence time is evidence, not permission to backdate a financial posting. Money and timestamp labels appear on screen, in exports, and in API metadata.
+
+SRC058-U0029 domains/20 53-53
+The reporting window is persisted from `tenant_settings_history` effective for that day, with timezone name, settings version, UTC `from` inclusive and `to` exclusive. Never resolve an old day through today's `tenants.timezone`. DST uses its actual 23/25-hour window. Timezone edits obey `domains/24 §4.2`; window continuity and unique day labels are validated before activation. Existing windows and previously admitted cap consumption are never rewritten.
+
+SRC058-U0030 domains/20 55-55
+| State | Meaning | Compatibility field |
+
+SRC058-U0031 domains/20 56-56
+|---|---|---|
+
+SRC058-U0032 domains/20 57-57
+| `OPEN` | Window has not ended; any served preview is provisional | `closed: false` |
+
+SRC058-U0033 domains/20 58-58
+| `CLOSING` | Window ended; awaiting a drained capture with `H >= window.to`, verification or publication | `closed: false` |
+
+SRC058-U0034 domains/20 59-59
+| `FINAL` | Complete canonical content published as an immutable revision | `closed: true` |
+
+SRC058-U0035 domains/20 61-61
+If a lock cannot drain, history is missing, a capture is incomplete, or count/digest checks fail, remain CLOSING with an operations alert and a safe status reason. Elapsed grace does not turn CLOSING into FINAL. Scheduled and on-demand generation use the identical protocol; duplicate work converges through DB uniqueness. Previews are captured snapshots with `snapshot_id` and bound pages, not mixtures of successive live reads. An unavailable preview returns empty rows with `preview_available:false`, never misleading zero totals; totals/digest are null until a capture exists.
+
+SRC125-U0073 security/03 130-130
+`reports.statements.correct` is a tenant-staff dangerous permission, mandatory independent dual approval with evidence, limited to requesting a versioned replacement of a known statement from corrected authoritative source records. It cannot edit arbitrary canonical rows or move money. Automatic provider-finality corrections are service-authored from proven source changes and emit auditable notices.
+
+SRC072-U0049 frontend/03 102-102
+Use the shared five-withdrawal fixture in `domains/20`: five requests ×2,000, four completed, one cancelled ⇒ requested 10,000 if viewing creation-based requests; confirmed 8,000 and cancelled 2,000 if all terminal events fall in the selected finality window. The request and completion days need not match. Exceptional provider-unfinalized agent credits have their own field and label. A zero-activity FINAL day has a valid empty artifact and zero-valued totals; “not available” is different from zero.
+
+SRC072-U0050 frontend/03 104-104
+Limit editors and rejection details name the consumption event/day from `domains/24`, effective policy and server reset window. Daily assignment counters are not request-creation counters. An unsuccessful 2,000→2,500 cross-day increase leaves the request unchanged; guide staff to the normal evidence and resolution path, never advise an agent to enter a false received amount.
+
+SRC062-U0026 domains/24 48-55
+```text
+DAILY windows   = the calendar day in the TENANT's configured timezone
+                  as effective for the consumption event in tenant_settings_history.
+                  cap_day derives from the DB event_at sampled AFTER locks/admission,
+                  not transaction-start now() or the request's creation timestamp.
+HOURLY windows  = rolling 60 minutes ending the deciding event_at.
+"VELOCITY"      = rolling windows as configured (seconds), never calendar-aligned.
+```
+
+SRC062-U0030 domains/24 62-62
+- A tenant timezone change is scheduled no earlier than the next old-timezone midnight. Before activation, persist and validate contiguous UTC reporting windows from effective `tenant_settings_history`; no overlap, duplicate day label or omitted interval is allowed. A transition requiring an ambiguous/duplicate day label is refused with validation guidance; it must be rescheduled with a reviewed boundary plan. Old windows retain their timezone/version/from/to forever.
+
+SRC062-U0031 domains/24 63-63
+- A timezone edit itself never replenishes daily headroom. Carry consumption still belonging to the open old-zone cap window into the transition evaluation until that window ends; enforce both the inherited bound and the new-zone window where they overlap, using the stricter remaining headroom. This conservative transition prevents switching zones to obtain another allowance. No historical consumption row is moved, split or rewritten. A repeated timezone edit while transition protection is active is rejected. Test both eastward and westward changes; a reset occurs only at the stored applicable window end, never simply when a setting changes.
+
+SRC062-U0032 domains/24 65-65
+### 4.3 `cap_day` is snapshotted **on the consumption row** (schema addition; corrected by RV-004)
+
+SRC062-U0033 domains/24 67-67
+`cap_day DATE NOT NULL` lives on the row created **at the consumption moment**, computed from its after-lock `event_at` and effective historical tenant window (persist settings version and UTC bounds alongside the day): `deposit_assignments.cap_day` (one per deposit — deposits assign exactly once), **each** `withdrawal_assignments` row's `cap_day` (a redirect's new assignment is a new consumption on its own day; the previous row keeps its day, which is how the never-released `daily_transaction_count` of two assignees on two days both persist), and `manual_deposits.cap_day` (Flow 5 Phase A is both creation and consumption). The upward confirmation delta of a customized deposit (§5) is its own consumption event: `deposit_customization_metadata.delta_cap_day DATE` records the confirmation statement's day, and the delta is checked against — and attributed to — **that** day's headroom. Request rows carry no `cap_day` (a request-level date cannot represent two assignees' days, and creation is not consumption). Daily sums/counts are computed from indexed consumption rows `(tenant_id, agent_id, cap_day)` (`database/10` R17–R19), so each boundary decision is captured once, immutable, and independent of later timezone edits — the same snapshot discipline as `expiry_at` and `max_reassignments`. Releases from the §5 table land on the `cap_day` of the consumption row they undo.
+
+SRC062-U0037 domains/24 73-73
+| `deposit_daily_amount` | AGENT_ASSIGNED (Flow 1, with the exposure; consumption row = the assignment, its `cap_day`) | requested R; **re-checked at confirmation** for the upward delta (Flow 4: `C − R` must fit the remaining headroom of the **confirmation statement's day**, else `CAP_EXCEEDED` — no provider call; the delta is attributed to that day via `delta_cap_day`, §4.3) | EXPIRED, PAYMENT_NOT_FOUND, FAILED_PROVIDER, NO_AGENT_AVAILABLE (never assigned) — released on the assignment's `cap_day` | Successful exact: R on assignment day; upward: R on assignment day + (C−R) on confirmation day; downward: C on assignment day |
+
+SRC062-U0072 domains/24 115-115
+An agent is assigned **2,000 birr Monday at 23:58**, and confirms **2,500 birr Tuesday at 00:03**. Monday retains 2,000; Tuesday consumes only the extra 500. If Tuesday has 600 headroom, accept the 500 delta, leaving 100. If it has 400, return `CAP_EXCEEDED` for `deposit_daily_amount` before creating a hold/provider intent or sending a provider call. The request remains PAYMENT_SUBMITTED with its original 2,000 exposure/consumption, zero Tuesday delta, and unchanged assignment. Other legitimate actions stay available; staff may resolve the real received amount under authorized rules, never falsely describe a lower payment just to bypass a cap. An unchanged retry is a new decision only while no successful confirmation exists; after successful acceptance, idempotency replays that result.
+
+SRC062-U0073 domains/24 117-117
+For **2,000 → 1,500** across midnight, release 500 against Monday's assignment consumption; Tuesday receives no negative consumption or extra allowance. The daily transaction count remains on Monday. A definitive provider failure releases both the still-counted original amount and any accepted upward delta on their respective stored days; counts remain. An ambiguous provider outcome retains both until authoritative finality. When assignment and confirmation occur on the same day, R plus delta equals C within the same bucket. Historical cap releases may update operational allowance history, but never silently alter a published financial statement revision.
+
+SRC062-U0082 domains/24 132-132
+Edits to tenant settings or agent overrides apply to **decisions made after the edit** (Spec §2.6): open windows are not recomputed, in-flight requests keep their consumed amounts, and a lowered cap can leave an agent "over" for the rest of the window (they simply receive no further assignments). All edits are audited with before/after and the resolution level (`settings.limits.edit`, `agents.limits.override` — dangerous, MFA).
+
+SRC072-U0052 frontend/03 108-108
+Owner `domains/30`; routes `/debt-writeoffs` and `/debt-writeoffs/{ref}`. Read permission `debt_writeoffs.view`; proposal/notes `debt_writeoffs.propose`; submission as first approver additionally `debt_writeoffs.approve`; independent checker `debt_writeoffs.approve`; policy configuration `debt_writeoffs.policy.manage` with two distinct authorized holders. Policies remain disabled until the loss-bearing party and authority are explicitly approved. The page may show existing cases while creation/execution are disabled and explains the missing policy.
+
+SRC011-U0046 api/05 78-78
+| `POST /pending-reversals/evaluate` | `{agent_ref,operation_reference,reason}` →200 permanent receipt for EvaluateOutstandingObligations; full FIFO recovery from existing AVAILABLE, no synthetic credit; fresh staff intent requires fresh operation_reference | ledger.reverse + MFA |
+
+SRC011-U0047 api/05 79-79
+| `GET /debt-writeoffs[/{ref}]` | case, original obligation, immutable notes, approval/recovery links; masked evidence links authorized separately | debt_writeoffs.view |
+
+SRC011-U0048 api/05 80-80
+| `POST /pending-reversals/{ref}/writeoff` | `{policy_id,reason,evidence_refs}` → 201 OPEN case; amount/currency/original derived from obligation, never client overwritten | debt_writeoffs.propose |
+
+SRC011-U0049 api/05 81-81
+| `POST /debt-writeoffs/{ref}/submit` | seal exact policy+evidence+full obligation payload →202 existing §4 approval shape | debt_writeoffs.propose + debt_writeoffs.approve as first approver |
+
+SRC011-U0050 api/05 82-82
+| `POST /debt-writeoffs/{ref}/withdraw` | permitted unexecuted case →WITHDRAWN; settle approval in same commit | own proposer or debt_writeoffs.approve |
+
+SRC011-U0051 api/05 83-83
+| `POST /debt-writeoffs/{ref}/notes` | append note/evidence; post-seal notes never mutate approved payload | debt_writeoffs.propose |
+
+SRC011-U0052 api/05 84-84
+| `GET/POST /debt-resolution-policies` · `POST /debt-resolution-policies/{id}/submit` | create immutable versioned proposal; independent checker via `/approvals/{id}/approve`; incomplete loss evidence cannot enable | debt_writeoffs.policy.manage, always dual on policy activation/retirement |
+
+SRC011-U0053 api/05 85-85
+| `POST /debt-resolution-policies/{id}/retire` | proposal to retire exact version →202 approval; no history deletion | debt_writeoffs.policy.manage |
+
+SRC011-U0054 api/05 86-86
+| `POST /debt-writeoffs/{ref}/recoveries` · `POST /debt-recoveries/{ref}/submit` | full external receipt evidence proposal then dual approval; only explicit approved recovery policy; no float ledger write | debt_writeoffs.record_recovery |
+
+SRC011-U0055 api/05 87-87
+| `POST /debt-recoveries/{ref}/withdraw` | settle unrecorded proposal + approval | own proposer or debt_writeoffs.record_recovery |
+
+SRC011-U0056 api/05 88-88
+| `POST /debt-recoveries/{ref}/disputes` | `{version,reason,evidence_refs}` →200 immutable dispute annotation; RecordDebtRecoveryDispute; receipt remains RECORDED, live verification becomes DISPUTED, no ledger/receipt-field changes | debt_writeoffs.record_recovery + fresh MFA |
+
+SRC011-U0057 api/05 89-89
+| `GET /float/transfers[/{ref}]` | both signed entries, relation and policy snapshots, correction link, recovery effects | float_transfers.view |
+
+SRC011-U0058 api/05 90-90
+| `POST /float/transfers/{ref}/correction` | full original amount; swapped original accounts derived server-side; evidence/reason →correction draft | float_transfers.correct |
+
+SRC011-U0059 api/05 91-91
+| `POST /float/transfers/{ref}/submit` | correction only, seal →202 dual approval; checker executes Flow25 correction variant | float_transfers.correct |
+
+SRC011-U0060 api/05 92-92
+| `POST /float/transfers/{ref}/withdraw` | unposted correction + linked approval settled atomically | float_transfers.correct |
+
+SRC011-U0061 api/05 94-94
+Execution uses existing `/approvals/{id}/approve`; rejection uses `/approvals/{id}/reject` and atomically settles the subject per its owner. Retryable APPROVED subjects use `POST /debt-writeoffs/{ref}/execute`, `/debt-recoveries/{ref}/execute`, `/float/transfers/{ref}/execute` with the same dangerous execution permission, fresh MFA and existing exact approved hash; no new authorization can be inferred from an old response. Execution-time policy, roles and limits are rechecked. Stale/expired approval cannot execute.
+
+SRC011-U0062 api/05 96-96
+The staff evaluation response contains `{operation_reference,agent_ref,outcome,posted_items,stopped_at_obligation_ref,available_before,available_after,currency,executed_at}`. `outcome` is POSTED or NO_OP; ordered posted_items contain only authorized public obligation/ledger references and decimal-string full amounts. Stopped reference is null if no unpaid obligation remains. Persistent `obligation_evaluation_runs` binds the actor/account/canonical payload; a cached or cache-expired retry returns the same receipt, including a prior NO_OP. An operation_reference reused for changed input is rejected using the standard idempotency mismatch error. No obligation selector or arbitrary amount is accepted, and this command does not unfreeze the agent.
+
+SRC011-U0063 api/05 98-98
+Debt fields/lifecycles: `domains/30`; transfer fields/lifecycles: `domains/31`. Reuse errors `api/09`; missing/incomplete policy and partial requests return VALIDATION_FAILED, not a queued financial action. Exactly one full recovery receipt per write-off; separate externally sourced evidence never substitutes for a bank API success. No platform bank-payment automation or cash-out settlement screen is added.
+
+SRC011-U0064 api/05 100-100
+Recovery-dispute annotation uses Idempotency-Key plus receipt/projection version CAS and its permanent audit fact; cache-expired retries cannot create a second outcome. It requires no new dual approval to flag evidence as disputed. Changing a RECORDED receipt, replacing it, or restoring verified status through a dispute-resolution endpoint is disabled pending an explicit policy decision. Review notes/evidence may be appended to the linked case without modifying receipt amount, reference, recipient or recorded status.
+
+SRC068-U0008 domains/30 20-20
+## 2. Enablement and unresolved commercial policy
+
+SRC068-U0009 domains/30 22-22
+The workflow is specified but execution is disabled until an effective, independently approved `debt_resolution_policies` version explicitly permits write-off for the tenant. This is a policy gate, not another key in the eleven-key feature catalog.
+
+SRC068-U0010 domains/30 24-24
+Each version identifies the loss-bearing party (`TENANT`, `LALAPAY`, or `OTHER` plus a resolvable party reference), contractual/policy evidence, who authorized that allocation, effective time, and whether later full external recovery may be recorded. `writeoff_enabled` and `allow_full_external_recovery` default false. A tenant selecting LalaPay or another party is not consent: the evidence must include that party's approval by an authorized representative. SaaS review of LalaPay liability is required; tenant staff cannot create it by configuration alone.
+
+SRC068-U0011 domains/30 26-26
+`debt_writeoffs.policy.manage` is dangerous and always dual-controlled; the maker/checker cannot approve their own request. Retired versions remain immutable and linked to executed cases. A policy changed or retired before execution invalidates a pending proposal's policy hash; staff must withdraw/reject it and make a new proposal against the effective version. No financial effect occurs on policy failure.
+
+SRC068-U0012 domains/30 28-28
+**Still open:** D-50.1.1's actual loss allocation and collection terms for each tenant; partial collection/write-off support. The document supplies the mechanism, not an invented agreement. `partial_collections_enabled` is false and constrained false in this release.
+
+SRC068-U0013 domains/30 30-30
+## 3. Case model and lifecycle
+
+SRC068-U0014 domains/30 32-32
+`debt_write_off_cases` reference one PendingReversal, its account and original ledger entry, tenant, currency, and full amount. Case reference: permanent `DWO-` plus ULID. The amount equals the obligation's immutable amount; because partial recovery is not supported, this is also the full unresolved amount. Zero, partial, excessive, cross-tenant, wrong-currency, already-posted, or already-written-off proposals cannot execute.
+
+SRC068-U0015 domains/30 34-34
+| State | Meaning | Permitted next states |
+
+SRC068-U0016 domains/30 35-35
+|---|---|---|
+
+SRC068-U0017 domains/30 36-36
+| `OPEN` | Staff gathering evidence; no approval and no money effect | `APPROVAL_PENDING`, `WITHDRAWN`, `SUPERSEDED` |
+
+SRC068-U0018 domains/30 37-37
+| `APPROVAL_PENDING` | Exact payload sealed; maker has requested dual approval | `APPROVED`, `REJECTED`, `WITHDRAWN`, `SUPERSEDED` |
+
+SRC068-U0019 domains/30 38-38
+| `APPROVED` | Distinct checker approved exact payload; execution still rechecks all guards | `EXECUTED`, `REJECTED`, `WITHDRAWN`, `SUPERSEDED` |
+
+SRC068-U0020 domains/30 39-39
+| `EXECUTED` | Obligation `WRITTEN_OFF`; permanent resolution | terminal |
+
+SRC068-U0021 domains/30 40-40
+| `REJECTED` | Staff refused; reason retained; obligation unchanged | terminal |
+
+SRC068-U0022 domains/30 41-41
+| `WITHDRAWN` | Proposer withdrew before execution; obligation unchanged | terminal |
+
+SRC068-U0023 domains/30 42-42
+| `SUPERSEDED` | Obligation already recovered/resolved or proposal no longer applicable | terminal |
+
+SRC068-U0024 domains/30 44-44
+Only one active case (`OPEN`, `APPROVAL_PENDING`, `APPROVED`) may exist per obligation. Historical rejected/withdrawn/superseded cases remain visible; a new proposal may be created if the obligation remains eligible. One obligation admits at most one executed case for all time.
+
+SRC068-U0025 domains/30 46-46
+Submitting seals amount, obligation/account/original-entry identifiers, currency, reason, evidence object hashes, policy version and loss allocation into `payload_hash`. No in-place edit of that payload after submission. New notes and recovery observations append to the audit timeline without changing the approved payload. A material change requires withdrawal/rejection and a new case. Expired approvals require a fresh dual-approval request over the unchanged eligible case; they never confer execution authority.
+
+SRC068-U0026 domains/30 48-48
+## 4. Permissions and approvals
+
+SRC068-U0027 domains/30 50-50
+- `debt_writeoffs.view`: tenant-scoped case and resolution history; sensitive evidence follows existing proof permissions.
+
+SRC068-U0028 domains/30 51-51
+- `debt_writeoffs.propose`: create a case, append recovery-attempt evidence, and withdraw an unexecuted case within role scope.
+
+SRC068-U0029 domains/30 52-52
+- `debt_writeoffs.approve`: dangerous, MFA, mandatory dual control for every amount. Maker and checker both hold this permission; the proposer may be the maker. The two approvers must be different people. This does not require a third approver.
+
+SRC068-U0030 domains/30 53-53
+- `debt_writeoffs.policy.manage`: dangerous, dual control over policy versions.
+
+SRC068-U0031 domains/30 54-54
+- `debt_writeoffs.record_recovery`: dangerous, dual control over a later full external-recovery record (§7).
+
+SRC068-U0032 domains/30 56-56
+No agent-facing approval or mutation exists. The ordinary `agents.release_risk_freeze` permission remains separate. Approval never implies it. PostgreSQL-resolved permissions, tenant boundary, actor status, MFA and payload hash are revalidated at execution; a revoked permission makes an existing approval unusable.
+
+SRC068-U0033 domains/30 58-58
+## 5. Atomic execution and recovery race
+
+SRC068-U0034 domains/30 60-60
+Every case execution runs under the shared tenant report-admission gate and account serialization of `backend/04 §5`. Lock the account first, then the target obligation, the case, and its approval row; never lock a case/approval and wait for its account. Case-only edits may lock only their case but may not acquire financial locks afterward. Case creation and eligibility changes also use account → obligation → case ordering.
+
+SRC068-U0035 domains/30 62-62
+In one pure-DB commit:
+
+SRC068-U0036 domains/30 64-64
+1. Validate `APPROVED`, matching sealed payload, effective approved loss policy, two valid distinct approvers, and unexpired authority.
+
+SRC068-U0037 domains/30 65-65
+2. Validate obligation `OUTSTANDING`, full amount/currency/original linkage, no posted reversal and no executed write-off.
+
+SRC068-U0038 domains/30 66-66
+3. If AVAILABLE now suffices for full recovery, refuse write-off with `INVALID_STATE_TRANSITION` and leave it actionable for explicit staff recovery evaluation (`POST /backoffice/v1/pending-reversals/evaluate`, `ledger.reverse` + MFA, Flow 23). The command processes existing AVAILABLE oldest-first without a new credit; do not forgive presently recoverable debt or fabricate a top-up.
+
+SRC068-U0039 domains/30 67-67
+4. Set obligation `WRITTEN_OFF`, `written_off_case_id`, `written_off_at`; leave `posted_reversal_entry_id` and `posted_at` null.
+
+SRC068-U0040 domains/30 68-68
+5. Set case `EXECUTED`, execution time, and approval `EXECUTED`; append audit/state evidence and outbox `debt_write_off.case_changed` (transition EXECUTE) plus `pending_reversal.written_off`.
+
+SRC068-U0041 domains/30 70-70
+The write-off's report time follows the admitted financial-event timestamp in `backend/04 §4`, not the time the proposal was created. No ledger append, balance projection update, provider operation, tenant-loss ledger, or transfer occurs.
+
+SRC068-U0042 domains/30 72-72
+**Race outcomes:**
+
+SRC068-U0043 domains/30 74-74
+- A credit and Flow 23 win first: obligation becomes `POSTED`; write-off execution does nothing financially, marks the active case `SUPERSEDED`, records the winner, and invalidates its unused approval.
+
+SRC068-U0044 domains/30 75-75
+- Write-off wins first: subsequent Flow 23 selects only `OUTSTANDING`; it does not recover this debt again. Independently due credits still post normally and other obligations remain eligible.
+
+SRC068-U0045 domains/30 76-76
+- Duplicate execution/approval: immutable case reference, one-executed-case constraint, obligation CAS and approval CAS return the existing outcome without a second resolution.
+
+SRC068-U0046 domains/30 77-77
+- Crash or timeout: resolution, case outcome, approval consumption, and audit/outbox commit together or all roll back. Retry reacquires gates/locks and reads the committed state.
+
+SRC068-U0047 domains/30 78-78
+- No credit arrives: no background worker posts a reversal. Cases may remain open with ageing alerts; staff may execute write-off only after satisfying this document's policy and approval gates.
+
+SRC068-U0048 domains/30 80-80
+When one oldest obligation is written off, later credit evaluation continues oldest-first over the remaining `OUTSTANDING` set. It does not reinterpret a written-off obligation as a posted prefix member.
+
+SRC068-U0049 domains/30 82-82
+## 6. Restrictions and reporting
+
+SRC068-U0050 domains/30 84-84
+Write-off does not activate/unblock/release the agent, revoke unrelated risk restrictions, or alter in-flight provider work. Zero outstanding obligations permits staff to consider a separate risk-release decision, subject to the agent lifecycle and any other blocking reason. A write-off is not proof that the agent is safe to reactivate.
+
+SRC068-U0051 domains/30 86-86
+Reports must show distinct values: outstanding debt, debt recovered by posted reversals, gross written-off amount, later externally recovered written-off amount, and net unrecovered write-off. Do not mix these with funding, spendable float, transaction volume, LalaPay revenue, or cash received. Write-off changes the obligation memo section but leaves tenant float-control liability unchanged. Written-off history remains accessible through the obligation, case, agent detail, original entry, and audit screens. Final daily artifacts follow `domains/20` revision rules; a subsequent write-off appears on its admitted event day, without rewriting the original entry or a published statement.
+
+SRC068-U0052 domains/30 88-88
+## 7. Money arrives after write-off
+
+SRC068-U0053 domains/30 90-90
+A later agent float credit is **not** external recovery of written-off debt; it remains the agent's float and only currently `OUTSTANDING` obligations may consume it through Flow 23. Do not reopen the old obligation or run Flow 21 against its original entry: the preserved obligation prevents a second reversal path even in `WRITTEN_OFF`.
+
+SRC068-U0054 domains/30 92-92
+If the agent later pays the designated loss-bearing party outside LalaPay, staff may record the fact only when the effective approved policy explicitly permits **full external recovery**. Otherwise append the observation/evidence to the case, raise a finance action, and leave recovery recording disabled until policy approval. Receipt of money must not be fabricated from a promise or an unverified bank slip.
+
+SRC068-U0055 domains/30 94-94
+`debt_write_off_recoveries` use permanent `DWR-` references and `OPEN → APPROVAL_PENDING → APPROVED → RECORDED`, with pre-record `REJECTED`/`WITHDRAWN` exits. Submission seals written-off case, full amount/currency, policy version, actual receipt date, `recipient_party_type`/`recipient_party_reference`, normalized external reference token/scope, reason and clean evidence hashes. `debt_writeoffs.record_recovery` requires two distinct approvers and MFA. Under report admission then account → obligation → case → recovery → approval locks, verify the original case remains EXECUTED, no other RECORDED recovery exists, received amount equals the full write-off amount, and evidence proves payment to the authorized recipient. Record the receipt and `debt_write_off.recovery_recorded` atomically. This is an evidence record of an external receipt: **no agent ledger entry, no float credit/debit, no reversal, no obligation reopening**.
+
+SRC068-U0056 domains/30 96-96
+One RECORDED recovery per write-off and permanent `(tenant_id, external_scope, external_reference_token)` dedup prevent duplicate recognition. A 10,000-birr write-off followed by verified 10,000-birr external payment shows gross write-off 10,000, recovery after write-off 10,000, net unrecovered 0; the obligation remains historically `WRITTEN_OFF`. A later 3,000-birr payment is a partial collection: record an observation and escalate, but the structured recovery operation is disabled in this release. Do not mislabel it as full recovery or grant float.
+
+SRC068-U0057 domains/30 98-98
+A disputed or mistaken RECORDED receipt cannot be edited/deleted or silently offset. Staff with `debt_writeoffs.record_recovery`, fresh MFA and the current version may call `POST /backoffice/v1/debt-recoveries/{ref}/disputes` with reason/evidence and Idempotency-Key. `RecordDebtRecoveryDispute` locks the existing receipt under report admission and the normal account/obligation/case order, verifies RECORDED, and appends immutable audit evidence plus `debt_write_off.recovery_disputed` in one commit. Its live verification projection becomes DISPUTED while the original receipt remains RECORDED; it no longer contributes to verified-recovery totals. Duplicate retries do not create another dispute outcome or recovery. The append-only recovery-entity audit event stores prior/current projection version and canonical payload hash; version CAS and existing dispute fact are the durable replay backstop.
+
+SRC068-U0058 domains/30 100-100
+Preserve original receipt, review notes and published artifacts; an incorrect published report uses the separately authorized statement-revision workflow. Dispute resolution that would replace a receipt or restore verified status is disabled pending an explicit policy decision; staff may append review notes/evidence only. No amount, external reference, beneficiary or original receipt edits, second recovery record, ledger entry or float change are permitted. Actual return/refund of external cash remains the authorized recipient's documented off-platform process; this workflow cannot move it.
+
+SRC125-U0059 security/03 112-112
+| `debt_writeoffs.view` | tenant staff | read, masked | tenant cases/policy metadata/recovery evidence subject to file permission |
+
+SRC125-U0060 security/03 113-113
+| `debt_writeoffs.propose` | tenant staff | MFA | create/evidence/submit or withdraw own proposal; submit also requires approval permission when acting as first approver |
+
+SRC125-U0061 security/03 114-114
+| `debt_writeoffs.approve` | tenant staff | MFA + mandatory distinct second approver | write-off execution; no balance or lifecycle permission implied |
+
+SRC125-U0062 security/03 115-115
+| `debt_writeoffs.policy.manage` | tenant staff | MFA + mandatory distinct second approver | versioned policy approval/retirement; cannot establish another entity's contractual liability without its recorded approval evidence |
+
+SRC125-U0063 security/03 116-116
+| `debt_writeoffs.record_recovery` | tenant staff | MFA + mandatory distinct second approver | evidence-backed full external receipt after write-off under approved recovery policy; no float effect |
+
+SRC072-U0053 frontend/03 110-110
+Show original obligation/entry, agent, original amount, full remaining amount, age, recovery efforts and immutable evidence links, policy version/loss bearer, maker/checker identities and timeline. State/action map follows `domains/30`: OPEN editing; APPROVAL_PENDING submitted evidence; APPROVED awaiting or retrying execution; EXECUTED terminal; REJECTED/WITHDRAWN/SUPERSEDED with reasons. No partial amount input in this release. For a mistaken RECORDED recovery receipt, show **Mark receipt disputed** only with `debt_writeoffs.record_recovery`, fresh MFA and the current version. It calls `POST /backoffice/v1/debt-recoveries/{ref}/disputes` with reason/evidence and Idempotency-Key. The original receipt remains RECORDED; its live verification badge becomes DISPUTED and its amount leaves verified-recovery totals. Preserve the receipt and linked immutable dispute evidence. Receipt replacement, restoring verified status and dispute-resolution actions remain disabled pending explicit policy; there is no resolve button or second recovery amount. Independent approval rechecks the exact payload and current obligation version; recovery that already satisfied the obligation makes an old proposal inapplicable, not a write-off success.
+
+SRC072-U0054 frontend/03 112-112
+Consequence-first confirmation: “Record {amount} as written off under {policy}. This does not pay the debt, add float, or restore the agent's access.” Written-off and recovered badges/amounts are distinct. If AVAILABLE now covers the debt, write-off is refused; staff holding `ledger.reverse` with MFA may request **Evaluate outstanding obligations** (the existing Flow-23 evaluator, full oldest-first recovery without a fabricated top-up), then refresh the case. The existing release-risk-freeze action remains separate and checks all obligations and facts. A later external recovery uses `debt_writeoffs.record_recovery` only with a separately approved recovery policy, full amount, evidence and dual approval; otherwise show escalation guidance and keep the financial action disabled. Do not present it as a top-up or a reopening of the old obligation.
+
+SRC072-U0055 frontend/03 114-114
+Example: a 10,000-birr obligation that cannot be collected can, under the approved policy, become written off after independent review. Original ledger history remains visible and unchanged; the agent's balance and restrictions do not change automatically.
+
+SRC072-U0057 frontend/03 118-118
+Owner `domains/31`; `/float/transfers[/{ref}]` with `float_transfers.view`. List own-tenant transfers by time, parent/child, kind/status and shared FT reference; detail shows both balanced ledger legs, gross movement, recipient recovery and actor/relationship snapshot. It is internal movement, excluded from tenant top-up totals and revenue.
+
+SRC011-U0067 api/05 106-106
+Transfer policies: `GET/POST /backoffice/v1/float/transfer-policies`, `POST /float/transfer-policies/{id}/approve|retire`. These versioned config commands require `settings.features.edit`+MFA; a risk-frozen-recipient exception returns202 `TRANSFER_POLICY_APPROVE` and needs the risk-authorized distinct checker in `security/03 §14.1`. No policy edit rewrites already posted transfers; unposted intents must reconfirm the current policy and recipient impact.
+
+SRC061-U0037 domains/23 67-67
+An active tenant-wide/platform-wide stop or agent stop matching either transfer party blocks new normal transfer drafts and POSTED execution, including confirmation of a draft prepared before activation. A draft/preview has moved no money and is not protected as an in-flight player payout. Recheck these controls with the other in-commit Flow 25 guards; refusal appends neither leg and retains an actionable case.
+
+SRC061-U0038 domains/23 69-69
+The same applicable financial-write stops gate staff corrective posting. An existing APPROVED correction remains visible for investigation, retry after the stop lifts, withdrawal or rejection; approval never overrides the stop. Already POSTED transfers remain immutable and are not automatically undone. Existing player payment/recovery behavior in §3 is unchanged.
+
+SRC061-U0039 domains/23 71-71
+Payment direction, method, rail, provider integration and payment threshold dimensions do not describe an internal same-currency transfer and cannot incidentally block it. Internal transfers have no external payment rail or provider call. UI must display the actual applicable tenant/platform or party stop and keep its policy limits (`domains/31`) distinct from payment thresholds. Test each party independently, draft-before-stop confirmation, correction retry and nonmatching payment scopes.
+
+SRC069-U0009 domains/31 22-22
+The `parent_subagent_transfers` optional feature is OFF by default. The SaaS feature boundary, tenant setting, explicit per-agent allowance, `agent_float.transfer_to_child` agent permission, and configured versioned transfer policy must all permit a new transfer. The hierarchy alone grants none of these rights.
+
+SRC069-U0010 domains/31 24-24
+The tenant must explicitly configure positive decimal-string `min_amount`, `max_amount`, `daily_amount_cap`, and positive integer `daily_count_cap` in `float_transfer_policies` (currency = tenant currency; min ≤ max ≤ daily amount cap) before enablement. No monetary defaults are invented. Policies also contain `transfer_allow_risk_frozen_recipient=false`; enabling that exception requires `settings.features.edit` with MFA and mandatory dual `TRANSFER_POLICY_APPROVE` approval and must not imply release of restrictions. Policy changes are versioned and audited; effective configuration is re-read when confirming. The ordinary policy write requires `settings.features.edit` with MFA; it does not by itself approve the risk-recipient exception, which additionally requires the distinct second approver. Daily transfer limits are a dedicated transfer allowance, not player/assignment caps.
+
+SRC069-U0011 domains/31 26-26
+Normal direction is **currently linked parent → direct sub-agent**, same tenant, same currency, two distinct accounts. Parent must be `ACTIVE`, with no `OUTSTANDING` obligation or independent block/emergency stop. Recipient must be `ACTIVE`; `RISK_FROZEN` is eligible only with the explicitly approved risk-recipient policy. `PENDING`, `SUSPENDED`, and `BLOCKED` recipients are ineligible for this self-service path. Staff funding remains governed by its existing broader eligibility rules. Permissioned staff correction (§6) is a different actor path and cannot become arbitrary reverse/sibling funding.
+
+SRC069-U0012 domains/31 28-28
+Internal-transfer emergency applicability follows `domains/23`: active platform-wide or tenant-wide stops, or an AGENT stop matching either source or recipient, reject new normal draft creation, normal confirmation and staff correction execution. Corrections have no bypass; an already APPROVED correction remains visible and retryable/withdrawable/rejectable until the stop is lifted. Provider-payment DIRECTION, METHOD, RAIL, INTEGRATION and THRESHOLD scopes do not apply to an internal float transfer. Feature OFF's allowance for authorized correction does not override an applicable emergency stop.
+
+SRC069-U0013 domains/31 30-30
+Revalidate relationship, lifecycle, allowance, limits, policy and AVAILABLE at execution. Reparenting and transfers serialize through the same per-tenant hierarchy advisory gate before account locks. The transfer stores the hierarchy-history version that actually authorized it; later reparenting never rewrites that fact.
+
+SRC069-U0024 domains/31 50-50
+| `DRAFT` | No funds held or moved; normal confirm → POSTED; correction submit → APPROVAL_PENDING; may WITHDRAW or REJECT |
+
+SRC069-U0025 domains/31 51-51
+| `APPROVAL_PENDING` | Correction only; sealed maker approval; checker → APPROVED; may REJECT/WITHDRAW/SUPERSEDE |
+
+SRC069-U0026 domains/31 52-52
+| `APPROVED` | Correction only; retryable full execution → POSTED; may REJECT/WITHDRAW/SUPERSEDE |
+
+SRC069-U0027 domains/31 53-53
+| `POSTED` | Both entries and all resulting recovery entries committed; permanent |
+
+SRC069-U0028 domains/31 54-54
+| `REJECTED`, `WITHDRAWN`, `SUPERSEDED` | Terminal with reason; no transfer entries |
+
+SRC069-U0029 domains/31 56-56
+An ordinary confirmation guard rejection leaves DRAFT usable; insufficient correction AVAILABLE leaves APPROVED usable. It never creates a partial transfer or pending debit obligation. Feature OFF blocks a new normal DRAFT/confirmation; a DRAFT is not an in-flight money movement. Existing receipts remain accessible; staff correction of a posted transfer remains available under its own authorization after feature OFF. No provider recovery phase exists for this pure-DB flow.
+
+SRC069-U0037 domains/31 72-72
+Authorized staff use `float_transfers.correct` (dangerous, mandatory maker/checker and MFA) to propose a **full countertransfer** against one original POSTED `PARENT_TO_CHILD` transfer. It is Flow 25's `CORRECTION` variant with source = original child, destination = original parent, same tenant/currency/amount, mandatory reason/evidence and `correction_of_transfer_id`. This direction exception requires the original relationship snapshot; it never authorizes arbitrary child→parent or sibling transfers. Current reparenting does not erase the right to investigate the historical transfer. Staff must still validate both accounts and applicable emergency/financial-write restrictions.
+
+SRC069-U0038 domains/31 74-74
+Two distinct holders approve the immutable correction payload through `dual_approval_requests`. At execution, lock the original and correction records in ascending ID at position 1, then both accounts ascending at position 2, recheck original POSTED and not already corrected, full amount, approval hash, source AVAILABLE, and zero source OUTSTANDING obligations. Lifecycle restrictions alone do not prevent an authorized correction against suspended/blocked accounts; outstanding debt or insufficient AVAILABLE does. The correction cannot bypass debt recovery or create a PendingReversal against an ineligible transfer leg. If blocked, leave APPROVED for retry, withdraw, or reject; show the exact reason to authorized staff.
+
+SRC069-U0039 domains/31 76-76
+The receiving original parent may now be RISK_FROZEN. Its incoming correction credit invokes Flow 23 and the approval preview must disclose the resulting recovery; changed account/obligation versions require fresh approval. Both entries use the correction's own FT reference and normal TRANSFER_OUT/IN types. Unique posted `correction_of_transfer_id` permits at most one full correction. Original remains POSTED; its `corrected_by_transfer_id` is a read projection of the linked posted correction, not a rewritten original record. No correction-of-correction is supported in this release; disputes remain review cases for a separately approved future policy, not generic financial adjustments disguised as transfer repair.
+
+SRC069-U0040 domains/31 78-78
+Example: 5,000 was sent to the wrong child. If that child still has 5,000 AVAILABLE and no outstanding debt, approved correction moves 5,000 back atomically. If only 2,000 is available, nothing moves; there is no partial clawback and no automatic debt. Staff investigate while both original and attempted correction remain visible.
+
+SRC069-U0041 domains/31 80-80
+## 7. Reports, audit, and operations
+
+SRC069-U0042 domains/31 82-82
+Both agents receive a clear transfer receipt with shared reference, direction, counterparty label within allowed scope, gross amount and committed date/time. Each sees their own resulting balance; only the recipient and authorized staff see any separate recipient debt recovery. Each own-account statement includes only its leg plus that account's recovery entries. Staff `float_transfers.view` can see both legs, approvals, hierarchy/policy snapshots and correction linkage; agents cannot use transfer history to inspect the other's full balance/history.
+
+SRC069-U0043 domains/31 84-84
+Tenant control totals include TRANSFER_IN and TRANSFER_OUT separately, with equal tenant-wide gross amounts and zero net per atomic transfer; correction pairs also net zero. Exclude transfers from new funding, deposits/withdrawals, commission, transaction routing performance and SaaS revenue. Include the separate REVERSAL entries produced by Flow 23 normally. Off-platform funding reports may show transfer drill-down separately but must not count it as money received externally.
+
+SRC069-U0044 domains/31 86-86
+Events follow `domains/17 §12`: `float_transfer.case_changed` carries typed transition (`CREATE`, `SUBMIT`, `APPROVE`, `REJECT`, `WITHDRAW`, `SUPERSEDE`, `POST`), prior/current state, kind and version. `float_transfer.posted` contains kind and correction reference and accompanies both account `agent.float_changed` invalidations after commit; policy changes use `transfer_policy.changed`. A case lifecycle event does not imply money moved. Every action writes audit reason/actor/IP/correlation, relevant hashes and source/destination IDs. No bank details or risk evidence in notifications. Health metrics: count/amount by kind/outcome, denied eligibility/cap/availability, time awaiting correction, pair/projection drift (P1, stop affected financial writes and investigate; never repair by editing ledger).
+
+SRC125-U0065 security/03 118-118
+| `float_transfers.view` | tenant staff | read, masked | tenant transfer history; no mutation implied |
+
+SRC125-U0066 security/03 119-119
+| `float_transfers.correct` | tenant staff | MFA + mandatory distinct second approver | full linked corrective transfer only (`domains/31`); no arbitrary reverse transfer |
+
+SRC125-U0074 security/03 132-132
+Transfer policy versions use `settings.features.edit` with MFA. Enabling `transfer_allow_risk_frozen_recipient` additionally requires mandatory distinct approval action `TRANSFER_POLICY_APPROVE`; the checker must also hold `agents.risk_freeze` (risk authority), so an ADM cannot independently authorize the risk exception. Execution still requires the domain's source/recipient/preview guards. Normal policy editing does not grant the agent allowance.
+
+SRC072-U0058 frontend/03 120-120
+Correction permission `float_transfers.correct` requires evidence, reason, MFA and independent approval. Full original amount only; correction sends the same amount from original recipient to original sender, linking both receipts without modifying the original POSTED record. Show preview including availability and recovery consequences. Insufficient original-recipient AVAILABLE refuses execution with both balances unchanged; approved requests remain reviewable/retryable/withdrawable under the owner. Never offer generic reversal of a single leg, correction-of-correction or partial correction. The general dual-approval inbox supplies approve/reject, not a new bypass button. Tenant/platform financial stops and a stop on either party gate correction execution; an approved case remains visible and retryable after the stop lifts (`domains/23 §3.4`). A risk-frozen-recipient policy opt-in uses distinct `TRANSFER_POLICY_APPROVE`, with `settings.features.edit` and a checker also holding `agents.risk_freeze` (`security/03 §14.1`).
+
+SRC072-U0059 frontend/03 122-122
+Acceptance additions: write-off policy absent, self-approval denial, full recovery vs write-off race, retry/withdraw/reject, later recovery policy gate, no auto-unblock; transfer full correction, insufficient recipient, duplicate checker, permissions and invariant/statement links; corrections retain old statement revisions. These are required validation scenarios, not executed test results.

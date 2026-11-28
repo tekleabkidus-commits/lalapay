@@ -1,0 +1,358 @@
+[
+  {
+    "boundary": "advance_attempt",
+    "retained_failed_append": {
+      "scope": "INERT_LIFECYCLE_NO_MATERIAL_ISSUANCE",
+      "run_id": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "plane": "ci",
+      "contract_sha256": "f14adfb6c3a0786f3c52ff77ba4d30f885254b4ec8cc93384d7bfa29cdc878b5",
+      "phase": "PRECHECK",
+      "operation": "phase.leave",
+      "outcome": "INERT_ATTEMPT_NO_ISSUANCE",
+      "last_valid_monotonic": 100.0,
+      "last_valid_unix_ms": 1000000,
+      "sequence": 1
+    },
+    "subsequent_cleanup": [
+      {
+        "scope": "INERT_LIFECYCLE_NO_MATERIAL_ISSUANCE",
+        "run_id": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "plane": "ci",
+        "contract_sha256": "f14adfb6c3a0786f3c52ff77ba4d30f885254b4ec8cc93384d7bfa29cdc878b5",
+        "phase": "CLEANUP_PENDING",
+        "operation": "run.destroy",
+        "outcome": "INERT_ATTEMPT_NO_ISSUANCE",
+        "last_valid_monotonic": 100.0,
+        "last_valid_unix_ms": 1000000,
+        "sequence": 1
+      },
+      {
+        "scope": "INERT_LIFECYCLE_NO_MATERIAL_ISSUANCE",
+        "run_id": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "plane": "ci",
+        "contract_sha256": "f14adfb6c3a0786f3c52ff77ba4d30f885254b4ec8cc93384d7bfa29cdc878b5",
+        "phase": "CLEANUP_PENDING",
+        "operation": "run.destroy",
+        "outcome": "INERT_CLEANUP_ACKNOWLEDGED_NO_MATERIAL",
+        "last_valid_monotonic": 100.0,
+        "last_valid_unix_ms": 1000000,
+        "sequence": 2
+      }
+    ],
+    "sequence_reused": true,
+    "final_phase": "DESTROYED"
+  },
+  {
+    "boundary": "advance_ack",
+    "retained_failed_append": {
+      "scope": "INERT_LIFECYCLE_NO_MATERIAL_ISSUANCE",
+      "run_id": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "plane": "ci",
+      "contract_sha256": "f14adfb6c3a0786f3c52ff77ba4d30f885254b4ec8cc93384d7bfa29cdc878b5",
+      "phase": "AUDIT_READY",
+      "operation": "phase.enter",
+      "outcome": "INERT_EFFECT_ACKNOWLEDGED_PENDING_FINAL_CHECKS_NO_ISSUANCE",
+      "last_valid_monotonic": 100.0,
+      "last_valid_unix_ms": 1000000,
+      "sequence": 3
+    },
+    "subsequent_cleanup": [
+      {
+        "scope": "INERT_LIFECYCLE_NO_MATERIAL_ISSUANCE",
+        "run_id": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "plane": "ci",
+        "contract_sha256": "f14adfb6c3a0786f3c52ff77ba4d30f885254b4ec8cc93384d7bfa29cdc878b5",
+        "phase": "CLEANUP_PENDING",
+        "operation": "run.destroy",
+        "outcome": "INERT_ATTEMPT_NO_ISSUANCE",
+        "last_valid_monotonic": 100.0,
+        "last_valid_unix_ms": 1000000,
+        "sequence": 3
+      },
+      {
+        "scope": "INERT_LIFECYCLE_NO_MATERIAL_ISSUANCE",
+        "run_id": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "plane": "ci",
+        "contract_sha256": "f14adfb6c3a0786f3c52ff77ba4d30f885254b4ec8cc93384d7bfa29cdc878b5",
+        "phase": "CLEANUP_PENDING",
+        "operation": "run.destroy",
+        "outcome": "INERT_CLEANUP_ACKNOWLEDGED_NO_MATERIAL",
+        "last_valid_monotonic": 100.0,
+        "last_valid_unix_ms": 1000000,
+        "sequence": 4
+      }
+    ],
+    "sequence_reused": true,
+    "final_phase": "DESTROYED"
+  },
+  {
+    "boundary": "reserve",
+    "retained_failed_append": {
+      "scope": "INERT_LIFECYCLE_NO_MATERIAL_ISSUANCE",
+      "run_id": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "plane": "ci",
+      "contract_sha256": "f14adfb6c3a0786f3c52ff77ba4d30f885254b4ec8cc93384d7bfa29cdc878b5",
+      "phase": "CERTIFICATE_ISSUE",
+      "operation": "object.reserve",
+      "outcome": "INERT_ATTEMPT_NO_ISSUANCE",
+      "last_valid_monotonic": 100.0,
+      "last_valid_unix_ms": 1000000,
+      "sequence": 10,
+      "reference": "secret://ci/database-tls-server/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/private-key",
+      "class_id": "postgresql-fixture-tls-server-key",
+      "nonce_counter": 1
+    },
+    "subsequent_cleanup": [
+      {
+        "scope": "INERT_LIFECYCLE_NO_MATERIAL_ISSUANCE",
+        "run_id": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "plane": "ci",
+        "contract_sha256": "f14adfb6c3a0786f3c52ff77ba4d30f885254b4ec8cc93384d7bfa29cdc878b5",
+        "phase": "CLEANUP_PENDING",
+        "operation": "run.destroy",
+        "outcome": "INERT_ATTEMPT_NO_ISSUANCE",
+        "last_valid_monotonic": 100.0,
+        "last_valid_unix_ms": 1000000,
+        "sequence": 10
+      },
+      {
+        "scope": "INERT_LIFECYCLE_NO_MATERIAL_ISSUANCE",
+        "run_id": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "plane": "ci",
+        "contract_sha256": "f14adfb6c3a0786f3c52ff77ba4d30f885254b4ec8cc93384d7bfa29cdc878b5",
+        "phase": "CLEANUP_PENDING",
+        "operation": "run.destroy",
+        "outcome": "INERT_CLEANUP_ACKNOWLEDGED_NO_MATERIAL",
+        "last_valid_monotonic": 100.0,
+        "last_valid_unix_ms": 1000000,
+        "sequence": 11
+      }
+    ],
+    "sequence_reused": true,
+    "final_phase": "DESTROYED"
+  },
+  {
+    "boundary": "stage",
+    "retained_failed_append": {
+      "scope": "INERT_LIFECYCLE_NO_MATERIAL_ISSUANCE",
+      "run_id": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "plane": "ci",
+      "contract_sha256": "f14adfb6c3a0786f3c52ff77ba4d30f885254b4ec8cc93384d7bfa29cdc878b5",
+      "phase": "CERTIFICATE_ISSUE",
+      "operation": "object.stage",
+      "outcome": "INERT_UNVERIFIED_PENDING_NO_ISSUANCE",
+      "last_valid_monotonic": 100.0,
+      "last_valid_unix_ms": 1000000,
+      "sequence": 11,
+      "reference": "secret://ci/database-tls-server/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/private-key",
+      "class_id": "postgresql-fixture-tls-server-key",
+      "nonce_counter": 1
+    },
+    "subsequent_cleanup": [
+      {
+        "scope": "INERT_LIFECYCLE_NO_MATERIAL_ISSUANCE",
+        "run_id": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "plane": "ci",
+        "contract_sha256": "f14adfb6c3a0786f3c52ff77ba4d30f885254b4ec8cc93384d7bfa29cdc878b5",
+        "phase": "CLEANUP_PENDING",
+        "operation": "run.destroy",
+        "outcome": "INERT_ATTEMPT_NO_ISSUANCE",
+        "last_valid_monotonic": 100.0,
+        "last_valid_unix_ms": 1000000,
+        "sequence": 11
+      },
+      {
+        "scope": "INERT_LIFECYCLE_NO_MATERIAL_ISSUANCE",
+        "run_id": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "plane": "ci",
+        "contract_sha256": "f14adfb6c3a0786f3c52ff77ba4d30f885254b4ec8cc93384d7bfa29cdc878b5",
+        "phase": "CLEANUP_PENDING",
+        "operation": "run.destroy",
+        "outcome": "INERT_CLEANUP_ACKNOWLEDGED_NO_MATERIAL",
+        "last_valid_monotonic": 100.0,
+        "last_valid_unix_ms": 1000000,
+        "sequence": 12
+      }
+    ],
+    "sequence_reused": true,
+    "final_phase": "DESTROYED"
+  },
+  {
+    "boundary": "inspect",
+    "retained_failed_append": {
+      "scope": "INERT_LIFECYCLE_NO_MATERIAL_ISSUANCE",
+      "run_id": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "plane": "ci",
+      "contract_sha256": "f14adfb6c3a0786f3c52ff77ba4d30f885254b4ec8cc93384d7bfa29cdc878b5",
+      "phase": "TEST",
+      "operation": "object.inspect",
+      "outcome": "INERT_UNVERIFIED_PENDING_NO_ISSUANCE",
+      "last_valid_monotonic": 100.0,
+      "last_valid_unix_ms": 1000000,
+      "sequence": 47,
+      "reference": "secret://ci/database-app-rw/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/password",
+      "class_id": "postgresql-connection-credential",
+      "nonce_counter": 3
+    },
+    "subsequent_cleanup": [
+      {
+        "scope": "INERT_LIFECYCLE_NO_MATERIAL_ISSUANCE",
+        "run_id": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "plane": "ci",
+        "contract_sha256": "f14adfb6c3a0786f3c52ff77ba4d30f885254b4ec8cc93384d7bfa29cdc878b5",
+        "phase": "CLEANUP_PENDING",
+        "operation": "run.destroy",
+        "outcome": "INERT_ATTEMPT_NO_ISSUANCE",
+        "last_valid_monotonic": 100.0,
+        "last_valid_unix_ms": 1000000,
+        "sequence": 47
+      },
+      {
+        "scope": "INERT_LIFECYCLE_NO_MATERIAL_ISSUANCE",
+        "run_id": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "plane": "ci",
+        "contract_sha256": "f14adfb6c3a0786f3c52ff77ba4d30f885254b4ec8cc93384d7bfa29cdc878b5",
+        "phase": "CLEANUP_PENDING",
+        "operation": "run.destroy",
+        "outcome": "INERT_CLEANUP_ACKNOWLEDGED_NO_MATERIAL",
+        "last_valid_monotonic": 100.0,
+        "last_valid_unix_ms": 1000000,
+        "sequence": 48
+      }
+    ],
+    "sequence_reused": true,
+    "final_phase": "DESTROYED"
+  },
+  {
+    "boundary": "remove",
+    "retained_failed_append": {
+      "scope": "INERT_LIFECYCLE_NO_MATERIAL_ISSUANCE",
+      "run_id": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "plane": "ci",
+      "contract_sha256": "f14adfb6c3a0786f3c52ff77ba4d30f885254b4ec8cc93384d7bfa29cdc878b5",
+      "phase": "TEST",
+      "operation": "object.remove",
+      "outcome": "INERT_RECORD_REMOVED_NO_MATERIAL",
+      "last_valid_monotonic": 100.0,
+      "last_valid_unix_ms": 1000000,
+      "sequence": 47,
+      "reference": "secret://ci/database-app-rw/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/password",
+      "class_id": "postgresql-connection-credential",
+      "nonce_counter": 3
+    },
+    "subsequent_cleanup": [
+      {
+        "scope": "INERT_LIFECYCLE_NO_MATERIAL_ISSUANCE",
+        "run_id": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "plane": "ci",
+        "contract_sha256": "f14adfb6c3a0786f3c52ff77ba4d30f885254b4ec8cc93384d7bfa29cdc878b5",
+        "phase": "CLEANUP_PENDING",
+        "operation": "run.destroy",
+        "outcome": "INERT_ATTEMPT_NO_ISSUANCE",
+        "last_valid_monotonic": 100.0,
+        "last_valid_unix_ms": 1000000,
+        "sequence": 47
+      },
+      {
+        "scope": "INERT_LIFECYCLE_NO_MATERIAL_ISSUANCE",
+        "run_id": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "plane": "ci",
+        "contract_sha256": "f14adfb6c3a0786f3c52ff77ba4d30f885254b4ec8cc93384d7bfa29cdc878b5",
+        "phase": "CLEANUP_PENDING",
+        "operation": "run.destroy",
+        "outcome": "INERT_CLEANUP_ACKNOWLEDGED_NO_MATERIAL",
+        "last_valid_monotonic": 100.0,
+        "last_valid_unix_ms": 1000000,
+        "sequence": 48
+      }
+    ],
+    "sequence_reused": true,
+    "final_phase": "DESTROYED"
+  },
+  {
+    "boundary": "cleanup_attempt",
+    "retained_failed_append": {
+      "scope": "INERT_LIFECYCLE_NO_MATERIAL_ISSUANCE",
+      "run_id": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "plane": "ci",
+      "contract_sha256": "f14adfb6c3a0786f3c52ff77ba4d30f885254b4ec8cc93384d7bfa29cdc878b5",
+      "phase": "TEARDOWN",
+      "operation": "run.destroy",
+      "outcome": "INERT_ATTEMPT_NO_ISSUANCE",
+      "last_valid_monotonic": 100.0,
+      "last_valid_unix_ms": 1000000,
+      "sequence": 1
+    },
+    "subsequent_cleanup": [
+      {
+        "scope": "INERT_LIFECYCLE_NO_MATERIAL_ISSUANCE",
+        "run_id": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "plane": "ci",
+        "contract_sha256": "f14adfb6c3a0786f3c52ff77ba4d30f885254b4ec8cc93384d7bfa29cdc878b5",
+        "phase": "CLEANUP_PENDING",
+        "operation": "run.destroy",
+        "outcome": "INERT_ATTEMPT_NO_ISSUANCE",
+        "last_valid_monotonic": 100.0,
+        "last_valid_unix_ms": 1000000,
+        "sequence": 1
+      },
+      {
+        "scope": "INERT_LIFECYCLE_NO_MATERIAL_ISSUANCE",
+        "run_id": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "plane": "ci",
+        "contract_sha256": "f14adfb6c3a0786f3c52ff77ba4d30f885254b4ec8cc93384d7bfa29cdc878b5",
+        "phase": "CLEANUP_PENDING",
+        "operation": "run.destroy",
+        "outcome": "INERT_CLEANUP_ACKNOWLEDGED_NO_MATERIAL",
+        "last_valid_monotonic": 100.0,
+        "last_valid_unix_ms": 1000000,
+        "sequence": 2
+      }
+    ],
+    "sequence_reused": true,
+    "final_phase": "DESTROYED"
+  },
+  {
+    "boundary": "cleanup_ack",
+    "retained_failed_append": {
+      "scope": "INERT_LIFECYCLE_NO_MATERIAL_ISSUANCE",
+      "run_id": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "plane": "ci",
+      "contract_sha256": "f14adfb6c3a0786f3c52ff77ba4d30f885254b4ec8cc93384d7bfa29cdc878b5",
+      "phase": "TEARDOWN",
+      "operation": "run.destroy",
+      "outcome": "INERT_CLEANUP_ACKNOWLEDGED_NO_MATERIAL",
+      "last_valid_monotonic": 100.0,
+      "last_valid_unix_ms": 1000000,
+      "sequence": 2
+    },
+    "subsequent_cleanup": [
+      {
+        "scope": "INERT_LIFECYCLE_NO_MATERIAL_ISSUANCE",
+        "run_id": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "plane": "ci",
+        "contract_sha256": "f14adfb6c3a0786f3c52ff77ba4d30f885254b4ec8cc93384d7bfa29cdc878b5",
+        "phase": "CLEANUP_PENDING",
+        "operation": "run.destroy",
+        "outcome": "INERT_ATTEMPT_NO_ISSUANCE",
+        "last_valid_monotonic": 100.0,
+        "last_valid_unix_ms": 1000000,
+        "sequence": 2
+      },
+      {
+        "scope": "INERT_LIFECYCLE_NO_MATERIAL_ISSUANCE",
+        "run_id": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "plane": "ci",
+        "contract_sha256": "f14adfb6c3a0786f3c52ff77ba4d30f885254b4ec8cc93384d7bfa29cdc878b5",
+        "phase": "CLEANUP_PENDING",
+        "operation": "run.destroy",
+        "outcome": "INERT_CLEANUP_ACKNOWLEDGED_NO_MATERIAL",
+        "last_valid_monotonic": 100.0,
+        "last_valid_unix_ms": 1000000,
+        "sequence": 3
+      }
+    ],
+    "sequence_reused": true,
+    "final_phase": "DESTROYED"
+  }
+]

@@ -1,0 +1,138 @@
+[
+  {
+    "plane": "local",
+    "fault": "preclaim_clock",
+    "results": {
+      "create": "COMPOSITION_CONSTRUCTION_REJECTED",
+      "teardown": "COMPOSITION_GRAPH_UNAVAILABLE"
+    },
+    "snapshot": {
+      "scope": "INERT_COMPOSITION_OWNER_NO_RUNTIME_OR_FULL_CLEANUP",
+      "construction": "NOT_CREATED",
+      "metadata_sha256": "9902f3807ad8e5c7123e8637fe602fb2c4459440448b9e7164f88e2698f3c4a4",
+      "phase": "NOT_CREATED",
+      "failed": false,
+      "channels": [],
+      "native_states": [],
+      "native_cleanup": "NOT_CREATED",
+      "whole_run_cleanup": "UNAVAILABLE_NOT_VERIFIED"
+    },
+    "all_workers_completed": true,
+    "audit_records": 0
+  },
+  {
+    "plane": "local",
+    "fault": "postclaim_channel",
+    "results": {
+      "create": "COMPOSITION_CONSTRUCTION_REJECTED",
+      "teardown": "COMPOSITION_GRAPH_UNAVAILABLE"
+    },
+    "snapshot": {
+      "scope": "INERT_COMPOSITION_OWNER_NO_RUNTIME_OR_FULL_CLEANUP",
+      "construction": "PARTIAL_CONSTRUCTION_FAILED",
+      "metadata_sha256": "9902f3807ad8e5c7123e8637fe602fb2c4459440448b9e7164f88e2698f3c4a4",
+      "phase": "CLEANUP_PENDING",
+      "failed": true,
+      "channels": [
+        [
+          "db.migrate",
+          true,
+          1,
+          false
+        ],
+        [
+          "db.provision",
+          true,
+          1,
+          false
+        ]
+      ],
+      "native_states": [
+        [
+          "db.initdb",
+          "FAILED_CLEANUP_PENDING"
+        ],
+        [
+          "tls.issuer",
+          "FAILED_CLEANUP_PENDING"
+        ],
+        [
+          "tls.server",
+          "FAILED_CLEANUP_PENDING"
+        ]
+      ],
+      "native_cleanup": "CLEANUP_PENDING",
+      "whole_run_cleanup": "UNAVAILABLE_NOT_VERIFIED"
+    },
+    "all_workers_completed": true,
+    "audit_records": 0
+  },
+  {
+    "plane": "ci",
+    "fault": "preclaim_clock",
+    "results": {
+      "create": "COMPOSITION_CONSTRUCTION_REJECTED",
+      "teardown": "COMPOSITION_GRAPH_UNAVAILABLE"
+    },
+    "snapshot": {
+      "scope": "INERT_COMPOSITION_OWNER_NO_RUNTIME_OR_FULL_CLEANUP",
+      "construction": "NOT_CREATED",
+      "metadata_sha256": "da30bacccc454d67389f50b80d35dbadfdda3c963e48134d206a27574cc2a7dd",
+      "phase": "NOT_CREATED",
+      "failed": false,
+      "channels": [],
+      "native_states": [],
+      "native_cleanup": "NOT_CREATED",
+      "whole_run_cleanup": "UNAVAILABLE_NOT_VERIFIED"
+    },
+    "all_workers_completed": true,
+    "audit_records": 0
+  },
+  {
+    "plane": "ci",
+    "fault": "postclaim_channel",
+    "results": {
+      "create": "COMPOSITION_CONSTRUCTION_REJECTED",
+      "teardown": "COMPOSITION_GRAPH_UNAVAILABLE"
+    },
+    "snapshot": {
+      "scope": "INERT_COMPOSITION_OWNER_NO_RUNTIME_OR_FULL_CLEANUP",
+      "construction": "PARTIAL_CONSTRUCTION_FAILED",
+      "metadata_sha256": "da30bacccc454d67389f50b80d35dbadfdda3c963e48134d206a27574cc2a7dd",
+      "phase": "CLEANUP_PENDING",
+      "failed": true,
+      "channels": [
+        [
+          "db.migrate",
+          true,
+          1,
+          false
+        ],
+        [
+          "db.provision",
+          true,
+          1,
+          false
+        ]
+      ],
+      "native_states": [
+        [
+          "db.initdb",
+          "FAILED_CLEANUP_PENDING"
+        ],
+        [
+          "tls.issuer",
+          "FAILED_CLEANUP_PENDING"
+        ],
+        [
+          "tls.server",
+          "FAILED_CLEANUP_PENDING"
+        ]
+      ],
+      "native_cleanup": "CLEANUP_PENDING",
+      "whole_run_cleanup": "UNAVAILABLE_NOT_VERIFIED"
+    },
+    "all_workers_completed": true,
+    "audit_records": 0
+  }
+]

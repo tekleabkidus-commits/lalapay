@@ -1,0 +1,18 @@
+# S1B-REV-018 — PHPStan cache repair retest
+
+Disposition: **PASS. S1B-E006-016-F01 CLOSED.** The generated application-root PHPStan cache no longer causes a false input-mutation failure. Actual configuration/source changes and nested same-named source paths remain tracked. No new finding was identified in this narrow repair.
+
+Exact inputs: REQ018's151-member overlay, manifest SHA256 `a6f6e6fa5771eda039b0be46322b855e5fee2c8e11b99f57a1bc85050f5e14cb`, over REQ016's978 members, manifest SHA256 `6f72e58db56132f2f2da33b0ade4b2958faa7c6ee1d4a884be9a6704fcc3b480`. The759-file reconstructed application changes only tooling/ci/run_foundation.py, its test file and README. All756 other files, including phpstan.neon, source pins, fixed commands, gate aggregation and timeout/error behavior, are unchanged. The production code diff adds only a root-relative `.phpstan-cache` directory exclusion to the existing snapshot walk.
+
+Independent B verification:
+
+- All13 original orchestration tests pass, retaining failure/BLOCKED/missing-lane, raw-log, timeout/error, input-mutation and prior-run controls.
+- The original r16 cold-cache counterexample's exact three fixture inputs were copied by byte identity into a new B fixture. Actual PHPStan2.2.13 with the unchanged config now exits0 and the runner returns COMMANDS_PASSED/0 with no changed inputs. A warm run also passes with the same source bytes. The generated resultCache.php exists in both cases.
+- Three further controls make real changes to phpstan.neon, app/Example.php and app/.phpstan-cache/source.php during orchestration. Actual PHPStan still exits0 in each, while the runner correctly returns FAIL/1 with the exact changed source/config path. The last control proves the exclusion is restricted to the configured root cache directory.
+- Each of these five runs uses actual PHPStan only on a harmless class; the other nine lanes are explicitly synthetic. Every run retains acceptance NOT_GRANTED. No full application, PostgreSQL, security, hosted or fixture qualification ran. Runtime identities, exact commands, raw output hashes, before/after inventories and original fixture identities are retained under independent-results.json and independent/evidence.
+- A's three separately recorded cold/warm/config-mutation controls reconcile all raw log hashes, input inventories, aggregate results and reviewed runner/config identities. Their narrower synthetic/actual boundary remains explicit.
+- Five A17 execution/Kit/continuity records preserve exact REQ017 prefixes. The original r16 failure and evidence remain unchanged; all978 base,151 overlay and759 copied application hashes remain stable.
+
+This closes the last currently reported repair finding. The r15 source-proposal closure and r17 disabled metadata-precheck PASS retain their original scopes. The real foundation runner still has an empty-migration failure and five unavailable lanes; synthetic all-command success is not a completed E0.06 pipeline. Full fixture implementation beyond the metadata precheck, qualified source/runtime review, actual TLS-before-credential and database evidence, audit/outbox work, hosted rehearsal and UI joins remain incomplete.
+
+Active source2.1.0 and bounded planning/Kit1.0.1 remain unchanged. Candidate3.0.0-r3 remains NOT ADOPTED; G004-A/B/C, FX01–13, SUP-G001–003 and all incomplete stage/qualified/runtime/UI/hosted gates remain open. No operational material, Docker operation, database, service or deployment was issued. Next: record this scoped closure and review only a subsequent substantive immutable checkpoint; no unchanged full application suite requires repetition.

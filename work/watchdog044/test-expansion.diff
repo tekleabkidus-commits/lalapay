@@ -1,0 +1,53 @@
+--- work/watchdog044/test_watchdog_journal_initial.py
++++ candidate-fixture/test_watchdog_journal.py
+@@ -352,5 +352,50 @@
+             for _ in range(9):f.controller.step()
+         self.assertEqual(len(f.actions),9);self.pending(f)
+ 
++    def test_first_journal_wall_report_before_original_start_rejects(self):
++        f=Fixture().failure();f.time['unix_ms']=f.seams.run['started_unix_ms']-1
++        f.controller.step();self.assertEqual(f.memory.calls,[]);self.assertEqual(f.actions,[])
++        self.assertTrue(self.pending(f)['disabled'])
++
++    def test_backend_process_control_cuts_all_orderly_records(self):
++        for control in (KeyboardInterrupt,SystemExit):
++            for position in range(1,23):
++                f=Fixture()
++                def fail(mem,ack):
++                    if len(mem.calls)==position:raise control()
++                f.memory.after=fail
++                for _ in range((position-1)//2):f.controller.step(orderly=True)
++                with self.assertRaises(control):f.controller.step(orderly=True)
++                self.assertEqual(len(f.actions),position//2)
++                self.assertEqual(len(f.memory.produced),position)
++                value=self.pending(f);self.assertTrue(value['disabled']);self.assertEqual(value['journal_sequence'],position)
++                self.assertEqual(len([e for e in value['events'] if e['kind']=='append.reply_received']),position-1)
++                count=len(f.memory.calls);f.controller.step();self.assertEqual(len(f.memory.calls),count)
++
++    def test_clock_process_control_cuts_and_post_ack_swallowed_reentry(self):
++        for control in (KeyboardInterrupt,SystemExit):
++            for position in (1,2,3,4):
++                f=Fixture().failure()
++                def fail(x):
++                    if x.clock_calls==position:raise control()
++                f.clock_hook=fail
++                with self.assertRaises(control):f.controller.step()
++                self.assertEqual(len(f.actions),0 if position<=2 else 1)
++                self.assertTrue(self.pending(f)['disabled']);self.assertEqual(data(f.controller.snapshot())['reported_obligations'],[])
++        f=Fixture().failure()
++        def reenter(mem,ack):
++            try:f.journal.sink()(first_request())
++            except j.WatchdogJournalFailure:pass
++        f.memory.after=reenter;f.controller.step();value=self.pending(f)
++        self.assertEqual(f.actions,[]);self.assertEqual(len([e for e in value['events'] if e['kind']=='append.reply_received']),1)
++        self.assertTrue(value['disabled'])
++
++    def test_missing_backend_reply_and_exact_duplicate_request(self):
++        f=Fixture().failure();f.journal._append_callback=lambda raw:None;f.controller.step()
++        self.assertEqual(f.actions,[]);self.assertTrue(self.pending(f)['disabled'])
++        f=Fixture();raw=first_request();f.journal.sink()(raw)
++        with self.assertRaises(j.WatchdogJournalFailure):f.journal.sink()(raw)
++        self.assertEqual(len(f.actions),1);self.assertEqual(len(f.memory.calls),2)
++
+ 
+ if __name__=='__main__':unittest.main(verbosity=2)

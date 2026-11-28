@@ -1,0 +1,99 @@
+[
+  {
+    "label": "policy-tests",
+    "started_at_utc": "2026-09-10T15:38:50.811740+00:00",
+    "argv": [
+      "C:/Python314/python.exe",
+      "-X",
+      "utf8",
+      "-B",
+      "-m",
+      "unittest",
+      "discover",
+      "-s",
+      "application/tooling/security",
+      "-p",
+      "test_scan_policy.py",
+      "-v"
+    ],
+    "cwd": "C:\\Users\\Kidus\\Documents\\ChatGPT\\Lapay\\supervision\\reviews\\S1B\\r50\\packet",
+    "exit_code": 0,
+    "raw_log_sha256": "e7b08c280d8dba6018611b1f56ef87550f22d24015ca1aeedc2a25afc2035fa6",
+    "copied_application_inputs_changed": []
+  },
+  {
+    "label": "original-directory-probe",
+    "started_at_utc": "2026-09-10T15:38:52.084304+00:00",
+    "argv": [
+      "C:/Python314/python.exe",
+      "-X",
+      "utf8",
+      "-B",
+      "../probes/ignore_bypass.py"
+    ],
+    "cwd": "C:\\Users\\Kidus\\Documents\\ChatGPT\\Lapay\\supervision\\reviews\\S1B\\r50\\packet",
+    "exit_code": 0,
+    "raw_log_sha256": "9c05596edcce964787f188f32988f1be4523b8f934363f89a50839f309089dc9",
+    "copied_application_inputs_changed": []
+  },
+  {
+    "label": "original-git-probe",
+    "started_at_utc": "2026-09-10T15:38:54.902591+00:00",
+    "argv": [
+      "C:/Python314/python.exe",
+      "-X",
+      "utf8",
+      "-B",
+      "../probes/git_ignore_bypass.py"
+    ],
+    "cwd": "C:\\Users\\Kidus\\Documents\\ChatGPT\\Lapay\\supervision\\reviews\\S1B\\r50\\packet",
+    "exit_code": 0,
+    "raw_log_sha256": "0d87ecad44a6767132799e119f09a1cbe1d8734087c64545505efff4c2008d1b",
+    "copied_application_inputs_changed": []
+  },
+  {
+    "label": "independent-repair-boundaries",
+    "started_at_utc": "2026-09-10T15:40:23.538722+00:00",
+    "argv": [
+      "C:/Python314/python.exe",
+      "-X",
+      "utf8",
+      "-B",
+      "../probes/repair_boundaries.py"
+    ],
+    "cwd": "C:\\Users\\Kidus\\Documents\\ChatGPT\\Lapay\\supervision\\reviews\\S1B\\r50\\packet",
+    "exit_code": 0,
+    "raw_log_sha256": "87d0ef1890cdfdc465721e0100d9bf54312f67900523f37e6b7c9a3af98c2d3b",
+    "copied_application_inputs_changed": []
+  },
+  {
+    "label": "fixed-secret-lane",
+    "started_at_utc": "2026-09-10T15:40:26.570189+00:00",
+    "argv": [
+      "C:/Python314/python.exe",
+      "-X",
+      "utf8",
+      "-B",
+      "work/scan-ignore-repair/run_secret_lane.py"
+    ],
+    "cwd": "C:\\Users\\Kidus\\Documents\\ChatGPT\\Lapay\\supervision\\reviews\\S1B\\r50\\packet",
+    "exit_code": 0,
+    "raw_log_sha256": "ce2a516236121d3acdd43e457752a6099d2f03eec3c0df8dcc0ccd586c0635e4",
+    "copied_application_inputs_changed": []
+  },
+  {
+    "label": "evidence-audit",
+    "started_at_utc": "2026-09-10T15:43:11.003011+00:00",
+    "argv": [
+      "C:/Python314/python.exe",
+      "-X",
+      "utf8",
+      "-B",
+      "../evidence_audit.py"
+    ],
+    "cwd": "C:\\Users\\Kidus\\Documents\\ChatGPT\\Lapay\\supervision\\reviews\\S1B\\r50\\packet",
+    "exit_code": 0,
+    "raw_log_sha256": "ca52bef56e012cdf6d13c044aecee35a0aacc6172dc87a4b0271b6fdbbcf89f5",
+    "copied_application_inputs_changed": []
+  }
+]

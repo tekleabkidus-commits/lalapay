@@ -1,0 +1,138 @@
+{
+  "baseScriptSha256": "c3e4d6d7b96c297aba37c4f5f697b2412a8b1d2db5ee3abf0c6782d0b5c3487e",
+  "preparedScriptSha256": "be1065408574a4cb2be84cbf5606221cacbe4a521fefe8c7ee095341cd79909a",
+  "replacements": [
+    {
+      "old": "('027',U0/'preparation-027',['FACT-LEDGER.json','CURRENT-REPRESENTATION.json','NAVIGATION-DISCREPANCY.json'])]",
+      "new": "('027',U0/'preparation-027',['FACT-LEDGER.json','CURRENT-REPRESENTATION.json','NAVIGATION-DISCREPANCY.json']),('028',U0/'preparation-028',['FACT-LEDGER.json','CURRENT-REPRESENTATION.json','NAVIGATION-DISCREPANCY.json'])]",
+      "matches": 1
+    },
+    {
+      "old": "U0/'preparation-027/CURRENT-REPRESENTATION.json'",
+      "new": "U0/'preparation-028/CURRENT-REPRESENTATION.json'",
+      "matches": 1
+    },
+    {
+      "old": "len(priorFacts)==689",
+      "new": "len(priorFacts)==763",
+      "matches": 1
+    },
+    {
+      "old": "len(oldNamed)==128",
+      "new": "len(oldNamed)==140",
+      "matches": 1
+    },
+    {
+      "old": "len(facts)==12 and sum(map(len,facts.values()))==74",
+      "new": "len(facts)==7 and sum(map(len,facts.values()))==65",
+      "matches": 1
+    },
+    {
+      "old": "OUT/'REMAINDER-AUDIT.json'",
+      "new": "U0/'preparation-028/REMAINDER-AUDIT.json'",
+      "matches": 2
+    },
+    {
+      "old": "OUT/'audit-remainder.py'",
+      "new": "U0/'preparation-028/audit-remainder.py'",
+      "matches": 1
+    },
+    {
+      "old": "UISEM-028-",
+      "new": "UISEM-029-",
+      "matches": 1
+    },
+    {
+      "old": "len(ledger)==74",
+      "new": "len(ledger)==65",
+      "matches": 1
+    },
+    {
+      "old": "for f in ledger})==74",
+      "new": "for f in ledger})==65",
+      "matches": 1
+    },
+    {
+      "old": "historical027Representation",
+      "new": "historical028Representation",
+      "matches": 1
+    },
+    {
+      "old": "historical027Combined",
+      "new": "historical028Combined",
+      "matches": 1
+    },
+    {
+      "old": "new028",
+      "new": "new029",
+      "matches": 3
+    },
+    {
+      "old": "_025_027_AND_OR_028",
+      "new": "_025_027_028_AND_OR_029",
+      "matches": 1
+    },
+    {
+      "old": "_025_027_OR_028",
+      "new": "_025_027_028_OR_029",
+      "matches": 1
+    },
+    {
+      "old": "for r in combined)==12",
+      "new": "for r in combined)==7",
+      "matches": 1
+    },
+    {
+      "old": "74 individually authored facts across12 remaining agent/staff units only",
+      "new": "65 individually authored facts across7 remaining substantive agent addendum units only",
+      "matches": 1
+    },
+    {
+      "old": "'priorFacts':689",
+      "new": "'priorFacts':763",
+      "matches": 1
+    },
+    {
+      "old": "'facts':74,'units':12",
+      "new": "'facts':65,'units':7",
+      "matches": 1
+    },
+    {
+      "old": "'facts':763,'units':208,'namedFactUnits':140,'unitsWithoutNamedFacts':68",
+      "new": "'facts':828,'units':208,'namedFactUnits':147,'unitsWithoutNamedFacts':61",
+      "matches": 1
+    },
+    {
+      "old": "for r in selection)==5",
+      "new": "for r in selection)==7",
+      "matches": 1
+    },
+    {
+      "old": "'selectedUnits':12,'outsideOriginal967':5,'insideOriginal967':7",
+      "new": "'selectedUnits':7,'outsideOriginal967':7,'insideOriginal967':0",
+      "matches": 1
+    },
+    {
+      "old": "original208surface units contain all12",
+      "new": "original208surface units contain all7",
+      "matches": 1
+    },
+    {
+      "old": "Five selected units lie outside967 but inside208; seven lie inside967",
+      "new": "All seven selected units lie outside967 but inside208",
+      "matches": 1
+    },
+    {
+      "old": "'facts':74,'newUnits':12,'priorFactsPreserved':689",
+      "new": "'facts':65,'newUnits':7,'priorFactsPreserved':763",
+      "matches": 1
+    },
+    {
+      "old": "'facts':74,'newUnits':12,'combinedFacts':763,'combinedNamedUnits':140,'unitsWithoutNamedFacts':68",
+      "new": "'facts':65,'newUnits':7,'combinedFacts':828,'combinedNamedUnits':147,'unitsWithoutNamedFacts':61",
+      "matches": 1
+    }
+  ],
+  "additionalEdits": "Transfer/limit/statement owner groups and unchanged original028audit references; runner archives its exact source dependencies",
+  "softwareMutation": false
+}

@@ -1,0 +1,18 @@
+{
+  "open_findings": [
+    "SCN049-F01",
+    "SCN049-F02"
+  ],
+  "initial_f01_git_control": {
+    "path": "work/scan-ignore-repair/git-controls/20260910T152207-244371/result.json",
+    "recorded_status": "PASS",
+    "detection_proof": "NOT_ESTABLISHED_FOR_STDIN; retained F02 parser failure was accepted by status-only assertion",
+    "native_ignore_suppression_and_repaired_root_denial": "Established separately by actual raw-native commands/safe output and repaired policy rows"
+  },
+  "final_git_control": {
+    "path": "work/scan-ignore-repair/git-controls/20260910T152746-625a1e/result.json",
+    "detection_proof": "ACTUAL_NATIVE_EXIT20_AND_EXPECTED_FINDINGS_FOR_HISTORY_AND_STDIN; stream identity retained"
+  },
+  "original049_control": "Original recorded PASS remains frozen; B049 F02 disqualifies its stdin detection-proof claim",
+  "full_php_dependency_foundation_suites": "NOT_RERUN_FOR_THIS_PYTHON_ONLY_REPAIR; original049 timestamps/inputs remain authoritative"
+}

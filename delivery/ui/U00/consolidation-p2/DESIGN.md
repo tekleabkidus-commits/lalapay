@@ -1,0 +1,21 @@
+# P2 scope after the composed lifecycle package
+
+Working design, not a checkpoint or acceptance record. Current immutable review target is REQ044. B owns its runtime review; do not compete for its test ports. Confirmed review repairs take priority. Current code remains044 while this design is refined.
+
+The controlling U0.03 screen contract names Agent shell, Tenant backoffice shell, SaaS admin shell and Checkout shell. Each owns application/environment, entitled identity/branding, explicitly permitted navigation, safe build/update status and support entry. Its actions are own permitted navigation/support and bootstrap refresh. All seven AC04 states and the exact AC05 action/width/accessibility matrix apply to each. Real DTO/route/permission/bootstrap/support/CSP and host contracts remain prerequisites for actual bindings; labels are not URLs or permissions.
+
+## Independence and retained artifact evidence
+
+Both original replacement strings are present exactly in current `apps/backoffice/src/app-copy.ts` and `apps/iframe-checkout/src/app-copy.ts`, under `consequencesBeforeConfirmation` and `yourPaymentClearlyExplained`. Both are absent from their main.tsx entry files. The next probe should mutate only isolated copied current copy files, assert exactly one matching original string and different source bytes before each build, and retain before/after source hashes. Keep all three existing assertions: an actual Backoffice artifact change, unchanged Checkout after that change, and an actual new Checkout artifact. Use sorted artifact identities, retain raw build stdout/stderr and failures, and verify all four local shared-package resolutions. Dependencies should use per-entry junctions or copied files as appropriate, never a whole node_modules link or another checkout's @lalapay sources.
+
+The existing retained-vN fixture proves files remain byte-identical; it does not prove session behavior. Add a bounded old/new local artifact compatibility fixture only with clear synthetic lifecycle semantics. Actual old-session completion still requires E2 session lifetime/state/finality plus deployed asset retention, host/cache policy, rollback and cleanup evidence. No numeric bundle threshold is supplied by frontend/01; obtain the owning performance policy before treating a number as a gate.
+
+## Four-shell state composition
+
+Reuse the current app-specific entry/realm boundary and AuthorityStore primitive. A synthetic shell projection must be explicitly app-owned, immutable and generation-bound. Distinguish the safe environment/build label from current authority and entitlement-bearing identity/navigation. A replacement tenant/subject/session or denial/not-found must remove prior entitled identity, destination/support detail and pending response references; late old bootstrap responses must not restore them. Offline retains last observed entitled projection and timestamp but cannot grant fresh permissions or trigger a command. Refresh must announce an outcome and never replay an intent.
+
+Keep provisional shell controls visibly synthetic. Do not invent real routes or support targets. Navigation fixtures may refer only to declared local fixture destinations within the same app; another realm's actions remain absent. Checkout must not import staff/agent authentication or dashboard code. A generic component must receive presentation data, not infer realm permissions from display labels. Actual transport/query/session integration remains gated by its exact owner contracts.
+
+Tests should cover each of the four shells at390/800/1280 for seven states, same-realm action parity, safe errors/linked summary, bootstrap refresh announcements, full rendered authority purge, delayed old responses, no storage/writes and keyboard/44px/expanded copy. Reuse044 helper tests rather than repeating them unchanged. Test only newly changed shared presentation states and the current four app integration points; preserve all raw failures and relevant build boundaries. Actual screen readers, supported browser/device matrix and deployed retention remain separate mandatory evidence.
+
+Read-only discovery qualifications: the first exploratory reads guessed copy.ts and failed; actual App imports and rg identified app-copy.ts, then its literal targets were read. No probe build or runtime result is claimed from this design.

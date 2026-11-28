@@ -1,0 +1,11 @@
+# Build title literal repair
+
+Each app retains its own catalog key, HTML placeholder and HTML escaping. The four Vite hooks now replace the placeholder with a callback returning the escaped title. This preserves dollar sequences literally; JavaScript replacement-string grammar no longer interprets them or inserts the matched placeholder, preceding HTML or following HTML. The runtime document.title effect and default English titles are unchanged.
+
+The new unit file loads all four actual app configurations under isolated mocked app-copy modules. Nine fixtures per app cover its actual default, Unicode/escaped markup, $&, $$, $', $`, $1/$<amount>, empty text, and closing-title/script-looking plain text with tokens. Full-output equality checks title text plus unchanged surrounding document. The $<amount> control also failed before repair because HTML escaping created a $&lt; replacement sequence; it is not claimed as a baseline passing control. These are build-hook tests, not browser execution of hostile catalog markup or proof of an external-copy channel.
+
+First baseline071646Z stopped at a new test-helper type error: the hook's typed this-context was missing; no application regression ran. The original test source and stream remain exact in that attempt. After binding an empty test context (the actual hooks do not use this),071707Z passed type/boundary checks then produced24fail12pass across36cases on unchanged application configs. Fixed071742Z passed those same36tests and type/boundary checks. All five integrated files match the fixed isolated inputs byte-for-byte. Full canonical verification is separate.
+
+Packaging also carries the exact frozen legacy error catalog named by SOURCE-INPUT, including its original path in the request snapshot and short exact copies in targeted-run evidence. The previous021 omitted-file failure and B's subsequent supplemented test attempt remain historical qualifications. Presence/hash checks before freezing are required; the packet's manifest is never enough if it omits an input named by the tests.
+
+No dependency, financial component, authority, locale/language, API or runtime network behavior changes. This repairs two bounded review findings only; U0 and whole source-unit acceptance remain open. Prior103source facts in022 are independent pending interpretations, not additional software coverage.

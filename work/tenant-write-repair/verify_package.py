@@ -1,0 +1,24 @@
+"""Read-only verification of the immutable repair and its live-record prefixes."""
+from pathlib import Path
+import hashlib,json,os,sys,zipfile
+def read(p):return (Path('\\\\?\\'+str(p.resolve())) if os.name=='nt' else p).read_bytes()
+def sha(b):return hashlib.sha256(b).hexdigest()
+if __name__=='__main__':
+    frozen=Path(sys.argv[1]).resolve();archive=Path(sys.argv[2]).resolve();manifest=json.loads(read(frozen/'files-manifest.json'))
+    with zipfile.ZipFile(archive) as zipped:
+        names={r['path'] for r in manifest['files']}|{'files-manifest.json',manifest['request']+'.md'}
+        assert set(zipped.namelist())==names and len(zipped.namelist())==len(names)
+        for row in manifest['files']:
+            content=read(frozen/row['path']);assert len(content)==row['bytes'] and sha(content)==row['sha256'],row['path']
+            assert zipped.read(row['path'])==content
+        assert zipped.read('files-manifest.json')==read(frozen/'files-manifest.json')
+        assert zipped.read(manifest['request']+'.md')==read(frozen.parent/(manifest['request']+'.md'))
+    body=read(frozen/'work/tenant-write-repair/HANDOFF-APPEND.md')
+    live=json.loads(read(frozen/'work/tenant-write-repair/CONTINUITY.json'))['live']
+    for row in live:
+        content=read(frozen/row['path']);assert sha(content)==row['after_sha256'] and len(content)==row['after_bytes']
+        assert sha(content[:row['before_bytes']])==row['before_sha256']
+        assert content[row['before_bytes']:]==body and content.count(b'## E0-CHG-A60 ')==1
+    print(json.dumps({'status':'PASS','request':manifest['request'],'members':len(manifest['files']),
+      'zip_members':len(names),'live_prefixes':len(live),'manifest_sha256':sha(read(frozen/'files-manifest.json')),
+      'zip_bytes':archive.stat().st_size,'zip_sha256':sha(read(archive))},indent=2))

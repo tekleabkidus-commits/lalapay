@@ -1,0 +1,44 @@
+{
+  "records": [
+    {
+      "code": "SESSION_INVALID",
+      "unit": "SRC015-U0040",
+      "guidance": "Safe terminal session error/restart under fresh session or tenant UI. No silent bearer refresh/public-ref poll/Origin trust or command replay.",
+      "sourceRaw": "| `SESSION_INVALID` | 401 | no | iframe/portal session gone; restart flow | – |",
+      "httpStatusRaw": "401",
+      "retryabilityRaw": "no",
+      "qualification": "Four selected owner/shared catalog rows, not exhaustive checkout errors or every endpoint emission. Uniform404/envelope and429/poll hints remain separate source contracts."
+    },
+    {
+      "code": "INVALID_STATE_TRANSITION",
+      "unit": "SRC015-U0017",
+      "guidance": "For resume desync refetch current authorized state as API06 directs. No automatic replay, second create on CONSUMED or local finality assumption.",
+      "sourceRaw": "| `INVALID_STATE_TRANSITION` | 409 | after refresh | refresh record; action no longer applies | A |",
+      "httpStatusRaw": "409",
+      "retryabilityRaw": "after refresh",
+      "qualification": "Four selected owner/shared catalog rows, not exhaustive checkout errors or every endpoint emission. Uniform404/envelope and429/poll hints remain separate source contracts."
+    },
+    {
+      "code": "VALIDATION_FAILED",
+      "unit": "SRC015-U0048",
+      "guidance": "Safe fields-map guidance under actual owner DTO; contradictory session-bound input is refused, never corrected toward client claims. No distinctive tamper response or invented filter schema.",
+      "sourceRaw": "| `VALIDATION_FAILED` | 422 | with input | `fields` map drives inline errors | – |",
+      "httpStatusRaw": "422",
+      "retryabilityRaw": "with input",
+      "qualification": "Four selected owner/shared catalog rows, not exhaustive checkout errors or every endpoint emission. Uniform404/envelope and429/poll hints remain separate source contracts."
+    },
+    {
+      "code": "SERVICE_UNAVAILABLE",
+      "unit": "SRC015-U0059",
+      "guidance": "Selected shared transport/maintenance guidance only; exact session-store/error mapping remains unratified. Loading/error fails closed without cached trust or inferred rollback; do not equate every delay with503.",
+      "sourceRaw": "| `SERVICE_UNAVAILABLE` | 503 | later | generic maintenance/emergency control | P |",
+      "httpStatusRaw": "503",
+      "retryabilityRaw": "later",
+      "qualification": "Four selected owner/shared catalog rows, not exhaustive checkout errors or every endpoint emission. Uniform404/envelope and429/poll hints remain separate source contracts."
+    }
+  ],
+  "uniform404Unit": "SRC015-U0011",
+  "envelopeUnit": "SRC015-U0009",
+  "qualification": "Four selected owner/shared catalog rows, not exhaustive checkout errors or every endpoint emission. Uniform404/envelope and429/poll hints remain separate source contracts.",
+  "stageAcceptance": "NOT_GRANTED"
+}

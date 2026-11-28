@@ -1,0 +1,41 @@
+--- first97/apps/agent-portal/src/deposit-fixtures.ts
++++ final97/apps/agent-portal/src/deposit-fixtures.ts
+@@ -15,3 +15,10 @@
+  awaiting:Object.freeze({...base,...down,id:'awaiting',reference:'DP-LOCAL-AWAITING',status:'AWAITING_PAYMENT'} as const),
+  expired:Object.freeze({...base,...down,id:'expired',reference:'DP-LOCAL-EXPIRED',status:'EXPIRED'} as const)
+ } satisfies Record<string,DepositReviewFixture>);
++
++/** Only the four declared local states are covered; server CAS/authority remains an integration gate. */
++export type DepositReviewKind='exact'|'custom'|'pnf';
++export const depositReviewActions:Readonly<Record<DepositReviewFixture['status'],readonly DepositReviewKind[]>>=Object.freeze({
++ PAYMENT_SUBMITTED:Object.freeze(['exact','custom','pnf'] as const),
++ AWAITING_PAYMENT:Object.freeze([]),EXPIRED:Object.freeze([]),PAYMENT_NOT_FOUND:Object.freeze([])
++});
+
+--- first97/apps/agent-portal/src/DepositExamples.tsx
++++ final97/apps/agent-portal/src/DepositExamples.tsx
+@@ -3,13 +3,12 @@
+ import {mapProblem,type ProblemCopyPack} from '@lalapay/api-client';
+ import {createTranslator,formatMoney,formatTimestamp} from '@lalapay/shared-utils';
+ import {depositCopy} from './deposit-copy';
+-import {depositFixtures,type DepositReviewFixture} from './deposit-fixtures';
+-type Kind='exact'|'custom'|'pnf';
++import {depositFixtures,depositReviewActions,type DepositReviewFixture,type DepositReviewKind as Kind} from './deposit-fixtures';
+ export function DepositExamples({copyPack,fixture,problemCopy}:{copyPack?:Partial<Record<keyof typeof depositCopy,string>>;fixture?:DepositReviewFixture;problemCopy?:ProblemCopyPack}){
+  const t=createTranslator(depositCopy,copyPack),[choice,setChoice]=useState<keyof typeof depositFixtures>('downward');const record:DepositReviewFixture=fixture??depositFixtures[choice];
+  const [kind,setKind]=useState<Kind|null>(null),[amount,setAmount]=useState(record.confirmed),[note,setNote]=useState(''),[result,setResult]=useState<string|null>(null);const heading=useRef<HTMLHeadingElement>(null),amountId=useId();
+  useEffect(()=>{setAmount(record.confirmed);setNote('');},[record.reference]);
+- const actionable=record.status==='PAYMENT_SUBMITTED';
++ const actions=depositReviewActions[record.status],actionable=actions.length>0;
+  useEffect(()=>{if(kind&&!actionable){setKind(null);queueMicrotask(()=>heading.current?.focus());}},[kind,actionable]);
+  const money=(value:string)=>formatMoney(value,record.currency),validAmount=/^\d+(?:\.\d+)?$/.test(amount)&&!/^0+(?:\.0+)?$/.test(amount);
+  const matches=validAmount&&amount===record.confirmed;
+@@ -23,7 +22,7 @@
+   {!fixture&&<ChoiceField label={t('scenario')} value={choice} onChange={value=>setChoice(value as keyof typeof depositFixtures)} options={(Object.keys(depositFixtures) as (keyof typeof depositFixtures)[]).map(value=>({value,label:t(value)}))}/>}
+   <StatusBadge label={stateLabel}/><dl><dt>{t('reference')}</dt><dd>{record.reference}</dd><dt>{t('requested')}</dt><dd>{money(record.requested)}</dd><dt>{t('player')}</dt><dd>{record.maskedPlayer}</dd><dt>{t('method')}</dt><dd>{t('bankTransfer')}</dd></dl><p>{t('snapshot')}</p>
+   {!record.fresh&&<Notice title={t('staleTitle')} tone="warning">{t('staleBody')}</Notice>}
+-  {actionable?<><p className="hint">{t('cashFacts')}</p><div className="inline"><Button disabled={!record.fresh} onClick={()=>setKind('exact')}>{t('exactAction')}</Button><Button disabled={!record.fresh} onClick={()=>setKind('custom')}>{t('customAction')}</Button><Button disabled={!record.fresh} onClick={()=>setKind('pnf')}>{t('pnfAction')}</Button></div></>:<Notice title={stateLabel}>{record.status==='AWAITING_PAYMENT'?t('awaitingBody'):<><p>{t('terminalBody')}</p><p>{t('lateGate')}</p></>}</Notice>}
++  {actionable?<><p className="hint">{t('cashFacts')}</p><div className="inline">{actions.map(action=><Button key={action} disabled={!record.fresh} onClick={()=>setKind(action)}>{t(`${action}Action`)}</Button>)}</div></>:<Notice title={stateLabel}>{record.status==='AWAITING_PAYMENT'?t('awaitingBody'):<><p>{t('terminalBody')}</p><p>{t('lateGate')}</p></>}</Notice>}
+   <p role="status" aria-label={t('resultLabel')}>{result?t('result',{reference:result}):''}</p>
+   <DangerousDialog open={kind!==null&&actionable} reviewedContextId={JSON.stringify([record,kind,suppliedConsequence,t('pendingConsequence'),affirmation,t('bankTransfer')])} editableContextId={JSON.stringify([amount,note,consequence])}
+    title={t(kind==='pnf'?'pnfTitle':kind==='exact'?'exactTitle':'customTitle')} consequence={consequence} affirmation={affirmation} auditNotice={t('audit')} cancelLabel={t('cancel')} confirmLabel={t('confirm')} confirmDisabled={!record.fresh||(kind==='custom'&&(!matches||!!problem))}

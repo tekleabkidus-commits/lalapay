@@ -1,0 +1,11 @@
+--- prototype/tests/browser/withdrawal-dialogs.spec.ts
++++ canonical/tests/browser/withdrawal-dialogs.spec.ts
+@@ -1,7 +1,7 @@
+ import {test as base,expect} from '@playwright/test';
+ import AxeBuilder from '@axe-core/playwright';
+ import {undersizedTargets} from './target-audit';
+-const url='http://127.0.0.1:4988',twice=(text:string)=>`${text} ${text}`;
++const url='http://127.0.0.1:4320',twice=(text:string)=>`${text} ${text}`;
+ const test=base.extend<{clientErrors:void}>({clientErrors:[async({page},use)=>{const errors:string[]=[];page.on('pageerror',error=>errors.push(error.message));page.on('console',message=>{if(message.type()==='error')errors.push(message.text());});await page.route('**/favicon.ico',route=>route.fulfill({status:204}));await use();expect(errors).toEqual([]);},{auto:true}]});
+ 
+ test('assigned actions remain local and reason rows show configured outcomes without non-agent choices',async({page})=>{

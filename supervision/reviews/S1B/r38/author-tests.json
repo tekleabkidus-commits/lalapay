@@ -1,0 +1,20 @@
+[
+  {
+    "path": "evidence/e0/resumed/commands/20260909T081455-fixture-catalog-copy-repair-before-f7cf37.json",
+    "exit_code": 1,
+    "raw_log_sha256": "7eda2af6a62b13b863d41abcab4f2c4a913a1ad2f23a652e6c9eee5c57dccf61",
+    "tail": "~^^^^^^^^^^^^^\nAssertionError: 0 != 1\n\n======================================================================\nFAIL: test_sparse_colliding_foreign_keys_reject_before_dictionary_copy_equality (test_catalog_reconciliation.CatalogTests.test_sparse_colliding_foreign_keys_reject_before_dictionary_copy_equality)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"C:\\Users\\Kidus\\Documents\\ChatGPT\\Lapay\\candidate-fixture\\test_catalog_reconciliation.py\", line 251, in test_sparse_colliding_foreign_keys_reject_before_dictionary_copy_equality\n    self.assertEqual(36,cases)\n    ~~~~~~~~~~~~~~~~^^^^^^^^^^\nAssertionError: 36 != 9\n\n----------------------------------------------------------------------\nRan 2 tests in 0.039s\n\nFAILED (failures=28)\n"
+  },
+  {
+    "path": "evidence/e0/resumed/commands/20260909T081530-fixture-catalog-copy-repair-before-controls-557ffd.json",
+    "exit_code": 1,
+    "raw_log_sha256": "6f09d64a4a31bdc1f8448ae7975e6a978d208ca2110b41896e4565109922f6fe",
+    "tail": "======================================================================\nFAIL: test_sparse_colliding_foreign_keys_reject_before_dictionary_copy_equality (test_catalog_reconciliation.CatalogTests.test_sparse_colliding_foreign_keys_reject_before_dictionary_copy_equality) (path=('recovery',), deleted=256)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"C:\\Users\\Kidus\\Documents\\ChatGPT\\Lapay\\candidate-fixture\\test_catalog_reconciliation.py\", line 251, in test_sparse_colliding_foreign_keys_reject_before_dictionary_copy_equality\n    self.assertEqual(0,key.calls)\n    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^\nAssertionError: 0 != 1\n\n----------------------------------------------------------------------\nRan 2 tests in 0.011s\n\nFAILED (failures=27)\n"
+  },
+  {
+    "path": "evidence/e0/resumed/commands/20260909T081532-fixture-catalog-copy-repair-final-762e3f.json",
+    "exit_code": 0,
+    "raw_log_sha256": "fe92822fdf4683360e6352f507f585ceae2b5b723436201b26e1f5e05c1e7b81",
+    "tail": "est_retained_history_duplicate_conflict_unbound_and_unretained_runs (__main__.CatalogTests.test_retained_history_duplicate_conflict_unbound_and_unretained_runs) ... ok\ntest_sparse_builtin_key_controls_remain_faithful_at_every_boundary (__main__.CatalogTests.test_sparse_builtin_key_controls_remain_faithful_at_every_boundary) ... ok\ntest_sparse_colliding_foreign_keys_reject_before_dictionary_copy_equality (__main__.CatalogTests.test_sparse_colliding_foreign_keys_reject_before_dictionary_copy_equality) ... ok\ntest_tip_identity_sequence_hash_missing_and_mismatch_are_separate_from_journal (__main__.CatalogTests.test_tip_identity_sequence_hash_missing_and_mismatch_are_separate_from_journal) ... ok\n\n----------------------------------------------------------------------\nRan 26 tests in 0.046s\n\nOK\n"
+  }
+]

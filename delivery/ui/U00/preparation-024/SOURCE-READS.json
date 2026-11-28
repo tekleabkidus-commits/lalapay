@@ -1,0 +1,895 @@
+{
+  "records": [
+    {
+      "unitId": "SRC072-U0040",
+      "docId": "frontend/03",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/frontend/03-TENANT-BACKOFFICE-UX.md",
+      "fileSha256": "ce28d3ade44f8b56a9caf0c86117e2d9d78b2ce8f10a334f1817b192d12d9285",
+      "startLine": 84,
+      "endLine": 84,
+      "text": "Entry from Deposit Detail on PAYMENT_SUBMITTED with unavailable-agent context banner. **Confirm/Customized on behalf**: evidence mandatory + \"this debits the agent's float — evidence must show the agent received the money\" warning; maker/checker as §4 frame. **PNF on behalf**: single approver, evidence encouraged, standard PNF consequence copy.",
+      "textSha256": "6260fcc8947206426368d2e0888cdac702b159abafcedfe5790f18aa06b44205"
+    },
+    {
+      "unitId": "SRC072-U0035",
+      "docId": "frontend/03",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/frontend/03-TENANT-BACKOFFICE-UX.md",
+      "fileSha256": "ce28d3ade44f8b56a9caf0c86117e2d9d78b2ce8f10a334f1817b192d12d9285",
+      "startLine": 76,
+      "endLine": 76,
+      "text": "Shared frame: case header (ref, amount, agent, frozen age), evidence checklist (attachments/notes mandatory), reason text mandatory, MFA step-up, then **maker/checker**: initiator submits → pending card with payload summary; a *different* holder opens the same case → sees exact payload (hash-matched) → approve/reject with reason; approver UI blocks self-approval visibly (server CHECK is truth).",
+      "textSha256": "64670d729590bc72739f22aabadd27797b102d07c9f62fcc22f1e794e4121758"
+    },
+    {
+      "unitId": "SRC045-U0054",
+      "docId": "domains/07",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/domains/07-DEPOSITS.md",
+      "fileSha256": "b04cd303d5bc3328e91d92c85b6c8056f840cb3e685f9473d88a400b9361ab4d",
+      "startLine": 103,
+      "endLine": 103,
+      "text": "- **Confirm-on-behalf (exact or customized):** dangerous permission + MFA + **dual control** (`dual_approval_requests`, payload-hash-bound) + mandatory evidence refs; executes Flows 2–4 with `resolved_on_behalf=true`, `cause=STAFF` in state events. The financial effect is identical — **the agent's float is debited**: staff resolution asserts the agent received the money; evidence must support that (Spec §12.13 rationale).",
+      "textSha256": "13510e7b442e455261daaaddfa1c04a74672acd18b60305cb222f44bac3e4584"
+    },
+    {
+      "unitId": "SRC045-U0055",
+      "docId": "domains/07",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/domains/07-DEPOSITS.md",
+      "fileSha256": "b04cd303d5bc3328e91d92c85b6c8056f840cb3e685f9473d88a400b9361ab4d",
+      "startLine": 104,
+      "endLine": 104,
+      "text": "- **PNF-on-behalf:** single approver + evidence; executes Flow 6.",
+      "textSha256": "9c1c7ae968f7307aabdb5867a4a561ca396d8725bfd85e4b9023da5ef8d72cb1"
+    },
+    {
+      "unitId": "SRC045-U0033",
+      "docId": "domains/07",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/domains/07-DEPOSITS.md",
+      "fileSha256": "b04cd303d5bc3328e91d92c85b6c8056f840cb3e685f9473d88a400b9361ab4d",
+      "startLine": 71,
+      "endLine": 71,
+      "text": "- **The race that matters (Spec §12.6, §39.5):** expiry worker vs player submission both CAS on `AWAITING_PAYMENT` — exactly one wins. A submission that lands first flips to PAYMENT_SUBMITTED and **stops expiry entirely**: submitted deposits never auto-expire; they must end in agent/staff/system explicit resolution (PNF, confirm, or provider-failure) — money may already have moved (Spec §12.6 rule, §49.11).",
+      "textSha256": "f4837da7bbbc09997d6981f4d94086058fde4815b40637855b00709774b23d1c"
+    },
+    {
+      "unitId": "SRC046-U0017",
+      "docId": "domains/08",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/domains/08-CUSTOMIZED-DEPOSITS.md",
+      "fileSha256": "807bc566b18632d52bef9eb1b38c0376ad61f58d54f6667124e1caf51dc3dffe",
+      "startLine": 36,
+      "endLine": 36,
+      "text": "3. **Hold equals C** (invariant: player credit amount = converted hold amount = ledger debit amount; Spec §46.4 family). Downward: exposure R splits into hold C + released delta (R−C), one commit (Flow 3). Upward: additional delta (C−R) passes an **atomic AVAILABLE re-check under the account lock**; on failure the confirmation is blocked **before any provider call** and the deposit remains PAYMENT_SUBMITTED and fully actionable — retry after float or authorized policy changes; exact, downward, or PNF actions remain available only when their description matches the verified cash facts (Flow 4; Spec §13.1, §39.9).",
+      "textSha256": "e6e5feeb5a3224752d72733762e65d4b051b4cbeec4371b69afe1a0dddc1d4a5"
+    },
+    {
+      "unitId": "SRC046-U0025",
+      "docId": "domains/08",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/domains/08-CUSTOMIZED-DEPOSITS.md",
+      "fileSha256": "807bc566b18632d52bef9eb1b38c0376ad61f58d54f6667124e1caf51dc3dffe",
+      "startLine": 48,
+      "endLine": 48,
+      "text": "- Upward C above method/tenant/agent maximums: **rejected** at validation (before float check) — maxima exist for risk and must bind confirmations; the request remains PAYMENT_SUBMITTED with its existing exposure and no new hold, delta consumption or provider intent. Staff must resolve the verified received amount under authorized policy and evidence. Never enter a false exact/downward amount, claim PNF despite received cash, or split the same payment into a manual deposit merely to evade a cap. Any independently justified manual recovery still obeys its reference-dedup and policy rules.",
+      "textSha256": "b207688cb04a2e7e086a895d0a54853d9b31d4d05ad476bc98f9b2cd3c57221d"
+    },
+    {
+      "unitId": "SRC046-U0038",
+      "docId": "domains/08",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/domains/08-CUSTOMIZED-DEPOSITS.md",
+      "fileSha256": "807bc566b18632d52bef9eb1b38c0376ad61f58d54f6667124e1caf51dc3dffe",
+      "startLine": 71,
+      "endLine": 71,
+      "text": "Agent enters C=R via the customized path ⇒ recorded as NONE (normalize at validation; type derives from comparison, not button). Two-step cash (player tops up mid-window) ⇒ single confirmation of the total observed; references already bound. Upward block followed by float top-up ⇒ retry succeeds; ProviderOperation intent is created only on the successful attempt (no orphan intents from blocked validations — Flow 4 ordering). Staff on-behalf customized ⇒ dual control + evidence per `domains/07 §7`.",
+      "textSha256": "0ef1543932f81f09a52acaab719298c0d1e430fbc975b7f914a3a49bea7440a3"
+    },
+    {
+      "unitId": "SRC045-U0057",
+      "docId": "domains/07",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/domains/07-DEPOSITS.md",
+      "fileSha256": "b04cd303d5bc3328e91d92c85b6c8056f840cb3e685f9473d88a400b9361ab4d",
+      "startLine": 106,
+      "endLine": 106,
+      "text": "- **Caps:** enforce the configured `resolve_on_behalf_max` and `resolve_on_behalf_daily_amount` policy at successful execution of the approved confirmation, with the full confirmed C on the executing staff/tenant day. Proposal/approval timestamps consume nothing. Historical time basis and the serialized tenant/staff gates are owned by `domains/24 §5–§6`; amount choices remain subject to its approved policy/decision register.",
+      "textSha256": "c57847be0397d4093d3cf893ae60da45591af9f079df055a292dd5bc1de4c3b5"
+    },
+    {
+      "unitId": "SRC125-U0015",
+      "docId": "security/03",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/security/03-IAM-RBAC-SECURITY.md",
+      "fileSha256": "7d5ee238b500964945ea5479f544eb1628cfb931b2b66371f772dabe318ad6c4",
+      "startLine": 45,
+      "endLine": 45,
+      "text": "- **Deposits:** `deposits.view`, `deposits.view_player_details`/`deposits.view_payment_proof` (unmasked refs/proofs), **`deposits.resolve_on_behalf_confirm`** (dual), **`deposits.resolve_on_behalf_pnf`**",
+      "textSha256": "53eeeb468c760687fc5db36fb45a65d1c554f589810f925b4779303b8b64ecb8"
+    },
+    {
+      "unitId": "SRC125-U0039",
+      "docId": "security/03",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/security/03-IAM-RBAC-SECURITY.md",
+      "fileSha256": "7d5ee238b500964945ea5479f544eb1628cfb931b2b66371f772dabe318ad6c4",
+      "startLine": 74,
+      "endLine": 74,
+      "text": "Dangerous actions (bold above; realization of Spec §5.6) require **MFA step-up**: a fresh second-factor verification within a short window (default 5 min, config) bound to the session; the step-up event is recorded (`mfa_reauth_events`) and referenced by the action's audit row. Step-up UX replays the original intent with the same idempotency key (`api/09 MFA_REAUTH_REQUIRED`). Dangerous actions marked *(dual)* additionally require the maker/checker workflow (§6). Every dangerous execution emits a security event; per-actor dangerous-action rates feed staff-risk analytics (Spec §22.3).",
+      "textSha256": "d7512ecea3d6b4a7c45316a2fd48ff3ffe26174797e7b4a78d361a65d89402dc"
+    },
+    {
+      "unitId": "SRC011-U0031",
+      "docId": "api/05",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/api/05-BACKOFFICE-API.md",
+      "fileSha256": "d98c8b1a5abd838e28de1637f0c2164e4ab54d618104fca069489d729a511196",
+      "startLine": 50,
+      "endLine": 50,
+      "text": "Initiating a dual-classed mutation returns `202 {approval: {id, action_type, resource_ref, payload_summary, payload_hash, status: PENDING, expires_at}}` — nothing executed. A different permission-holder calls `POST /approvals/{id}/approve` (MFA step-up): server validates approver ≠ initiator (CHECK), permission, hash; then **executes the bound command in the same transaction** that marks EXECUTED (`security/03 §6`) and returns the executed resource. Reject/expiry paths return the closed approval. Re-initiation after payload change ⇒ new approval (hash-keyed). `frontend/03 §4` renders exactly this shape.",
+      "textSha256": "9e8b3c6cc19d6e4135d0b1cb687b74df433ffd690c0627ffc050d7ae2ac2380a"
+    },
+    {
+      "unitId": "SRC070-U0014",
+      "docId": "frontend/01",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/frontend/01-FRONTEND-ARCHITECTURE.md",
+      "fileSha256": "dc1fcec44f9d36a6fd2d7b7fb1b8625e9aa0d82af2203996edac001fef1b0489",
+      "startLine": 46,
+      "endLine": 46,
+      "text": "1. **No financial truth client-side** (Spec §29.4): amounts, states, eligibility all render server data; client computes nothing money-relevant except display formatting via shared decimal utils (no float math — parity with §30.10).",
+      "textSha256": "948651cb9501381292ac34fa828d77039efb27cf3d11a51fe2b12d4c75c2a339"
+    },
+    {
+      "unitId": "SRC070-U0020",
+      "docId": "frontend/01",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/frontend/01-FRONTEND-ARCHITECTURE.md",
+      "fileSha256": "dc1fcec44f9d36a6fd2d7b7fb1b8625e9aa0d82af2203996edac001fef1b0489",
+      "startLine": 52,
+      "endLine": 52,
+      "text": "7. **i18n** runtime in shared-utils; all copy keyed; tenant language packs.",
+      "textSha256": "8bb9ce51acdda12d54a064f7d52d590c33f2302b5a4994a2cb0e1ba034ed13fe"
+    },
+    {
+      "unitId": "SRC079-U0009",
+      "docId": "frontend/10",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/frontend/10-FRONTEND-ACCESSIBILITY-RESPONSIVENESS.md",
+      "fileSha256": "69e0317322e786cf836d838fdd48f6d4a8a690c4f589a5300b4aae54b2d773af",
+      "startLine": 24,
+      "endLine": 24,
+      "text": "Full keyboard operability: every interactive element reachable/actionable (Tab order = visual order; roving tabindex in composite widgets); visible focus indicators always (never `outline: none` without replacement — lint); dialogs/drawers trap focus, restore to invoker on close, Esc closes (except severe-tier DangerousDialog where Esc = cancel explicitly announced); skip-to-content links on staff apps; keyboard shortcuts (if any) discoverable + remappable-later architecture, never overriding AT keys.",
+      "textSha256": "c46139343be268305b45c01cac7263fd4139df1fc3ac83c21d040cd6d36ced9e"
+    },
+    {
+      "unitId": "SRC079-U0013",
+      "docId": "frontend/10",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/frontend/10-FRONTEND-ACCESSIBILITY-RESPONSIVENESS.md",
+      "fileSha256": "69e0317322e786cf836d838fdd48f6d4a8a690c4f589a5300b4aae54b2d773af",
+      "startLine": 32,
+      "endLine": 32,
+      "text": "Every input labeled (visible label; placeholder never a label); required/format hints programmatically associated (`aria-describedby`); error messaging inline + summary block on submit-fail with links to fields; catalog-code error copy (`api/09`) written in plain language per code; the consequence lines in financial dialogs (`frontend/02 §4–5`) are part of the accessible name/description of the confirm control (screen-reader users hear what they're confirming).",
+      "textSha256": "9c3e81cd0a9d094a1981688108f58d1f3c43253f9d7bcfa7c851ab6601451bc1"
+    },
+    {
+      "unitId": "SRC079-U0019",
+      "docId": "frontend/10",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/frontend/10-FRONTEND-ACCESSIBILITY-RESPONSIVENESS.md",
+      "fileSha256": "69e0317322e786cf836d838fdd48f6d4a8a690c4f589a5300b4aae54b2d773af",
+      "startLine": 44,
+      "endLine": 44,
+      "text": "Token breakpoints (mobile <640 / tablet <1024 / desktop); **content-parity rule:** no capability exists only at one breakpoint — mobile collapses layout (tables→cards, sidebars→tabs/sheets), never removes actions; dialogs→full-screen sheets on mobile; density toggle on staff tables (desktop); iframe fluid within embed constraints (`frontend/05 §6`); orientation tolerated everywhere (no portrait-locking of function).",
+      "textSha256": "82c9162e139cb0193955a9e6b401701c06e5406e6e1da4aeb1d87903cf82aa31"
+    },
+    {
+      "unitId": "SRC011-U0016",
+      "docId": "api/05",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/api/05-BACKOFFICE-API.md",
+      "fileSha256": "d98c8b1a5abd838e28de1637f0c2164e4ab54d618104fca069489d729a511196",
+      "startLine": 33,
+      "endLine": 33,
+      "text": "| Deposits | `POST /deposits/{ref}/resolve-on-behalf` → Flows 2/3/4/6 variants (`type: CONFIRM_EXACT|CONFIRM_CUSTOM|PNF`; CONFIRM types dual, PNF single; evidence rules `domains/07 §7`) |",
+      "textSha256": "f0e9e4124db242da22f497eec9aa73760d4a303a39f038eb4f3feb5e469aca56"
+    },
+    {
+      "unitId": "SRC011-U0030",
+      "docId": "api/05",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/api/05-BACKOFFICE-API.md",
+      "fileSha256": "d98c8b1a5abd838e28de1637f0c2164e4ab54d618104fca069489d729a511196",
+      "startLine": 48,
+      "endLine": 48,
+      "text": "## 4. Dual-control workflow shape (normative contract)",
+      "textSha256": "970a2274c15f3f4e51a226be8a586a1c1e7dff27d4f74cd588e6d909d58b9928"
+    },
+    {
+      "unitId": "SRC045-U0039",
+      "docId": "domains/07",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/domains/07-DEPOSITS.md",
+      "fileSha256": "b04cd303d5bc3328e91d92c85b6c8056f840cb3e685f9473d88a400b9361ab4d",
+      "startLine": 79,
+      "endLine": 79,
+      "text": "- **Effects:** SLA timer for agent action starts (tenant-configured; breach ⇒ escalating notifications + staff alert + Health visibility — Spec §12.9; SLA breach never auto-confirms and never auto-PNFs).",
+      "textSha256": "b3ad97112f65729fbd36f3738af1902f549f9aa084bac7f1c37d455e298378ae"
+    },
+    {
+      "unitId": "SRC045-U0043",
+      "docId": "domains/07",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/domains/07-DEPOSITS.md",
+      "fileSha256": "b04cd303d5bc3328e91d92c85b6c8056f840cb3e685f9473d88a400b9361ab4d",
+      "startLine": 85,
+      "endLine": 85,
+      "text": "- **Handoff summary (mechanics in `backend/04`):** exposure→hard-hold swap (+ atomic AVAILABLE re-check for upward delta), ProviderOperation intent, provider `creditPlayer`, finality CAS to CONFIRMED (exactly one `DEPOSIT_DEBIT`) / FAILED_PROVIDER (hold released) / RECOVERY_PENDING (hold retained, §4.1 recovery machinery).",
+      "textSha256": "faf9fbe26d886c043a31f594f3fd72ab01e485d55d019911dc6c7e4a130aa201"
+    },
+    {
+      "unitId": "SRC045-U0047",
+      "docId": "domains/07",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/domains/07-DEPOSITS.md",
+      "fileSha256": "b04cd303d5bc3328e91d92c85b6c8056f840cb3e685f9473d88a400b9361ab4d",
+      "startLine": 91,
+      "endLine": 91,
+      "text": "- **Actor:** assigned agent after checking their real account; or staff PNF-on-behalf (§7).",
+      "textSha256": "a369de796dca2e763ba0419e321c7eb3ad5a1488b77069a86ef63e94f5eb9a7c"
+    },
+    {
+      "unitId": "SRC045-U0048",
+      "docId": "domains/07",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/domains/07-DEPOSITS.md",
+      "fileSha256": "b04cd303d5bc3328e91d92c85b6c8056f840cb3e685f9473d88a400b9361ab4d",
+      "startLine": 92,
+      "endLine": 92,
+      "text": "- **Effects:** exposure released; terminal; **no ledger entry, no player credit** (invariant Spec §46.4); reference stays registered with terminal-failed usage semantics (policy-gated reuse, `database/03 §7.2`); player sees \"payment not found\" guidance + support path.",
+      "textSha256": "362a7f87ade4a3c89db4e976fc8813240d6bcb1482e73a7b29c4094731caddc6"
+    },
+    {
+      "unitId": "SRC045-U0049",
+      "docId": "domains/07",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/domains/07-DEPOSITS.md",
+      "fileSha256": "b04cd303d5bc3328e91d92c85b6c8056f840cb3e685f9473d88a400b9361ab4d",
+      "startLine": 93,
+      "endLine": 93,
+      "text": "- **Fraud surface:** repeated PNF per player/agent pair, PNF-after-real-payment disputes → signals (`domains/15`); disputes are staff-mediated (no player dispute UI in V1 — locked decision, Spec §49.12/§41).",
+      "textSha256": "1cdf1f803fcd126a9a34894093d038fc2beaede4afe6e6f2afa4de1be3c84b09"
+    },
+    {
+      "unitId": "SRC045-U0050",
+      "docId": "domains/07",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/domains/07-DEPOSITS.md",
+      "fileSha256": "b04cd303d5bc3328e91d92c85b6c8056f840cb3e685f9473d88a400b9361ab4d",
+      "startLine": 95,
+      "endLine": 95,
+      "text": "## 6. PSP-callback-mode deposits (capability-gated variant)",
+      "textSha256": "f60f13df4aff38047774bdc8dc74b55d1e5853091259b4a2a8eb862dc9ca5ebb"
+    },
+    {
+      "unitId": "SRC045-U0051",
+      "docId": "domains/07",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/domains/07-DEPOSITS.md",
+      "fileSha256": "b04cd303d5bc3328e91d92c85b6c8056f840cb3e685f9473d88a400b9361ab4d",
+      "startLine": 97,
+      "endLine": 97,
+      "text": "*Source: Spec §26.8, §33.1 note.* For integrations with `withdrawal_mode`-independent deposit PSP callbacks: the player-credit finality arrives as an inbound callback instead of a synchronous credit response. State shape is identical; Phase C is executed by the callback handler (inbox-deduped). **Gate:** `callback_ack_semantics = FINANCIAL_FINALITY` required; `RECEIVED_ONLY` without a status-lookup finality mechanism ⇒ PSP-mode deposits disabled for that integration (Spec §26.8). Our 2xx acknowledgment policy per declared semantics is owned by `api/07`. Toggle: `domains/28 §3` key `psp_callback_deposits` (CAPABILITY-GATED — the tenant choice sits inside the capability gate above; OFF ⇒ synchronous-credit mode only for new deposits, in-flight callback-mode deposits complete). Provider-initiated reversal of a CONFIRMED deposit: `domains/25 §4` (the deposit never leaves CONFIRMED).",
+      "textSha256": "60c30fa839246f433e4f7f61170db7742dce9f1f364be9f658712ffbd8b4898b"
+    },
+    {
+      "unitId": "SRC045-U0052",
+      "docId": "domains/07",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/domains/07-DEPOSITS.md",
+      "fileSha256": "b04cd303d5bc3328e91d92c85b6c8056f840cb3e685f9473d88a400b9361ab4d",
+      "startLine": 99,
+      "endLine": 99,
+      "text": "## 7. Resolve-on-behalf (staff)",
+      "textSha256": "02e9cd3aaaeb84ab970e92eeac7a85927a0cb5e478d42640018e6b1f9145b129"
+    },
+    {
+      "unitId": "SRC045-U0053",
+      "docId": "domains/07",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/domains/07-DEPOSITS.md",
+      "fileSha256": "b04cd303d5bc3328e91d92c85b6c8056f840cb3e685f9473d88a400b9361ab4d",
+      "startLine": 101,
+      "endLine": 101,
+      "text": "*Source: Spec §12.13, §33.1; V4 addition.* For PAYMENT_SUBMITTED deposits where the agent is unavailable/BLOCKED/SUSPENDED or non-responsive:",
+      "textSha256": "b7f72e45035a1996d4f1bcfeb706e448e4cad6530afd9189ead2e63faf2458ee"
+    },
+    {
+      "unitId": "SRC045-U0056",
+      "docId": "domains/07",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/domains/07-DEPOSITS.md",
+      "fileSha256": "b04cd303d5bc3328e91d92c85b6c8056f840cb3e685f9473d88a400b9361ab4d",
+      "startLine": 105,
+      "endLine": 105,
+      "text": "- **KPI treatment:** excluded from agent response-time metrics; counted in a distinct staff-resolution report; per-staff usage rates are a fraud signal (Spec §22.3).",
+      "textSha256": "3c5aac4dff6d2f144ec4638581374eb9543163643e8e69a51ca49cef4caf7058"
+    },
+    {
+      "unitId": "SRC045-U0058",
+      "docId": "domains/07",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/domains/07-DEPOSITS.md",
+      "fileSha256": "b04cd303d5bc3328e91d92c85b6c8056f840cb3e685f9473d88a400b9361ab4d",
+      "startLine": 107,
+      "endLine": 107,
+      "text": "- **Disposition context:** required for BLOCKED-agent unresolved deposits — blocked agents' in-flight submitted deposits must reach explicit resolution; they never auto-expire and never silently strand (Spec §3.6 matrix; `domains/02`).",
+      "textSha256": "c687ace5205fdfb310d3c40de86fbe626ca60509d1432d21d29e5d7b1a716822"
+    },
+    {
+      "unitId": "SRC045-U0059",
+      "docId": "domains/07",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/domains/07-DEPOSITS.md",
+      "fileSha256": "b04cd303d5bc3328e91d92c85b6c8056f840cb3e685f9473d88a400b9361ab4d",
+      "startLine": 109,
+      "endLine": 109,
+      "text": "## 8. Cross-cutting rules",
+      "textSha256": "a3c1cb96775f18d5de5add45da0bd88c9ec0f59d634f6b90af53b8756cfefd68"
+    },
+    {
+      "unitId": "SRC045-U0060",
+      "docId": "domains/07",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/domains/07-DEPOSITS.md",
+      "fileSha256": "b04cd303d5bc3328e91d92c85b6c8056f840cb3e685f9473d88a400b9361ab4d",
+      "startLine": 111,
+      "endLine": 111,
+      "text": "1. **Never-redirect (normative):** once an account is displayed, the deposit is bound to that agent+account snapshot forever. No reassignment exists in any code path — there is no deposit-redirect transition to guard because none is implemented; QA asserts its absence (attempted API/state fuzz). Failure handling is expiry/PNF/new-request, never rerouting (Spec §12.5, §49.3 locked).",
+      "textSha256": "c347e329aadd1d41b04a320fa34473da38a19aed7f345c30f19e2b63c941c64b"
+    },
+    {
+      "unitId": "SRC045-U0061",
+      "docId": "domains/07",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/domains/07-DEPOSITS.md",
+      "fileSha256": "b04cd303d5bc3328e91d92c85b6c8056f840cb3e685f9473d88a400b9361ab4d",
+      "startLine": 112,
+      "endLine": 112,
+      "text": "2. **Exposure discipline:** exposure lives exactly from assignment to {conversion, release-on-expiry, release-on-PNF}; aged-exposure alarm per Spec §46.3.",
+      "textSha256": "062cf1e00d181c54f0fdd26ae9a07576ec0a49cfd6ff67bada7c10f504ad213a"
+    },
+    {
+      "unitId": "SRC045-U0062",
+      "docId": "domains/07",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/domains/07-DEPOSITS.md",
+      "fileSha256": "b04cd303d5bc3328e91d92c85b6c8056f840cb3e685f9473d88a400b9361ab4d",
+      "startLine": 113,
+      "endLine": 113,
+      "text": "3. **Amount edit prohibition:** requested amount is immutable post-creation; the player creates a new request to change it (customized confirmation is the agent-side difference mechanism, not an edit — Spec §13).",
+      "textSha256": "726ee004702c43c953e6d7151ba5a7a71ac959a64f85cf369eba702072e778e2"
+    },
+    {
+      "unitId": "SRC045-U0063",
+      "docId": "domains/07",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/domains/07-DEPOSITS.md",
+      "fileSha256": "b04cd303d5bc3328e91d92c85b6c8056f840cb3e685f9473d88a400b9361ab4d",
+      "startLine": 114,
+      "endLine": 114,
+      "text": "4. **Multi-tab/multi-device:** all player and agent actions are CAS-guarded; stale UIs reconcile via realtime invalidation + Manual Refresh (Spec §11A; `frontend/06`).",
+      "textSha256": "f1434cc640107a948d7b0178e4ef77ad6b1294f9674a068a880878cca3f3f281"
+    },
+    {
+      "unitId": "SRC045-U0064",
+      "docId": "domains/07",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/domains/07-DEPOSITS.md",
+      "fileSha256": "b04cd303d5bc3328e91d92c85b6c8056f840cb3e685f9473d88a400b9361ab4d",
+      "startLine": 116,
+      "endLine": 116,
+      "text": "## 9. Authorization",
+      "textSha256": "21ccebd70ca8674c8e10cd48cf165d1b155da60f2f502e9a1c48a34f504e890c"
+    },
+    {
+      "unitId": "SRC045-U0065",
+      "docId": "domains/07",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/domains/07-DEPOSITS.md",
+      "fileSha256": "b04cd303d5bc3328e91d92c85b6c8056f840cb3e685f9473d88a400b9361ab4d",
+      "startLine": 118,
+      "endLine": 118,
+      "text": "Player: session-scoped iframe endpoints only. Agent: assignee binding (no extra permission strings); lifecycle matrix gates actions (`domains/02` — e.g. SUSPENDED agents may complete already-submitted work per matrix but receive no new routing). Staff: `deposits.view*`, resolve-on-behalf permissions (dangerous class), SLA/monitoring views per `security/03`.",
+      "textSha256": "8ff05283d23a94121ca67b1f74389274772c74e2b3a9c64e225726f1c55e96fd"
+    },
+    {
+      "unitId": "SRC046-U0011",
+      "docId": "domains/08",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/domains/08-CUSTOMIZED-DEPOSITS.md",
+      "fileSha256": "807bc566b18632d52bef9eb1b38c0376ad61f58d54f6667124e1caf51dc3dffe",
+      "startLine": 28,
+      "endLine": 28,
+      "text": "- **R**: requested amount (immutable). **C**: confirmed amount (agent-entered).",
+      "textSha256": "c2d2e1d3f955386c80c19263cdeb4af4fdea21113ba37fb750254734d8f397a5"
+    },
+    {
+      "unitId": "SRC046-U0012",
+      "docId": "domains/08",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/domains/08-CUSTOMIZED-DEPOSITS.md",
+      "fileSha256": "807bc566b18632d52bef9eb1b38c0376ad61f58d54f6667124e1caf51dc3dffe",
+      "startLine": 29,
+      "endLine": 29,
+      "text": "- **Customization type**: `NONE (C=R) | DOWNWARD (0<C<R) | UPWARD (C>R)` — an attribute of CONFIRMED, never a distinct state (Spec §33.1).",
+      "textSha256": "d96be235662d4dbfd1108f948fe44b5ceebacde798d5257fade63f74efecc957"
+    },
+    {
+      "unitId": "SRC046-U0013",
+      "docId": "domains/08",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/domains/08-CUSTOMIZED-DEPOSITS.md",
+      "fileSha256": "807bc566b18632d52bef9eb1b38c0376ad61f58d54f6667124e1caf51dc3dffe",
+      "startLine": 30,
+      "endLine": 30,
+      "text": "- **Metadata**: immutable record `{type, requested, confirmed, difference, pct}` written at confirmation commit.",
+      "textSha256": "b166badc2b5541c66cc7a86b287e4437f0c54f26f2a52ad35b5c341396b30e59"
+    },
+    {
+      "unitId": "SRC046-U0014",
+      "docId": "domains/08",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/domains/08-CUSTOMIZED-DEPOSITS.md",
+      "fileSha256": "807bc566b18632d52bef9eb1b38c0376ad61f58d54f6667124e1caf51dc3dffe",
+      "startLine": 32,
+      "endLine": 32,
+      "text": "## 4. Rules (normative)",
+      "textSha256": "df8069d4ba99161c8e613baedea39ac63e1b7564df62cdb81ca7adbf6c1a9d94"
+    },
+    {
+      "unitId": "SRC046-U0015",
+      "docId": "domains/08",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/domains/08-CUSTOMIZED-DEPOSITS.md",
+      "fileSha256": "807bc566b18632d52bef9eb1b38c0376ad61f58d54f6667124e1caf51dc3dffe",
+      "startLine": 34,
+      "endLine": 34,
+      "text": "1. Only the assigned agent (or dual-controlled staff on-behalf, `domains/07 §7`) may confirm a different amount; the same CAS/actor guards as exact confirmation apply.",
+      "textSha256": "a2315a5f92a246adfeed56851efd8dcd102053b00c80feeb274328407bd7932c"
+    },
+    {
+      "unitId": "SRC046-U0016",
+      "docId": "domains/08",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/domains/08-CUSTOMIZED-DEPOSITS.md",
+      "fileSha256": "807bc566b18632d52bef9eb1b38c0376ad61f58d54f6667124e1caf51dc3dffe",
+      "startLine": 35,
+      "endLine": 35,
+      "text": "2. **The provider is credited C** — exactly what the agent verified received. Never R when C≠R.",
+      "textSha256": "5a79f884dbdbe62b84eafd9226b88b9b64c3c4b40b306e1785bf1cc1430b7740"
+    },
+    {
+      "unitId": "SRC046-U0018",
+      "docId": "domains/08",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/domains/08-CUSTOMIZED-DEPOSITS.md",
+      "fileSha256": "807bc566b18632d52bef9eb1b38c0376ad61f58d54f6667124e1caf51dc3dffe",
+      "startLine": 37,
+      "endLine": 37,
+      "text": "4. `C > 0`. `C = 0` is not a customization — that is PNF (no money) or a rejected input. Upper bound: C must respect method/tenant max-amount limits and per-agent transaction limits evaluated at confirmation time; tenant policy may additionally cap upward deviation percentage (config hook; default unlimited within limits).",
+      "textSha256": "3e08b614543a3e662997502842bb3c6c869abb20ce7279138e9ddfee3b8e787a"
+    },
+    {
+      "unitId": "SRC046-U0019",
+      "docId": "domains/08",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/domains/08-CUSTOMIZED-DEPOSITS.md",
+      "fileSha256": "807bc566b18632d52bef9eb1b38c0376ad61f58d54f6667124e1caf51dc3dffe",
+      "startLine": 38,
+      "endLine": 38,
+      "text": "5. Metadata is written in the same commit as the hold swap and is append-only; reports and fraud read metadata, never recompute from R/C columns alone (single source for `pct`).",
+      "textSha256": "9c0dc802708b8f13adce59f67e29a6c5a6e9bbc95a5379a8df46cc42214425aa"
+    },
+    {
+      "unitId": "SRC046-U0020",
+      "docId": "domains/08",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/domains/08-CUSTOMIZED-DEPOSITS.md",
+      "fileSha256": "807bc566b18632d52bef9eb1b38c0376ad61f58d54f6667124e1caf51dc3dffe",
+      "startLine": 39,
+      "endLine": 39,
+      "text": "6. Customization never alters the external-reference registry entry (the submission reference already recorded), the snapshot, or the assignment.",
+      "textSha256": "b5fbd885357919fc99b1469b76235248da8e8311ea28287a1f778c128a52431c"
+    },
+    {
+      "unitId": "SRC046-U0026",
+      "docId": "domains/08",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/domains/08-CUSTOMIZED-DEPOSITS.md",
+      "fileSha256": "807bc566b18632d52bef9eb1b38c0376ad61f58d54f6667124e1caf51dc3dffe",
+      "startLine": 49,
+      "endLine": 49,
+      "text": "- Counter bases come from `domains/24 §5–§5.2`: player request caps use creation; agent daily assignment caps initially consume R on assignment day; upward C−R consumes on confirmation day; downward R−C releases on the original assignment day; daily assignment counts stay consumed. On-behalf caps use full C on execution day. A refused upward change consumes no extra delta. Example: 2,000 Monday → 2,500 Tuesday keeps 2,000 Monday and adds only 500 Tuesday; 400 Tuesday headroom refuses the change without moving money.",
+      "textSha256": "29456115a0433b23815fef0fe7e7206d9f7a2d0b38ba2647ddb9259a8c6c5312"
+    },
+    {
+      "unitId": "SRC046-U0039",
+      "docId": "domains/08",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/domains/08-CUSTOMIZED-DEPOSITS.md",
+      "fileSha256": "807bc566b18632d52bef9eb1b38c0376ad61f58d54f6667124e1caf51dc3dffe",
+      "startLine": 73,
+      "endLine": 73,
+      "text": "## 12. Tests",
+      "textSha256": "4065d4efc4efacc4fb031d12cd5e9518f4517b97a4b098b69805ebd834336025"
+    },
+    {
+      "unitId": "SRC046-U0040",
+      "docId": "domains/08",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/domains/08-CUSTOMIZED-DEPOSITS.md",
+      "fileSha256": "807bc566b18632d52bef9eb1b38c0376ad61f58d54f6667124e1caf51dc3dffe",
+      "startLine": 75,
+      "endLine": 75,
+      "text": "`qa/04`: outcome matrix {exact, down, up} × {float sufficient, insufficient} × {actor: agent, staff-on-behalf}. `qa/05`: hold=C=credit=debit equality property; metadata-immutability; released-delta accounting (`exposure.amount = hold.amount + released_amount`, `database/03 §5.5`). `qa/06`: exact-vs-upward race; upward vs admin-deduction race. Report basis labeling checks (`domains/20` acceptance).",
+      "textSha256": "19a4b8a13573cb3f7caa86ff6e84c8ba95b864fa46ab02b1c089666f76002fdd"
+    },
+    {
+      "unitId": "SRC046-U0046",
+      "docId": "domains/08",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/domains/08-CUSTOMIZED-DEPOSITS.md",
+      "fileSha256": "807bc566b18632d52bef9eb1b38c0376ad61f58d54f6667124e1caf51dc3dffe",
+      "startLine": 87,
+      "endLine": 87,
+      "text": "Flows 3–4; `domains/07`; `database/02–03`; `domains/15`; `domains/20`. Implementation: one confirmation endpoint with `confirmed_amount` optional (absent ⇒ exact); type derivation server-side; UI must display the derived consequence (\"credits C, releases/holds delta\") before submission (`frontend/02`).",
+      "textSha256": "421dfa983db6bd6487b454d9275b50a86e385ea202454c97a6b000030e7be53f"
+    },
+    {
+      "unitId": "SRC062-U0044",
+      "docId": "domains/24",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/domains/24-LIMITS-CAPS-AND-TIME-WINDOWS.md",
+      "fileSha256": "32aeba72c8e4d7cd68e6279c5ec302dab71586a02d7ecc97e6f99e7ef8396a24",
+      "startLine": 80,
+      "endLine": 80,
+      "text": "| `resolve_on_behalf_*` | successful on-behalf confirmation execution Phase A (Flow 2–4 variants), not proposal/approval | C | never after execution; duplicate retries do not consume again | — |",
+      "textSha256": "2a488838dc3662839e90e11da3a3224a7102944009f7990563bcf21c5f6949a4"
+    },
+    {
+      "unitId": "SRC062-U0061",
+      "docId": "domains/24",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/domains/24-LIMITS-CAPS-AND-TIME-WINDOWS.md",
+      "fileSha256": "32aeba72c8e4d7cd68e6279c5ec302dab71586a02d7ecc97e6f99e7ef8396a24",
+      "startLine": 101,
+      "endLine": 101,
+      "text": "| `resolve_on_behalf_daily_amount` | Executing approved on-behalf confirmation C | Execution day for staff+tenant; approvals consume nothing |",
+      "textSha256": "623c298932ee913f00617fd9065143d6ae57ccd7b8e1cccb968bcd43e0f7dd4b"
+    },
+    {
+      "unitId": "SRC062-U0072",
+      "docId": "domains/24",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/domains/24-LIMITS-CAPS-AND-TIME-WINDOWS.md",
+      "fileSha256": "32aeba72c8e4d7cd68e6279c5ec302dab71586a02d7ecc97e6f99e7ef8396a24",
+      "startLine": 115,
+      "endLine": 115,
+      "text": "An agent is assigned **2,000 birr Monday at 23:58**, and confirms **2,500 birr Tuesday at 00:03**. Monday retains 2,000; Tuesday consumes only the extra 500. If Tuesday has 600 headroom, accept the 500 delta, leaving 100. If it has 400, return `CAP_EXCEEDED` for `deposit_daily_amount` before creating a hold/provider intent or sending a provider call. The request remains PAYMENT_SUBMITTED with its original 2,000 exposure/consumption, zero Tuesday delta, and unchanged assignment. Other legitimate actions stay available; staff may resolve the real received amount under authorized rules, never falsely describe a lower payment just to bypass a cap. An unchanged retry is a new decision only while no successful confirmation exists; after successful acceptance, idempotency replays that result.",
+      "textSha256": "a14aed890b1be197db1d68c814970c695b5b5373a748f12101130a0c065243b0"
+    },
+    {
+      "unitId": "SRC062-U0073",
+      "docId": "domains/24",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/domains/24-LIMITS-CAPS-AND-TIME-WINDOWS.md",
+      "fileSha256": "32aeba72c8e4d7cd68e6279c5ec302dab71586a02d7ecc97e6f99e7ef8396a24",
+      "startLine": 117,
+      "endLine": 117,
+      "text": "For **2,000 → 1,500** across midnight, release 500 against Monday's assignment consumption; Tuesday receives no negative consumption or extra allowance. The daily transaction count remains on Monday. A definitive provider failure releases both the still-counted original amount and any accepted upward delta on their respective stored days; counts remain. An ambiguous provider outcome retains both until authoritative finality. When assignment and confirmation occur on the same day, R plus delta equals C within the same bucket. Historical cap releases may update operational allowance history, but never silently alter a published financial statement revision.",
+      "textSha256": "b5ca0f0e82f99db31878dd934f2ebf83383d626df52aa216b42187df9708a09d"
+    },
+    {
+      "unitId": "SRC070-U0015",
+      "docId": "frontend/01",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/frontend/01-FRONTEND-ARCHITECTURE.md",
+      "fileSha256": "dc1fcec44f9d36a6fd2d7b7fb1b8625e9aa0d82af2203996edac001fef1b0489",
+      "startLine": 47,
+      "endLine": 47,
+      "text": "2. **Versions on every action:** components carry `resource_version`/`assignment_version`/`reason_version` from the last fetch into every mutation (`frontend/08 §5`); 409s auto-refetch (error-envelope `resource_version`, `api/09 §1`).",
+      "textSha256": "c1009ba3f165e32ced34d39d3326c5370ca37b3463ceef2ec79e1cbca075de62"
+    },
+    {
+      "unitId": "SRC070-U0016",
+      "docId": "frontend/01",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/frontend/01-FRONTEND-ARCHITECTURE.md",
+      "fileSha256": "dc1fcec44f9d36a6fd2d7b7fb1b8625e9aa0d82af2203996edac001fef1b0489",
+      "startLine": 48,
+      "endLine": 48,
+      "text": "3. **Idempotency keys** minted per user intent at the interaction layer (`frontend/08 §6`).",
+      "textSha256": "0e8ce223b6da8aade1206c4c216aa80fb8a697195009e6f91c9840b1de971133"
+    },
+    {
+      "unitId": "SRC070-U0017",
+      "docId": "frontend/01",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/frontend/01-FRONTEND-ARCHITECTURE.md",
+      "fileSha256": "dc1fcec44f9d36a6fd2d7b7fb1b8625e9aa0d82af2203996edac001fef1b0489",
+      "startLine": 49,
+      "endLine": 49,
+      "text": "4. **Error handling** switches on catalog `code` only; localized copy per code; correlation_id surfaced in support-facing error details.",
+      "textSha256": "00fe809227b4bc72413e84ec1b662a731997c243be95dbce82f835b9dc5bc541"
+    },
+    {
+      "unitId": "SRC070-U0018",
+      "docId": "frontend/01",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/frontend/01-FRONTEND-ARCHITECTURE.md",
+      "fileSha256": "dc1fcec44f9d36a6fd2d7b7fb1b8625e9aa0d82af2203996edac001fef1b0489",
+      "startLine": 50,
+      "endLine": 50,
+      "text": "5. **Masking by default:** unmasked sensitive renders only behind explicit permissioned reveal components (audited server-side).",
+      "textSha256": "9d54df11c05a3998e677969c44b0fc54d291133fd0ca5d6eacf558660fbb0b76"
+    },
+    {
+      "unitId": "SRC070-U0019",
+      "docId": "frontend/01",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/frontend/01-FRONTEND-ARCHITECTURE.md",
+      "fileSha256": "dc1fcec44f9d36a6fd2d7b7fb1b8625e9aa0d82af2203996edac001fef1b0489",
+      "startLine": 51,
+      "endLine": 51,
+      "text": "6. **A11y + responsiveness** per `frontend/10` are design-system-level defaults, not per-app afterthoughts.",
+      "textSha256": "97730c4e968b62f5cc0997b0a6fd2adbe3faf4f3668783a377f21812fec5aa98"
+    },
+    {
+      "unitId": "SRC072-U0036",
+      "docId": "frontend/03",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/frontend/03-TENANT-BACKOFFICE-UX.md",
+      "fileSha256": "ce28d3ade44f8b56a9caf0c86117e2d9d78b2ce8f10a334f1817b192d12d9285",
+      "startLine": 77,
+      "endLine": 77,
+      "text": "- **Verified PAID** (`withdrawals.resolve_frozen_paid`): staff-entered payout reference field with duplicate-rejection warning; consequence copy: \"credits agent float at provider finality\".",
+      "textSha256": "fc9a543cb8f3b05e4061d245445cc29afe3412bcb9dfa5b20dd9821c6704e7a3"
+    },
+    {
+      "unitId": "SRC072-U0037",
+      "docId": "frontend/03",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/frontend/03-TENANT-BACKOFFICE-UX.md",
+      "fileSha256": "ce28d3ade44f8b56a9caf0c86117e2d9d78b2ce8f10a334f1817b192d12d9285",
+      "startLine": 78,
+      "endLine": 78,
+      "text": "- **Verified UNPAID → Redirect** (`…_unpaid_redirect`): consequence copy: \"reassigns to a new agent; all prior assignees excluded\".",
+      "textSha256": "7e2337b78802e42005389e147649ac3b22ef862037e3037523901a1c2267ca72"
+    },
+    {
+      "unitId": "SRC072-U0038",
+      "docId": "frontend/03",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/frontend/03-TENANT-BACKOFFICE-UX.md",
+      "fileSha256": "ce28d3ade44f8b56a9caf0c86117e2d9d78b2ce8f10a334f1817b192d12d9285",
+      "startLine": 79,
+      "endLine": 80,
+      "text": "- **Verified UNPAID → Cancel** (`…_unpaid_cancel`): consequence copy: \"returns funds to player after provider release\".\nNo fourth action exists anywhere on the case (matching `domains/10 §8.6`).",
+      "textSha256": "432691a40b5d176852756b0e611d5f413b82becaf5456621ba804d8d44888e55"
+    },
+    {
+      "unitId": "SRC072-U0039",
+      "docId": "frontend/03",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/frontend/03-TENANT-BACKOFFICE-UX.md",
+      "fileSha256": "ce28d3ade44f8b56a9caf0c86117e2d9d78b2ce8f10a334f1817b192d12d9285",
+      "startLine": 82,
+      "endLine": 82,
+      "text": "## 5. Resolve-on-behalf dialogs",
+      "textSha256": "e062459a91bb7ba3fa871f554c0d1b5c0c21ce130fe7da0ec8c7a3bcdd74f3d0"
+    },
+    {
+      "unitId": "SRC072-U0041",
+      "docId": "frontend/03",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/frontend/03-TENANT-BACKOFFICE-UX.md",
+      "fileSha256": "ce28d3ade44f8b56a9caf0c86117e2d9d78b2ce8f10a334f1817b192d12d9285",
+      "startLine": 86,
+      "endLine": 86,
+      "text": "## 6. Cross-cutting staff UX rules",
+      "textSha256": "ed61ce4e3cf947b73442cde5b8d567d1c873808ce4c87651e493c246848348c0"
+    },
+    {
+      "unitId": "SRC072-U0042",
+      "docId": "frontend/03",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/frontend/03-TENANT-BACKOFFICE-UX.md",
+      "fileSha256": "ce28d3ade44f8b56a9caf0c86117e2d9d78b2ce8f10a334f1817b192d12d9285",
+      "startLine": 88,
+      "endLine": 88,
+      "text": "Dangerous actions use the design-system dangerous-dialog (type-to-confirm on the most severe: block, reversal, emergency); every mutation shows the audit note (\"this action is recorded\"); all lists virtualize + server-filter; every money figure uses the shared decimal renderer; masked-by-default everywhere with audited reveal components.",
+      "textSha256": "b3f4b10a8f9f4f7480b4bac59e4b580f6366dbe7655ff8ac7590e21912a4d3cb"
+    },
+    {
+      "unitId": "SRC079-U0004",
+      "docId": "frontend/10",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/frontend/10-FRONTEND-ACCESSIBILITY-RESPONSIVENESS.md",
+      "fileSha256": "69e0317322e786cf836d838fdd48f6d4a8a690c4f589a5300b4aae54b2d773af",
+      "startLine": 13,
+      "endLine": 14,
+      "text": "**Classification:** NORMATIVE for all four apps; implemented at the design-system layer (`frontend/01 §5`) so compliance is the default, not per-feature effort. Target: WCAG 2.1 AA on staff apps and iframe-checkout; agent portal AA with the mobile-operational patterns below.\n**Source requirements:** master prompt §7.13; `frontend/01 §4.6`.",
+      "textSha256": "34a7e9474a7c829fd1b450686690557d1eda6482cf0761cf89fd8c7d1111321a"
+    },
+    {
+      "unitId": "SRC079-U0005",
+      "docId": "frontend/10",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/frontend/10-FRONTEND-ACCESSIBILITY-RESPONSIVENESS.md",
+      "fileSha256": "69e0317322e786cf836d838fdd48f6d4a8a690c4f589a5300b4aae54b2d773af",
+      "startLine": 16,
+      "endLine": 16,
+      "text": "---",
+      "textSha256": "cb3f91d54eee30e53e35b2b99905f70f169ed549fd78909d3dac2defc9ed8d3b"
+    },
+    {
+      "unitId": "SRC079-U0006",
+      "docId": "frontend/10",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/frontend/10-FRONTEND-ACCESSIBILITY-RESPONSIVENESS.md",
+      "fileSha256": "69e0317322e786cf836d838fdd48f6d4a8a690c4f589a5300b4aae54b2d773af",
+      "startLine": 18,
+      "endLine": 18,
+      "text": "## 1. Purpose",
+      "textSha256": "d554ba84b1559c01a9eb1628d110baa45b8e38e942fc3ac08a0a3bd32561b6c4"
+    },
+    {
+      "unitId": "SRC079-U0007",
+      "docId": "frontend/10",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/frontend/10-FRONTEND-ACCESSIBILITY-RESPONSIVENESS.md",
+      "fileSha256": "69e0317322e786cf836d838fdd48f6d4a8a690c4f589a5300b4aae54b2d773af",
+      "startLine": 20,
+      "endLine": 20,
+      "text": "Make every surface operable by keyboard and assistive tech, legible under real-world conditions (sunlight, cheap screens, shaky networks), and honest in its responsive behavior — with the rules living in the component layer where they can't be forgotten.",
+      "textSha256": "78ed2b615258b777d9a24fbfd4321bcc44d534ab6cf9e34167e322619893cb9c"
+    },
+    {
+      "unitId": "SRC079-U0008",
+      "docId": "frontend/10",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/frontend/10-FRONTEND-ACCESSIBILITY-RESPONSIVENESS.md",
+      "fileSha256": "69e0317322e786cf836d838fdd48f6d4a8a690c4f589a5300b4aae54b2d773af",
+      "startLine": 22,
+      "endLine": 22,
+      "text": "## 2. Keyboard & focus (normative)",
+      "textSha256": "79abac8e3838ca6763bd3a4fe6d0b18d20618837ce65e351aafa5587e683aa17"
+    },
+    {
+      "unitId": "SRC079-U0010",
+      "docId": "frontend/10",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/frontend/10-FRONTEND-ACCESSIBILITY-RESPONSIVENESS.md",
+      "fileSha256": "69e0317322e786cf836d838fdd48f6d4a8a690c4f589a5300b4aae54b2d773af",
+      "startLine": 26,
+      "endLine": 26,
+      "text": "## 3. Semantics & ARIA",
+      "textSha256": "21119b56f36f814f7e13900ac2da7b7331ce1262183788bd3ea115a933bb474f"
+    },
+    {
+      "unitId": "SRC079-U0011",
+      "docId": "frontend/10",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/frontend/10-FRONTEND-ACCESSIBILITY-RESPONSIVENESS.md",
+      "fileSha256": "69e0317322e786cf836d838fdd48f6d4a8a690c4f589a5300b4aae54b2d773af",
+      "startLine": 28,
+      "endLine": 28,
+      "text": "Native elements first (button/a/input/select) — ARIA only where composites require (tables with sort state, tabs, comboboxes per APG patterns from the design system); landmark structure per app shell (header/nav/main); status badges carry text, never color-only meaning; live regions: realtime list updates announce politely (debounced summaries — \"2 new assignments\", not per-event chatter), Manual Refresh outcome announced, form errors `role=alert`; icons decorative-by-default with labeled exceptions.",
+      "textSha256": "815350cf75e8ac82170c31409d9203008be7303cdc06a475adc2830d4bc24ecd"
+    },
+    {
+      "unitId": "SRC079-U0012",
+      "docId": "frontend/10",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/frontend/10-FRONTEND-ACCESSIBILITY-RESPONSIVENESS.md",
+      "fileSha256": "69e0317322e786cf836d838fdd48f6d4a8a690c4f589a5300b4aae54b2d773af",
+      "startLine": 30,
+      "endLine": 30,
+      "text": "## 4. Forms & errors",
+      "textSha256": "1b287ee3050501c7db46dd6f4155238cf730295c394291853fc4bf06c383d479"
+    },
+    {
+      "unitId": "SRC079-U0014",
+      "docId": "frontend/10",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/frontend/10-FRONTEND-ACCESSIBILITY-RESPONSIVENESS.md",
+      "fileSha256": "69e0317322e786cf836d838fdd48f6d4a8a690c4f589a5300b4aae54b2d773af",
+      "startLine": 34,
+      "endLine": 34,
+      "text": "## 5. Contrast, color, motion",
+      "textSha256": "7fe3ff8ab243bb0928cd823bb0b5dd0ec97592829b7c0501ab6627625909ad11"
+    },
+    {
+      "unitId": "SRC079-U0015",
+      "docId": "frontend/10",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/frontend/10-FRONTEND-ACCESSIBILITY-RESPONSIVENESS.md",
+      "fileSha256": "69e0317322e786cf836d838fdd48f6d4a8a690c4f589a5300b4aae54b2d773af",
+      "startLine": 36,
+      "endLine": 36,
+      "text": "AA contrast enforced in design tokens (automated token audit); state colors paired with icons/text; dark-mode tokens same rules; `prefers-reduced-motion` respected globally (spinners→progress text, no essential-info-in-animation — countdowns render numerically); no flashing content.",
+      "textSha256": "b0b952181ecc3d5fbc761dac4b487536c7d6c9139746453f7ac408ad49190586"
+    },
+    {
+      "unitId": "SRC079-U0016",
+      "docId": "frontend/10",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/frontend/10-FRONTEND-ACCESSIBILITY-RESPONSIVENESS.md",
+      "fileSha256": "69e0317322e786cf836d838fdd48f6d4a8a690c4f589a5300b4aae54b2d773af",
+      "startLine": 38,
+      "endLine": 38,
+      "text": "## 6. Touch & mobile ergonomics",
+      "textSha256": "0557d9df774ef141c44123f0d525e006fca3a5a870925837741f2d2d4e8c1941"
+    },
+    {
+      "unitId": "SRC079-U0017",
+      "docId": "frontend/10",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/frontend/10-FRONTEND-ACCESSIBILITY-RESPONSIVENESS.md",
+      "fileSha256": "69e0317322e786cf836d838fdd48f6d4a8a690c4f589a5300b4aae54b2d773af",
+      "startLine": 40,
+      "endLine": 40,
+      "text": "Touch targets ≥ 44×44px with spacing (token-enforced on interactive primitives); destructive actions never edge-adjacent to primary ones on mobile layouts; swipe gestures always have button equivalents; long lists: virtualized with correct AT row semantics; pull-to-refresh mirrors the Refresh button (same reconciliation, `frontend/06 §4`).",
+      "textSha256": "98f66614d4a60c3d237e32685fb39ddb6cc7ac82bdf720b3e311ff874f820b7e"
+    },
+    {
+      "unitId": "SRC079-U0018",
+      "docId": "frontend/10",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/frontend/10-FRONTEND-ACCESSIBILITY-RESPONSIVENESS.md",
+      "fileSha256": "69e0317322e786cf836d838fdd48f6d4a8a690c4f589a5300b4aae54b2d773af",
+      "startLine": 42,
+      "endLine": 42,
+      "text": "## 7. Responsive strategy (normative)",
+      "textSha256": "50c302385287b07582aac2a9287a524a8183c08274fd41ae04e0b56d7a6b5b78"
+    },
+    {
+      "unitId": "SRC079-U0020",
+      "docId": "frontend/10",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/frontend/10-FRONTEND-ACCESSIBILITY-RESPONSIVENESS.md",
+      "fileSha256": "69e0317322e786cf836d838fdd48f6d4a8a690c4f589a5300b4aae54b2d773af",
+      "startLine": 46,
+      "endLine": 46,
+      "text": "## 8. Localization interplay",
+      "textSha256": "3e5d89ec8b2fb5927ee17e8e1891928c2f469f432407695af9b1ebd97d110778"
+    },
+    {
+      "unitId": "SRC079-U0021",
+      "docId": "frontend/10",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/frontend/10-FRONTEND-ACCESSIBILITY-RESPONSIVENESS.md",
+      "fileSha256": "69e0317322e786cf836d838fdd48f6d4a8a690c4f589a5300b4aae54b2d773af",
+      "startLine": 48,
+      "endLine": 48,
+      "text": "Layouts tolerate 1.5–2× string expansion; numerals/dates via shared-utils locale formatting (money stays decimal-string sourced); RTL readiness deferred but not precluded (logical CSS properties from day one — cheap now, painful later).",
+      "textSha256": "ecc3d022f4134dcd0234b65051f2c1b15f89ca7639901b0d18f477790f005075"
+    },
+    {
+      "unitId": "SRC125-U0010",
+      "docId": "security/03",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/security/03-IAM-RBAC-SECURITY.md",
+      "fileSha256": "7d5ee238b500964945ea5479f544eb1628cfb931b2b66371f772dabe318ad6c4",
+      "startLine": 37,
+      "endLine": 37,
+      "text": "Separate realms: SaaS permissions (SaaS users only; includes SaaSContext capabilities, `backend/07 §8`) never mix with tenant permissions; agents hold no staff permissions — agent capability is assignment/lifecycle-derived plus the explicit agent grants for manual deposits, funding requests and parent transfers (§7 and §14) below.",
+      "textSha256": "35d8177570fbd01a660792ed80cda9768a8cc94308aa4a308fe7e8d486a39282"
+    },
+    {
+      "unitId": "SRC125-U0011",
+      "docId": "security/03",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/security/03-IAM-RBAC-SECURITY.md",
+      "fileSha256": "7d5ee238b500964945ea5479f544eb1628cfb931b2b66371f772dabe318ad6c4",
+      "startLine": 39,
+      "endLine": 39,
+      "text": "## 3. Permission catalog",
+      "textSha256": "6a8a41b05a4c52b256d37678921f94b475fd5cd215f31ef48c47ae182e87e38f"
+    },
+    {
+      "unitId": "SRC125-U0012",
+      "docId": "security/03",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/security/03-IAM-RBAC-SECURITY.md",
+      "fileSha256": "7d5ee238b500964945ea5479f544eb1628cfb931b2b66371f772dabe318ad6c4",
+      "startLine": 41,
+      "endLine": 41,
+      "text": "Grouped; **bold = dangerous class** (§5). Tenant-side unless marked (SaaS). *Note (CHG-0005): group names below are documentation shorthand; the canonical seed strings, their assignment to the default templates, and the completed extension register are owned by `security/13 §4/§7` — the seed uses only those strings.*",
+      "textSha256": "8d3953364f0731aa6bf4777353d495c04ccf57e88177f2f18a738003d2044fc4"
+    },
+    {
+      "unitId": "SRC125-U0013",
+      "docId": "security/03",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/security/03-IAM-RBAC-SECURITY.md",
+      "fileSha256": "7d5ee238b500964945ea5479f544eb1628cfb931b2b66371f772dabe318ad6c4",
+      "startLine": 43,
+      "endLine": 43,
+      "text": "- **Agents:** `agents.view`, `agents.create`, `agents.edit`, `agents.activate`, `agents.suspend`, **`agents.block`**, **`agents.risk_freeze`**, **`agents.release_risk_freeze`**, **`agents.topup_balance`**, **`agents.deduct_balance`**, `agents.limits.override`, `agents.reparent`",
+      "textSha256": "b4ad1f1f7563bfb1a132cc06e5f6aee7c27118c601d7249e0877b18a3ff99f30"
+    },
+    {
+      "unitId": "SRC125-U0014",
+      "docId": "security/03",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/security/03-IAM-RBAC-SECURITY.md",
+      "fileSha256": "7d5ee238b500964945ea5479f544eb1628cfb931b2b66371f772dabe318ad6c4",
+      "startLine": 44,
+      "endLine": 44,
+      "text": "- **Agent payment accounts:** `agent_payment_accounts.view`, `agent_payment_accounts.add/.edit/.remove/.activate/.deactivate`, **`agent_payment_accounts.approve`**",
+      "textSha256": "e8ad6d9b4d16111fb9dc2dbad93ddcf1bc25c034a1abf6f78f83970513d5a3ca"
+    },
+    {
+      "unitId": "SRC125-U0040",
+      "docId": "security/03",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/security/03-IAM-RBAC-SECURITY.md",
+      "fileSha256": "7d5ee238b500964945ea5479f544eb1628cfb931b2b66371f772dabe318ad6c4",
+      "startLine": 76,
+      "endLine": 76,
+      "text": "## 6. Dual control (maker/checker)",
+      "textSha256": "1275867bde735e9798bc3c1fa76707f8645a6e1c1b58542cd7ed1c4b97013a28"
+    },
+    {
+      "unitId": "SRC125-U0041",
+      "docId": "security/03",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/security/03-IAM-RBAC-SECURITY.md",
+      "fileSha256": "7d5ee238b500964945ea5479f544eb1628cfb931b2b66371f772dabe318ad6c4",
+      "startLine": 78,
+      "endLine": 78,
+      "text": "Mechanism: `dual_approval_requests` (`database/02 §5.13`) — initiator creates PENDING with exact `payload_hash`; a *different* holder of the same permission approves; the executing transaction validates APPROVED + hash match and marks EXECUTED in-commit (one approval = one execution). Expiry on PENDING (config, default 24h). Mandatory-dual core: FROZEN_FOR_REVIEW exits (Flows 14–16), confirm-type resolve-on-behalf and post-payout exception verdicts. Release 2.0 extensions are fully catalogued in §14/§14.1 and `security/13 §12`: debt policy/write-off/external-recovery, transfer correction, manual statement replacement and conditional risk-recipient policy approval. Config-optional dual: large top-up/deduction/adjustment/reversal above the ODR §50.9 threshold; PendingReversal creation if the owner opts in (`domains/06 §9`). Both approvers' identities, evidence refs, and reason are immutable audit facts.",
+      "textSha256": "8aac0ba9689837e0a747e958d8eb4f1f61e4cb709a0e551e29b77e4209278a30"
+    },
+    {
+      "unitId": "SRC135-U0031",
+      "docId": "security/13",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/security/13-DEFAULT-ROLE-TEMPLATES.md",
+      "fileSha256": "675743724578d8753b150a38a0a3cc4e61c01b74b21a985d0667f631e9454cc3",
+      "startLine": 53,
+      "endLine": 53,
+      "text": "| **Confirm on behalf** (`deposits.resolve_on_behalf_confirm`) | D | — | D | — | D | — | — | — |",
+      "textSha256": "65160e3b129dc8715dd9a55a1a85b068ca1e8dd4ce411474b690ebe07101ad5a"
+    },
+    {
+      "unitId": "SRC135-U0032",
+      "docId": "security/13",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/security/13-DEFAULT-ROLE-TEMPLATES.md",
+      "fileSha256": "675743724578d8753b150a38a0a3cc4e61c01b74b21a985d0667f631e9454cc3",
+      "startLine": 54,
+      "endLine": 54,
+      "text": "| **PNF on behalf** (`deposits.resolve_on_behalf_pnf`) | ✓ | — | — | — | ✓ | ✓ | — | — |",
+      "textSha256": "deb63f4c76e41883c1f60c7fdc1fb12585b0edc54ce31fdc1efce0b30d1c608b"
+    }
+  ],
+  "boundary": "Exact frozen source/context read and joined; no whole-unit/semantic-ledger mutation"
+}

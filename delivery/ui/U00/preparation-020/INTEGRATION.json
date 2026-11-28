@@ -1,0 +1,57 @@
+{
+  "baseManifestSha256": "352dace066488b2bcefbeb3a7d044d7e2d759c8ee33156c444b9e8e45bad5aad",
+  "files": [
+    {
+      "path": "apps/backoffice/src/App.tsx",
+      "beforeSha256": "a7ae0b87fad83ab871eeb17eef8d5b20b216505f899a469c2245d2bdc1a60106",
+      "afterSha256": "6af5e6f63a0ff645b6ff4eccbb6a98ffaadc57b55501ce3bd7b905705789b431",
+      "prototypeSha256": "6af5e6f63a0ff645b6ff4eccbb6a98ffaadc57b55501ce3bd7b905705789b431"
+    },
+    {
+      "path": "apps/backoffice/src/frozen-copy.ts",
+      "beforeSha256": null,
+      "afterSha256": "aa843ee874a7a29c6310e947b7676fa34865149520d2334975bbdccbc8d1d1c9",
+      "prototypeSha256": "aa843ee874a7a29c6310e947b7676fa34865149520d2334975bbdccbc8d1d1c9"
+    },
+    {
+      "path": "apps/backoffice/src/frozen-fixtures.ts",
+      "beforeSha256": null,
+      "afterSha256": "997cabbc6b7a4ea51d9c957f47b74e2ecd39ed8d5834b9ebd9b9ecb572f293ed",
+      "prototypeSha256": "997cabbc6b7a4ea51d9c957f47b74e2ecd39ed8d5834b9ebd9b9ecb572f293ed"
+    },
+    {
+      "path": "apps/backoffice/src/FrozenReviewExamples.tsx",
+      "beforeSha256": null,
+      "afterSha256": "884d2064a5cb68cccf1f95b591c062dd9ba938e1b30dba9a965d4350536a8a9e",
+      "prototypeSha256": "884d2064a5cb68cccf1f95b591c062dd9ba938e1b30dba9a965d4350536a8a9e"
+    },
+    {
+      "path": "tests/browser/frozen-dialogs.spec.ts",
+      "beforeSha256": null,
+      "afterSha256": "340d0a1c78ca57bca3f02964f12fd5e2cec5bc9b3e6484f953fa22bd1f1154ba",
+      "prototypeSha256": "7463c1a4162886970e35aa4c17d1bb3ff9e0cd34921fc2a6936950d0da756b6a"
+    },
+    {
+      "path": "tests/browser/withdrawal-dialogs.spec.ts",
+      "beforeSha256": "4193787fbd72a92aec8f0030c78a8321dfad7787494efe1b77592e468671e57f",
+      "afterSha256": "6c8ba261bc9089f115dc2df240ffa26a7da926b0365feb770dba88353a8fd876",
+      "prototypeSha256": "8b7a27fe872459ef012e397f8edb78d53ddd3ef944c0e0ddc7dcbfc46a088d82"
+    },
+    {
+      "path": "tests/harness/dialog/FrozenHarness.tsx",
+      "beforeSha256": null,
+      "afterSha256": "522007d4255de17469b20b944757910eccddd6f91f8254e77005f7f8e631ecd9",
+      "prototypeSha256": "522007d4255de17469b20b944757910eccddd6f91f8254e77005f7f8e631ecd9"
+    },
+    {
+      "path": "tests/harness/dialog/main.tsx",
+      "beforeSha256": "5227f862d678386bee69c8ee4b979e299cfcdafbce536da2401ca7de0b94a492",
+      "afterSha256": "040f1979b4722add09ae10f9fa02d9dc45015c7d59ee2682a28b7808280383fe",
+      "prototypeSha256": "040f1979b4722add09ae10f9fa02d9dc45015c7d59ee2682a28b7808280383fe"
+    }
+  ],
+  "prototype": "All seven commands passed;16 browser cases =13 new frozen +2 corrected method-copy +1 unchanged claimed/frozen agent case selected by grep. Initial runner generation said15 expected; actual16 scope is disclosed here.",
+  "canonicalDifferences": "Only4991-to4320 in two browser files; six other files byte-identical to prototype. No post-prototype software change.",
+  "withdrawalTestCorrection": "copy:{} actually removes overrides, replacing018 no-op copy:undefined event. Earlier change/revert/equal/unrelated assertions unchanged.",
+  "status": "INTEGRATED_FULL_SUITE_REQUIRED"
+}

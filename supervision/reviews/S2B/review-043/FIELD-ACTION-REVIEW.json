@@ -1,0 +1,822 @@
+{
+  "screens": [
+    {
+      "screenId": "UIINV-CO-017",
+      "title": "Withdrawal destination entry",
+      "fields": 3,
+      "actions": 1
+    },
+    {
+      "screenId": "UIINV-CO-018",
+      "title": "Withdrawal holder name entry",
+      "fields": 3,
+      "actions": 1
+    },
+    {
+      "screenId": "UIINV-CO-019",
+      "title": "Immutable withdrawal destination confirmation",
+      "fields": 5,
+      "actions": 1
+    },
+    {
+      "screenId": "UIINV-CO-020",
+      "title": "Provider hold wait",
+      "fields": 1,
+      "actions": 1
+    },
+    {
+      "screenId": "UIINV-CO-021",
+      "title": "Withdrawal hold failed",
+      "fields": 2,
+      "actions": 2
+    },
+    {
+      "screenId": "UIINV-CO-022",
+      "title": "Waiting assignment / processing",
+      "fields": 4,
+      "actions": 1
+    },
+    {
+      "screenId": "UIINV-CO-023",
+      "title": "Player cancellation confirmation",
+      "fields": 3,
+      "actions": 1
+    },
+    {
+      "screenId": "UIINV-CO-024",
+      "title": "Withdrawal cancellation pending",
+      "fields": 1,
+      "actions": 1
+    },
+    {
+      "screenId": "UIINV-CO-025",
+      "title": "Withdrawal confirmed",
+      "fields": 2,
+      "actions": 1
+    },
+    {
+      "screenId": "UIINV-CO-026",
+      "title": "Withdrawal cancelled",
+      "fields": 5,
+      "actions": 2
+    }
+  ],
+  "fields": [
+    {
+      "screenId": "UIINV-CO-017",
+      "name": "per-method destination",
+      "sourceUnits": [
+        "SRC074-U0025",
+        "SRC048-U0025",
+        "SRC048-U0026",
+        "SRC139-U0938",
+        "SRC139-U0942",
+        "SRC056-U0012"
+      ],
+      "originalObjectSha256": "832bdcf151c2178f92a75344f80cb0e0bb0d4c2e657cb3a600dd16b7ce881bb8",
+      "sourceMeaning": "PASS_SCOPED",
+      "dto": "UNRATIFIED"
+    },
+    {
+      "screenId": "UIINV-CO-017",
+      "name": "format validation",
+      "sourceUnits": [
+        "SRC074-U0025",
+        "SRC048-U0026",
+        "SRC048-U0110",
+        "SRC015-U0048"
+      ],
+      "originalObjectSha256": "3942aa93948e7a27f700084f1234720f08f012fdf97972b7c0966644b8ccc37a",
+      "sourceMeaning": "PASS_SCOPED",
+      "dto": "UNRATIFIED"
+    },
+    {
+      "screenId": "UIINV-CO-017",
+      "name": "provider source prefill if supplied",
+      "sourceUnits": [
+        "SRC048-U0025",
+        "SRC074-U0025",
+        "SRC139-U0940",
+        "SRC139-U0941",
+        "SRC056-U0012"
+      ],
+      "originalObjectSha256": "bf38262112f02349b28b515f854a5ddabe44a748b5084bfb4c75e096c40c98fc",
+      "sourceMeaning": "PASS_SCOPED",
+      "dto": "UNRATIFIED"
+    },
+    {
+      "screenId": "UIINV-CO-018",
+      "name": "holder name",
+      "sourceUnits": [
+        "SRC074-U0025",
+        "SRC048-U0025",
+        "SRC012-U0021",
+        "SRC056-U0012"
+      ],
+      "originalObjectSha256": "1b8ebd8ebf814d22758faeaa00a39be9f7bb06ee49ce8a65416ebfc5bc9aceda",
+      "sourceMeaning": "PASS_SCOPED",
+      "dto": "UNRATIFIED"
+    },
+    {
+      "screenId": "UIINV-CO-018",
+      "name": "tenant-enforced matching guidance",
+      "sourceUnits": [
+        "SRC048-U0110",
+        "SRC049-U0033",
+        "SRC049-U0038",
+        "SRC074-U0025"
+      ],
+      "originalObjectSha256": "1b492f7f820dd175b1ee8868f89abe58762273866fd4d20a07333d296a5bdc9e",
+      "sourceMeaning": "PASS_SCOPED",
+      "dto": "UNRATIFIED"
+    },
+    {
+      "screenId": "UIINV-CO-018",
+      "name": "provider prefill if supplied",
+      "sourceUnits": [
+        "SRC074-U0025",
+        "SRC048-U0025",
+        "SRC012-U0021",
+        "SRC056-U0012"
+      ],
+      "originalObjectSha256": "14882011fd47242ed13d3ccbeb01904b597a5e9923e4d898910433fa381a7727",
+      "sourceMeaning": "PASS_SCOPED",
+      "dto": "UNRATIFIED"
+    },
+    {
+      "screenId": "UIINV-CO-019",
+      "name": "full destination review",
+      "sourceUnits": [
+        "SRC074-U0026",
+        "SRC139-U0945",
+        "SRC048-U0109",
+        "SRC074-U0033",
+        "SRC056-U0009"
+      ],
+      "originalObjectSha256": "aec003b9035094c577a75cc3a964a1279e217399ce73b28c57dde9d438254556",
+      "sourceMeaning": "PASS_SCOPED",
+      "dto": "UNRATIFIED"
+    },
+    {
+      "screenId": "UIINV-CO-019",
+      "name": "method",
+      "sourceUnits": [
+        "SRC048-U0026",
+        "SRC012-U0018",
+        "SRC056-U0010",
+        "SRC056-U0012"
+      ],
+      "originalObjectSha256": "8cda9b771ed18dd666e889f663197483f3e8d6fa9c6b55a32b0a433594acfd5b",
+      "sourceMeaning": "PASS_SCOPED",
+      "dto": "UNRATIFIED"
+    },
+    {
+      "screenId": "UIINV-CO-019",
+      "name": "holder name",
+      "sourceUnits": [
+        "SRC074-U0025",
+        "SRC074-U0026",
+        "SRC048-U0110",
+        "SRC012-U0018"
+      ],
+      "originalObjectSha256": "bb29eb15919e66ad43beb3034c9555868ea976db25363f0ca27def56ee275783",
+      "sourceMeaning": "PASS_SCOPED",
+      "dto": "UNRATIFIED"
+    },
+    {
+      "screenId": "UIINV-CO-019",
+      "name": "amount/currency",
+      "sourceUnits": [
+        "SRC048-U0026",
+        "SRC056-U0010",
+        "SRC056-U0012",
+        "SRC012-U0018"
+      ],
+      "originalObjectSha256": "f8dd62d3c38d54e66b5e459b475fae77117f13128038c62ef761d03fa7efc9ea",
+      "sourceMeaning": "PASS_SCOPED",
+      "dto": "UNRATIFIED"
+    },
+    {
+      "screenId": "UIINV-CO-019",
+      "name": "details cannot be changed after this step — wrong details will cancel the withdrawal",
+      "sourceUnits": [
+        "SRC074-U0026",
+        "SRC012-U0018",
+        "SRC048-U0109",
+        "SRC139-U0946",
+        "SRC065-U0011",
+        "SRC065-U0014"
+      ],
+      "originalObjectSha256": "55af78f940ad19a0e12461c1c2934c0317c98a30b54fc60e95aea3e64a1cfc30",
+      "sourceMeaning": "PASS_SCOPED",
+      "dto": "UNRATIFIED"
+    },
+    {
+      "screenId": "UIINV-CO-020",
+      "name": "hold spinner",
+      "sourceUnits": [
+        "SRC048-U0027",
+        "SRC048-U0028",
+        "SRC048-U0030",
+        "SRC074-U0027",
+        "SRC012-U0015"
+      ],
+      "originalObjectSha256": "eefb1cc2c7cda40e3fc233058edd0a50dbb1fb43f0227aaac594fbe8fbf9fa1b",
+      "sourceMeaning": "PASS_SCOPED",
+      "dto": "UNRATIFIED"
+    },
+    {
+      "screenId": "UIINV-CO-021",
+      "name": "balance/provider message class",
+      "sourceUnits": [
+        "SRC074-U0027",
+        "SRC048-U0029",
+        "SRC048-U0030",
+        "SRC048-U0031",
+        "SRC012-U0023"
+      ],
+      "originalObjectSha256": "4c0352f5380a627559b14c01a09bb2c0d225adbcb47d90a2e578f92caadfa2de",
+      "sourceMeaning": "PASS_SCOPED",
+      "dto": "UNRATIFIED"
+    },
+    {
+      "screenId": "UIINV-CO-021",
+      "name": "retry-new-request guidance",
+      "sourceUnits": [
+        "SRC074-U0027",
+        "SRC048-U0028",
+        "SRC048-U0029",
+        "SRC056-U0009",
+        "SRC056-U0010"
+      ],
+      "originalObjectSha256": "d4468b05a5baa1591c6fdfc34482aa8e16c92c70cb670c8a79604806a6bd5f1e",
+      "sourceMeaning": "PASS_SCOPED",
+      "dto": "UNRATIFIED"
+    },
+    {
+      "screenId": "UIINV-CO-022",
+      "name": "finding an agent / your withdrawal is being processed",
+      "sourceUnits": [
+        "SRC074-U0028",
+        "SRC012-U0023",
+        "SRC048-U0094",
+        "SRC065-U0030"
+      ],
+      "originalObjectSha256": "3751a86984398386c14f5f998c8fec1b7efaa4537f7d6fdcaa5c10aa966deb8e",
+      "sourceMeaning": "PASS_SCOPED",
+      "dto": "UNRATIFIED"
+    },
+    {
+      "screenId": "UIINV-CO-022",
+      "name": "elapsed time",
+      "sourceUnits": [
+        "SRC074-U0028",
+        "SRC048-U0065",
+        "SRC048-U0092",
+        "SRC012-U0015"
+      ],
+      "originalObjectSha256": "f18bebbcd240e468591608c13b7ba062d577786a33ea975b6036e9fa97e568f9",
+      "sourceMeaning": "PASS_SCOPED",
+      "dto": "UNRATIFIED"
+    },
+    {
+      "screenId": "UIINV-CO-022",
+      "name": "calm status copy",
+      "sourceUnits": [
+        "SRC074-U0028",
+        "SRC074-U0009",
+        "SRC048-U0094",
+        "SRC048-U0065",
+        "SRC056-U0009"
+      ],
+      "originalObjectSha256": "79a0d3c5d1eca630d72a6cb0cfa8256ccccf79892ac4bbf06d6794c28f62b715",
+      "sourceMeaning": "PASS_SCOPED",
+      "dto": "UNRATIFIED"
+    },
+    {
+      "screenId": "UIINV-CO-022",
+      "name": "cancellable boolean",
+      "sourceUnits": [
+        "SRC074-U0030",
+        "SRC012-U0020",
+        "SRC065-U0011",
+        "SRC065-U0012",
+        "SRC065-U0030",
+        "SRC065-U0034"
+      ],
+      "originalObjectSha256": "59d91450848f71f048833b535096fede1d6bb39e731ea1d71ac02b0dcf6f4cc7",
+      "sourceMeaning": "PASS_SCOPED",
+      "dto": "UNRATIFIED"
+    },
+    {
+      "screenId": "UIINV-CO-023",
+      "name": "your balance will be released back to your account",
+      "sourceUnits": [
+        "SRC074-U0030",
+        "SRC065-U0014",
+        "SRC065-U0018",
+        "SRC065-U0030"
+      ],
+      "originalObjectSha256": "1321195a0cdcda1d968a3319cad1689838d29e17d6e71000b320a3ecfc4d6a34",
+      "sourceMeaning": "PASS_SCOPED",
+      "dto": "UNRATIFIED"
+    },
+    {
+      "screenId": "UIINV-CO-023",
+      "name": "cancellable boolean",
+      "sourceUnits": [
+        "SRC012-U0020",
+        "SRC065-U0011",
+        "SRC065-U0012",
+        "SRC065-U0029",
+        "SRC065-U0034",
+        "SRC007-U0013"
+      ],
+      "originalObjectSha256": "59d91450848f71f048833b535096fede1d6bb39e731ea1d71ac02b0dcf6f4cc7",
+      "sourceMeaning": "PASS_SCOPED",
+      "dto": "UNRATIFIED"
+    },
+    {
+      "screenId": "UIINV-CO-023",
+      "name": "window_ends_at limit reset time",
+      "sourceUnits": [
+        "SRC074-U0030",
+        "SRC015-U0029",
+        "SRC065-U0025",
+        "SRC065-U0047",
+        "SRC012-U0020"
+      ],
+      "originalObjectSha256": "7f218bd3b0402228d212fd28854a9fe77873432d626b82e6ae8fa58dababbb8c",
+      "sourceMeaning": "PASS_SCOPED",
+      "dto": "UNRATIFIED"
+    },
+    {
+      "screenId": "UIINV-CO-024",
+      "name": "cancellation in progress",
+      "sourceUnits": [
+        "SRC065-U0014",
+        "SRC065-U0029",
+        "SRC065-U0034",
+        "SRC074-U0030",
+        "SRC012-U0020"
+      ],
+      "originalObjectSha256": "27f1e339455f8d2e0f54baa62af597506545ccef256fb6e15624f5cdb5aabb37",
+      "sourceMeaning": "PASS_SCOPED",
+      "dto": "UNRATIFIED"
+    },
+    {
+      "screenId": "UIINV-CO-025",
+      "name": "paid confirmation",
+      "sourceUnits": [
+        "SRC048-U0060",
+        "SRC048-U0061",
+        "SRC048-U0064",
+        "SRC048-U0065",
+        "SRC074-U0029",
+        "SRC012-U0023"
+      ],
+      "originalObjectSha256": "2fa0ab39ff03d7c5539da47423946ff9a61ec744dc6ac2e2344d77b4c3f6d9c8",
+      "sourceMeaning": "PASS_SCOPED",
+      "dto": "UNRATIFIED"
+    },
+    {
+      "screenId": "UIINV-CO-025",
+      "name": "masked destination echo",
+      "sourceUnits": [
+        "SRC074-U0029",
+        "SRC048-U0109",
+        "SRC139-U0945",
+        "SRC012-U0023"
+      ],
+      "originalObjectSha256": "da24fe42ee6977c0b6ec2695ede13425164dd3b2bea5bb618ae2416a674ab4ed",
+      "sourceMeaning": "PASS_SCOPED",
+      "dto": "UNRATIFIED"
+    },
+    {
+      "screenId": "UIINV-CO-026",
+      "name": "category-level player-safe reason",
+      "sourceUnits": [
+        "SRC074-U0031",
+        "SRC012-U0023",
+        "SRC065-U0014",
+        "SRC049-U0084"
+      ],
+      "originalObjectSha256": "4baa0a35799d2708adc59fa838557bc2ab3fb1bc94b62ef06f87b646dcfa920e",
+      "sourceMeaning": "PASS_SCOPED",
+      "dto": "UNRATIFIED"
+    },
+    {
+      "screenId": "UIINV-CO-026",
+      "name": "destination-issue guidance",
+      "sourceUnits": [
+        "SRC074-U0031",
+        "SRC048-U0109",
+        "SRC139-U0946",
+        "SRC049-U0033",
+        "SRC049-U0034",
+        "SRC049-U0035",
+        "SRC049-U0038",
+        "SRC056-U0010"
+      ],
+      "originalObjectSha256": "6906f84019f7797a1e3faa5e995676ff0ca6b07f83eee047738a21bc05475bc1",
+      "sourceMeaning": "PASS_SCOPED",
+      "dto": "UNRATIFIED"
+    },
+    {
+      "screenId": "UIINV-CO-026",
+      "name": "neutral system/agent-side guidance",
+      "sourceUnits": [
+        "SRC074-U0031",
+        "SRC048-U0052",
+        "SRC065-U0014",
+        "SRC012-U0023"
+      ],
+      "originalObjectSha256": "447fe1ad6b16cb817062bceaedb20a31c2f8da040856530a8438ddd2b070fbad",
+      "sourceMeaning": "PASS_SCOPED",
+      "dto": "UNRATIFIED"
+    },
+    {
+      "screenId": "UIINV-CO-026",
+      "name": "funds returned after release finality",
+      "sourceUnits": [
+        "SRC074-U0031",
+        "SRC048-U0052",
+        "SRC048-U0053",
+        "SRC065-U0014"
+      ],
+      "originalObjectSha256": "a4c0caf9f1b453ce2b44d41575cb5f4f98a797fa93c3e0324ab8b5122dcbe918",
+      "sourceMeaning": "PASS_SCOPED",
+      "dto": "UNRATIFIED"
+    },
+    {
+      "screenId": "UIINV-CO-026",
+      "name": "player_cancelled / provider_cancelled copy keys",
+      "sourceUnits": [
+        "SRC074-U0030",
+        "SRC012-U0023",
+        "SRC065-U0018",
+        "SRC065-U0023",
+        "SRC065-U0032",
+        "SRC065-U0036"
+      ],
+      "originalObjectSha256": "a8ef1b1c9f46912eea0259aa7d2d94acadca5b4129af13019c463a2d590be679",
+      "sourceMeaning": "PASS_SCOPED",
+      "dto": "UNRATIFIED"
+    }
+  ],
+  "actions": [
+    {
+      "screenId": "UIINV-CO-017",
+      "name": "Continue",
+      "sourceUnits": [
+        "SRC074-U0025",
+        "SRC056-U0012",
+        "SRC074-U0033"
+      ],
+      "originalObjectSha256": "eb872c26c6b8098e3132c9a2b095d49d8e0c8e44f2b6185214dd22d1299e96ff",
+      "sourceRouteRaw": "LOCAL: holder step",
+      "originalPermissionRaw": null,
+      "sourceMeaning": "PASS_SCOPED",
+      "liveBinding": "OPEN"
+    },
+    {
+      "screenId": "UIINV-CO-018",
+      "name": "Review destination",
+      "sourceUnits": [
+        "SRC074-U0025",
+        "SRC074-U0026",
+        "SRC048-U0110",
+        "SRC012-U0018"
+      ],
+      "originalObjectSha256": "892d389aaa9c38eaea535a32cca5cee1e459638ad654beb5d48428d2a5f13b00",
+      "sourceRouteRaw": "LOCAL: confirmation",
+      "originalPermissionRaw": null,
+      "sourceMeaning": "PASS_SCOPED",
+      "liveBinding": "OPEN"
+    },
+    {
+      "screenId": "UIINV-CO-019",
+      "name": "Confirm/create withdrawal",
+      "sourceUnits": [
+        "SRC012-U0018",
+        "SRC048-U0026",
+        "SRC048-U0027",
+        "SRC048-U0028",
+        "SRC048-U0120",
+        "SRC014-U0015",
+        "SRC014-U0022",
+        "SRC014-U0024",
+        "SRC056-U0009",
+        "SRC056-U0010"
+      ],
+      "originalObjectSha256": "65d7e575e541e7b64e262fa3e7823129996a3ac7df76f28ed04d45c340e34b64",
+      "sourceRouteRaw": "POST /checkout/v1/withdrawals",
+      "originalPermissionRaw": "Creating-session bearer; amount/method/tenant/player session-bound; no staff permission",
+      "sourceMeaning": "PASS_SCOPED",
+      "liveBinding": "OPEN"
+    },
+    {
+      "screenId": "UIINV-CO-020",
+      "name": "Read player-safe transaction",
+      "sourceUnits": [
+        "SRC012-U0015",
+        "SRC012-U0023",
+        "SRC048-U0028",
+        "SRC048-U0030",
+        "SRC056-U0009"
+      ],
+      "originalObjectSha256": "a548ebceb7822afb769febef7e813c9eb8c07e16574a9dbb5885c854c4691af4",
+      "sourceRouteRaw": "GET /checkout/v1/transaction",
+      "originalPermissionRaw": "Creating-session bearer; amount/method/tenant/player session-bound; no staff permission",
+      "sourceMeaning": "PASS_SCOPED",
+      "liveBinding": "OPEN"
+    },
+    {
+      "screenId": "UIINV-CO-021",
+      "name": "Read support context",
+      "sourceUnits": [
+        "SRC012-U0019",
+        "SRC074-U0009",
+        "SRC056-U0009",
+        "SRC012-U0021"
+      ],
+      "originalObjectSha256": "e65af993f6a34e7accf61d0cbbd4772c60cfd9cc1b77c875a1d55b9227615e7b",
+      "sourceRouteRaw": "GET /checkout/v1/support-context",
+      "originalPermissionRaw": "Creating-session bearer; amount/method/tenant/player session-bound; no staff permission",
+      "sourceMeaning": "PASS_SCOPED",
+      "liveBinding": "OPEN"
+    },
+    {
+      "screenId": "UIINV-CO-021",
+      "name": "Retry new request",
+      "sourceUnits": [
+        "SRC074-U0027",
+        "SRC048-U0028",
+        "SRC056-U0009",
+        "SRC056-U0010",
+        "SRC014-U0022"
+      ],
+      "originalObjectSha256": "4c5f4692af695752ac695b3add2b80e7814b3ae2b78a4fab1db1e8d43702bb75",
+      "sourceRouteRaw": null,
+      "originalPermissionRaw": "Creating-session bearer; amount/method/tenant/player session-bound; no staff permission",
+      "sourceMeaning": "PASS_SCOPED",
+      "liveBinding": "OPEN"
+    },
+    {
+      "screenId": "UIINV-CO-022",
+      "name": "Read player-safe transaction",
+      "sourceUnits": [
+        "SRC012-U0015",
+        "SRC012-U0023",
+        "SRC074-U0028",
+        "SRC074-U0030",
+        "SRC065-U0011",
+        "SRC056-U0009"
+      ],
+      "originalObjectSha256": "a548ebceb7822afb769febef7e813c9eb8c07e16574a9dbb5885c854c4691af4",
+      "sourceRouteRaw": "GET /checkout/v1/transaction",
+      "originalPermissionRaw": "Creating-session bearer; amount/method/tenant/player session-bound; no staff permission",
+      "sourceMeaning": "PASS_SCOPED",
+      "liveBinding": "OPEN"
+    },
+    {
+      "screenId": "UIINV-CO-023",
+      "name": "Cancel creating-session withdrawal",
+      "sourceUnits": [
+        "SRC012-U0020",
+        "SRC007-U0013",
+        "SRC065-U0011",
+        "SRC065-U0012",
+        "SRC065-U0014",
+        "SRC065-U0025",
+        "SRC065-U0029",
+        "SRC065-U0034",
+        "SRC065-U0036",
+        "SRC049-U0084",
+        "SRC014-U0022",
+        "SRC014-U0024",
+        "SRC074-U0030"
+      ],
+      "originalObjectSha256": "a1de98d83fb85ea5e7e031fb24bd38901739f88dce7512fd39147120b2e2d639",
+      "sourceRouteRaw": "POST /checkout/v1/withdrawals/cancel",
+      "originalPermissionRaw": "Creating-session bearer; amount/method/tenant/player session-bound; no staff permission; explicit cancellable:true; player_withdrawal_cancel enabled",
+      "sourceMeaning": "PASS_SCOPED",
+      "liveBinding": "OPEN"
+    },
+    {
+      "screenId": "UIINV-CO-024",
+      "name": "Read player-safe transaction",
+      "sourceUnits": [
+        "SRC012-U0015",
+        "SRC065-U0014",
+        "SRC065-U0034",
+        "SRC056-U0009",
+        "SRC074-U0030"
+      ],
+      "originalObjectSha256": "a548ebceb7822afb769febef7e813c9eb8c07e16574a9dbb5885c854c4691af4",
+      "sourceRouteRaw": "GET /checkout/v1/transaction",
+      "originalPermissionRaw": "Creating-session bearer; amount/method/tenant/player session-bound; no staff permission",
+      "sourceMeaning": "PASS_SCOPED",
+      "liveBinding": "OPEN"
+    },
+    {
+      "screenId": "UIINV-CO-025",
+      "name": "Read player-safe transaction",
+      "sourceUnits": [
+        "SRC012-U0015",
+        "SRC012-U0023",
+        "SRC074-U0029",
+        "SRC048-U0064",
+        "SRC139-U0945",
+        "SRC056-U0009",
+        "SRC074-U0033"
+      ],
+      "originalObjectSha256": "a548ebceb7822afb769febef7e813c9eb8c07e16574a9dbb5885c854c4691af4",
+      "sourceRouteRaw": "GET /checkout/v1/transaction",
+      "originalPermissionRaw": "Creating-session bearer; amount/method/tenant/player session-bound; no staff permission",
+      "sourceMeaning": "PASS_SCOPED",
+      "liveBinding": "OPEN"
+    },
+    {
+      "screenId": "UIINV-CO-026",
+      "name": "Read player-safe transaction",
+      "sourceUnits": [
+        "SRC012-U0015",
+        "SRC012-U0023",
+        "SRC074-U0030",
+        "SRC074-U0031",
+        "SRC065-U0014",
+        "SRC065-U0023",
+        "SRC056-U0009"
+      ],
+      "originalObjectSha256": "a548ebceb7822afb769febef7e813c9eb8c07e16574a9dbb5885c854c4691af4",
+      "sourceRouteRaw": "GET /checkout/v1/transaction",
+      "originalPermissionRaw": "Creating-session bearer; amount/method/tenant/player session-bound; no staff permission",
+      "sourceMeaning": "PASS_SCOPED",
+      "liveBinding": "OPEN"
+    },
+    {
+      "screenId": "UIINV-CO-026",
+      "name": "Start corrected new withdrawal",
+      "sourceUnits": [
+        "SRC139-U0946",
+        "SRC048-U0109",
+        "SRC049-U0038",
+        "SRC065-U0011",
+        "SRC065-U0014",
+        "SRC056-U0010",
+        "SRC012-U0018"
+      ],
+      "originalObjectSha256": "12e40bd3633a3607ff5e47c3f520d53a956a86856eec42540f92c7b53f296915",
+      "sourceRouteRaw": null,
+      "originalPermissionRaw": "Creating-session bearer; amount/method/tenant/player session-bound; no staff permission",
+      "sourceMeaning": "PASS_SCOPED",
+      "liveBinding": "OPEN"
+    }
+  ],
+  "authorityQualifications": [
+    {
+      "id": "DRAFT_REVIEW_VERSUS_STORED_DESTINATION",
+      "sourceUnits": [
+        "SRC074-U0026",
+        "SRC139-U0945",
+        "SRC048-U0109",
+        "SRC074-U0033"
+      ],
+      "meaning": "Frontend full pre-create review is not a full stored snapshot read entitlement. Review permitted draft/prefill only; persisted snapshot unmask rules and confirmed masked echo remain binding. Exact provider-prefill/draft projection remains open."
+    },
+    {
+      "id": "PLAYER_WINDOW_VERSUS_PROJECTED_PROCESSING",
+      "sourceUnits": [
+        "SRC065-U0011",
+        "SRC065-U0012",
+        "SRC065-U0030",
+        "SRC074-U0030",
+        "SRC012-U0023"
+      ],
+      "meaning": "The player-safe Processing display may cover legal pre-processing substates and forbidden internal processing/frozen/recovery states. Never derive legality from that display; use explicit current cancellable:true plus server guards. resource_version is required where listed; player assignment_version is not."
+    },
+    {
+      "id": "IMMUTABILITY_COPY_IS_NOT_UNCONDITIONAL_CANCELLATION",
+      "sourceUnits": [
+        "SRC074-U0026",
+        "SRC048-U0109",
+        "SRC065-U0011",
+        "SRC065-U0014"
+      ],
+      "meaning": "Wrong-details cancellation/new-request copy is prospective and subject to the legal guarded cancellation path. It does not authorize editing/redirect of unsafe destination, cancellation from protected states or a replacement request before original uncertainty is resolved."
+    },
+    {
+      "id": "PENDING_IS_NOT_RETURNED_FUNDS",
+      "sourceUnits": [
+        "SRC065-U0014",
+        "SRC065-U0034",
+        "SRC074-U0030",
+        "SRC074-U0031"
+      ],
+      "meaning": "Accepted cancel is pending until proven release/refund; prospective confirmation copy is not terminal returned-funds assurance. Entry feature OFF leaves pending cancellation completion intact."
+    },
+    {
+      "id": "CAPS_THROTTLES_AND_DEFAULTS",
+      "sourceUnits": [
+        "SRC065-U0025",
+        "SRC065-U0047",
+        "SRC012-U0020",
+        "SRC015-U0029"
+      ],
+      "meaning": "Tenant-local daily cancel cap (interim default 3, DEC-019 open) and iframe per-session 5/hour ceiling are separate. Use server window_ends_at for applicable limit guidance; elapsed time or default configuration grants no retry authority."
+    }
+  ],
+  "errorGuidance": {
+    "records": [
+      {
+        "code": "SESSION_INVALID",
+        "unit": "SRC015-U0040",
+        "guidance": "Safe session failure; fresh session or tenant UI after EOL. No public-ref poll, silent command replay or origin trust.",
+        "sourceRaw": "| `SESSION_INVALID` | 401 | no | iframe/portal session gone; restart flow | – |",
+        "httpStatusRaw": "401",
+        "retryabilityRaw": "no",
+        "qualification": "Nine selected catalog guidance rows, not exhaustive endpoint errors. Player cancel owner lists its five outcomes; shared version/idempotency/validation/provider rows retain actual endpoint mapping gates. Rate-limit transport and daily business cap stay distinct."
+      },
+      {
+        "code": "INVALID_STATE_TRANSITION",
+        "unit": "SRC015-U0017",
+        "guidance": "For player cancel losing start-processing race, show being processed and refetch current authorized truth. No automatic financial replay.",
+        "sourceRaw": "| `INVALID_STATE_TRANSITION` | 409 | after refresh | refresh record; action no longer applies | A |",
+        "httpStatusRaw": "409",
+        "retryabilityRaw": "after refresh",
+        "qualification": "Nine selected catalog guidance rows, not exhaustive endpoint errors. Player cancel owner lists its five outcomes; shared version/idempotency/validation/provider rows retain actual endpoint mapping gates. Rate-limit transport and daily business cap stay distinct."
+      },
+      {
+        "code": "LIMIT_EXCEEDED",
+        "unit": "SRC015-U0029",
+        "guidance": "Render actual applicable limit/reset context from owner payload, not an invented daily counter or conflated rate ceiling. Held balance continues under normal machinery.",
+        "sourceRaw": "| `LIMIT_EXCEEDED` | 422 | no | bounds, live counts, player caps (`domains/24 §9`): payload names `limit_key`, `bound`, `window_kind`, `window_ends_at` (cap-day end instant, UTC) so UIs render \"resets at 00:00 EAT\" — CHG-0005 | A |",
+        "httpStatusRaw": "422",
+        "retryabilityRaw": "no",
+        "qualification": "Nine selected catalog guidance rows, not exhaustive endpoint errors. Player cancel owner lists its five outcomes; shared version/idempotency/validation/provider rows retain actual endpoint mapping gates. Rate-limit transport and daily business cap stay distinct."
+      },
+      {
+        "code": "FEATURE_DISABLED",
+        "unit": "SRC015-U0049",
+        "guidance": "Hide cancel and refetch current projection. Missing release/refund capability can make feature effectively OFF; pending cancellations already entered still complete.",
+        "sourceRaw": "| `FEATURE_DISABLED` | 403 | no | tenant toggle off (`domains/28 §5` — uniform body, no distinctive tamper response) or capability gate off (`domains/19 §5`) | – |",
+        "httpStatusRaw": "403",
+        "retryabilityRaw": "no",
+        "qualification": "Nine selected catalog guidance rows, not exhaustive endpoint errors. Player cancel owner lists its five outcomes; shared version/idempotency/validation/provider rows retain actual endpoint mapping gates. Rate-limit transport and daily business cap stay distinct."
+      },
+      {
+        "code": "VALIDATION_FAILED",
+        "unit": "SRC015-U0048",
+        "guidance": "Associate safe fields errors under actual DTO; destination_confirmed must be explicit. No invented format/name verification.",
+        "sourceRaw": "| `VALIDATION_FAILED` | 422 | with input | `fields` map drives inline errors | – |",
+        "httpStatusRaw": "422",
+        "retryabilityRaw": "with input",
+        "qualification": "Nine selected catalog guidance rows, not exhaustive endpoint errors. Player cancel owner lists its five outcomes; shared version/idempotency/validation/provider rows retain actual endpoint mapping gates. Rate-limit transport and daily business cap stay distinct."
+      },
+      {
+        "code": "PROVIDER_UNAVAILABLE",
+        "unit": "SRC015-U0056",
+        "guidance": "Circuit/open new-session refusal and try-later guidance. Do not convert an existing ambiguous HOLD_PENDING outcome to terminal failure or a new request.",
+        "sourceRaw": "| `PROVIDER_UNAVAILABLE` | 503 | later | circuit OPEN; new sessions blocked (`domains/19 §6.4`) | P |",
+        "httpStatusRaw": "503",
+        "retryabilityRaw": "later",
+        "qualification": "Nine selected catalog guidance rows, not exhaustive endpoint errors. Player cancel owner lists its five outcomes; shared version/idempotency/validation/provider rows retain actual endpoint mapping gates. Rate-limit transport and daily business cap stay distinct."
+      },
+      {
+        "code": "PROCESSING_IN_PROGRESS",
+        "unit": "SRC015-U0022",
+        "guidance": "Same idempotency key still in flight: honor Retry-After under actual contract. This is not stale_resource_version or proof that agent processing won.",
+        "sourceRaw": "| `PROCESSING_IN_PROGRESS` | 409 | Retry-After | same idempotency key in flight (`api/08 §4`) | – |",
+        "httpStatusRaw": "409",
+        "retryabilityRaw": "Retry-After",
+        "qualification": "Nine selected catalog guidance rows, not exhaustive endpoint errors. Player cancel owner lists its five outcomes; shared version/idempotency/validation/provider rows retain actual endpoint mapping gates. Rate-limit transport and daily business cap stay distinct."
+      },
+      {
+        "code": "IDEMPOTENCY_PAYLOAD_MISMATCH",
+        "unit": "SRC015-U0028",
+        "guidance": "Same key changed payload is non-retryable automatically. Do not invent a new business intent solely to evade unresolved prior outcome.",
+        "sourceRaw": "| `IDEMPOTENCY_PAYLOAD_MISMATCH` | 422 | no | client bug/attack; do not auto-retry (`api/08 §4`) | S |",
+        "httpStatusRaw": "422",
+        "retryabilityRaw": "no",
+        "qualification": "Nine selected catalog guidance rows, not exhaustive endpoint errors. Player cancel owner lists its five outcomes; shared version/idempotency/validation/provider rows retain actual endpoint mapping gates. Rate-limit transport and daily business cap stay distinct."
+      },
+      {
+        "code": "STALE_RESOURCE_VERSION",
+        "unit": "SRC015-U0020",
+        "guidance": "Selected shared optimistic-conflict guidance, not asserted emission for every cancel/create endpoint. Refetch/review current authority; versions are included in intent payload, not silently changed beneath the same key.",
+        "sourceRaw": "| `STALE_RESOURCE_VERSION` | 409 | after refresh | generic optimistic-lock conflict (config edits, rank overrides) | – |",
+        "httpStatusRaw": "409",
+        "retryabilityRaw": "after refresh",
+        "qualification": "Nine selected catalog guidance rows, not exhaustive endpoint errors. Player cancel owner lists its five outcomes; shared version/idempotency/validation/provider rows retain actual endpoint mapping gates. Rate-limit transport and daily business cap stay distinct."
+      }
+    ],
+    "uniform404Unit": "SRC015-U0011",
+    "envelopeUnit": "SRC015-U0009",
+    "qualification": "Nine selected catalog guidance rows, not exhaustive endpoint errors. Player cancel owner lists its five outcomes; shared version/idempotency/validation/provider rows retain actual endpoint mapping gates. Rate-limit transport and daily business cap stay distinct.",
+    "stageAcceptance": "NOT_GRANTED"
+  },
+  "originalInventory": "172/941/329/124 preserved",
+  "sourceMeaning": "No new findings; permitted pre-create review not stored unmask authority, immutable destination, proven hold before routing, strict player cancel boolean/window/versions, pending release not returned funds, protected causes, separate cap/throttle and idempotency guards, fresh new session/null routes, inherited042 trust retained",
+  "stageAcceptance": "NOT_GRANTED"
+}

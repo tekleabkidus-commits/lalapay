@@ -1,0 +1,472 @@
+{
+  "created_at_utc": "2026-09-09T04:46:18.128008+00:00",
+  "records": [
+    {
+      "path": "delivery/ui/U00/EXECUTION.md",
+      "REQ011_prefix_preserved": true,
+      "append_bytes": 4858,
+      "sha256": "0331e45a5ac5bc28a158dcff0a50d22a9b90ab18115e9f2df3b10f193237b48e"
+    },
+    {
+      "path": "claude-codex-stage-kit-1.0.1/ui/U00/SESSION-HANDOFF.md",
+      "REQ011_prefix_preserved": true,
+      "append_bytes": 4858,
+      "sha256": "635b0b7b6ada572301b3520f9a6fd5ccae2b0cf3ff234729c5f8e3226ab19ab2"
+    },
+    {
+      "path": "delivery/ui/U00/U0.01/EXECUTION.md",
+      "REQ011_prefix_preserved": true,
+      "append_bytes": 4868,
+      "sha256": "92c03b577546229def6a9b832c951be1857c093febfd35d8951189296ec9cf74"
+    },
+    {
+      "path": "claude-codex-stage-kit-1.0.1/ui/U00/U0.01/SESSION-HANDOFF.md",
+      "REQ011_prefix_preserved": true,
+      "append_bytes": 4868,
+      "sha256": "754499559c9ed0907c33f43566075bc44963dd1a50979f4d4060d6e81b8374ea"
+    },
+    {
+      "path": "delivery/ui/U00/U0.02/EXECUTION.md",
+      "REQ011_prefix_preserved": true,
+      "append_bytes": 4868,
+      "sha256": "2fe8311e497cd574d8452b46f40159bf126ee1755c9066dff3584d3dc6de5290"
+    },
+    {
+      "path": "claude-codex-stage-kit-1.0.1/ui/U00/U0.02/SESSION-HANDOFF.md",
+      "REQ011_prefix_preserved": true,
+      "append_bytes": 4868,
+      "sha256": "542d1849d6bdde7a6a77ca762c44aab9ba2fd74f045a7800b8c7291c6fef0ca5"
+    },
+    {
+      "path": "delivery/ui/U00/U0.03/EXECUTION.md",
+      "REQ011_prefix_preserved": true,
+      "append_bytes": 4855,
+      "sha256": "b9e215ceb84a0e1be43cc2bded5e156a7bad22ceb629e215873ba1485751ca53"
+    },
+    {
+      "path": "claude-codex-stage-kit-1.0.1/ui/U00/U0.03/SESSION-HANDOFF.md",
+      "REQ011_prefix_preserved": true,
+      "append_bytes": 4855,
+      "sha256": "3a6db6cf76b8f4ae0c03e9fe301d55e2a0168c1808c9151d9922cd4962c31e47"
+    },
+    {
+      "path": "delivery/ui/U00/U0.04/EXECUTION.md",
+      "REQ011_prefix_preserved": true,
+      "append_bytes": 4873,
+      "sha256": "62d4fa20a5957975ffbb8f0c6629f3f4a905753be72ee306b105b436c1493dff"
+    },
+    {
+      "path": "claude-codex-stage-kit-1.0.1/ui/U00/U0.04/SESSION-HANDOFF.md",
+      "REQ011_prefix_preserved": true,
+      "append_bytes": 4873,
+      "sha256": "7f8373ce0ac4eea2187ed8f424badab2797f03b202e8da2ef53cfac3a5f0650e"
+    }
+  ],
+  "paired_appends": 5,
+  "source_aspects": [
+    {
+      "unit": "SRC070-U0020",
+      "lines": [
+        52,
+        52
+      ],
+      "unchanged_source_and_register_join": true,
+      "interpretation": "CONSISTENT_BOUNDED_REPAIR_ONLY",
+      "remaining_gap": "Complete localization, approved tenant pack delivery and remaining copy interfaces remain open; repair retest pending."
+    }
+  ],
+  "frontend_inputs": 91,
+  "deltas": [
+    {
+      "path": "frontend/apps/agent-portal/src/App.tsx",
+      "state": "CHANGED",
+      "old_sha256": "069c0d3b9f313cdd7e90365f769a5647ea359858fb5b8aeebc0620c82a4cb42c",
+      "sha256": "852b56589e5dfd7e6d6a29546356e9f2067e8ecbaf700aa180f6ed1c10e4a9cd"
+    },
+    {
+      "path": "frontend/tests/browser/notice-copy-repair.spec.ts",
+      "state": "ADDED",
+      "old_sha256": null,
+      "sha256": "e769b0a93c0cf2c3306c8b168833d017d27f63cae1851a98c9d1ead9a98af534"
+    }
+  ],
+  "producer_runs": [
+    {
+      "run": "20260909T042329Z",
+      "inputs": 91,
+      "command_exits": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        1
+      ],
+      "browser_stats": {
+        "startTime": "2026-09-09T04:23:46.424Z",
+        "duration": 193546.804,
+        "expected": 74,
+        "skipped": 0,
+        "unexpected": 3,
+        "flaky": 0
+      },
+      "built_artifacts_matching_corresponding_snapshot": 16,
+      "failures": [
+        {
+          "test": "stored refresh notice follows caller copy/default fallback without resetting draft, revision or pending intent",
+          "errors": [
+            "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator:  locator('#main > p[role=\"status\"]')\nExpected: \u001b[32m\"Fixture refreshed. No server request was made.\u001b[7m Fixture refreshed. No server request was made.\u001b[27m\"\u001b[39m\nReceived: \u001b[31m\"Fixture refreshed. No server request was made.\"\u001b[39m\nTimeout:  5000ms\n\nCall log:\n\u001b[2m  - Expect \"toHaveText\" locator('#main > p[role=\"status\"]') with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for locator('#main > p[role=\"status\"]')\u001b[22m\n\u001b[2m    14 \u00d7 locator resolved to <p class=\"hint\" role=\"status\">Fixture refreshed. No server request was made.</p>\u001b[22m\n\u001b[2m       - unexpected value \"Fixture refreshed. No server request was made.\"\u001b[22m\n\n\n   8 |  await page.goto('http://127.0.0.1:4320/?appcopy=agent-portal');await expect(notice(page)).toHaveText('');await page.locator('#amount').fill('999.00');await page.getByRole('tab',{name:'Status & history',exact:true}).click();await page.getByRole('button',{name:'View revision 2',exact:true}).click();\n   9 |  const gallery=page.locator('#interaction-standard');for(const label of ['Start fixture intent','Submit fixture','Simulate response loss'])await gallery.getByRole('button',{name:label,exact:true}).click();await page.getByRole('button',{name:'Refresh fixture',exact:true}).click();await expect(notice(page)).toHaveText(refreshMessage);\n> 10 |  await replaceCopy(page);await expect(notice(page)).toHaveText(twice(refreshMessage));await expect(page.locator('#amount')).toHaveValue('999.00');await expect(page.getByText(twice('Viewing saved revision 2'),{exact:true})).toBeVisible();await expect(gallery.getByRole('status',{name:twice('Fixture intent phase'),exact:true})).toHaveText(twice('checking-result'));await expect(page.getByRole('dialog')).toHaveCount(0);\n     |                                                     ^\n  11 |  await replaceCopy(page);await expect(notice(page)).toHaveText(refreshMessage);await expect(page.locator('#amount')).toHaveValue('999.00');await expect(page.getByText('Viewing saved revision 2',{exact:true})).toBeVisible();await expect(gallery.getByRole('status',{name:'Fixture intent phase',exact:true})).toHaveText('checking-result');\n  12 | });\n  13 | test('stored local confirmation notice follows caller copy and defaults without reopening or repeating review',async({page})=>{\n    at C:\\Users\\Kidus\\Documents\\ChatGPT\\Lapay\\frontend\\.verification\\preparation-012-20260909T042329Z\\frontend\\tests\\browser\\notice-copy-repair.spec.ts:10:53"
+          ]
+        },
+        {
+          "test": "stored local confirmation notice follows caller copy and defaults without reopening or repeating review",
+          "errors": [
+            "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator:  locator('#main > p[role=\"status\"]')\nExpected: \u001b[32m\"Confirmation interaction reviewed. No payment was submitted.\u001b[7m Confirmation interaction reviewed. No payment was submitted.\u001b[27m\"\u001b[39m\nReceived: \u001b[31m\"Confirmation interaction reviewed. No payment was submitted.\"\u001b[39m\nTimeout:  5000ms\n\nCall log:\n\u001b[2m  - Expect \"toHaveText\" locator('#main > p[role=\"status\"]') with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for locator('#main > p[role=\"status\"]')\u001b[22m\n\u001b[2m    14 \u00d7 locator resolved to <p class=\"hint\" role=\"status\">Confirmation interaction reviewed. No payment was\u2026</p>\u001b[22m\n\u001b[2m       - unexpected value \"Confirmation interaction reviewed. No payment was submitted.\"\u001b[22m\n\n\n  13 | test('stored local confirmation notice follows caller copy and defaults without reopening or repeating review',async({page})=>{\n  14 |  await page.goto('http://127.0.0.1:4320/?appcopy=agent-portal');await page.locator('#amount').fill('888.00');await page.getByRole('button',{name:'Review exact amount',exact:true}).click();const dialog=page.getByRole('dialog');await dialog.getByRole('checkbox').check();await dialog.getByRole('button',{name:'Review confirmation',exact:true}).click();await expect(notice(page)).toHaveText(reviewMessage);await expect(page.getByRole('button',{name:'Review exact amount',exact:true})).toBeFocused();\n> 15 |  await replaceCopy(page);await expect(notice(page)).toHaveText(twice(reviewMessage));await expect(page.getByRole('dialog')).toHaveCount(0);await expect(page.locator('#amount')).toHaveValue('888.00');await expect(page.getByRole('button',{name:twice('Review exact amount'),exact:true})).toBeFocused();\n     |                                                     ^\n  16 |  await replaceCopy(page);await expect(notice(page)).toHaveText(reviewMessage);await expect(page.getByRole('dialog')).toHaveCount(0);await expect(page.getByRole('button',{name:'Review exact amount',exact:true})).toBeFocused();\n  17 | });\n  18 | test('latest notice replaces its predecessor and no notice is invented by a copy update',async({page})=>{\n    at C:\\Users\\Kidus\\Documents\\ChatGPT\\Lapay\\frontend\\.verification\\preparation-012-20260909T042329Z\\frontend\\tests\\browser\\notice-copy-repair.spec.ts:15:53"
+          ]
+        },
+        {
+          "test": "latest notice replaces its predecessor and no notice is invented by a copy update",
+          "errors": [
+            "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator:  locator('#main > p[role=\"status\"]')\nExpected: \u001b[32m\"Fixture refreshed. No server request was made.\"\u001b[39m\nReceived: \u001b[31m\"Fixture refreshed. No server request was made.\u001b[7m Fixture refreshed. No server request was made.\u001b[27m\"\u001b[39m\nTimeout:  5000ms\n\nCall log:\n\u001b[2m  - Expect \"toHaveText\" locator('#main > p[role=\"status\"]') with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for locator('#main > p[role=\"status\"]')\u001b[22m\n\u001b[2m    14 \u00d7 locator resolved to <p class=\"hint\" role=\"status\">Fixture refreshed. No server request was made. Fi\u2026</p>\u001b[22m\n\u001b[2m       - unexpected value \"Fixture refreshed. No server request was made. Fixture refreshed. No server request was made.\"\u001b[22m\n\n\n  18 | test('latest notice replaces its predecessor and no notice is invented by a copy update',async({page})=>{\n  19 |  await page.goto('http://127.0.0.1:4320/?appcopy=agent-portal');await replaceCopy(page);await expect(notice(page)).toHaveText('');await page.getByRole('button',{name:twice('Refresh fixture'),exact:true}).click();await page.getByRole('button',{name:twice('Review exact amount'),exact:true}).click();const dialog=page.getByRole('dialog');await dialog.getByRole('checkbox').check();await dialog.getByRole('button',{name:twice('Review confirmation'),exact:true}).click();await expect(notice(page)).toHaveText(twice(reviewMessage));\n> 20 |  await page.getByRole('button',{name:twice('Refresh fixture'),exact:true}).click();await expect(notice(page)).toHaveText(twice(refreshMessage));await replaceCopy(page);await expect(notice(page)).toHaveText(refreshMessage);await expect(notice(page)).toHaveCount(1);\n     |                                                                                                                                                                                                    ^\n  21 | });\n  22 |\n    at C:\\Users\\Kidus\\Documents\\ChatGPT\\Lapay\\frontend\\.verification\\preparation-012-20260909T042329Z\\frontend\\tests\\browser\\notice-copy-repair.spec.ts:20:196"
+          ]
+        }
+      ]
+    },
+    {
+      "run": "20260909T042727Z",
+      "inputs": 91,
+      "command_exits": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "browser_stats": {
+        "startTime": "2026-09-09T04:27:45.127Z",
+        "duration": 178871.734,
+        "expected": 77,
+        "skipped": 0,
+        "unexpected": 0,
+        "flaky": 0
+      },
+      "built_artifacts_matching_corresponding_snapshot": 16,
+      "failures": []
+    }
+  ],
+  "only_before_after_input_change": [
+    "apps/agent-portal/src/App.tsx"
+  ],
+  "independent_browser": {
+    "startTime": "2026-09-09T04:37:38.891Z",
+    "duration": 164931.59600000002,
+    "expected": 77,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  },
+  "independent_probes": [
+    {
+      "directory": "independent-probes",
+      "stats": {
+        "startTime": "2026-09-09T04:38:04.626Z",
+        "duration": 22555.802,
+        "expected": 9,
+        "skipped": 0,
+        "unexpected": 0,
+        "flaky": 0
+      },
+      "tests": [
+        {
+          "test": "agent consequence copy replacement clears consent and restores it only after fresh review",
+          "status": "passed",
+          "attachments": []
+        },
+        {
+          "test": "agent affirmation copy replacement clears consent and restores it only after fresh review",
+          "status": "passed",
+          "attachments": []
+        },
+        {
+          "test": "agent method copy replacement clears consent and restores it only after fresh review",
+          "status": "passed",
+          "attachments": []
+        },
+        {
+          "test": "agent player template copy replacement clears consent and restores it only after fresh review",
+          "status": "passed",
+          "attachments": []
+        },
+        {
+          "test": "unrelated and identical-value root packs preserve consent and the local draft",
+          "status": "passed",
+          "attachments": []
+        },
+        {
+          "test": "revision interpolation and selected data-state survive root pack replacement",
+          "status": "passed",
+          "attachments": []
+        },
+        {
+          "test": "existing refresh status is rendered through the current replacement copy pack",
+          "status": "passed",
+          "attachments": [
+            {
+              "name": "notice-observation",
+              "bytes": 178,
+              "sha256": "12b2dbe667379aed212512e5ea99c196286dfe845b2ff5151daad23b3b45cc27",
+              "value": {
+                "kind": "refresh",
+                "before": "Fixture refreshed. No server request was made.",
+                "actualAfterReplacement": "Current caller refresh result.",
+                "expected": "Current caller refresh result."
+              }
+            }
+          ]
+        },
+        {
+          "test": "existing confirmation status is rendered through the current replacement copy pack",
+          "status": "passed",
+          "attachments": [
+            {
+              "name": "notice-observation",
+              "bytes": 207,
+              "sha256": "d625f2166cabcf7691dfd4e04295e18caf69166a5b4c4c9e32306c1c696f583b",
+              "value": {
+                "kind": "confirmation",
+                "before": "Confirmation interaction reviewed. No payment was submitted.",
+                "actualAfterReplacement": "Current caller confirmation result.",
+                "expected": "Current caller confirmation result."
+              }
+            }
+          ]
+        },
+        {
+          "test": "agent default built text and local transitions equal frozen010",
+          "status": "passed",
+          "attachments": [
+            {
+              "name": "old-new-state-snapshots",
+              "bytes": 489534,
+              "sha256": "7fe454ff69e2be87a8a037e337a45f6292dfc27eec5111590b8292ae06e48b83",
+              "value": {
+                "compared_states": 10,
+                "equal": true
+              }
+            },
+            {
+              "name": "console-errors",
+              "bytes": 2,
+              "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+              "value": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "directory": "independent-notice-lifecycle-02",
+      "stats": {
+        "startTime": "2026-09-09T04:41:02.136Z",
+        "duration": 14056.896,
+        "expected": 5,
+        "skipped": 0,
+        "unexpected": 0,
+        "flaky": 0
+      },
+      "tests": [
+        {
+          "test": "refresh notice survives successive partial packs, blank copy and default fallback with draft/revision/intent/focus intact",
+          "status": "passed",
+          "attachments": [
+            {
+              "name": "successive-notice-observations",
+              "bytes": 502,
+              "sha256": "2a1d35fe200c240b55b6349bb6f1e25ec1f20255134ea9391a7931c7cf6580e5",
+              "value": [
+                {
+                  "pack": {
+                    "updated": "Caller A result"
+                  },
+                  "notice": "Caller A result",
+                  "draft": "321.45",
+                  "state": "stale"
+                },
+                {
+                  "pack": {
+                    "updated": "Caller B result"
+                  },
+                  "notice": "Caller B result",
+                  "draft": "321.45",
+                  "state": "stale"
+                },
+                {
+                  "pack": {
+                    "title": "Other caller label"
+                  },
+                  "notice": "Fixture refreshed. No server request was made.",
+                  "draft": "321.45",
+                  "state": "stale"
+                },
+                {
+                  "pack": {
+                    "updated": ""
+                  },
+                  "notice": "",
+                  "draft": "321.45",
+                  "state": "stale"
+                },
+                {
+                  "pack": {},
+                  "notice": "Fixture refreshed. No server request was made.",
+                  "draft": "321.45",
+                  "state": "stale"
+                }
+              ]
+            },
+            {
+              "name": "console-errors-after-navigation",
+              "bytes": 2,
+              "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+              "value": []
+            }
+          ]
+        },
+        {
+          "test": "refresh notice-only pack replacement preserves an independently open checked dialog and focused confirmation",
+          "status": "passed",
+          "attachments": []
+        },
+        {
+          "test": "confirmation notice survives successive partial packs, blank copy and default fallback with draft/revision/intent/focus intact",
+          "status": "passed",
+          "attachments": [
+            {
+              "name": "successive-notice-observations",
+              "bytes": 665,
+              "sha256": "0dfadc3af5e2953511171870bbb18efbbfaaa292fe7c51281d9d8d03f8949fb6",
+              "value": [
+                {
+                  "pack": {
+                    "confirmationInteractionReviewedNoPaymentWasSubmitted": "Caller A result"
+                  },
+                  "notice": "Caller A result",
+                  "draft": "321.45",
+                  "state": "stale"
+                },
+                {
+                  "pack": {
+                    "confirmationInteractionReviewedNoPaymentWasSubmitted": "Caller B result"
+                  },
+                  "notice": "Caller B result",
+                  "draft": "321.45",
+                  "state": "stale"
+                },
+                {
+                  "pack": {
+                    "title": "Other caller label"
+                  },
+                  "notice": "Confirmation interaction reviewed. No payment was submitted.",
+                  "draft": "321.45",
+                  "state": "stale"
+                },
+                {
+                  "pack": {
+                    "confirmationInteractionReviewedNoPaymentWasSubmitted": ""
+                  },
+                  "notice": "",
+                  "draft": "321.45",
+                  "state": "stale"
+                },
+                {
+                  "pack": {},
+                  "notice": "Confirmation interaction reviewed. No payment was submitted.",
+                  "draft": "321.45",
+                  "state": "stale"
+                }
+              ]
+            },
+            {
+              "name": "console-errors-after-navigation",
+              "bytes": 2,
+              "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+              "value": []
+            }
+          ]
+        },
+        {
+          "test": "confirmation notice-only pack replacement preserves an independently open checked dialog and focused confirmation",
+          "status": "passed",
+          "attachments": []
+        },
+        {
+          "test": "copy updates invent no initial notice and always render only the latest issued notice",
+          "status": "passed",
+          "attachments": [
+            {
+              "name": "latest-notice-observations",
+              "bytes": 181,
+              "sha256": "61116e8709488db3f051f135903d23aaeef2704a6189836203521c6176449d86",
+              "value": [
+                {
+                  "kind": "refresh",
+                  "notice": "A refresh"
+                },
+                {
+                  "kind": "confirmation",
+                  "notice": "A confirmation"
+                },
+                {
+                  "kind": "refresh",
+                  "notice": "A refresh"
+                },
+                {
+                  "kind": "confirmation",
+                  "notice": "A confirmation"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "reviewer_setup_failure": "Missing array bracket; no test executed; exact failed inputs/raw outputs preserved, one-character correction verified",
+  "CUA": {
+    "observedAtUtc": "2026-09-09T04:43:07.648Z",
+    "refreshAfter": {
+      "dialogs": 0,
+      "draft": "456.78",
+      "heading": "Current caller heading",
+      "notice": "Current caller refresh result."
+    },
+    "refreshDefault": {
+      "dialogs": 0,
+      "draft": "456.78",
+      "heading": "A clear view of every action",
+      "notice": "Fixture refreshed. No server request was made."
+    },
+    "confirmationBefore": {
+      "dialogs": 0,
+      "focused": "Review exact amount",
+      "notice": "Confirmation interaction reviewed. No payment was submitted."
+    },
+    "confirmationAfter": {
+      "dialogs": 0,
+      "draft": "456.78",
+      "heading": "Current caller heading",
+      "notice": "Current caller confirmation result."
+    },
+    "confirmationDefault": {
+      "dialogs": 0,
+      "draft": "456.78",
+      "heading": "A clear view of every action",
+      "notice": "Confirmation interaction reviewed. No payment was submitted."
+    }
+  },
+  "prior_B011_report_and_manifest_verified": true,
+  "finding": "S2B-UI-011-F01_CLOSED",
+  "stage_acceptance": "NOT_GRANTED",
+  "prior_semantic_review": "UNCHANGED_NOT_RERUN"
+}

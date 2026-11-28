@@ -1,0 +1,309 @@
+{
+  "sourceProtectedCodes": [
+    "ACCOUNT_NAME_MISMATCH_WITH_DEPOSIT",
+    "INVALID_ACCOUNT_NUMBER",
+    "ACCOUNT_NOT_FOUND"
+  ],
+  "nonAgentCodes": [
+    "ROUTING_EXHAUSTED",
+    "AGENT_UNAVAILABLE_SYSTEM",
+    "HOLD_HORIZON_SYSTEM",
+    "PLAYER_CANCELLED_SYSTEM",
+    "PROVIDER_HOLD_REVOKED_SYSTEM"
+  ],
+  "cases": [
+    {
+      "code": "ROUTING_EXHAUSTED",
+      "action": "CANCEL",
+      "active": false,
+      "expected": false,
+      "actual": false
+    },
+    {
+      "code": "ROUTING_EXHAUSTED",
+      "action": "CANCEL",
+      "active": true,
+      "expected": false,
+      "actual": false
+    },
+    {
+      "code": "ROUTING_EXHAUSTED",
+      "action": "REDIRECT",
+      "active": false,
+      "expected": false,
+      "actual": false
+    },
+    {
+      "code": "ROUTING_EXHAUSTED",
+      "action": "REDIRECT",
+      "active": true,
+      "expected": false,
+      "actual": false
+    },
+    {
+      "code": "AGENT_UNAVAILABLE_SYSTEM",
+      "action": "CANCEL",
+      "active": false,
+      "expected": false,
+      "actual": false
+    },
+    {
+      "code": "AGENT_UNAVAILABLE_SYSTEM",
+      "action": "CANCEL",
+      "active": true,
+      "expected": false,
+      "actual": false
+    },
+    {
+      "code": "AGENT_UNAVAILABLE_SYSTEM",
+      "action": "REDIRECT",
+      "active": false,
+      "expected": false,
+      "actual": false
+    },
+    {
+      "code": "AGENT_UNAVAILABLE_SYSTEM",
+      "action": "REDIRECT",
+      "active": true,
+      "expected": false,
+      "actual": false
+    },
+    {
+      "code": "HOLD_HORIZON_SYSTEM",
+      "action": "CANCEL",
+      "active": false,
+      "expected": false,
+      "actual": false
+    },
+    {
+      "code": "HOLD_HORIZON_SYSTEM",
+      "action": "CANCEL",
+      "active": true,
+      "expected": false,
+      "actual": false
+    },
+    {
+      "code": "HOLD_HORIZON_SYSTEM",
+      "action": "REDIRECT",
+      "active": false,
+      "expected": false,
+      "actual": false
+    },
+    {
+      "code": "HOLD_HORIZON_SYSTEM",
+      "action": "REDIRECT",
+      "active": true,
+      "expected": false,
+      "actual": false
+    },
+    {
+      "code": "PLAYER_CANCELLED_SYSTEM",
+      "action": "CANCEL",
+      "active": false,
+      "expected": false,
+      "actual": false
+    },
+    {
+      "code": "PLAYER_CANCELLED_SYSTEM",
+      "action": "CANCEL",
+      "active": true,
+      "expected": false,
+      "actual": false
+    },
+    {
+      "code": "PLAYER_CANCELLED_SYSTEM",
+      "action": "REDIRECT",
+      "active": false,
+      "expected": false,
+      "actual": false
+    },
+    {
+      "code": "PLAYER_CANCELLED_SYSTEM",
+      "action": "REDIRECT",
+      "active": true,
+      "expected": false,
+      "actual": false
+    },
+    {
+      "code": "PROVIDER_HOLD_REVOKED_SYSTEM",
+      "action": "CANCEL",
+      "active": false,
+      "expected": false,
+      "actual": false
+    },
+    {
+      "code": "PROVIDER_HOLD_REVOKED_SYSTEM",
+      "action": "CANCEL",
+      "active": true,
+      "expected": false,
+      "actual": false
+    },
+    {
+      "code": "PROVIDER_HOLD_REVOKED_SYSTEM",
+      "action": "REDIRECT",
+      "active": false,
+      "expected": false,
+      "actual": false
+    },
+    {
+      "code": "PROVIDER_HOLD_REVOKED_SYSTEM",
+      "action": "REDIRECT",
+      "active": true,
+      "expected": false,
+      "actual": false
+    },
+    {
+      "code": "ACCOUNT_NAME_MISMATCH_WITH_DEPOSIT",
+      "action": "CANCEL",
+      "active": false,
+      "expected": false,
+      "actual": false
+    },
+    {
+      "code": "ACCOUNT_NAME_MISMATCH_WITH_DEPOSIT",
+      "action": "CANCEL",
+      "active": true,
+      "expected": true,
+      "actual": true
+    },
+    {
+      "code": "ACCOUNT_NAME_MISMATCH_WITH_DEPOSIT",
+      "action": "REDIRECT",
+      "active": false,
+      "expected": false,
+      "actual": false
+    },
+    {
+      "code": "ACCOUNT_NAME_MISMATCH_WITH_DEPOSIT",
+      "action": "REDIRECT",
+      "active": true,
+      "expected": false,
+      "actual": false
+    },
+    {
+      "code": "INVALID_ACCOUNT_NUMBER",
+      "action": "CANCEL",
+      "active": false,
+      "expected": false,
+      "actual": false
+    },
+    {
+      "code": "INVALID_ACCOUNT_NUMBER",
+      "action": "CANCEL",
+      "active": true,
+      "expected": true,
+      "actual": true
+    },
+    {
+      "code": "INVALID_ACCOUNT_NUMBER",
+      "action": "REDIRECT",
+      "active": false,
+      "expected": false,
+      "actual": false
+    },
+    {
+      "code": "INVALID_ACCOUNT_NUMBER",
+      "action": "REDIRECT",
+      "active": true,
+      "expected": false,
+      "actual": false
+    },
+    {
+      "code": "ACCOUNT_NOT_FOUND",
+      "action": "CANCEL",
+      "active": false,
+      "expected": false,
+      "actual": false
+    },
+    {
+      "code": "ACCOUNT_NOT_FOUND",
+      "action": "CANCEL",
+      "active": true,
+      "expected": true,
+      "actual": true
+    },
+    {
+      "code": "ACCOUNT_NOT_FOUND",
+      "action": "REDIRECT",
+      "active": false,
+      "expected": false,
+      "actual": false
+    },
+    {
+      "code": "ACCOUNT_NOT_FOUND",
+      "action": "REDIRECT",
+      "active": true,
+      "expected": false,
+      "actual": false
+    },
+    {
+      "code": "AGENT_UNABLE_TO_PROCESS",
+      "action": "CANCEL",
+      "active": false,
+      "expected": false,
+      "actual": false
+    },
+    {
+      "code": "AGENT_UNABLE_TO_PROCESS",
+      "action": "CANCEL",
+      "active": true,
+      "expected": true,
+      "actual": true
+    },
+    {
+      "code": "AGENT_UNABLE_TO_PROCESS",
+      "action": "REDIRECT",
+      "active": false,
+      "expected": false,
+      "actual": false
+    },
+    {
+      "code": "AGENT_UNABLE_TO_PROCESS",
+      "action": "REDIRECT",
+      "active": true,
+      "expected": true,
+      "actual": true
+    },
+    {
+      "code": "TENANT_LOCAL_REASON",
+      "action": "CANCEL",
+      "active": false,
+      "expected": false,
+      "actual": false
+    },
+    {
+      "code": "TENANT_LOCAL_REASON",
+      "action": "CANCEL",
+      "active": true,
+      "expected": true,
+      "actual": true
+    },
+    {
+      "code": "TENANT_LOCAL_REASON",
+      "action": "REDIRECT",
+      "active": false,
+      "expected": false,
+      "actual": false
+    },
+    {
+      "code": "TENANT_LOCAL_REASON",
+      "action": "REDIRECT",
+      "active": true,
+      "expected": true,
+      "actual": true
+    }
+  ],
+  "actionMap": {
+    "AGENT_ASSIGNED": [
+      "start",
+      "issue"
+    ],
+    "PROCESSING": [
+      "claim",
+      "issue"
+    ],
+    "PAYOUT_CLAIMED": [],
+    "FROZEN_FOR_REVIEW": []
+  },
+  "result": "PASS_40_CASES_AND_FROZEN_FOUR_STATE_MAP"
+}

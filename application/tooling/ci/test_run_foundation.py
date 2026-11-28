@@ -1,0 +1,177 @@
+import copy
+import json
+from pathlib import Path
+import sys
+import tempfile
+import unittest
+from unittest.mock import patch
+
+from run_foundation import Lane, REQUIRED, aggregate, application_snapshot, execute_lane, plan, run, sha, read_scan_result
+
+
+class FoundationRunnerTests(unittest.TestCase):
+    def setUp(self):
+        self.temp = tempfile.TemporaryDirectory(prefix='lp-ci-')
+        self.root = Path(self.temp.name)
+        self.app = self.root / 'application'
+        self.app.mkdir()
+        (self.app / 'composer.lock').write_text('{}', encoding='utf-8')
+        self.out = self.root / 'output'
+        self.out.mkdir()
+
+    def tearDown(self):
+        self.temp.cleanup()
+
+    def fake_lane(self, name, code='pass', **kwargs):
+        return Lane(name, (sys.executable, '-c', code), self.app, 'Synthetic orchestration control.', **kwargs)
+
+    def test_success_does_not_conceal_failed_or_missing_postgres_lane(self):
+        rows = [{'name': name, 'status': 'COMMAND_PASSED'} for name in REQUIRED]
+        self.assertEqual('COMMANDS_PASSED', aggregate(rows, []))
+        for status in ['FAIL', 'BLOCKED', 'NOT_RUN', 'SKIPPED', 'unknown']:
+            changed = copy.deepcopy(rows)
+            next(r for r in changed if r['name'] == 'postgresql_integration')['status'] = status
+            self.assertNotEqual('COMMANDS_PASSED', aggregate(changed, []))
+        self.assertEqual('FAIL', aggregate(rows[:-1], []))
+        self.assertEqual('FAIL', aggregate(rows + [rows[0]], []))
+        self.assertEqual('FAIL', aggregate(rows, ['changed.php']))
+
+    def test_fixed_plan_uses_actual_migrations_and_no_success_placeholders(self):
+        lanes = plan(self.root, self.out)
+        self.assertEqual(REQUIRED, tuple(l.name for l in lanes))
+        migration = next(l for l in lanes if l.name == 'migration_lint')
+        self.assertIn(str(self.app / 'database/migrations'), migration.argv)
+        self.assertNotIn('fixtures', ' '.join(migration.argv))
+        unit = next(l for l in lanes if l.name == 'unit_feature')
+        self.assertIn(str(self.out / 'phpunit-cache'), unit.argv)
+        for name in ('postgresql_integration', 'security_tenant_tests', 'nonproduction_rehearsal'):
+            lane = next(l for l in lanes if l.name == name)
+            self.assertIsNone(lane.argv)
+            self.assertTrue(lane.blocked_reason)
+        for name in ('dependency_audit', 'secret_scan'):
+            lane = next(l for l in lanes if l.name == name)
+            self.assertIn('scan_gates.py', ' '.join(lane.argv))
+            self.assertTrue(lane.scan_report)
+
+    def test_nested_scanner_blocks_propagate_and_incomplete_reports_fail(self):
+        directory = self.out / 'scans' / 'synthetic'; directory.mkdir(parents=True)
+        path = directory / 'run.json'
+        lane = next(l for l in plan(self.root, self.out) if l.name == 'dependency_audit')
+        names = ['composer-lock-validation', 'composer-install', 'npm-ci', 'composer-audit', 'npm-audit', 'seeded-dependency-enforcement']
+        for status, code in [('COMMAND_PASSED', 0), ('BLOCKED', 2), ('FAIL', 1)]:
+            report = {'lane': lane.name, 'status': status, 'acceptance': 'NOT_GRANTED',
+                      'results': [{'name': n, 'status': status} for n in names]}
+            path.write_text(json.dumps(report))
+            pointer = json.dumps({'lane': lane.name, 'status': status, 'report': str(path)}).encode()
+            self.assertEqual(status, read_scan_result(lane, pointer, code, self.out)['status'])
+            self.assertEqual('FAIL', read_scan_result(lane, pointer, 9, self.out)['status'])
+        report.update(status='COMMAND_PASSED', results=[{'name': names[0], 'status': 'COMMAND_PASSED'}])
+        path.write_text(json.dumps(report))
+        pointer = json.dumps({'lane': lane.name, 'status': 'COMMAND_PASSED', 'report': str(path)}).encode()
+        self.assertEqual('FAIL', read_scan_result(lane, pointer, 0, self.out)['status'])
+        self.assertEqual('FAIL', read_scan_result(lane, b'not-json', 0, self.out)['status'])
+        report['results'] *= 2; path.write_text(json.dumps(report))
+        self.assertEqual('FAIL', read_scan_result(lane, pointer, 0, self.out)['status'])
+        for name in (None, [], {}, 42, ''):
+            report['results'] = [{'name': name, 'status': 'COMMAND_PASSED'}]
+            path.write_text(json.dumps(report))
+            self.assertEqual('FAIL', read_scan_result(lane, pointer, 0, self.out)['status'])
+
+    def test_raw_log_bytes_preserve_crlf_unicode_and_non_utf8(self):
+        raw = b'one\r\n' + 'two —'.encode() + b'\xff\n'
+        row = execute_lane(self.fake_lane('unit_feature', f'import sys;sys.stdout.buffer.write({raw!r})'), self.out)
+        self.assertEqual('COMMAND_PASSED', row['status'])
+        self.assertEqual(raw, (self.out / row['log']).read_bytes())
+        self.assertEqual(sha(raw), row['log_sha256'])
+
+    def test_failure_records_exit_and_does_not_throw_away_output(self):
+        row = execute_lane(self.fake_lane('architecture', 'print("counterexample");raise SystemExit(7)'), self.out)
+        self.assertEqual(('FAIL', 7), (row['status'], row['exit_code']))
+        self.assertIn(b'counterexample', (self.out / row['log']).read_bytes())
+
+    def test_missing_executable_is_structured_failure(self):
+        row = execute_lane(Lane('unit_feature', (str(self.root / 'absent-executable'),), self.app, 'Control.'), self.out)
+        self.assertEqual('FAIL', row['status'])
+        self.assertEqual('FileNotFoundError', row['error_type'])
+
+    def test_timeout_is_failure_with_available_raw_output(self):
+        row = execute_lane(self.fake_lane('unit_feature', 'import time;print("started",flush=True);time.sleep(20)', timeout_seconds=0.2), self.out)
+        self.assertEqual('FAIL', row['status'])
+        self.assertIsNone(row['exit_code'])
+        self.assertIn(b'started', (self.out / row['log']).read_bytes())
+
+    def test_blocked_lane_does_not_spawn_process(self):
+        with patch('run_foundation.subprocess.run') as invoke:
+            row = execute_lane(Lane('postgresql_integration', None, self.app, 'Control.', 'Unqualified.'), self.out)
+        invoke.assert_not_called()
+        self.assertEqual('BLOCKED', row['status'])
+        self.assertNotIn('log', row)
+
+    def test_continues_after_failure_and_preserves_earlier_runs(self):
+        lanes = [self.fake_lane(n, 'raise SystemExit(4)' if n == 'unit_feature' else 'pass') for n in REQUIRED]
+        with patch('run_foundation.plan', return_value=lanes):
+            code, first = run(self.root, self.out)
+            original = (first / 'run.json').read_bytes()
+            second_code, second = run(self.root, self.out)
+        self.assertEqual((1, 1), (code, second_code))
+        self.assertNotEqual(first, second)
+        self.assertEqual(original, (first / 'run.json').read_bytes())
+        report = json.loads(original)
+        self.assertEqual(list(REQUIRED), [r['name'] for r in report['results']])
+        self.assertEqual('COMMAND_PASSED', report['results'][-1]['status'])
+        self.assertEqual('NOT_GRANTED', report['acceptance'])
+
+    def test_synthetic_all_commands_pass_is_not_stage_acceptance(self):
+        with patch('run_foundation.plan', return_value=[self.fake_lane(n) for n in REQUIRED]):
+            code, directory = run(self.root, self.out)
+        report = json.loads((directory / 'run.json').read_bytes())
+        self.assertEqual(0, code)
+        self.assertEqual('COMMANDS_PASSED', report['status'])
+        self.assertEqual('NOT_GRANTED', report['acceptance'])
+
+    def test_input_mutation_blocks_even_if_commands_return_zero(self):
+        lanes = [self.fake_lane(n) for n in REQUIRED]
+        lanes[0] = self.fake_lane(REQUIRED[0], 'from pathlib import Path;Path("changed.php").write_text("changed")')
+        with patch('run_foundation.plan', return_value=lanes):
+            code, directory = run(self.root, self.out)
+        report = json.loads((directory / 'run.json').read_bytes())
+        self.assertEqual(1, code)
+        self.assertEqual(['changed.php'], report['changed_application_inputs'])
+
+    def test_snapshot_excludes_secrets_and_generated_dependencies(self):
+        (self.app / '.env').write_text('synthetic-only', encoding='utf-8')
+        (self.app / '.env.example').write_text('APP_ENV=local', encoding='utf-8')
+        (self.app / 'vendor').mkdir()
+        (self.app / 'vendor/ignored').write_text('dependency', encoding='utf-8')
+        (self.app / '.phpunit.cache').mkdir()
+        (self.app / '.phpunit.cache/test-results').write_text('generated', encoding='utf-8')
+        files = application_snapshot(self.app)
+        self.assertEqual({'.env.example', 'composer.lock'}, set(files))
+
+    def test_protected_evidence_destination_and_incomplete_plan_reject(self):
+        for folder in ['application', 'documentation', 'implementation-playbook-1.0.1', 'claude-codex-stage-kit-1.0.1']:
+            with self.subTest(folder=folder), self.assertRaises(ValueError):
+                run(self.root, self.root / folder / 'output')
+        with patch('run_foundation.plan', return_value=[]), self.assertRaises(ValueError):
+            run(self.root, self.out)
+
+    def test_only_configured_root_phpstan_cache_is_generated(self):
+        (self.app / 'phpstan.neon').write_text('parameters:\n    tmpDir: .phpstan-cache\n', encoding='utf-8')
+        before = application_snapshot(self.app)
+        cache = self.app / '.phpstan-cache'
+        cache.mkdir()
+        result = cache / 'resultCache.php'
+        result.write_text('cold generated cache', encoding='utf-8')
+        self.assertEqual(before, application_snapshot(self.app))
+        result.write_text('warm regenerated cache', encoding='utf-8')
+        self.assertEqual(before, application_snapshot(self.app))
+        nested = self.app / 'app/.phpstan-cache'
+        nested.mkdir(parents=True)
+        (nested / 'source.php').write_text('source, not the configured cache', encoding='utf-8')
+        self.assertIn('app/.phpstan-cache/source.php', application_snapshot(self.app))
+        (self.app / 'phpstan.neon').write_text('changed config', encoding='utf-8')
+        self.assertNotEqual(before['phpstan.neon'], application_snapshot(self.app)['phpstan.neon'])
+
+
+if __name__ == '__main__':
+    unittest.main(verbosity=2)

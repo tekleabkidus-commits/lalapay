@@ -1,0 +1,156 @@
+{
+  "gaps": [
+    {
+      "id": "UI-GAP-001",
+      "sources": [
+        "frontend/05",
+        "domains/18",
+        "api/06"
+      ],
+      "discrepancy": "frontend/05 §5 suggests expired-session live-transaction status via public-ref lookup; domains/18 §2 explicitly requires fresh authorized session or tenant UI after session end and forbids public-ref-only polling.",
+      "controlling_owner": "domains/18",
+      "safe_plan": "Require fresh authorized status session or return to tenant UI. Amend consumer wording through change control before integration. Public references remain identifiers, never authorization.",
+      "affected_stages": [
+        "U9",
+        "U17"
+      ]
+    },
+    {
+      "id": "UI-GAP-002",
+      "sources": [
+        "domains/22",
+        "api/05"
+      ],
+      "discrepancy": "domains/22 calls support lookup read-only/no mutations yet mandates append-only audited case notes. api/05 lookup catalog does not specify note mutation route, DTO or exact note permission.",
+      "controlling_owner": "domains/22 for capability; api/05 and security/03/13 for ratified contract",
+      "safe_plan": "Keep all financial actions outside lookup. Design append-only notes as a contract-pending capability; agree scoped route, permission, versions, audit and evidence rules before live integration.",
+      "affected_stages": [
+        "U14"
+      ]
+    },
+    {
+      "id": "UI-GAP-003",
+      "sources": [
+        "api/03",
+        "domains/28"
+      ],
+      "discrepancy": "api/03 SaaS catalog declares /saas/v1 prefix, but feature-boundary addendum spells GET/PUT /saas/tenants/{ref}/feature-boundaries without /v1.",
+      "controlling_owner": "api/03",
+      "safe_plan": "Ratify one canonical path in API schema and generated client; do not infer/call either spelling from UI documentation.",
+      "affected_stages": [
+        "U1"
+      ]
+    },
+    {
+      "id": "UI-GAP-004",
+      "sources": [
+        "api/03",
+        "api/04",
+        "api/05",
+        "frontend/02",
+        "frontend/03",
+        "frontend/04"
+      ],
+      "discrepancy": "Several API catalogs specify compact groups instead of exact routes, field schemas, pagination/errors and permission mappings (identity/security/configuration/report catalogs/ranking simulation/operational diagnostics among them).",
+      "controlling_owner": "api/03–05 and security/03/13",
+      "safe_plan": "Track each screen field/action against source owner and complete reviewed schema/OpenAPI before live client generation. Mock-contract design may proceed labeled provisional; no invented endpoint/permission is normative.",
+      "affected_stages": [
+        "U0",
+        "U1",
+        "U2",
+        "U3",
+        "U4",
+        "U5",
+        "U6",
+        "U7",
+        "U8",
+        "U9",
+        "U10",
+        "U11",
+        "U12",
+        "U13",
+        "U14",
+        "U15",
+        "U16",
+        "U17",
+        "U18"
+      ]
+    },
+    {
+      "id": "UI-GAP-005",
+      "sources": [
+        "frontend/02",
+        "domains/08",
+        "api/04",
+        "frontend/08"
+      ],
+      "discrepancy": "Customization UI requires live consequence lines while frontend/08 prohibits client monetary arithmetic. api/04 lists confirm-custom but does not explicitly define a separate server preview DTO/route.",
+      "controlling_owner": "domains/08 for consequence semantics; api/04 for exact projection",
+      "safe_plan": "Ratify server-provided consequence projection or preview contract, including versions, before live rendering. Keep any design numbers synthetic and labeled; never compute authoritative financial preview locally.",
+      "affected_stages": [
+        "U6"
+      ]
+    },
+    {
+      "id": "UI-GAP-006",
+      "sources": [
+        "frontend/02",
+        "domains/31",
+        "api/04"
+      ],
+      "discrepancy": "Transfer owner defines private signed preview/impact version binding, but compact transfer endpoint contract does not fully spell preview refresh shape after stale impact on an immutable draft.",
+      "controlling_owner": "domains/31; api/04 exact DTO",
+      "safe_plan": "Ratify draft/read/confirm preview refresh fields and token lifecycle; never invent an extra preview route or expose private obligation/account versions as product data. Changed consequences need explicit reconfirmation.",
+      "affected_stages": [
+        "U8"
+      ]
+    },
+    {
+      "id": "UI-GAP-007",
+      "sources": [
+        "frontend/02",
+        "api/04",
+        "api/02",
+        "domains/20",
+        "domains/26"
+      ],
+      "discrepancy": "Own-agent daily statement UX adopts OPEN/CLOSING/FINAL semantics while api/02 owns provider credential-lineage statements and domains/26 excludes its all-agent control artifact from public provider API. Exact own-agent publication DTO/scope is compact in api/04.",
+      "controlling_owner": "api/04 own-agent entitlement; domains/20 publication semantics",
+      "safe_plan": "Define own-account statement publication contract explicitly; reuse proven publication semantics without treating a provider lineage or all-agent control report as the agent entitlement.",
+      "affected_stages": [
+        "U3",
+        "U14"
+      ]
+    },
+    {
+      "id": "UI-GAP-008",
+      "sources": [
+        "implementation/01",
+        "domains/14",
+        "98"
+      ],
+      "discrepancy": "Roadmap names ranking simulation and run-now default override-clearing behavior; domain/API catalogs are more compact for simulation and emphasize next scheduled-run expiry.",
+      "controlling_owner": "domains/14 plus current 98 decision; api/05 exact contract",
+      "safe_plan": "Record agreed run-now override policy and explicit simulation read-only contract before enabling those controls; simulations never mutate ranks and published history stays immutable.",
+      "affected_stages": [
+        "U12"
+      ]
+    },
+    {
+      "id": "UI-GAP-009",
+      "sources": [
+        "domains/05",
+        "security/03",
+        "api/05",
+        "spec/agent_payment_platform_authoritative_v4_4_Final"
+      ],
+      "discrepancy": "Spec §24/domains/05 require manual externally calculated typed commission credit and security/03 registers commission.view/post; compact frontend/api catalogs omit a full commission screen and explicit request/period/batch contract.",
+      "controlling_owner": "domains/05 §6.6 and Spec §24; api/05 exact command contract",
+      "safe_plan": "Add a bounded manual commission review/history/report UI task and ratify exact command/period identity before integration. No automatic commission calculation engine or invented route.",
+      "affected_stages": [
+        "U3",
+        "U14"
+      ]
+    }
+  ]
+}

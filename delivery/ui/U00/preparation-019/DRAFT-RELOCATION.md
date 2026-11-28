@@ -1,0 +1,5 @@
+# Unfrozen source draft moved for priority repair
+
+The source-ledger draft was initially prepared under preparation-018. Its source-only validation20260909T060823Z passed150 anchors across24 units. While017 independent review was active, B reported the material-method-copy consent defect F01 and confirmed the protected-code prose defect F02. A reserved018 for that bounded repair and moved this unfrozen draft to preparation-019 after verifying both absolute paths remain inside delivery/ui/U00 and the destination did not exist.
+
+The original validation streams, generated records and source scripts remain the pre-relocation history until an explicit successor regeneration. They contain018 identifiers and the original script hash; do not relabel them as019 final validation. No immutable request, frozen source, executable frontend or B review was moved or changed. The protected-code erratum and identity record were copied into repair018 so the document correction can be reviewed with F01. The source draft will receive019 fact identifiers and a new captured validation before publication.

@@ -1,0 +1,114 @@
+{
+  "records": [
+    {
+      "unitId": "SRC067-U0017",
+      "docId": "domains/29",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/domains/29-AGENT-FUNDING-REQUESTS.md",
+      "fileSha256": "b78f75a31a71fbf6ba5dfb73b06b1d7ac10fb0ed4efcb05aed9cd9ac5ca03674",
+      "startLine": 37,
+      "endLine": 47,
+      "text": "```text\nSUBMITTED ──→ UNDER_REVIEW ──→ APPROVED ──→ EXECUTED        [terminal]\n    │              │              │  │\n    │              │              │  ├──→ REJECTED           [terminal]  (RV-003)\n    │              │              │  ├──→ WITHDRAWN          [terminal]  (agent; RV-003)\n    │              │              │  └──→ UNDER_REVIEW       (dual-approval expiry; system — RV-003)\n    │              │              (APPROVED = dual pending only; single-approver\n    │              │               approvals go UNDER_REVIEW → EXECUTED in one commit)\n    │              └──→ REJECTED                             [terminal]\n    └──→ WITHDRAWN (agent, from SUBMITTED or UNDER_REVIEW)  [terminal]\n```",
+      "textSha256": "0eb97a58dfb756d1d8edfcfd58f90e7125708f3ae9658763e11968f22bdb34ff"
+    },
+    {
+      "unitId": "SRC068-U0007",
+      "docId": "domains/30",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/domains/30-AGENT-DEBT-WRITE-OFF.md",
+      "fileSha256": "9eed765cc5c21bb1e0770cf4bec8b4b734d04d5bbb65d9b00a7b03218651dbf9",
+      "startLine": 18,
+      "endLine": 18,
+      "text": "An executed write-off changes the obligation from `OUTSTANDING` to `WRITTEN_OFF`. It posts **no ledger entry**, changes none of the four float numbers, and does not mark the debt `POSTED`, paid, or recovered. The original 10,000-birr entry and its complete evidence remain intact. The case records who approved the loss and which approved policy assigns responsibility for it.",
+      "textSha256": "f85516ab0f7db2aa8f49643a5dff2f6b4ba8e654eeea2ce747c266e65a7a95b7"
+    },
+    {
+      "unitId": "SRC068-U0032",
+      "docId": "domains/30",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/domains/30-AGENT-DEBT-WRITE-OFF.md",
+      "fileSha256": "9eed765cc5c21bb1e0770cf4bec8b4b734d04d5bbb65d9b00a7b03218651dbf9",
+      "startLine": 56,
+      "endLine": 56,
+      "text": "No agent-facing approval or mutation exists. The ordinary `agents.release_risk_freeze` permission remains separate. Approval never implies it. PostgreSQL-resolved permissions, tenant boundary, actor status, MFA and payload hash are revalidated at execution; a revoked permission makes an existing approval unusable.",
+      "textSha256": "3fe3aa186e68810abfd2bc7ffa16d7d4ceb3016928488e1940ef8fc30ae98e4c"
+    },
+    {
+      "unitId": "SRC068-U0051",
+      "docId": "domains/30",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/domains/30-AGENT-DEBT-WRITE-OFF.md",
+      "fileSha256": "9eed765cc5c21bb1e0770cf4bec8b4b734d04d5bbb65d9b00a7b03218651dbf9",
+      "startLine": 86,
+      "endLine": 86,
+      "text": "Reports must show distinct values: outstanding debt, debt recovered by posted reversals, gross written-off amount, later externally recovered written-off amount, and net unrecovered write-off. Do not mix these with funding, spendable float, transaction volume, LalaPay revenue, or cash received. Write-off changes the obligation memo section but leaves tenant float-control liability unchanged. Written-off history remains accessible through the obligation, case, agent detail, original entry, and audit screens. Final daily artifacts follow `domains/20` revision rules; a subsequent write-off appears on its admitted event day, without rewriting the original entry or a published statement.",
+      "textSha256": "f02224fb98d74fde402984702fde23e6bf4d69b0d66cbd0f60214bf9d6755f28"
+    },
+    {
+      "unitId": "SRC068-U0053",
+      "docId": "domains/30",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/domains/30-AGENT-DEBT-WRITE-OFF.md",
+      "fileSha256": "9eed765cc5c21bb1e0770cf4bec8b4b734d04d5bbb65d9b00a7b03218651dbf9",
+      "startLine": 90,
+      "endLine": 90,
+      "text": "A later agent float credit is **not** external recovery of written-off debt; it remains the agent's float and only currently `OUTSTANDING` obligations may consume it through Flow 23. Do not reopen the old obligation or run Flow 21 against its original entry: the preserved obligation prevents a second reversal path even in `WRITTEN_OFF`.",
+      "textSha256": "547723e8cdd41995dc9a9c92ab8dbe0670a6ad4b9939643d1ba6b938a06a6adb"
+    },
+    {
+      "unitId": "SRC068-U0054",
+      "docId": "domains/30",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/domains/30-AGENT-DEBT-WRITE-OFF.md",
+      "fileSha256": "9eed765cc5c21bb1e0770cf4bec8b4b734d04d5bbb65d9b00a7b03218651dbf9",
+      "startLine": 92,
+      "endLine": 92,
+      "text": "If the agent later pays the designated loss-bearing party outside LalaPay, staff may record the fact only when the effective approved policy explicitly permits **full external recovery**. Otherwise append the observation/evidence to the case, raise a finance action, and leave recovery recording disabled until policy approval. Receipt of money must not be fabricated from a promise or an unverified bank slip.",
+      "textSha256": "b88e206be8cf13d88216f5551ff71c457563c24d69140814bb2e2803103d9e03"
+    },
+    {
+      "unitId": "SRC068-U0055",
+      "docId": "domains/30",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/domains/30-AGENT-DEBT-WRITE-OFF.md",
+      "fileSha256": "9eed765cc5c21bb1e0770cf4bec8b4b734d04d5bbb65d9b00a7b03218651dbf9",
+      "startLine": 94,
+      "endLine": 94,
+      "text": "`debt_write_off_recoveries` use permanent `DWR-` references and `OPEN → APPROVAL_PENDING → APPROVED → RECORDED`, with pre-record `REJECTED`/`WITHDRAWN` exits. Submission seals written-off case, full amount/currency, policy version, actual receipt date, `recipient_party_type`/`recipient_party_reference`, normalized external reference token/scope, reason and clean evidence hashes. `debt_writeoffs.record_recovery` requires two distinct approvers and MFA. Under report admission then account → obligation → case → recovery → approval locks, verify the original case remains EXECUTED, no other RECORDED recovery exists, received amount equals the full write-off amount, and evidence proves payment to the authorized recipient. Record the receipt and `debt_write_off.recovery_recorded` atomically. This is an evidence record of an external receipt: **no agent ledger entry, no float credit/debit, no reversal, no obligation reopening**.",
+      "textSha256": "582d1cb428b1e54884da944feff44ea66020824926486c25a63abae835093f57"
+    },
+    {
+      "unitId": "SRC068-U0056",
+      "docId": "domains/30",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/domains/30-AGENT-DEBT-WRITE-OFF.md",
+      "fileSha256": "9eed765cc5c21bb1e0770cf4bec8b4b734d04d5bbb65d9b00a7b03218651dbf9",
+      "startLine": 96,
+      "endLine": 96,
+      "text": "One RECORDED recovery per write-off and permanent `(tenant_id, external_scope, external_reference_token)` dedup prevent duplicate recognition. A 10,000-birr write-off followed by verified 10,000-birr external payment shows gross write-off 10,000, recovery after write-off 10,000, net unrecovered 0; the obligation remains historically `WRITTEN_OFF`. A later 3,000-birr payment is a partial collection: record an observation and escalate, but the structured recovery operation is disabled in this release. Do not mislabel it as full recovery or grant float.",
+      "textSha256": "dae9c4498945b4e57a3273f46f476f7f3070420413db89191a8abd5d3dd1c72f"
+    },
+    {
+      "unitId": "SRC068-U0057",
+      "docId": "domains/30",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/domains/30-AGENT-DEBT-WRITE-OFF.md",
+      "fileSha256": "9eed765cc5c21bb1e0770cf4bec8b4b734d04d5bbb65d9b00a7b03218651dbf9",
+      "startLine": 98,
+      "endLine": 98,
+      "text": "A disputed or mistaken RECORDED receipt cannot be edited/deleted or silently offset. Staff with `debt_writeoffs.record_recovery`, fresh MFA and the current version may call `POST /backoffice/v1/debt-recoveries/{ref}/disputes` with reason/evidence and Idempotency-Key. `RecordDebtRecoveryDispute` locks the existing receipt under report admission and the normal account/obligation/case order, verifies RECORDED, and appends immutable audit evidence plus `debt_write_off.recovery_disputed` in one commit. Its live verification projection becomes DISPUTED while the original receipt remains RECORDED; it no longer contributes to verified-recovery totals. Duplicate retries do not create another dispute outcome or recovery. The append-only recovery-entity audit event stores prior/current projection version and canonical payload hash; version CAS and existing dispute fact are the durable replay backstop.",
+      "textSha256": "78f4b2e443b194c8c3b32e9bba47d9a6d8cfeca74f8eacc0fdee75b5a917afa5"
+    },
+    {
+      "unitId": "SRC068-U0058",
+      "docId": "domains/30",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/domains/30-AGENT-DEBT-WRITE-OFF.md",
+      "fileSha256": "9eed765cc5c21bb1e0770cf4bec8b4b734d04d5bbb65d9b00a7b03218651dbf9",
+      "startLine": 100,
+      "endLine": 100,
+      "text": "Preserve original receipt, review notes and published artifacts; an incorrect published report uses the separately authorized statement-revision workflow. Dispute resolution that would replace a receipt or restore verified status is disabled pending an explicit policy decision; staff may append review notes/evidence only. No amount, external reference, beneficiary or original receipt edits, second recovery record, ledger entry or float change are permitted. Actual return/refund of external cash remains the authorized recipient's documented off-platform process; this workflow cannot move it.",
+      "textSha256": "0444bbace798cfeefa01352214bda9c455a2ef74f645767420110988941a5585"
+    },
+    {
+      "unitId": "SRC044-U0011",
+      "docId": "domains/06",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/domains/06-PENDING-REVERSALS.md",
+      "fileSha256": "95b4d92331ecb0a07f552d9089ae689c946f5574715fb5d71757242d6294cd97",
+      "startLine": 29,
+      "endLine": 29,
+      "text": "- **Obligation**: one `pending_reversals` row: exactly one per original ledger entry (`ux_pending_per_original`), full original-relevant amount, `OUTSTANDING → POSTED` for full ledger recovery, or `OUTSTANDING → WRITTEN_OFF` through `domains/30`. WRITTEN_OFF has no REVERSAL entry and must never be reported as recovered.",
+      "textSha256": "e8e22539f8c19d8f085d7a355e5c4fe45d2b037ee11a3f28b4358f4f6b626b7c"
+    }
+  ]
+}

@@ -1,0 +1,44 @@
+{
+  "scope": "Unbound synthetic framework app-key values only; no DB credentials/TLS keys/services",
+  "checks": [
+    {
+      "name": "construct performs zero reads",
+      "pass": true
+    },
+    {
+      "name": "getKey returns current raw key after audit",
+      "pass": true
+    },
+    {
+      "name": "getAllKeys returns current and previous",
+      "pass": true
+    },
+    {
+      "name": "getPreviousKeys returns prior only",
+      "pass": true
+    },
+    {
+      "name": "same instance decrypts old ciphertext through rotated previous key",
+      "pass": true
+    },
+    {
+      "name": "same instance getter observes new current material",
+      "pass": true
+    },
+    {
+      "name": "service direct properties do not retain raw keys",
+      "pass": true
+    },
+    {
+      "name": "audit records contain no material",
+      "pass": true
+    },
+    {
+      "name": "audit failure denies explicit key retrieval safely",
+      "pass": true
+    }
+  ],
+  "failures": 0,
+  "reads": 13,
+  "audits": 12
+}

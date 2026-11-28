@@ -1,0 +1,38 @@
+{
+  "counts": {
+    "every_byte_prefix": 4845,
+    "malformed_record_prefix": 50,
+    "four_kind_three_boundary_write_faults": 24,
+    "queued_writers_after_retained_failure": 9,
+    "actual_helper_file_probe_omission": 3
+  },
+  "descriptor_specific_real_helper_simulations": [
+    {
+      "file_magic": "0x1021994",
+      "actual_helper_queried_by_adapter": [
+        "registry"
+      ],
+      "direct_file_probe_rejected": true,
+      "adapter_accepted_existing_file": true
+    },
+    {
+      "file_magic": "0x6969",
+      "actual_helper_queried_by_adapter": [
+        "registry"
+      ],
+      "direct_file_probe_rejected": true,
+      "adapter_accepted_existing_file": true
+    },
+    {
+      "file_magic": "0x794c7630",
+      "actual_helper_queried_by_adapter": [
+        "registry"
+      ],
+      "direct_file_probe_rejected": true,
+      "adapter_accepted_existing_file": true
+    }
+  ],
+  "all_workers_finished": true,
+  "all_expected_controls_passed": true,
+  "scope": "Inert metadata and simulated OS/libc; no Linux or material operation"
+}

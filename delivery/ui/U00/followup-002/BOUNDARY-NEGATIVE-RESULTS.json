@@ -1,0 +1,66 @@
+{
+  "scope": "U0.03-AC01 isolated negative import/security probes",
+  "result": "PASS_SCOPED",
+  "createdAt": "2026-09-09T01:33:35.306Z",
+  "isolatedRoot": "C:\\Users\\Kidus\\Documents\\ChatGPT\\Lapay\\frontend\\.verification\\negative-boundaries-1788917611138",
+  "baselineExit": 0,
+  "probes": [
+    {
+      "id": "cross-app-relative",
+      "result": "EXPECTED_REJECTION",
+      "exitCode": 1,
+      "stdout": "{\n  \"check\": \"U0.03-AC01 static import/security boundaries\",\n  \"files\": 20,\n  \"result\": \"FAIL\",\n  \"failures\": [\n    \"apps/agent-portal/src/probe.ts: cross-app import ../../backoffice/src/main\"\n  ]\n}\n",
+      "stderr": ""
+    },
+    {
+      "id": "package-to-app",
+      "result": "EXPECTED_REJECTION",
+      "exitCode": 1,
+      "stdout": "{\n  \"check\": \"U0.03-AC01 static import/security boundaries\",\n  \"files\": 20,\n  \"result\": \"FAIL\",\n  \"failures\": [\n    \"packages/shared-utils/src/probe.ts: cross-app import ../../../apps/backoffice/src/main\"\n  ]\n}\n",
+      "stderr": ""
+    },
+    {
+      "id": "app-package-import",
+      "result": "EXPECTED_REJECTION",
+      "exitCode": 1,
+      "stdout": "{\n  \"check\": \"U0.03-AC01 static import/security boundaries\",\n  \"files\": 20,\n  \"result\": \"FAIL\",\n  \"failures\": [\n    \"apps/iframe-checkout/src/probe.ts: app package import @lalapay/agent-portal\"\n  ]\n}\n",
+      "stderr": ""
+    },
+    {
+      "id": "raw-network",
+      "result": "EXPECTED_REJECTION",
+      "exitCode": 1,
+      "stdout": "{\n  \"check\": \"U0.03-AC01 static import/security boundaries\",\n  \"files\": 20,\n  \"result\": \"FAIL\",\n  \"failures\": [\n    \"apps/saas-admin/src/probe.ts: raw network access outside api-client\"\n  ]\n}\n",
+      "stderr": ""
+    },
+    {
+      "id": "credential-storage",
+      "result": "EXPECTED_REJECTION",
+      "exitCode": 1,
+      "stdout": "{\n  \"check\": \"U0.03-AC01 static import/security boundaries\",\n  \"files\": 20,\n  \"result\": \"FAIL\",\n  \"failures\": [\n    \"apps/agent-portal/src/probe.ts: banned boundary /\\\\b(?:localStorage|sessionStorage|indexedDB|caches)\\\\b/\"\n  ]\n}\n",
+      "stderr": ""
+    },
+    {
+      "id": "unsafe-html",
+      "result": "EXPECTED_REJECTION",
+      "exitCode": 1,
+      "stdout": "{\n  \"check\": \"U0.03-AC01 static import/security boundaries\",\n  \"files\": 20,\n  \"result\": \"FAIL\",\n  \"failures\": [\n    \"packages/design-system/src/probe.ts: banned boundary /dangerouslySetInnerHTML/\"\n  ]\n}\n",
+      "stderr": ""
+    },
+    {
+      "id": "computed-import",
+      "result": "EXPECTED_REJECTION",
+      "exitCode": 1,
+      "stdout": "{\n  \"check\": \"U0.03-AC01 static import/security boundaries\",\n  \"files\": 20,\n  \"result\": \"FAIL\",\n  \"failures\": [\n    \"apps/iframe-checkout/src/probe.ts: computed dynamic import is not allowed\"\n  ]\n}\n",
+      "stderr": ""
+    },
+    {
+      "id": "checkout-worker",
+      "result": "EXPECTED_REJECTION",
+      "exitCode": 1,
+      "stdout": "{\n  \"check\": \"U0.03-AC01 static import/security boundaries\",\n  \"files\": 20,\n  \"result\": \"FAIL\",\n  \"failures\": [\n    \"apps/iframe-checkout/src/probe.ts: checkout includes another trust realm or service worker\"\n  ]\n}\n",
+      "stderr": ""
+    }
+  ],
+  "limitation": "AST/syntax boundary test, not dynamic credential or deployment isolation proof"
+}

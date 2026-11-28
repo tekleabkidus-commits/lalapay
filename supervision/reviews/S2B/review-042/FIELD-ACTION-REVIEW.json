@@ -1,0 +1,471 @@
+{
+  "screens": [
+    {
+      "screenId": "UIINV-CO-001",
+      "title": "Session loading",
+      "fields": 6,
+      "actions": 1
+    },
+    {
+      "screenId": "UIINV-CO-002",
+      "title": "Invalid/expired/revoked session terminal error",
+      "fields": 1,
+      "actions": 1
+    },
+    {
+      "screenId": "UIINV-CO-027",
+      "title": "Checkout support from every state",
+      "fields": 2,
+      "actions": 2
+    },
+    {
+      "screenId": "UIINV-CO-028",
+      "title": "Resume/current-state status-view interstitial",
+      "fields": 3,
+      "actions": 2
+    },
+    {
+      "screenId": "UIINV-CO-029",
+      "title": "Allowed-origin failure / direct-open interstitial",
+      "fields": 2,
+      "actions": 0
+    },
+    {
+      "screenId": "UIINV-CO-030",
+      "title": "Narrow embed resize/focus interaction",
+      "fields": 4,
+      "actions": 1
+    }
+  ],
+  "fields": [
+    {
+      "screenId": "UIINV-CO-001",
+      "name": "direction",
+      "sourceUnits": [
+        "SRC012-U0013",
+        "SRC056-U0009",
+        "SRC056-U0012",
+        "SRC023-U0052"
+      ],
+      "originalObjectSha256": "3bc706fff9c208d227ad762840ea218b8ae4cad22745bad371e829b5483b535f",
+      "sourceMeaning": "PASS_SCOPED",
+      "dto": "UNRATIFIED"
+    },
+    {
+      "screenId": "UIINV-CO-001",
+      "name": "amount policy",
+      "sourceUnits": [
+        "SRC012-U0013",
+        "SRC056-U0010",
+        "SRC056-U0012"
+      ],
+      "originalObjectSha256": "37702088ddbfad1400efd5bac92d76b45ee7360898d970fb1432fd36be9f2d19",
+      "sourceMeaning": "PASS_SCOPED",
+      "dto": "UNRATIFIED"
+    },
+    {
+      "screenId": "UIINV-CO-001",
+      "name": "methods/maintenance flags",
+      "sourceUnits": [
+        "SRC012-U0013",
+        "SRC056-U0010",
+        "SRC056-U0012",
+        "SRC074-U0009"
+      ],
+      "originalObjectSha256": "8f1cebc82873468c6cd51f72c883f3a14f59e5172ae35d431e0e097857956faf",
+      "sourceMeaning": "PASS_SCOPED",
+      "dto": "UNRATIFIED"
+    },
+    {
+      "screenId": "UIINV-CO-001",
+      "name": "branding/theme references",
+      "sourceUnits": [
+        "SRC012-U0013",
+        "SRC074-U0009",
+        "SRC056-U0012"
+      ],
+      "originalObjectSha256": "b4c1437eeb735716c5f08b8e66f9cbea0e6f3f29e84e511f2d26c169af68da25",
+      "sourceMeaning": "PASS_SCOPED",
+      "dto": "UNRATIFIED"
+    },
+    {
+      "screenId": "UIINV-CO-001",
+      "name": "locale",
+      "sourceUnits": [
+        "SRC012-U0013",
+        "SRC074-U0009",
+        "SRC074-U0037",
+        "SRC056-U0012"
+      ],
+      "originalObjectSha256": "f70d6fdc07401de24c49d26ae55df42f166b644fa554a5cb530124e73c667c5e",
+      "sourceMeaning": "PASS_SCOPED",
+      "dto": "UNRATIFIED"
+    },
+    {
+      "screenId": "UIINV-CO-001",
+      "name": "expiry",
+      "sourceUnits": [
+        "SRC012-U0013",
+        "SRC056-U0009",
+        "SRC074-U0018",
+        "SRC074-U0021"
+      ],
+      "originalObjectSha256": "d3c5f144f1ea1d47258711e593e45165d8d68adc8f3c8f4d79df557bf80bfa2d",
+      "sourceMeaning": "PASS_SCOPED",
+      "dto": "UNRATIFIED"
+    },
+    {
+      "screenId": "UIINV-CO-002",
+      "name": "return to site",
+      "sourceUnits": [
+        "SRC074-U0012",
+        "SRC012-U0009",
+        "SRC056-U0020",
+        "SRC056-U0021",
+        "SRC056-U0023"
+      ],
+      "originalObjectSha256": "fcc2ee8dcb6ae30f73e97032b272b2560d90db21500a7e1c0e2c9c9d04b8f07a",
+      "sourceMeaning": "PASS_SCOPED",
+      "dto": "UNRATIFIED"
+    },
+    {
+      "screenId": "UIINV-CO-027",
+      "name": "tenant support links",
+      "sourceUnits": [
+        "SRC074-U0009",
+        "SRC012-U0007",
+        "SRC012-U0019",
+        "SRC056-U0009",
+        "SRC056-U0012"
+      ],
+      "originalObjectSha256": "00e00400e4f92770ca064327515728347f910bbae2aacf7c1b9f168c1bb487f7",
+      "sourceMeaning": "PASS_SCOPED",
+      "dto": "UNRATIFIED"
+    },
+    {
+      "screenId": "UIINV-CO-027",
+      "name": "transaction public reference for quoting",
+      "sourceUnits": [
+        "SRC012-U0019",
+        "SRC056-U0009",
+        "SRC056-U0016",
+        "SRC056-U0021",
+        "SRC074-U0009"
+      ],
+      "originalObjectSha256": "48ac7f61107f03545251364e31bd868acd888c24d105750ab335c24b78623478",
+      "sourceMeaning": "PASS_SCOPED",
+      "dto": "UNRATIFIED"
+    },
+    {
+      "screenId": "UIINV-CO-028",
+      "name": "current player-safe state",
+      "sourceUnits": [
+        "SRC074-U0033",
+        "SRC012-U0015",
+        "SRC012-U0023",
+        "SRC056-U0009",
+        "SRC056-U0018"
+      ],
+      "originalObjectSha256": "c6fd00905e9c4322ce9e6ebb9867e383288b2a39d228df6aee1e91869e22ad0e",
+      "sourceMeaning": "PASS_SCOPED",
+      "dto": "UNRATIFIED"
+    },
+    {
+      "screenId": "UIINV-CO-028",
+      "name": "server-held draft where persisted",
+      "sourceUnits": [
+        "SRC074-U0033",
+        "SRC056-U0012",
+        "SRC056-U0023"
+      ],
+      "originalObjectSha256": "8e8556044764a23d17ab5905e693f10ef323cdba94d9d4575ee825be1387e9d0",
+      "sourceMeaning": "PASS_SCOPED",
+      "dto": "UNRATIFIED"
+    },
+    {
+      "screenId": "UIINV-CO-028",
+      "name": "clean step restart if no draft",
+      "sourceUnits": [
+        "SRC074-U0033",
+        "SRC056-U0009",
+        "SRC056-U0010",
+        "SRC012-U0021"
+      ],
+      "originalObjectSha256": "1781d3f22e0fc207b1f61a0f696fd9b76fe8fc6ac10765dade7d09bb6a3253e2",
+      "sourceMeaning": "PASS_SCOPED",
+      "dto": "UNRATIFIED"
+    },
+    {
+      "screenId": "UIINV-CO-029",
+      "name": "blank interstitial if direct-open forbidden",
+      "sourceUnits": [
+        "SRC056-U0014",
+        "SRC056-U0012"
+      ],
+      "originalObjectSha256": "91ef520364b4107cdad46d5c7dc92a646a2a673dd408cb657289d59352633d9b",
+      "sourceMeaning": "PASS_SCOPED",
+      "dto": "UNRATIFIED"
+    },
+    {
+      "screenId": "UIINV-CO-029",
+      "name": "operator-visible origin misconfiguration error",
+      "sourceUnits": [
+        "SRC056-U0023",
+        "SRC056-U0014",
+        "SRC012-U0023"
+      ],
+      "originalObjectSha256": "96d8938f4a99cf7b49e983c0de80851cd4816b9b788742b7320c9060d017f971",
+      "sourceMeaning": "PASS_SCOPED",
+      "dto": "UNRATIFIED"
+    },
+    {
+      "screenId": "UIINV-CO-030",
+      "name": "fluid narrow layout",
+      "sourceUnits": [
+        "SRC074-U0035",
+        "SRC074-U0037",
+        "SRC012-U0023"
+      ],
+      "originalObjectSha256": "3f79ca97e971bcd5282f0ca6d2eca6d67be07e8b7e4b0f53aedff3e3d19e569b",
+      "sourceMeaning": "PASS_SCOPED",
+      "dto": "UNRATIFIED"
+    },
+    {
+      "screenId": "UIINV-CO-030",
+      "name": "touch-first inputs",
+      "sourceUnits": [
+        "SRC074-U0035",
+        "SRC056-U0012",
+        "SRC056-U0021"
+      ],
+      "originalObjectSha256": "5c424155ebdb46ca002b7a518be3d90fb81621aa6ba21f867fa3c15a647b03fe",
+      "sourceMeaning": "PASS_SCOPED",
+      "dto": "UNRATIFIED"
+    },
+    {
+      "screenId": "UIINV-CO-030",
+      "name": "height-only ready/resize",
+      "sourceUnits": [
+        "SRC056-U0020",
+        "SRC056-U0021",
+        "SRC074-U0035"
+      ],
+      "originalObjectSha256": "72f50d0b46269bd4cb133c7cc787042be4152aef76fcb2312c1855e98080a616",
+      "sourceMeaning": "PASS_SCOPED",
+      "dto": "UNRATIFIED"
+    },
+    {
+      "screenId": "UIINV-CO-030",
+      "name": "coarse player-visible status",
+      "sourceUnits": [
+        "SRC056-U0020",
+        "SRC056-U0021",
+        "SRC012-U0023",
+        "SRC056-U0018"
+      ],
+      "originalObjectSha256": "cd595c20d87a9e02f86ef6fe4d0d87dcce279becfadbf43916c5d1348d909ecc",
+      "sourceMeaning": "PASS_SCOPED",
+      "dto": "UNRATIFIED"
+    }
+  ],
+  "actions": [
+    {
+      "screenId": "UIINV-CO-001",
+      "name": "Bootstrap session",
+      "sourceUnits": [
+        "SRC012-U0007",
+        "SRC012-U0009",
+        "SRC012-U0013",
+        "SRC012-U0021",
+        "SRC056-U0009",
+        "SRC056-U0012",
+        "SRC056-U0014",
+        "SRC056-U0023",
+        "SRC023-U0024"
+      ],
+      "originalObjectSha256": "847de30d0526d10fc9873aa50620c4794467c268f4df8dc912f18e0b26196672",
+      "sourceRouteRaw": "GET /checkout/v1/session",
+      "originalPermissionRaw": "Creating-session bearer; amount/method/tenant/player session-bound; no staff permission",
+      "sourceMeaning": "PASS_SCOPED",
+      "liveBinding": "OPEN"
+    },
+    {
+      "screenId": "UIINV-CO-002",
+      "name": "Return to site",
+      "sourceUnits": [
+        "SRC074-U0012",
+        "SRC056-U0020",
+        "SRC056-U0021",
+        "SRC056-U0023"
+      ],
+      "originalObjectSha256": "145a835babf2a4f7faaf97c755b08fffc54565bfcac21276d51a2448ffb9a9d3",
+      "sourceRouteRaw": "LOCAL: checkout.close reason:error to matched origin",
+      "originalPermissionRaw": null,
+      "sourceMeaning": "PASS_SCOPED",
+      "liveBinding": "OPEN"
+    },
+    {
+      "screenId": "UIINV-CO-027",
+      "name": "Read support context",
+      "sourceUnits": [
+        "SRC012-U0007",
+        "SRC012-U0009",
+        "SRC012-U0019",
+        "SRC012-U0021",
+        "SRC056-U0009",
+        "SRC074-U0009"
+      ],
+      "originalObjectSha256": "e65af993f6a34e7accf61d0cbbd4772c60cfd9cc1b77c875a1d55b9227615e7b",
+      "sourceRouteRaw": "GET /checkout/v1/support-context",
+      "originalPermissionRaw": "Creating-session bearer; amount/method/tenant/player session-bound; no staff permission",
+      "sourceMeaning": "PASS_SCOPED",
+      "liveBinding": "OPEN"
+    },
+    {
+      "screenId": "UIINV-CO-027",
+      "name": "Open tenant support link",
+      "sourceUnits": [
+        "SRC074-U0009",
+        "SRC012-U0019",
+        "SRC056-U0009",
+        "SRC056-U0012",
+        "SRC056-U0021"
+      ],
+      "originalObjectSha256": "612ade1e22953712d443e2b79a841f7fd46aee65a3cc5e6731f8723694252989",
+      "sourceRouteRaw": "LOCAL: approved tenant link",
+      "originalPermissionRaw": null,
+      "sourceMeaning": "PASS_SCOPED",
+      "liveBinding": "OPEN"
+    },
+    {
+      "screenId": "UIINV-CO-028",
+      "name": "Bootstrap session",
+      "sourceUnits": [
+        "SRC074-U0033",
+        "SRC056-U0009",
+        "SRC056-U0010",
+        "SRC056-U0012",
+        "SRC056-U0023",
+        "SRC012-U0013",
+        "SRC023-U0052"
+      ],
+      "originalObjectSha256": "847de30d0526d10fc9873aa50620c4794467c268f4df8dc912f18e0b26196672",
+      "sourceRouteRaw": "GET /checkout/v1/session",
+      "originalPermissionRaw": "Creating-session bearer; amount/method/tenant/player session-bound; no staff permission",
+      "sourceMeaning": "PASS_SCOPED",
+      "liveBinding": "OPEN"
+    },
+    {
+      "screenId": "UIINV-CO-028",
+      "name": "Read player-safe transaction",
+      "sourceUnits": [
+        "SRC012-U0015",
+        "SRC012-U0023",
+        "SRC012-U0025",
+        "SRC056-U0009",
+        "SRC056-U0018",
+        "SRC074-U0018",
+        "SRC074-U0033"
+      ],
+      "originalObjectSha256": "a548ebceb7822afb769febef7e813c9eb8c07e16574a9dbb5885c854c4691af4",
+      "sourceRouteRaw": "GET /checkout/v1/transaction",
+      "originalPermissionRaw": "Creating-session bearer; amount/method/tenant/player session-bound; no staff permission",
+      "sourceMeaning": "PASS_SCOPED",
+      "liveBinding": "OPEN"
+    },
+    {
+      "screenId": "UIINV-CO-030",
+      "name": "Post ready/resize/state/close",
+      "sourceUnits": [
+        "SRC056-U0020",
+        "SRC056-U0021",
+        "SRC056-U0012",
+        "SRC056-U0014",
+        "SRC074-U0035",
+        "SRC012-U0023"
+      ],
+      "originalObjectSha256": "50d5152c20ef687d4c083f5467ee229b1ec0f52b7a30bfd0408a44da02de861f",
+      "sourceRouteRaw": "LOCAL: exact matched targetOrigin",
+      "originalPermissionRaw": null,
+      "sourceMeaning": "PASS_SCOPED",
+      "liveBinding": "OPEN"
+    }
+  ],
+  "authorityQualifications": [
+    {
+      "id": "SESSION_EOL_CONTROLLING_OWNER",
+      "sourceUnits": [
+        "SRC074-U0033",
+        "SRC056-U0009",
+        "SRC056-U0018"
+      ],
+      "meaning": "Raw frontend05U33 says expired session with live transaction can use status-view/public-ref lookup within origin rules. Controlling trust owner domains18U9 explicitly limits post-consumption status-view to session end-of-life and thereafter requires fresh session or tenant UI. No ref-only publicly pollable transaction or origin-as-auth inference."
+    },
+    {
+      "id": "PAYMENT_WINDOW_IS_NOT_SESSION_EOL",
+      "sourceUnits": [
+        "SRC074-U0018",
+        "SRC074-U0021",
+        "SRC056-U0009"
+      ],
+      "meaning": "Accepted submission stops payment-window expiry/countdown. Preacceptance/lost-race expiry/late-paid support and session end-of-life are separate. Current corrected034 PLAYER sequence remains unchanged."
+    },
+    {
+      "id": "SUPPORT_REACHABILITY_IS_NOT_NEW_AUTHORITY",
+      "sourceUnits": [
+        "SRC074-U0009",
+        "SRC012-U0007",
+        "SRC012-U0019",
+        "SRC056-U0009"
+      ],
+      "meaning": "Support should be reachable from each source-defined state, but its API is still session authenticated. Safe help/return context does not authorize new status/support/evidence reads after end-of-life; exact permitted fallback targets remain owner contracts."
+    }
+  ],
+  "errorGuidance": {
+    "records": [
+      {
+        "code": "SESSION_INVALID",
+        "unit": "SRC015-U0040",
+        "guidance": "Safe terminal session error/restart under fresh session or tenant UI. No silent bearer refresh/public-ref poll/Origin trust or command replay.",
+        "sourceRaw": "| `SESSION_INVALID` | 401 | no | iframe/portal session gone; restart flow | – |",
+        "httpStatusRaw": "401",
+        "retryabilityRaw": "no",
+        "qualification": "Four selected owner/shared catalog rows, not exhaustive checkout errors or every endpoint emission. Uniform404/envelope and429/poll hints remain separate source contracts."
+      },
+      {
+        "code": "INVALID_STATE_TRANSITION",
+        "unit": "SRC015-U0017",
+        "guidance": "For resume desync refetch current authorized state as API06 directs. No automatic replay, second create on CONSUMED or local finality assumption.",
+        "sourceRaw": "| `INVALID_STATE_TRANSITION` | 409 | after refresh | refresh record; action no longer applies | A |",
+        "httpStatusRaw": "409",
+        "retryabilityRaw": "after refresh",
+        "qualification": "Four selected owner/shared catalog rows, not exhaustive checkout errors or every endpoint emission. Uniform404/envelope and429/poll hints remain separate source contracts."
+      },
+      {
+        "code": "VALIDATION_FAILED",
+        "unit": "SRC015-U0048",
+        "guidance": "Safe fields-map guidance under actual owner DTO; contradictory session-bound input is refused, never corrected toward client claims. No distinctive tamper response or invented filter schema.",
+        "sourceRaw": "| `VALIDATION_FAILED` | 422 | with input | `fields` map drives inline errors | – |",
+        "httpStatusRaw": "422",
+        "retryabilityRaw": "with input",
+        "qualification": "Four selected owner/shared catalog rows, not exhaustive checkout errors or every endpoint emission. Uniform404/envelope and429/poll hints remain separate source contracts."
+      },
+      {
+        "code": "SERVICE_UNAVAILABLE",
+        "unit": "SRC015-U0059",
+        "guidance": "Selected shared transport/maintenance guidance only; exact session-store/error mapping remains unratified. Loading/error fails closed without cached trust or inferred rollback; do not equate every delay with503.",
+        "sourceRaw": "| `SERVICE_UNAVAILABLE` | 503 | later | generic maintenance/emergency control | P |",
+        "httpStatusRaw": "503",
+        "retryabilityRaw": "later",
+        "qualification": "Four selected owner/shared catalog rows, not exhaustive checkout errors or every endpoint emission. Uniform404/envelope and429/poll hints remain separate source contracts."
+      }
+    ],
+    "uniform404Unit": "SRC015-U0011",
+    "envelopeUnit": "SRC015-U0009",
+    "qualification": "Four selected owner/shared catalog rows, not exhaustive checkout errors or every endpoint emission. Uniform404/envelope and429/poll hints remain separate source contracts.",
+    "stageAcceptance": "NOT_GRANTED"
+  },
+  "originalInventory": "172/941/329/124 preserved",
+  "sourceMeaning": "No new findings; controlling session EOL versus payment expiry, current session-derived authority, support reachability without new API grants, safe player projection/server draft, exact matched-origin bounded parent protocol and owner schema/CSP/fallback gates retained",
+  "stageAcceptance": "NOT_GRANTED"
+}

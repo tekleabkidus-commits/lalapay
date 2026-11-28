@@ -1,0 +1,44 @@
+SRC072-U0035 frontend/03:76
+Shared frame: case header (ref, amount, agent, frozen age), evidence checklist (attachments/notes mandatory), reason text mandatory, MFA step-up, then **maker/checker**: initiator submits → pending card with payload summary; a *different* holder opens the same case → sees exact payload (hash-matched) → approve/reject with reason; approver UI blocks self-approval visibly (server CHECK is truth).
+UISEM-004-SRC072-U0035-F01 [field] The shared frozen-case header contains its reference.
+UISEM-004-SRC072-U0035-F02 [field] The shared frozen-case header contains its amount.
+UISEM-004-SRC072-U0035-F03 [field] The shared frozen-case header contains its agent projection.
+UISEM-004-SRC072-U0035-F04 [field] The shared frozen-case header contains its frozen age.
+UISEM-004-SRC072-U0035-F05 [field] The frozen-exit evidence checklist requires attachments and notes.
+UISEM-004-SRC072-U0035-F06 [field] A reason is mandatory for the exit request.
+UISEM-004-SRC072-U0035-F07 [action] Require the owning current MFA step-up before the maker submits.
+UISEM-004-SRC072-U0035-F08 [state] Show the pending approval card with its payload summary after submission.
+UISEM-004-SRC072-U0035-F09 [role] A different authorized holder reviews the same case; the initiating holder cannot self-approve.
+UISEM-004-SRC072-U0035-F10 [field] The checker reviews the exact bound payload; the private hash is not product copy.
+UISEM-004-SRC072-U0035-F11 [action] The checker can approve or reject with reason under the source permission gates.
+UISEM-004-SRC072-U0035-F12 [authority] The visible self-approval block supplements the authoritative server check.
+
+SRC072-U0036 frontend/03:77
+- **Verified PAID** (`withdrawals.resolve_frozen_paid`): staff-entered payout reference field with duplicate-rejection warning; consequence copy: "credits agent float at provider finality".
+UISEM-004-SRC072-U0036-F01 [action] Verified PAID is a separate permission-gated exit.
+UISEM-004-SRC072-U0036-F02 [field] Collect the staff-entered payout reference.
+UISEM-004-SRC072-U0036-F03 [error] Warn that duplicate payout references are rejected.
+UISEM-004-SRC072-U0036-F04 [consequence] Explain that agent float is credited at provider finality, not at approval click.
+
+SRC072-U0037 frontend/03:78
+- **Verified UNPAID → Redirect** (`…_unpaid_redirect`): consequence copy: "reassigns to a new agent; all prior assignees excluded".
+UISEM-004-SRC072-U0037-F01 [action] Verified UNPAID to Redirect is a separate source-defined exit; the abbreviated permission name is not expanded here.
+UISEM-004-SRC072-U0037-F02 [consequence] Explain that redirection selects a new agent and excludes all prior assignees.
+
+SRC072-U0038 frontend/03:79
+- **Verified UNPAID → Cancel** (`…_unpaid_cancel`): consequence copy: "returns funds to player after provider release".
+No fourth action exists anywhere on the case (matching `domains/10 §8.6`).
+UISEM-004-SRC072-U0038-F01 [action] Verified UNPAID to Cancel is the third separate source-defined exit; the abbreviated permission name is not expanded here.
+UISEM-004-SRC072-U0038-F02 [consequence] Explain that the return occurs after provider release.
+UISEM-004-SRC072-U0038-F03 [action] The frozen case has exactly the three owner-defined exit flows, with no additional case action invented.
+
+SRC072-U0040 frontend/03:84
+Entry from Deposit Detail on PAYMENT_SUBMITTED with unavailable-agent context banner. **Confirm/Customized on behalf**: evidence mandatory + "this debits the agent's float — evidence must show the agent received the money" warning; maker/checker as §4 frame. **PNF on behalf**: single approver, evidence encouraged, standard PNF consequence copy.
+UISEM-004-SRC072-U0040-F01 [state] Resolve-on-behalf is entered from Deposit Detail in the submitted state.
+UISEM-004-SRC072-U0040-F02 [field] Explain unavailable-agent context at entry.
+UISEM-004-SRC072-U0040-F03 [field] On-behalf confirmation/customization requires evidence.
+UISEM-004-SRC072-U0040-F04 [consequence] Explain the debit and the requirement for evidence that the agent actually received the money.
+UISEM-004-SRC072-U0040-F05 [role] Confirmation/customization uses the shared distinct-holder maker/checker flow.
+UISEM-004-SRC072-U0040-F06 [role] PNF on behalf uses one approver under its exact permission.
+UISEM-004-SRC072-U0040-F07 [field] PNF evidence is encouraged; do not silently turn this source wording into a mandatory field.
+UISEM-004-SRC072-U0040-F08 [consequence] PNF on behalf carries the ordinary payment-not-found consequences.

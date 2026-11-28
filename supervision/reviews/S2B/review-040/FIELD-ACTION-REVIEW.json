@@ -1,0 +1,1221 @@
+{
+  "screens": [
+    {
+      "screenId": "UIINV-SA-035",
+      "title": "Operational Performance cards and trends",
+      "fields": 19,
+      "actions": 1
+    },
+    {
+      "screenId": "UIINV-SA-036",
+      "title": "Tenant activity and aggregate health attention",
+      "fields": 14,
+      "actions": 1
+    },
+    {
+      "screenId": "UIINV-SA-037",
+      "title": "Commercial Performance cards",
+      "fields": 16,
+      "actions": 1
+    },
+    {
+      "screenId": "UIINV-SA-038",
+      "title": "Metric definition and dependency detail",
+      "fields": 8,
+      "actions": 1
+    }
+  ],
+  "fieldDefinitions": {
+    "onboarded_tenant_count": {
+      "mode": "SERVER_COUNT",
+      "constraint": "Qualifying production tenants with a recorded first-ever lifecycle ACTIVE transition at or before as-of, including subsequently inactive tenants. Requires certified production-integration history and proven onboarding history; current ACTIVE cannot fill missing history. No client count.",
+      "units": [
+        "SRC058-U0070",
+        "SRC058-U0086",
+        "SRC058-U0087",
+        "SRC073-U0032"
+      ]
+    },
+    "active_tenant_count": {
+      "mode": "SERVER_COUNT",
+      "constraint": "Distinct qualifying production tenants with at least one PRODUCTION-integration player deposit/withdrawal request created in [from,to). This is activity, not lifecycle ACTIVE; complete empty activity can be zero without calling a tenant un-onboarded or churned.",
+      "units": [
+        "SRC058-U0071",
+        "SRC058-U0086",
+        "SRC073-U0032",
+        "SRC073-U0033"
+      ]
+    },
+    "transaction_count": {
+      "mode": "SERVER_COUNT",
+      "constraint": "Count qualifying PRODUCTION-integration requests created in the selected window by direction, including cancelled/failed requests. Keep manual deposits a separate source. This is creation demand, not finality or revenue.",
+      "units": [
+        "SRC058-U0072",
+        "SRC058-U0086",
+        "SRC073-U0032"
+      ]
+    },
+    "requested_amount": {
+      "mode": "SERVER_MONEY_PROJECTION",
+      "constraint": "Render server requested amount R for qualifying requests created in the bounded window, direction and currency. Include source cancelled/failed demand, keep manual sources separate, and never sum across currencies or label volume revenue. No browser total.",
+      "units": [
+        "SRC058-U0072",
+        "SRC058-U0082",
+        "SRC058-U0086",
+        "SRC073-U0032"
+      ]
+    },
+    "finalized_count": {
+      "mode": "SERVER_COUNT",
+      "constraint": "Render rows finalized within the finality window and their public outcome, based on latest verified statement revisions. Keep provider-finalized and unfinalized withdrawal exceptions distinct; do not use creation count or fabricate finality.",
+      "units": [
+        "SRC058-U0073",
+        "SRC073-U0032"
+      ]
+    },
+    "confirmed_amount": {
+      "mode": "SERVER_MONEY_PROJECTION",
+      "constraint": "Render source confirmed C for deposits on finality basis; withdrawal amounts split by provider-finalized/unfinalized and latest verified statement revisions. Currency-specific server values only, never requested R or volume-as-revenue substitution.",
+      "units": [
+        "SRC058-U0073",
+        "SRC058-U0082",
+        "SRC073-U0032"
+      ]
+    },
+    "last_activity_at": {
+      "mode": "SERVER_TIMESTAMP_OR_COMPLETE_EMPTY",
+      "constraint": "Most recent PRODUCTION-integration player-request creation per tenant, source refresh at most15minutes. A complete empty source yields null with NO_ACTIVITY, not zero or a synthetic date. Missing classification/history is UNAVAILABLE with coverage; inactivity alone is not churn.",
+      "units": [
+        "SRC058-U0074",
+        "SRC058-U0086",
+        "SRC073-U0033"
+      ]
+    },
+    "tenant_health": {
+      "mode": "EXISTING_HEALTH_PROJECTION",
+      "constraint": "Use existing integration/callback/queue/frozen-work health dimensions and permitted Health links. Do not invent a numerical score, threshold, tenant mutation or broad operational drill-down authority.",
+      "units": [
+        "SRC058-U0075",
+        "SRC073-U0033",
+        "SRC023-U0061"
+      ]
+    },
+    "metric_id": {
+      "mode": "SOURCE_METRIC_ID",
+      "constraint": "Keep the canonical metric ID associated with its source definition and availability envelope. It is not a new route, wire schema or effective permission. The selected catalog is not every platform metric.",
+      "units": [
+        "SRC058-U0067",
+        "SRC058-U0068",
+        "SRC073-U0029"
+      ]
+    },
+    "basis/window": {
+      "mode": "VISIBLE_SOURCE_BASIS",
+      "constraint": "Display the metric-specific [from,to) creation/finality/issuance/posting window or as-of basis. Trend comparisons use equal explicitly bounded periods and source freshness; never silently compare different bases. Exact request time format/timezone contract remains open.",
+      "units": [
+        "SRC058-U0067",
+        "SRC058-U0081",
+        "SRC073-U0029"
+      ]
+    },
+    "currency": {
+      "mode": "VISIBLE_SOURCE_CURRENCY",
+      "constraint": "Show currency where relevant and preserve source-specific currency grouping. No cross-currency total or invented FX conversion. Counts/timestamps do not become money; exact currency member/nullability remains a DTO contract.",
+      "units": [
+        "SRC058-U0067",
+        "SRC073-U0029",
+        "SRC073-U0032"
+      ]
+    },
+    "value": {
+      "mode": "AVAILABILITY_BOUND_SERVER_VALUE",
+      "constraint": "Render authoritative value under its availability. NOT_CONFIGURED/UNAVAILABLE use null; STALE carries last verified value/time; AVAILABLE true zero needs complete source. Respect last_activity_at complete-empty null/NO_ACTIVITY exception. No fee estimates, revenue arithmetic or zero substitution for missing data.",
+      "units": [
+        "SRC058-U0067",
+        "SRC058-U0074",
+        "SRC073-U0035"
+      ]
+    },
+    "availability": {
+      "mode": "EXACT_SERVER_AVAILABILITY",
+      "constraint": "Preserve AVAILABLE, STALE, NOT_CONFIGURED and UNAVAILABLE meanings. Commercial dependency absence is Not configured; source failure is Unavailable with safe diagnostic correlation; stale retained value is visibly stale/time-labeled. A state string alone does not prove complete source or enable commercial gates.",
+      "units": [
+        "SRC058-U0067",
+        "SRC058-U0081",
+        "SRC073-U0035"
+      ]
+    },
+    "as_of": {
+      "mode": "SERVER_AS_OF",
+      "constraint": "Show source as-of/last verified instant together with labeled basis. Do not replace it with browser fetch time or imply a stale retained value is current. Exact freshness/clock/date contract is not supplied.",
+      "units": [
+        "SRC058-U0067",
+        "SRC073-U0029",
+        "SRC073-U0035"
+      ]
+    },
+    "source": {
+      "mode": "PERMITTED_SOURCE_METADATA",
+      "constraint": "Expose the permitted metric definition/source and completeness/freshness context, including production environment/exclusion mapping version where applicable. This does not reveal raw tenant evidence, credentials, internal repository keys or unrestricted source records.",
+      "units": [
+        "SRC058-U0067",
+        "SRC058-U0086",
+        "SRC058-U0087",
+        "SRC023-U0061",
+        "SRC073-U0029"
+      ]
+    },
+    "safe reason": {
+      "mode": "SAFE_REASON_AND_CORRELATION",
+      "constraint": "Show safe dependency/unavailability/coverage reason or complete-empty NO_ACTIVITY as appropriate; diagnostic correlation may support permitted investigation. Do not enumerate denied capabilities, expose raw operational evidence or convert a reason into an actionable grant.",
+      "units": [
+        "SRC058-U0067",
+        "SRC058-U0074",
+        "SRC058-U0086",
+        "SRC073-U0035",
+        "SRC015-U0038"
+      ]
+    },
+    "source completeness and environment/exclusion mapping version": {
+      "mode": "VISIBLE_SOURCE_COVERAGE",
+      "constraint": "For production measures retain immutable integration classification and applied approved exclusion mapping version, including old exported versions. SANDBOX is excluded even in mixed tenants. Missing historical classification/onboarding yields UNAVAILABLE with coverage, not silent omission or fabricated zero; no invented tenants.is_test. Commercial source completeness is independently required for billed/received/outstanding values.",
+      "units": [
+        "SRC058-U0086",
+        "SRC058-U0087",
+        "SRC073-U0036",
+        "SRC073-U0038"
+      ]
+    },
+    "filters: from,to,tenant_ref,granularity": {
+      "mode": "PERMITTED_QUERY_DRAFT",
+      "constraint": "Use source from/to/tenant_ref/granularity day|month filter shape for operational and commercial reads. Credential/capability/SaaSContext controls scope; tenant_ref is a filter, not authorization. Preserve equal bounded comparison periods; no inferred query defaults, pagination, time format or tenant mutation.",
+      "units": [
+        "SRC009-U0041",
+        "SRC058-U0081",
+        "SRC023-U0061"
+      ]
+    },
+    "meta.audit_ref": {
+      "mode": "PERMITTED_AUDIT_CORRELATION",
+      "constraint": "Retain server-returned meta.audit_ref for permitted diagnostic/audit correlation. Every actual call requires SaaSContext audit of actor/capability/filters/source; a displayed reference or local log is not that audit. Exact public presentation/deep-link/allowed-access contract remains open, with no invented audit route or internal key exposure.",
+      "units": [
+        "SRC009-U0041",
+        "SRC023-U0043",
+        "SRC023-U0061"
+      ]
+    },
+    "last-activity changes": {
+      "mode": "SOURCE_ACTIVITY_COMPARISON",
+      "constraint": "Show last-activity changes from qualified PRODUCTION request creation source with freshness/completeness and equal bounded comparison periods where compared. Inactivity is a review cue, not lost subscription or automatic tenant contact/suspension.",
+      "units": [
+        "SRC058-U0074",
+        "SRC058-U0081",
+        "SRC058-U0086",
+        "SRC073-U0033"
+      ]
+    },
+    "health indicators": {
+      "mode": "EXISTING_HEALTH_PROJECTION",
+      "constraint": "Show existing permitted integration/callback/queue/frozen-work dimensions and aggregate health links only. Missing or stale health remains explicit; no invented score or tenant operational mutation.",
+      "units": [
+        "SRC058-U0075",
+        "SRC073-U0033",
+        "SRC023-U0061"
+      ]
+    },
+    "anomalies using existing thresholds": {
+      "mode": "SOURCE_HEALTH_ATTENTION",
+      "constraint": "Use existing Health Center thresholds and permitted aggregate attention context. Do not set a new anomaly threshold or infer churn. No automatic suspension, tenant message or pricing/collection action follows a card.",
+      "units": [
+        "SRC073-U0033",
+        "SRC058-U0075"
+      ]
+    },
+    "billed_fees": {
+      "mode": "SERVER_COMMERCIAL_MONEY",
+      "constraint": "Issued fee invoice amounts minus issued credit notes in invoice-issue window, excluding draft/void and distinguishing tax from fee revenue. Requires verified approved billing/pricing source under DEC-027; otherwise NOT_CONFIGURED/null. Billed is not collected cash and no frontend invoice arithmetic is supplied.",
+      "units": [
+        "SRC058-U0076",
+        "SRC058-U0081",
+        "SRC073-U0034",
+        "SRC073-U0035"
+      ]
+    },
+    "collected_payments": {
+      "mode": "SERVER_COMMERCIAL_MONEY",
+      "constraint": "Posted payment receipts less refunds by receipt/refund posting date with allocation trace; actual recorded cash source, not invoice issuance. Zero only if receipt source is complete. Missing billing/receipt dependencies do not become estimated collections or volume-derived fees.",
+      "units": [
+        "SRC058-U0077",
+        "SRC058-U0081",
+        "SRC073-U0034",
+        "SRC073-U0036"
+      ]
+    },
+    "outstanding_invoices": {
+      "mode": "SERVER_COMMERCIAL_MONEY",
+      "constraint": "As-of issued invoice obligations less allocated receipts/credits, nonnegative remainder by currency from approved complete sources. Browser does not subtract, clamp or infer allocations; exact backend projection remains unratified.",
+      "units": [
+        "SRC058-U0078",
+        "SRC058-U0081",
+        "SRC073-U0034",
+        "SRC073-U0036"
+      ]
+    },
+    "overdue_invoices": {
+      "mode": "SERVER_COMMERCIAL_MONEY",
+      "constraint": "Subset of source outstanding amount with due instant strictly before as-of, under approved billing terms. No guessed due dates or inferred collection action; incomplete terms/source remain a dependency gate.",
+      "units": [
+        "SRC058-U0079",
+        "SRC058-U0081",
+        "SRC073-U0034"
+      ]
+    },
+    "mrr": {
+      "mode": "SERVER_COMMERCIAL_MONEY",
+      "constraint": "As-of active service-contract recurring net fees normalized to month by the approved source (annual/12). Exclude usage, one-time fees and tax; nonpayment alone does not cancel a contract. No browser normalization, guessed subscription price or churn arithmetic.",
+      "units": [
+        "SRC058-U0080",
+        "SRC058-U0081",
+        "SRC073-U0034",
+        "SRC073-U0036"
+      ]
+    },
+    "definition": {
+      "mode": "PERMITTED_METRIC_DEFINITION",
+      "constraint": "Show the selected current metric definition with its source and exact basis/dependencies. Local detail does not add a permission or new metrics API. Retain formula/config versions for earlier exported measures; this view implements no export.",
+      "units": [
+        "SRC073-U0029",
+        "SRC058-U0081"
+      ]
+    },
+    "[from,to) / as-of basis": {
+      "mode": "VISIBLE_SOURCE_BASIS",
+      "constraint": "Explain the selected metric creation/finality/issue/posting window or as-of basis with the same filters/currency as its card. End-exclusive interval and equal comparison periods stay explicit; changing a definition must not rewrite previously exported formula/config identity.",
+      "units": [
+        "SRC073-U0029",
+        "SRC058-U0081"
+      ]
+    },
+    "filters": {
+      "mode": "READ_ONLY_SELECTED_QUERY_CONTEXT",
+      "constraint": "Show filters used by the selected permitted metric and current query, not an unscoped tenant selector granting new authority. Operational/commercial exact source query shape stays qualified; no guessed range defaults or pagination.",
+      "units": [
+        "SRC073-U0029",
+        "SRC009-U0041",
+        "SRC023-U0061"
+      ]
+    },
+    "last successful data timestamp": {
+      "mode": "SERVER_LAST_VERIFIED_TIMESTAMP",
+      "constraint": "Show actual last successful source timestamp, especially with visibly STALE retained value. A current browser fetch is not successful source refresh; unavailable data cannot invent a timestamp or zero.",
+      "units": [
+        "SRC073-U0029",
+        "SRC073-U0035",
+        "SRC058-U0067"
+      ]
+    },
+    "dependency explanation": {
+      "mode": "SAFE_DEPENDENCY_DETAIL",
+      "constraint": "Explain missing approved pricing/billing/receipt/contract sources or incomplete historical classification safely. NOT_CONFIGURED/UNAVAILABLE remain null; dependency text is not source approval, a synthetic estimate or a new repair command.",
+      "units": [
+        "SRC073-U0035",
+        "SRC058-U0081",
+        "SRC058-U0086"
+      ]
+    },
+    "owning policy-process link": {
+      "mode": "PERMITTED_OWNER_LINK_UNBOUND",
+      "constraint": "Link to the owning policy process only after a permitted real target is ratified. It is not a pricing editor or activation shortcut; local definition detail has null permission and does not confer configuration/tenant mutation authority. No target route is invented.",
+      "units": [
+        "SRC073-U0035",
+        "SRC073-U0029",
+        "SRC023-U0061"
+      ]
+    }
+  },
+  "actionDefinitions": {
+    "UIINV-SA-035": {
+      "name": "Load operational metrics",
+      "authority": "Current SaaS saas.business_metrics.view AND cross_tenant.health; no tenant role inheritance.",
+      "preconditions": "Authenticated SaaS realm, exact permitted filters, audited SaaSContext for every call, current capability and production/source-completeness owner rules. Real DTO/audit/backend gate remains open.",
+      "outcome": "Read operational server envelope/source/basis/completeness/meta.audit_ref; qualify production/onboarding/activity/creation/finality and safe availability. No tenant mutation, raw player evidence or frontend amount arithmetic.",
+      "uncertainty": "On API loss/denial/context drift refetch only under current authority; show safe unavailable or explicitly source-stale retained value, not fabricated zero/current success or another session context.",
+      "units": [
+        "SRC009-U0041",
+        "SRC125-U0067",
+        "SRC023-U0043",
+        "SRC023-U0061",
+        "SRC058-U0067",
+        "SRC058-U0086",
+        "SRC058-U0087"
+      ]
+    },
+    "UIINV-SA-036": {
+      "name": "Load allowed aggregate",
+      "authority": "Current SaaS saas.business_metrics.view AND cross_tenant.health; current aggregate scope only.",
+      "preconditions": "Same authenticated audited operational endpoint conjunction; source completeness/environment/exclusion history and existing health thresholds. A tenant_ref filter is not authority to drill into tenant records.",
+      "outcome": "Read permitted activity/health attention and correlation. Inactivity is a cue, not churn or automated suspension/message; existing aggregate health link requires its own permitted target.",
+      "uncertainty": "Reconcile safe current aggregate after failure or context change; no stale-context detail leak, invented score, alert-triggered tenant message or mutation replay.",
+      "units": [
+        "SRC009-U0041",
+        "SRC125-U0067",
+        "SRC023-U0061",
+        "SRC073-U0033",
+        "SRC058-U0074",
+        "SRC058-U0075"
+      ]
+    },
+    "UIINV-SA-037": {
+      "name": "Load commercial metrics",
+      "authority": "Current SaaS saas.commercial_metrics.view AND cross_tenant.business_metrics, distinct from operational conjunction.",
+      "preconditions": "Authenticated SaaS realm and audited SaaSContext, exact permitted filters, approved pricing/billing/receipt/contract sources and rules under unresolved DEC-027 before commercial activation.",
+      "outcome": "Read source-specific issued/posted/as-of commercial measures and availability. Without configured verified sources return/display NOT_CONFIGURED/null; no synthetic revenue, invoicing, collections, automatic charging or client financial formulas.",
+      "uncertainty": "Source loss is not proof of zero collection or changed obligation. Retain only permitted last verified stale value/time under owner envelope; refetch current authority/source state without triggering financial work.",
+      "units": [
+        "SRC009-U0041",
+        "SRC125-U0068",
+        "SRC125-U0069",
+        "SRC023-U0061",
+        "SRC058-U0067",
+        "SRC058-U0076",
+        "SRC058-U0077",
+        "SRC058-U0078",
+        "SRC058-U0079",
+        "SRC058-U0080",
+        "SRC058-U0081"
+      ]
+    },
+    "UIINV-SA-038": {
+      "name": "Inspect definition/dependency",
+      "authority": "Local selected permitted metric detail; original permission is null, not unrestricted access or a new API grant.",
+      "preconditions": "Only metadata already authorized for selected metric/context; any new fetch or owner-policy link needs its exact separate current authority and ratified target. No hidden cross-tenant read from local navigation.",
+      "outcome": "Show definition/source/basis/currency/filters/last successful timestamp and safe dependency with permitted owning-process link. No pricing editor, export, activation or tenant mutation.",
+      "uncertainty": "Invalidate unsafe selected context on scope/session loss; missing target remains unbound. Never invent policy route, reuse inaccessible prior metric data or substitute estimated source values.",
+      "units": [
+        "SRC073-U0029",
+        "SRC073-U0035",
+        "SRC009-U0041",
+        "SRC023-U0061"
+      ]
+    }
+  },
+  "fields": [
+    {
+      "screenId": "UIINV-SA-035",
+      "name": "onboarded_tenant_count",
+      "sourceUnits": [
+        "SRC058-U0070",
+        "SRC058-U0086",
+        "SRC058-U0087",
+        "SRC073-U0032"
+      ],
+      "originalObjectSha256": "d014db5865a6b7bb1dd2f7d6c10c50930a36d23b34ca27fe53e47fa15d0079d1",
+      "sourceMeaning": "PASS_SCOPED",
+      "dto": "UNRATIFIED"
+    },
+    {
+      "screenId": "UIINV-SA-035",
+      "name": "active_tenant_count",
+      "sourceUnits": [
+        "SRC058-U0071",
+        "SRC058-U0086",
+        "SRC073-U0032",
+        "SRC073-U0033"
+      ],
+      "originalObjectSha256": "1a866874262379e6ba66168525e9bcf3312dd920aa47f3965db5849d307c678a",
+      "sourceMeaning": "PASS_SCOPED",
+      "dto": "UNRATIFIED"
+    },
+    {
+      "screenId": "UIINV-SA-035",
+      "name": "transaction_count",
+      "sourceUnits": [
+        "SRC058-U0072",
+        "SRC058-U0086",
+        "SRC073-U0032"
+      ],
+      "originalObjectSha256": "98c33807bf9b76c9f0be00ac963674727306ac509d841ba83b08d5a223801d07",
+      "sourceMeaning": "PASS_SCOPED",
+      "dto": "UNRATIFIED"
+    },
+    {
+      "screenId": "UIINV-SA-035",
+      "name": "requested_amount",
+      "sourceUnits": [
+        "SRC058-U0072",
+        "SRC058-U0082",
+        "SRC058-U0086",
+        "SRC073-U0032"
+      ],
+      "originalObjectSha256": "c9672fba330ed557e9d92f49477898879097cf45b6398a1935ef5a67a3c7e2a8",
+      "sourceMeaning": "PASS_SCOPED",
+      "dto": "UNRATIFIED"
+    },
+    {
+      "screenId": "UIINV-SA-035",
+      "name": "finalized_count",
+      "sourceUnits": [
+        "SRC058-U0073",
+        "SRC073-U0032"
+      ],
+      "originalObjectSha256": "9fd71b34dd339d6c816f70c7a3aa5cb5b20af4db251ad52b3437d8940b30ae21",
+      "sourceMeaning": "PASS_SCOPED",
+      "dto": "UNRATIFIED"
+    },
+    {
+      "screenId": "UIINV-SA-035",
+      "name": "confirmed_amount",
+      "sourceUnits": [
+        "SRC058-U0073",
+        "SRC058-U0082",
+        "SRC073-U0032"
+      ],
+      "originalObjectSha256": "bfedf544bae06db95750121da50471373a97c2404e883cb816daeb738cf8ed4d",
+      "sourceMeaning": "PASS_SCOPED",
+      "dto": "UNRATIFIED"
+    },
+    {
+      "screenId": "UIINV-SA-035",
+      "name": "last_activity_at",
+      "sourceUnits": [
+        "SRC058-U0074",
+        "SRC058-U0086",
+        "SRC073-U0033"
+      ],
+      "originalObjectSha256": "2aaba534cc7bb0c17d017be9ba8f105ce4f2456bb614f9a38335393c87629efd",
+      "sourceMeaning": "PASS_SCOPED",
+      "dto": "UNRATIFIED"
+    },
+    {
+      "screenId": "UIINV-SA-035",
+      "name": "tenant_health",
+      "sourceUnits": [
+        "SRC058-U0075",
+        "SRC073-U0033",
+        "SRC023-U0061"
+      ],
+      "originalObjectSha256": "8ee013b02d1821a9c5e9b9dae854ef574cb44f5f7ee6913516d7c82fd80eb42c",
+      "sourceMeaning": "PASS_SCOPED",
+      "dto": "UNRATIFIED"
+    },
+    {
+      "screenId": "UIINV-SA-035",
+      "name": "metric_id",
+      "sourceUnits": [
+        "SRC058-U0067",
+        "SRC058-U0068",
+        "SRC073-U0029"
+      ],
+      "originalObjectSha256": "f6de8cdf06a9b012b3d9de7ebedd33879b707d4a1871ce882b35b6a46351f6bb",
+      "sourceMeaning": "PASS_SCOPED",
+      "dto": "UNRATIFIED"
+    },
+    {
+      "screenId": "UIINV-SA-035",
+      "name": "basis/window",
+      "sourceUnits": [
+        "SRC058-U0067",
+        "SRC058-U0081",
+        "SRC073-U0029"
+      ],
+      "originalObjectSha256": "839585ef070413b5ec552938118c342f65faef431d67f23da5519640f3c568b6",
+      "sourceMeaning": "PASS_SCOPED",
+      "dto": "UNRATIFIED"
+    },
+    {
+      "screenId": "UIINV-SA-035",
+      "name": "currency",
+      "sourceUnits": [
+        "SRC058-U0067",
+        "SRC073-U0029",
+        "SRC073-U0032"
+      ],
+      "originalObjectSha256": "6845629f862d4f1603a5046f5a13b656a00d92364f702fdc66c7e83d20a6fec2",
+      "sourceMeaning": "PASS_SCOPED",
+      "dto": "UNRATIFIED"
+    },
+    {
+      "screenId": "UIINV-SA-035",
+      "name": "value",
+      "sourceUnits": [
+        "SRC058-U0067",
+        "SRC058-U0074",
+        "SRC073-U0035"
+      ],
+      "originalObjectSha256": "cf61705c7afc3dec735048ad6e79d5e673e45a181e8509538734559fe54d5ef2",
+      "sourceMeaning": "PASS_SCOPED",
+      "dto": "UNRATIFIED"
+    },
+    {
+      "screenId": "UIINV-SA-035",
+      "name": "availability",
+      "sourceUnits": [
+        "SRC058-U0067",
+        "SRC058-U0081",
+        "SRC073-U0035"
+      ],
+      "originalObjectSha256": "958d0fc278b0cd9e6866473623312acbff0cf47fe348a66da45627261b57bd0f",
+      "sourceMeaning": "PASS_SCOPED",
+      "dto": "UNRATIFIED"
+    },
+    {
+      "screenId": "UIINV-SA-035",
+      "name": "as_of",
+      "sourceUnits": [
+        "SRC058-U0067",
+        "SRC073-U0029",
+        "SRC073-U0035"
+      ],
+      "originalObjectSha256": "8e28573843cc324a25026fadc63e9be5bd1e3e3ccc5a12a905c0d309452703b7",
+      "sourceMeaning": "PASS_SCOPED",
+      "dto": "UNRATIFIED"
+    },
+    {
+      "screenId": "UIINV-SA-035",
+      "name": "source",
+      "sourceUnits": [
+        "SRC058-U0067",
+        "SRC058-U0086",
+        "SRC058-U0087",
+        "SRC023-U0061",
+        "SRC073-U0029"
+      ],
+      "originalObjectSha256": "1b12d7af5b55cc38e9b761e062536780d28f1fa17058902f21188b2d0e236410",
+      "sourceMeaning": "PASS_SCOPED",
+      "dto": "UNRATIFIED"
+    },
+    {
+      "screenId": "UIINV-SA-035",
+      "name": "safe reason",
+      "sourceUnits": [
+        "SRC058-U0067",
+        "SRC058-U0074",
+        "SRC058-U0086",
+        "SRC073-U0035",
+        "SRC015-U0038"
+      ],
+      "originalObjectSha256": "baf6a9809ba0fa7e1edf27f15cd0ccc83f4db92c3aeb63579a2d21cfd6b96da2",
+      "sourceMeaning": "PASS_SCOPED",
+      "dto": "UNRATIFIED"
+    },
+    {
+      "screenId": "UIINV-SA-035",
+      "name": "source completeness and environment/exclusion mapping version",
+      "sourceUnits": [
+        "SRC058-U0086",
+        "SRC058-U0087",
+        "SRC073-U0036",
+        "SRC073-U0038"
+      ],
+      "originalObjectSha256": "c98b61be8f14b3d21f2115a6521a7d7304a387a396e3e59c5572c47de49733c4",
+      "sourceMeaning": "PASS_SCOPED",
+      "dto": "UNRATIFIED"
+    },
+    {
+      "screenId": "UIINV-SA-035",
+      "name": "filters: from,to,tenant_ref,granularity",
+      "sourceUnits": [
+        "SRC009-U0041",
+        "SRC058-U0081",
+        "SRC023-U0061"
+      ],
+      "originalObjectSha256": "60a6415ad306bbb22073ea50eff3b40b7918724134e284809b8aacfdbd75113a",
+      "sourceMeaning": "PASS_SCOPED",
+      "dto": "UNRATIFIED"
+    },
+    {
+      "screenId": "UIINV-SA-035",
+      "name": "meta.audit_ref",
+      "sourceUnits": [
+        "SRC009-U0041",
+        "SRC023-U0043",
+        "SRC023-U0061"
+      ],
+      "originalObjectSha256": "226cdc5d07ad67b24faa4a611cd5d1b7cce4c2b61f100860eab4fd1cfae18393",
+      "sourceMeaning": "PASS_SCOPED",
+      "dto": "UNRATIFIED"
+    },
+    {
+      "screenId": "UIINV-SA-036",
+      "name": "last-activity changes",
+      "sourceUnits": [
+        "SRC058-U0074",
+        "SRC058-U0081",
+        "SRC058-U0086",
+        "SRC073-U0033"
+      ],
+      "originalObjectSha256": "c1823e5bf1d557f15d07bbcc10a679a48ca5159d8acc3feceb9ce02f12865f9c",
+      "sourceMeaning": "PASS_SCOPED",
+      "dto": "UNRATIFIED"
+    },
+    {
+      "screenId": "UIINV-SA-036",
+      "name": "health indicators",
+      "sourceUnits": [
+        "SRC058-U0075",
+        "SRC073-U0033",
+        "SRC023-U0061"
+      ],
+      "originalObjectSha256": "ab4a5e84c5a37a531ab61c2e1b93ef40cf474102dc4828a69e9d548d8199b2f8",
+      "sourceMeaning": "PASS_SCOPED",
+      "dto": "UNRATIFIED"
+    },
+    {
+      "screenId": "UIINV-SA-036",
+      "name": "anomalies using existing thresholds",
+      "sourceUnits": [
+        "SRC073-U0033",
+        "SRC058-U0075"
+      ],
+      "originalObjectSha256": "e822d4eca94f55ce94164d15c3525a9708b5bb24fa1ef15ecf4adb195f735c89",
+      "sourceMeaning": "PASS_SCOPED",
+      "dto": "UNRATIFIED"
+    },
+    {
+      "screenId": "UIINV-SA-036",
+      "name": "metric_id",
+      "sourceUnits": [
+        "SRC058-U0067",
+        "SRC058-U0068",
+        "SRC073-U0029"
+      ],
+      "originalObjectSha256": "f6de8cdf06a9b012b3d9de7ebedd33879b707d4a1871ce882b35b6a46351f6bb",
+      "sourceMeaning": "PASS_SCOPED",
+      "dto": "UNRATIFIED"
+    },
+    {
+      "screenId": "UIINV-SA-036",
+      "name": "basis/window",
+      "sourceUnits": [
+        "SRC058-U0067",
+        "SRC058-U0081",
+        "SRC073-U0029"
+      ],
+      "originalObjectSha256": "839585ef070413b5ec552938118c342f65faef431d67f23da5519640f3c568b6",
+      "sourceMeaning": "PASS_SCOPED",
+      "dto": "UNRATIFIED"
+    },
+    {
+      "screenId": "UIINV-SA-036",
+      "name": "currency",
+      "sourceUnits": [
+        "SRC058-U0067",
+        "SRC073-U0029",
+        "SRC073-U0032"
+      ],
+      "originalObjectSha256": "6845629f862d4f1603a5046f5a13b656a00d92364f702fdc66c7e83d20a6fec2",
+      "sourceMeaning": "PASS_SCOPED",
+      "dto": "UNRATIFIED"
+    },
+    {
+      "screenId": "UIINV-SA-036",
+      "name": "value",
+      "sourceUnits": [
+        "SRC058-U0067",
+        "SRC058-U0074",
+        "SRC073-U0035"
+      ],
+      "originalObjectSha256": "cf61705c7afc3dec735048ad6e79d5e673e45a181e8509538734559fe54d5ef2",
+      "sourceMeaning": "PASS_SCOPED",
+      "dto": "UNRATIFIED"
+    },
+    {
+      "screenId": "UIINV-SA-036",
+      "name": "availability",
+      "sourceUnits": [
+        "SRC058-U0067",
+        "SRC058-U0081",
+        "SRC073-U0035"
+      ],
+      "originalObjectSha256": "958d0fc278b0cd9e6866473623312acbff0cf47fe348a66da45627261b57bd0f",
+      "sourceMeaning": "PASS_SCOPED",
+      "dto": "UNRATIFIED"
+    },
+    {
+      "screenId": "UIINV-SA-036",
+      "name": "as_of",
+      "sourceUnits": [
+        "SRC058-U0067",
+        "SRC073-U0029",
+        "SRC073-U0035"
+      ],
+      "originalObjectSha256": "8e28573843cc324a25026fadc63e9be5bd1e3e3ccc5a12a905c0d309452703b7",
+      "sourceMeaning": "PASS_SCOPED",
+      "dto": "UNRATIFIED"
+    },
+    {
+      "screenId": "UIINV-SA-036",
+      "name": "source",
+      "sourceUnits": [
+        "SRC058-U0067",
+        "SRC058-U0086",
+        "SRC058-U0087",
+        "SRC023-U0061",
+        "SRC073-U0029"
+      ],
+      "originalObjectSha256": "1b12d7af5b55cc38e9b761e062536780d28f1fa17058902f21188b2d0e236410",
+      "sourceMeaning": "PASS_SCOPED",
+      "dto": "UNRATIFIED"
+    },
+    {
+      "screenId": "UIINV-SA-036",
+      "name": "safe reason",
+      "sourceUnits": [
+        "SRC058-U0067",
+        "SRC058-U0074",
+        "SRC058-U0086",
+        "SRC073-U0035",
+        "SRC015-U0038"
+      ],
+      "originalObjectSha256": "baf6a9809ba0fa7e1edf27f15cd0ccc83f4db92c3aeb63579a2d21cfd6b96da2",
+      "sourceMeaning": "PASS_SCOPED",
+      "dto": "UNRATIFIED"
+    },
+    {
+      "screenId": "UIINV-SA-036",
+      "name": "source completeness and environment/exclusion mapping version",
+      "sourceUnits": [
+        "SRC058-U0086",
+        "SRC058-U0087",
+        "SRC073-U0036",
+        "SRC073-U0038"
+      ],
+      "originalObjectSha256": "c98b61be8f14b3d21f2115a6521a7d7304a387a396e3e59c5572c47de49733c4",
+      "sourceMeaning": "PASS_SCOPED",
+      "dto": "UNRATIFIED"
+    },
+    {
+      "screenId": "UIINV-SA-036",
+      "name": "filters: from,to,tenant_ref,granularity",
+      "sourceUnits": [
+        "SRC009-U0041",
+        "SRC058-U0081",
+        "SRC023-U0061"
+      ],
+      "originalObjectSha256": "60a6415ad306bbb22073ea50eff3b40b7918724134e284809b8aacfdbd75113a",
+      "sourceMeaning": "PASS_SCOPED",
+      "dto": "UNRATIFIED"
+    },
+    {
+      "screenId": "UIINV-SA-036",
+      "name": "meta.audit_ref",
+      "sourceUnits": [
+        "SRC009-U0041",
+        "SRC023-U0043",
+        "SRC023-U0061"
+      ],
+      "originalObjectSha256": "226cdc5d07ad67b24faa4a611cd5d1b7cce4c2b61f100860eab4fd1cfae18393",
+      "sourceMeaning": "PASS_SCOPED",
+      "dto": "UNRATIFIED"
+    },
+    {
+      "screenId": "UIINV-SA-037",
+      "name": "billed_fees",
+      "sourceUnits": [
+        "SRC058-U0076",
+        "SRC058-U0081",
+        "SRC073-U0034",
+        "SRC073-U0035"
+      ],
+      "originalObjectSha256": "a9f39117f2c8d58d991461de52bd5374c5fe8856eacf4469b1cd06918982186a",
+      "sourceMeaning": "PASS_SCOPED",
+      "dto": "UNRATIFIED"
+    },
+    {
+      "screenId": "UIINV-SA-037",
+      "name": "collected_payments",
+      "sourceUnits": [
+        "SRC058-U0077",
+        "SRC058-U0081",
+        "SRC073-U0034",
+        "SRC073-U0036"
+      ],
+      "originalObjectSha256": "7975c28ce884ffcf431f9da4a53426ff00bcbb193c2ed9058380dd2c21c6db64",
+      "sourceMeaning": "PASS_SCOPED",
+      "dto": "UNRATIFIED"
+    },
+    {
+      "screenId": "UIINV-SA-037",
+      "name": "outstanding_invoices",
+      "sourceUnits": [
+        "SRC058-U0078",
+        "SRC058-U0081",
+        "SRC073-U0034",
+        "SRC073-U0036"
+      ],
+      "originalObjectSha256": "98415e6ff107211e57f7f12431e942c112143b164a26419c1a858b4c157c56e9",
+      "sourceMeaning": "PASS_SCOPED",
+      "dto": "UNRATIFIED"
+    },
+    {
+      "screenId": "UIINV-SA-037",
+      "name": "overdue_invoices",
+      "sourceUnits": [
+        "SRC058-U0079",
+        "SRC058-U0081",
+        "SRC073-U0034"
+      ],
+      "originalObjectSha256": "f0e4511b92f0cbb87430e02af1f1271651c5aeee95304a16933402137c299651",
+      "sourceMeaning": "PASS_SCOPED",
+      "dto": "UNRATIFIED"
+    },
+    {
+      "screenId": "UIINV-SA-037",
+      "name": "mrr",
+      "sourceUnits": [
+        "SRC058-U0080",
+        "SRC058-U0081",
+        "SRC073-U0034",
+        "SRC073-U0036"
+      ],
+      "originalObjectSha256": "aa0e4894c395bc0e059cad144810dcfdc6e5c5688bf0e73212e14bcc4c0c643f",
+      "sourceMeaning": "PASS_SCOPED",
+      "dto": "UNRATIFIED"
+    },
+    {
+      "screenId": "UIINV-SA-037",
+      "name": "metric_id",
+      "sourceUnits": [
+        "SRC058-U0067",
+        "SRC058-U0068",
+        "SRC073-U0029"
+      ],
+      "originalObjectSha256": "5dc101951f81f1e36d065723a4c038677f4fb1d84b7472c3cfa603e3d5d83ebc",
+      "sourceMeaning": "PASS_SCOPED",
+      "dto": "UNRATIFIED"
+    },
+    {
+      "screenId": "UIINV-SA-037",
+      "name": "basis/window",
+      "sourceUnits": [
+        "SRC058-U0067",
+        "SRC058-U0081",
+        "SRC073-U0029"
+      ],
+      "originalObjectSha256": "755baf9e0f6b4b7bb3ccc811057f29b812e36a8a51e25bf52dda266e15e6a08d",
+      "sourceMeaning": "PASS_SCOPED",
+      "dto": "UNRATIFIED"
+    },
+    {
+      "screenId": "UIINV-SA-037",
+      "name": "currency",
+      "sourceUnits": [
+        "SRC058-U0067",
+        "SRC073-U0029",
+        "SRC073-U0032"
+      ],
+      "originalObjectSha256": "459930f5a8a5cff72fcebecd996cfa281dd6ddf820576e5be395bbe171edf282",
+      "sourceMeaning": "PASS_SCOPED",
+      "dto": "UNRATIFIED"
+    },
+    {
+      "screenId": "UIINV-SA-037",
+      "name": "value",
+      "sourceUnits": [
+        "SRC058-U0067",
+        "SRC058-U0074",
+        "SRC073-U0035"
+      ],
+      "originalObjectSha256": "d436d6dd484ff6bc1d5e54b7730a8e9ade9f00a3c4f6a080f253ffd9346ddd3b",
+      "sourceMeaning": "PASS_SCOPED",
+      "dto": "UNRATIFIED"
+    },
+    {
+      "screenId": "UIINV-SA-037",
+      "name": "availability",
+      "sourceUnits": [
+        "SRC058-U0067",
+        "SRC058-U0081",
+        "SRC073-U0035"
+      ],
+      "originalObjectSha256": "d1f685fda370bd310cfde6697e922e47ea320b26230184661b0a765726505f38",
+      "sourceMeaning": "PASS_SCOPED",
+      "dto": "UNRATIFIED"
+    },
+    {
+      "screenId": "UIINV-SA-037",
+      "name": "as_of",
+      "sourceUnits": [
+        "SRC058-U0067",
+        "SRC073-U0029",
+        "SRC073-U0035"
+      ],
+      "originalObjectSha256": "7cd275a7e96c65611814bab00fc1b1faedf80d43d5f8e634d0a81fb17e98ee86",
+      "sourceMeaning": "PASS_SCOPED",
+      "dto": "UNRATIFIED"
+    },
+    {
+      "screenId": "UIINV-SA-037",
+      "name": "source",
+      "sourceUnits": [
+        "SRC058-U0067",
+        "SRC058-U0086",
+        "SRC058-U0087",
+        "SRC023-U0061",
+        "SRC073-U0029"
+      ],
+      "originalObjectSha256": "58db8a0f1f9edc63f1ea64cc09dde1ca4e53d8796f1289410bbcf890b35e5ea9",
+      "sourceMeaning": "PASS_SCOPED",
+      "dto": "UNRATIFIED"
+    },
+    {
+      "screenId": "UIINV-SA-037",
+      "name": "safe reason",
+      "sourceUnits": [
+        "SRC058-U0067",
+        "SRC058-U0074",
+        "SRC058-U0086",
+        "SRC073-U0035",
+        "SRC015-U0038"
+      ],
+      "originalObjectSha256": "8d0ad68e98a71b4d52665e96c54c7f05dd7765c2f721912c2acbcd585ce81e23",
+      "sourceMeaning": "PASS_SCOPED",
+      "dto": "UNRATIFIED"
+    },
+    {
+      "screenId": "UIINV-SA-037",
+      "name": "source completeness and environment/exclusion mapping version",
+      "sourceUnits": [
+        "SRC058-U0086",
+        "SRC058-U0087",
+        "SRC073-U0036",
+        "SRC073-U0038"
+      ],
+      "originalObjectSha256": "821e0c7fe1941a9f579c4587a5105e631ff70ab9f3dc637f93b208826af88516",
+      "sourceMeaning": "PASS_SCOPED",
+      "dto": "UNRATIFIED"
+    },
+    {
+      "screenId": "UIINV-SA-037",
+      "name": "filters: from,to,tenant_ref,granularity",
+      "sourceUnits": [
+        "SRC009-U0041",
+        "SRC058-U0081",
+        "SRC023-U0061"
+      ],
+      "originalObjectSha256": "b0c86d608c4dc1211bba7e951312f53ba341a2e972821816aa6f35c554da652a",
+      "sourceMeaning": "PASS_SCOPED",
+      "dto": "UNRATIFIED"
+    },
+    {
+      "screenId": "UIINV-SA-037",
+      "name": "meta.audit_ref",
+      "sourceUnits": [
+        "SRC009-U0041",
+        "SRC023-U0043",
+        "SRC023-U0061"
+      ],
+      "originalObjectSha256": "a64297a24ded481b4686a9293242109ca417806a19116cfb12f6725a9c3ba3c6",
+      "sourceMeaning": "PASS_SCOPED",
+      "dto": "UNRATIFIED"
+    },
+    {
+      "screenId": "UIINV-SA-038",
+      "name": "definition",
+      "sourceUnits": [
+        "SRC073-U0029",
+        "SRC058-U0081"
+      ],
+      "originalObjectSha256": "ca13774ac51719daedca95353760ea26d2a508a2c6a9bc74758ce3861084a4af",
+      "sourceMeaning": "PASS_SCOPED",
+      "dto": "UNRATIFIED"
+    },
+    {
+      "screenId": "UIINV-SA-038",
+      "name": "source",
+      "sourceUnits": [
+        "SRC058-U0067",
+        "SRC058-U0086",
+        "SRC058-U0087",
+        "SRC023-U0061",
+        "SRC073-U0029"
+      ],
+      "originalObjectSha256": "fb121d1ecd1538d61f94962d7d690c824e07836286ba1b49c8a69fac405d2047",
+      "sourceMeaning": "PASS_SCOPED",
+      "dto": "UNRATIFIED"
+    },
+    {
+      "screenId": "UIINV-SA-038",
+      "name": "[from,to) / as-of basis",
+      "sourceUnits": [
+        "SRC073-U0029",
+        "SRC058-U0081"
+      ],
+      "originalObjectSha256": "2d658b4b45fad2941c484ec33b051d78747636ec0ff290619091dcca1adcb411",
+      "sourceMeaning": "PASS_SCOPED",
+      "dto": "UNRATIFIED"
+    },
+    {
+      "screenId": "UIINV-SA-038",
+      "name": "currency",
+      "sourceUnits": [
+        "SRC058-U0067",
+        "SRC073-U0029",
+        "SRC073-U0032"
+      ],
+      "originalObjectSha256": "6892bb8a23bf8ff73624e8819cc94c2368e42cf9c50e4ffe6d7c0990c11f5637",
+      "sourceMeaning": "PASS_SCOPED",
+      "dto": "UNRATIFIED"
+    },
+    {
+      "screenId": "UIINV-SA-038",
+      "name": "filters",
+      "sourceUnits": [
+        "SRC073-U0029",
+        "SRC009-U0041",
+        "SRC023-U0061"
+      ],
+      "originalObjectSha256": "605cc73a63a540ad5704ca71a80d5a1d949bdfe3250b667da2ee9de079c5a825",
+      "sourceMeaning": "PASS_SCOPED",
+      "dto": "UNRATIFIED"
+    },
+    {
+      "screenId": "UIINV-SA-038",
+      "name": "last successful data timestamp",
+      "sourceUnits": [
+        "SRC073-U0029",
+        "SRC073-U0035",
+        "SRC058-U0067"
+      ],
+      "originalObjectSha256": "416afc3102ad2b5133514df38d0197d1e35a0942d8a7b956a5b99eb13f4a8a3c",
+      "sourceMeaning": "PASS_SCOPED",
+      "dto": "UNRATIFIED"
+    },
+    {
+      "screenId": "UIINV-SA-038",
+      "name": "dependency explanation",
+      "sourceUnits": [
+        "SRC073-U0035",
+        "SRC058-U0081",
+        "SRC058-U0086"
+      ],
+      "originalObjectSha256": "6e2f4d222d98a88502eb27fafde9b3da4bcc1573ea940dec08ba753f29ce59d7",
+      "sourceMeaning": "PASS_SCOPED",
+      "dto": "UNRATIFIED"
+    },
+    {
+      "screenId": "UIINV-SA-038",
+      "name": "owning policy-process link",
+      "sourceUnits": [
+        "SRC073-U0035",
+        "SRC073-U0029",
+        "SRC023-U0061"
+      ],
+      "originalObjectSha256": "5661df1852d7742bf44fe3ea69b6675b83730470a3059c3865c7a5b1addd3a34",
+      "sourceMeaning": "PASS_SCOPED",
+      "dto": "UNRATIFIED"
+    }
+  ],
+  "actions": [
+    {
+      "screenId": "UIINV-SA-035",
+      "name": "Load operational metrics",
+      "sourceUnits": [
+        "SRC009-U0041",
+        "SRC125-U0067",
+        "SRC023-U0043",
+        "SRC023-U0061",
+        "SRC058-U0067",
+        "SRC058-U0086",
+        "SRC058-U0087"
+      ],
+      "originalObjectSha256": "177d1ab0feda3776650dc7a965a72f953d25433189488931a096c33ef98e3f2b",
+      "sourceRouteRaw": "GET /saas/v1/business-metrics?from&to&tenant_ref&granularity=day|month",
+      "originalPermissionRaw": "saas.business_metrics.view AND cross_tenant.health",
+      "sourceMeaning": "PASS_SCOPED",
+      "liveBinding": "OPEN"
+    },
+    {
+      "screenId": "UIINV-SA-036",
+      "name": "Load allowed aggregate",
+      "sourceUnits": [
+        "SRC009-U0041",
+        "SRC125-U0067",
+        "SRC023-U0061",
+        "SRC073-U0033",
+        "SRC058-U0074",
+        "SRC058-U0075"
+      ],
+      "originalObjectSha256": "0b7af5bc323f3f0cf1e78a633da9ee4e0aeb75ac8b187a8706cab661b2391479",
+      "sourceRouteRaw": "GET /saas/v1/business-metrics",
+      "originalPermissionRaw": "saas.business_metrics.view AND cross_tenant.health",
+      "sourceMeaning": "PASS_SCOPED",
+      "liveBinding": "OPEN"
+    },
+    {
+      "screenId": "UIINV-SA-037",
+      "name": "Load commercial metrics",
+      "sourceUnits": [
+        "SRC009-U0041",
+        "SRC125-U0068",
+        "SRC125-U0069",
+        "SRC023-U0061",
+        "SRC058-U0067",
+        "SRC058-U0076",
+        "SRC058-U0077",
+        "SRC058-U0078",
+        "SRC058-U0079",
+        "SRC058-U0080",
+        "SRC058-U0081"
+      ],
+      "originalObjectSha256": "8beadcc4aa647d4189d4dd2337a397d7bfe8af2949e05c633a68cfd219547bb4",
+      "sourceRouteRaw": "GET /saas/v1/commercial-metrics?from&to&tenant_ref&granularity=day|month",
+      "originalPermissionRaw": "saas.commercial_metrics.view AND cross_tenant.business_metrics",
+      "sourceMeaning": "PASS_SCOPED",
+      "liveBinding": "OPEN"
+    },
+    {
+      "screenId": "UIINV-SA-038",
+      "name": "Inspect definition/dependency",
+      "sourceUnits": [
+        "SRC073-U0029",
+        "SRC073-U0035",
+        "SRC009-U0041",
+        "SRC023-U0061"
+      ],
+      "originalObjectSha256": "09f752236d81aeca6d750fc778307a4c7284ed54c4a3c67a05b9856ead66743a",
+      "sourceRouteRaw": "LOCAL: metric detail",
+      "originalPermissionRaw": null,
+      "sourceMeaning": "PASS_SCOPED",
+      "liveBinding": "OPEN"
+    }
+  ],
+  "errorGuidance": {
+    "records": [
+      {
+        "code": "FORBIDDEN",
+        "unit": "SRC015-U0038",
+        "guidance": "Safe permission/capability refusal without enumeration; no template/previous button grants. Uniform unauthorized-to-know404 is separate.",
+        "sourceRaw": "| `FORBIDDEN` | 403 | no | permission denied; no capability enumeration in detail | S |",
+        "httpStatusRaw": "403",
+        "retryabilityRaw": "no",
+        "qualification": "Three selected shared catalog guidance rows, not exhaustive metric endpoint errors. Availability envelope states are not HTTP codes; actual source/transport failure mapping remains a backend contract."
+      },
+      {
+        "code": "VALIDATION_FAILED",
+        "unit": "SRC015-U0048",
+        "guidance": "Selected generic safe fields-map input guidance; exact metric filter-validation fields and endpoint error sets remain unratified. Do not fabricate accepted ranges or defaults.",
+        "sourceRaw": "| `VALIDATION_FAILED` | 422 | with input | `fields` map drives inline errors | – |",
+        "httpStatusRaw": "422",
+        "retryabilityRaw": "with input",
+        "qualification": "Three selected shared catalog guidance rows, not exhaustive metric endpoint errors. Availability envelope states are not HTTP codes; actual source/transport failure mapping remains a backend contract."
+      },
+      {
+        "code": "SERVICE_UNAVAILABLE",
+        "unit": "SRC015-U0059",
+        "guidance": "Selected generic maintenance/unavailable transport guidance, not an assertion that every missing metric source returns503. Metric envelope NOT_CONFIGURED/UNAVAILABLE/STALE meanings remain distinct.",
+        "sourceRaw": "| `SERVICE_UNAVAILABLE` | 503 | later | generic maintenance/emergency control | P |",
+        "httpStatusRaw": "503",
+        "retryabilityRaw": "later",
+        "qualification": "Three selected shared catalog guidance rows, not exhaustive metric endpoint errors. Availability envelope states are not HTTP codes; actual source/transport failure mapping remains a backend contract."
+      }
+    ],
+    "uniform404Unit": "SRC015-U0011",
+    "envelopeUnit": "SRC015-U0009",
+    "qualification": "Three selected shared catalog guidance rows, not exhaustive metric endpoint errors. Availability envelope states are not HTTP codes; actual source/transport failure mapping remains a backend contract.",
+    "stageAcceptance": "NOT_GRANTED"
+  },
+  "originalInventory": "172/941/329/124 preserved",
+  "sourceMeaning": "No new findings; distinct conjunctive SaaS reads/audit, production/history/exclusion completeness, onboarding vs activity, R creation vs C finality, commercial distinct bases/DEC027, null-zero-stale/NO_ACTIVITY, LOCAL and ownerlink boundaries retained",
+  "stageAcceptance": "NOT_GRANTED"
+}

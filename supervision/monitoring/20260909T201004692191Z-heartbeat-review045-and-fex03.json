@@ -1,0 +1,110 @@
+{
+  "at_utc": "2026-09-09T20:10:04.692191+00:00",
+  "automation_id": "supervise-lalapay-delivery",
+  "before_control_sha256": "925c100ff38c7852a8f9ba4d312b2cf35143cd01d58385a94550bf017ff55a2a",
+  "after_control_sha256": "0f2ca400ff5a118d4e5e5c50e113efe7974b81e8101946ed2ba0fa48da776f2c",
+  "backup": "supervision\\monitoring\\20260909T201004692191Z-CONTROL-before.json",
+  "foundation_worksheet_inputs": [
+    {
+      "path": "implementation-playbook-1.0.1/engineering/E00/E0.04/README.md",
+      "match": true
+    },
+    {
+      "path": "implementation-playbook-1.0.1/engineering/E00/E0.05/README.md",
+      "match": true
+    },
+    {
+      "path": "implementation-playbook-1.0.1/engineering/E01/E1.01/README.md",
+      "match": true
+    },
+    {
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/api/03-INTERNAL-API.md",
+      "match": true
+    },
+    {
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/backend/03-DOMAIN-SERVICES-AND-COMMANDS.md",
+      "match": true
+    },
+    {
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/backend/05-QUEUE-JOBS-AND-OUTBOX.md",
+      "match": true
+    },
+    {
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/backend/07-TENANT-CONTEXT.md",
+      "match": true
+    },
+    {
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/backend/11-MONEY-SCALE-AND-ROUNDING.md",
+      "match": true
+    },
+    {
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/database/01-POSTGRESQL-ARCHITECTURE.md",
+      "match": true
+    },
+    {
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/database/02-FULL-DATABASE-SCHEMA.md",
+      "match": true
+    },
+    {
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/database/03-FINANCIAL-LEDGER-SCHEMA.md",
+      "match": true
+    },
+    {
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/database/09-AUDIT-FRAUD-REPORTING-SCHEMA.md",
+      "match": true
+    },
+    {
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/database/11-MIGRATION-STANDARDS.md",
+      "match": true
+    },
+    {
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/domains/17-REALTIME-NOTIFICATIONS.md",
+      "match": true
+    },
+    {
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/domains/21-AUDIT.md",
+      "match": true
+    },
+    {
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/infrastructure/03-NETWORK-AND-EDGE.md",
+      "match": true
+    },
+    {
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/infrastructure/08-OBSERVABILITY.md",
+      "match": true
+    },
+    {
+      "path": "supervision/FOUNDATION-DECISION-QUEUE.md",
+      "match": true
+    },
+    {
+      "path": "supervision/reviews/S1B/fex01/foundation-surface-map.md",
+      "match": true
+    },
+    {
+      "path": "supervision/reviews/S1B/foundation-exit/review.md",
+      "match": true
+    },
+    {
+      "path": "supervision/SUP-008-DB-FIXTURE-SECRET-SCOPE.md",
+      "match": true
+    },
+    {
+      "path": "supervision/SUP-009-FIXTURE-TLS-PROPOSAL-SCOPE.md",
+      "match": true
+    },
+    {
+      "path": "supervision/SUP-010-FIXTURE-STORE-ENCRYPTION-PROPOSAL.md",
+      "match": true
+    }
+  ],
+  "worksheet_identity": "07d51e6b2aa7ba308c1f760f21bbd1ba5ce7a26fad194f05f4225d39d18c84d7",
+  "review045_lead_identity": "supervision/monitoring/S1B-REV-045-identity.json",
+  "public_example_B_receipt_sha256": "7ff82cb508ce32d777bb8edf87ee481614cda1af7b4d25bf034828a0bb12c6b5",
+  "actions": [
+    "Assigned one bounded independent FEX03 review during author application repairs; incoming immutable repair takes priority.",
+    "No duplicate author resume or UI routing; fresh output from both UI tasks."
+  ],
+  "acceptance": "No new stage or application acceptance. Both045 findings open.",
+  "notification": "DONT_NOTIFY: repairs already disclosed to user; independent work progressing, existing environment input question pending."
+}

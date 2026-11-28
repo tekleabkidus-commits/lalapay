@@ -1,0 +1,32 @@
+{
+  "schema_version": 1,
+  "migration_id": "2026_09_09_203703_expand_state_event_storage",
+  "phase": "EXPAND",
+  "sql_sha256": "b7a732eb17284c5fd03f1f6a1b1d51b8cdfffa7baa16a508a873d1a09b7f5600",
+  "logical_change": "state_event_storage",
+  "transactional": true,
+  "idempotency": {
+    "retry_safe": true,
+    "strategy": "One PostgreSQL transaction; failure rolls back DDL. Before initial/retry run, qualified executor verifies absent objects or exact schema plus migration-recorder state. IF NOT EXISTS is not shape verification. Ambiguous committed DDL/recorder split requires inspected reconciliation; do not blindly replay triggers/functions."
+  },
+  "rollback": {
+    "strategy": "forward_only",
+    "previous_binary_compatibility": "Additive unused tables; previous binary and locks still require selection and an actual database compatibility run. Do not down-migrate."
+  },
+  "compatibility": {
+    "queue_payloads": "UNCHANGED",
+    "old_reader_behavior": "No existing columns/routes/jobs changed; N-1 artifact and meaningful database path NOT_RUN."
+  },
+  "tables": {
+    "public.transaction_state_events": {
+      "size": "new",
+      "size_evidence": "Authoring: no prior application migration creates this table; actual target absence must be verified before execution."
+    }
+  },
+  "indexes": {
+    "ix_tse_resource": {
+      "table": "public.transaction_state_events",
+      "consumer_query": "Source financial resource transition timeline with explicit tenant predicate"
+    }
+  }
+}

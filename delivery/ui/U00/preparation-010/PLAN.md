@@ -1,0 +1,7 @@
+# Existing app copy preparation
+
+Continue source-ready U0 under source2.1.0 and Playbook/Kit1.0.1. First migrate existing backoffice, SaaS administration and checkout shell copy into typed English catalogs with caller-supplied pack props. Preserve exact default wording and interaction/data behavior. Separate each application component from its bootstrap so the test-only harness can exercise actual caller packs; application builds continue importing only their own components. No tenant languages, translation approval, pack endpoints or authenticated context are invented.
+
+Use an explicit AST extraction only on these three reviewed source files: visible JSX text, known copy attributes, and existing English presentation literals. Save the exact extraction ledger and before/after source identities, inspect resulting catalogs and retain unresolved text separately. Agent legacy copy/API-client/helper copy remain a distinct next migration; do not claim all shipped copy is complete. Check the current full suite and actual 2x caller-copy layout at mobile/tablet/desktop for these applications. No new tests that merely mirror key dictionaries.
+
+B008's exact scoped closure and verified 910-file manifest are captured in B008-CLOSURE.json. Include it in all ten next normal execution/handoff appends. Keep009 immutable and consume its pending B review separately. Remaining source-defined financial dialogs/states and U0.01 exact reconciliation remain owned work; E0 gates authenticated runtime fixtures, not preparation.

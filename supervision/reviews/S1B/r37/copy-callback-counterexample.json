@@ -1,0 +1,29 @@
+{
+  "exact_builtin_dict": true,
+  "valid_clock_field_count": 3,
+  "deleted_slots": 256,
+  "custom_equality_called_inside_copy": 2,
+  "candidate_stack": [
+    {
+      "name": "assess_catalog",
+      "line": 138,
+      "source": "p=_normalize(value); raw=_canonical(p)"
+    },
+    {
+      "name": "_normalize",
+      "line": 97,
+      "source": "clock=_obj(p['clock'],('epoch_id','monotonic_ns','status'))"
+    },
+    {
+      "name": "_obj",
+      "line": 28,
+      "source": "result=value.copy()"
+    }
+  ],
+  "worker_waited_in_foreign_equality_before_schema_rejection": true,
+  "final_result": [
+    "CATALOG_PUBLIC_SCHEMA_INVALID"
+  ],
+  "all_workers_finished": true,
+  "scope": "Actual Python builtin dictionary copy behavior with bounded synthetic callback; no I/O or runtime effects"
+}

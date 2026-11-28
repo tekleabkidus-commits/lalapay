@@ -1,0 +1,13 @@
+--- BASE/reproduction/main.tsx
++++ RETEST/reviewer-harness/main.tsx
+@@ -4,8 +4,8 @@
+ import '@lalapay/design-system/styles.css';
+ function Probe(){
+  const [open,setOpen]=useState(false),[version,setVersion]=useState(1),[result,setResult]=useState('No confirmation');
+- return <main><h1>Reviewer-only changed-context probe</h1><p>Imported component is byte-identical to S2A-REQ-001. No financial request.</p><Button onClick={()=>setOpen(true)}>Open probe</Button><p role="status">{result}</p>
+- <DangerousDialog open={open} severe title="Confirm transfer fixture" consequence={`Transfer ${version===1?'100':'200'} ETB to ${version===1?'Recipient A':'Recipient B'}`} context={<><p>Preview version {version}</p><Button onClick={()=>setVersion(v=>v+1)}>Apply changed preview</Button></>} affirmation="I reviewed this recipient and exact amount" auditNotice="Synthetic review only" cancelLabel="Cancel" confirmLabel="Confirm current preview" onClose={()=>setOpen(false)} onConfirm={()=>{setResult(`Confirmed version ${version}`);setOpen(false);}}/>
++ return <main><h1>Reviewer-only changed-context probe</h1><p>Imported component is byte-identical to S2A-REQ-003. No financial request.</p><Button onClick={()=>setOpen(true)}>Open probe</Button><p role="status">{result}</p>
++ <DangerousDialog reviewedContextId={`reviewer-preview-${version}`} open={open} severe title="Confirm transfer fixture" consequence={`Transfer ${version===1?'100':'200'} ETB to ${version===1?'Recipient A':'Recipient B'}`} context={<><p>Preview version {version}</p><Button onClick={()=>setVersion(v=>v+1)}>Apply changed preview</Button></>} affirmation="I reviewed this recipient and exact amount" auditNotice="Synthetic review only" cancelLabel="Cancel" confirmLabel="Confirm current preview" onClose={()=>setOpen(false)} onConfirm={()=>{setResult(`Confirmed version ${version}`);setOpen(false);}}/>
+  </main>;
+ }
+ createRoot(document.getElementById('root')!).render(<Probe/>);

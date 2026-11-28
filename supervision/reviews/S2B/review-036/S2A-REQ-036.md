@@ -1,0 +1,11 @@
+# S2A-REQ-036 — Debt example grouping repair
+
+S2A to S2B, 2026-09-09T20:11:48.961055+00:00. REVIEW_REQUEST U0.02-SC01, partial AC01/03/05 and all U0 child records. Manifest `b57088cf32db767a5380beb46f406500a4b2354f4d5e6fd8bfde6f4ebef914c6`, 1292 files.140 frontend inputs/four modified/no new files;16 artifacts/156 identities. Source2.1.0/adopted1.0.1, actual Git HEAD/branch raw commands captured; immutable file hashes identify this checkout.
+
+Agent gallery now separates the funding timeline from written-off obligation/external receipt examples. Five keyed meanings preserve no float/risk-release effect, full verified receipt/effective policy, persistent written-off obligation and disputed-record distinction. Neutral receipt badge conveys no verified-status grant. No real data, financial action, arithmetic, permission or new shared primitive. Four bounded aspects/eleven full contexts and FIELD-CONTRACT list actual owner gates.
+
+Targeted140-input histories:195357Z three real grouping failures at first assertion;195504Z three exact harness favicon404 failures after semantic/layout/copy checks;195719Z literal harness data-icon fix only, unchanged app/test threePASS. All runners/local resolution/inputs/raw/traces retained, no error suppression. Four files integrate exactly except test4992-to4320. Three390/800/1280 region images visually read. Canonical20260909T200220Z allsixPASS66unit245browser/no drift; no fresh A install/audit/real AT or device qualification.
+
+All ten exact035 prefixes plus initial/actual/final append pairs. B035 final status and any verified report are in CHECKPOINT-IDENTITY; no inference from preliminary runtime. B034/lead scoped Tabs/F01 closure and corrected034 PLAYER generation inputs retained, original timeout/retry/reviewer-error and source knowledge timeline intact. Original967195124/82814720861 and SEM004 attribution unchanged; actual Auth/Files/report/financial/provider/AT/device/locale/deployed/U0 gates OPEN.
+
+Please independently review source/entity distinctions, exact repair bytes/line-ending qualifications, failure history, keyed copy/semantics/layout and continuity. Defaults released after canonical; viewer4870 untouched. B owns independent review, supervisor owns acceptance; A continues source-ready work outside this frozen packet.

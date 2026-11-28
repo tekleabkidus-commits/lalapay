@@ -1,0 +1,68 @@
+---
+doc_id: frontend/01
+doc_version: 1.0.1
+status: NORMATIVE
+changed_on: 2026-09-06
+change_ref: CHG-0008
+supersedes: 1.0.0
+---
+
+# FRONTEND 01 — FRONTEND ARCHITECTURE
+## Application boundaries, bundle strategy, shared packages, and cross-cutting frontend rules
+
+**Classification:** NORMATIVE for boundaries, bundle/auth/deployment decisions, and cross-cutting rules. Per-app UX: `frontend/02–05`. Realtime client: `frontend/06`. State: `frontend/08`. Security: `frontend/09`.
+**Source requirements:** Spec §11A, §28 (iframe), §37A.6–7; master prompt §7.1–7.2; `backend/02 §6` surfaces.
+
+---
+
+## 1. Purpose
+
+Fix how many frontend applications exist, how they share code, where their auth/deployment boundaries sit, and the rules every app obeys — so four very different audiences (SaaS staff, tenant staff, agents, players-in-iframes) never leak into each other's bundles or trust models.
+
+## 2. Applications & boundary decision (normative)
+
+```text
+apps/
+  agent-portal/     React+TS, responsive PWA          — auth:agent surface
+  backoffice/       React+TS desktop-first responsive — auth:tenant_user surface
+  saas-admin/       React+TS                          — auth:saas_user surface
+  iframe-checkout/  React+TS, ultra-light bundle      — session-token surface
+packages/
+  design-system/    tokens, primitives, composite components, a11y baked in
+  api-client/       typed client generated from API contracts (api/03–06),
+                    error-catalog types (api/09), money/decimal types
+  realtime-client/  connection mgr, envelope types, sync protocol (frontend/06)
+  shared-utils/     formatting (money/date/masking), i18n runtime
+```
+
+**Decision: four separate applications (separate bundles, separate deployments) in one monorepo with shared packages** — not one app with route boundaries. Rationale: (a) hard auth-model separation — a bundle can only mishandle credentials it contains; the iframe bundle contains no staff/agent auth code at all; (b) blast-radius: a backoffice deploy cannot break player checkout; (c) payload: iframe-checkout must stay small on hostile mobile networks and must not ship dashboard dependencies; (d) CSP/embedding: iframe ships frame-ancestors-driven policy, the other three ship deny-framing (`frontend/09`) — irreconcilable in one app. Shared *packages* (not shared *runtime*) give consistency without coupling.
+
+## 3. Deployment boundaries
+
+Separate build artifacts and hostnames per app (`app.{platform}`, `office.{tenant-domain}`, `admin.{platform}`, `checkout.{platform}` + tenant path/branding); versioned static assets; iframe-checkout versioning is backward-tolerant within a session's lifetime (a session started on vN must complete if vN+1 deploys — asset retention window). Env/config injection at build+runtime per `infrastructure/02`; no secrets in any bundle ever.
+
+## 4. Cross-cutting rules (normative for all four apps)
+
+1. **No financial truth client-side** (Spec §29.4): amounts, states, eligibility all render server data; client computes nothing money-relevant except display formatting via shared decimal utils (no float math — parity with §30.10).
+2. **Versions on every action:** components carry `resource_version`/`assignment_version`/`reason_version` from the last fetch into every mutation (`frontend/08 §5`); 409s auto-refetch (error-envelope `resource_version`, `api/09 §1`).
+3. **Idempotency keys** minted per user intent at the interaction layer (`frontend/08 §6`).
+4. **Error handling** switches on catalog `code` only; localized copy per code; correlation_id surfaced in support-facing error details.
+5. **Masking by default:** unmasked sensitive renders only behind explicit permissioned reveal components (audited server-side).
+6. **A11y + responsiveness** per `frontend/10` are design-system-level defaults, not per-app afterthoughts.
+7. **i18n** runtime in shared-utils; all copy keyed; tenant language packs.
+
+## 5. Component architecture baseline (per app; detail in each UX doc)
+
+Design-system primitives (buttons, inputs, badges, dialogs incl. dangerous-action confirm pattern, drawers, toasts) → composite components (data tables with server pagination/filter/sort, entity cards, status badges bound to the state-machine constant maps, timeline, notification center, filter bars, empty/loading/error/skeleton states, permission-gated wrappers) → app pages. Tables virtualize beyond threshold; permission-gated wrappers hide-or-disable per UX policy with server as truth regardless.
+
+## 6. Testing strategy (frontend-wide)
+
+Design-system: visual regression + a11y automation. Apps: component tests for state-machine renders (every status → correct badge/actions from the constants map), contract-mock integration tests against api-client types, E2E per `qa/10` critical journeys, error-code handling matrix (every catalog code has a rendering).
+
+## 7. Acceptance criteria
+
+Four bundles build/deploy independently; iframe bundle size budget enforced in CI; no cross-app imports (lint); error-code and event-type maps generated from backend constants (drift fails CI); a11y automation green at design-system level.
+
+## 8. Dependencies / implementation notes
+
+`api/03–06/09`, `domains/17`, `frontend/06/08/09/10`, `infrastructure/02/11`. Monorepo tooling: workspace-based (pnpm workspaces or equivalent); generated api-client is the single API access path (raw fetch outside it is lint-banned).

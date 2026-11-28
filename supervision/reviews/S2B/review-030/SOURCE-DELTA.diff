@@ -1,0 +1,91 @@
+--- REQ029/frontend/packages/design-system/src/primitives.tsx
++++ REQ030/frontend/packages/design-system/src/primitives.tsx
+@@ -79,9 +79,15 @@
+  * Optional editableContextId identifies local draft fields. Changes synchronously clear
+  * affirmation while keeping the editor mounted/focused; revisiting an earlier value
+  * never restores its previous consent. External facts still use reviewedContextId.
++ * Dialog-owned title, audit/button labels, severity and severe keyboard guidance also
++ * reset consent by resolved value. Equal/unused copy and busy/disabled changes do not.
++ * Callers still identify domain context/consequences; local editable consequence changes
++ * must keep their editor mounted through editableContextId, not a ReactNode-derived key.
+  */
+ export function DangerousDialog(props:DangerousDialogProps) {
+-  return <ReviewedDangerousDialog key={props.reviewedContextId} {...props}/>;
++  const t=useComponentText();
++  const reviewIdentity=JSON.stringify([props.reviewedContextId,props.title,props.auditNotice,props.cancelLabel,props.confirmLabel,!!props.severe,props.severe?t('severeKeyboard'):null]);
++  return <ReviewedDangerousDialog key={reviewIdentity} {...props}/>;
+ }
+ function ReviewedDangerousDialog({open,editableContextId,title,consequence,context,affirmation,auditNotice,cancelLabel,confirmLabel,onClose,onConfirm,severe=false,busy=false,confirmDisabled=false}:DangerousDialogProps) {
+   const t=useComponentText();const [review,setReview]=useState({editableContextId,affirmed:false});const id=useId();
+
+--- REQ029/frontend/tests/browser/shared-review-copy.spec.ts
++++ REQ030/frontend/tests/browser/shared-review-copy.spec.ts
+@@ -0,0 +1,39 @@
++import {test as base,expect,type Page} from '@playwright/test';
++import {componentCopy} from '../../packages/design-system/src/component-copy';
++import {depositCopy} from '../../apps/agent-portal/src/deposit-copy';
++import {confirmationCopy} from '../../apps/backoffice/src/confirmation-copy';
++const url='http://127.0.0.1:4320';
++const test=base.extend<{clientErrors:void}>({clientErrors:[async({page},use)=>{const errors:string[]=[],writes:string[]=[];page.on('pageerror',error=>errors.push(error.message));page.on('console',message=>{if(message.type()==='error')errors.push(message.text());});page.on('request',request=>{if(!['GET','HEAD'].includes(request.method()))writes.push(request.method());});await page.route('**/favicon.ico',route=>route.fulfill({status:204}));await use();expect(errors).toEqual([]);expect(writes).toEqual([]);},{auto:true}]});
++async function send(page:Page,event:string,detail:unknown){await page.evaluate(({event,detail})=>window.dispatchEvent(new CustomEvent(event,{detail})),{event,detail});}
++const defaults={title:'Review supplied context',auditNotice:'Local review only; no audit event is sent.',cancelLabel:'Cancel review',confirmLabel:'Complete review'};
++for(const key of ['title','auditNotice','cancelLabel','confirmLabel','severeKeyboard','severe'] as const)test(`shared ${key} change and restoration require fresh consent and preserve editable draft`,async({page})=>{
++ await page.goto(`${url}/?reviewcopy`);const opener=page.getByRole('button',{name:'Open review',exact:true});await opener.click();const dialog=page.getByRole('dialog'),box=dialog.getByRole('checkbox'),input=dialog.getByRole('textbox',{name:'Review draft',exact:true});await input.fill('Preserve this local input.');
++ let confirm:string=defaults.confirmLabel,cancel:string=defaults.cancelLabel;
++ const changed=key==='severe'?false:key==='severeKeyboard'?`Current wording: ${componentCopy.severeKeyboard}`:`Current wording: ${defaults[key]}`;
++ for(const restoring of [false,true]){
++  await box.check();await expect(dialog.getByRole('button',{name:confirm,exact:true})).toBeEnabled();await input.focus();
++  const update=key==='severe'?{severe:restoring}:key==='severeKeyboard'?{component:restoring?{}:{severeKeyboard:changed}}:{copy:restoring?{}:{[key]:changed}};
++  await send(page,'fixture-review-copy',update);
++  if(key==='title')await expect(dialog).toHaveAccessibleName(restoring?defaults.title:String(changed));
++  else if(key==='severe')await expect(dialog.getByText(componentCopy.severeKeyboard,{exact:true})).toHaveCount(restoring?1:0);
++  else if(key==='severeKeyboard')await expect(dialog.getByText(restoring?componentCopy.severeKeyboard:String(changed),{exact:true})).toBeVisible();
++  else if(key==='auditNotice')await expect(dialog.getByText(restoring?defaults.auditNotice:String(changed),{exact:true})).toBeVisible();
++  if(key==='confirmLabel')confirm=restoring?defaults.confirmLabel:String(changed);if(key==='cancelLabel')cancel=restoring?defaults.cancelLabel:String(changed);
++  await expect(box).not.toBeChecked();await expect(dialog.getByRole('button',{name:confirm,exact:true})).toBeDisabled();await expect(dialog.getByRole('button',{name:cancel,exact:true})).toBeFocused();await expect(input).toHaveValue('Preserve this local input.');
++  await box.check();await input.focus();await send(page,'fixture-review-copy',update);await expect(box).toBeChecked();await expect(input).toBeFocused();
++ }
++ await send(page,'fixture-review-copy',{outside:'An unrelated heading',component:{revisionTitle:'Unused revision copy'}});await expect(box).toBeChecked();await expect(input).toBeFocused();await expect(dialog.getByRole('button',{name:defaults.confirmLabel,exact:true})).toBeEnabled();
++ await dialog.getByRole('button',{name:defaults.cancelLabel,exact:true}).click();await expect(opener).toBeFocused();await opener.click();await expect(box).not.toBeChecked();await expect(input).toHaveValue('Preserve this local input.');
++});
++
++test('actual custom deposit title changes and restores without keeping checkbox consent',async({page})=>{
++ await page.goto(`${url}/?deposit=downward`);const opener=page.locator('#deposit-dialog-examples').getByRole('button',{name:depositCopy.customAction,exact:true});await opener.click();const dialog=page.getByRole('dialog'),input=dialog.getByRole('textbox',{name:depositCopy.amount,exact:true}),box=dialog.getByRole('checkbox');const value=await input.inputValue();
++ for(const copy of [{customTitle:`Current wording: ${depositCopy.customTitle}`},{}]){await box.check();await expect(dialog.getByRole('button',{name:depositCopy.confirm,exact:true})).toBeEnabled();await input.focus();await send(page,'fixture-deposit-update',{copy});await expect(box).not.toBeChecked();await expect(dialog.getByRole('button',{name:depositCopy.cancel,exact:true})).toBeFocused();await expect(input).toHaveValue(value);await box.check();await input.focus();await send(page,'fixture-deposit-update',{copy});await expect(box).toBeChecked();await expect(input).toBeFocused();}
++ await dialog.getByRole('button',{name:depositCopy.cancel,exact:true}).click();await expect(opener).toBeFocused();
++});
++
++test('actual typed block title changes and restores without keeping checkbox consent or clearing the unchanged typed input',async({page})=>{
++ await page.goto(`${url}/?childcopy=backoffice`);const opener=page.locator('#typed-confirmations').getByRole('button',{name:confirmationCopy.block,exact:true});await opener.click();const dialog=page.getByRole('dialog'),input=dialog.getByRole('textbox'),box=dialog.getByRole('checkbox');await input.fill('REVIEW');
++ for(const copy of [{blockTitle:`Current wording: ${confirmationCopy.blockTitle}`},{}]){await box.check();await expect(dialog.getByRole('button',{name:confirmationCopy.confirm,exact:true})).toBeEnabled();await input.focus();await send(page,'fixture-child-copy',{confirmation:copy});await expect(box).not.toBeChecked();await expect(dialog.getByRole('button',{name:confirmationCopy.cancel,exact:true})).toBeFocused();await expect(input).toHaveValue('REVIEW');await box.check();await input.focus();await send(page,'fixture-child-copy',{confirmation:copy});await expect(box).toBeChecked();await expect(input).toBeFocused();}
++ await dialog.getByRole('button',{name:confirmationCopy.cancel,exact:true}).click();await expect(opener).toBeFocused();
++});
+
+--- REQ029/frontend/tests/harness/dialog/main.tsx
++++ REQ030/frontend/tests/harness/dialog/main.tsx
+@@ -1,3 +1,4 @@
++import {ReviewCopyHarness} from './ReviewCopyHarness';
+ import {OnBehalfHarness} from './OnBehalfHarness';
+ import {FrozenHarness} from './FrozenHarness';
+ import {WithdrawalHarness} from './WithdrawalHarness';
+@@ -22,4 +23,4 @@
+    affirmation="I reviewed this exact context" auditNotice="Synthetic component test; no request is sent." cancelLabel="Cancel" confirmLabel="Confirm current preview" onClose={()=>setOpen(false)} onConfirm={()=>{setConfirmations(n=>n+1);setOpen(false);}}/>
+  </main>;
+ }
+-createRoot(document.getElementById('root')!).render(new URLSearchParams(location.search).has('onbehalf')?<React.StrictMode><OnBehalfHarness/></React.StrictMode>:new URLSearchParams(location.search).has('frozen')?<React.StrictMode><FrozenHarness/></React.StrictMode>:new URLSearchParams(location.search).has('withdrawal')?<React.StrictMode><WithdrawalHarness/></React.StrictMode>:new URLSearchParams(location.search).has('deposit')?<React.StrictMode><DepositHarness/></React.StrictMode>:new URLSearchParams(location.search).has('childcopy')?<React.StrictMode><ChildCopyHarness/></React.StrictMode>:new URLSearchParams(location.search).has('appcopy')?<AppCopyHarness/>:new URLSearchParams(location.search).has('typed')?<TypedHarness/>:new URLSearchParams(location.search).has('collection')?<CollectionRepairHarness/>:<React.StrictMode>{new URLSearchParams(location.search).has('combobox')?<ComboboxHarness/>:<Harness/>}</React.StrictMode>);
++createRoot(document.getElementById('root')!).render(new URLSearchParams(location.search).has('reviewcopy')?<React.StrictMode><ReviewCopyHarness/></React.StrictMode>:new URLSearchParams(location.search).has('onbehalf')?<React.StrictMode><OnBehalfHarness/></React.StrictMode>:new URLSearchParams(location.search).has('frozen')?<React.StrictMode><FrozenHarness/></React.StrictMode>:new URLSearchParams(location.search).has('withdrawal')?<React.StrictMode><WithdrawalHarness/></React.StrictMode>:new URLSearchParams(location.search).has('deposit')?<React.StrictMode><DepositHarness/></React.StrictMode>:new URLSearchParams(location.search).has('childcopy')?<React.StrictMode><ChildCopyHarness/></React.StrictMode>:new URLSearchParams(location.search).has('appcopy')?<AppCopyHarness/>:new URLSearchParams(location.search).has('typed')?<TypedHarness/>:new URLSearchParams(location.search).has('collection')?<CollectionRepairHarness/>:<React.StrictMode>{new URLSearchParams(location.search).has('combobox')?<ComboboxHarness/>:<Harness/>}</React.StrictMode>);
+
+--- REQ029/frontend/tests/harness/dialog/ReviewCopyHarness.tsx
++++ REQ030/frontend/tests/harness/dialog/ReviewCopyHarness.tsx
+@@ -0,0 +1,11 @@
++import {useEffect,useState} from 'react';
++import {Button,DangerousDialog,DesignSystemCopyProvider,Field,type ComponentCopyPack} from '@lalapay/design-system';
++type Copy={title:string;auditNotice:string;cancelLabel:string;confirmLabel:string};
++const defaults:Copy={title:'Review supplied context',auditNotice:'Local review only; no audit event is sent.',cancelLabel:'Cancel review',confirmLabel:'Complete review'};
++type Update={copy?:Partial<Copy>;component?:ComponentCopyPack;severe?:boolean;outside?:string};
++/** Fixed caller identity tests the shared component's own text. No server or authority. */
++export function ReviewCopyHarness(){
++ const [open,setOpen]=useState(false),[copy,setCopy]=useState<Partial<Copy>>({}),[component,setComponent]=useState<ComponentCopyPack>({}),[severe,setSevere]=useState(true),[outside,setOutside]=useState('Outside heading'),[draft,setDraft]=useState(''),[count,setCount]=useState(0);
++ useEffect(()=>{const update=(event:Event)=>{const detail=(event as CustomEvent<Update>).detail;if(detail.copy)setCopy(detail.copy);if(detail.component)setComponent(detail.component);if(detail.severe!==undefined)setSevere(detail.severe);if(detail.outside!==undefined)setOutside(detail.outside);};window.addEventListener('fixture-review-copy',update);return()=>window.removeEventListener('fixture-review-copy',update);},[]);
++ return <DesignSystemCopyProvider pack={component}><main><h1>{outside}</h1><Button onClick={()=>setOpen(true)}>Open review</Button><p role="status">Completed local reviews: {count}</p><DangerousDialog {...defaults} {...copy} reviewedContextId="unchanged-synthetic-owner-context" editableContextId={draft} open={open} severe={severe} consequence="Review the supplied synthetic context; no command is sent." affirmation="I reviewed these values" context={<><p>Supplied reference FT-LOCAL-01</p><Field label="Review draft" value={draft} onChange={event=>setDraft(event.target.value)}/></>} onClose={()=>setOpen(false)} onConfirm={()=>{setCount(value=>value+1);setOpen(false);}}/></main></DesignSystemCopyProvider>;
++}

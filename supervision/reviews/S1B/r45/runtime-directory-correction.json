@@ -1,0 +1,35 @@
+{
+  "reason": "Isolated B copy had no generated bootstrap/cache; initial suite could not boot. Required writable runtime directories created only under B. Candidate source remains unchanged.",
+  "retained_failed_raw_log_sha256": "f6be971d5e4b3c915cdd8edc7ee10a5a9f6d8344436f48eeaa4bb639eab964c1",
+  "initial_result": "341 tests,2037 assertions,44 errors,2 failures,2 warnings; exit2",
+  "directories": [
+    {
+      "path": "application/bootstrap/cache",
+      "already_existed": false
+    },
+    {
+      "path": "application/storage/logs",
+      "already_existed": false
+    },
+    {
+      "path": "application/storage/framework/cache",
+      "already_existed": false
+    },
+    {
+      "path": "application/storage/framework/views",
+      "already_existed": false
+    },
+    {
+      "path": "application/storage/framework/sessions",
+      "already_existed": false
+    },
+    {
+      "path": "application/storage/framework/testing",
+      "already_existed": true
+    },
+    {
+      "path": "application/storage/app/private",
+      "already_existed": false
+    }
+  ]
+}

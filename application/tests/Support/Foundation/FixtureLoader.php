@@ -1,0 +1,56 @@
+<?php
+
+declare(strict_types=1);
+
+namespace Tests\Support\Foundation;
+
+use App\Kernel\Correlation\CorrelationId;
+use App\Kernel\Tenancy\TenantContext;
+use Illuminate\Database\ConnectionInterface;
+
+/** Explicit fresh A/B creation under a separately qualified loader, never app_migrate traffic. */
+final readonly class FixtureLoader
+{
+    public function __construct(private ConnectionInterface $db, private TenantContext $context) {}
+
+    /** @return array{A:int,B:int} */
+    public function load(string $expectedDisposableDatabase, string $qualifiedLoaderRole, RecordFoundationProof $references): array
+    {
+        if ($expectedDisposableDatabase === '' || in_array($expectedDisposableDatabase, ['postgres','template0','template1'], true)
+            || !preg_match('/\A[a-z][a-z0-9_]{0,62}\z/D', $qualifiedLoaderRole)
+            || in_array($qualifiedLoaderRole, ['app_migrate','app_rw','app_ro','postgres'], true)) {
+            throw new \InvalidArgumentException('Explicit disposable database and dedicated qualified loader identity required.');
+        }
+        if ($this->context->currentOrNull() !== null || $this->db->transactionLevel() !== 0) {
+            throw new \LogicException('Fixture load must start in a clean top-level execution.');
+        }
+        $identity = $this->db->selectOne('SELECT current_database() AS database, current_user AS role, session_user AS session_role', [], false);
+        if (!is_object($identity) || ($identity->database ?? null) !== $expectedDisposableDatabase
+            || ($identity->role ?? null) !== $qualifiedLoaderRole || ($identity->session_role ?? null) !== $qualifiedLoaderRole) {
+            throw new \LogicException('Fixture connection identity differs from the qualified execution plan.');
+        }
+        return $this->db->transaction(function () use ($references): array {
+            // Catalog setup belongs to qualified global provisioning, with its own
+            // truthful SaaS-scope audit. This loader cannot silently create/alter it.
+            $currency = $this->db->selectOne("SELECT code, minor_units FROM public.currencies WHERE code = 'ETB' AND minor_units = 2 AND enabled = TRUE", [], false);
+            if (!is_object($currency)) { throw new \LogicException('Source-defined enabled ETB/2 catalog prerequisite is absent.'); }
+            $ids = [];
+            foreach (['A' => $references->probeRef, 'B' => $references->eventId] as $label => $ref) {
+                $row = $this->db->selectOne("INSERT INTO public.tenants (public_ref, name, operating_currency, timezone) VALUES (?, ?, 'ETB', 'Africa/Addis_Ababa') RETURNING id",
+                    [$ref, 'E0 synthetic tenant '.$label], false);
+                if (!is_object($row) || !isset($row->id) || filter_var($row->id, FILTER_VALIDATE_INT, ['options' => ['min_range' => 1]]) === false) {
+                    throw new \LogicException('Fixture tenant insertion did not return an identity.');
+                }
+                $id = (int) $row->id;
+                $this->context->run($id, function () use ($id, $ref, $references): void {
+                    if (!$this->db->insert("INSERT INTO public.audit_events (tenant_id, actor_type, actor_id, action, entity_type, entity_id, after_value, reason, correlation_id) VALUES (?, 'SYSTEM', NULL, 'e0.fixture.tenant.created', 'TENANT', ?, ?::jsonb, 'Fresh synthetic fixture creation', ?)",
+                        [$this->context->current()->value, $id, json_encode(['public_ref' => $ref, 'operating_currency' => 'ETB', 'timezone' => 'Africa/Addis_Ababa'], JSON_THROW_ON_ERROR), $references->correlationId->value])) {
+                        throw new \RuntimeException('Fixture creation audit failed.');
+                    }
+                });
+                $ids[$label] = $id;
+            }
+            return $ids;
+        }, 1);
+    }
+}

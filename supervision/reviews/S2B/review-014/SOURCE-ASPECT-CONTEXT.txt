@@ -1,0 +1,51 @@
+SRC070-U0020 implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/frontend/01-FRONTEND-ARCHITECTURE.md
+47: 2. **Versions on every action:** components carry `resource_version`/`assignment_version`/`reason_version` from the last fetch into every mutation (`frontend/08 §5`); 409s auto-refetch (error-envelope `resource_version`, `api/09 §1`).
+48: 3. **Idempotency keys** minted per user intent at the interaction layer (`frontend/08 §6`).
+49: 4. **Error handling** switches on catalog `code` only; localized copy per code; correlation_id surfaced in support-facing error details.
+50: 5. **Masking by default:** unmasked sensitive renders only behind explicit permissioned reveal components (audited server-side).
+51: 6. **A11y + responsiveness** per `frontend/10` are design-system-level defaults, not per-app afterthoughts.
+52: 7. **i18n** runtime in shared-utils; all copy keyed; tenant language packs.
+53: 
+54: ## 5. Component architecture baseline (per app; detail in each UX doc)
+55: 
+56: Design-system primitives (buttons, inputs, badges, dialogs incl. dangerous-action confirm pattern, drawers, toasts) → composite components (data tables with server pagination/filter/sort, entity cards, status badges bound to the state-machine constant maps, timeline, notification center, filter bars, empty/loading/error/skeleton states, permission-gated wrappers) → app pages. Tables virtualize beyond threshold; permission-gated wrappers hide-or-disable per UX policy with server as truth regardless.
+57: 
+
+SRC072-U0042 implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/frontend/03-TENANT-BACKOFFICE-UX.md
+83: 
+84: Entry from Deposit Detail on PAYMENT_SUBMITTED with unavailable-agent context banner. **Confirm/Customized on behalf**: evidence mandatory + "this debits the agent's float — evidence must show the agent received the money" warning; maker/checker as §4 frame. **PNF on behalf**: single approver, evidence encouraged, standard PNF consequence copy.
+85: 
+86: ## 6. Cross-cutting staff UX rules
+87: 
+88: Dangerous actions use the design-system dangerous-dialog (type-to-confirm on the most severe: block, reversal, emergency); every mutation shows the audit note ("this action is recorded"); all lists virtualize + server-filter; every money figure uses the shared decimal renderer; masked-by-default everywhere with audited reveal components.
+89: 
+90: ## 7. Tests / acceptance criteria
+91: 
+92: Permission-render matrix generated from `security/03 §3` (every action node × permission present/absent); dual-flow E2E incl. self-approval block and hash-drift rejection; freeze-queue exit trio journeys; on-behalf journeys; emergency-control frozen-exemption copy assertion; reason-page protected-row lock tests; reports basis-label presence scan. Acceptance: zero staff mutation reachable without its catalog permission (route×permission audit), all dialogs' consequence copy matches domain-doc semantics (fixture-linked).
+93: 
+
+SRC079-U0019 implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/frontend/10-FRONTEND-ACCESSIBILITY-RESPONSIVENESS.md
+39: 
+40: Touch targets ≥ 44×44px with spacing (token-enforced on interactive primitives); destructive actions never edge-adjacent to primary ones on mobile layouts; swipe gestures always have button equivalents; long lists: virtualized with correct AT row semantics; pull-to-refresh mirrors the Refresh button (same reconciliation, `frontend/06 §4`).
+41: 
+42: ## 7. Responsive strategy (normative)
+43: 
+44: Token breakpoints (mobile <640 / tablet <1024 / desktop); **content-parity rule:** no capability exists only at one breakpoint — mobile collapses layout (tables→cards, sidebars→tabs/sheets), never removes actions; dialogs→full-screen sheets on mobile; density toggle on staff tables (desktop); iframe fluid within embed constraints (`frontend/05 §6`); orientation tolerated everywhere (no portrait-locking of function).
+45: 
+46: ## 8. Localization interplay
+47: 
+48: Layouts tolerate 1.5–2× string expansion; numerals/dates via shared-utils locale formatting (money stays decimal-string sourced); RTL readiness deferred but not precluded (logical CSS properties from day one — cheap now, painful later).
+49: 
+
+SRC079-U0021 implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/frontend/10-FRONTEND-ACCESSIBILITY-RESPONSIVENESS.md
+43: 
+44: Token breakpoints (mobile <640 / tablet <1024 / desktop); **content-parity rule:** no capability exists only at one breakpoint — mobile collapses layout (tables→cards, sidebars→tabs/sheets), never removes actions; dialogs→full-screen sheets on mobile; density toggle on staff tables (desktop); iframe fluid within embed constraints (`frontend/05 §6`); orientation tolerated everywhere (no portrait-locking of function).
+45: 
+46: ## 8. Localization interplay
+47: 
+48: Layouts tolerate 1.5–2× string expansion; numerals/dates via shared-utils locale formatting (money stays decimal-string sourced); RTL readiness deferred but not precluded (logical CSS properties from day one — cheap now, painful later).
+49: 
+50: ## 9. Tests / acceptance criteria
+51: 
+52: Design-system: axe-class automation + keyboard-walk tests per component + token contrast audit — release-gating at the package level. Apps: E2E keyboard journeys for the golden paths (deposit confirm, claim, frozen exit dual-flow, checkout deposit) — completable keyboard-only; screen-reader smoke scripts (NVDA/VoiceOver) per release on the financial dialogs; reduced-motion snapshot suite; breakpoint content-parity audit (generated: action inventory per screen equal across breakpoints); touch-target automated audit. Acceptance: zero serious/critical axe findings; parity audit green; the four golden keyboard journeys pass.
+53: 

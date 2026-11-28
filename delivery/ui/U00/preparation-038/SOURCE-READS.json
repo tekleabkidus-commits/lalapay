@@ -1,0 +1,843 @@
+{
+  "records": [
+    {
+      "unitId": "SRC077-U0001",
+      "docId": "frontend/08",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/frontend/08-FRONTEND-STATE-MANAGEMENT.md",
+      "fileSha256": "bd7b9d3ff37c8d349ca039c741aff17b532d92c564a57b3ad40c558e5d80f11a",
+      "startLine": 1,
+      "endLine": 8,
+      "text": "---\ndoc_id: frontend/08\ndoc_version: 1.2.1\nstatus: NORMATIVE\nchanged_on: 2026-09-06\nchange_ref: CHG-0008\nsupersedes: 1.2.0\n---",
+      "textSha256": "3d6eeaa4a0859fad9da3af7842bcd381c1e6cd8db3d8d931493cd3c67fbb1af4"
+    },
+    {
+      "unitId": "SRC077-U0002",
+      "docId": "frontend/08",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/frontend/08-FRONTEND-STATE-MANAGEMENT.md",
+      "fileSha256": "bd7b9d3ff37c8d349ca039c741aff17b532d92c564a57b3ad40c558e5d80f11a",
+      "startLine": 10,
+      "endLine": 10,
+      "text": "# FRONTEND 08 — FRONTEND STATE MANAGEMENT",
+      "textSha256": "57c6836e056c69eaffb3a5c511d308d9630d33b7f94f2562e200498d7cbd426d"
+    },
+    {
+      "unitId": "SRC077-U0003",
+      "docId": "frontend/08",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/frontend/08-FRONTEND-STATE-MANAGEMENT.md",
+      "fileSha256": "bd7b9d3ff37c8d349ca039c741aff17b532d92c564a57b3ad40c558e5d80f11a",
+      "startLine": 11,
+      "endLine": 11,
+      "text": "## State taxonomy, server-state discipline, version plumbing, and the idempotency-key lifecycle",
+      "textSha256": "02e91be83a8d79cc829953a043c0ab281d18b1e4d574699ad53408da866d0787"
+    },
+    {
+      "unitId": "SRC077-U0004",
+      "docId": "frontend/08",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/frontend/08-FRONTEND-STATE-MANAGEMENT.md",
+      "fileSha256": "bd7b9d3ff37c8d349ca039c741aff17b532d92c564a57b3ad40c558e5d80f11a",
+      "startLine": 13,
+      "endLine": 14,
+      "text": "**Classification:** NORMATIVE. Normative owner of client state rules across all four apps. Realtime integration: `frontend/06 §3`. Security constraints on storage: `frontend/09`.\n**Source requirements:** Spec §29.4, §11A.3–11A.5, §30.9–30.10; master prompt §7.12; `api/08–09`.",
+      "textSha256": "1be28156ef6581a69f3b200939fccb2d13fb6442d1c6820f3b106e66ea3d1b38"
+    },
+    {
+      "unitId": "SRC077-U0005",
+      "docId": "frontend/08",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/frontend/08-FRONTEND-STATE-MANAGEMENT.md",
+      "fileSha256": "bd7b9d3ff37c8d349ca039c741aff17b532d92c564a57b3ad40c558e5d80f11a",
+      "startLine": 16,
+      "endLine": 16,
+      "text": "---",
+      "textSha256": "cb3f91d54eee30e53e35b2b99905f70f169ed549fd78909d3dac2defc9ed8d3b"
+    },
+    {
+      "unitId": "SRC077-U0006",
+      "docId": "frontend/08",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/frontend/08-FRONTEND-STATE-MANAGEMENT.md",
+      "fileSha256": "bd7b9d3ff37c8d349ca039c741aff17b532d92c564a57b3ad40c558e5d80f11a",
+      "startLine": 18,
+      "endLine": 18,
+      "text": "## 1. Purpose",
+      "textSha256": "d554ba84b1559c01a9eb1628d110baa45b8e38e942fc3ac08a0a3bd32561b6c4"
+    },
+    {
+      "unitId": "SRC077-U0007",
+      "docId": "frontend/08",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/frontend/08-FRONTEND-STATE-MANAGEMENT.md",
+      "fileSha256": "bd7b9d3ff37c8d349ca039c741aff17b532d92c564a57b3ad40c558e5d80f11a",
+      "startLine": 20,
+      "endLine": 20,
+      "text": "Classify every piece of client state, fix who owns it and how long it lives, and make the two failure-prone plumbing concerns — versions and idempotency keys — mechanical rather than per-feature improvisation.",
+      "textSha256": "cc6094fb93e1ecfe82a60047a425004205bbc2c696100d46809bcd9e4c614f80"
+    },
+    {
+      "unitId": "SRC077-U0008",
+      "docId": "frontend/08",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/frontend/08-FRONTEND-STATE-MANAGEMENT.md",
+      "fileSha256": "bd7b9d3ff37c8d349ca039c741aff17b532d92c564a57b3ad40c558e5d80f11a",
+      "startLine": 22,
+      "endLine": 22,
+      "text": "## 2. State taxonomy (normative)",
+      "textSha256": "37a7803484ffacb9e3f12dd0aff87c33b745b783ea1fdbf5dbcfa81c2516a7d8"
+    },
+    {
+      "unitId": "SRC077-U0009",
+      "docId": "frontend/08",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/frontend/08-FRONTEND-STATE-MANAGEMENT.md",
+      "fileSha256": "bd7b9d3ff37c8d349ca039c741aff17b532d92c564a57b3ad40c558e5d80f11a",
+      "startLine": 24,
+      "endLine": 24,
+      "text": "| Class | Examples | Owner/store | Rules |",
+      "textSha256": "4b6e6268cb3b7bad08985f5484864da6641222d876b87178fa6ef7c9f71a1a25"
+    },
+    {
+      "unitId": "SRC077-U0010",
+      "docId": "frontend/08",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/frontend/08-FRONTEND-STATE-MANAGEMENT.md",
+      "fileSha256": "bd7b9d3ff37c8d349ca039c741aff17b532d92c564a57b3ad40c558e5d80f11a",
+      "startLine": 25,
+      "endLine": 25,
+      "text": "|---|---|---|---|",
+      "textSha256": "4da1ec6f47782090102dc16bda978efb5655fbf2ddce0f84ecf1faf79a930f2d"
+    },
+    {
+      "unitId": "SRC077-U0011",
+      "docId": "frontend/08",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/frontend/08-FRONTEND-STATE-MANAGEMENT.md",
+      "fileSha256": "bd7b9d3ff37c8d349ca039c741aff17b532d92c564a57b3ad40c558e5d80f11a",
+      "startLine": 26,
+      "endLine": 26,
+      "text": "| **Server state** | transactions, float numbers, accounts, reasons, ranks | server-state cache (query library) keyed by resource | never mutated locally; changes only via invalidate→re-fetch; TTL+event-driven; **the only source for decision-relevant renders** |",
+      "textSha256": "c963b303e10a183a4645ff63e151c611812494d249914b3736e0134b9a126c3d"
+    },
+    {
+      "unitId": "SRC077-U0012",
+      "docId": "frontend/08",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/frontend/08-FRONTEND-STATE-MANAGEMENT.md",
+      "fileSha256": "bd7b9d3ff37c8d349ca039c741aff17b532d92c564a57b3ad40c558e5d80f11a",
+      "startLine": 27,
+      "endLine": 27,
+      "text": "| **Local UI state** | open drawers, table filters, tabs | component/app store | free-form; never derived financial meaning |",
+      "textSha256": "878a6bec4322427cf13e6ef82865d07534d3cb72f7312270135bbac06be2a3c9"
+    },
+    {
+      "unitId": "SRC077-U0013",
+      "docId": "frontend/08",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/frontend/08-FRONTEND-STATE-MANAGEMENT.md",
+      "fileSha256": "bd7b9d3ff37c8d349ca039c741aff17b532d92c564a57b3ad40c558e5d80f11a",
+      "startLine": 28,
+      "endLine": 28,
+      "text": "| **Session state** | identity, permissions snapshot, tenant branding | app bootstrap cache | refreshed on auth events; permission snapshot is render-hinting only — server enforces (`frontend/01 §5`) |",
+      "textSha256": "b11308ddbe79f10bc145afdbfe4bd2303de13dfc171eefcf2f92741b9bd25405"
+    },
+    {
+      "unitId": "SRC077-U0014",
+      "docId": "frontend/08",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/frontend/08-FRONTEND-STATE-MANAGEMENT.md",
+      "fileSha256": "bd7b9d3ff37c8d349ca039c741aff17b532d92c564a57b3ad40c558e5d80f11a",
+      "startLine": 29,
+      "endLine": 29,
+      "text": "| **Realtime state** | connection status, last-sync ts, pending invalidations | realtime-client | per `frontend/06 §2` |",
+      "textSha256": "2442820057ff041cea8889fbcfc04008fb094bdfe2ddf7331058e20930efefab"
+    },
+    {
+      "unitId": "SRC077-U0015",
+      "docId": "frontend/08",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/frontend/08-FRONTEND-STATE-MANAGEMENT.md",
+      "fileSha256": "bd7b9d3ff37c8d349ca039c741aff17b532d92c564a57b3ad40c558e5d80f11a",
+      "startLine": 30,
+      "endLine": 30,
+      "text": "| **Cached reference data** | methods, reason lists (+versions), labels | server-state cache, longer TTL | version-bearing; 409s force refresh (`domains/11 §6`) |",
+      "textSha256": "27e42167f74d660f0bc67d7eefada4267d72e55c60c5e4538676aab27b358f89"
+    },
+    {
+      "unitId": "SRC077-U0016",
+      "docId": "frontend/08",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/frontend/08-FRONTEND-STATE-MANAGEMENT.md",
+      "fileSha256": "bd7b9d3ff37c8d349ca039c741aff17b532d92c564a57b3ad40c558e5d80f11a",
+      "startLine": 31,
+      "endLine": 31,
+      "text": "| **Form drafts** | manual-deposit wizard, config editors | in-memory (+ optional sessionStorage for non-sensitive fields only) | sensitive fields (refs, identifiers) never persisted; cleared on submit/expiry; drafts are inputs, never displayed as truth |",
+      "textSha256": "7915cba27381e129d765b70806d50f884729861bec87f2e49951044c1150e930"
+    },
+    {
+      "unitId": "SRC077-U0017",
+      "docId": "frontend/08",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/frontend/08-FRONTEND-STATE-MANAGEMENT.md",
+      "fileSha256": "bd7b9d3ff37c8d349ca039c741aff17b532d92c564a57b3ad40c558e5d80f11a",
+      "startLine": 33,
+      "endLine": 33,
+      "text": "**Prohibitions:** no financial state duplicated into mutable client stores; no localStorage for anything sensitive (`frontend/09`); no client-derived amounts/eligibility (Spec §29.4 list) — display math via shared decimal utils only.",
+      "textSha256": "9f50d4c39fd2cbad0b69bb6d8a8ee083e5401eabfd33efe43099e8c32fa97a3b"
+    },
+    {
+      "unitId": "SRC077-U0018",
+      "docId": "frontend/08",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/frontend/08-FRONTEND-STATE-MANAGEMENT.md",
+      "fileSha256": "bd7b9d3ff37c8d349ca039c741aff17b532d92c564a57b3ad40c558e5d80f11a",
+      "startLine": 35,
+      "endLine": 35,
+      "text": "## 3. Server-state cache rules",
+      "textSha256": "e3e3f093ba2b37a579f4b3a5b7c113b31011014f4afd1de4ada36340dc7858b8"
+    },
+    {
+      "unitId": "SRC077-U0019",
+      "docId": "frontend/08",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/frontend/08-FRONTEND-STATE-MANAGEMENT.md",
+      "fileSha256": "bd7b9d3ff37c8d349ca039c741aff17b532d92c564a57b3ad40c558e5d80f11a",
+      "startLine": 37,
+      "endLine": 37,
+      "text": "Normalized per-resource entries carrying `{data, resource_version, fetched_at}`; list queries store id+version projections referencing entries (one truth per resource across all views); invalidation by (resource_type, ref) from realtime or from any 409; background refetch on window focus for critical scopes; optimistic updates **prohibited for financial mutations** (server round-trip is the truth; UI shows in-flight state instead) — allowed only for trivial UI-preference writes.",
+      "textSha256": "58e9c1493c9ea0e76719509e9205fdf1d873960249c05d1c75eb12d6291ea9f1"
+    },
+    {
+      "unitId": "SRC077-U0020",
+      "docId": "frontend/08",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/frontend/08-FRONTEND-STATE-MANAGEMENT.md",
+      "fileSha256": "bd7b9d3ff37c8d349ca039c741aff17b532d92c564a57b3ad40c558e5d80f11a",
+      "startLine": 39,
+      "endLine": 39,
+      "text": "## 4. Version plumbing (normative)",
+      "textSha256": "51ba4dcba5498d7f67cd46042eb2dbe76aa281ae3034546a6328a79aaaf1bb50"
+    },
+    {
+      "unitId": "SRC077-U0021",
+      "docId": "frontend/08",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/frontend/08-FRONTEND-STATE-MANAGEMENT.md",
+      "fileSha256": "bd7b9d3ff37c8d349ca039c741aff17b532d92c564a57b3ad40c558e5d80f11a",
+      "startLine": 41,
+      "endLine": 41,
+      "text": "Every fetched resource exposes its versions; every mutation component reads them from the cache entry **at submit time** (not from mount-time props — stale-prop hazard); the api-client attaches them to the request DTO; on 409 the client auto-invalidates from the error envelope's `resource_version` and re-renders — the user re-confirms against fresh state (never auto-resubmit; `domains/11 §6.6` generalized to all versioned actions).",
+      "textSha256": "b4fe726cfb7804bdb24d17d361ac64ec60f06cd882701acd56e9fc39158bba1f"
+    },
+    {
+      "unitId": "SRC077-U0022",
+      "docId": "frontend/08",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/frontend/08-FRONTEND-STATE-MANAGEMENT.md",
+      "fileSha256": "bd7b9d3ff37c8d349ca039c741aff17b532d92c564a57b3ad40c558e5d80f11a",
+      "startLine": 43,
+      "endLine": 43,
+      "text": "## 5. Idempotency-key lifecycle (normative)",
+      "textSha256": "34d8d81a9ef5beefb498f9d9de0afd2560b6d3e09e3f5e473bd38f10cef512b1"
+    },
+    {
+      "unitId": "SRC077-U0023",
+      "docId": "frontend/08",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/frontend/08-FRONTEND-STATE-MANAGEMENT.md",
+      "fileSha256": "bd7b9d3ff37c8d349ca039c741aff17b532d92c564a57b3ad40c558e5d80f11a",
+      "startLine": 45,
+      "endLine": 51,
+      "text": "```text\nUser intent begins (opens confirm dialog / starts wizard final step)\n→ mint key (uuid) bound to that intent instance\nRetry of the SAME intent (network error, MFA step-up replay) → SAME key\nUser cancels/edits inputs → intent ends → next attempt = NEW key\nSuccess/definitive rejection → key retired\n```",
+      "textSha256": "49d505702b66a2a3c7edabfc4e92d86131f55516c10fe33dd35a5685eeb3965c"
+    },
+    {
+      "unitId": "SRC077-U0024",
+      "docId": "frontend/08",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/frontend/08-FRONTEND-STATE-MANAGEMENT.md",
+      "fileSha256": "bd7b9d3ff37c8d349ca039c741aff17b532d92c564a57b3ad40c558e5d80f11a",
+      "startLine": 53,
+      "endLine": 53,
+      "text": "Implementation: `useIntent()` hook owns mint/retire; the api-client requires a key on mutation endpoints flagged mandatory (`api/08 §3`) — omitting it is a type error. MFA `MFA_REAUTH_REQUIRED` replays through the same intent (key preserved), matching `api/09 §3.3`.",
+      "textSha256": "310119ed17cbc1a92b45f167b54c894b9ea401b652f9cd0d8ddbd253865812d6"
+    },
+    {
+      "unitId": "SRC077-U0025",
+      "docId": "frontend/08",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/frontend/08-FRONTEND-STATE-MANAGEMENT.md",
+      "fileSha256": "bd7b9d3ff37c8d349ca039c741aff17b532d92c564a57b3ad40c558e5d80f11a",
+      "startLine": 55,
+      "endLine": 55,
+      "text": "## 6. Mutation UX states",
+      "textSha256": "3761d60ef19be082ceb5bed21ff7903488908e1674eb791305504a3cc4cd9fa4"
+    },
+    {
+      "unitId": "SRC077-U0026",
+      "docId": "frontend/08",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/frontend/08-FRONTEND-STATE-MANAGEMENT.md",
+      "fileSha256": "bd7b9d3ff37c8d349ca039c741aff17b532d92c564a57b3ad40c558e5d80f11a",
+      "startLine": 57,
+      "endLine": 57,
+      "text": "Every financial mutation renders: idle → confirming (dangerous-action dialog where classed) → in-flight (button locked, spinner, no duplicate submits — key protects anyway; UI prevents anxiety-clicks) → terminal (success invalidates affected scopes; failure maps catalog code to inline guidance). In-flight across navigation: intents survive route changes within the session; abandoned in-flight resolves via cache invalidation when the event lands.",
+      "textSha256": "559ea93d1b8ea6546af6d25a6f6f42e54929615f6d2b70c42e4c0d8b026582f5"
+    },
+    {
+      "unitId": "SRC077-U0027",
+      "docId": "frontend/08",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/frontend/08-FRONTEND-STATE-MANAGEMENT.md",
+      "fileSha256": "bd7b9d3ff37c8d349ca039c741aff17b532d92c564a57b3ad40c558e5d80f11a",
+      "startLine": 59,
+      "endLine": 59,
+      "text": "## 7. Persistence & hygiene",
+      "textSha256": "212cde4b38c46af443756ac56bcdc718cb3d2f91ec3d360bcc1a81689f68a421"
+    },
+    {
+      "unitId": "SRC077-U0028",
+      "docId": "frontend/08",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/frontend/08-FRONTEND-STATE-MANAGEMENT.md",
+      "fileSha256": "bd7b9d3ff37c8d349ca039c741aff17b532d92c564a57b3ad40c558e5d80f11a",
+      "startLine": 61,
+      "endLine": 61,
+      "text": "On logout/session-expiry: purge all caches, drafts, keys. On tenant-branding/user switch (SaaS impersonation): full cache namespace reset (tenant-keyed cache namespaces prevent bleed — mirror of `security/04 §3.6` client-side). Memory bounds: LRU caps per store; list virtualization pairs with windowed cache retention.",
+      "textSha256": "18620633100ddae247fa3194aa27e715d52c311beddc29660520b6e31028356e"
+    },
+    {
+      "unitId": "SRC077-U0029",
+      "docId": "frontend/08",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/frontend/08-FRONTEND-STATE-MANAGEMENT.md",
+      "fileSha256": "bd7b9d3ff37c8d349ca039c741aff17b532d92c564a57b3ad40c558e5d80f11a",
+      "startLine": 63,
+      "endLine": 63,
+      "text": "## 8. Tests / acceptance criteria",
+      "textSha256": "20e48c5b5ab47c740c7be2120a5859422a916fc54ca9d496d8be8f55601a9228"
+    },
+    {
+      "unitId": "SRC077-U0030",
+      "docId": "frontend/08",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/frontend/08-FRONTEND-STATE-MANAGEMENT.md",
+      "fileSha256": "bd7b9d3ff37c8d349ca039c741aff17b532d92c564a57b3ad40c558e5d80f11a",
+      "startLine": 65,
+      "endLine": 65,
+      "text": "Version-plumbing suite: stale-prop regression (mutate after background refresh ⇒ submits latest version); 409 auto-refetch + no-auto-resubmit; idempotency lifecycle matrix (retry-same-key, edit-new-key, step-up-same-key) with network mocks asserting key headers; optimistic-update ban lint (mutation hooks for financial endpoints reject optimistic config); draft-hygiene (sensitive fields absent from any storage API — automated storage scan in E2E); logout purge completeness. Acceptance: api-client type-level key enforcement in place; single-truth property (two views of one resource render identical data by construction) demonstrated in tests.",
+      "textSha256": "3db20ae7a5f1e1bc9d661390c93689145d0dc81dece5ddb55fe86d18f97e157a"
+    },
+    {
+      "unitId": "SRC077-U0031",
+      "docId": "frontend/08",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/frontend/08-FRONTEND-STATE-MANAGEMENT.md",
+      "fileSha256": "bd7b9d3ff37c8d349ca039c741aff17b532d92c564a57b3ad40c558e5d80f11a",
+      "startLine": 67,
+      "endLine": 67,
+      "text": "## 9. Dependencies / implementation notes",
+      "textSha256": "3757d300af445e9b31b5467ad68d5ba1bc525c5e079b854d632352e4a28c187a"
+    },
+    {
+      "unitId": "SRC077-U0032",
+      "docId": "frontend/08",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/frontend/08-FRONTEND-STATE-MANAGEMENT.md",
+      "fileSha256": "bd7b9d3ff37c8d349ca039c741aff17b532d92c564a57b3ad40c558e5d80f11a",
+      "startLine": 69,
+      "endLine": 69,
+      "text": "`frontend/01/06/09`, `api/08–09`, `domains/11/17`. Implementation: TanStack-Query-class library for the server-state cache (adapter-wrapped so the discipline, not the library, is the contract); stores per app remain minimal — most \"state management\" is cache configuration, by design.",
+      "textSha256": "b5abc8edca06f9882f9214ee3eedaa526f39a4a76dfe4aa6478b45e2a219ebd9"
+    },
+    {
+      "unitId": "SRC077-U0033",
+      "docId": "frontend/08",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/frontend/08-FRONTEND-STATE-MANAGEMENT.md",
+      "fileSha256": "bd7b9d3ff37c8d349ca039c741aff17b532d92c564a57b3ad40c558e5d80f11a",
+      "startLine": 72,
+      "endLine": 72,
+      "text": "**CHG-0005 additions:** `NORMATIVE:` money strings held in state are the `backend/11 §6` exact-scale form and are submitted unchanged — the client never performs monetary arithmetic, rounding, or re-formatting of a submitted amount (display formatting is a rendering concern, never parsed back — `backend/11 §8`). `NORMATIVE:` the **effective-feature projection** (keys → effective ON/OFF + config) is server state delivered with the bootstrap/`/sync/state` and invalidated by `tenant.feature_changed`; affordances read it; a `FEATURE_DISABLED` response triggers invalidate-and-refetch (`domains/28 §5.4`).",
+      "textSha256": "708dbba521bfeba9331a6854d903b0c2184ed1873d4ae0241c1ff8cb0579736e"
+    },
+    {
+      "unitId": "SRC077-U0034",
+      "docId": "frontend/08",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/frontend/08-FRONTEND-STATE-MANAGEMENT.md",
+      "fileSha256": "bd7b9d3ff37c8d349ca039c741aff17b532d92c564a57b3ad40c558e5d80f11a",
+      "startLine": 74,
+      "endLine": 74,
+      "text": "## 10. Immutable artifact and financial-preview caches (CHG-0007)",
+      "textSha256": "9c5ea4e5929d532fe0cf67ab522fba90ad81ea4af43d681f6e1f2e63d21f7fa4"
+    },
+    {
+      "unitId": "SRC077-U0035",
+      "docId": "frontend/08",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/frontend/08-FRONTEND-STATE-MANAGEMENT.md",
+      "fileSha256": "bd7b9d3ff37c8d349ca039c741aff17b532d92c564a57b3ad40c558e5d80f11a",
+      "startLine": 76,
+      "endLine": 76,
+      "text": "Cache FINAL statements by tenant + day/report kind + revision (and cursor), not just day. Store their immutable header/row/totals payload as received; live transaction resources must not mutate a saved statement projection. Latest-revision metadata has a separate invalidatable key and surfaces a correction notice. Unavailable/stale metric envelopes retain their availability flags; never coerce null to zero.",
+      "textSha256": "9f3beca4c7494a1b84946fe874cd2efecf308ecf67093ebeeda1a8f42f618463"
+    },
+    {
+      "unitId": "SRC077-U0036",
+      "docId": "frontend/08",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/frontend/08-FRONTEND-STATE-MANAGEMENT.md",
+      "fileSha256": "bd7b9d3ff37c8d349ca039c741aff17b532d92c564a57b3ad40c558e5d80f11a",
+      "startLine": 78,
+      "endLine": 78,
+      "text": "Transfer previews and debt-case approval payloads are versioned server state. Changes to amount/recipient end the transfer intent and require a fresh preview; worse recovery/availability consequences require explicit reconfirmation. Both transfers and write-offs have uncertain-response recovery via their original intent/receipt, never optimistic balance updates. A write-off result invalidates obligation totals and case status, but the UI must not invent a float balance delta or lifecycle transition.",
+      "textSha256": "b8736ac6d4efc12270e1f09e79173cffe6c7cbb938cf02fb655d8c097fbed425"
+    },
+    {
+      "unitId": "SRC078-U0001",
+      "docId": "frontend/09",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/frontend/09-FRONTEND-SECURITY.md",
+      "fileSha256": "75f4abbcb115671d28ec82a451b674419dd82a8987d3555857c08b0991450414",
+      "startLine": 1,
+      "endLine": 8,
+      "text": "---\ndoc_id: frontend/09\ndoc_version: 1.0.1\nstatus: NORMATIVE\nchanged_on: 2026-09-06\nchange_ref: CHG-0008\nsupersedes: 1.0.0\n---",
+      "textSha256": "c5c22e379284df2863e2238febdf2f62433002028e0f38f5398e0b30ed8a23a2"
+    },
+    {
+      "unitId": "SRC078-U0002",
+      "docId": "frontend/09",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/frontend/09-FRONTEND-SECURITY.md",
+      "fileSha256": "75f4abbcb115671d28ec82a451b674419dd82a8987d3555857c08b0991450414",
+      "startLine": 10,
+      "endLine": 10,
+      "text": "# FRONTEND 09 — FRONTEND SECURITY",
+      "textSha256": "2e74749106fb781621db9805ed5b78e2ea1931180bc0c50a9d6ef3c034eaa6c2"
+    },
+    {
+      "unitId": "SRC078-U0003",
+      "docId": "frontend/09",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/frontend/09-FRONTEND-SECURITY.md",
+      "fileSha256": "75f4abbcb115671d28ec82a451b674419dd82a8987d3555857c08b0991450414",
+      "startLine": 11,
+      "endLine": 11,
+      "text": "## Client-side security posture: XSS, CSP, tokens, CSRF, clickjacking, storage, dangerous confirmations, supply chain",
+      "textSha256": "43c17e99b6b7499b88d212f410e1f4f9ffb2a71b9404f04dcfc9b6d82d68c0ef"
+    },
+    {
+      "unitId": "SRC078-U0004",
+      "docId": "frontend/09",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/frontend/09-FRONTEND-SECURITY.md",
+      "fileSha256": "75f4abbcb115671d28ec82a451b674419dd82a8987d3555857c08b0991450414",
+      "startLine": 13,
+      "endLine": 14,
+      "text": "**Classification:** NORMATIVE for all four apps. Server-side counterparts: `security/06` (API), `security/07` (iframe/browser deep-dive), `backend/08` (auth mechanics). Iframe embedding specifics: `domains/18`.\n**Source requirements:** Spec §37A.6–37A.9, §29.4, §37.1; master prompt §7.14.",
+      "textSha256": "c557ebf045ac743ffc8cf3c38cf3a09524c1febe0769a7f6bde428a72a6427f2"
+    },
+    {
+      "unitId": "SRC078-U0005",
+      "docId": "frontend/09",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/frontend/09-FRONTEND-SECURITY.md",
+      "fileSha256": "75f4abbcb115671d28ec82a451b674419dd82a8987d3555857c08b0991450414",
+      "startLine": 16,
+      "endLine": 16,
+      "text": "---",
+      "textSha256": "cb3f91d54eee30e53e35b2b99905f70f169ed549fd78909d3dac2defc9ed8d3b"
+    },
+    {
+      "unitId": "SRC078-U0006",
+      "docId": "frontend/09",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/frontend/09-FRONTEND-SECURITY.md",
+      "fileSha256": "75f4abbcb115671d28ec82a451b674419dd82a8987d3555857c08b0991450414",
+      "startLine": 18,
+      "endLine": 18,
+      "text": "## 1. Purpose",
+      "textSha256": "d554ba84b1559c01a9eb1628d110baa45b8e38e942fc3ac08a0a3bd32561b6c4"
+    },
+    {
+      "unitId": "SRC078-U0007",
+      "docId": "frontend/09",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/frontend/09-FRONTEND-SECURITY.md",
+      "fileSha256": "75f4abbcb115671d28ec82a451b674419dd82a8987d3555857c08b0991450414",
+      "startLine": 20,
+      "endLine": 20,
+      "text": "Close the client-side attack classes: script injection, credential theft, forged requests, UI redressing, and data-at-rest leakage — with rules that are lintable/auditable, not aspirational.",
+      "textSha256": "5ea1e54183da4e8ae52e5a22e408080867d4e8b6fb00162061b76158113e1f8a"
+    },
+    {
+      "unitId": "SRC078-U0008",
+      "docId": "frontend/09",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/frontend/09-FRONTEND-SECURITY.md",
+      "fileSha256": "75f4abbcb115671d28ec82a451b674419dd82a8987d3555857c08b0991450414",
+      "startLine": 22,
+      "endLine": 22,
+      "text": "## 2. XSS & output handling (normative)",
+      "textSha256": "5995a87ebd503ce7180bcdb210750d7806c1f661c6740d308e6e35792bf537a6"
+    },
+    {
+      "unitId": "SRC078-U0009",
+      "docId": "frontend/09",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/frontend/09-FRONTEND-SECURITY.md",
+      "fileSha256": "75f4abbcb115671d28ec82a451b674419dd82a8987d3555857c08b0991450414",
+      "startLine": 24,
+      "endLine": 24,
+      "text": "React's default escaping is the baseline; **`dangerouslySetInnerHTML` is banned repo-wide** (lint error; the sole exception path — sanitized rich text — does not exist in V1 because no feature renders user HTML: tenant branding is structured fields + assets, never raw HTML, Spec §37A.6). All user/tenant-originated strings render as text nodes; URLs from data validated against safe-scheme allowlist (`https:`, `tel:`, `mailto:`) before use in href/src; file/proof previews render via sandboxed viewers (images re-encoded server-side by the Files pipeline; PDFs in sandboxed context per `security/07`); no string-built HTML anywhere (lint).",
+      "textSha256": "aea1435b6fdf35c74c29a3cb63af3f8a44e34c198434ce4e9fa0f572e9f849ef"
+    },
+    {
+      "unitId": "SRC078-U0010",
+      "docId": "frontend/09",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/frontend/09-FRONTEND-SECURITY.md",
+      "fileSha256": "75f4abbcb115671d28ec82a451b674419dd82a8987d3555857c08b0991450414",
+      "startLine": 26,
+      "endLine": 26,
+      "text": "## 3. CSP per app (normative split)",
+      "textSha256": "c5c7aa3de862c1328c017e7fddf9cc2fc11d8ade45674f3502958602751e7d4b"
+    },
+    {
+      "unitId": "SRC078-U0011",
+      "docId": "frontend/09",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/frontend/09-FRONTEND-SECURITY.md",
+      "fileSha256": "75f4abbcb115671d28ec82a451b674419dd82a8987d3555857c08b0991450414",
+      "startLine": 28,
+      "endLine": 35,
+      "text": "```text\nagent/backoffice/saas:  default-src 'self'; frame-ancestors 'none';\n                        script-src 'self' (hash/nonce for the boot inline if any);\n                        connect-src 'self' + realtime host; object-src 'none';\n                        base-uri 'none'; form-action 'self'\niframe-checkout:        same hardening EXCEPT frame-ancestors <tenant list>\n                        (session/tenant-derived, domains/18 §4)\n```",
+      "textSha256": "c13b84156757de7765445bd84f688ad5ecaae38a94c776f98ea305f286f6fe9d"
+    },
+    {
+      "unitId": "SRC078-U0012",
+      "docId": "frontend/09",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/frontend/09-FRONTEND-SECURITY.md",
+      "fileSha256": "75f4abbcb115671d28ec82a451b674419dd82a8987d3555857c08b0991450414",
+      "startLine": 37,
+      "endLine": 37,
+      "text": "No third-party scripts/analytics on any surface handling money (V1 posture: none anywhere); report-uri wired to security telemetry; CSP changes are security-reviewed config (`infrastructure/03` edge ownership).",
+      "textSha256": "a362e3717ff90d3ade55cb524e4bf599f988f8b8929ca93965568bdfe2869326"
+    },
+    {
+      "unitId": "SRC078-U0013",
+      "docId": "frontend/09",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/frontend/09-FRONTEND-SECURITY.md",
+      "fileSha256": "75f4abbcb115671d28ec82a451b674419dd82a8987d3555857c08b0991450414",
+      "startLine": 39,
+      "endLine": 39,
+      "text": "## 4. Tokens, sessions, CSRF",
+      "textSha256": "2890e7f2a5b7af0208fcf7ec459d6afc9381cb37f76eea8188a51c8d4d4ea1ec"
+    },
+    {
+      "unitId": "SRC078-U0014",
+      "docId": "frontend/09",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/frontend/09-FRONTEND-SECURITY.md",
+      "fileSha256": "75f4abbcb115671d28ec82a451b674419dd82a8987d3555857c08b0991450414",
+      "startLine": 41,
+      "endLine": 41,
+      "text": "Session cookies HttpOnly+Secure+SameSite=Lax (staff/agent apps) — JS never reads credentials; **nothing secret in localStorage/sessionStorage ever** (list of banned keys patterns + the automated storage scan, `frontend/08 §8`); CSRF via framework XSRF-cookie pairing on all state-changing calls (api-client attaches automatically); iframe surface authenticates by session token in the Authorization header (not cookies — third-party-cookie independence, `domains/18 §2`) making CSRF structurally inapplicable there; session-expiry UX: proactive warning before idle timeout on staff apps, silent-to-login on expiry with draft-hygiene purge (`frontend/08 §7`), never a token-refresh loop that masks revocation (`backend/08 §2` revocability rationale).",
+      "textSha256": "72a9f0a17bd0f225b090b7784e30e8cfdf4415c0c0178a5aaa41cb2ab54ec8ee"
+    },
+    {
+      "unitId": "SRC078-U0015",
+      "docId": "frontend/09",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/frontend/09-FRONTEND-SECURITY.md",
+      "fileSha256": "75f4abbcb115671d28ec82a451b674419dd82a8987d3555857c08b0991450414",
+      "startLine": 43,
+      "endLine": 43,
+      "text": "## 5. Clickjacking & UI redressing",
+      "textSha256": "a824155d1b026bc9b020fbd962167f5caa29323c2feddbf4b888f4f5556daae4"
+    },
+    {
+      "unitId": "SRC078-U0016",
+      "docId": "frontend/09",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/frontend/09-FRONTEND-SECURITY.md",
+      "fileSha256": "75f4abbcb115671d28ec82a451b674419dd82a8987d3555857c08b0991450414",
+      "startLine": 45,
+      "endLine": 45,
+      "text": "Deny-framing on the three non-iframe apps (CSP + XFO fallback); iframe-checkout accepts framing only per tenant list; inside-iframe redressing (hostile parent overlaying our iframe) is mitigated by: confirmation steps carrying amount/destination visibly adjacent to the action (context re-statement pattern — an overlaid button still commits only what the session allows, `domains/18 §3` recomputation being the real guard).",
+      "textSha256": "37c185848af163e61c4dfb35342c8af3022d1ce34146c91adbfe03a3e7900b78"
+    },
+    {
+      "unitId": "SRC078-U0017",
+      "docId": "frontend/09",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/frontend/09-FRONTEND-SECURITY.md",
+      "fileSha256": "75f4abbcb115671d28ec82a451b674419dd82a8987d3555857c08b0991450414",
+      "startLine": 47,
+      "endLine": 47,
+      "text": "## 6. Dangerous-action confirmation pattern (normative)",
+      "textSha256": "6966c73a32440c9bc953dd6ba0038d1b0f995a54790f5092117561574e960702"
+    },
+    {
+      "unitId": "SRC078-U0018",
+      "docId": "frontend/09",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/frontend/09-FRONTEND-SECURITY.md",
+      "fileSha256": "75f4abbcb115671d28ec82a451b674419dd82a8987d3555857c08b0991450414",
+      "startLine": 49,
+      "endLine": 49,
+      "text": "Design-system `<DangerousDialog>`: consequence-first copy (what will happen, sourced from domain-doc semantics), context re-statement (amount/target inline), explicit affirmation (checkbox or type-to-confirm on the severe tier — block, reversal, emergency, frozen exits), audit notice line, no default-focused confirm button (focus lands on cancel), no Enter-key submit on severe tier. Which actions take which tier: severe = the `security/03` dual/MFA classes; standard = other mutations with irreversible effect.",
+      "textSha256": "036379fd160fd0f8441b1099edd634cccbbb19867d025f04c411d97aa71ae30a"
+    },
+    {
+      "unitId": "SRC078-U0019",
+      "docId": "frontend/09",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/frontend/09-FRONTEND-SECURITY.md",
+      "fileSha256": "75f4abbcb115671d28ec82a451b674419dd82a8987d3555857c08b0991450414",
+      "startLine": 51,
+      "endLine": 51,
+      "text": "## 7. Data-at-rest & leakage hygiene",
+      "textSha256": "4860589bdac17b0917714ec895beea55b4a47ea1f63b51297ead9d98ce79dd89"
+    },
+    {
+      "unitId": "SRC078-U0020",
+      "docId": "frontend/09",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/frontend/09-FRONTEND-SECURITY.md",
+      "fileSha256": "75f4abbcb115671d28ec82a451b674419dd82a8987d3555857c08b0991450414",
+      "startLine": 53,
+      "endLine": 53,
+      "text": "No PII/financial values in: URLs (route params are public refs only), document titles, browser history state, console logs (prod log-stripping), error reports (client telemetry redacts payloads — correlation_id only), clipboard beyond the sanctioned copy affordances (`frontend/02 §9`), or any persistent storage (§4 + `frontend/07 §9` scan). Print styles mask by default.",
+      "textSha256": "d15b6112a0b25724a6f1c941f43afc4a1062d25ecb739bd32d2c61906dbbead9"
+    },
+    {
+      "unitId": "SRC078-U0021",
+      "docId": "frontend/09",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/frontend/09-FRONTEND-SECURITY.md",
+      "fileSha256": "75f4abbcb115671d28ec82a451b674419dd82a8987d3555857c08b0991450414",
+      "startLine": 55,
+      "endLine": 55,
+      "text": "## 8. Supply chain (frontend-specific)",
+      "textSha256": "bd2aadea4feff35bc9c1f1bd01123dad3bf118e357aa56a038a93832b96a4dfe"
+    },
+    {
+      "unitId": "SRC078-U0022",
+      "docId": "frontend/09",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/frontend/09-FRONTEND-SECURITY.md",
+      "fileSha256": "75f4abbcb115671d28ec82a451b674419dd82a8987d3555857c08b0991450414",
+      "startLine": 57,
+      "endLine": 57,
+      "text": "Lockfile-pinned deps; automated advisory scanning gating CI (`security/12` pipeline); no runtime CDN dependencies (all bundled — CSP enforces); bundle-diff review on dependency bumps for the checkout app (size + content); Subresource integrity irrelevant by construction (self-hosted only); postinstall scripts disabled in CI installs.",
+      "textSha256": "7f309bf447f3b6b2c2043bd5bc8d1d83f7d98972c55e754338a5bd6f9f4bf9fb"
+    },
+    {
+      "unitId": "SRC078-U0023",
+      "docId": "frontend/09",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/frontend/09-FRONTEND-SECURITY.md",
+      "fileSha256": "75f4abbcb115671d28ec82a451b674419dd82a8987d3555857c08b0991450414",
+      "startLine": 59,
+      "endLine": 59,
+      "text": "## 9. Tests / acceptance criteria",
+      "textSha256": "a6e7e1e0356538a7f7d2916fdd63bea709a4d8db26c88db9e4041a1eb069c749"
+    },
+    {
+      "unitId": "SRC078-U0024",
+      "docId": "frontend/09",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/frontend/09-FRONTEND-SECURITY.md",
+      "fileSha256": "75f4abbcb115671d28ec82a451b674419dd82a8987d3555857c08b0991450414",
+      "startLine": 61,
+      "endLine": 61,
+      "text": "Lint gates: dangerous-HTML ban, string-built HTML ban, storage-key patterns, raw-fetch ban (`frontend/01 §8`). Automated: CSP presence/shape per app (response-header tests), storage scans post-journey, URL/title leakage scans in E2E, session-expiry UX matrix, XSRF attachment on every mutation (api-client contract test), DangerousDialog tier coverage (generated from the `security/03` dangerous list — every dangerous action renders the pattern). Pen-test scope hooks: `security/10` includes DOM-XSS hunting, redressing attempts on checkout, and token-exfiltration attempts.",
+      "textSha256": "f79b9812cc77b660c6544d4d39ca640b1423cb0c8504e630b7610fb273722193"
+    },
+    {
+      "unitId": "SRC078-U0025",
+      "docId": "frontend/09",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/frontend/09-FRONTEND-SECURITY.md",
+      "fileSha256": "75f4abbcb115671d28ec82a451b674419dd82a8987d3555857c08b0991450414",
+      "startLine": 63,
+      "endLine": 63,
+      "text": "## 10. Dependencies",
+      "textSha256": "54e6d843d63e01ee0128a02b31606163d34fde3e02df65bdd94b86048a4fe409"
+    },
+    {
+      "unitId": "SRC078-U0026",
+      "docId": "frontend/09",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/frontend/09-FRONTEND-SECURITY.md",
+      "fileSha256": "75f4abbcb115671d28ec82a451b674419dd82a8987d3555857c08b0991450414",
+      "startLine": 65,
+      "endLine": 65,
+      "text": "`security/03/06/07/10/12`, `backend/08`, `domains/18`, `frontend/01/02/07/08`, `infrastructure/03`.",
+      "textSha256": "444c0e6405063239c98d2383a0fffd6cb8e6a24973ac2d685e908c62d070ffcc"
+    },
+    {
+      "unitId": "SRC015-U0001",
+      "docId": "api/09",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/api/09-ERROR-CATALOG.md",
+      "fileSha256": "a42c1ce2b9e943f4794ec365a60476b689711afa9aa5fa0aae33ed67c5380557",
+      "startLine": 1,
+      "endLine": 8,
+      "text": "---\ndoc_id: api/09\ndoc_version: 1.4.0\nstatus: NORMATIVE\nchanged_on: 2026-08-26\nchange_ref: CHG-0005\nsupersedes: 1.3.0\n---",
+      "textSha256": "518d8e59d11218dc02c6ccd05bf5217b6a1d8ef8fdab45f3e707341db496736e"
+    },
+    {
+      "unitId": "SRC015-U0002",
+      "docId": "api/09",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/api/09-ERROR-CATALOG.md",
+      "fileSha256": "a42c1ce2b9e943f4794ec365a60476b689711afa9aa5fa0aae33ed67c5380557",
+      "startLine": 10,
+      "endLine": 10,
+      "text": "# API 09 — ERROR CATALOG",
+      "textSha256": "b21616643b8b48e454a2f118cf56c3af2c9cf4c0d7ce3ca2a6ba6d5a701d3770"
+    },
+    {
+      "unitId": "SRC015-U0003",
+      "docId": "api/09",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/api/09-ERROR-CATALOG.md",
+      "fileSha256": "a42c1ce2b9e943f4794ec365a60476b689711afa9aa5fa0aae33ed67c5380557",
+      "startLine": 11,
+      "endLine": 11,
+      "text": "## Stable problem codes: status, meaning, retryability, UX, audit",
+      "textSha256": "af52ecad4316b644a124f0154b22a24714f52b79bbb6af7e37256c80c78b46de"
+    },
+    {
+      "unitId": "SRC015-U0004",
+      "docId": "api/09",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/api/09-ERROR-CATALOG.md",
+      "fileSha256": "a42c1ce2b9e943f4794ec365a60476b689711afa9aa5fa0aae33ed67c5380557",
+      "startLine": 13,
+      "endLine": 14,
+      "text": "**Classification:** NORMATIVE. Normative owner of the platform error-code catalog and the error envelope. Every API surface, frontend, and test suite consumes these codes; no endpoint invents codes outside this file (adding one = PR amending this file + the consistency matrix).\n**Source requirements:** Spec §30.7–30.8, §37A.21; error references accumulated across `backend/04`, `domains/05–11`, `api/08`.",
+      "textSha256": "91dcf8aec05fbd0f628a1932b9ab38e27f5554ed0418db7b8eb5820eb7f74b67"
+    },
+    {
+      "unitId": "SRC015-U0005",
+      "docId": "api/09",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/api/09-ERROR-CATALOG.md",
+      "fileSha256": "a42c1ce2b9e943f4794ec365a60476b689711afa9aa5fa0aae33ed67c5380557",
+      "startLine": 16,
+      "endLine": 16,
+      "text": "---",
+      "textSha256": "cb3f91d54eee30e53e35b2b99905f70f169ed549fd78909d3dac2defc9ed8d3b"
+    },
+    {
+      "unitId": "SRC015-U0006",
+      "docId": "api/09",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/api/09-ERROR-CATALOG.md",
+      "fileSha256": "a42c1ce2b9e943f4794ec365a60476b689711afa9aa5fa0aae33ed67c5380557",
+      "startLine": 18,
+      "endLine": 18,
+      "text": "## 1. Envelope (normative)",
+      "textSha256": "a4609a7147d2b912ac8c51ce4f17679df6e858b27c280059869bc11ceadff7c6"
+    },
+    {
+      "unitId": "SRC015-U0007",
+      "docId": "api/09",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/api/09-ERROR-CATALOG.md",
+      "fileSha256": "a42c1ce2b9e943f4794ec365a60476b689711afa9aa5fa0aae33ed67c5380557",
+      "startLine": 20,
+      "endLine": 20,
+      "text": "RFC 9457-style problem body on every non-2xx:",
+      "textSha256": "40edf6c3bc08c38046bf56d5abef32c6c83a42327717a32ce36baa28af441278"
+    },
+    {
+      "unitId": "SRC015-U0008",
+      "docId": "api/09",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/api/09-ERROR-CATALOG.md",
+      "fileSha256": "a42c1ce2b9e943f4794ec365a60476b689711afa9aa5fa0aae33ed67c5380557",
+      "startLine": 22,
+      "endLine": 31,
+      "text": "```json\n{\n  \"code\": \"STALE_ASSIGNMENT_VERSION\",\n  \"message\": \"This request was reassigned. Refresh to see current state.\",\n  \"detail\": null,\n  \"correlation_id\": \"01J…\",\n  \"retryable\": false,\n  \"resource_version\": 42\n}\n```",
+      "textSha256": "2e1a8a6dc0546a51f63c85aff42e7eca79754d1774bf076ea0aeacf386c170da"
+    },
+    {
+      "unitId": "SRC015-U0009",
+      "docId": "api/09",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/api/09-ERROR-CATALOG.md",
+      "fileSha256": "a42c1ce2b9e943f4794ec365a60476b689711afa9aa5fa0aae33ed67c5380557",
+      "startLine": 33,
+      "endLine": 33,
+      "text": "Rules: `code` is the stable machine contract (never renamed; deprecation = new code + CONTRACT-lagged removal); `message` is safe, localized upstream by clients using `code`; `detail` never leaks internals/tenant-foreign facts; `resource_version` present when a refresh resolves the conflict (frontends auto-refetch on it — `frontend/08`); validation errors add a `fields` map. Internal causes live in logs keyed by `correlation_id`, never in the body (Spec §30.8).",
+      "textSha256": "38f37015b2c0bed4a1cbebe579a0b999ae39c58715d90cd3b309ef3e0f8b2481"
+    },
+    {
+      "unitId": "SRC015-U0010",
+      "docId": "api/09",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/api/09-ERROR-CATALOG.md",
+      "fileSha256": "a42c1ce2b9e943f4794ec365a60476b689711afa9aa5fa0aae33ed67c5380557",
+      "startLine": 35,
+      "endLine": 35,
+      "text": "## 2. Uniform-404 rule",
+      "textSha256": "b1a4ce2c2211ff24297cdb260fe703ba47abaed52fb45e7485f7c24a633e866a"
+    },
+    {
+      "unitId": "SRC015-U0011",
+      "docId": "api/09",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/api/09-ERROR-CATALOG.md",
+      "fileSha256": "a42c1ce2b9e943f4794ec365a60476b689711afa9aa5fa0aae33ed67c5380557",
+      "startLine": 37,
+      "endLine": 37,
+      "text": "Cross-tenant, nonexistent, and unauthorized-to-know resources are indistinguishable: same `RESOURCE_NOT_FOUND` 404, same latency class (Spec §37A.21; `backend/07 §4.3`). `TENANT_NOT_FOUND` is used only on surfaces where tenant identity is itself the addressed resource (SaaS admin, provider credential resolution).",
+      "textSha256": "38ac5f221c4eda16a533c93d364242ca387170a7cefd89afc973a847fd91645d"
+    },
+    {
+      "unitId": "SRC015-U0012",
+      "docId": "api/09",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/api/09-ERROR-CATALOG.md",
+      "fileSha256": "a42c1ce2b9e943f4794ec365a60476b689711afa9aa5fa0aae33ed67c5380557",
+      "startLine": 39,
+      "endLine": 39,
+      "text": "## 3. Catalog",
+      "textSha256": "f002deebb1ecf7ff9ddc5bf9934d717d3bd460838a2a31e97c0e77490eb2ccb6"
+    },
+    {
+      "unitId": "SRC015-U0017",
+      "docId": "api/09",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/api/09-ERROR-CATALOG.md",
+      "fileSha256": "a42c1ce2b9e943f4794ec365a60476b689711afa9aa5fa0aae33ed67c5380557",
+      "startLine": 47,
+      "endLine": 47,
+      "text": "| `INVALID_STATE_TRANSITION` | 409 | after refresh | refresh record; action no longer applies | A |",
+      "textSha256": "987119ac38b9ac1c541928d2ca36f490095882fc257fb0b14cd17982c30ec5d5"
+    },
+    {
+      "unitId": "SRC015-U0020",
+      "docId": "api/09",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/api/09-ERROR-CATALOG.md",
+      "fileSha256": "a42c1ce2b9e943f4794ec365a60476b689711afa9aa5fa0aae33ed67c5380557",
+      "startLine": 50,
+      "endLine": 50,
+      "text": "| `STALE_RESOURCE_VERSION` | 409 | after refresh | generic optimistic-lock conflict (config edits, rank overrides) | – |",
+      "textSha256": "55b17eb9e824c1903130fb23654e4c0df4ebf1d2ead3c757b94c1deda907bd9e"
+    },
+    {
+      "unitId": "SRC015-U0028",
+      "docId": "api/09",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/api/09-ERROR-CATALOG.md",
+      "fileSha256": "a42c1ce2b9e943f4794ec365a60476b689711afa9aa5fa0aae33ed67c5380557",
+      "startLine": 60,
+      "endLine": 60,
+      "text": "| `IDEMPOTENCY_PAYLOAD_MISMATCH` | 422 | no | client bug/attack; do not auto-retry (`api/08 §4`) | S |",
+      "textSha256": "7f24afab5fa8958c290ffa64cb173edeef564206e5e7f6fbd74eb2692f8185a9"
+    },
+    {
+      "unitId": "SRC015-U0032",
+      "docId": "api/09",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/api/09-ERROR-CATALOG.md",
+      "fileSha256": "a42c1ce2b9e943f4794ec365a60476b689711afa9aa5fa0aae33ed67c5380557",
+      "startLine": 64,
+      "endLine": 64,
+      "text": "| `DUAL_APPROVAL_REQUIRED` | 403 | after approval | maker/checker pending state UX | A |",
+      "textSha256": "fbc3d4a5b40a38f0427a2184c8b1b5b3ad7e6a8f28782ff5cfc2bc7075c160c8"
+    },
+    {
+      "unitId": "SRC015-U0038",
+      "docId": "api/09",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/api/09-ERROR-CATALOG.md",
+      "fileSha256": "a42c1ce2b9e943f4794ec365a60476b689711afa9aa5fa0aae33ed67c5380557",
+      "startLine": 72,
+      "endLine": 72,
+      "text": "| `FORBIDDEN` | 403 | no | permission denied; no capability enumeration in detail | S |",
+      "textSha256": "6eb13f7e8f52565e29e77d34be05c0a8c4be3df0867911dc50372be56eca0a39"
+    },
+    {
+      "unitId": "SRC015-U0039",
+      "docId": "api/09",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/api/09-ERROR-CATALOG.md",
+      "fileSha256": "a42c1ce2b9e943f4794ec365a60476b689711afa9aa5fa0aae33ed67c5380557",
+      "startLine": 73,
+      "endLine": 73,
+      "text": "| `MFA_REAUTH_REQUIRED` | 403 | after step-up | step-up modal, then replay intent (same idempotency key) | A |",
+      "textSha256": "3fb90c46258690335b5d5c1344b3ffbbaaa6f0a5ff775ed5e5dd91f1274f9c29"
+    },
+    {
+      "unitId": "SRC015-U0048",
+      "docId": "api/09",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/api/09-ERROR-CATALOG.md",
+      "fileSha256": "a42c1ce2b9e943f4794ec365a60476b689711afa9aa5fa0aae33ed67c5380557",
+      "startLine": 84,
+      "endLine": 84,
+      "text": "| `VALIDATION_FAILED` | 422 | with input | `fields` map drives inline errors | – |",
+      "textSha256": "4a1a76ebad8ef26476ea6c610c38a637acf6964c25de0a6029dd4ccfbcaa16ce"
+    }
+  ],
+  "inherited": [
+    {
+      "path": "delivery/ui/U00/preparation-037/SOURCE-READS.json",
+      "sha256": "26337eba240a0405451f2bfa7ff5b93bb24e0609f606863869e1a9419e70fb99",
+      "contexts": 91,
+      "meaning": "Previously fully read owner contexts, now exact source/register identity rejoined; no new semantic fact or whole-unit acceptance"
+    },
+    {
+      "path": "delivery/ui/U00/preparation-037/INHERITED-AUTHORITY.json",
+      "sha256": "29dce73775ddfd7b1fbbbc4a337c33883bee7ea1617fabafcdcc8e87914adb41",
+      "contexts": 131,
+      "meaning": "Previously fully read owner contexts, now exact source/register identity rejoined; no new semantic fact or whole-unit acceptance"
+    }
+  ],
+  "planningPrivacyRules": {
+    "path": "implementation-playbook-1.0.1/ui/U00/U0.01/PROMPT.md",
+    "sha256": "972d1d11b64893b0ed10f3940df8087dd101f2318a8db82588e5c7db715da659",
+    "lines": [
+      {
+        "line": 65,
+        "text": "- Capture field provenance for: application and audience|screen and dialog ID|source requirement ID|entry point and back navigation|state family|permission and feature dependencies|contract owner|design/integration/enablement status. Public references are navigation identifiers; internal IDs, lock names, preview tokens and policy hashes are never product copy."
+      },
+      {
+        "line": 67,
+        "text": "- The screen-specific actor, action and permission contract below overrides the work-package audience summary. Mixed-audience work packages never authorize shared mutations. Concurrency/intent/preview tokens stay private in api-client DTOs; public configuration and statement revisions remain visible only as required by their owners."
+      }
+    ]
+  },
+  "scope": "State/error/privacy constraints for the six source-only debt concepts; full frontend08/09 provide context, not new integration approval"
+}

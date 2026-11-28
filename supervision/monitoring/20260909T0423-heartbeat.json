@@ -1,0 +1,135 @@
+{
+  "at_utc": "2026-09-09T04:25:34.229Z",
+  "automation_id": "supervise-lalapay-delivery",
+  "type": "HEARTBEAT",
+  "inputs_read": [
+    "supervision/CONTROL.json",
+    "supervision/SUPERVISOR-RUNBOOK.md",
+    "supervision/STAGE-PLAN.json",
+    "claude-codex-stage-kit-1.0.1/engineering/E00/SESSION-HANDOFF.md",
+    "claude-codex-stage-kit-1.0.1/ui/U00/SESSION-HANDOFF.md"
+  ],
+  "polls": [
+    {
+      "schemaVersion": 1,
+      "cursor": "16b692b0-43ae-4d1a-b3e9-cda9fd51035b:4",
+      "revision": 4,
+      "changed": false,
+      "thread": {
+        "id": "01a082ae-1be9-7901-aa6c-8553fe198cb1",
+        "hostId": "local",
+        "status": {
+          "type": "active",
+          "activeFlags": []
+        }
+      },
+      "latestTurn": {
+        "id": "01a08456-165f-7c90-b89e-085d8bba8e79",
+        "status": "inProgress",
+        "error": null,
+        "startedAt": 1788926629,
+        "completedAt": null,
+        "durationMs": null
+      },
+      "latestAssistantMessageId": null,
+      "latestAssistantMessage": null,
+      "latestToolMarkerId": null,
+      "latestToolMarker": null
+    },
+    {
+      "schemaVersion": 1,
+      "cursor": "976a209d-23b1-4cf6-9792-c06eec22c3cd:13",
+      "revision": 13,
+      "changed": true,
+      "thread": {
+        "id": "01a082e3-caf3-73c0-a346-faeba32c9d67",
+        "hostId": "local",
+        "status": {
+          "type": "idle"
+        }
+      },
+      "latestTurn": {
+        "id": "01a0845e-6521-7702-9eef-5f4af03e1f14",
+        "status": "completed",
+        "error": null,
+        "startedAt": 1788927173,
+        "completedAt": 1788927578,
+        "durationMs": 404840
+      },
+      "latestAssistantMessageId": null,
+      "latestAssistantMessage": null,
+      "latestToolMarkerId": null,
+      "latestToolMarker": null
+    },
+    {
+      "schemaVersion": 1,
+      "cursor": "b5d9a7d5-1691-471b-912b-17c15ebc710d:2",
+      "revision": 2,
+      "changed": false,
+      "thread": {
+        "id": "01a082f0-3a43-7b03-8cdd-bda7bacbb1ae",
+        "hostId": "local",
+        "status": {
+          "type": "active",
+          "activeFlags": []
+        }
+      },
+      "latestTurn": {
+        "id": "01a082f0-479e-7913-a7f6-dfdd99f42533",
+        "status": "interrupted",
+        "error": null,
+        "startedAt": 1788903180,
+        "completedAt": null,
+        "durationMs": null
+      },
+      "latestAssistantMessageId": "msg_0ed1404903c8602c016aa0862edcb487d0b9d69c258f70b619",
+      "latestAssistantMessage": {
+        "id": "msg_0ed1404903c8602c016aa0862edcb487d0b9d69c258f70b619",
+        "turnId": "01a082f0-479e-7913-a7f6-dfdd99f42533",
+        "phase": "commentary",
+        "text": "The fixed-snapshot verification run passed: typechecking, boundary checks, 26 unit checks, four production builds, 16 browser checks and the dependency audit. The isolated build probe also confirmed that a backoffice-only change leaves checkout assets unchanged. These results cover local fixtures; backend joins, deployed asset retention and manual screen-reader checks remain open."
+      },
+      "latestToolMarkerId": "exec-8a2a64c7-e651-4984-a96a-80ae27350d89",
+      "latestToolMarker": {
+        "id": "exec-8a2a64c7-e651-4984-a96a-80ae27350d89",
+        "turnId": "01a082f0-479e-7913-a7f6-dfdd99f42533",
+        "type": "commandExecution",
+        "name": "commandExecution",
+        "status": "completed"
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "cursor": "47e5d605-eb9b-4c3a-a1a9-26c0e03a26fb:11",
+      "revision": 11,
+      "changed": false,
+      "thread": {
+        "id": "01a082f0-efb7-7212-9b0f-e44153dc2e62",
+        "hostId": "local",
+        "status": {
+          "type": "active",
+          "activeFlags": []
+        }
+      },
+      "latestTurn": {
+        "id": "01a08461-1c60-78a2-ab78-3e9049cac4a4",
+        "status": "inProgress",
+        "error": null,
+        "startedAt": 1788927351,
+        "completedAt": null,
+        "durationMs": null
+      },
+      "latestAssistantMessageId": null,
+      "latestAssistantMessage": null,
+      "latestToolMarkerId": null,
+      "latestToolMarker": null
+    }
+  ],
+  "observed_progress": {
+    "engineering": "run_lifecycle.py, its tests and obligation map changed at 04:23:52 UTC. Draft only; no immutable checkpoint yet. B is legitimately idle after accepted r23, awaiting the next substantive snapshot.",
+    "ui": "App.tsx changed at 04:24:28 UTC. B011 record/evidence reconciliation and cleanup files changed through 04:24:24 UTC; no final immutable result received yet."
+  },
+  "readiness": "E0 runtime health/deployment/rollback and other mandatory gates remain incomplete. E1 and U1 dependencies are not ready; no stage dispatch or acceptance.",
+  "action": "No intervention or duplicate routing needed. Existing implementation tasks progress and review waiting is legitimate.",
+  "notification_decision": "DONT_NOTIFY"
+}

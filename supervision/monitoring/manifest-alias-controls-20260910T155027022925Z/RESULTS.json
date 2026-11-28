@@ -1,0 +1,55 @@
+{
+  "scope": "Supervisor read-only verifier alias support controls; no product tests or stage acceptance.",
+  "verifier_sha256": "4966e66f7860c446d770ad0a22957521326d510d27174cab3b1e0a4e79476fa1",
+  "result": "PASS",
+  "cases": [
+    {
+      "case": "legacy",
+      "expected_identity_pass": true,
+      "actual_exit": 0,
+      "identity_result": "PASS",
+      "control_passed": true,
+      "receipt": "supervision\\monitoring\\manifest-alias-controls-20260910T155027022925Z\\legacy-receipt.json"
+    },
+    {
+      "case": "alias",
+      "expected_identity_pass": true,
+      "actual_exit": 0,
+      "identity_result": "PASS",
+      "control_passed": true,
+      "receipt": "supervision\\monitoring\\manifest-alias-controls-20260910T155027022925Z\\alias-receipt.json"
+    },
+    {
+      "case": "escape",
+      "expected_identity_pass": false,
+      "actual_exit": 1,
+      "identity_result": "FAIL",
+      "control_passed": true,
+      "receipt": "supervision\\monitoring\\manifest-alias-controls-20260910T155027022925Z\\escape-receipt.json"
+    },
+    {
+      "case": "alias-collision",
+      "expected_identity_pass": false,
+      "actual_exit": 1,
+      "identity_result": "FAIL",
+      "control_passed": true,
+      "receipt": "supervision\\monitoring\\manifest-alias-controls-20260910T155027022925Z\\alias-collision-receipt.json"
+    },
+    {
+      "case": "logical-collision",
+      "expected_identity_pass": false,
+      "actual_exit": 1,
+      "identity_result": "FAIL",
+      "control_passed": true,
+      "receipt": "supervision\\monitoring\\manifest-alias-controls-20260910T155027022925Z\\logical-collision-receipt.json"
+    },
+    {
+      "case": "changed-bytes",
+      "expected_identity_pass": false,
+      "actual_exit": 1,
+      "identity_result": "FAIL",
+      "control_passed": true,
+      "receipt": "supervision\\monitoring\\manifest-alias-controls-20260910T155027022925Z\\changed-bytes-receipt.json"
+    }
+  ]
+}

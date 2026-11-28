@@ -1,0 +1,65 @@
+{
+  "existingFiles": [
+    {
+      "base": "frontend/apps/agent-portal/src/App.tsx",
+      "beforeSha256": "049ad8ad1af9438c65da3a7ffe21c647f972c05bbc11276c53189a3166a70dd6",
+      "afterSha256": "e22ec97956b0bb0c99c042a30a95323d1b59ebdc5e44e65399b257a204d3ceb6"
+    },
+    {
+      "base": "frontend/tests/harness/dialog/main.tsx",
+      "beforeSha256": "a74a0d528e3094373db6b1b8cfe38c0295c21c9934d6270786eb6e71c8c587c0",
+      "afterSha256": "68442d2da49f69e9f643a4e0fd2e544d63d81e628ef2e26b63c42311cb265e3d"
+    }
+  ],
+  "appLiteralTransformations": [
+    {
+      "path": "frontend/apps/agent-portal/src/App.tsx",
+      "old": "requestLocalReveal}:{copyPack?",
+      "new": "requestLocalReveal,proofFixture,proofCopyPack}:{copyPack?",
+      "count": 1
+    },
+    {
+      "path": "frontend/apps/agent-portal/src/App.tsx",
+      "old": "requestLocalReveal?:RequestLocalReveal})",
+      "new": "requestLocalReveal?:RequestLocalReveal;proofFixture?:ProofFixture;proofCopyPack?:Partial<Record<keyof typeof proofCopy,string>>})",
+      "count": 1
+    },
+    {
+      "path": "frontend/apps/agent-portal/src/App.tsx",
+      "old": "<RevealExample fixture=",
+      "new": "<ProofExample fixture={proofFixture} copyPack={proofCopyPack}/><RevealExample fixture=",
+      "count": 1
+    }
+  ],
+  "harnessChange": "One import and StrictMode proof query branch; native Windows newlines",
+  "runnerSource": "delivery/ui/U00/preparation-034/run-regression.py",
+  "runnerSourceSha256": "8452115803d94cc9c7ffadeab35a474b1d60621d3c771c3732073faac601ee08",
+  "runnerSha256": "490c9ec9693a00349ccb73f58fc943bae5e9ceaab51c7ee9b8f7680ed9fdbfa6",
+  "runnerLiteralTransformations": [
+    {
+      "old": "dynamic-tabs-034",
+      "new": "funding-proof-035",
+      "count": 1
+    },
+    {
+      "old": "dynamic-tabs.spec.ts",
+      "new": "funding-proof.spec.ts",
+      "count": 1
+    },
+    {
+      "old": "4994",
+      "new": "4993",
+      "count": 2
+    },
+    {
+      "old": "shared dynamic tabs",
+      "new": "funding attachment presentation",
+      "count": 1
+    },
+    {
+      "old": "Shared caller-supplied dynamic-tab probes",
+      "new": "Actual-App synthetic funding attachment probes",
+      "count": 1
+    }
+  ]
+}

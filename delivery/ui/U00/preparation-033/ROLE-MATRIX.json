@@ -1,0 +1,1700 @@
+{
+  "schemaVersion": 1,
+  "source": {
+    "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/security/13-DEFAULT-ROLE-TEMPLATES.md",
+    "sha256": "675743724578d8753b150a38a0a3cc4e61c01b74b21a985d0667f631e9454cc3",
+    "version": "2.0.0"
+  },
+  "roleColumns": [
+    "OWN",
+    "ADM",
+    "FIN",
+    "AGM",
+    "RSK",
+    "SUP",
+    "RPT",
+    "RO"
+  ],
+  "rows": [
+    {
+      "id": "UIRM-033-001",
+      "section": "## 4. Matrix (normative interim default)",
+      "familyRaw": "Deposits — view family (`deposits.view`, `.view_details`, `.view_pending`, `.view_confirmed`, `.view_expired`, `.view_payment_not_found`)",
+      "cellsRaw": {
+        "OWN": "✓",
+        "ADM": "✓",
+        "FIN": "✓",
+        "AGM": "✓",
+        "RSK": "✓",
+        "SUP": "✓",
+        "RPT": "✓",
+        "RO": "✓"
+      },
+      "source": {
+        "unitId": "SRC135-U0028",
+        "line": 50,
+        "rawLine": "| Deposits — view family (`deposits.view`, `.view_details`, `.view_pending`, `.view_confirmed`, `.view_expired`, `.view_payment_not_found`) | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |",
+        "sourceSha256": "675743724578d8753b150a38a0a3cc4e61c01b74b21a985d0667f631e9454cc3"
+      },
+      "interpretation": "RAW_TEMPLATE_CELLS_ONLY; compact families and qualifiers not expanded into effective grants",
+      "journeyCoverage": "OPEN_NOT_EXHAUSTIVE",
+      "implementation": "OPEN"
+    },
+    {
+      "id": "UIRM-033-002",
+      "section": "## 4. Matrix (normative interim default)",
+      "familyRaw": "**Deposits — unmasked** (`deposits.view_player_details`, `deposits.view_payment_proof`)",
+      "cellsRaw": {
+        "OWN": "✓",
+        "ADM": "—",
+        "FIN": "—",
+        "AGM": "—",
+        "RSK": "✓",
+        "SUP": "✓",
+        "RPT": "—",
+        "RO": "—"
+      },
+      "source": {
+        "unitId": "SRC135-U0029",
+        "line": 51,
+        "rawLine": "| **Deposits — unmasked** (`deposits.view_player_details`, `deposits.view_payment_proof`) | ✓ | — | — | — | ✓ | ✓ | — | — |",
+        "sourceSha256": "675743724578d8753b150a38a0a3cc4e61c01b74b21a985d0667f631e9454cc3"
+      },
+      "interpretation": "RAW_TEMPLATE_CELLS_ONLY; compact families and qualifiers not expanded into effective grants",
+      "journeyCoverage": "OPEN_NOT_EXHAUSTIVE",
+      "implementation": "OPEN"
+    },
+    {
+      "id": "UIRM-033-003",
+      "section": "## 4. Matrix (normative interim default)",
+      "familyRaw": "**Deposits — export** (`deposits.export`, `customized_deposits.export`, `manual_deposits.export`)",
+      "cellsRaw": {
+        "OWN": "✓",
+        "ADM": "—",
+        "FIN": "✓",
+        "AGM": "—",
+        "RSK": "—",
+        "SUP": "—",
+        "RPT": "✓",
+        "RO": "—"
+      },
+      "source": {
+        "unitId": "SRC135-U0030",
+        "line": 52,
+        "rawLine": "| **Deposits — export** (`deposits.export`, `customized_deposits.export`, `manual_deposits.export`) | ✓ | — | ✓ | — | — | — | ✓ | — |",
+        "sourceSha256": "675743724578d8753b150a38a0a3cc4e61c01b74b21a985d0667f631e9454cc3"
+      },
+      "interpretation": "RAW_TEMPLATE_CELLS_ONLY; compact families and qualifiers not expanded into effective grants",
+      "journeyCoverage": "OPEN_NOT_EXHAUSTIVE",
+      "implementation": "OPEN"
+    },
+    {
+      "id": "UIRM-033-004",
+      "section": "## 4. Matrix (normative interim default)",
+      "familyRaw": "**Confirm on behalf** (`deposits.resolve_on_behalf_confirm`)",
+      "cellsRaw": {
+        "OWN": "D",
+        "ADM": "—",
+        "FIN": "D",
+        "AGM": "—",
+        "RSK": "D",
+        "SUP": "—",
+        "RPT": "—",
+        "RO": "—"
+      },
+      "source": {
+        "unitId": "SRC135-U0031",
+        "line": 53,
+        "rawLine": "| **Confirm on behalf** (`deposits.resolve_on_behalf_confirm`) | D | — | D | — | D | — | — | — |",
+        "sourceSha256": "675743724578d8753b150a38a0a3cc4e61c01b74b21a985d0667f631e9454cc3"
+      },
+      "interpretation": "RAW_TEMPLATE_CELLS_ONLY; compact families and qualifiers not expanded into effective grants",
+      "journeyCoverage": "OPEN_NOT_EXHAUSTIVE",
+      "implementation": "OPEN"
+    },
+    {
+      "id": "UIRM-033-005",
+      "section": "## 4. Matrix (normative interim default)",
+      "familyRaw": "**PNF on behalf** (`deposits.resolve_on_behalf_pnf`)",
+      "cellsRaw": {
+        "OWN": "✓",
+        "ADM": "—",
+        "FIN": "—",
+        "AGM": "—",
+        "RSK": "✓",
+        "SUP": "✓",
+        "RPT": "—",
+        "RO": "—"
+      },
+      "source": {
+        "unitId": "SRC135-U0032",
+        "line": 54,
+        "rawLine": "| **PNF on behalf** (`deposits.resolve_on_behalf_pnf`) | ✓ | — | — | — | ✓ | ✓ | — | — |",
+        "sourceSha256": "675743724578d8753b150a38a0a3cc4e61c01b74b21a985d0667f631e9454cc3"
+      },
+      "interpretation": "RAW_TEMPLATE_CELLS_ONLY; compact families and qualifiers not expanded into effective grants",
+      "journeyCoverage": "OPEN_NOT_EXHAUSTIVE",
+      "implementation": "OPEN"
+    },
+    {
+      "id": "UIRM-033-006",
+      "section": "## 4. Matrix (normative interim default)",
+      "familyRaw": "Customized / manual deposits — view (`customized_deposits.view`, `.view_details`, `manual_deposits.view`, `.view_related_transaction`)",
+      "cellsRaw": {
+        "OWN": "✓",
+        "ADM": "✓",
+        "FIN": "✓",
+        "AGM": "✓",
+        "RSK": "✓",
+        "SUP": "✓",
+        "RPT": "✓",
+        "RO": "✓"
+      },
+      "source": {
+        "unitId": "SRC135-U0033",
+        "line": 55,
+        "rawLine": "| Customized / manual deposits — view (`customized_deposits.view`, `.view_details`, `manual_deposits.view`, `.view_related_transaction`) | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |",
+        "sourceSha256": "675743724578d8753b150a38a0a3cc4e61c01b74b21a985d0667f631e9454cc3"
+      },
+      "interpretation": "RAW_TEMPLATE_CELLS_ONLY; compact families and qualifiers not expanded into effective grants",
+      "journeyCoverage": "OPEN_NOT_EXHAUSTIVE",
+      "implementation": "OPEN"
+    },
+    {
+      "id": "UIRM-033-007",
+      "section": "## 4. Matrix (normative interim default)",
+      "familyRaw": "Withdrawals — view family (`withdrawals.view`, `.view_details`, `.view_pending`, `.view_confirmed`, `.view_cancelled`)",
+      "cellsRaw": {
+        "OWN": "✓",
+        "ADM": "✓",
+        "FIN": "✓",
+        "AGM": "✓",
+        "RSK": "✓",
+        "SUP": "✓",
+        "RPT": "✓",
+        "RO": "✓"
+      },
+      "source": {
+        "unitId": "SRC135-U0034",
+        "line": 56,
+        "rawLine": "| Withdrawals — view family (`withdrawals.view`, `.view_details`, `.view_pending`, `.view_confirmed`, `.view_cancelled`) | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |",
+        "sourceSha256": "675743724578d8753b150a38a0a3cc4e61c01b74b21a985d0667f631e9454cc3"
+      },
+      "interpretation": "RAW_TEMPLATE_CELLS_ONLY; compact families and qualifiers not expanded into effective grants",
+      "journeyCoverage": "OPEN_NOT_EXHAUSTIVE",
+      "implementation": "OPEN"
+    },
+    {
+      "id": "UIRM-033-008",
+      "section": "## 4. Matrix (normative interim default)",
+      "familyRaw": "**Withdrawals — unmasked destination** (`withdrawals.view_sensitive`)",
+      "cellsRaw": {
+        "OWN": "✓",
+        "ADM": "—",
+        "FIN": "—",
+        "AGM": "—",
+        "RSK": "✓",
+        "SUP": "✓",
+        "RPT": "—",
+        "RO": "—"
+      },
+      "source": {
+        "unitId": "SRC135-U0035",
+        "line": 57,
+        "rawLine": "| **Withdrawals — unmasked destination** (`withdrawals.view_sensitive`) | ✓ | — | — | — | ✓ | ✓ | — | — |",
+        "sourceSha256": "675743724578d8753b150a38a0a3cc4e61c01b74b21a985d0667f631e9454cc3"
+      },
+      "interpretation": "RAW_TEMPLATE_CELLS_ONLY; compact families and qualifiers not expanded into effective grants",
+      "journeyCoverage": "OPEN_NOT_EXHAUSTIVE",
+      "implementation": "OPEN"
+    },
+    {
+      "id": "UIRM-033-009",
+      "section": "## 4. Matrix (normative interim default)",
+      "familyRaw": "**Withdrawals — export** (`withdrawals.export`)",
+      "cellsRaw": {
+        "OWN": "✓",
+        "ADM": "—",
+        "FIN": "✓",
+        "AGM": "—",
+        "RSK": "—",
+        "SUP": "—",
+        "RPT": "✓",
+        "RO": "—"
+      },
+      "source": {
+        "unitId": "SRC135-U0036",
+        "line": 58,
+        "rawLine": "| **Withdrawals — export** (`withdrawals.export`) | ✓ | — | ✓ | — | — | — | ✓ | — |",
+        "sourceSha256": "675743724578d8753b150a38a0a3cc4e61c01b74b21a985d0667f631e9454cc3"
+      },
+      "interpretation": "RAW_TEMPLATE_CELLS_ONLY; compact families and qualifiers not expanded into effective grants",
+      "journeyCoverage": "OPEN_NOT_EXHAUSTIVE",
+      "implementation": "OPEN"
+    },
+    {
+      "id": "UIRM-033-010",
+      "section": "## 4. Matrix (normative interim default)",
+      "familyRaw": "**Cancel / reassign (pre-payout)** (`withdrawals.cancel`, `withdrawals.reassign`)",
+      "cellsRaw": {
+        "OWN": "✓",
+        "ADM": "—",
+        "FIN": "—",
+        "AGM": "✓",
+        "RSK": "✓",
+        "SUP": "✓",
+        "RPT": "—",
+        "RO": "—"
+      },
+      "source": {
+        "unitId": "SRC135-U0037",
+        "line": 59,
+        "rawLine": "| **Cancel / reassign (pre-payout)** (`withdrawals.cancel`, `withdrawals.reassign`) | ✓ | — | — | ✓ | ✓ | ✓ | — | — |",
+        "sourceSha256": "675743724578d8753b150a38a0a3cc4e61c01b74b21a985d0667f631e9454cc3"
+      },
+      "interpretation": "RAW_TEMPLATE_CELLS_ONLY; compact families and qualifiers not expanded into effective grants",
+      "journeyCoverage": "OPEN_NOT_EXHAUSTIVE",
+      "implementation": "OPEN"
+    },
+    {
+      "id": "UIRM-033-011",
+      "section": "## 4. Matrix (normative interim default)",
+      "familyRaw": "**Freeze** (`withdrawals.freeze`)",
+      "cellsRaw": {
+        "OWN": "✓",
+        "ADM": "—",
+        "FIN": "—",
+        "AGM": "—",
+        "RSK": "✓",
+        "SUP": "✓",
+        "RPT": "—",
+        "RO": "—"
+      },
+      "source": {
+        "unitId": "SRC135-U0038",
+        "line": 60,
+        "rawLine": "| **Freeze** (`withdrawals.freeze`) | ✓ | — | — | — | ✓ | ✓ | — | — |",
+        "sourceSha256": "675743724578d8753b150a38a0a3cc4e61c01b74b21a985d0667f631e9454cc3"
+      },
+      "interpretation": "RAW_TEMPLATE_CELLS_ONLY; compact families and qualifiers not expanded into effective grants",
+      "journeyCoverage": "OPEN_NOT_EXHAUSTIVE",
+      "implementation": "OPEN"
+    },
+    {
+      "id": "UIRM-033-012",
+      "section": "## 4. Matrix (normative interim default)",
+      "familyRaw": "**Frozen exits** (`withdrawals.resolve_frozen_paid`, `…_unpaid_redirect`, `…_unpaid_cancel`)",
+      "cellsRaw": {
+        "OWN": "D",
+        "ADM": "—",
+        "FIN": "D",
+        "AGM": "—",
+        "RSK": "D",
+        "SUP": "—",
+        "RPT": "—",
+        "RO": "—"
+      },
+      "source": {
+        "unitId": "SRC135-U0039",
+        "line": 61,
+        "rawLine": "| **Frozen exits** (`withdrawals.resolve_frozen_paid`, `…_unpaid_redirect`, `…_unpaid_cancel`) | D | — | D | — | D | — | — | — |",
+        "sourceSha256": "675743724578d8753b150a38a0a3cc4e61c01b74b21a985d0667f631e9454cc3"
+      },
+      "interpretation": "RAW_TEMPLATE_CELLS_ONLY; compact families and qualifiers not expanded into effective grants",
+      "journeyCoverage": "OPEN_NOT_EXHAUSTIVE",
+      "implementation": "OPEN"
+    },
+    {
+      "id": "UIRM-033-013",
+      "section": "## 4. Matrix (normative interim default)",
+      "familyRaw": "**Post-payout exception** (`withdrawals.resolve_post_payout_exception`)",
+      "cellsRaw": {
+        "OWN": "D",
+        "ADM": "—",
+        "FIN": "D",
+        "AGM": "—",
+        "RSK": "D",
+        "SUP": "—",
+        "RPT": "—",
+        "RO": "—"
+      },
+      "source": {
+        "unitId": "SRC135-U0040",
+        "line": 62,
+        "rawLine": "| **Post-payout exception** (`withdrawals.resolve_post_payout_exception`) | D | — | D | — | D | — | — | — |",
+        "sourceSha256": "675743724578d8753b150a38a0a3cc4e61c01b74b21a985d0667f631e9454cc3"
+      },
+      "interpretation": "RAW_TEMPLATE_CELLS_ONLY; compact families and qualifiers not expanded into effective grants",
+      "journeyCoverage": "OPEN_NOT_EXHAUSTIVE",
+      "implementation": "OPEN"
+    },
+    {
+      "id": "UIRM-033-014",
+      "section": "## 4. Matrix (normative interim default)",
+      "familyRaw": "Reasons — view (`withdrawal_reasons.view`)",
+      "cellsRaw": {
+        "OWN": "✓",
+        "ADM": "✓",
+        "FIN": "✓",
+        "AGM": "✓",
+        "RSK": "✓",
+        "SUP": "✓",
+        "RPT": "✓",
+        "RO": "✓"
+      },
+      "source": {
+        "unitId": "SRC135-U0041",
+        "line": 63,
+        "rawLine": "| Reasons — view (`withdrawal_reasons.view`) | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |",
+        "sourceSha256": "675743724578d8753b150a38a0a3cc4e61c01b74b21a985d0667f631e9454cc3"
+      },
+      "interpretation": "RAW_TEMPLATE_CELLS_ONLY; compact families and qualifiers not expanded into effective grants",
+      "journeyCoverage": "OPEN_NOT_EXHAUSTIVE",
+      "implementation": "OPEN"
+    },
+    {
+      "id": "UIRM-033-015",
+      "section": "## 4. Matrix (normative interim default)",
+      "familyRaw": "Reasons — manage (`withdrawal_reasons.create`, `.edit`, `.activate_deactivate`, `.reorder`)",
+      "cellsRaw": {
+        "OWN": "✓",
+        "ADM": "✓",
+        "FIN": "—",
+        "AGM": "✓",
+        "RSK": "—",
+        "SUP": "—",
+        "RPT": "—",
+        "RO": "—"
+      },
+      "source": {
+        "unitId": "SRC135-U0042",
+        "line": 64,
+        "rawLine": "| Reasons — manage (`withdrawal_reasons.create`, `.edit`, `.activate_deactivate`, `.reorder`) | ✓ | ✓ | — | ✓ | — | — | — | — |",
+        "sourceSha256": "675743724578d8753b150a38a0a3cc4e61c01b74b21a985d0667f631e9454cc3"
+      },
+      "interpretation": "RAW_TEMPLATE_CELLS_ONLY; compact families and qualifiers not expanded into effective grants",
+      "journeyCoverage": "OPEN_NOT_EXHAUSTIVE",
+      "implementation": "OPEN"
+    },
+    {
+      "id": "UIRM-033-016",
+      "section": "## 4. Matrix (normative interim default)",
+      "familyRaw": "**Reasons — policy** (`withdrawal_reasons.configure_action`, `.configure_performance_impact`)",
+      "cellsRaw": {
+        "OWN": "✓",
+        "ADM": "—",
+        "FIN": "—",
+        "AGM": "—",
+        "RSK": "✓",
+        "SUP": "—",
+        "RPT": "—",
+        "RO": "—"
+      },
+      "source": {
+        "unitId": "SRC135-U0043",
+        "line": 65,
+        "rawLine": "| **Reasons — policy** (`withdrawal_reasons.configure_action`, `.configure_performance_impact`) | ✓ | — | — | — | ✓ | — | — | — |",
+        "sourceSha256": "675743724578d8753b150a38a0a3cc4e61c01b74b21a985d0667f631e9454cc3"
+      },
+      "interpretation": "RAW_TEMPLATE_CELLS_ONLY; compact families and qualifiers not expanded into effective grants",
+      "journeyCoverage": "OPEN_NOT_EXHAUSTIVE",
+      "implementation": "OPEN"
+    },
+    {
+      "id": "UIRM-033-017",
+      "section": "## 4. Matrix (normative interim default)",
+      "familyRaw": "Agents — view (`agents.view`, `agents.view_activity`, `agents.view_performance`)",
+      "cellsRaw": {
+        "OWN": "✓",
+        "ADM": "✓",
+        "FIN": "✓",
+        "AGM": "✓",
+        "RSK": "✓",
+        "SUP": "✓",
+        "RPT": "✓",
+        "RO": "✓"
+      },
+      "source": {
+        "unitId": "SRC135-U0044",
+        "line": 66,
+        "rawLine": "| Agents — view (`agents.view`, `agents.view_activity`, `agents.view_performance`) | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |",
+        "sourceSha256": "675743724578d8753b150a38a0a3cc4e61c01b74b21a985d0667f631e9454cc3"
+      },
+      "interpretation": "RAW_TEMPLATE_CELLS_ONLY; compact families and qualifiers not expanded into effective grants",
+      "journeyCoverage": "OPEN_NOT_EXHAUSTIVE",
+      "implementation": "OPEN"
+    },
+    {
+      "id": "UIRM-033-018",
+      "section": "## 4. Matrix (normative interim default)",
+      "familyRaw": "Agents — operate (`agents.create`, `agents.edit`, `agents.activate`, `agents.suspend`)",
+      "cellsRaw": {
+        "OWN": "✓",
+        "ADM": "✓",
+        "FIN": "—",
+        "AGM": "✓",
+        "RSK": "—",
+        "SUP": "—",
+        "RPT": "—",
+        "RO": "—"
+      },
+      "source": {
+        "unitId": "SRC135-U0045",
+        "line": 67,
+        "rawLine": "| Agents — operate (`agents.create`, `agents.edit`, `agents.activate`, `agents.suspend`) | ✓ | ✓ | — | ✓ | — | — | — | — |",
+        "sourceSha256": "675743724578d8753b150a38a0a3cc4e61c01b74b21a985d0667f631e9454cc3"
+      },
+      "interpretation": "RAW_TEMPLATE_CELLS_ONLY; compact families and qualifiers not expanded into effective grants",
+      "journeyCoverage": "OPEN_NOT_EXHAUSTIVE",
+      "implementation": "OPEN"
+    },
+    {
+      "id": "UIRM-033-019",
+      "section": "## 4. Matrix (normative interim default)",
+      "familyRaw": "**Agents — restrict** (`agents.block`, `agents.risk_freeze`, `agents.release_risk_freeze`)",
+      "cellsRaw": {
+        "OWN": "✓",
+        "ADM": "—",
+        "FIN": "—",
+        "AGM": "—",
+        "RSK": "✓",
+        "SUP": "—",
+        "RPT": "—",
+        "RO": "—"
+      },
+      "source": {
+        "unitId": "SRC135-U0046",
+        "line": 68,
+        "rawLine": "| **Agents — restrict** (`agents.block`, `agents.risk_freeze`, `agents.release_risk_freeze`) | ✓ | — | — | — | ✓ | — | — | — |",
+        "sourceSha256": "675743724578d8753b150a38a0a3cc4e61c01b74b21a985d0667f631e9454cc3"
+      },
+      "interpretation": "RAW_TEMPLATE_CELLS_ONLY; compact families and qualifiers not expanded into effective grants",
+      "journeyCoverage": "OPEN_NOT_EXHAUSTIVE",
+      "implementation": "OPEN"
+    },
+    {
+      "id": "UIRM-033-020",
+      "section": "## 4. Matrix (normative interim default)",
+      "familyRaw": "Agents — money views (`agents.view_balance`, `agents.view_ledger`)",
+      "cellsRaw": {
+        "OWN": "✓",
+        "ADM": "—",
+        "FIN": "✓",
+        "AGM": "✓",
+        "RSK": "✓",
+        "SUP": "✓ (balance only)",
+        "RPT": "✓",
+        "RO": "—"
+      },
+      "source": {
+        "unitId": "SRC135-U0047",
+        "line": 69,
+        "rawLine": "| Agents — money views (`agents.view_balance`, `agents.view_ledger`) | ✓ | — | ✓ | ✓ | ✓ | ✓ (balance only) | ✓ | — |",
+        "sourceSha256": "675743724578d8753b150a38a0a3cc4e61c01b74b21a985d0667f631e9454cc3"
+      },
+      "interpretation": "RAW_TEMPLATE_CELLS_ONLY; compact families and qualifiers not expanded into effective grants",
+      "journeyCoverage": "OPEN_NOT_EXHAUSTIVE",
+      "implementation": "OPEN"
+    },
+    {
+      "id": "UIRM-033-021",
+      "section": "## 4. Matrix (normative interim default)",
+      "familyRaw": "**Agents — fund** (`agents.topup_balance`, `agents.deduct_balance`)",
+      "cellsRaw": {
+        "OWN": "✓",
+        "ADM": "—",
+        "FIN": "✓",
+        "AGM": "—",
+        "RSK": "—",
+        "SUP": "—",
+        "RPT": "—",
+        "RO": "—"
+      },
+      "source": {
+        "unitId": "SRC135-U0048",
+        "line": 70,
+        "rawLine": "| **Agents — fund** (`agents.topup_balance`, `agents.deduct_balance`) | ✓ | — | ✓ | — | — | — | — | — |",
+        "sourceSha256": "675743724578d8753b150a38a0a3cc4e61c01b74b21a985d0667f631e9454cc3"
+      },
+      "interpretation": "RAW_TEMPLATE_CELLS_ONLY; compact families and qualifiers not expanded into effective grants",
+      "journeyCoverage": "OPEN_NOT_EXHAUSTIVE",
+      "implementation": "OPEN"
+    },
+    {
+      "id": "UIRM-033-022",
+      "section": "## 4. Matrix (normative interim default)",
+      "familyRaw": "**Agents — reparent / limits / ranking override** (`agents.reparent`, `agents.limits.override`, `agents.override_ranking`)",
+      "cellsRaw": {
+        "OWN": "✓",
+        "ADM": "—",
+        "FIN": "—",
+        "AGM": "✓",
+        "RSK": "✓ (limits only)",
+        "SUP": "—",
+        "RPT": "—",
+        "RO": "—"
+      },
+      "source": {
+        "unitId": "SRC135-U0049",
+        "line": 71,
+        "rawLine": "| **Agents — reparent / limits / ranking override** (`agents.reparent`, `agents.limits.override`, `agents.override_ranking`) | ✓ | — | — | ✓ | ✓ (limits only) | — | — | — |",
+        "sourceSha256": "675743724578d8753b150a38a0a3cc4e61c01b74b21a985d0667f631e9454cc3"
+      },
+      "interpretation": "RAW_TEMPLATE_CELLS_ONLY; compact families and qualifiers not expanded into effective grants",
+      "journeyCoverage": "OPEN_NOT_EXHAUSTIVE",
+      "implementation": "OPEN"
+    },
+    {
+      "id": "UIRM-033-023",
+      "section": "## 4. Matrix (normative interim default)",
+      "familyRaw": "Payment accounts — view (`agent_payment_accounts.view`, `.view_history`)",
+      "cellsRaw": {
+        "OWN": "✓",
+        "ADM": "✓",
+        "FIN": "—",
+        "AGM": "✓",
+        "RSK": "✓",
+        "SUP": "✓",
+        "RPT": "—",
+        "RO": "—"
+      },
+      "source": {
+        "unitId": "SRC135-U0050",
+        "line": 72,
+        "rawLine": "| Payment accounts — view (`agent_payment_accounts.view`, `.view_history`) | ✓ | ✓ | — | ✓ | ✓ | ✓ | — | — |",
+        "sourceSha256": "675743724578d8753b150a38a0a3cc4e61c01b74b21a985d0667f631e9454cc3"
+      },
+      "interpretation": "RAW_TEMPLATE_CELLS_ONLY; compact families and qualifiers not expanded into effective grants",
+      "journeyCoverage": "OPEN_NOT_EXHAUSTIVE",
+      "implementation": "OPEN"
+    },
+    {
+      "id": "UIRM-033-024",
+      "section": "## 4. Matrix (normative interim default)",
+      "familyRaw": "Payment accounts — manage (`agent_payment_accounts.add`, `.edit`, `.remove`, `.activate`, `.deactivate`)",
+      "cellsRaw": {
+        "OWN": "✓",
+        "ADM": "—",
+        "FIN": "—",
+        "AGM": "✓",
+        "RSK": "—",
+        "SUP": "—",
+        "RPT": "—",
+        "RO": "—"
+      },
+      "source": {
+        "unitId": "SRC135-U0051",
+        "line": 73,
+        "rawLine": "| Payment accounts — manage (`agent_payment_accounts.add`, `.edit`, `.remove`, `.activate`, `.deactivate`) | ✓ | — | — | ✓ | — | — | — | — |",
+        "sourceSha256": "675743724578d8753b150a38a0a3cc4e61c01b74b21a985d0667f631e9454cc3"
+      },
+      "interpretation": "RAW_TEMPLATE_CELLS_ONLY; compact families and qualifiers not expanded into effective grants",
+      "journeyCoverage": "OPEN_NOT_EXHAUSTIVE",
+      "implementation": "OPEN"
+    },
+    {
+      "id": "UIRM-033-025",
+      "section": "## 4. Matrix (normative interim default)",
+      "familyRaw": "**Payment accounts — approve** (`agent_payment_accounts.approve`)",
+      "cellsRaw": {
+        "OWN": "✓",
+        "ADM": "—",
+        "FIN": "—",
+        "AGM": "—",
+        "RSK": "✓",
+        "SUP": "—",
+        "RPT": "—",
+        "RO": "—"
+      },
+      "source": {
+        "unitId": "SRC135-U0052",
+        "line": 74,
+        "rawLine": "| **Payment accounts — approve** (`agent_payment_accounts.approve`) | ✓ | — | — | — | ✓ | — | — | — |",
+        "sourceSha256": "675743724578d8753b150a38a0a3cc4e61c01b74b21a985d0667f631e9454cc3"
+      },
+      "interpretation": "RAW_TEMPLATE_CELLS_ONLY; compact families and qualifiers not expanded into effective grants",
+      "journeyCoverage": "OPEN_NOT_EXHAUSTIVE",
+      "implementation": "OPEN"
+    },
+    {
+      "id": "UIRM-033-026",
+      "section": "## 4. Matrix (normative interim default)",
+      "familyRaw": "**Ledger corrections** (`ledger.adjust`)",
+      "cellsRaw": {
+        "OWN": "✓",
+        "ADM": "—",
+        "FIN": "✓",
+        "AGM": "—",
+        "RSK": "—",
+        "SUP": "—",
+        "RPT": "—",
+        "RO": "—"
+      },
+      "source": {
+        "unitId": "SRC135-U0053",
+        "line": 75,
+        "rawLine": "| **Ledger corrections** (`ledger.adjust`) | ✓ | — | ✓ | — | — | — | — | — |",
+        "sourceSha256": "675743724578d8753b150a38a0a3cc4e61c01b74b21a985d0667f631e9454cc3"
+      },
+      "interpretation": "RAW_TEMPLATE_CELLS_ONLY; compact families and qualifiers not expanded into effective grants",
+      "journeyCoverage": "OPEN_NOT_EXHAUSTIVE",
+      "implementation": "OPEN"
+    },
+    {
+      "id": "UIRM-033-027",
+      "section": "## 4. Matrix (normative interim default)",
+      "familyRaw": "**Reversals / obligations** (`ledger.reverse`, `ledger.create_pending_reversal`)",
+      "cellsRaw": {
+        "OWN": "✓",
+        "ADM": "—",
+        "FIN": "—",
+        "AGM": "—",
+        "RSK": "✓",
+        "SUP": "—",
+        "RPT": "—",
+        "RO": "—"
+      },
+      "source": {
+        "unitId": "SRC135-U0054",
+        "line": 76,
+        "rawLine": "| **Reversals / obligations** (`ledger.reverse`, `ledger.create_pending_reversal`) | ✓ | — | — | — | ✓ | — | — | — |",
+        "sourceSha256": "675743724578d8753b150a38a0a3cc4e61c01b74b21a985d0667f631e9454cc3"
+      },
+      "interpretation": "RAW_TEMPLATE_CELLS_ONLY; compact families and qualifiers not expanded into effective grants",
+      "journeyCoverage": "OPEN_NOT_EXHAUSTIVE",
+      "implementation": "OPEN"
+    },
+    {
+      "id": "UIRM-033-028",
+      "section": "## 4. Matrix (normative interim default)",
+      "familyRaw": "**Ledger export** (`ledger.export`)",
+      "cellsRaw": {
+        "OWN": "✓",
+        "ADM": "—",
+        "FIN": "✓",
+        "AGM": "—",
+        "RSK": "—",
+        "SUP": "—",
+        "RPT": "✓",
+        "RO": "—"
+      },
+      "source": {
+        "unitId": "SRC135-U0055",
+        "line": 77,
+        "rawLine": "| **Ledger export** (`ledger.export`) | ✓ | — | ✓ | — | — | — | ✓ | — |",
+        "sourceSha256": "675743724578d8753b150a38a0a3cc4e61c01b74b21a985d0667f631e9454cc3"
+      },
+      "interpretation": "RAW_TEMPLATE_CELLS_ONLY; compact families and qualifiers not expanded into effective grants",
+      "journeyCoverage": "OPEN_NOT_EXHAUSTIVE",
+      "implementation": "OPEN"
+    },
+    {
+      "id": "UIRM-033-029",
+      "section": "## 4. Matrix (normative interim default)",
+      "familyRaw": "Commission — view (`commission.view`) / **post** (`commission.post`)",
+      "cellsRaw": {
+        "OWN": "✓ / ✓",
+        "ADM": "—",
+        "FIN": "✓ / ✓",
+        "AGM": "✓ / —",
+        "RSK": "—",
+        "SUP": "—",
+        "RPT": "✓ / —",
+        "RO": "—"
+      },
+      "source": {
+        "unitId": "SRC135-U0056",
+        "line": 78,
+        "rawLine": "| Commission — view (`commission.view`) / **post** (`commission.post`) | ✓ / ✓ | — | ✓ / ✓ | ✓ / — | — | — | ✓ / — | — |",
+        "sourceSha256": "675743724578d8753b150a38a0a3cc4e61c01b74b21a985d0667f631e9454cc3"
+      },
+      "interpretation": "RAW_TEMPLATE_CELLS_ONLY; compact families and qualifiers not expanded into effective grants",
+      "journeyCoverage": "OPEN_NOT_EXHAUSTIVE",
+      "implementation": "OPEN"
+    },
+    {
+      "id": "UIRM-033-030",
+      "section": "## 4. Matrix (normative interim default)",
+      "familyRaw": "Ranking — view (`ranking.view`, `.view_scores`, `.view_history`, `.simulate`)",
+      "cellsRaw": {
+        "OWN": "✓",
+        "ADM": "✓",
+        "FIN": "—",
+        "AGM": "✓",
+        "RSK": "✓",
+        "SUP": "—",
+        "RPT": "✓",
+        "RO": "✓ (view only)"
+      },
+      "source": {
+        "unitId": "SRC135-U0057",
+        "line": 79,
+        "rawLine": "| Ranking — view (`ranking.view`, `.view_scores`, `.view_history`, `.simulate`) | ✓ | ✓ | — | ✓ | ✓ | — | ✓ | ✓ (view only) |",
+        "sourceSha256": "675743724578d8753b150a38a0a3cc4e61c01b74b21a985d0667f631e9454cc3"
+      },
+      "interpretation": "RAW_TEMPLATE_CELLS_ONLY; compact families and qualifiers not expanded into effective grants",
+      "journeyCoverage": "OPEN_NOT_EXHAUSTIVE",
+      "implementation": "OPEN"
+    },
+    {
+      "id": "UIRM-033-031",
+      "section": "## 4. Matrix (normative interim default)",
+      "familyRaw": "**Ranking — configure** (`ranking.configure_weights`, `.configure_schedule`, `.configure_timezone`, `.configure_confidence`, `.restore_defaults`)",
+      "cellsRaw": {
+        "OWN": "✓",
+        "ADM": "✓",
+        "FIN": "—",
+        "AGM": "—",
+        "RSK": "—",
+        "SUP": "—",
+        "RPT": "—",
+        "RO": "—"
+      },
+      "source": {
+        "unitId": "SRC135-U0058",
+        "line": 80,
+        "rawLine": "| **Ranking — configure** (`ranking.configure_weights`, `.configure_schedule`, `.configure_timezone`, `.configure_confidence`, `.restore_defaults`) | ✓ | ✓ | — | — | — | — | — | — |",
+        "sourceSha256": "675743724578d8753b150a38a0a3cc4e61c01b74b21a985d0667f631e9454cc3"
+      },
+      "interpretation": "RAW_TEMPLATE_CELLS_ONLY; compact families and qualifiers not expanded into effective grants",
+      "journeyCoverage": "OPEN_NOT_EXHAUSTIVE",
+      "implementation": "OPEN"
+    },
+    {
+      "id": "UIRM-033-032",
+      "section": "## 4. Matrix (normative interim default)",
+      "familyRaw": "**Ranking — operate** (`ranking.run_now`, `ranking.override_agent`, `ranking.remove_override`)",
+      "cellsRaw": {
+        "OWN": "✓",
+        "ADM": "—",
+        "FIN": "—",
+        "AGM": "✓",
+        "RSK": "—",
+        "SUP": "—",
+        "RPT": "—",
+        "RO": "—"
+      },
+      "source": {
+        "unitId": "SRC135-U0059",
+        "line": 81,
+        "rawLine": "| **Ranking — operate** (`ranking.run_now`, `ranking.override_agent`, `ranking.remove_override`) | ✓ | — | — | ✓ | — | — | — | — |",
+        "sourceSha256": "675743724578d8753b150a38a0a3cc4e61c01b74b21a985d0667f631e9454cc3"
+      },
+      "interpretation": "RAW_TEMPLATE_CELLS_ONLY; compact families and qualifiers not expanded into effective grants",
+      "journeyCoverage": "OPEN_NOT_EXHAUSTIVE",
+      "implementation": "OPEN"
+    },
+    {
+      "id": "UIRM-033-033",
+      "section": "## 4. Matrix (normative interim default)",
+      "familyRaw": "Ranking — export (`ranking.export`)",
+      "cellsRaw": {
+        "OWN": "✓",
+        "ADM": "—",
+        "FIN": "—",
+        "AGM": "✓",
+        "RSK": "—",
+        "SUP": "—",
+        "RPT": "✓",
+        "RO": "—"
+      },
+      "source": {
+        "unitId": "SRC135-U0060",
+        "line": 82,
+        "rawLine": "| Ranking — export (`ranking.export`) | ✓ | — | — | ✓ | — | — | ✓ | — |",
+        "sourceSha256": "675743724578d8753b150a38a0a3cc4e61c01b74b21a985d0667f631e9454cc3"
+      },
+      "interpretation": "RAW_TEMPLATE_CELLS_ONLY; compact families and qualifiers not expanded into effective grants",
+      "journeyCoverage": "OPEN_NOT_EXHAUSTIVE",
+      "implementation": "OPEN"
+    },
+    {
+      "id": "UIRM-033-034",
+      "section": "## 4. Matrix (normative interim default)",
+      "familyRaw": "Routing / presence — view (`routing.view`, `presence.view`)",
+      "cellsRaw": {
+        "OWN": "✓",
+        "ADM": "✓",
+        "FIN": "—",
+        "AGM": "✓",
+        "RSK": "✓",
+        "SUP": "✓",
+        "RPT": "✓",
+        "RO": "✓"
+      },
+      "source": {
+        "unitId": "SRC135-U0061",
+        "line": 83,
+        "rawLine": "| Routing / presence — view (`routing.view`, `presence.view`) | ✓ | ✓ | — | ✓ | ✓ | ✓ | ✓ | ✓ |",
+        "sourceSha256": "675743724578d8753b150a38a0a3cc4e61c01b74b21a985d0667f631e9454cc3"
+      },
+      "interpretation": "RAW_TEMPLATE_CELLS_ONLY; compact families and qualifiers not expanded into effective grants",
+      "journeyCoverage": "OPEN_NOT_EXHAUSTIVE",
+      "implementation": "OPEN"
+    },
+    {
+      "id": "UIRM-033-035",
+      "section": "## 4. Matrix (normative interim default)",
+      "familyRaw": "**Routing — configure** (`routing.configure_deposit`, `.configure_withdrawal`, `.configure_capacity`, `.configure_timeouts`, `.configure_reassignment`, `.restore_defaults`)",
+      "cellsRaw": {
+        "OWN": "✓",
+        "ADM": "✓",
+        "FIN": "—",
+        "AGM": "✓",
+        "RSK": "—",
+        "SUP": "—",
+        "RPT": "—",
+        "RO": "—"
+      },
+      "source": {
+        "unitId": "SRC135-U0062",
+        "line": 84,
+        "rawLine": "| **Routing — configure** (`routing.configure_deposit`, `.configure_withdrawal`, `.configure_capacity`, `.configure_timeouts`, `.configure_reassignment`, `.restore_defaults`) | ✓ | ✓ | — | ✓ | — | — | — | — |",
+        "sourceSha256": "675743724578d8753b150a38a0a3cc4e61c01b74b21a985d0667f631e9454cc3"
+      },
+      "interpretation": "RAW_TEMPLATE_CELLS_ONLY; compact families and qualifiers not expanded into effective grants",
+      "journeyCoverage": "OPEN_NOT_EXHAUSTIVE",
+      "implementation": "OPEN"
+    },
+    {
+      "id": "UIRM-033-036",
+      "section": "## 4. Matrix (normative interim default)",
+      "familyRaw": "Presence — configure (`presence.configure`)",
+      "cellsRaw": {
+        "OWN": "✓",
+        "ADM": "✓",
+        "FIN": "—",
+        "AGM": "✓",
+        "RSK": "—",
+        "SUP": "—",
+        "RPT": "—",
+        "RO": "—"
+      },
+      "source": {
+        "unitId": "SRC135-U0063",
+        "line": 85,
+        "rawLine": "| Presence — configure (`presence.configure`) | ✓ | ✓ | — | ✓ | — | — | — | — |",
+        "sourceSha256": "675743724578d8753b150a38a0a3cc4e61c01b74b21a985d0667f631e9454cc3"
+      },
+      "interpretation": "RAW_TEMPLATE_CELLS_ONLY; compact families and qualifiers not expanded into effective grants",
+      "journeyCoverage": "OPEN_NOT_EXHAUSTIVE",
+      "implementation": "OPEN"
+    },
+    {
+      "id": "UIRM-033-037",
+      "section": "## 4. Matrix (normative interim default)",
+      "familyRaw": "Fraud — view (`fraud.rules.view` + generated per-page `fraud.<page>.view`)",
+      "cellsRaw": {
+        "OWN": "✓",
+        "ADM": "—",
+        "FIN": "—",
+        "AGM": "✓",
+        "RSK": "✓",
+        "SUP": "✓",
+        "RPT": "✓",
+        "RO": "—"
+      },
+      "source": {
+        "unitId": "SRC135-U0064",
+        "line": 86,
+        "rawLine": "| Fraud — view (`fraud.rules.view` + generated per-page `fraud.<page>.view`) | ✓ | — | — | ✓ | ✓ | ✓ | ✓ | — |",
+        "sourceSha256": "675743724578d8753b150a38a0a3cc4e61c01b74b21a985d0667f631e9454cc3"
+      },
+      "interpretation": "RAW_TEMPLATE_CELLS_ONLY; compact families and qualifiers not expanded into effective grants",
+      "journeyCoverage": "OPEN_NOT_EXHAUSTIVE",
+      "implementation": "OPEN"
+    },
+    {
+      "id": "UIRM-033-038",
+      "section": "## 4. Matrix (normative interim default)",
+      "familyRaw": "**Fraud — policy** (`fraud.rules.edit`, `fraud.thresholds.edit`)",
+      "cellsRaw": {
+        "OWN": "✓",
+        "ADM": "—",
+        "FIN": "—",
+        "AGM": "—",
+        "RSK": "✓",
+        "SUP": "—",
+        "RPT": "—",
+        "RO": "—"
+      },
+      "source": {
+        "unitId": "SRC135-U0065",
+        "line": 87,
+        "rawLine": "| **Fraud — policy** (`fraud.rules.edit`, `fraud.thresholds.edit`) | ✓ | — | — | — | ✓ | — | — | — |",
+        "sourceSha256": "675743724578d8753b150a38a0a3cc4e61c01b74b21a985d0667f631e9454cc3"
+      },
+      "interpretation": "RAW_TEMPLATE_CELLS_ONLY; compact families and qualifiers not expanded into effective grants",
+      "journeyCoverage": "OPEN_NOT_EXHAUSTIVE",
+      "implementation": "OPEN"
+    },
+    {
+      "id": "UIRM-033-039",
+      "section": "## 4. Matrix (normative interim default)",
+      "familyRaw": "Fraud — flags (`fraud.flag_agent`, `fraud.flag_transaction`)",
+      "cellsRaw": {
+        "OWN": "✓",
+        "ADM": "—",
+        "FIN": "—",
+        "AGM": "—",
+        "RSK": "✓",
+        "SUP": "✓ (transaction only)",
+        "RPT": "—",
+        "RO": "—"
+      },
+      "source": {
+        "unitId": "SRC135-U0066",
+        "line": 88,
+        "rawLine": "| Fraud — flags (`fraud.flag_agent`, `fraud.flag_transaction`) | ✓ | — | — | — | ✓ | ✓ (transaction only) | — | — |",
+        "sourceSha256": "675743724578d8753b150a38a0a3cc4e61c01b74b21a985d0667f631e9454cc3"
+      },
+      "interpretation": "RAW_TEMPLATE_CELLS_ONLY; compact families and qualifiers not expanded into effective grants",
+      "journeyCoverage": "OPEN_NOT_EXHAUSTIVE",
+      "implementation": "OPEN"
+    },
+    {
+      "id": "UIRM-033-040",
+      "section": "## 4. Matrix (normative interim default)",
+      "familyRaw": "**Fraud — export** (`fraud.export`)",
+      "cellsRaw": {
+        "OWN": "✓",
+        "ADM": "—",
+        "FIN": "—",
+        "AGM": "—",
+        "RSK": "✓",
+        "SUP": "—",
+        "RPT": "✓",
+        "RO": "—"
+      },
+      "source": {
+        "unitId": "SRC135-U0067",
+        "line": 89,
+        "rawLine": "| **Fraud — export** (`fraud.export`) | ✓ | — | — | — | ✓ | — | ✓ | — |",
+        "sourceSha256": "675743724578d8753b150a38a0a3cc4e61c01b74b21a985d0667f631e9454cc3"
+      },
+      "interpretation": "RAW_TEMPLATE_CELLS_ONLY; compact families and qualifiers not expanded into effective grants",
+      "journeyCoverage": "OPEN_NOT_EXHAUSTIVE",
+      "implementation": "OPEN"
+    },
+    {
+      "id": "UIRM-033-041",
+      "section": "## 4. Matrix (normative interim default)",
+      "familyRaw": "Reports — view (generated `reports.<id>.view`)",
+      "cellsRaw": {
+        "OWN": "✓",
+        "ADM": "✓",
+        "FIN": "✓ (financial families)",
+        "AGM": "✓ (performance families)",
+        "RSK": "✓ (risk families)",
+        "SUP": "✓ (operations)",
+        "RPT": "✓",
+        "RO": "✓"
+      },
+      "source": {
+        "unitId": "SRC135-U0068",
+        "line": 90,
+        "rawLine": "| Reports — view (generated `reports.<id>.view`) | ✓ | ✓ | ✓ (financial families) | ✓ (performance families) | ✓ (risk families) | ✓ (operations) | ✓ | ✓ |",
+        "sourceSha256": "675743724578d8753b150a38a0a3cc4e61c01b74b21a985d0667f631e9454cc3"
+      },
+      "interpretation": "RAW_TEMPLATE_CELLS_ONLY; compact families and qualifiers not expanded into effective grants",
+      "journeyCoverage": "OPEN_NOT_EXHAUSTIVE",
+      "implementation": "OPEN"
+    },
+    {
+      "id": "UIRM-033-042",
+      "section": "## 4. Matrix (normative interim default)",
+      "familyRaw": "**Reports — export** (generated `reports.<id>.export`)",
+      "cellsRaw": {
+        "OWN": "✓",
+        "ADM": "—",
+        "FIN": "✓ (financial)",
+        "AGM": "—",
+        "RSK": "—",
+        "SUP": "—",
+        "RPT": "✓",
+        "RO": "—"
+      },
+      "source": {
+        "unitId": "SRC135-U0069",
+        "line": 91,
+        "rawLine": "| **Reports — export** (generated `reports.<id>.export`) | ✓ | — | ✓ (financial) | — | — | — | ✓ | — |",
+        "sourceSha256": "675743724578d8753b150a38a0a3cc4e61c01b74b21a985d0667f631e9454cc3"
+      },
+      "interpretation": "RAW_TEMPLATE_CELLS_ONLY; compact families and qualifiers not expanded into effective grants",
+      "journeyCoverage": "OPEN_NOT_EXHAUSTIVE",
+      "implementation": "OPEN"
+    },
+    {
+      "id": "UIRM-033-043",
+      "section": "## 4. Matrix (normative interim default)",
+      "familyRaw": "Audit — categories (`audit.view_operational`, `.view_financial`, `.view_permission`, `.view_configuration`, `.view_ranking`, `.view_api`)",
+      "cellsRaw": {
+        "OWN": "all",
+        "ADM": "permission, configuration, api",
+        "FIN": "financial",
+        "AGM": "operational, configuration, ranking",
+        "RSK": "operational, financial",
+        "SUP": "operational",
+        "RPT": "—",
+        "RO": "—"
+      },
+      "source": {
+        "unitId": "SRC135-U0070",
+        "line": 92,
+        "rawLine": "| Audit — categories (`audit.view_operational`, `.view_financial`, `.view_permission`, `.view_configuration`, `.view_ranking`, `.view_api`) | all | permission, configuration, api | financial | operational, configuration, ranking | operational, financial | operational | — | — |",
+        "sourceSha256": "675743724578d8753b150a38a0a3cc4e61c01b74b21a985d0667f631e9454cc3"
+      },
+      "interpretation": "RAW_TEMPLATE_CELLS_ONLY; compact families and qualifiers not expanded into effective grants",
+      "journeyCoverage": "OPEN_NOT_EXHAUSTIVE",
+      "implementation": "OPEN"
+    },
+    {
+      "id": "UIRM-033-044",
+      "section": "## 4. Matrix (normative interim default)",
+      "familyRaw": "Support lookup (`support_lookup.view` / `support_lookup.view_sensitive`)",
+      "cellsRaw": {
+        "OWN": "✓ / ✓",
+        "ADM": "—",
+        "FIN": "✓ / —",
+        "AGM": "✓ / —",
+        "RSK": "✓ / ✓",
+        "SUP": "✓ / ✓",
+        "RPT": "—",
+        "RO": "—"
+      },
+      "source": {
+        "unitId": "SRC135-U0071",
+        "line": 93,
+        "rawLine": "| Support lookup (`support_lookup.view` / `support_lookup.view_sensitive`) | ✓ / ✓ | — | ✓ / — | ✓ / — | ✓ / ✓ | ✓ / ✓ | — | — |",
+        "sourceSha256": "675743724578d8753b150a38a0a3cc4e61c01b74b21a985d0667f631e9454cc3"
+      },
+      "interpretation": "RAW_TEMPLATE_CELLS_ONLY; compact families and qualifiers not expanded into effective grants",
+      "journeyCoverage": "OPEN_NOT_EXHAUSTIVE",
+      "implementation": "OPEN"
+    },
+    {
+      "id": "UIRM-033-045",
+      "section": "## 4. Matrix (normative interim default)",
+      "familyRaw": "Integrations — view (`integrations.view`, `.logs.view`, `.test`, `.credentials.view_metadata`, `.webhooks.view`)",
+      "cellsRaw": {
+        "OWN": "✓",
+        "ADM": "✓",
+        "FIN": "—",
+        "AGM": "—",
+        "RSK": "—",
+        "SUP": "—",
+        "RPT": "—",
+        "RO": "—"
+      },
+      "source": {
+        "unitId": "SRC135-U0072",
+        "line": 94,
+        "rawLine": "| Integrations — view (`integrations.view`, `.logs.view`, `.test`, `.credentials.view_metadata`, `.webhooks.view`) | ✓ | ✓ | — | — | — | — | — | — |",
+        "sourceSha256": "675743724578d8753b150a38a0a3cc4e61c01b74b21a985d0667f631e9454cc3"
+      },
+      "interpretation": "RAW_TEMPLATE_CELLS_ONLY; compact families and qualifiers not expanded into effective grants",
+      "journeyCoverage": "OPEN_NOT_EXHAUSTIVE",
+      "implementation": "OPEN"
+    },
+    {
+      "id": "UIRM-033-046",
+      "section": "## 4. Matrix (normative interim default)",
+      "familyRaw": "**Integrations — change** (`integrations.create`, `.edit`, `.disable`, `.credentials.rotate`, `.credentials.revoke`, `.webhooks.edit`)",
+      "cellsRaw": {
+        "OWN": "✓",
+        "ADM": "✓",
+        "FIN": "—",
+        "AGM": "—",
+        "RSK": "—",
+        "SUP": "—",
+        "RPT": "—",
+        "RO": "—"
+      },
+      "source": {
+        "unitId": "SRC135-U0073",
+        "line": 95,
+        "rawLine": "| **Integrations — change** (`integrations.create`, `.edit`, `.disable`, `.credentials.rotate`, `.credentials.revoke`, `.webhooks.edit`) | ✓ | ✓ | — | — | — | — | — | — |",
+        "sourceSha256": "675743724578d8753b150a38a0a3cc4e61c01b74b21a985d0667f631e9454cc3"
+      },
+      "interpretation": "RAW_TEMPLATE_CELLS_ONLY; compact families and qualifiers not expanded into effective grants",
+      "journeyCoverage": "OPEN_NOT_EXHAUSTIVE",
+      "implementation": "OPEN"
+    },
+    {
+      "id": "UIRM-033-047",
+      "section": "## 4. Matrix (normative interim default)",
+      "familyRaw": "Telegram — view (`telegram.view_configuration`, `.test_bot`, `.view_agent_connections`, `.view_delivery_logs`)",
+      "cellsRaw": {
+        "OWN": "✓",
+        "ADM": "✓",
+        "FIN": "—",
+        "AGM": "✓",
+        "RSK": "—",
+        "SUP": "✓",
+        "RPT": "—",
+        "RO": "—"
+      },
+      "source": {
+        "unitId": "SRC135-U0074",
+        "line": 96,
+        "rawLine": "| Telegram — view (`telegram.view_configuration`, `.test_bot`, `.view_agent_connections`, `.view_delivery_logs`) | ✓ | ✓ | — | ✓ | — | ✓ | — | — |",
+        "sourceSha256": "675743724578d8753b150a38a0a3cc4e61c01b74b21a985d0667f631e9454cc3"
+      },
+      "interpretation": "RAW_TEMPLATE_CELLS_ONLY; compact families and qualifiers not expanded into effective grants",
+      "journeyCoverage": "OPEN_NOT_EXHAUSTIVE",
+      "implementation": "OPEN"
+    },
+    {
+      "id": "UIRM-033-048",
+      "section": "## 4. Matrix (normative interim default)",
+      "familyRaw": "Telegram — change (`telegram.edit_bot`, `.configure_notifications`, `.disconnect_agent`)",
+      "cellsRaw": {
+        "OWN": "✓",
+        "ADM": "✓",
+        "FIN": "—",
+        "AGM": "✓ (disconnect only)",
+        "RSK": "—",
+        "SUP": "✓ (disconnect only)",
+        "RPT": "—",
+        "RO": "—"
+      },
+      "source": {
+        "unitId": "SRC135-U0075",
+        "line": 97,
+        "rawLine": "| Telegram — change (`telegram.edit_bot`, `.configure_notifications`, `.disconnect_agent`) | ✓ | ✓ | — | ✓ (disconnect only) | — | ✓ (disconnect only) | — | — |",
+        "sourceSha256": "675743724578d8753b150a38a0a3cc4e61c01b74b21a985d0667f631e9454cc3"
+      },
+      "interpretation": "RAW_TEMPLATE_CELLS_ONLY; compact families and qualifiers not expanded into effective grants",
+      "journeyCoverage": "OPEN_NOT_EXHAUSTIVE",
+      "implementation": "OPEN"
+    },
+    {
+      "id": "UIRM-033-049",
+      "section": "## 4. Matrix (normative interim default)",
+      "familyRaw": "Notifications (`notifications.configure`)",
+      "cellsRaw": {
+        "OWN": "✓",
+        "ADM": "✓",
+        "FIN": "—",
+        "AGM": "—",
+        "RSK": "—",
+        "SUP": "—",
+        "RPT": "—",
+        "RO": "—"
+      },
+      "source": {
+        "unitId": "SRC135-U0076",
+        "line": 98,
+        "rawLine": "| Notifications (`notifications.configure`) | ✓ | ✓ | — | — | — | — | — | — |",
+        "sourceSha256": "675743724578d8753b150a38a0a3cc4e61c01b74b21a985d0667f631e9454cc3"
+      },
+      "interpretation": "RAW_TEMPLATE_CELLS_ONLY; compact families and qualifiers not expanded into effective grants",
+      "journeyCoverage": "OPEN_NOT_EXHAUSTIVE",
+      "implementation": "OPEN"
+    },
+    {
+      "id": "UIRM-033-050",
+      "section": "## 4. Matrix (normative interim default)",
+      "familyRaw": "Settings — view (`settings.<category>.view`)",
+      "cellsRaw": {
+        "OWN": "✓",
+        "ADM": "✓",
+        "FIN": "✓",
+        "AGM": "✓",
+        "RSK": "✓",
+        "SUP": "✓",
+        "RPT": "—",
+        "RO": "✓"
+      },
+      "source": {
+        "unitId": "SRC135-U0077",
+        "line": 99,
+        "rawLine": "| Settings — view (`settings.<category>.view`) | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | — | ✓ |",
+        "sourceSha256": "675743724578d8753b150a38a0a3cc4e61c01b74b21a985d0667f631e9454cc3"
+      },
+      "interpretation": "RAW_TEMPLATE_CELLS_ONLY; compact families and qualifiers not expanded into effective grants",
+      "journeyCoverage": "OPEN_NOT_EXHAUSTIVE",
+      "implementation": "OPEN"
+    },
+    {
+      "id": "UIRM-033-051",
+      "section": "## 4. Matrix (normative interim default)",
+      "familyRaw": "**Settings — edit** (`settings.branding.edit`, `settings.financial.edit`, `settings.routing.edit`, `settings.presence.edit`, `settings.limits.edit`)",
+      "cellsRaw": {
+        "OWN": "all",
+        "ADM": "branding, routing, presence",
+        "FIN": "financial, limits",
+        "AGM": "routing, presence, limits",
+        "RSK": "—",
+        "SUP": "—",
+        "RPT": "—",
+        "RO": "—"
+      },
+      "source": {
+        "unitId": "SRC135-U0078",
+        "line": 100,
+        "rawLine": "| **Settings — edit** (`settings.branding.edit`, `settings.financial.edit`, `settings.routing.edit`, `settings.presence.edit`, `settings.limits.edit`) | all | branding, routing, presence | financial, limits | routing, presence, limits | — | — | — | — |",
+        "sourceSha256": "675743724578d8753b150a38a0a3cc4e61c01b74b21a985d0667f631e9454cc3"
+      },
+      "interpretation": "RAW_TEMPLATE_CELLS_ONLY; compact families and qualifiers not expanded into effective grants",
+      "journeyCoverage": "OPEN_NOT_EXHAUSTIVE",
+      "implementation": "OPEN"
+    },
+    {
+      "id": "UIRM-033-052",
+      "section": "## 4. Matrix (normative interim default)",
+      "familyRaw": "**Org** (`roles.manage`, `users.manage`, `users.manage_overrides`)",
+      "cellsRaw": {
+        "OWN": "✓",
+        "ADM": "✓",
+        "FIN": "—",
+        "AGM": "—",
+        "RSK": "—",
+        "SUP": "—",
+        "RPT": "—",
+        "RO": "—"
+      },
+      "source": {
+        "unitId": "SRC135-U0079",
+        "line": 101,
+        "rawLine": "| **Org** (`roles.manage`, `users.manage`, `users.manage_overrides`) | ✓ | ✓ | — | — | — | — | — | — |",
+        "sourceSha256": "675743724578d8753b150a38a0a3cc4e61c01b74b21a985d0667f631e9454cc3"
+      },
+      "interpretation": "RAW_TEMPLATE_CELLS_ONLY; compact families and qualifiers not expanded into effective grants",
+      "journeyCoverage": "OPEN_NOT_EXHAUSTIVE",
+      "implementation": "OPEN"
+    },
+    {
+      "id": "UIRM-033-053",
+      "section": "## 4. Matrix (normative interim default)",
+      "familyRaw": "**Emergency** (`emergency.activate`, `emergency.deactivate`)",
+      "cellsRaw": {
+        "OWN": "✓",
+        "ADM": "✓",
+        "FIN": "—",
+        "AGM": "—",
+        "RSK": "✓",
+        "SUP": "—",
+        "RPT": "—",
+        "RO": "—"
+      },
+      "source": {
+        "unitId": "SRC135-U0080",
+        "line": 102,
+        "rawLine": "| **Emergency** (`emergency.activate`, `emergency.deactivate`) | ✓ | ✓ | — | — | ✓ | — | — | — |",
+        "sourceSha256": "675743724578d8753b150a38a0a3cc4e61c01b74b21a985d0667f631e9454cc3"
+      },
+      "interpretation": "RAW_TEMPLATE_CELLS_ONLY; compact families and qualifiers not expanded into effective grants",
+      "journeyCoverage": "OPEN_NOT_EXHAUSTIVE",
+      "implementation": "OPEN"
+    },
+    {
+      "id": "UIRM-033-054",
+      "section": "## 4. Matrix (normative interim default)",
+      "familyRaw": "**Features** (`settings.features.edit` — dangerous for money-adjacent keys, `domains/28 §6`)",
+      "cellsRaw": {
+        "OWN": "✓",
+        "ADM": "✓",
+        "FIN": "—",
+        "AGM": "—",
+        "RSK": "—",
+        "SUP": "—",
+        "RPT": "—",
+        "RO": "—"
+      },
+      "source": {
+        "unitId": "SRC135-U0081",
+        "line": 103,
+        "rawLine": "| **Features** (`settings.features.edit` — dangerous for money-adjacent keys, `domains/28 §6`) | ✓ | ✓ | — | — | — | — | — | — |",
+        "sourceSha256": "675743724578d8753b150a38a0a3cc4e61c01b74b21a985d0667f631e9454cc3"
+      },
+      "interpretation": "RAW_TEMPLATE_CELLS_ONLY; compact families and qualifiers not expanded into effective grants",
+      "journeyCoverage": "OPEN_NOT_EXHAUSTIVE",
+      "implementation": "OPEN"
+    },
+    {
+      "id": "UIRM-033-055",
+      "section": "## 4. Matrix (normative interim default)",
+      "familyRaw": "Float control — view / **export** (`reports.float_control.view` / `.export`, `domains/26 §7`)",
+      "cellsRaw": {
+        "OWN": "✓ / ✓",
+        "ADM": "—",
+        "FIN": "✓ / ✓",
+        "AGM": "—",
+        "RSK": "✓ / —",
+        "SUP": "—",
+        "RPT": "✓ / ✓",
+        "RO": "—"
+      },
+      "source": {
+        "unitId": "SRC135-U0082",
+        "line": 104,
+        "rawLine": "| Float control — view / **export** (`reports.float_control.view` / `.export`, `domains/26 §7`) | ✓ / ✓ | — | ✓ / ✓ | — | ✓ / — | — | ✓ / ✓ | — |",
+        "sourceSha256": "675743724578d8753b150a38a0a3cc4e61c01b74b21a985d0667f631e9454cc3"
+      },
+      "interpretation": "RAW_TEMPLATE_CELLS_ONLY; compact families and qualifiers not expanded into effective grants",
+      "journeyCoverage": "OPEN_NOT_EXHAUSTIVE",
+      "implementation": "OPEN"
+    },
+    {
+      "id": "UIRM-033-056",
+      "section": "## 4. Matrix (normative interim default)",
+      "familyRaw": "Funding requests — view / review (`funding_requests.view`, `funding_requests.review`, `domains/29`)",
+      "cellsRaw": {
+        "OWN": "✓ / ✓",
+        "ADM": "✓ / —",
+        "FIN": "✓ / ✓",
+        "AGM": "✓ / ✓",
+        "RSK": "✓ / —",
+        "SUP": "✓ / ✓",
+        "RPT": "✓ / —",
+        "RO": "✓ / —"
+      },
+      "source": {
+        "unitId": "SRC135-U0083",
+        "line": 105,
+        "rawLine": "| Funding requests — view / review (`funding_requests.view`, `funding_requests.review`, `domains/29`) | ✓ / ✓ | ✓ / — | ✓ / ✓ | ✓ / ✓ | ✓ / — | ✓ / ✓ | ✓ / — | ✓ / — |",
+        "sourceSha256": "675743724578d8753b150a38a0a3cc4e61c01b74b21a985d0667f631e9454cc3"
+      },
+      "interpretation": "RAW_TEMPLATE_CELLS_ONLY; compact families and qualifiers not expanded into effective grants",
+      "journeyCoverage": "OPEN_NOT_EXHAUSTIVE",
+      "implementation": "OPEN"
+    },
+    {
+      "id": "UIRM-033-057",
+      "section": "## 4. Matrix (normative interim default)",
+      "familyRaw": "**Funding requests — approve** (`funding_requests.approve`; dual per D-50.9/DEC-022 — cash-outs always dual; implies the money-moving capability for that request only)",
+      "cellsRaw": {
+        "OWN": "D",
+        "ADM": "—",
+        "FIN": "D",
+        "AGM": "—",
+        "RSK": "—",
+        "SUP": "—",
+        "RPT": "—",
+        "RO": "—"
+      },
+      "source": {
+        "unitId": "SRC135-U0084",
+        "line": 106,
+        "rawLine": "| **Funding requests — approve** (`funding_requests.approve`; dual per D-50.9/DEC-022 — cash-outs always dual; implies the money-moving capability for that request only) | D | — | D | — | — | — | — | — |",
+        "sourceSha256": "675743724578d8753b150a38a0a3cc4e61c01b74b21a985d0667f631e9454cc3"
+      },
+      "interpretation": "RAW_TEMPLATE_CELLS_ONLY; compact families and qualifiers not expanded into effective grants",
+      "journeyCoverage": "OPEN_NOT_EXHAUSTIVE",
+      "implementation": "OPEN"
+    },
+    {
+      "id": "UIRM-033-058",
+      "section": "## 12. Extension template matrix (CHG-0007; canonical meanings → security/03 §14)",
+      "familyRaw": "`debt_writeoffs.view`",
+      "cellsRaw": {
+        "OWN": "✓",
+        "ADM": "—",
+        "FIN": "✓",
+        "AGM": "—",
+        "RSK": "✓",
+        "SUP": "—",
+        "RPT": "✓",
+        "RO": "—"
+      },
+      "source": {
+        "unitId": "SRC135-U0120",
+        "line": 161,
+        "rawLine": "| `debt_writeoffs.view` | ✓ | — | ✓ | — | ✓ | — | ✓ | — |",
+        "sourceSha256": "675743724578d8753b150a38a0a3cc4e61c01b74b21a985d0667f631e9454cc3"
+      },
+      "interpretation": "RAW_TEMPLATE_CELLS_ONLY; compact families and qualifiers not expanded into effective grants",
+      "journeyCoverage": "OPEN_NOT_EXHAUSTIVE",
+      "implementation": "OPEN"
+    },
+    {
+      "id": "UIRM-033-059",
+      "section": "## 12. Extension template matrix (CHG-0007; canonical meanings → security/03 §14)",
+      "familyRaw": "`debt_writeoffs.propose`",
+      "cellsRaw": {
+        "OWN": "✓",
+        "ADM": "—",
+        "FIN": "✓",
+        "AGM": "—",
+        "RSK": "✓",
+        "SUP": "—",
+        "RPT": "—",
+        "RO": "—"
+      },
+      "source": {
+        "unitId": "SRC135-U0121",
+        "line": 162,
+        "rawLine": "| `debt_writeoffs.propose` | ✓ | — | ✓ | — | ✓ | — | — | — |",
+        "sourceSha256": "675743724578d8753b150a38a0a3cc4e61c01b74b21a985d0667f631e9454cc3"
+      },
+      "interpretation": "RAW_TEMPLATE_CELLS_ONLY; compact families and qualifiers not expanded into effective grants",
+      "journeyCoverage": "OPEN_NOT_EXHAUSTIVE",
+      "implementation": "OPEN"
+    },
+    {
+      "id": "UIRM-033-060",
+      "section": "## 12. Extension template matrix (CHG-0007; canonical meanings → security/03 §14)",
+      "familyRaw": "`debt_writeoffs.approve`",
+      "cellsRaw": {
+        "OWN": "D",
+        "ADM": "—",
+        "FIN": "D",
+        "AGM": "—",
+        "RSK": "D",
+        "SUP": "—",
+        "RPT": "—",
+        "RO": "—"
+      },
+      "source": {
+        "unitId": "SRC135-U0122",
+        "line": 163,
+        "rawLine": "| `debt_writeoffs.approve` | D | — | D | — | D | — | — | — |",
+        "sourceSha256": "675743724578d8753b150a38a0a3cc4e61c01b74b21a985d0667f631e9454cc3"
+      },
+      "interpretation": "RAW_TEMPLATE_CELLS_ONLY; compact families and qualifiers not expanded into effective grants",
+      "journeyCoverage": "OPEN_NOT_EXHAUSTIVE",
+      "implementation": "OPEN"
+    },
+    {
+      "id": "UIRM-033-061",
+      "section": "## 12. Extension template matrix (CHG-0007; canonical meanings → security/03 §14)",
+      "familyRaw": "`debt_writeoffs.policy.manage`",
+      "cellsRaw": {
+        "OWN": "D",
+        "ADM": "—",
+        "FIN": "—",
+        "AGM": "—",
+        "RSK": "—",
+        "SUP": "—",
+        "RPT": "—",
+        "RO": "—"
+      },
+      "source": {
+        "unitId": "SRC135-U0123",
+        "line": 164,
+        "rawLine": "| `debt_writeoffs.policy.manage` | D | — | — | — | — | — | — | — |",
+        "sourceSha256": "675743724578d8753b150a38a0a3cc4e61c01b74b21a985d0667f631e9454cc3"
+      },
+      "interpretation": "RAW_TEMPLATE_CELLS_ONLY; compact families and qualifiers not expanded into effective grants",
+      "journeyCoverage": "OPEN_NOT_EXHAUSTIVE",
+      "implementation": "OPEN"
+    },
+    {
+      "id": "UIRM-033-062",
+      "section": "## 12. Extension template matrix (CHG-0007; canonical meanings → security/03 §14)",
+      "familyRaw": "`debt_writeoffs.record_recovery`",
+      "cellsRaw": {
+        "OWN": "D",
+        "ADM": "—",
+        "FIN": "D",
+        "AGM": "—",
+        "RSK": "D",
+        "SUP": "—",
+        "RPT": "—",
+        "RO": "—"
+      },
+      "source": {
+        "unitId": "SRC135-U0124",
+        "line": 165,
+        "rawLine": "| `debt_writeoffs.record_recovery` | D | — | D | — | D | — | — | — |",
+        "sourceSha256": "675743724578d8753b150a38a0a3cc4e61c01b74b21a985d0667f631e9454cc3"
+      },
+      "interpretation": "RAW_TEMPLATE_CELLS_ONLY; compact families and qualifiers not expanded into effective grants",
+      "journeyCoverage": "OPEN_NOT_EXHAUSTIVE",
+      "implementation": "OPEN"
+    },
+    {
+      "id": "UIRM-033-063",
+      "section": "## 12. Extension template matrix (CHG-0007; canonical meanings → security/03 §14)",
+      "familyRaw": "`float_transfers.view`",
+      "cellsRaw": {
+        "OWN": "✓",
+        "ADM": "—",
+        "FIN": "✓",
+        "AGM": "✓",
+        "RSK": "✓",
+        "SUP": "—",
+        "RPT": "✓",
+        "RO": "—"
+      },
+      "source": {
+        "unitId": "SRC135-U0125",
+        "line": 166,
+        "rawLine": "| `float_transfers.view` | ✓ | — | ✓ | ✓ | ✓ | — | ✓ | — |",
+        "sourceSha256": "675743724578d8753b150a38a0a3cc4e61c01b74b21a985d0667f631e9454cc3"
+      },
+      "interpretation": "RAW_TEMPLATE_CELLS_ONLY; compact families and qualifiers not expanded into effective grants",
+      "journeyCoverage": "OPEN_NOT_EXHAUSTIVE",
+      "implementation": "OPEN"
+    },
+    {
+      "id": "UIRM-033-064",
+      "section": "## 12. Extension template matrix (CHG-0007; canonical meanings → security/03 §14)",
+      "familyRaw": "`float_transfers.correct`",
+      "cellsRaw": {
+        "OWN": "D",
+        "ADM": "—",
+        "FIN": "D",
+        "AGM": "—",
+        "RSK": "D",
+        "SUP": "—",
+        "RPT": "—",
+        "RO": "—"
+      },
+      "source": {
+        "unitId": "SRC135-U0126",
+        "line": 167,
+        "rawLine": "| `float_transfers.correct` | D | — | D | — | D | — | — | — |",
+        "sourceSha256": "675743724578d8753b150a38a0a3cc4e61c01b74b21a985d0667f631e9454cc3"
+      },
+      "interpretation": "RAW_TEMPLATE_CELLS_ONLY; compact families and qualifiers not expanded into effective grants",
+      "journeyCoverage": "OPEN_NOT_EXHAUSTIVE",
+      "implementation": "OPEN"
+    }
+  ],
+  "statementProseMapping": [
+    {
+      "id": "UIRM-033-STATEMENTS",
+      "permission": "reports.statements.correct",
+      "cellsAuthoredFromProse": {
+        "OWN": "D",
+        "ADM": "absent",
+        "FIN": "D",
+        "AGM": "absent",
+        "RSK": "D",
+        "SUP": "absent",
+        "RPT": "absent",
+        "RO": "absent"
+      },
+      "source": {
+        "unitId": "SRC135-U0131",
+        "line": 177,
+        "rawLine": "Register `reports.statements.correct`: OWN D, FIN D, RSK D; ADM/AGM/SUP/RPT/RO absent. Requires two distinct eligible holders for manual replacement requests; read/export roles never grant correction. Transfer-policy risk exception checker additionally needs `agents.risk_freeze`; OWN or RSK with an explicit boundary-authorized `settings.features.edit` grant may fulfill it. No automatic role stacking or promotion is performed.",
+        "sourceSha256": "675743724578d8753b150a38a0a3cc4e61c01b74b21a985d0667f631e9454cc3"
+      },
+      "interpretation": "Separate mapping authored from exact prose, not a literal matrix row or effective permission",
+      "implementation": "OPEN",
+      "journeyCoverage": "OPEN_NOT_EXHAUSTIVE"
+    }
+  ],
+  "shorthandMappings": [
+    {
+      "shorthandRaw": "`agent_accounts.view/manage/approve`",
+      "canonicalRaw": "`agent_payment_accounts.view/.view_history` · `.add/.edit/.remove/.activate/.deactivate` · `.approve`",
+      "source": {
+        "unitId": "SRC135-U0100",
+        "line": 130,
+        "rawLine": "| `agent_accounts.view/manage/approve` | `agent_payment_accounts.view/.view_history` · `.add/.edit/.remove/.activate/.deactivate` · `.approve` |",
+        "sourceSha256": "675743724578d8753b150a38a0a3cc4e61c01b74b21a985d0667f631e9454cc3"
+      },
+      "interpretation": "Exact owner shorthand table; not executable expansion"
+    },
+    {
+      "shorthandRaw": "`fraud.configure_rules` / `fraud.manage_flags` / `fraud.view`",
+      "canonicalRaw": "`fraud.rules.edit` + `fraud.thresholds.edit` / `fraud.flag_agent` + `fraud.flag_transaction` / `fraud.rules.view` + per-page views",
+      "source": {
+        "unitId": "SRC135-U0101",
+        "line": 131,
+        "rawLine": "| `fraud.configure_rules` / `fraud.manage_flags` / `fraud.view` | `fraud.rules.edit` + `fraud.thresholds.edit` / `fraud.flag_agent` + `fraud.flag_transaction` / `fraud.rules.view` + per-page views |",
+        "sourceSha256": "675743724578d8753b150a38a0a3cc4e61c01b74b21a985d0667f631e9454cc3"
+      },
+      "interpretation": "Exact owner shorthand table; not executable expansion"
+    },
+    {
+      "shorthandRaw": "`ranking.override`",
+      "canonicalRaw": "`ranking.override_agent` + `ranking.remove_override`",
+      "source": {
+        "unitId": "SRC135-U0102",
+        "line": 132,
+        "rawLine": "| `ranking.override` | `ranking.override_agent` + `ranking.remove_override` |",
+        "sourceSha256": "675743724578d8753b150a38a0a3cc4e61c01b74b21a985d0667f631e9454cc3"
+      },
+      "interpretation": "Exact owner shorthand table; not executable expansion"
+    },
+    {
+      "shorthandRaw": "`routing.configure`",
+      "canonicalRaw": "the six `routing.configure_*` strings",
+      "source": {
+        "unitId": "SRC135-U0103",
+        "line": 133,
+        "rawLine": "| `routing.configure` | the six `routing.configure_*` strings |",
+        "sourceSha256": "675743724578d8753b150a38a0a3cc4e61c01b74b21a985d0667f631e9454cc3"
+      },
+      "interpretation": "Exact owner shorthand table; not executable expansion"
+    },
+    {
+      "shorthandRaw": "`telegram.configure`",
+      "canonicalRaw": "the seven `telegram.*` strings",
+      "source": {
+        "unitId": "SRC135-U0104",
+        "line": 134,
+        "rawLine": "| `telegram.configure` | the seven `telegram.*` strings |",
+        "sourceSha256": "675743724578d8753b150a38a0a3cc4e61c01b74b21a985d0667f631e9454cc3"
+      },
+      "interpretation": "Exact owner shorthand table; not executable expansion"
+    },
+    {
+      "shorthandRaw": "`agents.hierarchy.manage`",
+      "canonicalRaw": "`agents.reparent`",
+      "source": {
+        "unitId": "SRC135-U0105",
+        "line": 135,
+        "rawLine": "| `agents.hierarchy.manage` | `agents.reparent` |",
+        "sourceSha256": "675743724578d8753b150a38a0a3cc4e61c01b74b21a985d0667f631e9454cc3"
+      },
+      "interpretation": "Exact owner shorthand table; not executable expansion"
+    },
+    {
+      "shorthandRaw": "`float.view` / `ledger.view`",
+      "canonicalRaw": "`agents.view_balance` / `agents.view_ledger`",
+      "source": {
+        "unitId": "SRC135-U0106",
+        "line": 136,
+        "rawLine": "| `float.view` / `ledger.view` | `agents.view_balance` / `agents.view_ledger` |",
+        "sourceSha256": "675743724578d8753b150a38a0a3cc4e61c01b74b21a985d0667f631e9454cc3"
+      },
+      "interpretation": "Exact owner shorthand table; not executable expansion"
+    },
+    {
+      "shorthandRaw": "`deposits.view_sensitive`",
+      "canonicalRaw": "`deposits.view_player_details` + `deposits.view_payment_proof`",
+      "source": {
+        "unitId": "SRC135-U0107",
+        "line": 137,
+        "rawLine": "| `deposits.view_sensitive` | `deposits.view_player_details` + `deposits.view_payment_proof` |",
+        "sourceSha256": "675743724578d8753b150a38a0a3cc4e61c01b74b21a985d0667f631e9454cc3"
+      },
+      "interpretation": "Exact owner shorthand table; not executable expansion"
+    }
+  ],
+  "qualifierSourceUnits": [
+    "SRC135-U0004",
+    "SRC135-U0007",
+    "SRC135-U0009",
+    "SRC135-U0023",
+    "SRC135-U0025",
+    "SRC135-U0085",
+    "SRC135-U0087",
+    "SRC135-U0088",
+    "SRC135-U0089",
+    "SRC135-U0090",
+    "SRC135-U0091",
+    "SRC135-U0092",
+    "SRC135-U0093",
+    "SRC135-U0095",
+    "SRC135-U0097",
+    "SRC135-U0108",
+    "SRC135-U0110",
+    "SRC135-U0112",
+    "SRC135-U0114",
+    "SRC135-U0116",
+    "SRC135-U0127",
+    "SRC135-U0128",
+    "SRC135-U0129",
+    "SRC135-U0131"
+  ],
+  "decisionQualification": "Intro/section10 interim default in force pending DEC-016; section12 extensions described as template proposals. Both retained; no adoption or inferred grant. Specific qualified cells constrain generic role intent.",
+  "resolutionQualification": "Template is not effective authority. Clone and resolution intersect boundary; DENY wins; source-specific MFA, lifecycle, assignment, no-self/version and distinct-holder guards apply. SOD_CONFLICT is visible informational, not a blocked grant.",
+  "stageAcceptance": "NOT_GRANTED"
+}

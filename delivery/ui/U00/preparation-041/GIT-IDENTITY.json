@@ -1,0 +1,26 @@
+{
+  "head": {
+    "command": [
+      "git",
+      "rev-parse",
+      "--verify",
+      "HEAD"
+    ],
+    "exitCode": 128,
+    "stdout": "",
+    "stderr": "fatal: Needed a single revision\n"
+  },
+  "branch": {
+    "command": [
+      "git",
+      "symbolic-ref",
+      "--short",
+      "-q",
+      "HEAD"
+    ],
+    "exitCode": 0,
+    "stdout": "main\n",
+    "stderr": ""
+  },
+  "commit": null
+}

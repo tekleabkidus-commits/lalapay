@@ -1,0 +1,19 @@
+{
+  "argv": [
+    "C:\\Python314\\python.exe",
+    "-X",
+    "utf8",
+    "-B",
+    "C:\\Users\\Kidus\\Documents\\ChatGPT\\Lapay\\supervision\\reviews\\S1B\\r12\\application\\tooling\\migrations\\migration_lint.py",
+    "C:\\Users\\Kidus\\Documents\\ChatGPT\\Lapay\\supervision\\reviews\\S1B\\r12\\probes\\inline_history_existing_column",
+    "--json",
+    "C:\\Users\\Kidus\\Documents\\ChatGPT\\Lapay\\supervision\\reviews\\S1B\\r12\\inline_history_existing_column.json"
+  ],
+  "exit_code": 0,
+  "raw_log_sha256": "8820b99fc3f395caf5d3f44de66218a1a738ebbd62b9bdd3c0048eb05e3b3291",
+  "expected_reject": true,
+  "actual_pass": true,
+  "sql": "ALTER TABLE audit_events ADD COLUMN IF NOT EXISTS safe_note TEXT CHECK (actor_type = 'SYSTEM');",
+  "source_context": "database/02 lines629-645 permits actor_type SAAS_USER,TENANT_USER,AGENT,SYSTEM,PROVIDER; this added column CHECK restricts preserved existing actor_type",
+  "scope": "Actual linter CLI only; PostgreSQL not executed"
+}

@@ -1,0 +1,284 @@
+--- REQ009/frontend/apps/backoffice/src/app-copy.ts
++++ REQ010/frontend/apps/backoffice/src/app-copy.ts
+@@ -0,0 +1,49 @@
++/** Existing English presentation copy; callers provide reviewed overrides. */
++export const appCopy={
++  "tenantBackoffice": "Tenant backoffice",
++  "u0ContractFixtures": "U0 · Contract fixtures",
++  "reviewWorkbench": "Review workbench",
++  "historyPattern": "History pattern",
++  "foundationReviewTenantStaff": "Foundation review / Tenant staff",
++  "consequencesBeforeConfirmation": "Consequences before confirmation",
++  "aFocusedReviewPatternForSensitiveStaff": "A focused review pattern for sensitive staff actions, with explicit context and safe cancellation.",
++  "contractReview": "Contract review",
++  "localComponentReview": "Local component review",
++  "noStaffSessionPermissionOrApprovedLoss": "No staff session, permission or approved loss policy is active. These components do not execute an action.",
++  "severeConfirmationPattern": "Severe confirmation pattern",
++  "debtWriteOffReview": "Debt write-off review",
++  "theConfirmationMustExplainTheEffectOn": "The confirmation must explain the effect on the obligation and distinguish it from recovery or a float credit.",
++  "accessAndFloatDoNotChange": "Access and float do not change",
++  "writingOffDebtDoesNotRecordRecovered": "Writing off debt does not record recovered money and does not automatically unblock the agent.",
++  "reviewSevereConfirmation": "Review severe confirmation",
++  "confirmationInteractionReviewedNoApprovalOrWrite": "Confirmation interaction reviewed. No approval or write-off was created.",
++  "authorityAndApproval": "Authority and approval",
++  "requiredLiveGates": "Required live gates",
++  "permissionAndCurrentMfa": "Permission and current MFA",
++  "serverAuthorizationRequiredForTheExactCommand": "Server authorization required for the exact command.",
++  "distinctMakerAndChecker": "Distinct maker and checker",
++  "approvalsMustBindTheSealedPayload": "Approvals must bind the sealed payload.",
++  "approvedPolicy": "Approved policy",
++  "requiredBeforeTheMechanismCanBeEnabled": "Required before the mechanism can be enabled.",
++  "notEnabled": "Not enabled",
++  "historyAndDensity": "History and density",
++  "useCompactRows": "Use compact rows",
++  "useComfortableRows": "Use comfortable rows",
++  "obligationDisplayStatesFixture": "Obligation display states · fixture",
++  "disposition": "Disposition",
++  "meaning": "Meaning",
++  "floatEffect": "Float effect",
++  "writtenOff": "Written off",
++  "policyApprovedLossResolution": "Policy-approved loss resolution",
++  "noFloatChange": "No float change",
++  "recovered": "Recovered",
++  "separatelyVerifiedExternalReceipt": "Separately verified external receipt",
++  "noFloatCredit": "No float credit",
++  "reviewFullDebtWriteOff": "Review full debt write-off",
++  "thisResolvesTheSelectedObligationAsWritten": "This resolves the selected obligation as written off. It does not recover money, change float or unblock the agent.",
++  "selectedObligationContractOnlyExample": "Selected obligation · Contract-only example",
++  "iUnderstandThatAccessAndFloatDo": "I understand that access and float do not change",
++  "aLiveRequestRequiresApprovedPolicyCurrent": "A live request requires approved policy, current MFA, distinct approval and an immutable audit record.",
++  "cancel": "Cancel",
++  "reviewAffirmation": "Review affirmation"
++};
+
+--- REQ009/frontend/apps/backoffice/src/App.tsx
++++ REQ010/frontend/apps/backoffice/src/App.tsx
+@@ -0,0 +1,13 @@
++import {createTranslator} from '@lalapay/shared-utils';
++import {appCopy} from './app-copy';
++import React,{useState} from 'react';
++import {AppFrame,Button,DangerousDialog,Notice,StatusBadge,Timeline,ResponsiveTable} from '@lalapay/design-system';
++import '@lalapay/design-system/styles.css';
++import {ConfirmationExamples} from './ConfirmationExamples';
++export function App({copyPack={}}:{copyPack?:Partial<Record<keyof typeof appCopy,string>>}){const t=createTranslator(appCopy,copyPack);const [open,setOpen]=useState(false),[reviewed,setReviewed]=useState(false),[density,setDensity]=useState('comfortable');return <AppFrame appName={t('tenantBackoffice')} environmentLabel={t('u0ContractFixtures')} nav={<><a href="#review" aria-current="page">{t('reviewWorkbench')}</a><a href="#history">{t('historyPattern')}</a></>}>
++ <div className="page-heading"><div><p className="eyebrow">{t('foundationReviewTenantStaff')}</p><h1>{t('consequencesBeforeConfirmation')}</h1><p className="lead">{t('aFocusedReviewPatternForSensitiveStaff')}</p></div><StatusBadge label={t('contractReview')}/></div>
++ <Notice title={t('localComponentReview')}>{t('noStaffSessionPermissionOrApprovedLoss')}</Notice>
++ <section id="review" className="grid"><div className="panel"><p className="eyebrow">{t('severeConfirmationPattern')}</p><h2>{t('debtWriteOffReview')}</h2><p>{t('theConfirmationMustExplainTheEffectOn')}</p><Notice title={t('accessAndFloatDoNotChange')}>{t('writingOffDebtDoesNotRecordRecovered')}</Notice><Button onClick={()=>setOpen(true)}>{t('reviewSevereConfirmation')}</Button><p className="hint" role="status">{reviewed?t('confirmationInteractionReviewedNoApprovalOrWrite'):''}</p></div><div className="panel"><h2>{t('authorityAndApproval')}</h2><Timeline label={t('requiredLiveGates')} entries={[{label:t('permissionAndCurrentMfa'),detail:t('serverAuthorizationRequiredForTheExactCommand')},{label:t('distinctMakerAndChecker'),detail:t('approvalsMustBindTheSealedPayload')},{label:t('approvedPolicy'),detail:t('requiredBeforeTheMechanismCanBeEnabled')}]}/><StatusBadge label={t('notEnabled')} tone="warning"/></div></section>
++ <section id="history" data-density={density}><div className="section-heading"><h2>{t('historyAndDensity')}</h2><Button onClick={()=>setDensity(density==='comfortable'?'compact':'comfortable')}>{density==='comfortable'?t('useCompactRows'):t('useComfortableRows')}</Button></div><ResponsiveTable caption={t('obligationDisplayStatesFixture')} columns={[t('disposition'),t('meaning'),t('floatEffect')]} rows={[{key:'writtenoff',cells:[<StatusBadge label={t('writtenOff')}/>,t('policyApprovedLossResolution'),t('noFloatChange')]},{key:'recovered',cells:[<StatusBadge label={t('recovered')} tone="positive"/>,t('separatelyVerifiedExternalReceipt'),t('noFloatCredit')]}]}/></section>
++ <DangerousDialog reviewedContextId={JSON.stringify(['fixture-writeoff-01-preview-1',t('thisResolvesTheSelectedObligationAsWritten'),t('selectedObligationContractOnlyExample'),t('iUnderstandThatAccessAndFloatDo')])} severe open={open} title={t('reviewFullDebtWriteOff')} consequence={t('thisResolvesTheSelectedObligationAsWritten')} context={<p>{t('selectedObligationContractOnlyExample')}</p>} affirmation={t('iUnderstandThatAccessAndFloatDo')} auditNotice={t('aLiveRequestRequiresApprovedPolicyCurrent')} cancelLabel={t('cancel')} confirmLabel={t('reviewAffirmation')} onClose={()=>setOpen(false)} onConfirm={()=>{setOpen(false);setReviewed(true);}}/>
++ <ConfirmationExamples/></AppFrame>;}
+
+--- REQ009/frontend/apps/backoffice/src/main.tsx
++++ REQ010/frontend/apps/backoffice/src/main.tsx
+@@ -1,13 +1,4 @@
+-import React,{useState} from 'react';
+-import {createRoot} from 'react-dom/client';
+-import {AppFrame,Button,DangerousDialog,Notice,StatusBadge,Timeline,ResponsiveTable} from '@lalapay/design-system';
+-import '@lalapay/design-system/styles.css';
+-import {ConfirmationExamples} from './ConfirmationExamples';
+-function App(){const [open,setOpen]=useState(false),[reviewed,setReviewed]=useState(false),[density,setDensity]=useState('comfortable');return <AppFrame appName="Tenant backoffice" environmentLabel="U0 · Contract fixtures" nav={<><a href="#review" aria-current="page">Review workbench</a><a href="#history">History pattern</a></>}>
+- <div className="page-heading"><div><p className="eyebrow">Foundation review / Tenant staff</p><h1>Consequences before confirmation</h1><p className="lead">A focused review pattern for sensitive staff actions, with explicit context and safe cancellation.</p></div><StatusBadge label="Contract review"/></div>
+- <Notice title="Local component review">No staff session, permission or approved loss policy is active. These components do not execute an action.</Notice>
+- <section id="review" className="grid"><div className="panel"><p className="eyebrow">Severe confirmation pattern</p><h2>Debt write-off review</h2><p>The confirmation must explain the effect on the obligation and distinguish it from recovery or a float credit.</p><Notice title="Access and float do not change">Writing off debt does not record recovered money and does not automatically unblock the agent.</Notice><Button onClick={()=>setOpen(true)}>Review severe confirmation</Button><p className="hint" role="status">{reviewed?'Confirmation interaction reviewed. No approval or write-off was created.':''}</p></div><div className="panel"><h2>Authority and approval</h2><Timeline label="Required live gates" entries={[{label:'Permission and current MFA',detail:'Server authorization required for the exact command.'},{label:'Distinct maker and checker',detail:'Approvals must bind the sealed payload.'},{label:'Approved policy',detail:'Required before the mechanism can be enabled.'}]}/><StatusBadge label="Not enabled" tone="warning"/></div></section>
+- <section id="history" data-density={density}><div className="section-heading"><h2>History and density</h2><Button onClick={()=>setDensity(density==='comfortable'?'compact':'comfortable')}>{density==='comfortable'?'Use compact rows':'Use comfortable rows'}</Button></div><ResponsiveTable caption="Obligation display states · fixture" columns={['Disposition','Meaning','Float effect']} rows={[{key:'writtenoff',cells:[<StatusBadge label="Written off"/>,'Policy-approved loss resolution','No float change']},{key:'recovered',cells:[<StatusBadge label="Recovered" tone="positive"/>,'Separately verified external receipt','No float credit']}]}/></section>
+- <DangerousDialog reviewedContextId="fixture-writeoff-01-preview-1" severe open={open} title="Review full debt write-off" consequence="This resolves the selected obligation as written off. It does not recover money, change float or unblock the agent." context={<p>Selected obligation · Contract-only example</p>} affirmation="I understand that access and float do not change" auditNotice="A live request requires approved policy, current MFA, distinct approval and an immutable audit record." cancelLabel="Cancel" confirmLabel="Review affirmation" onClose={()=>setOpen(false)} onConfirm={()=>{setOpen(false);setReviewed(true);}}/>
+- <ConfirmationExamples/></AppFrame>;}
+-createRoot(document.getElementById('root')!).render(<React.StrictMode><App/></React.StrictMode>);
++import React from 'react';
++import {createRoot} from 'react-dom/client';
++import {App} from './App';
++createRoot(document.getElementById('root')!).render(<React.StrictMode><App/></React.StrictMode>);
+
+--- REQ009/frontend/apps/iframe-checkout/src/app-copy.ts
++++ REQ010/frontend/apps/iframe-checkout/src/app-copy.ts
+@@ -0,0 +1,26 @@
++/** Existing English presentation copy; callers provide reviewed overrides. */
++export const appCopy={
++  "skipToContent": "Skip to content",
++  "l": "L",
++  "lalapay": "LalaPay",
++  "checkoutPreview": "Checkout preview",
++  "checkoutFoundationReview": "Checkout foundation review",
++  "yourPaymentClearlyExplained": "Your payment, clearly explained",
++  "thisIsolatedShellWaitsForAValid": "This isolated shell waits for a valid checkout session before displaying payment details.",
++  "contractOnlyReview": "Contract-only review",
++  "noCheckoutCredentialPaymentOrParentPage": "No checkout credential, payment or parent-page connection is active.",
++  "reviewSessionState": "Review session state",
++  "loadingSession": "Loading session",
++  "sessionEnded": "Session ended",
++  "connectionUnavailable": "Connection unavailable",
++  "recordUnavailable": "Record unavailable",
++  "loadingCheckoutSession": "Loading checkout session…",
++  "thisCheckoutSessionHasEnded": "This checkout session has ended",
++  "returnToTheSiteToStartA": "Return to the site to start a fresh authorized session. A payment already submitted can continue to be processed.",
++  "reconnectToCheckTheLatestStatusNo": "Reconnect to check the latest status. No payment action has been queued.",
++  "thisRecordIsUnavailable": "This record is unavailable",
++  "returnToTheSiteForHelpWith": "Return to the site for help with this checkout.",
++  "continue": "Continue",
++  "paymentDetailsAndAllowedActionsComeFrom": "Payment details and allowed actions come from the checkout session.",
++  "u0IsolatedCheckoutArtifact": "U0 · Isolated checkout artifact"
++};
+
+--- REQ009/frontend/apps/iframe-checkout/src/App.tsx
++++ REQ010/frontend/apps/iframe-checkout/src/App.tsx
+@@ -0,0 +1,6 @@
++import {createTranslator} from '@lalapay/shared-utils';
++import {appCopy} from './app-copy';
++import React,{useState} from 'react';
++import {Button,Notice,Skeleton,ChoiceField,StatusBadge} from '@lalapay/design-system';
++import '@lalapay/design-system/styles.css';
++export function Checkout({copyPack={}}:{copyPack?:Partial<Record<keyof typeof appCopy,string>>}){const t=createTranslator(appCopy,copyPack);const [state,setState]=useState('loading');return <div className="checkout-page"><a className="skip-link" href="#main">{t('skipToContent')}</a><header className="checkout-header"><span className="brand"><span className="brand-symbol" aria-hidden="true">{t('l')}</span>{t('lalapay')}</span><StatusBadge label={t('checkoutPreview')}/></header><main id="main" tabIndex={-1}><p className="eyebrow">{t('checkoutFoundationReview')}</p><h1>{t('yourPaymentClearlyExplained')}</h1><p className="lead">{t('thisIsolatedShellWaitsForAValid')}</p><Notice title={t('contractOnlyReview')}>{t('noCheckoutCredentialPaymentOrParentPage')}</Notice><section className="panel"><ChoiceField label={t('reviewSessionState')} value={state} onChange={setState} options={[{value:'loading',label:t('loadingSession')},{value:'expired',label:t('sessionEnded')},{value:'offline',label:t('connectionUnavailable')},{value:'notfound',label:t('recordUnavailable')}]}/>{state==='loading'?<Skeleton label={t('loadingCheckoutSession')}/>:state==='expired'?<Notice title={t('thisCheckoutSessionHasEnded')}>{t('returnToTheSiteToStartA')}</Notice>:state==='offline'?<Notice title={t('connectionUnavailable')} tone="warning">{t('reconnectToCheckTheLatestStatusNo')}</Notice>:<Notice title={t('thisRecordIsUnavailable')}>{t('returnToTheSiteForHelpWith')}</Notice>}<Button disabled>{t('continue')}</Button></section><p className="hint">{t('paymentDetailsAndAllowedActionsComeFrom')}</p></main><footer className="micro">{t('u0IsolatedCheckoutArtifact')}</footer></div>;}
+
+--- REQ009/frontend/apps/iframe-checkout/src/main.tsx
++++ REQ010/frontend/apps/iframe-checkout/src/main.tsx
+@@ -1,7 +1,4 @@
+-import React,{useState} from 'react';
++import React from 'react';
+ import {createRoot} from 'react-dom/client';
+-import {Button,Notice,Skeleton,ChoiceField,StatusBadge} from '@lalapay/design-system';
+-import '@lalapay/design-system/styles.css';
+-function Checkout(){const [state,setState]=useState('loading');return <div className="checkout-page"><a className="skip-link" href="#main">Skip to content</a><header className="checkout-header"><span className="brand"><span className="brand-symbol" aria-hidden="true">L</span>LalaPay</span><StatusBadge label="Checkout preview"/></header><main id="main" tabIndex={-1}><p className="eyebrow">Checkout foundation review</p><h1>Your payment, clearly explained</h1><p className="lead">This isolated shell waits for a valid checkout session before displaying payment details.</p><Notice title="Contract-only review">No checkout credential, payment or parent-page connection is active.</Notice><section className="panel"><ChoiceField label="Review session state" value={state} onChange={setState} options={[{value:'loading',label:'Loading session'},{value:'expired',label:'Session ended'},{value:'offline',label:'Connection unavailable'},{value:'notfound',label:'Record unavailable'}]}/>{state==='loading'?<Skeleton label="Loading checkout session…"/>:state==='expired'?<Notice title="This checkout session has ended">Return to the site to start a fresh authorized session. A payment already submitted can continue to be processed.</Notice>:state==='offline'?<Notice title="Connection unavailable" tone="warning">Reconnect to check the latest status. No payment action has been queued.</Notice>:<Notice title="This record is unavailable">Return to the site for help with this checkout.</Notice>}<Button disabled>Continue</Button></section><p className="hint">Payment details and allowed actions come from the checkout session.</p></main><footer className="micro">U0 · Isolated checkout artifact</footer></div>;}
++import {Checkout} from './App';
+ createRoot(document.getElementById('root')!).render(<React.StrictMode><Checkout/></React.StrictMode>);
+-
+
+--- REQ009/frontend/apps/saas-admin/src/app-copy.ts
++++ REQ010/frontend/apps/saas-admin/src/app-copy.ts
+@@ -0,0 +1,37 @@
++/** Existing English presentation copy; callers provide reviewed overrides. */
++export const appCopy={
++  "saasAdministration": "SaaS administration",
++  "u0ContractFixtures": "U0 · Contract fixtures",
++  "metricAvailability": "Metric availability",
++  "platformBoundaries": "Platform boundaries",
++  "foundationReviewPlatformOperations": "Foundation review / Platform operations",
++  "availabilityIsPartOfTheNumber": "Availability is part of the number",
++  "keepOperationalAndCommercialProjectionsSeparateWith": "Keep operational and commercial projections separate, with their source, basis and freshness visible.",
++  "refreshFixture": "Refresh fixture",
++  "localComponentReview": "Local component review",
++  "noSaasIdentityCrossTenantDataSource": "No SaaS identity, cross-tenant data source or billing service is connected.",
++  "fixtureReviewedNoDataSourceWasQueried": "Fixture reviewed. No data source was queried.",
++  "commercialRevenue": "Commercial revenue",
++  "commercialSourceHasNotBeenConfigured": "Commercial source has not been configured",
++  "trueZeroFixture": "True zero · fixture",
++  "readOnlySourceProjectionEtbOnly": "Read-only source projection · ETB only",
++  "staleProjectionFixture": "Stale projection · fixture",
++  "noAggregationOrCurrencyConversion": "No aggregation or currency conversion",
++  "illustrativeSavedObservation": "Illustrative saved observation",
++  "metricAvailabilityContract": "Metric availability contract",
++  "availability": "Availability",
++  "valueBehavior": "Value behavior",
++  "sourceContext": "Source context",
++  "available": "Available",
++  "renderTheSuppliedValue": "Render the supplied value",
++  "includeSourceAndAsOf": "Include source and as-of",
++  "notConfigured": "Not configured",
++  "renderNoNumber": "Render no number",
++  "explainMissingCommercialSource": "Explain missing commercial source",
++  "unavailable": "Unavailable",
++  "explainTheUnavailableSource": "Explain the unavailable source",
++  "separateOperationalScope": "Separate operational scope",
++  "tenantBusinessUsersDoNotGainTechnical": "Tenant business users do not gain technical iframe or provider configuration rights through this application. Each live destination requires the exact SaaS permission and server projection.",
++  "sourceRequirementsRemainOpen": "Source requirements remain open",
++  "noPricingSystemCrossCurrencyTotalOr": "No pricing system, cross-currency total or calculated health score is introduced by these components."
++};
+
+--- REQ009/frontend/apps/saas-admin/src/App.tsx
++++ REQ010/frontend/apps/saas-admin/src/App.tsx
+@@ -0,0 +1,11 @@
++import {createTranslator} from '@lalapay/shared-utils';
++import {appCopy} from './app-copy';
++import React,{useState} from 'react';
++import {AppFrame,Button,Metric,Notice,ResponsiveTable,StatusBadge} from '@lalapay/design-system';
++import '@lalapay/design-system/styles.css';
++export function App({copyPack={}}:{copyPack?:Partial<Record<keyof typeof appCopy,string>>}){const t=createTranslator(appCopy,copyPack);const [refreshed,setRefreshed]=useState(false);return <AppFrame appName={t('saasAdministration')} environmentLabel={t('u0ContractFixtures')} nav={<><a href="#availability" aria-current="page">{t('metricAvailability')}</a><a href="#boundaries">{t('platformBoundaries')}</a></>}>
++ <div className="page-heading"><div><p className="eyebrow">{t('foundationReviewPlatformOperations')}</p><h1>{t('availabilityIsPartOfTheNumber')}</h1><p className="lead">{t('keepOperationalAndCommercialProjectionsSeparateWith')}</p></div><Button onClick={()=>setRefreshed(true)}>{t('refreshFixture')}</Button></div>
++ <Notice title={t('localComponentReview')}>{t('noSaasIdentityCrossTenantDataSource')}</Notice><p className="hint" role="status">{refreshed?t('fixtureReviewedNoDataSourceWasQueried'):''}</p>
++ <section id="availability"><div className="grid grid--three"><Metric label={t('commercialRevenue')} amount={null} currency="ETB" state="NOT_CONFIGURED" basis={t('commercialSourceHasNotBeenConfigured')}/><Metric label={t('trueZeroFixture')} amount="0.00" currency="ETB" state="AVAILABLE" basis={t('readOnlySourceProjectionEtbOnly')}/><Metric label={t('staleProjectionFixture')} amount="1000.00" currency="ETB" state="STALE" basis={t('noAggregationOrCurrencyConversion')} asOf={t('illustrativeSavedObservation')}/></div><ResponsiveTable caption={t('metricAvailabilityContract')} columns={[t('availability'),t('valueBehavior'),t('sourceContext')]} rows={[{key:'available',cells:[<StatusBadge label={t('available')} tone="positive"/>,t('renderTheSuppliedValue'),t('includeSourceAndAsOf')]},{key:'unconfigured',cells:[<StatusBadge label={t('notConfigured')}/>,t('renderNoNumber'),t('explainMissingCommercialSource')]},{key:'unavailable',cells:[<StatusBadge label={t('unavailable')} tone="warning"/>,t('renderNoNumber'),t('explainTheUnavailableSource')]}]}/></section>
++ <section className="panel spaced-panel" id="boundaries"><h2>{t('separateOperationalScope')}</h2><p>{t('tenantBusinessUsersDoNotGainTechnical')}</p><Notice title={t('sourceRequirementsRemainOpen')}>{t('noPricingSystemCrossCurrencyTotalOr')}</Notice></section>
++ </AppFrame>;}
+
+--- REQ009/frontend/apps/saas-admin/src/main.tsx
++++ REQ010/frontend/apps/saas-admin/src/main.tsx
+@@ -1,11 +1,4 @@
+-import React,{useState} from 'react';
++import React from 'react';
+ import {createRoot} from 'react-dom/client';
+-import {AppFrame,Button,Metric,Notice,ResponsiveTable,StatusBadge} from '@lalapay/design-system';
+-import '@lalapay/design-system/styles.css';
+-function App(){const [refreshed,setRefreshed]=useState(false);return <AppFrame appName="SaaS administration" environmentLabel="U0 · Contract fixtures" nav={<><a href="#availability" aria-current="page">Metric availability</a><a href="#boundaries">Platform boundaries</a></>}>
+- <div className="page-heading"><div><p className="eyebrow">Foundation review / Platform operations</p><h1>Availability is part of the number</h1><p className="lead">Keep operational and commercial projections separate, with their source, basis and freshness visible.</p></div><Button onClick={()=>setRefreshed(true)}>Refresh fixture</Button></div>
+- <Notice title="Local component review">No SaaS identity, cross-tenant data source or billing service is connected.</Notice><p className="hint" role="status">{refreshed?'Fixture reviewed. No data source was queried.':''}</p>
+- <section id="availability"><div className="grid grid--three"><Metric label="Commercial revenue" amount={null} currency="ETB" state="NOT_CONFIGURED" basis="Commercial source has not been configured"/><Metric label="True zero · fixture" amount="0.00" currency="ETB" state="AVAILABLE" basis="Read-only source projection · ETB only"/><Metric label="Stale projection · fixture" amount="1000.00" currency="ETB" state="STALE" basis="No aggregation or currency conversion" asOf="Illustrative saved observation"/></div><ResponsiveTable caption="Metric availability contract" columns={['Availability','Value behavior','Source context']} rows={[{key:'available',cells:[<StatusBadge label="Available" tone="positive"/>,'Render the supplied value','Include source and as-of']},{key:'unconfigured',cells:[<StatusBadge label="Not configured"/>,'Render no number','Explain missing commercial source']},{key:'unavailable',cells:[<StatusBadge label="Unavailable" tone="warning"/>,'Render no number','Explain the unavailable source']}]}/></section>
+- <section className="panel spaced-panel" id="boundaries"><h2>Separate operational scope</h2><p>Tenant business users do not gain technical iframe or provider configuration rights through this application. Each live destination requires the exact SaaS permission and server projection.</p><Notice title="Source requirements remain open">No pricing system, cross-currency total or calculated health score is introduced by these components.</Notice></section>
+- </AppFrame>;}
++import {App} from './App';
+ createRoot(document.getElementById('root')!).render(<React.StrictMode><App/></React.StrictMode>);
+
+--- REQ009/frontend/tests/browser/app-copy.spec.ts
++++ REQ010/frontend/tests/browser/app-copy.spec.ts
+@@ -0,0 +1,31 @@
++import {test,expect} from '@playwright/test';
++import AxeBuilder from '@axe-core/playwright';
++import {interactiveTargets,undersizedTargets} from './target-audit';
++const doubled=(text:string)=>`${text} ${text}`;
++for(const app of ['backoffice','saas-admin','iframe-checkout'])for(const width of [390,800,1280])test(`existing ${app} copy ${width}px: real 2x packs preserve states and controls`,async({page},testInfo)=>{
++ await page.setViewportSize({width:1280,height:900});await page.emulateMedia({reducedMotion:'reduce'});await page.goto(`http://127.0.0.1:4320/?appcopy=${app}&expanded`);
++ const controls=()=>page.locator(interactiveTargets).evaluateAll(nodes=>nodes.map(n=>n.getAttribute('aria-label')||n.textContent));
++ const desktop=await controls();await page.setViewportSize({width,height:900});expect(await controls()).toEqual(desktop);
++ const title=app==='backoffice'?'Consequences before confirmation':app==='saas-admin'?'Availability is part of the number':'Your payment, clearly explained';await expect(page.getByRole('heading',{level:1})).toHaveText(doubled(title));
++ if(app==='backoffice'){
++  await page.getByRole('button',{name:doubled('Use compact rows'),exact:true}).click();await expect(page.locator('#history')).toHaveAttribute('data-density','compact');
++  const opener=page.getByRole('button',{name:doubled('Review severe confirmation'),exact:true});await opener.click();const dialog=page.getByRole('dialog'),confirm=dialog.getByRole('button',{name:doubled('Review affirmation'),exact:true});
++  await expect(dialog.getByRole('button',{name:doubled('Cancel'),exact:true})).toBeFocused();await expect(confirm).toHaveAccessibleDescription(doubled('This resolves the selected obligation as written off. It does not recover money, change float or unblock the agent.'));await dialog.getByRole('checkbox').check();await confirm.focus();await page.keyboard.press('Enter');await expect(dialog).toBeVisible();
++  expect(await dialog.evaluate(el=>el.scrollWidth<=el.clientWidth)).toBe(true);const dialogAxe=await new AxeBuilder({page}).withTags(['wcag2a','wcag2aa','wcag21aa']).analyze();expect(dialogAxe.violations.filter(v=>v.impact==='serious'||v.impact==='critical')).toEqual([]);await dialog.screenshot({path:testInfo.outputPath(`backoffice-expanded-dialog-${width}.png`)});
++  await page.keyboard.press('Escape');await expect(opener).toBeFocused();
++ }else if(app==='saas-admin'){
++  await page.getByRole('button',{name:doubled('Refresh fixture'),exact:true}).click();await expect(page.getByRole('status')).toHaveText(doubled('Fixture reviewed. No data source was queried.'));
++  await expect(page.locator('.metric-value').nth(0)).toHaveText(doubled('Not configured'));await expect(page.locator('.metric-value').nth(1)).toHaveText('0.00 ETB');await expect(page.locator('.metric-value').nth(2)).toHaveText('1,000.00 ETB');
++ }else{
++  const select=page.getByRole('combobox',{name:doubled('Review session state')});for(const state of ['expired','offline','notfound','loading']){await select.selectOption(state);await expect(page.getByRole('button',{name:doubled('Continue'),exact:true})).toBeDisabled();}
++  await select.selectOption('expired');await expect(page.getByText(doubled('Return to the site to start a fresh authorized session. A payment already submitted can continue to be processed.'),{exact:true})).toBeVisible();
++ }
++ expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);expect(await undersizedTargets(page)).toEqual([]);
++ const result=await new AxeBuilder({page}).withTags(['wcag2a','wcag2aa','wcag21aa']).analyze();expect(result.violations.filter(v=>v.impact==='serious'||v.impact==='critical')).toEqual([]);
++ await page.screenshot({path:testInfo.outputPath(`${app}-expanded-${width}.png`),fullPage:true});
++});
++test('changed caller consequence copy resets the open review and preserves density through default fallback',async({page})=>{
++ await page.goto('http://127.0.0.1:4320/?appcopy=backoffice');await page.getByRole('button',{name:'Use compact rows',exact:true}).click();await page.getByRole('button',{name:'Review severe confirmation',exact:true}).click();let dialog=page.getByRole('dialog');await dialog.getByRole('checkbox').check();
++ await page.evaluate(()=>window.dispatchEvent(new Event('fixture-copy-toggle')));dialog=page.getByRole('dialog');await expect(dialog.getByRole('checkbox')).not.toBeChecked();await expect(dialog.getByRole('button',{name:doubled('Review affirmation'),exact:true})).toBeDisabled();await expect(dialog.getByRole('button',{name:doubled('Cancel'),exact:true})).toBeFocused();await expect(page.locator('#history')).toHaveAttribute('data-density','compact');
++ await page.keyboard.press('Escape');await expect(page.getByRole('button',{name:doubled('Review severe confirmation'),exact:true})).toBeFocused();await page.evaluate(()=>window.dispatchEvent(new Event('fixture-copy-toggle')));await expect(page.getByRole('heading',{level:1})).toHaveText('Consequences before confirmation');await expect(page.locator('#history')).toHaveAttribute('data-density','compact');
++});
+
+--- REQ009/frontend/tests/harness/dialog/AppCopyHarness.tsx
++++ REQ010/frontend/tests/harness/dialog/AppCopyHarness.tsx
+@@ -0,0 +1,15 @@
++import {useEffect,useState} from 'react';
++import {DesignSystemCopyProvider,componentCopy} from '@lalapay/design-system';
++import {App as Backoffice} from '../../../apps/backoffice/src/App';
++import {appCopy as backofficeCopy} from '../../../apps/backoffice/src/app-copy';
++import {App as Administration} from '../../../apps/saas-admin/src/App';
++import {appCopy as adminCopy} from '../../../apps/saas-admin/src/app-copy';
++import {Checkout} from '../../../apps/iframe-checkout/src/App';
++import {appCopy as checkoutCopy} from '../../../apps/iframe-checkout/src/app-copy';
++const expand=(copy:Record<string,string>)=>Object.fromEntries(Object.entries(copy).map(([key,value])=>[key,`${value} ${value}`]));
++/** Test-only prop replacement; no tenant-language/runtime pack provider is asserted. */
++export function AppCopyHarness(){
++ const params=new URLSearchParams(location.search),[expanded,setExpanded]=useState(params.has('expanded'));
++ useEffect(()=>{const toggle=()=>setExpanded(value=>!value);window.addEventListener('fixture-copy-toggle',toggle);return()=>window.removeEventListener('fixture-copy-toggle',toggle);},[]);
++ return <DesignSystemCopyProvider pack={expanded?expand(componentCopy):{}}>{params.get('appcopy')==='backoffice'?<Backoffice copyPack={expanded?expand(backofficeCopy):{}}/>:params.get('appcopy')==='saas-admin'?<Administration copyPack={expanded?expand(adminCopy):{}}/>:<Checkout copyPack={expanded?expand(checkoutCopy):{}}/>}</DesignSystemCopyProvider>;
++}
+
+--- REQ009/frontend/tests/harness/dialog/main.tsx
++++ REQ010/frontend/tests/harness/dialog/main.tsx
+@@ -1,3 +1,4 @@
++import {AppCopyHarness} from './AppCopyHarness';
+ import React,{useState} from 'react';
+ import {createRoot} from 'react-dom/client';
+ import {Button,DangerousDialog} from '@lalapay/design-system';
+@@ -16,4 +17,4 @@
+    affirmation="I reviewed this exact context" auditNotice="Synthetic component test; no request is sent." cancelLabel="Cancel" confirmLabel="Confirm current preview" onClose={()=>setOpen(false)} onConfirm={()=>{setConfirmations(n=>n+1);setOpen(false);}}/>
+  </main>;
+ }
+-createRoot(document.getElementById('root')!).render(new URLSearchParams(location.search).has('typed')?<TypedHarness/>:new URLSearchParams(location.search).has('collection')?<CollectionRepairHarness/>:<React.StrictMode>{new URLSearchParams(location.search).has('combobox')?<ComboboxHarness/>:<Harness/>}</React.StrictMode>);
++createRoot(document.getElementById('root')!).render(new URLSearchParams(location.search).has('appcopy')?<AppCopyHarness/>:new URLSearchParams(location.search).has('typed')?<TypedHarness/>:new URLSearchParams(location.search).has('collection')?<CollectionRepairHarness/>:<React.StrictMode>{new URLSearchParams(location.search).has('combobox')?<ComboboxHarness/>:<Harness/>}</React.StrictMode>);

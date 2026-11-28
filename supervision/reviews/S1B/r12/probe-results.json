@@ -1,0 +1,107 @@
+{
+  "cases": [
+    {
+      "name": "identity_history",
+      "sql": "ALTER TABLE audit_events ADD COLUMN IF NOT EXISTS review_id BIGINT GENERATED ALWAYS AS IDENTITY;",
+      "expected_pass": false,
+      "actual_pass": true,
+      "expected_rule": "MIG003/MIG006",
+      "errors": []
+    },
+    {
+      "name": "identity_large",
+      "sql": "ALTER TABLE agents ADD COLUMN IF NOT EXISTS review_id BIGINT GENERATED ALWAYS AS IDENTITY;",
+      "expected_pass": false,
+      "actual_pass": true,
+      "expected_rule": "MIG006/MIG008",
+      "errors": []
+    },
+    {
+      "name": "serial_history",
+      "sql": "ALTER TABLE audit_events ADD COLUMN IF NOT EXISTS review_id BIGSERIAL;",
+      "expected_pass": false,
+      "actual_pass": true,
+      "expected_rule": "MIG003/MIG006",
+      "errors": []
+    },
+    {
+      "name": "primary_key_large",
+      "sql": "ALTER TABLE agents ADD COLUMN IF NOT EXISTS review_id BIGINT PRIMARY KEY;",
+      "expected_pass": false,
+      "actual_pass": true,
+      "expected_rule": "MIG004/MIG006/MIG008",
+      "errors": []
+    },
+    {
+      "name": "inline_history_constraint",
+      "sql": "ALTER TABLE audit_events ADD COLUMN IF NOT EXISTS note TEXT CHECK (note IS NULL);",
+      "expected_pass": false,
+      "actual_pass": true,
+      "expected_rule": "MIG003",
+      "errors": []
+    },
+    {
+      "name": "new_named_check_equality",
+      "sql": "ALTER TABLE agents ADD CONSTRAINT ck_agents_status CHECK (status = 'ACTIVE');",
+      "expected_pass": false,
+      "actual_pass": true,
+      "expected_rule": "MIG005",
+      "errors": []
+    },
+    {
+      "name": "new_named_check_or",
+      "sql": "ALTER TABLE agents ADD CONSTRAINT ck_agents_status CHECK (status = 'ACTIVE' OR status = 'PAUSED');",
+      "expected_pass": false,
+      "actual_pass": true,
+      "expected_rule": "MIG005",
+      "errors": []
+    },
+    {
+      "name": "new_named_check_in",
+      "sql": "ALTER TABLE agents ADD CONSTRAINT ck_agents_status CHECK (status IN ('ACTIVE'));",
+      "expected_pass": false,
+      "actual_pass": false,
+      "expected_rule": "MIG005",
+      "errors": [
+        {
+          "rule": "MIG005",
+          "detail": "Existing-table CHECK lists need old/new semantic comparison; widening or narrowing is not supported by this initial linter"
+        }
+      ]
+    },
+    {
+      "name": "plain_nullable_history",
+      "sql": "ALTER TABLE audit_events ADD COLUMN IF NOT EXISTS safe_note TEXT;",
+      "expected_pass": true,
+      "actual_pass": true,
+      "expected_rule": "",
+      "errors": []
+    },
+    {
+      "name": "plain_nullable_large",
+      "sql": "ALTER TABLE agents ADD COLUMN IF NOT EXISTS safe_note TEXT;",
+      "expected_pass": true,
+      "actual_pass": true,
+      "expected_rule": "",
+      "errors": []
+    },
+    {
+      "name": "literal_harmless",
+      "sql": "ALTER TABLE agents ADD COLUMN IF NOT EXISTS safe_note TEXT DEFAULT 'PRIMARY KEY IDENTITY BIGSERIAL';",
+      "expected_pass": true,
+      "actual_pass": true,
+      "expected_rule": "",
+      "errors": []
+    },
+    {
+      "name": "named_nonstatus_check",
+      "sql": "ALTER TABLE agents ADD CONSTRAINT ck_agents_nonnegative CHECK (counter >= 0) NOT VALID;",
+      "expected_pass": true,
+      "actual_pass": true,
+      "expected_rule": "",
+      "errors": []
+    }
+  ],
+  "missing_directory_structured_report_created": false,
+  "scope": "Static linter plus official documented SQL semantics; PostgreSQL not executed"
+}

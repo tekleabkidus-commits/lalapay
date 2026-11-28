@@ -1,0 +1,38 @@
+{
+  "source": "C:\\Users\\Kidus\\Documents\\ChatGPT\\Lapay\\delivery\\ui\\U00\\preparation-030\\run-regression.py",
+  "sha256": "a8e7894d04e6b3ccbf3d1302e7c9cfb70827796cd25c699fc71aef4cacc076c9",
+  "literalTransformations": [
+    {
+      "old": "\"\"\"Run actual-App consent regressions against unchanged and fixed isolated sources.\"\"\"",
+      "new": "\"\"\"Run isolated actual-App statement display probes using local package junctions.\"\"\""
+    },
+    {
+      "old": "mode=sys.argv[1];assert mode in ['baseline','fixed']",
+      "new": "mode=sys.argv[1];assert mode=='prototype'"
+    },
+    {
+      "old": "f'consent-repair-030-{mode}-{stamp}'",
+      "new": "f'statement-display-031-{mode}-{stamp}'"
+    },
+    {
+      "old": "shutil.copyfile(OUT/'draft/tests/browser/shared-review-copy.spec.ts',work/'tests/browser/shared-review-copy.spec.ts')\nfor name in ['main.tsx','ReviewCopyHarness.tsx']:shutil.copyfile(OUT/'draft/tests/harness/dialog'/name,work/'tests/harness/dialog'/name)\nif mode=='fixed':shutil.copyfile(OUT/'draft/packages/design-system/src/primitives.tsx',work/'packages/design-system/src/primitives.tsx')",
+      "new": "for p in (OUT/'draft').rglob('*'):\n if p.is_file():\n  target=work/p.relative_to(OUT/'draft');target.parent.mkdir(parents=True,exist_ok=True);shutil.copyfile(p,target)"
+    },
+    {
+      "old": "'port:4999'",
+      "new": "'port:4996'"
+    },
+    {
+      "old": "testMatch:'shared-review-copy.spec.ts'",
+      "new": "testMatch:'statement-display.spec.ts'"
+    },
+    {
+      "old": "url:'http://127.0.0.1:4999'",
+      "new": "url:'http://127.0.0.1:4996'"
+    },
+    {
+      "old": "Eight shared/actual-App current-copy consent regressions, dependency junction; no full suite/fresh install/build/real financial claim",
+      "new": "Actual-App supplied statement display probes, asserted local package junctions; no full suite/fresh install/build/real financial/API claim"
+    }
+  ]
+}

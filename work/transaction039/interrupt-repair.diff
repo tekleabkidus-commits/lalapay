@@ -1,0 +1,44 @@
+--- work/transaction039/transaction_coordinator_initial.py
++++ candidate-fixture/transaction_coordinator.py
+@@ -133,7 +133,7 @@
+ 
+ 
+ class TransactionCoordinator:
+-    """One pending run, serialized exact-once attempts, no writer resume or effects.
++    """One pending run, serialized single-attempt identities, no resume or effects.
+ 
+     Storage and clock adapters are explicit trusted integration/test seams. Their
+     returned acknowledgments are checked reports, not independent trust proofs.
+@@ -159,8 +159,9 @@
+             if not callable(self._session.append_and_acknowledge) or not callable(self._session.close):raise ValueError()
+             self._event('owner.open.acknowledged',{'owner_token':self._owner_token,'reported_store_id':self._store_id})
+             self._alive();self._check_clock()
+-        except Exception:
++        except BaseException as error:
+             self._fail('CONSTRUCTION_FAILED_OR_UNCERTAIN')
++            if not isinstance(error,Exception):raise
+             raise TransactionFailure('TRANSACTION_CONSTRUCTION_FAILED_OR_UNCERTAIN') from None
+         finally:self._busy=False
+ 
+@@ -184,7 +185,9 @@
+         if self._session is not None and not self._session_closed:
+             self._session_closed=True;self._event('owner.close.attempted',{})
+             try:self._session.close();self._event('owner.close.reported',{})
+-            except Exception:self._event('owner.close.uncertain',{})
++            except BaseException as error:
++                self._event('owner.close.uncertain',{})
++                if not isinstance(error,Exception):raise
+ 
+     def _fail(self,reason):
+         self._terminal=True;self._event('transaction.terminal_uncertainty',{'reason':reason})
+@@ -199,8 +202,9 @@
+             self._busy=True
+             try:
+                 result=action();self._alive();return result
+-            except Exception:
++            except BaseException as error:
+                 self._fail('OPERATION_FAILED_OR_UNCERTAIN')
++                if not isinstance(error,Exception):raise
+                 raise TransactionFailure('TRANSACTION_FAILED_OR_UNCERTAIN') from None
+             finally:self._busy=False
+ 

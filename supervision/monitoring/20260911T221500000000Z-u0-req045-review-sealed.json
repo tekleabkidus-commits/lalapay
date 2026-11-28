@@ -1,0 +1,26 @@
+{
+  "schema_version": 1,
+  "event": "U0_REQ045_REVIEW_SEALED_PASS_SCOPED",
+  "at_utc": "2026-09-11T22:15:00.000000Z",
+  "request": "S2A-REQ-045",
+  "review": "supervision/reviews/S2B/review-045/S2B-U0-045.md",
+  "review_sha256": "7da0ee7c5ab16612e8bca0715c22b0f37fbd9aeb431812bb34622de1acb1b374",
+  "review_manifest_sha256": "14f9f20adf2d78dbe7d5d6eeb0dffdb34de2ca40c7f9ac28ce5044580e7cbb5c",
+  "review_manifest_entries": 6022,
+  "request_manifest_sha256": "cd125e90f3c916ab52460d45016d94c3413bbeaf019c7ca05ce811a09c70105e",
+  "result": "PASS_SCOPED_NO_CONFIRMED_PRODUCT_FINDING",
+  "corrected_retest": {
+    "result_sha256": "806c7e5223663512bd77047a68ad93f37c6780f052e57c4c49e84aea5f9df9e9",
+    "changed": 0,
+    "inputs": 148,
+    "post_identities": 148
+  },
+  "first_harness_failure": "ENOENT omitted disposable delivery/ui/U00 directory; preserved and classified as reviewer setup",
+  "scope": "Local C03 independence-marker repair and continuity only; 4870 untouched",
+  "open_gates": [
+    "U0 and all substages remain open",
+    "No backend/Auth/Files/financial/AT/device/locale/deployed-retention inference",
+    "No stage acceptance"
+  ],
+  "supervisor_action": "Verify exact identities and keep next U0 action dependency-ready"
+}

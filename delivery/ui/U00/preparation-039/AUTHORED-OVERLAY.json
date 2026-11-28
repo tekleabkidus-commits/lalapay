@@ -1,0 +1,488 @@
+{
+  "status": "SOURCE_ONLY_PENDING_VALIDATION",
+  "fields": [
+    {
+      "screenId": "UIINV-AG-028",
+      "inventoryFieldName": "effective kind",
+      "presentationMode": "CURRENT_EFFECTIVE_ENTRY_PROJECTION",
+      "sourceConstraint": "Render TOPUP or CASHOUT only when its current boundary/tenant/dependency/agent allowance projection permits entry. OFF hides the wizard, not existing request history/review; stale entry refetches after FEATURE_DISABLED. An effective key is not lifecycle/MFA/ownership approval.",
+      "sourceUnitIds": [
+        "SRC071-U0052",
+        "SRC067-U0013",
+        "SRC067-U0047",
+        "SRC066-U0027",
+        "SRC066-U0033"
+      ]
+    },
+    {
+      "screenId": "UIINV-AG-028",
+      "inventoryFieldName": "string-money amount",
+      "presentationMode": "REVIEWED_STRING_MONEY_INPUT",
+      "sourceConstraint": "Keep currency-scale money as a string and show configured per-kind min/max validation. The exact reviewed amount is immutable after submission. Cash-out AVAILABLE check in the wizard is advisory, not a submission guard; server execution applies current locked balance/obligation/lifecycle/full-cashout guards. No browser arithmetic or float reservation.",
+      "sourceUnitIds": [
+        "SRC067-U0011",
+        "SRC067-U0013",
+        "SRC067-U0015",
+        "SRC067-U0031",
+        "SRC010-U0036"
+      ]
+    },
+    {
+      "screenId": "UIINV-AG-028",
+      "inventoryFieldName": "bank/transfer ref",
+      "presentationMode": "REVIEWED_INPUT_THEN_IMMUTABLE",
+      "sourceConstraint": "Show the bank/transfer reference as reviewed context in the sealed kind/amount/currency/bank-reference/proof-digest tuple. A later change requires withdrawal and a new request; no edit command or inferred bank settlement. Exact required/null/normalization DTO rules remain unratified.",
+      "sourceUnitIds": [
+        "SRC067-U0011",
+        "SRC067-U0037",
+        "SRC067-U0074",
+        "SRC071-U0052"
+      ]
+    },
+    {
+      "screenId": "UIINV-AG-028",
+      "inventoryFieldName": "proof_upload_id PRIVATE",
+      "presentationMode": "PRIVATE_COMMAND_METADATA_NOT_RENDERED",
+      "sourceConstraint": "Keep the tenant/entity-bound upload identity inside private DTO intent plumbing. Supplied upload must complete before submission; no local file choice, public object key or guessed ID proves completion/ownership. Proof optionality follows applicable configuration; no attached upload is needed for permitted proofless submission.",
+      "sourceUnitIds": [
+        "SRC010-U0036",
+        "SRC067-U0011",
+        "SRC067-U0074",
+        "SRC025-U0027",
+        "SRC071-U0052"
+      ]
+    },
+    {
+      "screenId": "UIINV-AG-028",
+      "inventoryFieldName": "persisted digest PRIVATE",
+      "presentationMode": "PRIVATE_COMMAND_METADATA_NOT_RENDERED",
+      "sourceConstraint": "Use the authoritative tenant-owned file-row digest computed synchronously over persisted immutable bytes; never client-asserted digest or scan-produced replacement. Canonical null only for configured proofless submission. Digest/hash remains private; scan may still be pending after completed upload.",
+      "sourceUnitIds": [
+        "SRC067-U0011",
+        "SRC067-U0074",
+        "SRC025-U0027",
+        "SRC025-U0028"
+      ]
+    },
+    {
+      "screenId": "UIINV-AG-028",
+      "inventoryFieldName": "scan-pending badge",
+      "presentationMode": "AUTHORITATIVE_FILE_STATE",
+      "sourceConstraint": "Show processing while a supplied completed upload awaits scan. Pending scan gates finance review/serve, not submission. Only AVAILABLE is servable with separate entity authorization; quarantine automatically rejects/blocklists. A clean scan does not establish reuse eligibility, permission or approval.",
+      "sourceUnitIds": [
+        "SRC071-U0052",
+        "SRC025-U0027",
+        "SRC025-U0030",
+        "SRC067-U0034",
+        "SRC067-U0035",
+        "SRC067-U0073"
+      ]
+    },
+    {
+      "screenId": "UIINV-AG-028",
+      "inventoryFieldName": "exact review payload",
+      "presentationMode": "PUBLIC_CONSEQUENCE_SUMMARY_PRIVATE_SEAL",
+      "sourceConstraint": "Review the exact visible kind, amount/currency, bank reference and permitted attachment/absence context before MFA. Private upload ID/digest/payload hash/version/intent key are not product copy. Keep reviewed identity stable through step-up; changes invalidate the reviewed intent. Submitted tuple is immutable; no synthetic success or balance delta.",
+      "sourceUnitIds": [
+        "SRC071-U0052",
+        "SRC067-U0011",
+        "SRC067-U0037",
+        "SRC067-U0040"
+      ]
+    },
+    {
+      "screenId": "UIINV-AG-028",
+      "inventoryFieldName": "MFA",
+      "presentationMode": "CURRENT_STEP_UP_REQUIRED",
+      "sourceConstraint": "Agent submission requires current MFA step-up bound to the unchanged reviewed intent and same idempotency key. A local completed dialog is not authentication. Changed identity/context or lost current authority requires current owner reconciliation; never bypass with a new key.",
+      "sourceUnitIds": [
+        "SRC010-U0036",
+        "SRC067-U0020",
+        "SRC015-U0039"
+      ]
+    },
+    {
+      "screenId": "UIINV-AG-029",
+      "inventoryFieldName": "kind",
+      "presentationMode": "IMMUTABLE_REQUEST_PROJECTION",
+      "sourceConstraint": "Render the own request kind from current authorized history even if its entry feature is now OFF. One-open scope is per agent per kind; it is not a single global funding slot. Kind cannot be edited after submission.",
+      "sourceUnitIds": [
+        "SRC010-U0036",
+        "SRC067-U0012",
+        "SRC067-U0037",
+        "SRC067-U0047"
+      ]
+    },
+    {
+      "screenId": "UIINV-AG-029",
+      "inventoryFieldName": "status timeline",
+      "presentationMode": "AUTHORITATIVE_LIFECYCLE_HISTORY",
+      "sourceConstraint": "Render actual source transitions. APPROVED denotes dual pending; single-approver execution goes UNDER_REVIEW to EXECUTED in one commit. Linked approval expiry returns APPROVED to UNDER_REVIEW with unchanged SLA. WITHDRAWN/REJECTED are terminal; never show float movement until EXECUTED and the authoritative agent.float_changed update. SLA breach alone changes no state.",
+      "sourceUnitIds": [
+        "SRC067-U0017",
+        "SRC067-U0025",
+        "SRC067-U0027",
+        "SRC067-U0040",
+        "SRC071-U0052"
+      ]
+    },
+    {
+      "screenId": "UIINV-AG-029",
+      "inventoryFieldName": "reviewer reason",
+      "presentationMode": "PERMITTED_SERVER_REASON",
+      "sourceConstraint": "For REJECTED display the authorized reviewer reason with the server resubmission flag. Render safe escaped text; reason never authorizes a retry, same-proof reuse or payment. Private evidence IDs and storage URLs remain private.",
+      "sourceUnitIds": [
+        "SRC071-U0052",
+        "SRC067-U0023",
+        "SRC067-U0035"
+      ]
+    },
+    {
+      "screenId": "UIINV-AG-029",
+      "inventoryFieldName": "rejection_resubmittable",
+      "presentationMode": "SERVER_OWNED_REUSE_GUIDANCE",
+      "sourceConstraint": "Render the explicit server flag as may resubmit with same proof or cannot use again. False is enforced tenant-wide by blocklist, including any agent; true is not a new submission grant and all prior reuse states/current guards still apply. Cross-agent reuse signals and deposit digest matches are server-owned; do not calculate eligibility from local history.",
+      "sourceUnitIds": [
+        "SRC071-U0052",
+        "SRC067-U0035",
+        "SRC067-U0057"
+      ]
+    },
+    {
+      "screenId": "UIINV-AG-029",
+      "inventoryFieldName": "withdraw eligibility",
+      "presentationMode": "CURRENT_OWN_REQUEST_ACTION_PROJECTION",
+      "sourceConstraint": "Offer withdrawal only under current own-agent authorization for SUBMITTED/UNDER_REVIEW/APPROVED. Current request CAS and atomic linked-approval settlement determine the winning outcome. This is no ledger reversal; EXECUTED cannot be withdrawn, and a stale button cannot cancel a completed execution.",
+      "sourceUnitIds": [
+        "SRC010-U0036",
+        "SRC067-U0022",
+        "SRC067-U0027",
+        "SRC067-U0073"
+      ]
+    },
+    {
+      "screenId": "UIINV-BO-019",
+      "inventoryFieldName": "review SLA",
+      "presentationMode": "SERVER_DEADLINE_COUNTDOWN",
+      "sourceConstraint": "Display the submission-snapshotted review_sla_at deadline; interim setting is four hours pending DEC-022. Later setting changes affect new requests only; approval expiry does not reset SLA. Countdown/breach alerts do not expire or transition the request. Actual clock/realtime projection remains unbound.",
+      "sourceUnitIds": [
+        "SRC067-U0014",
+        "SRC067-U0025",
+        "SRC067-U0027",
+        "SRC072-U0030",
+        "SRC067-U0069"
+      ]
+    },
+    {
+      "screenId": "UIINV-BO-019",
+      "inventoryFieldName": "queue order",
+      "presentationMode": "PERMITTED_SERVER_ORDER",
+      "sourceConstraint": "Render current permitted finance queue ordered by review_sla_at with source status/kind/agent filters. Feature OFF does not hide or strand existing reviewable/approvable rows. Pagination, sorting ties and exact query/DTO contracts remain open.",
+      "sourceUnitIds": [
+        "SRC011-U0026",
+        "SRC067-U0041",
+        "SRC067-U0047"
+      ]
+    },
+    {
+      "screenId": "UIINV-BO-019",
+      "inventoryFieldName": "kind",
+      "presentationMode": "IMMUTABLE_REQUEST_PROJECTION",
+      "sourceConstraint": "Render TOPUP/CASHOUT from the immutable request. Kind selects the reviewed Flow17/18 consequence and cash-out separation-of-duties guards; it cannot be changed by a finance selector. Staff-keyed top-up/deduction is a separate workflow and not supplied here.",
+      "sourceUnitIds": [
+        "SRC067-U0009",
+        "SRC067-U0029",
+        "SRC067-U0030",
+        "SRC067-U0037"
+      ]
+    },
+    {
+      "screenId": "UIINV-BO-019",
+      "inventoryFieldName": "agent",
+      "presentationMode": "CURRENT_AUTHORIZED_ENTITY_CONTEXT",
+      "sourceConstraint": "Render the permitted requesting agent in tenant scope, distinct from staff reviewer/approvers. Current lifecycle is rechecked at execution: request path refuses BLOCKED/RISK_FROZEN; SUSPENDED cash-out and discretionary top-up follow source matrix. Agent identity never counts as a staff approver.",
+      "sourceUnitIds": [
+        "SRC040-U0021",
+        "SRC040-U0032",
+        "SRC067-U0030",
+        "SRC067-U0049"
+      ]
+    },
+    {
+      "screenId": "UIINV-BO-019",
+      "inventoryFieldName": "status",
+      "presentationMode": "AUTHORITATIVE_REQUEST_AND_APPROVAL_STATE",
+      "sourceConstraint": "Keep request status separate from linked approval status. APPROVED request is not posted float; withdrawal/reject settle pending or unexecuted APPROVED approval to REJECTED, expiry settles PENDING to EXPIRED. No invented CANCELLED/PENDING_APPROVAL approval-table value. Failed execution keeps prior request state for retry or rejection.",
+      "sourceUnitIds": [
+        "SRC067-U0027",
+        "SRC067-U0031",
+        "SRC067-U0073"
+      ]
+    },
+    {
+      "screenId": "UIINV-BO-019",
+      "inventoryFieldName": "proof scan state",
+      "presentationMode": "AUTHORITATIVE_FILE_STATE",
+      "sourceConstraint": "Show pending/available/quarantined as authorized state. Finance review requires AVAILABLE when proof supplied; configured proofless request skips a nonexistent file-state guard. Proof serving still needs entity permission and auditable short-lived URL issuance; no approval by scan status alone.",
+      "sourceUnitIds": [
+        "SRC067-U0034",
+        "SRC067-U0074",
+        "SRC025-U0027",
+        "SRC025-U0030",
+        "SRC025-U0032"
+      ]
+    },
+    {
+      "screenId": "UIINV-BO-019",
+      "inventoryFieldName": "digest reuse flag",
+      "presentationMode": "PERMITTED_SERVER_SIGNAL_CONTEXT",
+      "sourceConstraint": "Show server digest-match flag and authorized prior request/outcome context; do not expose raw digest or infer a permission from it. Blocklist and live/executed uniqueness are server-enforced. Cross-agent reuse escalates S22; deposit-proof equality is S23 flag-only. Amount on proof is human-reviewed, never OCR truth.",
+      "sourceUnitIds": [
+        "SRC067-U0035",
+        "SRC067-U0036",
+        "SRC067-U0038"
+      ]
+    },
+    {
+      "screenId": "UIINV-BO-019",
+      "inventoryFieldName": "AVAILABLE impact",
+      "presentationMode": "SERVER_OWNED_REVIEW_CONSEQUENCE",
+      "sourceConstraint": "Show the resulting AVAILABLE impact line required by the finance review owner, using a ratified server consequence projection when available. Do not compute it locally, reserve float, or update balance on first approval. Locked execution rechecks all cash-out guards; only EXECUTED and authoritative balance updates establish the resulting balance.",
+      "sourceUnitIds": [
+        "SRC072-U0030",
+        "SRC067-U0015",
+        "SRC067-U0029",
+        "SRC067-U0031",
+        "SRC067-U0040"
+      ]
+    },
+    {
+      "screenId": "UIINV-BO-019",
+      "inventoryFieldName": "dual inbox",
+      "presentationMode": "LINKED_CURRENT_APPROVAL_PROJECTION",
+      "sourceConstraint": "Surface linked pending approval and current eligible distinct people. Interim every cash-out is dual; top-up thresholds follow configured D-50.9/DEC-022. Requester is never approver and cash-out reviewer cannot approve. Expiry/reject/withdraw atomically settle linked state; no late approval resurrection. Exact pending shape and action projection remain owner contracts.",
+      "sourceUnitIds": [
+        "SRC011-U0026",
+        "SRC067-U0030",
+        "SRC067-U0027",
+        "SRC067-U0073"
+      ]
+    }
+  ],
+  "actions": [
+    {
+      "screenId": "UIINV-AG-028",
+      "bindingKey": "funding-submit",
+      "sourceAuthority": "Own agent realm; current effective kind feature and funding_requests.create allowance plus MFA, not a staff role grant.",
+      "currentPreconditions": "ACTIVE, or SUSPENDED CASHOUT only; no agent emergency stop; per-kind configured amount bounds; one open SUBMITTED/UNDER_REVIEW/APPROVED per agent per kind. Complete attached upload/authoritative digest, or configured proofless canonical null. Current server blocklist/reuse/dependency checks; exact reviewed intent and mandatory key. AVAILABLE in wizard is advisory, not a submission prerequisite.",
+      "authoritativeOutcome": "Create SUBMITTED workflow row, seal immutable tuple and snapshot SLA. No ledger row, hold/reservation/exposure/routing change. Scan pending may continue; quarantined proof auto-rejects with enforced blocklist.",
+      "uncertainty": "Unknown response retains exact intent/key and reconciles own current request; no assumed rollback, automatic new request or synthetic float change. Changed submitted tuple requires withdrawal plus newly reviewed request.",
+      "sourceUnitIds": [
+        "SRC010-U0036",
+        "SRC071-U0052",
+        "SRC067-U0011",
+        "SRC067-U0012",
+        "SRC067-U0013",
+        "SRC067-U0014",
+        "SRC067-U0015",
+        "SRC067-U0020",
+        "SRC067-U0035",
+        "SRC067-U0047",
+        "SRC067-U0074",
+        "SRC040-U0031",
+        "SRC061-U0027"
+      ]
+    },
+    {
+      "screenId": "UIINV-AG-029",
+      "bindingKey": "funding-read",
+      "sourceAuthority": "Current own-agent authorization in tenant/session scope; no staff funding_requests.view grant inferred.",
+      "currentPreconditions": "Read own rows only through the authenticated owner. Entry toggle OFF does not erase existing requests. A public reference is not authorization; exact read projection/current lifecycle details require Auth/API contract.",
+      "authoritativeOutcome": "Authoritative own history/timeline/reason/reuse/withdrawal context. No financial action, unrestricted Files URL or balance update inferred from status.",
+      "uncertainty": "On lost scope/session or unknown/stale response discard unsafe context and refetch under current owner authority; never enumerate another agent or render prior-session data.",
+      "sourceUnitIds": [
+        "SRC010-U0036",
+        "SRC067-U0040",
+        "SRC067-U0047",
+        "SRC015-U0011"
+      ]
+    },
+    {
+      "screenId": "UIINV-AG-029",
+      "bindingKey": "funding-withdraw",
+      "sourceAuthority": "Own requesting agent under current authorization; no staff permission or financial reversal.",
+      "currentPreconditions": "Current own SUBMITTED/UNDER_REVIEW/APPROVED request, request-row CAS and ordered atomic linked approval settlement. Do not derive permission solely from status; current server wins concurrent execute/reject/expiry.",
+      "authoritativeOutcome": "Request WITHDRAWN; pending or unexecuted APPROVED linked approval becomes REJECTED with typed REQUEST_WITHDRAWN audit reason; proof retained/reviewer notified. No balance release because request reserved no float.",
+      "uncertainty": "Reconcile original request and linked approval after unknown outcome or conflict. Never claim cancellation if execute won, replay changed intent, or invent CANCELLED approval status.",
+      "sourceUnitIds": [
+        "SRC010-U0036",
+        "SRC067-U0022",
+        "SRC067-U0027",
+        "SRC067-U0073",
+        "SRC067-U0015"
+      ]
+    },
+    {
+      "screenId": "UIINV-BO-019",
+      "bindingKey": "funding-queue",
+      "sourceAuthority": "Current staff funding_requests.view in tenant scope; raw template membership is not effective authority.",
+      "currentPreconditions": "Current policy/boundary/DENY/session check and authorized status/kind/agent filters; existing review continues when entry feature OFF. Listing is not proof-view, review or approval permission.",
+      "authoritativeOutcome": "Permitted finance queue in review_sla_at order with source status context, never optimistic float change. Exact response/filter pagination DTO remains open.",
+      "uncertainty": "Invalidate/refetch under current scope on drift or unknown read; hide inaccessible detail rather than enumerate capabilities or reuse old-session rows.",
+      "sourceUnitIds": [
+        "SRC011-U0026",
+        "SRC067-U0041",
+        "SRC067-U0047",
+        "SRC067-U0049",
+        "SRC015-U0011",
+        "SRC015-U0038"
+      ]
+    },
+    {
+      "screenId": "UIINV-BO-019",
+      "bindingKey": "funding-claim",
+      "sourceAuthority": "Current staff funding_requests.review, distinct from approval and agent allowance.",
+      "currentPreconditions": "SUBMITTED request; source scan-gated finance review when proof exists, configured proofless exception; current authorized CAS owner. Claim does not grant approval, and the cash-out reviewer is excluded from approving that request.",
+      "authoritativeOutcome": "SUBMITTED to UNDER_REVIEW records reviewer identity. No ledger effect; no reservation or permission escalation.",
+      "uncertainty": "On conflict/unknown outcome reconcile same request/reviewer state before any new staff intent. Never silently claim on behalf of another person or make a failed claim appear successful.",
+      "sourceUnitIds": [
+        "SRC011-U0026",
+        "SRC067-U0021",
+        "SRC067-U0034",
+        "SRC067-U0074",
+        "SRC067-U0015"
+      ]
+    },
+    {
+      "screenId": "UIINV-BO-019",
+      "bindingKey": "funding-proof",
+      "sourceAuthority": "Exact per-action route/permission/allowed-action mapping remains CONTRACT_REQUIRED; source requires referencing-entity authorization for each read.",
+      "currentPreconditions": "Supplied proof AVAILABLE and current tenant/entity permission with auditable short-lived signed GET issuance. No key knowledge, digest flag, list/view permission or clean scan independently grants access. Proofless request has no file to view.",
+      "authoritativeOutcome": "Authorized scanned evidence view only when real Files contract exists; no OCR truth or automatic approval. Original null route is retained and live control stays disabled.",
+      "uncertainty": "Expired URL/lost permission/file quarantine or session change requires fresh authorized resolution; never reuse another entity URL or show private URLs in logs/storage. Outage preserves review state without fabricated evidence.",
+      "sourceUnitIds": [
+        "SRC072-U0030",
+        "SRC025-U0025",
+        "SRC025-U0027",
+        "SRC025-U0030",
+        "SRC025-U0031",
+        "SRC025-U0032",
+        "SRC025-U0046",
+        "SRC067-U0036",
+        "SRC067-U0074"
+      ]
+    },
+    {
+      "screenId": "UIINV-BO-019",
+      "bindingKey": "funding-approve",
+      "sourceAuthority": "Current staff funding_requests.approve and MFA; requester never eligible, cash-out reviewer excluded; two distinct eligible people where dual applies. This permission implies request-specific money movement only, not general agents.topup_balance/deduct_balance.",
+      "currentPreconditions": "Decision reason and applicable evidence requirements; source current request status, immutable payload-hash match, AVAILABLE supplied proof or allowed no-proof. Single path UNDER_REVIEW; dual first approval may start SUBMITTED/UNDER_REVIEW then APPROVED. Current lifecycle and locked Flow18 zero outstanding, full-cashout policy and AVAILABLE guards at execution. Interim all cash-outs dual; top-up threshold configured. Feature OFF alone does not block existing approval.",
+      "authoritativeOutcome": "Single approval executes Flow17/18 and marks EXECUTED in the same ledger/audit/outbox commit; dual first returns pending shape, second eligible linked approval executes. Permanent FFR operation reference/unique entry prevents replay. Guard failure leaves UNDER_REVIEW/APPROVED retryable or rejectable, never partial/queued posting. Cash-out bank payment stays outside platform.",
+      "uncertainty": "Unknown outcome reconciles original request/linked approval/permanent ledger identity; same unchanged intent/key only under owner protocol. Never mark executed locally, replay stale/expired/rejected approval, synthesize balance or issue a new money command to repair uncertainty.",
+      "sourceUnitIds": [
+        "SRC011-U0026",
+        "SRC067-U0024",
+        "SRC067-U0026",
+        "SRC067-U0027",
+        "SRC067-U0029",
+        "SRC067-U0030",
+        "SRC067-U0031",
+        "SRC067-U0037",
+        "SRC067-U0047",
+        "SRC067-U0049",
+        "SRC067-U0073",
+        "SRC067-U0074",
+        "SRC040-U0032"
+      ]
+    },
+    {
+      "screenId": "UIINV-BO-019",
+      "bindingKey": "funding-reject",
+      "sourceAuthority": "Current staff funding_requests.review; rejection is separate from money-moving approval authority.",
+      "currentPreconditions": "Current SUBMITTED/UNDER_REVIEW/APPROVED, mandatory decision reason and rejection_resubmittable flag. Blocked/unpayable/stale requests remain rejectable. Current CAS and linked approval/proof advisory-lock protocol; false flag enforces blocklist. Do not require a clean proof to make quarantine/unpayable rejection impossible.",
+      "authoritativeOutcome": "Request REJECTED; pending/unexecuted APPROVED linked approval atomically REJECTED with typed reason. Non-resubmittable digest becomes tenant-wide blocked. No ledger movement or deletion; proof/history remain.",
+      "uncertainty": "Reconcile same request/approval after race or unknown result; preserve reason/intent without automatic new rejection or blocklist guess. Late second approval cannot execute a settled non-pending approval.",
+      "sourceUnitIds": [
+        "SRC011-U0026",
+        "SRC067-U0023",
+        "SRC067-U0027",
+        "SRC067-U0035",
+        "SRC067-U0073"
+      ]
+    }
+  ],
+  "errorGuidance": [
+    {
+      "code": "INVALID_STATE_TRANSITION",
+      "unit": "SRC015-U0017",
+      "guidance": "Refresh current request; action may no longer apply. For one-open conflict inspect own current request; for execution guard failure retain server pre-execution state and current retry/reject choices."
+    },
+    {
+      "code": "STALE_RESOURCE_VERSION",
+      "unit": "SRC015-U0020",
+      "guidance": "Selected shared concurrency guidance, not a claimed funding endpoint emission: refetch and reconfirm current owner intent; no automatic changed-version replay."
+    },
+    {
+      "code": "INSUFFICIENT_AVAILABLE_FLOAT",
+      "unit": "SRC015-U0026",
+      "guidance": "Funding cash-out execution refusal: show authorized current AVAILABLE and retain UNDER_REVIEW/APPROVED for current finance retry/reject. Deposit-specific catalog upward-confirm text does not become a funding action."
+    },
+    {
+      "code": "IDEMPOTENCY_PAYLOAD_MISMATCH",
+      "unit": "SRC015-U0028",
+      "guidance": "Do not auto-retry or bypass mismatch with a fresh key; reconcile immutable original intent. Changed intent needs new review under its owner."
+    },
+    {
+      "code": "DUAL_APPROVAL_REQUIRED",
+      "unit": "SRC015-U0032",
+      "guidance": "Show current linked pending approval; first approval is not EXECUTED or balance movement. Current distinct eligible staff and cash-out reviewer exclusion remain required."
+    },
+    {
+      "code": "DUAL_APPROVAL_INVALID",
+      "unit": "SRC015-U0033",
+      "guidance": "No retry of invalid approver/payload drift. Refresh source state and handle security/owner refusal without editing the approved tuple or resurrecting expired/rejected approval."
+    },
+    {
+      "code": "FORBIDDEN",
+      "unit": "SRC015-U0038",
+      "guidance": "Safe permission refusal without capability enumeration; separate uniform unauthorized-to-know404. Never infer grants from template or a previously enabled button."
+    },
+    {
+      "code": "MFA_REAUTH_REQUIRED",
+      "unit": "SRC015-U0039",
+      "guidance": "Complete actual current step-up then replay unchanged intent with same idempotency key only under current owner guards."
+    },
+    {
+      "code": "VALIDATION_FAILED",
+      "unit": "SRC015-U0048",
+      "guidance": "Use safe fields-map inline guidance for owner input/dependency/allowance/amount/proof refusal; PROOF_BLOCKED is a fields.proof value, not a new top-level error. No client blocklist override."
+    },
+    {
+      "code": "FEATURE_DISABLED",
+      "unit": "SRC015-U0049",
+      "guidance": "Uniform entry refusal; refetch effective feature projection and hide unavailable wizard. Existing review/approval continues under its normal authority; do not cancel in-flight requests."
+    },
+    {
+      "code": "SERVICE_UNAVAILABLE",
+      "unit": "SRC015-U0059",
+      "guidance": "Explain applicable maintenance/emergency scope without changing lifecycle or assuming request rollback; preserve state and reconcile original intent before a later authorized retry."
+    }
+  ],
+  "errorQualification": "Eleven selected catalog records: eight domain29 named errors plus shared concurrency/idempotency/permission guidance. Not exhaustive, not every code emitted by every action, not a generated endpoint contract. Uniform404 and envelope remain separate.",
+  "sharedSourceUnits": [
+    "SRC015-U0009",
+    "SRC015-U0011"
+  ],
+  "sharedConstraints": [
+    "Current server truth, private command metadata, exact reviewed intent and same-key step-up follow inherited full frontend08/09 contexts and U0.01 privacy rules. No optimistic financial success or client money arithmetic.",
+    "Current tenant/session/boundary/DENY/permission/allowance/lifecycle/MFA/SoD/policy/Files guards require real owner contracts; default role names are not grants.",
+    "All113 captured contexts and303 inherited identities are evidence, not whole-unit acceptance. Current037 journeys and036 software remain unchanged."
+  ],
+  "openContractDetails": [
+    "Exact DTO names/types/nullability, projection members, route parameters and allowed actions remain unratified even where source text names request fields.",
+    "funding-proof retains original null route and CONTRACT_REQUIRED permission. No raw key/digest/list permission or clean scan grants evidence read.",
+    "AVAILABLE impact needs server consequence projection; currency-scale money, configured bounds and execution guards are not browser arithmetic.",
+    "Private upload ID/digest/seal/current version/intent plumbing is not product copy. Actual Files upload completion, read authorization, reuse/blocklist and audit are not implemented.",
+    "Full lifecycle/state-pair, role/SoD, policy/configuration, uncertainty, device/AT/locale and backend/financial acceptance remain OPEN. Separate staff top-up BO038 is excluded."
+  ]
+}

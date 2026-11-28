@@ -1,0 +1,11 @@
+--- baseline-20260909T071646Z
++++ baseline-20260909T071707Z
+@@ -19,7 +19,7 @@
+   const {default:config}=await app.load();const plugin=(config as UserConfig).plugins?.find(candidate=>(candidate as Plugin)?.name==='app-document-title') as Plugin;
+   expect(plugin).toBeDefined();const hook=plugin.transformIndexHtml;expect(typeof hook).toBe('function');
+   if(typeof hook!=='function')throw new Error('Expected callable actual app title hook');
+-  const output=await hook(html,{path:'/',filename:'index.html'} as IndexHtmlTransformContext);
++  const output=await hook.call({} as ThisParameterType<typeof hook>,html,{path:'/',filename:'index.html'} as IndexHtmlTransformContext);
+   const escaped=title.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;');
+   expect(output).toBe(`<!doctype html><html><head><title>${escaped}</title></head><body><main>Retained page</main></body></html>`);
+  });

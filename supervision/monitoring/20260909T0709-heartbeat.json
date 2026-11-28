@@ -1,0 +1,53 @@
+{
+  "at_utc": "2026-09-09T07:12:03.249552+00:00",
+  "heartbeat_trigger_utc": "2026-09-09T07:09:39.746Z",
+  "automation_id": "supervise-lalapay-delivery",
+  "control_before_sha256": "f01f5133ff1d1a19644f42eeb646909792f468bf33afa4a6668213865e741aa1",
+  "control_after_sha256": "9b2ddce0dcdaec7e5063df26c051f679bceeab2dba0fcede5b5c451d714b3612",
+  "progress_backup": "supervision/monitoring/PROGRESS-before-20260909T0709.md",
+  "progress_after_sha256": "f46f8a832b4c711c0898050077838539d295930a9b1adfb9ada31ddfa8c69742",
+  "identity_evidence": "supervision/monitoring/S2A-REQ-021-identity.json",
+  "provisional_findings": [
+    "S2B-UI-021-F01",
+    "S2B-UI-021-F02"
+  ],
+  "finding_qualification": "Relayed by A; final B report not yet sealed/verified. A already handles repairs, no duplicate forwarding.",
+  "fresh_artifacts": [
+    {
+      "path": "candidate-fixture/registry_filesystem.py",
+      "bytes": 9349,
+      "sha256": "3cd974689e3580d820f71a0c03c580bb8f6288428a9ffd4a847c6c83da5c06c6",
+      "scope": "Mutable in-progress observation only; no submitted or accepted result inferred."
+    },
+    {
+      "path": "candidate-fixture/test_registry_filesystem.py",
+      "bytes": 12751,
+      "sha256": "3102adfaac9f87806f722b99c95186244175ce42bf08b5ecb8ef81175757c725",
+      "scope": "Mutable in-progress observation only; no submitted or accepted result inferred."
+    },
+    {
+      "path": "work/persistent-registry/public_filesystem_exercise.py",
+      "bytes": 4902,
+      "sha256": "d5f58dd212debe5648256636ace571516848bdb252b20a63fc6cf158089daf44",
+      "scope": "Mutable in-progress observation only; no submitted or accepted result inferred."
+    },
+    {
+      "path": "delivery/ui/U00/preparation-022/VALIDATION.json",
+      "bytes": 5608,
+      "sha256": "b3357051404e0be15d274892894392d04bb61906f7581d0ccee4fc12e5e46f3b",
+      "scope": "Mutable in-progress observation only; no submitted or accepted result inferred."
+    },
+    {
+      "path": "supervision/reviews/S2B/review-021/independent-probes/COMMAND.json",
+      "bytes": 551,
+      "sha256": "37ddc5aa678374f51d41fdd046b0f0697ec74186b0f2acb988e2886a529824dd",
+      "scope": "Mutable in-progress observation only; no submitted or accepted result inferred."
+    }
+  ],
+  "engineering": "A registry/filesystem implementation progressing; B idle legitimately awaits035.",
+  "ui": "B021 active cursor20; A focused title/packaging repair and independent source022.",
+  "preview_http": 200,
+  "user_action_required": false,
+  "stage_acceptance": "UNCHANGED_NOT_GRANTED",
+  "messages_sent": 0
+}

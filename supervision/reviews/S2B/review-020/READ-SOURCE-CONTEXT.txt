@@ -1,0 +1,231 @@
+SRC011-U0017 api/05 34-34
+| Withdrawals | `POST /withdrawals/{ref}/cancel` (staff cancel, §16.16-equivalent guard) · `/freeze` → Flow 13 · `/frozen/resolve` → Flows 14/15/16 (`verdict: PAID|UNPAID_REDIRECT|UNPAID_CANCEL`; all dual; PAID carries payout_reference) · `/resolve-post-payout-exception` (runbook-bound) |
+
+SRC011-U0030 api/05 48-48
+## 4. Dual-control workflow shape (normative contract)
+
+SRC011-U0031 api/05 50-50
+Initiating a dual-classed mutation returns `202 {approval: {id, action_type, resource_ref, payload_summary, payload_hash, status: PENDING, expires_at}}` — nothing executed. A different permission-holder calls `POST /approvals/{id}/approve` (MFA step-up): server validates approver ≠ initiator (CHECK), permission, hash; then **executes the bound command in the same transaction** that marks EXECUTED (`security/03 §6`) and returns the executed resource. Reject/expiry paths return the closed approval. Re-initiation after payload change ⇒ new approval (hash-keyed). `frontend/03 §4` renders exactly this shape.
+
+SRC011-U0032 api/05 52-52
+## 5. Worked example — `POST /withdrawals/{ref}/frozen/resolve` (verdict PAID)
+
+SRC011-U0033 api/05 54-54
+**Permission:** `withdrawals.resolve_frozen_paid` + MFA. **Request:** `{"verdict":"PAID","payout_reference":"TB-88120","evidence_refs":["file:…"],"reason":"bank statement line 14"}` → `202` approval (§4). **Approval execution:** Flow 14 (registry insert — duplicate reference ⇒ execution fails with `EXTERNAL_REFERENCE_ALREADY_USED`; no financial mutation commits. A separate guarded audit settlement marks the unexecuted approval REJECTED with failure reason; the case stays frozen and raises a fraud signal, `domains/10 §8.3`). The generic approval catalog has no FAILED state. **Audit:** initiator+approver+evidence immutable.
+
+SRC011-U0034 api/05 56-56
+## 6. Cross-cutting
+
+SRC011-U0035 api/05 58-58
+Sensitive-read auditing on every `view_sensitive` access; all staff mutations return fresh resources; report exports produce tenant-prefixed artifacts with download re-auth (`security/04 §3.5`); no SaaS-scope route exists here (exclusivity audit's other half, `api/03 §2`).
+
+SRC048-U0091 domains/10 175-175
+### 8.2 During freeze (all normative)
+
+SRC048-U0092 domains/10 177-177
+- Provider hold remains intact. No cancellation, no redirect, no expiry, no agent actions.
+
+SRC048-U0093 domains/10 178-178
+- Former-assignee submissions fail assignment/status guards (stale UI shows the card as locked/removed after refresh).
+
+SRC048-U0094 domains/10 179-179
+- Player sees generic `Processing` — never investigation detail.
+
+SRC048-U0095 domains/10 180-180
+- **Exempt from emergency mass-cancellation** (Spec §21): emergency tooling's cancel paths must exclude this status by allowlist; only the three exits resolve it.
+
+SRC048-U0096 domains/10 181-181
+- Health Center: frozen count + age histogram (`ix_withdrawal_frozen`); P2 alert on entry, escalating to P1 after tenant-configured age (Spec §16.15; thresholds in `operations/02`).
+
+SRC048-U0097 domains/10 183-183
+### 8.3 Exit 1 — VERIFIED PAID
+
+SRC048-U0098 domains/10 185-185
+Staff verifies the agent actually paid (external statement, player confirmation, provider evidence). **Dual control mandatory** (two distinct approvers on the exact payload — `dual_approval_requests`, `database/02 §5.13`), MFA re-auth, mandatory evidence refs + reason, immutable audit.
+
+SRC048-U0099 domains/10 187-187
+Mechanics: Flow 14 — staff records the payout reference *on behalf of the agent*; the registry must accept it (duplicate ⇒ the claim itself is suspect ⇒ remains frozen, fraud case); `FROZEN_FOR_REVIEW → PAYOUT_CLAIMED → PROVIDER_CONFIRM_PENDING`; provider finalizes; exactly one `WITHDRAWAL_CREDIT`. RISK_FROZEN agent ⇒ credit enters PendingReversal evaluation (`domains/06`). `resolved_by_staff = true`.
+
+SRC048-U0100 domains/10 189-189
+### 8.4 Exit 2 — VERIFIED UNPAID → REDIRECT
+
+SRC048-U0101 domains/10 191-191
+Staff verifies money was **not** sent. Dual control mandatory. Mechanics: Flow 15 — protected system reason `AGENT_UNAVAILABLE_SYSTEM` (action locked REDIRECT), version++, all prior assignees excluded, new assignee's performance timer starts at the new assignment timestamp. This is the **only** path from FROZEN_FOR_REVIEW into redirect (invariant Spec §46.5.13); routing exhaustion here converts to Exit-3 cancellation, not a bounce-back.
+
+SRC048-U0102 domains/10 193-193
+### 8.5 Exit 3 — VERIFIED UNPAID → CANCEL
+
+SRC048-U0103 domains/10 195-195
+Staff verifies unpaid and chooses final cancellation. Dual control mandatory. Mechanics: Flow 16 — `CANCEL_PENDING → PROVIDER_RELEASE_PENDING → CANCELLED`; player hold/refund must reach proven finality before terminal cancellation.
+
+SRC048-U0104 domains/10 197-197
+### 8.6 No fourth exit
+
+SRC048-U0105 domains/10 199-199
+Inconclusive cases remain frozen and escalate (P1 aging). There is no timeout-to-cancel, no timeout-to-redirect, no emergency override. The commercial default posture for *disputed* claims (agent insists paid, evidence inconclusive) is OPEN BUSINESS DECISION (ODR/Spec §50.1.2) — technically the case simply stays frozen until evidence resolves it.
+
+SRC048-U0106 domains/10 201-201
+### 8.7 Wrong-verdict risk
+
+SRC048-U0107 domains/10 203-203
+A wrong UNPAID verdict double-pays the player (agent paid + redirect/refund). Controls: dual approval on exact payload; mandatory evidence; registry check on any later surfaced reference (the agent's real payout reference, if it appears, collides in the registry and opens a fraud case with the audit trail identifying the approving staff — Spec §22.3 staff-risk signals). A wrong PAID verdict credits float for unpaid work: mitigated by evidence requirements, per-staff resolve-usage fraud analytics, and reconciliation of provider finality vs claims.
+
+SRC048-U0108 domains/10 205-205
+## 9. Cross-cutting rules
+
+SRC048-U0109 domains/10 207-208
+### 9.1 Payout destination immutability
+The destination snapshot is written before routing and never edited. Wrong destination ⇒ CANCEL-type reason ⇒ new request by the player (Spec §16.2, §40.3). Only the assigned agent and permissioned support/risk staff see the unmasked destination; all other surfaces render the masked form (PII vault, `database/02 §3.10`).
+
+SRC048-U0110 domains/10 210-211
+### 9.2 Name/account matching
+Where the tenant enforces holder matching and the data exists, the agent identifies `ACCOUNT_NAME_MISMATCH_WITH_DEPOSIT` (protected, CANCEL-locked, default no penalty). The platform never pretends automated verification exists where the payment rail exposes no name data (Spec §16.3); what evidence the agent uses where rails expose nothing is OPEN BUSINESS DECISION (ODR/Spec §50.11).
+
+SRC048-U0111 domains/10 213-213
+### 9.3 Double-payout prevention (defense stack)
+
+SRC048-U0112 domains/10 214-214
+1. One unrevoked assignment (DB partial unique index).
+
+SRC048-U0113 domains/10 215-215
+2. Pairwise-distinct assignees (DB unique).
+
+SRC048-U0114 domains/10 216-216
+3. Assignment-version guard on every agent action.
+
+SRC048-U0115 domains/10 217-217
+4. PAYOUT_CLAIMED structural lock (CAS exclusion in every cancel/redirect handler).
+
+SRC048-U0116 domains/10 218-218
+5. Payout-reference registry uniqueness.
+
+SRC070-U0014 frontend/01 46-46
+1. **No financial truth client-side** (Spec §29.4): amounts, states, eligibility all render server data; client computes nothing money-relevant except display formatting via shared decimal utils (no float math — parity with §30.10).
+
+SRC070-U0015 frontend/01 47-47
+2. **Versions on every action:** components carry `resource_version`/`assignment_version`/`reason_version` from the last fetch into every mutation (`frontend/08 §5`); 409s auto-refetch (error-envelope `resource_version`, `api/09 §1`).
+
+SRC070-U0020 frontend/01 52-52
+7. **i18n** runtime in shared-utils; all copy keyed; tenant language packs.
+
+SRC072-U0035 frontend/03 76-76
+Shared frame: case header (ref, amount, agent, frozen age), evidence checklist (attachments/notes mandatory), reason text mandatory, MFA step-up, then **maker/checker**: initiator submits → pending card with payload summary; a *different* holder opens the same case → sees exact payload (hash-matched) → approve/reject with reason; approver UI blocks self-approval visibly (server CHECK is truth).
+
+SRC072-U0036 frontend/03 77-77
+- **Verified PAID** (`withdrawals.resolve_frozen_paid`): staff-entered payout reference field with duplicate-rejection warning; consequence copy: "credits agent float at provider finality".
+
+SRC072-U0037 frontend/03 78-78
+- **Verified UNPAID → Redirect** (`…_unpaid_redirect`): consequence copy: "reassigns to a new agent; all prior assignees excluded".
+
+SRC072-U0038 frontend/03 79-80
+- **Verified UNPAID → Cancel** (`…_unpaid_cancel`): consequence copy: "returns funds to player after provider release".
+No fourth action exists anywhere on the case (matching `domains/10 §8.6`).
+
+SRC072-U0042 frontend/03 88-88
+Dangerous actions use the design-system dangerous-dialog (type-to-confirm on the most severe: block, reversal, emergency); every mutation shows the audit note ("this action is recorded"); all lists virtualize + server-filter; every money figure uses the shared decimal renderer; masked-by-default everywhere with audited reveal components.
+
+SRC072-U0044 frontend/03 92-92
+Permission-render matrix generated from `security/03 §3` (every action node × permission present/absent); dual-flow E2E incl. self-approval block and hash-drift rejection; freeze-queue exit trio journeys; on-behalf journeys; emergency-control frozen-exemption copy assertion; reason-page protected-row lock tests; reports basis-label presence scan. Acceptance: zero staff mutation reachable without its catalog permission (route×permission audit), all dialogs' consequence copy matches domain-doc semantics (fixture-linked).
+
+SRC079-U0013 frontend/10 32-32
+Every input labeled (visible label; placeholder never a label); required/format hints programmatically associated (`aria-describedby`); error messaging inline + summary block on submit-fail with links to fields; catalog-code error copy (`api/09`) written in plain language per code; the consequence lines in financial dialogs (`frontend/02 §4–5`) are part of the accessible name/description of the confirm control (screen-reader users hear what they're confirming).
+
+SRC079-U0019 frontend/10 44-44
+Token breakpoints (mobile <640 / tablet <1024 / desktop); **content-parity rule:** no capability exists only at one breakpoint — mobile collapses layout (tables→cards, sidebars→tabs/sheets), never removes actions; dialogs→full-screen sheets on mobile; density toggle on staff tables (desktop); iframe fluid within embed constraints (`frontend/05 §6`); orientation tolerated everywhere (no portrait-locking of function).
+
+SRC079-U0021 frontend/10 48-48
+Layouts tolerate 1.5–2× string expansion; numerals/dates via shared-utils locale formatting (money stays decimal-string sourced); RTL readiness deferred but not precluded (logical CSS properties from day one — cheap now, painful later).
+
+SRC108-U0004 operations/09 13-14
+**Classification:** Operational (binding on the staff who resolve frozen cases). The operational companion to `domains/10 §8`.
+**Source:** `domains/10 §8` (all), `security/03 §6` (dual control), Spec §16.15, §49.24–49.25.
+
+SRC108-U0005 operations/09 16-16
+---
+
+SRC108-U0006 operations/09 18-18
+**When a case appears:** a PROCESSING withdrawal froze because its agent was blocked/risk-frozen mid-processing, or staff manually froze it. The player sees generic Processing; the provider hold is intact; nothing expires. **The question to answer with evidence: did the agent already send the money?**
+
+SRC108-U0007 operations/09 20-20
+**Alerts:** frozen-entry P2 → P1 at the configured age (`operations/02`). Aging is the pressure — but a wrong fast verdict is worse than a slow right one.
+
+SRC108-U0008 operations/09 22-22
+**Evidence standards (before any exit):** at least one of — agent's bank/mobile-money statement line matching the payout, player confirmation of receipt (with amount/timing), provider-side settlement evidence, corroborating transaction reference that survives the registry check. Attachments + written reasoning are mandatory and immutable. Inconclusive ⇒ **stay frozen and escalate** — there is no timeout-to-action.
+
+SRC108-U0009 operations/09 24-24
+**The three exits (each dual-controlled, MFA, `frontend/03 §4` / `api/05 §5`):**
+
+SRC108-U0010 operations/09 26-26
+1. **VERIFIED PAID** — evidence shows the agent paid. Enter the payout reference (staff-on-behalf). If the reference collides in the registry, the claim is suspect → do not proceed → fraud case. Outcome: completes to CONFIRMED, agent float credited at provider finality (if the agent is RISK_FROZEN, the credit feeds PendingReversal evaluation — expected).
+
+SRC108-U0011 operations/09 28-28
+2. **VERIFIED UNPAID → REDIRECT** — evidence shows no money sent, and reassignment is appropriate. Reassigns via the protected system reason; all prior assignees excluded; new agent's timer starts fresh. The *only* path from frozen into redirect.
+
+SRC108-U0012 operations/09 30-30
+3. **VERIFIED UNPAID → CANCEL** — evidence shows no money sent, and cancellation is the right resolution. Player funds released after proven provider release finality.
+
+SRC108-U0013 operations/09 32-32
+**Dual-control discipline:** initiator submits with evidence; a *different* holder of the exit permission reviews the exact payload (hash-matched) and approves — self-approval is structurally rejected, single-approver cannot execute. Both identities are permanent audit facts. The reviewer independently reads the evidence — approval is not a rubber stamp (the wrong-verdict blast is double-payment or unpaid-credit, `domains/10 §8.7`).
+
+SRC108-U0014 operations/09 34-34
+**Forbidden:** any fourth action; timeout-driven auto-resolution; single-actor resolution; proceeding on inconclusive evidence; emergency-cancelling a frozen case (allowlist-excluded — Spec §21); manual ledger edits.
+
+SRC108-U0015 operations/09 36-36
+**Wrong-verdict recovery:** a later-surfacing real payout reference colliding in the registry flags a wrong-UNPAID verdict and opens a fraud case identifying the approving staff (the retroactive detector). A wrong-PAID surfaces via provider-finality reconciliation vs claim; both route to `operations/04` RB-G + risk process (PendingReversal if over-credited).
+
+SRC108-U0016 operations/09 38-38
+**Verification:** case terminal via one of the three exits with complete evidence trail; withdrawal-conservation suite accounts for the outcome; no frozen case exceeds P1 age without active escalation.
+
+SRC108-U0017 operations/09 40-40
+**Escalation:** aged cases to tenant risk leadership; disputed-claim commercial posture is the open ODR (§50.1.2) — until decided, inconclusive stays frozen.
+
+SRC108-U0018 operations/09 42-42
+**PIR (per confirmed wrong verdict):** approver-pair pattern review; evidence-standard tightening; the case becomes a training scenario.
+
+SRC108-U0019 operations/09 45-45
+## Addendum (R3-004) — live hold left after a failed re-confirm (Flow 24 Exit A)
+
+SRC108-U0020 operations/09 47-47
+When Exit A posts the exception credit after a `LIVE_CONFIRM_REJECTED` re-confirm *definitively fails again*, the provider-side hold is deliberately left in place (releasing it would double-pay the player). Operator action: open a provider-side manual-finalization case with the partner's escalation contact (questionnaire §7.4); the withdrawal's hold remains tracked in the EXCEPTION-age gauge until the partner finalizes or the hold lapses; record the outcome on the case. Never release such a hold from our side.
+
+SRC108-U0021 operations/09 50-50
+## Addendum (CHG-0005) — freeze cause `PROVIDER_HOLD_REVOKED`
+
+SRC108-U0022 operations/09 52-52
+A PROCESSING withdrawal frozen because the provider revoked the hold (`domains/25 §5`) is handled through the same three exits, with one certainty the evidence gathering must start from: **the provider hold no longer exists**. VERIFIED UNPAID → CANCEL needs no release call (the revocation event is the release-finality artifact; the conservation suite reads the event ref); VERIFIED UNPAID → REDIRECT is technically unchanged (`domains/10 §8.6` — three exits, no fourth) but **operationally wrong here**: there is no provider hold for a new agent to pay against, so the operator chooses CANCEL and the player creates a new request (Spec §16.2); VERIFIED PAID → the subsequent confirm fails definitively ⇒ Flow 24 with `hold_disposition = LAPSED_OR_NOT_FOUND` and the event as evidence (`backend/04 §29A`). Loss ownership for that Exit A credit: DEC-003 / DEC-020.
+
+SRC125-U0032 security/03 64-64
+## 4. Self-escalation protections (normative)
+
+SRC125-U0033 security/03 66-66
+1. `roles.manage`/`users.manage` cannot grant a permission outside the tenant's boundary (resolution ∩ boundary makes it inert even if written; UI blocks it earlier).
+
+SRC125-U0034 security/03 67-67
+2. A user cannot edit their own overrides or their own role assignments (`users.manage_overrides` excludes self; enforced in Policy + handler guard).
+
+SRC125-U0035 security/03 68-68
+3. Boundary edits are SaaS-only (**`saas.grant_boundaries.manage`**) and audited with before/after.
+
+SRC125-U0036 security/03 69-69
+4. Dual-control actions reject approver = initiator structurally (`database/02 §5.13` CHECK).
+
+SRC125-U0037 security/03 70-70
+5. Role/override changes emit security-audit events; a change touching dangerous permissions is itself dangerous-classed (MFA step-up).
+
+SRC125-U0038 security/03 72-72
+## 5. Dangerous-permission regime
+
+SRC125-U0039 security/03 74-74
+Dangerous actions (bold above; realization of Spec §5.6) require **MFA step-up**: a fresh second-factor verification within a short window (default 5 min, config) bound to the session; the step-up event is recorded (`mfa_reauth_events`) and referenced by the action's audit row. Step-up UX replays the original intent with the same idempotency key (`api/09 MFA_REAUTH_REQUIRED`). Dangerous actions marked *(dual)* additionally require the maker/checker workflow (§6). Every dangerous execution emits a security event; per-actor dangerous-action rates feed staff-risk analytics (Spec §22.3).
+
+SRC125-U0040 security/03 76-76
+## 6. Dual control (maker/checker)
+
+SRC125-U0041 security/03 78-78
+Mechanism: `dual_approval_requests` (`database/02 §5.13`) — initiator creates PENDING with exact `payload_hash`; a *different* holder of the same permission approves; the executing transaction validates APPROVED + hash match and marks EXECUTED in-commit (one approval = one execution). Expiry on PENDING (config, default 24h). Mandatory-dual core: FROZEN_FOR_REVIEW exits (Flows 14–16), confirm-type resolve-on-behalf and post-payout exception verdicts. Release 2.0 extensions are fully catalogued in §14/§14.1 and `security/13 §12`: debt policy/write-off/external-recovery, transfer correction, manual statement replacement and conditional risk-recipient policy approval. Config-optional dual: large top-up/deduction/adjustment/reversal above the ODR §50.9 threshold; PendingReversal creation if the owner opts in (`domains/06 §9`). Both approvers' identities, evidence refs, and reason are immutable audit facts.
+
+SRC125-U0042 security/03 80-80
+## 7. Agent-side authorization
+
+SRC125-U0043 security/03 82-82
+Agents authenticate via `backend/08`; capability = (lifecycle status per disposition matrix) × (assignment binding) × (explicit grants: `manual_deposits.create`, `funding_requests.create`, `agent_float.transfer_to_child`). No role editor exists for agents; sub-agents inherit nothing implicitly (hierarchy is reporting structure, not permission structure — `domains/03`).

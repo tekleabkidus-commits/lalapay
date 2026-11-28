@@ -1,0 +1,306 @@
+--- REQ003/frontend/apps/agent-portal/src/foundation-copy.ts
++++ REQ005/frontend/apps/agent-portal/src/foundation-copy.ts
+@@ -0,0 +1,10 @@
++/** English text for local foundation examples. No tenant language pack is implied. */
++export const foundationCopy={
++ title:'Search and choose',intro:'Review a searchable choice field. Options are local examples and do not navigate or submit a command.',
++ label:'Review topic',hint:'Type to filter, use arrow keys to explore, and Enter to choose. Escape keeps the previous choice.',
++ openOptions:'Show review topics',noResults:'No matching topics',loading:'Loading topics…',results:'{count} matching topics',
++ deposits:'Deposits',withdrawals:'Withdrawals',statements:'Statements',unavailable:'Transfers · unavailable example',
++ selection:'Selected topic: {topic}',none:'None',after:'Continue component review',disable:'Disable example field',enable:'Enable example field',
++ load:'Show loading example',loaded:'Show loaded example',error:'Show field error',clearError:'Clear field error',errorText:'Choose an available review topic.',
++ external:'Set selection to Statements',reviewed:'Component review continued. No command was sent.'
++} as const;
+
+--- REQ003/frontend/apps/agent-portal/src/FoundationInputs.tsx
++++ REQ005/frontend/apps/agent-portal/src/FoundationInputs.tsx
+@@ -0,0 +1,17 @@
++import {useState} from 'react';
++import {Button,SearchableCombobox} from '@lalapay/design-system';
++import {createTranslator} from '@lalapay/shared-utils';
++import {foundationCopy} from './foundation-copy';
++const t=createTranslator(foundationCopy);
++const options=[{value:'deposits',label:t('deposits')},{value:'unavailable',label:t('unavailable'),disabled:true},{value:'withdrawals',label:t('withdrawals')},{value:'statements',label:t('statements')}];
++export function FoundationInputs(){
++ const [value,setValue]=useState('deposits'),[disabled,setDisabled]=useState(false),[loading,setLoading]=useState(false),[error,setError]=useState(false),[reviewed,setReviewed]=useState(false);
++ return <section id="searchable-choice"><div className="section-heading"><h2>{t('title')}</h2></div><div className="panel"><p>{t('intro')}</p>
++  <SearchableCombobox label={t('label')} hint={t('hint')} value={value} options={options} onChange={setValue} disabled={disabled} loading={loading} error={error?t('errorText'):undefined}
++   text={{openOptions:t('openOptions'),noResults:t('noResults'),loading:t('loading'),results:count=>t('results',{count:String(count)})}}/>
++  <Button onClick={()=>setReviewed(true)}>{t('after')}</Button>
++  <p className="hint" role="status" aria-label={t('label')}>{t('selection',{topic:options.find(option=>option.value===value)?.label??t('none')})}</p>
++  <div className="inline"><Button onClick={()=>setDisabled(!disabled)}>{t(disabled?'enable':'disable')}</Button><Button onClick={()=>setLoading(!loading)}>{t(loading?'loaded':'load')}</Button><Button onClick={()=>setError(!error)}>{t(error?'clearError':'error')}</Button><Button onClick={()=>setValue('statements')}>{t('external')}</Button></div>
++  {reviewed&&<p role="status">{t('reviewed')}</p>}
++ </div></section>;
++}
+
+--- REQ003/frontend/apps/agent-portal/src/main.tsx
++++ REQ005/frontend/apps/agent-portal/src/main.tsx
+@@ -4,6 +4,7 @@
+ import {createTranslator,formatMoney} from '@lalapay/shared-utils';
+ import '@lalapay/design-system/styles.css';
+ import {InteractionGallery} from './InteractionGallery';
++import {FoundationInputs} from './FoundationInputs';
+ 
+ const t=createTranslator({app:'Agent portal',environment:'U0 · Contract fixtures',eyebrow:'Foundation review / Agent workspace',title:'A clear view of every action',lead:'Review the shared components, financial confirmations and recovery states used across the agent workspace.',components:'Components',dialogs:'Financial dialogs',states:'Data states',refresh:'Refresh fixture',updated:'Fixture refreshed. No server request was made.',empty:'No matching assignments',emptyBody:'There are no assignments in this fixture. Your filters remain selected.',stale:'Connection unavailable',staleBody:'Last known information is shown. Reconnect before taking an action.',notfound:'This record is unavailable',notfoundBody:'Check the reference or return to your assignments.',denied:'Your access has changed',deniedBody:'The previous record has been cleared. Sign in again to continue.'});
+ function App(){
+@@ -23,6 +24,6 @@
+     <Button disabled>Financial action unavailable</Button></div></section>
+   <DangerousDialog reviewedContextId="fixture-deposit-01-preview-1" open={dialog} title="Confirm the exact amount" consequence="Confirm only after verifying that this exact amount arrived in your account." context={<><p><strong>{formatMoney('1000.00','ETB')}</strong></p><p>Player •••• 4321 · Bank transfer</p></>} affirmation="I verified this exact amount arrived in my account" auditNotice="A live confirmation must be authorized and recorded in the audit trail. This review sends no command." cancelLabel="Cancel" confirmLabel="Review confirmation" onClose={()=>setDialog(false)} onConfirm={()=>{setDialog(false);setNotice('Confirmation interaction reviewed. No payment was submitted.');}}/>
+   <Drawer open={drawer} title="Notifications" description="Contract-only notification center. No realtime connection is active." onClose={()=>setDrawer(false)}><Notice title="No new notifications">New assignments and updates appear here.</Notice></Drawer>
+- <InteractionGallery/></AppFrame>;
++ <InteractionGallery/><FoundationInputs/></AppFrame>;
+ }
+ createRoot(document.getElementById('root')!).render(<React.StrictMode><App/></React.StrictMode>);
+
+--- REQ003/frontend/packages/design-system/src/index.ts
++++ REQ005/frontend/packages/design-system/src/index.ts
+@@ -1 +1,2 @@
+ export * from './primitives';
++export * from './SearchableCombobox';
+
+--- REQ003/frontend/packages/design-system/src/SearchableCombobox.tsx
++++ REQ005/frontend/packages/design-system/src/SearchableCombobox.tsx
+@@ -0,0 +1,71 @@
++import {useEffect,useId,useRef,useState} from 'react';
++
++export type ComboboxOption = {value:string;label:string;disabled?:boolean};
++type Props = {
++ label:string;value:string;options:readonly ComboboxOption[];onChange:(value:string)=>void;
++ hint?:string;error?:string;disabled?:boolean;required?:boolean;loading?:boolean;
++ text:{openOptions:string;noResults:string;loading:string;results:(count:number)=>string};
++};
++
++/** Restricted-choice search: only an explicit enabled option commits a value.
++ * Values must be unique stable option identities. Search and focus are local UI state.
++ * Callers supply already-authorized options and localized labels; no API access occurs.
++ */
++export function SearchableCombobox({label,value,options,onChange,hint,error,disabled=false,required=false,loading=false,text}:Props){
++ const id=useId(),input=useRef<HTMLInputElement>(null);
++ const [state,setState]=useState<{value:string;open:boolean;query:string|null;active:string|null}>({value,open:false,query:null,active:null});
++ // An external selection change must not leave an old edited label or suggestion active.
++ if(state.value!==value)setState({value,open:false,query:null,active:null});
++ const selected=options.find(option=>option.value===value);
++ const filtered=loading?[]:options.filter(option=>option.label.toLocaleLowerCase().includes((state.query??'').trim().toLocaleLowerCase()));
++ const enabled=filtered.filter(option=>!option.disabled);
++ const open=state.open&&!disabled;
++ const active=open?enabled.find(option=>option.value===state.active):undefined;
++ const optionId=(optionValue:string)=>`${id}-option-${options.findIndex(option=>option.value===optionValue)}`;
++ const activeId=active?optionId(active.value):undefined;
++ const close=()=>setState({value,open:false,query:null,active:null});
++ const choose=(option:ComboboxOption)=>{
++  // Recheck current options rather than trusting a previously rendered suggestion.
++  const current=options.filter(item=>item.value===option.value&&!item.disabled);
++  if(disabled||loading||current.length!==1)return;
++  close();onChange(option.value);input.current?.focus();
++ };
++ useEffect(()=>{if(activeId)document.getElementById(activeId)?.scrollIntoView({block:'nearest'});},[activeId]);
++ const describedBy=[hint&&`${id}-hint`,error&&`${id}-error`,open&&`${id}-results`].filter(Boolean).join(' ')||undefined;
++ return <div className="field combobox" onBlur={event=>{if(!event.currentTarget.contains(event.relatedTarget as Node|null))close();}}>
++  <label htmlFor={id}>{label}{required&&<span aria-hidden="true"> *</span>}</label>
++  {hint&&<p className="hint" id={`${id}-hint`}>{hint}</p>}
++  <div className="combobox-control">
++   <input ref={input} id={id} type="text" role="combobox" autoComplete="off" disabled={disabled} required={required}
++    aria-autocomplete="list" aria-expanded={open} aria-controls={open?`${id}-list`:undefined} aria-activedescendant={activeId}
++    aria-describedby={describedBy} aria-invalid={error?true:undefined} aria-required={required||undefined}
++    value={state.query??selected?.label??''}
++    onChange={event=>setState({value,query:event.target.value,open:true,active:null})}
++    onKeyDown={event=>{
++     if(event.nativeEvent.isComposing||event.ctrlKey||event.metaKey)return;
++     if(event.key==='Escape'&&open){event.preventDefault();event.stopPropagation();close();return;}
++     if(event.altKey&&event.key==='ArrowUp'){event.preventDefault();close();return;}
++     if(event.key==='ArrowDown'||event.key==='ArrowUp'){
++      event.preventDefault();
++      const step=event.key==='ArrowDown'?1:-1,current=enabled.findIndex(option=>option.value===active?.value);
++      const next=current<0?(step===1?0:enabled.length-1):Math.max(0,Math.min(enabled.length-1,current+step));
++      setState({...state,open:true,active:event.altKey?null:enabled[next]?.value??null});return;
++     }
++     if(event.key==='Enter'&&open){event.preventDefault();if(active)choose(active);}
++     if(['ArrowLeft','ArrowRight','Home','End'].includes(event.key))setState({...state,active:null});
++     // Home/End, arrows for text editing, selection shortcuts and Tab retain browser behavior.
++    }}/>
++   <button className="button combobox-toggle" type="button" tabIndex={-1} disabled={disabled} aria-label={text.openOptions}
++    onPointerDown={event=>event.preventDefault()} onClick={()=>{if(open)close();else setState({...state,open:true,query:null,active:null});input.current?.focus();}}><span aria-hidden="true">⌄</span></button>
++  </div>
++  {open&&<div className="combobox-popup">
++   <p className="hint combobox-results" id={`${id}-results`} role="status">{loading?text.loading:filtered.length?text.results(filtered.length):text.noResults}</p>
++   <ul id={`${id}-list`} role="listbox" aria-label={label} className="combobox-options">
++    {filtered.map(option=><li key={option.value} id={optionId(option.value)} role="option" aria-selected={active?.value===option.value} aria-disabled={option.disabled||undefined}
++     className={`combobox-option${active?.value===option.value?' combobox-option--active':''}`}
++     onPointerDown={event=>event.preventDefault()} onClick={()=>choose(option)}>{option.label}</li>)}
++   </ul>
++  </div>}
++  {error&&<p className="field-error" id={`${id}-error`} role="alert">{error}</p>}
++ </div>;
++}
+
+--- REQ003/frontend/packages/design-system/src/styles.css
++++ REQ005/frontend/packages/design-system/src/styles.css
+@@ -6,6 +6,16 @@
+   * {box-sizing:border-box;} body {margin:0;} button,input,select,textarea {font:inherit;} button,a,input,select {touch-action:manipulation;} button {cursor:pointer;} a {color:var(--accent);text-underline-offset:4px;} p,h1,h2,h3 {margin-block:0 16px;} h1 {font-size:clamp(1.8rem,3vw,2.45rem);line-height:1.15;letter-spacing:-.045em;} h2 {font-size:1.25rem;letter-spacing:-.02em;} h3 {font-size:1rem;} :focus-visible {outline:3px solid var(--focus);outline-offset:4px;} [hidden] {display:none!important;} input,select {min-inline-size:0;max-inline-size:100%;} button:disabled {cursor:not-allowed;opacity:1;color:#626b6e;background:#e6e9e8;border-color:#c4cfce;} :where(p,span,strong,a,td,button,label) {overflow-wrap:anywhere;} @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important;}}
+ }
+ @layer components {
++  .combobox-control {display:flex;gap:8px;align-items:stretch;min-inline-size:0;}
++  .combobox-control input {flex:1;inline-size:0;}
++  .combobox-toggle {flex:0 0 var(--target);padding:8px;font-size:1.35rem;}
++  .combobox-popup {border:1px solid var(--line);border-radius:8px;background:var(--surface);padding:8px;}
++  .combobox .combobox-results {padding:8px;}
++  .combobox-options {list-style:none;margin:0;padding:0;max-block-size:18rem;overflow:auto;}
++  .combobox-option {min-block-size:var(--target);min-inline-size:var(--target);padding:10px 12px;border:2px solid transparent;border-radius:6px;cursor:pointer;overflow-wrap:anywhere;}
++  .combobox-option+.combobox-option {margin-block-start:4px;}
++  .combobox-option--active {background:var(--accent-soft);border-color:var(--focus);}
++  .combobox-option[aria-disabled=true] {color:var(--muted);cursor:not-allowed;}
+   summary {min-block-size:var(--target);min-inline-size:var(--target);padding-block:10px;cursor:pointer;touch-action:manipulation;}
+   .error-summary a {display:flex;align-items:center;min-block-size:var(--target);min-inline-size:var(--target);padding-block:8px;}
+   .error-summary li+li {margin-block-start:4px;}
+
+--- REQ003/frontend/tests/browser/combobox.spec.ts
++++ REQ005/frontend/tests/browser/combobox.spec.ts
+@@ -0,0 +1,56 @@
++import {test,expect} from '@playwright/test';
++import AxeBuilder from '@axe-core/playwright';
++import {undersizedTargets} from './target-audit';
++test.use({hasTouch:true});
++
++test('combobox filters and commits only explicit enabled choices; Escape and Tab retain prior selection',async({page})=>{
++ await page.goto('http://127.0.0.1:4310');const combo=page.getByRole('combobox',{name:'Review topic'}),selection=page.getByRole('status',{name:'Review topic'});
++ await combo.focus();await expect(combo).toHaveValue('Deposits');await page.keyboard.press('ArrowDown');await expect(page.getByRole('option',{name:'Deposits',exact:true})).toHaveAttribute('aria-selected','true');
++ await page.keyboard.press('ArrowDown');await expect(page.getByRole('option',{name:'Withdrawals',exact:true})).toHaveAttribute('aria-selected','true');await expect(selection).toHaveText('Selected topic: Deposits');
++ await combo.dispatchEvent('keydown',{key:'Enter',isComposing:true});await expect(combo).toHaveAttribute('aria-expanded','true');await expect(selection).toHaveText('Selected topic: Deposits');
++ await page.keyboard.press('Enter');await expect(combo).toHaveValue('Withdrawals');await expect(combo).toHaveAttribute('aria-expanded','false');await expect(combo).toBeFocused();await expect(selection).toHaveText('Selected topic: Withdrawals');
++ await combo.fill('no matching topic');await expect(page.getByText('No matching topics',{exact:true})).toBeVisible();await page.keyboard.press('Enter');await expect(selection).toHaveText('Selected topic: Withdrawals');
++ const emptyAxe=await new AxeBuilder({page}).withTags(['wcag2a','wcag2aa','wcag21aa']).analyze();expect(emptyAxe.violations.filter(v=>v.impact==='serious'||v.impact==='critical')).toEqual([]);
++ await page.keyboard.press('Escape');await expect(combo).toHaveValue('Withdrawals');await expect(combo).toHaveAttribute('aria-expanded','false');
++ await combo.fill('sta');await page.keyboard.press('ArrowDown');await expect(page.getByRole('option',{name:'Statements',exact:true})).toHaveAttribute('aria-selected','true');
++ await page.keyboard.press('Tab');await expect(page.getByRole('button',{name:'Continue component review'})).toBeFocused();await expect(combo).toHaveValue('Withdrawals');await expect(selection).toHaveText('Selected topic: Withdrawals');
++});
++
++test('combobox preserves text editing, supports pointer selection and never selects a disabled option',async({page})=>{
++ await page.goto('http://127.0.0.1:4310');const combo=page.getByRole('combobox',{name:'Review topic'});
++ await combo.fill('sta');await page.keyboard.press('Home');expect(await combo.evaluate(el=>(el as HTMLInputElement).selectionStart)).toBe(0);await page.keyboard.press('End');expect(await combo.evaluate(el=>(el as HTMLInputElement).selectionStart)).toBe(3);
++ await page.keyboard.press('ArrowDown');await page.keyboard.press('Home');await expect(combo).not.toHaveAttribute('aria-activedescendant',/.+/);expect(await combo.evaluate(el=>(el as HTMLInputElement).selectionStart)).toBe(0);
++ await page.keyboard.press('ArrowDown');await page.keyboard.press('Enter');await expect(combo).toHaveValue('Statements');
++ await page.getByRole('button',{name:'Show review topics'}).click();const unavailable=page.getByRole('option',{name:'Transfers · unavailable example'});await expect(unavailable).toHaveAttribute('aria-disabled','true');await unavailable.click({force:true});await expect(combo).toHaveValue('Statements');await expect(combo).toBeFocused();
++ await page.getByRole('option',{name:'Deposits',exact:true}).click();await expect(combo).toHaveValue('Deposits');await expect(combo).toHaveAttribute('aria-expanded','false');await expect(combo).toBeFocused();
++});
++
++test('combobox loading, disabled, external selection and associated errors remain explicit',async({page})=>{
++ await page.goto('http://127.0.0.1:4310');const combo=page.getByRole('combobox',{name:'Review topic'});
++ await page.getByRole('button',{name:'Show loading example'}).click();await combo.focus();await page.keyboard.press('ArrowDown');await expect(page.getByText('Loading topics…',{exact:true})).toBeVisible();await expect(page.locator('#searchable-choice').getByRole('option')).toHaveCount(0);await page.keyboard.press('Enter');await expect(combo).toHaveValue('Deposits');
++ const loadingAxe=await new AxeBuilder({page}).withTags(['wcag2a','wcag2aa','wcag21aa']).analyze();expect(loadingAxe.violations.filter(v=>v.impact==='serious'||v.impact==='critical')).toEqual([]);
++ await page.getByRole('button',{name:'Show loaded example'}).click();await combo.fill('dep');
++ // A synthetic parent prop update without blur: ordinary clicking would mask stale local query state.
++ await page.getByRole('button',{name:'Set selection to Statements'}).dispatchEvent('click');await expect(combo).toHaveValue('Statements');await expect(combo).toHaveAttribute('aria-expanded','false');await expect(combo).toBeFocused();
++ await page.getByRole('button',{name:'Disable example field'}).click();await expect(combo).toBeDisabled();await expect(page.getByRole('button',{name:'Show review topics'})).toBeDisabled();
++ await page.getByRole('button',{name:'Enable example field'}).click();await page.getByRole('button',{name:'Show field error'}).click();await expect(combo).toHaveAttribute('aria-invalid','true');await expect(combo).toHaveAccessibleDescription(/Choose an available review topic/);
++});
++
++for(const width of [390,800,1280])test(`combobox ${width}px: touch, target sizes, 2x copy, motion and axe`,async({page},testInfo)=>{
++ await page.setViewportSize({width,height:900});await page.emulateMedia({reducedMotion:'reduce'});await page.goto('http://127.0.0.1:4310');
++ await page.getByRole('button',{name:'Show review topics'}).tap();
++ const options=page.locator('#searchable-choice').getByRole('option');expect(await options.count()).toBe(4);expect(await undersizedTargets(page)).toEqual([]);
++ await page.getByRole('option',{name:'Statements',exact:true}).tap();await expect(page.getByRole('combobox',{name:'Review topic'})).toHaveValue('Statements');
++ await page.getByRole('button',{name:'Show review topics'}).tap();
++ await page.locator('#searchable-choice').evaluate(el=>{const walker=document.createTreeWalker(el,NodeFilter.SHOW_TEXT);const nodes:Text[]=[];while(walker.nextNode())nodes.push(walker.currentNode as Text);for(const node of nodes)if(node.textContent?.trim())node.textContent=`${node.textContent} ${node.textContent}`;});
++ expect(await options.count()).toBe(4);expect(await undersizedTargets(page)).toEqual([]);expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
++ const axe=await new AxeBuilder({page}).withTags(['wcag2a','wcag2aa','wcag21aa']).analyze();expect(axe.violations.filter(v=>v.impact==='serious'||v.impact==='critical')).toEqual([]);
++ await page.locator('#searchable-choice').screenshot({path:testInfo.outputPath(`combobox-${width}.png`)});
++});
++
++test('combobox popup Escape closes before its containing drawer; next Escape returns to invoker',async({page})=>{
++ await page.goto('http://127.0.0.1:4320/?combobox');const opener=page.getByRole('button',{name:'Open choice drawer'});await opener.click();const dialog=page.getByRole('dialog'),combo=dialog.getByRole('combobox',{name:'Example choice'});
++ await combo.focus();await page.keyboard.press('ArrowDown');await page.keyboard.press('ArrowDown');await expect(page.getByRole('option',{name:'Example B'})).toHaveAttribute('aria-selected','true');
++ await page.keyboard.press('Escape');await expect(combo).toHaveAttribute('aria-expanded','false');await expect(dialog).toBeVisible();await expect(combo).toHaveValue('Example A');await expect(combo).toBeFocused();
++ await page.keyboard.press('Escape');await expect(dialog).not.toBeVisible();await expect(opener).toBeFocused();
++});
+
+--- REQ003/frontend/tests/browser/target-audit.ts
++++ REQ005/frontend/tests/browser/target-audit.ts
+@@ -1,7 +1,7 @@
+ import type {Page} from '@playwright/test';
+ 
+ /** Includes navigation, error links and native disclosure controls, including disabled controls. */
+-export const interactiveTargets = 'button:visible,input:visible,select:visible,textarea:visible,a[href]:visible,summary:visible,[role="button"]:visible';
++export const interactiveTargets = 'button:visible,input:visible,select:visible,textarea:visible,a[href]:visible,summary:visible,[role="button"]:visible,[role="option"]:visible';
+ export async function undersizedTargets(page:Page) {
+   return page.locator(interactiveTargets).evaluateAll(nodes=>nodes.map(n=>({
+     element:n.tagName.toLowerCase(),label:n.getAttribute('aria-label')||n.textContent?.trim()||n.getAttribute('id'),
+
+--- REQ003/frontend/tests/harness/dialog/ComboboxHarness.tsx
++++ REQ005/frontend/tests/harness/dialog/ComboboxHarness.tsx
+@@ -0,0 +1,11 @@
++import {useState} from 'react';
++import {Button,Drawer,SearchableCombobox} from '@lalapay/design-system';
++export function ComboboxHarness(){
++ const [open,setOpen]=useState(false),[value,setValue]=useState('a');
++ return <main><h1>Combobox composition test</h1><Button onClick={()=>setOpen(true)}>Open choice drawer</Button>
++  <Drawer open={open} onClose={()=>setOpen(false)} title="Choose an example" description="Synthetic keyboard composition fixture.">
++   <SearchableCombobox label="Example choice" value={value} options={[{value:'a',label:'Example A'},{value:'b',label:'Example B'}]} onChange={setValue}
++    text={{openOptions:'Show examples',noResults:'No examples',loading:'Loading examples',results:count=>`${count} examples`}}/>
++  </Drawer>
++ </main>;
++}
+
+--- REQ003/frontend/tests/harness/dialog/main.tsx
++++ REQ005/frontend/tests/harness/dialog/main.tsx
+@@ -2,6 +2,7 @@
+ import {createRoot} from 'react-dom/client';
+ import {Button,DangerousDialog} from '@lalapay/design-system';
+ import '@lalapay/design-system/styles.css';
++import {ComboboxHarness} from './ComboboxHarness';
+ 
+ /** Isolated synthetic regression harness; never included in any app build. */
+ function Harness(){
+@@ -13,4 +14,4 @@
+    affirmation="I reviewed this exact context" auditNotice="Synthetic component test; no request is sent." cancelLabel="Cancel" confirmLabel="Confirm current preview" onClose={()=>setOpen(false)} onConfirm={()=>{setConfirmations(n=>n+1);setOpen(false);}}/>
+  </main>;
+ }
+-createRoot(document.getElementById('root')!).render(<React.StrictMode><Harness/></React.StrictMode>);
++createRoot(document.getElementById('root')!).render(<React.StrictMode>{new URLSearchParams(location.search).has('combobox')?<ComboboxHarness/>:<Harness/>}</React.StrictMode>);
+
+--- REQ003/frontend/tools/run-preparation.py
++++ REQ005/frontend/tools/run-preparation.py
+@@ -0,0 +1,44 @@
++"""Run local foundation verification in a fresh isolated sibling tree with raw stream evidence."""
++from pathlib import Path
++import datetime,hashlib,json,platform,re,shutil,subprocess,sys
++FRONTEND=Path(__file__).resolve().parents[1];ROOT=FRONTEND.parent
++number=sys.argv[1]
++if not re.fullmatch(r'\d{3}',number):raise SystemExit('Supply a three-digit checkpoint number')
++stamp=datetime.datetime.now(datetime.timezone.utc).strftime('%Y%m%dT%H%M%SZ')
++run=FRONTEND/'.verification'/f'preparation-{number}-{stamp}'
++work=run/'frontend';evidence=ROOT/f'delivery/ui/U00/preparation-{number}'/stamp
++evidence.mkdir(parents=True,exist_ok=False)
++shutil.copytree(FRONTEND,work,ignore=shutil.ignore_patterns('node_modules','.verification','dist','test-results','playwright-report','__pycache__'))
++(run/'delivery/ui/U00').mkdir(parents=True)
++catalog=Path('implementation-playbook-1.0.0/reference/baseline-2.1.0/docs-engineering/api/09-ERROR-CATALOG.md')
++(run/catalog).parent.mkdir(parents=True);shutil.copyfile(ROOT/catalog,run/catalog)
++link_script="""
++import {mkdir,readdir,stat,symlink,copyFile} from 'node:fs/promises';import path from 'node:path';
++const [source,target]=process.argv.slice(1);await mkdir(path.join(target,'node_modules','@lalapay'),{recursive:true});
++for(const item of await readdir(path.join(source,'node_modules'))){if(item==='@lalapay')continue;const from=path.join(source,'node_modules',item),to=path.join(target,'node_modules',item);if((await stat(from)).isDirectory())await symlink(from,to,'junction');else await copyFile(from,to);}
++for(const name of ['design-system','api-client','realtime-client','shared-utils'])await symlink(path.join(target,'packages',name),path.join(target,'node_modules','@lalapay',name),'junction');
++"""
++subprocess.run([shutil.which('node'),'--input-type=module','-e',link_script,str(FRONTEND),str(work)],check=True)
++def digest(p):return hashlib.sha256(p.read_bytes()).hexdigest()
++inputs={p.relative_to(work).as_posix():digest(p) for p in work.rglob('*') if p.is_file() and not any(s in p.parts for s in ['node_modules','dist','test-results','__pycache__','.vite'])}
++(evidence/'INPUT-MANIFEST.json').write_text(json.dumps(inputs,indent=2)+'\n',encoding='utf-8')
++(evidence/'SOURCE-INPUT.json').write_text(json.dumps({'path':catalog.as_posix(),'sha256':digest(run/catalog),'purpose':'Existing frozen error-catalog unit fixture'},indent=2)+'\n',encoding='utf-8')
++commands=[['npm','run','typecheck'],['npm','run','check:boundaries'],['npm','test'],['npm','run','build'],['npm','run','check:artifacts'],['npm','run','test:browser']]
++results=[]
++for i,command in enumerate(commands,1):
++ start=datetime.datetime.now(datetime.timezone.utc).isoformat()
++ result=subprocess.run([shutil.which(command[0]),*command[1:]],cwd=work,capture_output=True)
++ stdout=f'{i:02d}-stdout.log';stderr=f'{i:02d}-stderr.log'
++ (evidence/stdout).write_bytes(result.stdout);(evidence/stderr).write_bytes(result.stderr)
++ row={'command':command,'cwd':str(work),'start':start,'end':datetime.datetime.now(datetime.timezone.utc).isoformat(),'exitCode':result.returncode,'stdout':stdout,'stdoutSha256':digest(evidence/stdout),'stderr':stderr,'stderrSha256':digest(evidence/stderr)}
++ results.append(row);(evidence/'COMMANDS.json').write_text(json.dumps(results,indent=2)+'\n',encoding='utf-8');print(json.dumps(row),flush=True)
++ if result.returncode:break
++changed=[p for p,h in inputs.items() if not (work/p).is_file() or digest(work/p)!=h]
++shutil.copytree(run/'delivery/ui/U00',evidence/'artifacts')
++if (work/'test-results').exists():shutil.copytree(work/'test-results',evidence/'test-results')
++for app in ['agent-portal','backoffice','saas-admin','iframe-checkout']:
++ if (work/'apps'/app/'dist').exists():shutil.copytree(work/'apps'/app/'dist',evidence/'built'/app/'dist')
++status='PASS_SCOPED' if len(results)==len(commands) and all(r['exitCode']==0 for r in results) and not changed else 'INCOMPLETE_OR_FAILED'
++report={'checkpoint':number,'run':stamp,'environment':platform.platform(),'commands':results,'inputManifestSha256':digest(evidence/'INPUT-MANIFEST.json'),'changedInputs':changed,'status':status,'limitations':['Local synthetic fixtures; no generated/authenticated backend integration','No manual NVDA/VoiceOver, real mobile devices, deployed CSP/retention or golden financial journeys','No new dependency audit or independent B acceptance implied']}
++(evidence/'RESULTS.json').write_text(json.dumps(report,indent=2)+'\n',encoding='utf-8')
++print(json.dumps({'evidence':str(evidence),'status':status,'changedInputs':changed}),flush=True)

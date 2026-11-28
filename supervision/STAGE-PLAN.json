@@ -1,0 +1,3240 @@
+{
+  "schema_version": "1.0.0",
+  "purpose": "Stable source-derived stage inventory and suggested dispatch sequence for implementation/reviewer session pairs. This is a plan, not an assertion of completed work.",
+  "created_at_utc": "2026-09-09T00:16:44.832205+03:00",
+  "source": {
+    "playbook_version": "1.0.1",
+    "normative_source_release": "2.1.0",
+    "catalog_path": "../implementation-playbook-1.0.1/registers/CATALOG.json",
+    "catalog_sha256": "5e534343672992bf0bfdcd88d501b86c47c8b04750707778844cc94120485cd0",
+    "dependency_guide_path": "../implementation-playbook-1.0.1/governance/DEPENDENCIES-AND-SCHEDULING.md",
+    "dependency_guide_sha256": "c5a0eacc8f940fc76c76d082aedbed4906b55002b52d0a01be98fbb380dfbc50",
+    "scope_note": "SUP-007 reference adoption: all original stage/substage fields and dependencies unchanged; added source navigation is independently reviewed within its stated limits."
+  },
+  "counts": {
+    "engineering_stages": 19,
+    "ui_stages": 19,
+    "total_stages": 38,
+    "engineering_substages": 125,
+    "ui_substages": 102,
+    "total_substages": 227
+  },
+  "dispatch_policy": {
+    "initial_stage": "E0",
+    "initial_pair": "S1",
+    "meaning_of_pair": "A is implementation; B is independent review/validation for the same documented stage. Neither A/B means engineering/UI. E0 and U0 are separate documented stages and receive different pairs.",
+    "allocation": "Allocate later S numbers at actual dispatch after dependency/evidence review; the suggested positions are not reservations or proof that tasks exist.",
+    "algorithm": "Conservative stage-level topological ordering: collapse every external substage dependency to its owning stage, combine it with declared stage dependencies, choose the lowest-numbered ready U-stage first, otherwise choose the lowest-numbered ready E-stage. Internal substage edges remain mandatory within each stage.",
+    "preparation_exception": "Earlier source/contract design or documented E17.01 evidence collection may proceed against its explicit substage prerequisites. It does not satisfy later runtime, stage or enablement gates.",
+    "blocked_work": "Keep an unresolved source-defined gate open and record its owner/evidence/blocked behavior. Continue other dependency-ready work where authorized. Do not waive a gate, invent provider/policy answers, or declare the entire project complete while an applicable gate remains unsatisfied.",
+    "active_scheduling_policy": "Parallel engineering and UI streams, one A/B pair each by default; PARALLEL-WORKSTREAMS.md and current user authorization govern actual dispatch. Suggested topological order remains a reference and all original prerequisites remain binding."
+  },
+  "suggested_topological_order": [
+    "E0",
+    "U0",
+    "E1",
+    "E2",
+    "U1",
+    "U2",
+    "E3",
+    "U3",
+    "E4",
+    "U4",
+    "E5",
+    "U5",
+    "E6",
+    "U6",
+    "E7",
+    "U7",
+    "E8",
+    "U8",
+    "E9",
+    "U9",
+    "E10",
+    "U10",
+    "E11",
+    "U11",
+    "E12",
+    "U12",
+    "E13",
+    "U13",
+    "E14",
+    "U14",
+    "E15",
+    "U15",
+    "E16",
+    "U16",
+    "E17",
+    "U17",
+    "E18",
+    "U18"
+  ],
+  "acceptance_model": {
+    "readiness_states": [
+      "SOURCE_READY",
+      "CONTRACT_READY",
+      "IMPLEMENTED",
+      "INTEGRATED",
+      "VERIFIED",
+      "ENABLED"
+    ],
+    "state_warning": "These are project tracking states, not payment/approval/publication application statuses.",
+    "backend_ready_checkpoint": "Specific engineering behavior and contracts have sufficient verified evidence for the dependent work. It can coexist with explicitly open later integration, paired UI or enablement gates; record precisely which behavior is ready.",
+    "stage_closeout": "All in-scope deliverables and applicable source gates have reviewer evidence. If later joins are unresolved, record the available checkpoint and deferred gates; do not label the full source epic accepted.",
+    "paired_epic_acceptance": "The original epic requires engineering plus its integrated UI and every applicable source-specific review/evidence gate. E-stage readiness must not wait cyclically for UI that consumes it.",
+    "project_final_acceptance": "All 38 documented stages and 227 substages are accounted for; all applicable deliverables and mandatory tests have actual evidence; deferred joins have closed; findings and required qualified approvals meet the source release bar; intended production scope and each optional feature/provider enablement decision are explicit. A deliberately source-permitted disabled optional feature is documented as disabled, never represented as enabled/completed production behavior.",
+    "source_authority": "The original 2.1.0 normative specification/errata and owning documents govern semantics; the playbook and this dispatch plan are derived aids. Exclude the rejected demo. No model review substitutes for required runtime evidence or source-designated qualified approvals."
+  },
+  "change_control": "On an approved corrected playbook, compare IDs, counts, all stage/substage edges and gates, then re-run the DAG check. Preserve real task IDs, pair allocations, handoffs, findings and evidence; never regenerate live progress from initial templates.",
+  "stages": [
+    {
+      "stage_id": "E0",
+      "title": "Foundation, documentation baseline and delivery pipeline",
+      "workstream": "engineering",
+      "substage_count": 6,
+      "paired_stage_id": "U0",
+      "declared_stage_dependencies": [],
+      "effective_stage_dependencies": [],
+      "substage_dependencies": [
+        {
+          "substage_id": "E0.01",
+          "title": "Pin and verify the authoritative documentation baseline",
+          "dependencies": []
+        },
+        {
+          "substage_id": "E0.02",
+          "title": "Scaffold the modular Laravel application and dependency rules",
+          "dependencies": [
+            "E0.01"
+          ]
+        },
+        {
+          "substage_id": "E0.03",
+          "title": "Configure local, CI and non-production environments",
+          "dependencies": [
+            "E0.02"
+          ]
+        },
+        {
+          "substage_id": "E0.04",
+          "title": "Establish PostgreSQL roles and migration safety",
+          "dependencies": [
+            "E0.03"
+          ]
+        },
+        {
+          "substage_id": "E0.05",
+          "title": "Create shared errors, correlation, audit and transactional outbox append contracts",
+          "dependencies": [
+            "E0.04"
+          ]
+        },
+        {
+          "substage_id": "E0.06",
+          "title": "Complete continuous integration and the first deployment rehearsal",
+          "dependencies": [
+            "E0.05"
+          ]
+        }
+      ],
+      "suggested_order_position": 1,
+      "session_pair_allocation": {
+        "status": "RESERVED_INITIAL_PAIR",
+        "pair_id": "S1",
+        "implementation_label": "S1A",
+        "independent_review_label": "S1B"
+      },
+      "planning_status": "NOT_A_RUNTIME_PROGRESS_RECORD",
+      "source_gate_text": [
+        "Root live documentation manifest is pinned to library 2.1.0 and package integrity is verified without modifying historical evidence.",
+        "Module, migration, secret, dependency and documentation checks reject their intentional negative fixtures.",
+        "A health vertical slice runs through build, deployment and rollback rehearsal in a non-production environment; runtime credentials cannot migrate schema.",
+        "No tenant financial functionality is represented as complete by this stage."
+      ],
+      "checkpoint_and_integration_notes": [
+        "Complete the executable health slice, negative guard fixtures, non-production deployment and rollback evidence required by the source. A documentary integrity check does not supply runtime evidence."
+      ],
+      "references": {
+        "stage_description": "../implementation-playbook-1.0.1/engineering/E00/README.md",
+        "stage_prompt": "../implementation-playbook-1.0.1/engineering/E00/PROMPT.md",
+        "source_reading_list": "../implementation-playbook-1.0.1/engineering/E00/SOURCE-READING-LIST.md"
+      }
+    },
+    {
+      "stage_id": "E1",
+      "title": "Tenancy, historical settings and feature-gate infrastructure",
+      "workstream": "engineering",
+      "substage_count": 6,
+      "paired_stage_id": "U1",
+      "declared_stage_dependencies": [
+        "E0"
+      ],
+      "effective_stage_dependencies": [
+        "E0"
+      ],
+      "substage_dependencies": [
+        {
+          "substage_id": "E1.01",
+          "title": "Enforce TenantContext in HTTP, jobs, schedulers and CLI",
+          "dependencies": [
+            "E0"
+          ]
+        },
+        {
+          "substage_id": "E1.02",
+          "title": "Create idempotent tenant provisioning and seed verification",
+          "dependencies": [
+            "E1.01"
+          ]
+        },
+        {
+          "substage_id": "E1.03",
+          "title": "Implement typed settings, effective history and historical day windows",
+          "dependencies": [
+            "E1.02"
+          ]
+        },
+        {
+          "substage_id": "E1.04",
+          "title": "Provide tenant method adoption, structured branding and audited SaaS context",
+          "dependencies": [
+            "E1.03"
+          ]
+        },
+        {
+          "substage_id": "E1.05",
+          "title": "Implement the centralized feature catalog and effective-feature projection",
+          "dependencies": [
+            "E1.04"
+          ]
+        },
+        {
+          "substage_id": "E1.06",
+          "title": "Implement tenant lifecycle guards and isolation acceptance",
+          "dependencies": [
+            "E1.05"
+          ]
+        }
+      ],
+      "suggested_order_position": 3,
+      "session_pair_allocation": {
+        "status": "ALLOCATE_WHEN_DISPATCHED",
+        "pair_id": null,
+        "implementation_label": "S{dispatch_sequence}A",
+        "independent_review_label": "S{dispatch_sequence}B"
+      },
+      "planning_status": "NOT_A_RUNTIME_PROGRESS_RECORD",
+      "source_gate_text": [
+        "Every tenant model and entry point demonstrates context derivation, missing-context rejection, composite-FK consistency and uniform foreign-resource 404 behavior.",
+        "Tenant creation is resumable/idempotent and seeded-artifact verification is available; activation remains checklist-gated.",
+        "Settings history and contiguous historical day-window validation preserve old windows and prevent timezone allowance resets.",
+        "The closed 11-key feature catalog matches the baseline, including explicit ON defaults and default-OFF money-adjacent keys.",
+        "Protected mutations use an E2 authorization integration before deployment; E1 test adapters deny by default."
+      ],
+      "checkpoint_and_integration_notes": [
+        "A backend-ready substrate checkpoint may precede E2. Protected mutations and live branding integrations remain fail-closed until E2 authority/Files joins are verified. U1 cannot finish merely because E1 substrate exists."
+      ],
+      "references": {
+        "stage_description": "../implementation-playbook-1.0.1/engineering/E01/README.md",
+        "stage_prompt": "../implementation-playbook-1.0.1/engineering/E01/PROMPT.md",
+        "source_reading_list": "../implementation-playbook-1.0.1/engineering/E01/SOURCE-READING-LIST.md"
+      }
+    },
+    {
+      "stage_id": "E2",
+      "title": "Identity, permissions, approvals and secure evidence",
+      "workstream": "engineering",
+      "substage_count": 7,
+      "paired_stage_id": "U2",
+      "declared_stage_dependencies": [
+        "E1"
+      ],
+      "effective_stage_dependencies": [
+        "E1"
+      ],
+      "substage_dependencies": [
+        {
+          "substage_id": "E2.01",
+          "title": "Implement realm-separated authentication and revocable sessions",
+          "dependencies": [
+            "E1"
+          ]
+        },
+        {
+          "substage_id": "E2.02",
+          "title": "Build the canonical permission catalog and effective resolver",
+          "dependencies": [
+            "E2.01"
+          ]
+        },
+        {
+          "substage_id": "E2.03",
+          "title": "Seed role templates and enforce administration safeguards",
+          "dependencies": [
+            "E2.02"
+          ]
+        },
+        {
+          "substage_id": "E2.04",
+          "title": "Implement MFA enrollment, recovery and intent-preserving step-up",
+          "dependencies": [
+            "E2.03"
+          ]
+        },
+        {
+          "substage_id": "E2.05",
+          "title": "Implement exact-payload dual approval and atomic execution",
+          "dependencies": [
+            "E2.04"
+          ]
+        },
+        {
+          "substage_id": "E2.06",
+          "title": "Complete security audit, sensitive-access controls and surface integration",
+          "dependencies": [
+            "E2.05"
+          ]
+        },
+        {
+          "substage_id": "E2.07",
+          "title": "Implement private Files service, immutable evidence and scanned availability",
+          "dependencies": [
+            "E2.06"
+          ]
+        }
+      ],
+      "suggested_order_position": 4,
+      "session_pair_allocation": {
+        "status": "ALLOCATE_WHEN_DISPATCHED",
+        "pair_id": null,
+        "implementation_label": "S{dispatch_sequence}A",
+        "independent_review_label": "S{dispatch_sequence}B"
+      },
+      "planning_status": "NOT_A_RUNTIME_PROGRESS_RECORD",
+      "source_gate_text": [
+        "Agent, tenant staff and SaaS guards, tables, sessions and permissions remain separate.",
+        "Deny overrides and platform boundaries prevail on every protected endpoint; no undocumented permission string is seeded.",
+        "Dangerous actions demand fresh session-bound MFA and mandatory-dual actions reject self-approval, stale payload and revoked authority.",
+        "The shared approval state set is PENDING/APPROVED/REJECTED/EXPIRED/EXECUTED and execution consumes approval atomically.",
+        "Core tenant activation checks require two eligible ACTIVE MFA-enrolled holders for every mandatory-dual core action and an emergency operator.",
+        "E1 FeatureGate/SaaS adapters are replaced by real authorization before any protected administration is enabled.",
+        "Files uploads remain private and entity-authorized; authoritative immutable-byte digests exist at completion, PENDING/quarantined files are never served, and required-evidence decisions wait for AVAILABLE status.",
+        "Real file scan/cleanup completion requires E5 worker integration; missing retention/scanning-platform decisions do not permit evidence deletion or unsafe upload enablement."
+      ],
+      "checkpoint_and_integration_notes": [
+        "E2.07 owns Files. The private upload/digest/authorization contract may be implemented here, but actual scan/cleanup integration requires E5. Keep the deferred E2/E5 join recorded and unverified until exercised."
+      ],
+      "references": {
+        "stage_description": "../implementation-playbook-1.0.1/engineering/E02/README.md",
+        "stage_prompt": "../implementation-playbook-1.0.1/engineering/E02/PROMPT.md",
+        "source_reading_list": "../implementation-playbook-1.0.1/engineering/E02/SOURCE-READING-LIST.md"
+      }
+    },
+    {
+      "stage_id": "E3",
+      "title": "Exact Money, immutable float ledger and financial safety primitives",
+      "workstream": "engineering",
+      "substage_count": 9,
+      "paired_stage_id": "U3",
+      "declared_stage_dependencies": [
+        "E2"
+      ],
+      "effective_stage_dependencies": [
+        "E2"
+      ],
+      "substage_dependencies": [
+        {
+          "substage_id": "E3.01",
+          "title": "Implement Money, Rate, Percent and wire exactness",
+          "dependencies": [
+            "E2"
+          ]
+        },
+        {
+          "substage_id": "E3.02",
+          "title": "Create append-only ledger, account, obligation and reference schema",
+          "dependencies": [
+            "E3.01"
+          ]
+        },
+        {
+          "substage_id": "E3.03",
+          "title": "Implement tenant writer admission and ordered financial transaction wrapper",
+          "dependencies": [
+            "E3.02"
+          ]
+        },
+        {
+          "substage_id": "E3.04",
+          "title": "Implement account serialization, AVAILABLE and reservation primitives",
+          "dependencies": [
+            "E3.03"
+          ]
+        },
+        {
+          "substage_id": "E3.05",
+          "title": "Implement staff funding, adjustments and manual commission posting",
+          "dependencies": [
+            "E3.04"
+          ]
+        },
+        {
+          "substage_id": "E3.06",
+          "title": "Implement direct reversal and atomic PendingReversal creation",
+          "dependencies": [
+            "E3.05"
+          ]
+        },
+        {
+          "substage_id": "E3.07",
+          "title": "Implement credit-first obligation recovery and explicit evaluation receipts",
+          "dependencies": [
+            "E3.06"
+          ]
+        },
+        {
+          "substage_id": "E3.08",
+          "title": "Implement Limits resolution, consumption windows and serialization",
+          "dependencies": [
+            "E3.07"
+          ]
+        },
+        {
+          "substage_id": "E3.09",
+          "title": "Prepare two-account transfers, debt resolution and control-total contracts",
+          "dependencies": [
+            "E3.08"
+          ]
+        }
+      ],
+      "suggested_order_position": 7,
+      "session_pair_allocation": {
+        "status": "ALLOCATE_WHEN_DISPATCHED",
+        "pair_id": null,
+        "implementation_label": "S{dispatch_sequence}A",
+        "independent_review_label": "S{dispatch_sequence}B"
+      },
+      "planning_status": "NOT_A_RUNTIME_PROGRESS_RECORD",
+      "source_gate_text": [
+        "One Money value object and one FloatLedger append API own arithmetic and posting; exact replay and non-negative balance/AVAILABLE properties pass on PostgreSQL.",
+        "Financial closures are DB-only, acquire tenant admission then canonical gates/rows, and sample admitted event time after serialization.",
+        "Every delivered staff primitive has permanent reference/payload binding; HTTP exposure additionally waits for E5 Kind-1 idempotency integration.",
+        "PendingReversal creation/freeze and credit-first full-or-stop recovery are atomic; explicit release is never automatic.",
+        "Limits tests cover resolution, per-key bases, historical day windows and serialized boundaries without Redis authority.",
+        "Transfer/debt primitives and tolerant schema are ready for later E8/E13 orchestration; default policies/features remain non-executing."
+      ],
+      "checkpoint_and_integration_notes": [
+        "Permanent references, immutable writer semantics and database outbox precede E5 HTTP idempotency/publisher integration. Protected financial HTTP exposure requires E2/E3/E5 evidence. Minimal agent primitives do not replace E4 lifecycle."
+      ],
+      "references": {
+        "stage_description": "../implementation-playbook-1.0.1/engineering/E03/README.md",
+        "stage_prompt": "../implementation-playbook-1.0.1/engineering/E03/PROMPT.md",
+        "source_reading_list": "../implementation-playbook-1.0.1/engineering/E03/SOURCE-READING-LIST.md"
+      }
+    },
+    {
+      "stage_id": "E4",
+      "title": "Agents, hierarchy and versioned payment accounts",
+      "workstream": "engineering",
+      "substage_count": 6,
+      "paired_stage_id": "U4",
+      "declared_stage_dependencies": [
+        "E3"
+      ],
+      "effective_stage_dependencies": [
+        "E3"
+      ],
+      "substage_dependencies": [
+        {
+          "substage_id": "E4.01",
+          "title": "Implement agent identity, onboarding and float-account provisioning",
+          "dependencies": [
+            "E3"
+          ]
+        },
+        {
+          "substage_id": "E4.02",
+          "title": "Implement lifecycle transitions and the single capability matrix",
+          "dependencies": [
+            "E4.01"
+          ]
+        },
+        {
+          "substage_id": "E4.03",
+          "title": "Implement hierarchy, reparenting and immutable lineage",
+          "dependencies": [
+            "E4.02"
+          ]
+        },
+        {
+          "substage_id": "E4.04",
+          "title": "Implement private payment-account vaulting and immutable versions",
+          "dependencies": [
+            "E4.03"
+          ]
+        },
+        {
+          "substage_id": "E4.05",
+          "title": "Implement independent approval, ceilings and active-account selection",
+          "dependencies": [
+            "E4.04"
+          ]
+        },
+        {
+          "substage_id": "E4.06",
+          "title": "Integrate lifecycle fan-out, disposition detection and agent surface contracts",
+          "dependencies": [
+            "E4.05"
+          ]
+        }
+      ],
+      "suggested_order_position": 9,
+      "session_pair_allocation": {
+        "status": "ALLOCATE_WHEN_DISPATCHED",
+        "pair_id": null,
+        "implementation_label": "S{dispatch_sequence}A",
+        "independent_review_label": "S{dispatch_sequence}B"
+      },
+      "planning_status": "NOT_A_RUNTIME_PROGRESS_RECORD",
+      "source_gate_text": [
+        "Every capability×status cell is represented in one AgentCapabilityGate with tests; later payment stages add actual state-machine integrations.",
+        "Activation and deposit-routing eligibility remain distinct, and pre-funding PENDING agents is allowed only through staff-ledger rules.",
+        "Hierarchy changes serialize with the canonical hierarchy gate, reject cycles and preserve immutable assignment/transfer lineage snapshots.",
+        "Payment accounts are vaulted, versioned, approved by a distinct eligible checker and ceiling-checked under a per-agent serialization lock.",
+        "Blocking/freezing revokes actor access and emits required dispositions while already-started provider finality remains completable.",
+        "Normal parent transfers remain default OFF until the later transfer package and approved policy are ready."
+      ],
+      "checkpoint_and_integration_notes": [
+        "Activation is distinct from routability; payment-state integrations join E6/E7 and final candidate selection joins E10. Ordinary transfers remain default OFF until E8 policy/limits evidence."
+      ],
+      "references": {
+        "stage_description": "../implementation-playbook-1.0.1/engineering/E04/README.md",
+        "stage_prompt": "../implementation-playbook-1.0.1/engineering/E04/PROMPT.md",
+        "source_reading_list": "../implementation-playbook-1.0.1/engineering/E04/SOURCE-READING-LIST.md"
+      }
+    },
+    {
+      "stage_id": "E5",
+      "title": "Provider abstraction, FakeProvider, idempotency and durable messaging",
+      "workstream": "engineering",
+      "substage_count": 7,
+      "paired_stage_id": "U5",
+      "declared_stage_dependencies": [
+        "E1"
+      ],
+      "effective_stage_dependencies": [
+        "E1"
+      ],
+      "substage_dependencies": [
+        {
+          "substage_id": "E5.01",
+          "title": "Implement integration configuration and explicit capability gates",
+          "dependencies": [
+            "E1"
+          ]
+        },
+        {
+          "substage_id": "E5.02",
+          "title": "Implement claim-first response idempotency and permanent intent identity",
+          "dependencies": [
+            "E5.01"
+          ]
+        },
+        {
+          "substage_id": "E5.03",
+          "title": "Implement durable ProviderOperation journal and separated execution phases",
+          "dependencies": [
+            "E5.02"
+          ]
+        },
+        {
+          "substage_id": "E5.04",
+          "title": "Implement signed callback inbox, acknowledgement and webhook transport",
+          "dependencies": [
+            "E5.03"
+          ]
+        },
+        {
+          "substage_id": "E5.05",
+          "title": "Implement ambiguity recovery, stale attempts and circuit breakers",
+          "dependencies": [
+            "E5.04"
+          ]
+        },
+        {
+          "substage_id": "E5.06",
+          "title": "Run durable outbox publishers, isolated queues and scheduler infrastructure",
+          "dependencies": [
+            "E5.05"
+          ]
+        },
+        {
+          "substage_id": "E5.07",
+          "title": "Certify FakeProvider and publish the payment integration harness",
+          "dependencies": [
+            "E5.06"
+          ]
+        }
+      ],
+      "suggested_order_position": 11,
+      "session_pair_allocation": {
+        "status": "ALLOCATE_WHEN_DISPATCHED",
+        "pair_id": null,
+        "implementation_label": "S{dispatch_sequence}A",
+        "independent_review_label": "S{dispatch_sequence}B"
+      },
+      "planning_status": "NOT_A_RUNTIME_PROGRESS_RECORD",
+      "source_gate_text": [
+        "Every capability is explicitly declared/versioned and missing or uncertified semantics disable the affected integration behavior.",
+        "ProviderOperation intent/key/payload is durable before Phase B, and ambiguous outcomes preserve recoverable journal state.",
+        "Kind-1 claims and Kind-2 permanent guards survive races, cache expiry, response loss and credential rotation.",
+        "Inbound transport validation, inbox dedup, content matching and acknowledgement semantics are proven independently.",
+        "Outbox and job consumers are at-least-once safe, tenant-scoped and isolated by the documented queues.",
+        "FakeProvider passes the full applicable contract battery; real adapters remain uncertified until E17 evidence.",
+        "Parallel E5 development uses safe contract fixtures; real protected financial endpoints additionally require E2 authorization and E3 writer-admission/Money integration before E6/E7 join."
+      ],
+      "checkpoint_and_integration_notes": [
+        "May progress after E1 using safe contract fixtures. Protected financial integrations still require E2/E3. Close the E2 Files scan/cleanup join here. FakeProvider success is not real-provider certification."
+      ],
+      "references": {
+        "stage_description": "../implementation-playbook-1.0.1/engineering/E05/README.md",
+        "stage_prompt": "../implementation-playbook-1.0.1/engineering/E05/PROMPT.md",
+        "source_reading_list": "../implementation-playbook-1.0.1/engineering/E05/SOURCE-READING-LIST.md"
+      }
+    },
+    {
+      "stage_id": "E6",
+      "title": "Routed deposits, customization, recovery and staff resolution",
+      "workstream": "engineering",
+      "substage_count": 8,
+      "paired_stage_id": "U6",
+      "declared_stage_dependencies": [
+        "E4",
+        "E5"
+      ],
+      "effective_stage_dependencies": [
+        "E4",
+        "E5",
+        "E2"
+      ],
+      "substage_dependencies": [
+        {
+          "substage_id": "E6.01",
+          "title": "Deposit schema, state machine and contract foundation",
+          "dependencies": [
+            "E4",
+            "E5"
+          ]
+        },
+        {
+          "substage_id": "E6.02",
+          "title": "Request creation and atomic assignment exposure",
+          "dependencies": [
+            "E6.01"
+          ]
+        },
+        {
+          "substage_id": "E6.03",
+          "title": "Payment submission, proof and expiry arbitration",
+          "dependencies": [
+            "E6.02",
+            "E2.07"
+          ]
+        },
+        {
+          "substage_id": "E6.04",
+          "title": "Exact confirmation, provider finality and recovery",
+          "dependencies": [
+            "E6.03"
+          ]
+        },
+        {
+          "substage_id": "E6.05",
+          "title": "Customized confirmation and historical cap delta",
+          "dependencies": [
+            "E6.04"
+          ]
+        },
+        {
+          "substage_id": "E6.06",
+          "title": "Resolve-on-behalf proposals, approval and execution",
+          "dependencies": [
+            "E6.05"
+          ]
+        },
+        {
+          "substage_id": "E6.07",
+          "title": "PSP callback mode and provider reversal cases",
+          "dependencies": [
+            "E6.06"
+          ]
+        },
+        {
+          "substage_id": "E6.08",
+          "title": "Deposit release evidence, operational handoff and consumer fixtures",
+          "dependencies": [
+            "E6.07"
+          ]
+        }
+      ],
+      "suggested_order_position": 13,
+      "session_pair_allocation": {
+        "status": "ALLOCATE_WHEN_DISPATCHED",
+        "pair_id": null,
+        "implementation_label": "S{dispatch_sequence}A",
+        "independent_review_label": "S{dispatch_sequence}B"
+      },
+      "planning_status": "NOT_A_RUNTIME_PROGRESS_RECORD",
+      "source_gate_text": [
+        "All admitted Phase A/Phase C writers follow backend/04, retain immutable event time and enqueue source-version corrections for post-terminal canonical changes.",
+        "FakeProvider full success, rejection, ambiguity and replay evidence is required; Paydrom-specific implementation remains fenced until E17 written evidence.",
+        "No deposit redirect implementation exists, and all terminal/submission/expiry races have executable evidence.",
+        "On-behalf policy values/defaults and supersede conditions are recorded against decision register 98 before affected production enablement."
+      ],
+      "checkpoint_and_integration_notes": [
+        "A deterministic Routing test binding may support feature implementation; production routing remains blocked until E10 replaces it and the integrated flow passes. Evidence uploads require E2.07 plus the E5 worker join."
+      ],
+      "references": {
+        "stage_description": "../implementation-playbook-1.0.1/engineering/E06/README.md",
+        "stage_prompt": "../implementation-playbook-1.0.1/engineering/E06/PROMPT.md",
+        "source_reading_list": "../implementation-playbook-1.0.1/engineering/E06/SOURCE-READING-LIST.md"
+      }
+    },
+    {
+      "stage_id": "E7",
+      "title": "Withdrawals, reason engine, payout protection and exceptions",
+      "workstream": "engineering",
+      "substage_count": 10,
+      "paired_stage_id": "U7",
+      "declared_stage_dependencies": [
+        "E6"
+      ],
+      "effective_stage_dependencies": [
+        "E6"
+      ],
+      "substage_dependencies": [
+        {
+          "substage_id": "E7.01",
+          "title": "Withdrawal schema, immutable destination and state authority",
+          "dependencies": [
+            "E6"
+          ]
+        },
+        {
+          "substage_id": "E7.02",
+          "title": "Provider hold orchestration and capability modes",
+          "dependencies": [
+            "E7.01"
+          ]
+        },
+        {
+          "substage_id": "E7.03",
+          "title": "Reason catalog governance, protected seeds and handshake",
+          "dependencies": [
+            "E7.01"
+          ]
+        },
+        {
+          "substage_id": "E7.04",
+          "title": "Assignment, start processing and redirect chains",
+          "dependencies": [
+            "E7.02",
+            "E7.03"
+          ]
+        },
+        {
+          "substage_id": "E7.05",
+          "title": "Pre-payout cancellation and player cancellation",
+          "dependencies": [
+            "E7.04"
+          ]
+        },
+        {
+          "substage_id": "E7.06",
+          "title": "Payout claim and provider confirmation finality",
+          "dependencies": [
+            "E7.04"
+          ]
+        },
+        {
+          "substage_id": "E7.07",
+          "title": "Freeze entry and protected review state",
+          "dependencies": [
+            "E7.06"
+          ]
+        },
+        {
+          "substage_id": "E7.08",
+          "title": "Dual-controlled frozen exits",
+          "dependencies": [
+            "E7.07",
+            "E7.05"
+          ]
+        },
+        {
+          "substage_id": "E7.09",
+          "title": "Post-payout exceptions and credit exclusivity",
+          "dependencies": [
+            "E7.08"
+          ]
+        },
+        {
+          "substage_id": "E7.10",
+          "title": "Hold horizon, renewal, revocation and release evidence",
+          "dependencies": [
+            "E7.09"
+          ]
+        }
+      ],
+      "suggested_order_position": 15,
+      "session_pair_allocation": {
+        "status": "ALLOCATE_WHEN_DISPATCHED",
+        "pair_id": null,
+        "implementation_label": "S{dispatch_sequence}A",
+        "independent_review_label": "S{dispatch_sequence}B"
+      },
+      "planning_status": "NOT_A_RUNTIME_PROGRESS_RECORD",
+      "source_gate_text": [
+        "All three FakeProvider withdrawal modes prove hold/confirm/release capability semantics before the relevant path can run.",
+        "Full state-by-actor and state-by-revocation matrices, R30–R34 player-cancel races and freeze/exception approval tests pass.",
+        "Every financial/state/finality writer enters the 2.1 report-admission protocol; no provider calls occur in its DB closures.",
+        "Destination-source, handover visibility, unsafe refund-mode exceptions and post-payout loss ownership follow documented decision-register defaults/gates."
+      ],
+      "checkpoint_and_integration_notes": [
+        "Prove all applicable FakeProvider modes and exact cancellation/finality behavior. Later E10 routing and E17 real-provider qualification are additional integration gates."
+      ],
+      "references": {
+        "stage_description": "../implementation-playbook-1.0.1/engineering/E07/README.md",
+        "stage_prompt": "../implementation-playbook-1.0.1/engineering/E07/PROMPT.md",
+        "source_reading_list": "../implementation-playbook-1.0.1/engineering/E07/SOURCE-READING-LIST.md"
+      }
+    },
+    {
+      "stage_id": "E8",
+      "title": "Manual deposits, funding requests and direct-child float transfers",
+      "workstream": "engineering",
+      "substage_count": 9,
+      "paired_stage_id": "U8",
+      "declared_stage_dependencies": [
+        "E6"
+      ],
+      "effective_stage_dependencies": [
+        "E6"
+      ],
+      "substage_dependencies": [
+        {
+          "substage_id": "E8.01",
+          "title": "Manual deposit eligibility, lookup and immutable draft",
+          "dependencies": [
+            "E6"
+          ]
+        },
+        {
+          "substage_id": "E8.02",
+          "title": "Manual credit finality, supersede and provider reversals",
+          "dependencies": [
+            "E8.01"
+          ]
+        },
+        {
+          "substage_id": "E8.03",
+          "title": "Funding request submission and proof integrity",
+          "dependencies": [
+            "E8.02"
+          ]
+        },
+        {
+          "substage_id": "E8.04",
+          "title": "Funding review, rejection, withdrawal and approval lifecycle",
+          "dependencies": [
+            "E8.03"
+          ]
+        },
+        {
+          "substage_id": "E8.05",
+          "title": "Funding approval-to-ledger atomic execution",
+          "dependencies": [
+            "E8.04"
+          ]
+        },
+        {
+          "substage_id": "E8.06",
+          "title": "Transfer policy, ledger extension and private advisory preview",
+          "dependencies": [
+            "E8.05"
+          ]
+        },
+        {
+          "substage_id": "E8.07",
+          "title": "Atomic transfer posting and recipient recovery",
+          "dependencies": [
+            "E8.06"
+          ]
+        },
+        {
+          "substage_id": "E8.08",
+          "title": "Full staff transfer correction and approval renewal",
+          "dependencies": [
+            "E8.07"
+          ]
+        },
+        {
+          "substage_id": "E8.09",
+          "title": "Auxiliary money-flow evidence and consumer integration",
+          "dependencies": [
+            "E8.08"
+          ]
+        }
+      ],
+      "suggested_order_position": 17,
+      "session_pair_allocation": {
+        "status": "ALLOCATE_WHEN_DISPATCHED",
+        "pair_id": null,
+        "implementation_label": "S{dispatch_sequence}A",
+        "independent_review_label": "S{dispatch_sequence}B"
+      },
+      "planning_status": "NOT_A_RUNTIME_PROGRESS_RECORD",
+      "source_gate_text": [
+        "Rename original E8 Manual Deposits to include domains/29 funding and the later-dependent domains/31 transfer extension, preserving their separate entities and permissions.",
+        "Normal transfers remain OFF until versioned positive limits, explicit allowances, policy approval and tolerance of all twelve ledger types are verified.",
+        "Risk-frozen recipient exception remains false unless separately dual-approved; debt write-off lifecycle arrives in E13 and is not simulated as already available.",
+        "Canonical backend/04 lock order and 2.1 report admission apply to manual/funding/transfer writes, including corrections and source-version report invalidation.",
+        "E8 completion requires pure-DB atomic conservation, proof integrity, approval races and independent KPI exclusion evidence."
+      ],
+      "checkpoint_and_integration_notes": [
+        "Do not enable transfers without versioned positive limits, explicit allowances, policy approval and tolerant consumers. E13 supplies the separate debt write-off lifecycle. Disabled optional behavior must still be implemented/tested as required, with enablement evidence separately recorded."
+      ],
+      "references": {
+        "stage_description": "../implementation-playbook-1.0.1/engineering/E08/README.md",
+        "stage_prompt": "../implementation-playbook-1.0.1/engineering/E08/PROMPT.md",
+        "source_reading_list": "../implementation-playbook-1.0.1/engineering/E08/SOURCE-READING-LIST.md"
+      }
+    },
+    {
+      "stage_id": "E9",
+      "title": "Secure checkout sessions, iframe APIs and player journeys",
+      "workstream": "engineering",
+      "substage_count": 6,
+      "paired_stage_id": "U9",
+      "declared_stage_dependencies": [
+        "E7"
+      ],
+      "effective_stage_dependencies": [
+        "E7"
+      ],
+      "substage_dependencies": [
+        {
+          "substage_id": "E9.01",
+          "title": "Server-created session and permanent intent binding",
+          "dependencies": [
+            "E7"
+          ]
+        },
+        {
+          "substage_id": "E9.02",
+          "title": "Iframe authentication, origin policy and parent protocol",
+          "dependencies": [
+            "E9.01"
+          ]
+        },
+        {
+          "substage_id": "E9.03",
+          "title": "Deposit checkout, immutable instructions and submission",
+          "dependencies": [
+            "E9.02"
+          ]
+        },
+        {
+          "substage_id": "E9.04",
+          "title": "Withdrawal checkout, destination confirmation and cancel",
+          "dependencies": [
+            "E9.03"
+          ]
+        },
+        {
+          "substage_id": "E9.05",
+          "title": "Resume, polling, support and session end-of-life",
+          "dependencies": [
+            "E9.04"
+          ]
+        },
+        {
+          "substage_id": "E9.06",
+          "title": "Checkout browser, accessibility and security evidence",
+          "dependencies": [
+            "E9.05"
+          ]
+        }
+      ],
+      "suggested_order_position": 19,
+      "session_pair_allocation": {
+        "status": "ALLOCATE_WHEN_DISPATCHED",
+        "pair_id": null,
+        "implementation_label": "S{dispatch_sequence}A",
+        "independent_review_label": "S{dispatch_sequence}B"
+      },
+      "planning_status": "NOT_A_RUNTIME_PROGRESS_RECORD",
+      "source_gate_text": [
+        "Creation is credential-authenticated and all browser action context derives from its stored session and current bound transaction.",
+        "Origin/CSP/postMessage/no-sensitive-storage and browser compatibility evidence is complete.",
+        "Source tension over frontend/05 expired-session resume is reconciled to domains/18/api/06 secure owner; expired bearer remains invalid.",
+        "Checkout feature/capability gates reuse E1 infrastructure; no duplicated FeatureGate implementation."
+      ],
+      "checkpoint_and_integration_notes": [
+        "Checkout backend readiness does not replace U9 browser evidence. Retain the expired-session authority resolution from the source."
+      ],
+      "references": {
+        "stage_description": "../implementation-playbook-1.0.1/engineering/E09/README.md",
+        "stage_prompt": "../implementation-playbook-1.0.1/engineering/E09/PROMPT.md",
+        "source_reading_list": "../implementation-playbook-1.0.1/engineering/E09/SOURCE-READING-LIST.md"
+      }
+    },
+    {
+      "stage_id": "E10",
+      "title": "Live routing, presence and operational eligibility",
+      "workstream": "engineering",
+      "substage_count": 6,
+      "paired_stage_id": "U10",
+      "declared_stage_dependencies": [
+        "E7"
+      ],
+      "effective_stage_dependencies": [
+        "E7"
+      ],
+      "substage_dependencies": [
+        {
+          "substage_id": "E10.01",
+          "title": "Presence state engine, devices and authenticated inputs",
+          "dependencies": [
+            "E7"
+          ]
+        },
+        {
+          "substage_id": "E10.02",
+          "title": "Grace windows, outage posture and presence analytics",
+          "dependencies": [
+            "E10.01"
+          ]
+        },
+        {
+          "substage_id": "E10.03",
+          "title": "Shared deposit and withdrawal eligibility gates",
+          "dependencies": [
+            "E10.02"
+          ]
+        },
+        {
+          "substage_id": "E10.04",
+          "title": "Weighted candidate selection and stable policy evaluation",
+          "dependencies": [
+            "E10.03"
+          ]
+        },
+        {
+          "substage_id": "E10.05",
+          "title": "Routing retries, exhaustion and assignment integration",
+          "dependencies": [
+            "E10.04"
+          ]
+        },
+        {
+          "substage_id": "E10.06",
+          "title": "Routing/presence concurrency qualification and operational handoff",
+          "dependencies": [
+            "E10.05"
+          ]
+        }
+      ],
+      "suggested_order_position": 21,
+      "session_pair_allocation": {
+        "status": "ALLOCATE_WHEN_DISPATCHED",
+        "pair_id": null,
+        "implementation_label": "S{dispatch_sequence}A",
+        "independent_review_label": "S{dispatch_sequence}B"
+      },
+      "planning_status": "NOT_A_RUNTIME_PROGRESS_RECORD",
+      "source_gate_text": [
+        "All hard gates are implemented once and exercised both in prefilter and in-lock commit paths.",
+        "Redis loss rejects new routing while existing assignments and provider recovery remain unaffected.",
+        "Production candidate selection replaces all E6/E7 deterministic test bindings.",
+        "Routing weights/configuration are versioned and audited; no hardcoded invented rank weights or cash liquidity subsystem."
+      ],
+      "checkpoint_and_integration_notes": [
+        "Replace provisional E6/E7 routing bindings and rerun affected integrated flows. E12 ranking inputs and E13 reviewed-fraud inputs join only through explicit contracts."
+      ],
+      "references": {
+        "stage_description": "../implementation-playbook-1.0.1/engineering/E10/README.md",
+        "stage_prompt": "../implementation-playbook-1.0.1/engineering/E10/PROMPT.md",
+        "source_reading_list": "../implementation-playbook-1.0.1/engineering/E10/SOURCE-READING-LIST.md"
+      }
+    },
+    {
+      "stage_id": "E11",
+      "title": "Realtime synchronization, notifications and tenant Telegram",
+      "workstream": "engineering",
+      "substage_count": 7,
+      "paired_stage_id": "U11",
+      "declared_stage_dependencies": [
+        "E10"
+      ],
+      "effective_stage_dependencies": [
+        "E10"
+      ],
+      "substage_dependencies": [
+        {
+          "substage_id": "E11.01",
+          "title": "Canonical event registry, envelopes and publisher",
+          "dependencies": [
+            "E10"
+          ]
+        },
+        {
+          "substage_id": "E11.02",
+          "title": "Private channels and delivery-time authorization",
+          "dependencies": [
+            "E11.01"
+          ]
+        },
+        {
+          "substage_id": "E11.03",
+          "title": "Authoritative sync and Manual Refresh",
+          "dependencies": [
+            "E11.02"
+          ]
+        },
+        {
+          "substage_id": "E11.04",
+          "title": "In-app notifications, push and preference floors",
+          "dependencies": [
+            "E11.03"
+          ]
+        },
+        {
+          "substage_id": "E11.05",
+          "title": "Tenant bot configuration and Telegram linking",
+          "dependencies": [
+            "E11.04"
+          ]
+        },
+        {
+          "substage_id": "E11.06",
+          "title": "Telegram delivery, masking and channel isolation",
+          "dependencies": [
+            "E11.05"
+          ]
+        },
+        {
+          "substage_id": "E11.07",
+          "title": "Realtime convergence, outage and notification release evidence",
+          "dependencies": [
+            "E11.06"
+          ]
+        }
+      ],
+      "suggested_order_position": 23,
+      "session_pair_allocation": {
+        "status": "ALLOCATE_WHEN_DISPATCHED",
+        "pair_id": null,
+        "implementation_label": "S{dispatch_sequence}A",
+        "independent_review_label": "S{dispatch_sequence}B"
+      },
+      "planning_status": "NOT_A_RUNTIME_PROGRESS_RECORD",
+      "source_gate_text": [
+        "Every event originates in committed outbox facts and has schema/version/audience contract coverage.",
+        "Manual Refresh and reconnect call the same authoritative sync endpoint and never reissue commands.",
+        "Critical in-app assignment notices remain non-disableable while optional channels fail independently.",
+        "Canonical transfer/debt/statement wire names are tolerated before later producer enablement, with no fabricated future producer readiness."
+      ],
+      "checkpoint_and_integration_notes": [
+        "Tolerating future transfer/debt/statement events is not evidence that their producers are implemented. Review later producer integrations when available."
+      ],
+      "references": {
+        "stage_description": "../implementation-playbook-1.0.1/engineering/E11/README.md",
+        "stage_prompt": "../implementation-playbook-1.0.1/engineering/E11/PROMPT.md",
+        "source_reading_list": "../implementation-playbook-1.0.1/engineering/E11/SOURCE-READING-LIST.md"
+      }
+    },
+    {
+      "stage_id": "E12",
+      "title": "Ranking, confidence, overrides and routing weight",
+      "workstream": "engineering",
+      "substage_count": 6,
+      "paired_stage_id": "U12",
+      "declared_stage_dependencies": [
+        "E10"
+      ],
+      "effective_stage_dependencies": [
+        "E10"
+      ],
+      "substage_dependencies": [
+        {
+          "substage_id": "E12.01",
+          "title": "Ranking metric contracts and attributable source queries",
+          "dependencies": [
+            "E10"
+          ]
+        },
+        {
+          "substage_id": "E12.02",
+          "title": "Versioned ranking policy, inheritance and calculation",
+          "dependencies": [
+            "E12.01"
+          ]
+        },
+        {
+          "substage_id": "E12.03",
+          "title": "Scheduled runs, atomic publication and run-now",
+          "dependencies": [
+            "E12.02"
+          ]
+        },
+        {
+          "substage_id": "E12.04",
+          "title": "Confidence, probation and live routing weight integration",
+          "dependencies": [
+            "E12.03"
+          ]
+        },
+        {
+          "substage_id": "E12.05",
+          "title": "Overrides, simulation and audit-safe staff controls",
+          "dependencies": [
+            "E12.04"
+          ]
+        },
+        {
+          "substage_id": "E12.06",
+          "title": "Ranking integrity qualification and fraud/report handoff",
+          "dependencies": [
+            "E12.05"
+          ]
+        }
+      ],
+      "suggested_order_position": 25,
+      "session_pair_allocation": {
+        "status": "ALLOCATE_WHEN_DISPATCHED",
+        "pair_id": null,
+        "implementation_label": "S{dispatch_sequence}A",
+        "independent_review_label": "S{dispatch_sequence}B"
+      },
+      "planning_status": "NOT_A_RUNTIME_PROGRESS_RECORD",
+      "source_gate_text": [
+        "All ranking query sources have immutable source attribution and structural exclusion evidence.",
+        "Period snapshots pin configuration and remain immutable under rerun, reason change, fraud review and overrides.",
+        "Run-now policy uses decision-register default that overrides clear, while scheduled expiry is mandatory.",
+        "E13 reviewed-case inputs integrate only through explicit contracts; raw signals never auto-penalize or rewrite published periods."
+      ],
+      "checkpoint_and_integration_notes": [
+        "E13 reviewed-case inputs remain an explicit integration join. Do not treat provisional fixtures as fraud/ranking integration proof."
+      ],
+      "references": {
+        "stage_description": "../implementation-playbook-1.0.1/engineering/E12/README.md",
+        "stage_prompt": "../implementation-playbook-1.0.1/engineering/E12/PROMPT.md",
+        "source_reading_list": "../implementation-playbook-1.0.1/engineering/E12/SOURCE-READING-LIST.md"
+      }
+    },
+    {
+      "stage_id": "E13",
+      "title": "Fraud, risk and governed debt resolution",
+      "workstream": "engineering",
+      "substage_count": 5,
+      "paired_stage_id": "U13",
+      "declared_stage_dependencies": [
+        "E8",
+        "E12"
+      ],
+      "effective_stage_dependencies": [
+        "E8",
+        "E12",
+        "E3"
+      ],
+      "substage_dependencies": [
+        {
+          "substage_id": "E13.01",
+          "title": "Signal catalog and versioned evaluation",
+          "dependencies": [
+            "E8",
+            "E12"
+          ]
+        },
+        {
+          "substage_id": "E13.02",
+          "title": "Risk cases and governed consequences",
+          "dependencies": [
+            "E13.01"
+          ]
+        },
+        {
+          "substage_id": "E13.03",
+          "title": "Debt policy and write-off case preparation",
+          "dependencies": [
+            "E13.02",
+            "E3"
+          ]
+        },
+        {
+          "substage_id": "E13.04",
+          "title": "Atomic write-off execution and recovery races",
+          "dependencies": [
+            "E13.03"
+          ]
+        },
+        {
+          "substage_id": "E13.05",
+          "title": "Later external recovery, disputes and debt reporting facts",
+          "dependencies": [
+            "E13.04"
+          ]
+        }
+      ],
+      "suggested_order_position": 27,
+      "session_pair_allocation": {
+        "status": "ALLOCATE_WHEN_DISPATCHED",
+        "pair_id": null,
+        "implementation_label": "S{dispatch_sequence}A",
+        "independent_review_label": "S{dispatch_sequence}B"
+      },
+      "planning_status": "NOT_A_RUNTIME_PROGRESS_RECORD",
+      "source_gate_text": [
+        "Fraud consequences use only the documented Agents API and allowed lifecycle outcomes.",
+        "DEC-025 loss allocation and recovery consent remain open; both execution policies default disabled.",
+        "Partial collection and dispute-resolution replacement mechanics remain disabled until separately specified."
+      ],
+      "checkpoint_and_integration_notes": [
+        "Loss allocation and recovery consent are source-defined policy gates. Keep execution disabled where required while implementing and testing specified behavior. Disabled partial-collection/dispute replacement mechanics are not work to invent."
+      ],
+      "references": {
+        "stage_description": "../implementation-playbook-1.0.1/engineering/E13/README.md",
+        "stage_prompt": "../implementation-playbook-1.0.1/engineering/E13/PROMPT.md",
+        "source_reading_list": "../implementation-playbook-1.0.1/engineering/E13/SOURCE-READING-LIST.md"
+      }
+    },
+    {
+      "stage_id": "E14",
+      "title": "Reports, statements, closing and support",
+      "workstream": "engineering",
+      "substage_count": 7,
+      "paired_stage_id": "U14",
+      "declared_stage_dependencies": [
+        "E8",
+        "E11",
+        "E13"
+      ],
+      "effective_stage_dependencies": [
+        "E8",
+        "E11",
+        "E13",
+        "E3",
+        "E5"
+      ],
+      "substage_dependencies": [
+        {
+          "substage_id": "E14.01",
+          "title": "Report catalog and immutable source contracts",
+          "dependencies": [
+            "E8",
+            "E13"
+          ]
+        },
+        {
+          "substage_id": "E14.02",
+          "title": "Complete capture admission and historical scopes",
+          "dependencies": [
+            "E14.01",
+            "E3"
+          ]
+        },
+        {
+          "substage_id": "E14.03",
+          "title": "Daily revisions, canonical totals and correction notices",
+          "dependencies": [
+            "E14.02"
+          ]
+        },
+        {
+          "substage_id": "E14.04",
+          "title": "Reconciliation feeds and revision-bound pagination",
+          "dependencies": [
+            "E14.03",
+            "E5"
+          ]
+        },
+        {
+          "substage_id": "E14.05",
+          "title": "Tenant float control and period closing",
+          "dependencies": [
+            "E14.03"
+          ]
+        },
+        {
+          "substage_id": "E14.06",
+          "title": "SaaS operational and commercial source contracts",
+          "dependencies": [
+            "E14.04",
+            "E14.05"
+          ]
+        },
+        {
+          "substage_id": "E14.07",
+          "title": "Support lookup and governed exports",
+          "dependencies": [
+            "E14.01",
+            "E14.04"
+          ]
+        }
+      ],
+      "suggested_order_position": 29,
+      "session_pair_allocation": {
+        "status": "ALLOCATE_WHEN_DISPATCHED",
+        "pair_id": null,
+        "implementation_label": "S{dispatch_sequence}A",
+        "independent_review_label": "S{dispatch_sequence}B"
+      },
+      "planning_status": "NOT_A_RUNTIME_PROGRESS_RECORD",
+      "source_gate_text": [
+        "No FINAL publication until complete scope, historical basis and source-version evidence are verified.",
+        "Required row/byte ceilings and measured per-tier capture qualification precede enablement.",
+        "Commercial metrics remain NOT_CONFIGURED until approved sources and pricing exist."
+      ],
+      "checkpoint_and_integration_notes": [
+        "FINAL requires every applicable writer in the capture/admission protocol and measured supported-tier row/byte ceilings. Commercial metrics stay NOT_CONFIGURED without approved sources/pricing; operational reporting is independently qualified."
+      ],
+      "references": {
+        "stage_description": "../implementation-playbook-1.0.1/engineering/E14/README.md",
+        "stage_prompt": "../implementation-playbook-1.0.1/engineering/E14/PROMPT.md",
+        "source_reading_list": "../implementation-playbook-1.0.1/engineering/E14/SOURCE-READING-LIST.md"
+      }
+    },
+    {
+      "stage_id": "E15",
+      "title": "Reconciliation, health and operational control",
+      "workstream": "engineering",
+      "substage_count": 5,
+      "paired_stage_id": "U15",
+      "declared_stage_dependencies": [
+        "E14"
+      ],
+      "effective_stage_dependencies": [
+        "E14"
+      ],
+      "substage_dependencies": [
+        {
+          "substage_id": "E15.01",
+          "title": "Reconciliation detectors and mismatch evidence",
+          "dependencies": [
+            "E14"
+          ]
+        },
+        {
+          "substage_id": "E15.02",
+          "title": "Health aggregation and alert routing",
+          "dependencies": [
+            "E15.01"
+          ]
+        },
+        {
+          "substage_id": "E15.03",
+          "title": "Emergency scope resolution and state-aware containment",
+          "dependencies": [
+            "E15.02"
+          ]
+        },
+        {
+          "substage_id": "E15.04",
+          "title": "Recovery runbooks and operator command boundaries",
+          "dependencies": [
+            "E15.03"
+          ]
+        },
+        {
+          "substage_id": "E15.05",
+          "title": "Operational handover and sustained monitoring",
+          "dependencies": [
+            "E15.04"
+          ]
+        }
+      ],
+      "suggested_order_position": 31,
+      "session_pair_allocation": {
+        "status": "ALLOCATE_WHEN_DISPATCHED",
+        "pair_id": null,
+        "implementation_label": "S{dispatch_sequence}A",
+        "independent_review_label": "S{dispatch_sequence}B"
+      },
+      "planning_status": "NOT_A_RUNTIME_PROGRESS_RECORD",
+      "source_gate_text": [
+        "Detector completeness must map every relevant invariant to enforcement or a monitored suite.",
+        "Recovery runs through owning application commands with the original guards.",
+        "Emergency controls use exact scopes and frozen-work exemptions from domains/23."
+      ],
+      "checkpoint_and_integration_notes": [
+        "Recovery uses owning commands and existing financial guards; emergency controls preserve exact source scopes and in-flight exceptions."
+      ],
+      "references": {
+        "stage_description": "../implementation-playbook-1.0.1/engineering/E15/README.md",
+        "stage_prompt": "../implementation-playbook-1.0.1/engineering/E15/PROMPT.md",
+        "source_reading_list": "../implementation-playbook-1.0.1/engineering/E15/SOURCE-READING-LIST.md"
+      }
+    },
+    {
+      "stage_id": "E16",
+      "title": "Security, concurrency, resilience and capacity qualification",
+      "workstream": "engineering",
+      "substage_count": 6,
+      "paired_stage_id": "U16",
+      "declared_stage_dependencies": [
+        "E15"
+      ],
+      "effective_stage_dependencies": [
+        "E15"
+      ],
+      "substage_dependencies": [
+        {
+          "substage_id": "E16.01",
+          "title": "Traceable release test inventory and fixtures",
+          "dependencies": [
+            "E15"
+          ]
+        },
+        {
+          "substage_id": "E16.02",
+          "title": "Security and tenant isolation qualification",
+          "dependencies": [
+            "E16.01"
+          ]
+        },
+        {
+          "substage_id": "E16.03",
+          "title": "Concurrency and crash-window proof",
+          "dependencies": [
+            "E16.01"
+          ]
+        },
+        {
+          "substage_id": "E16.04",
+          "title": "Load, fairness and bounded capture qualification",
+          "dependencies": [
+            "E16.03"
+          ]
+        },
+        {
+          "substage_id": "E16.05",
+          "title": "Chaos, backup and disaster recovery rehearsal",
+          "dependencies": [
+            "E16.03",
+            "E16.04"
+          ]
+        },
+        {
+          "substage_id": "E16.06",
+          "title": "Migration, rollback and complete browser qualification",
+          "dependencies": [
+            "E16.02",
+            "E16.04",
+            "E16.05"
+          ]
+        }
+      ],
+      "suggested_order_position": 33,
+      "session_pair_allocation": {
+        "status": "ALLOCATE_WHEN_DISPATCHED",
+        "pair_id": null,
+        "implementation_label": "S{dispatch_sequence}A",
+        "independent_review_label": "S{dispatch_sequence}B"
+      },
+      "planning_status": "NOT_A_RUNTIME_PROGRESS_RECORD",
+      "source_gate_text": [
+        "All mandatory named scenarios need executable evidence; skipped tests remain incomplete.",
+        "No open critical/high security findings at the source release bar.",
+        "Tier capture ceilings remain unqualified until measured with the largest supported indivisible scopes."
+      ],
+      "checkpoint_and_integration_notes": [
+        "FakeProvider qualification may precede E17, but new adapter/release-candidate changes invalidate affected results. Track and rerun affected security, contract, recovery, load and browser scenarios on the final candidate."
+      ],
+      "references": {
+        "stage_description": "../implementation-playbook-1.0.1/engineering/E16/README.md",
+        "stage_prompt": "../implementation-playbook-1.0.1/engineering/E16/PROMPT.md",
+        "source_reading_list": "../implementation-playbook-1.0.1/engineering/E16/SOURCE-READING-LIST.md"
+      }
+    },
+    {
+      "stage_id": "E17",
+      "title": "Evidence-based provider integration and certification",
+      "workstream": "engineering",
+      "substage_count": 4,
+      "paired_stage_id": "U17",
+      "declared_stage_dependencies": [
+        "E5",
+        "E7",
+        "E9",
+        "E14"
+      ],
+      "effective_stage_dependencies": [
+        "E5",
+        "E7",
+        "E9",
+        "E14"
+      ],
+      "substage_dependencies": [
+        {
+          "substage_id": "E17.01",
+          "title": "Provider questionnaire and written capability evidence",
+          "dependencies": [
+            "E5"
+          ]
+        },
+        {
+          "substage_id": "E17.02",
+          "title": "Adapter implementation and signature/scale fidelity",
+          "dependencies": [
+            "E17.01",
+            "E7"
+          ]
+        },
+        {
+          "substage_id": "E17.03",
+          "title": "Sandbox contract and financial certification",
+          "dependencies": [
+            "E17.02",
+            "E9",
+            "E14"
+          ]
+        },
+        {
+          "substage_id": "E17.04",
+          "title": "Production configuration and controlled integration enablement",
+          "dependencies": [
+            "E17.03"
+          ]
+        }
+      ],
+      "suggested_order_position": 35,
+      "session_pair_allocation": {
+        "status": "ALLOCATE_WHEN_DISPATCHED",
+        "pair_id": null,
+        "implementation_label": "S{dispatch_sequence}A",
+        "independent_review_label": "S{dispatch_sequence}B"
+      },
+      "planning_status": "NOT_A_RUNTIME_PROGRESS_RECORD",
+      "source_gate_text": [
+        "Paydrom-specific behavior requires written provider documentation (D-50.10); interface/harness preparation may start after E5.",
+        "Capability evidence must establish withdrawal mode, status visibility, callback acknowledgement and safe cancellation.",
+        "Certification and production enablement are separate per-integration gates."
+      ],
+      "checkpoint_and_integration_notes": [
+        "Evidence collection/harness planning can start after E5 (E17.01), before the formal stage prerequisites are all met. Provider-specific behavior waits for written semantics. Full certification requires E5/E7/E9/E14; real credentials/provider replies are external evidence and must not be fabricated."
+      ],
+      "references": {
+        "stage_description": "../implementation-playbook-1.0.1/engineering/E17/README.md",
+        "stage_prompt": "../implementation-playbook-1.0.1/engineering/E17/PROMPT.md",
+        "source_reading_list": "../implementation-playbook-1.0.1/engineering/E17/SOURCE-READING-LIST.md"
+      }
+    },
+    {
+      "stage_id": "E18",
+      "title": "Production readiness, cutover and operating handover",
+      "workstream": "engineering",
+      "substage_count": 5,
+      "paired_stage_id": "U18",
+      "declared_stage_dependencies": [
+        "E16",
+        "E17"
+      ],
+      "effective_stage_dependencies": [
+        "E16",
+        "E17"
+      ],
+      "substage_dependencies": [
+        {
+          "substage_id": "E18.01",
+          "title": "Business, policy and tenant readiness register",
+          "dependencies": [
+            "E16",
+            "E17"
+          ]
+        },
+        {
+          "substage_id": "E18.02",
+          "title": "Pre-production evidence review",
+          "dependencies": [
+            "E18.01"
+          ]
+        },
+        {
+          "substage_id": "E18.03",
+          "title": "Cutover rehearsal and first-tenant configuration",
+          "dependencies": [
+            "E18.02"
+          ]
+        },
+        {
+          "substage_id": "E18.04",
+          "title": "Progressive opening and live verification",
+          "dependencies": [
+            "E18.03"
+          ]
+        },
+        {
+          "substage_id": "E18.05",
+          "title": "Hypercare, training and ongoing release governance",
+          "dependencies": [
+            "E18.04"
+          ]
+        }
+      ],
+      "suggested_order_position": 37,
+      "session_pair_allocation": {
+        "status": "ALLOCATE_WHEN_DISPATCHED",
+        "pair_id": null,
+        "implementation_label": "S{dispatch_sequence}A",
+        "independent_review_label": "S{dispatch_sequence}B"
+      },
+      "planning_status": "NOT_A_RUNTIME_PROGRESS_RECORD",
+      "source_gate_text": [
+        "Every source BLOCKER requires identified evidence and the designated qualified approval.",
+        "Feature enablement is separate for write-off, recovery, transfers, statements and commercial metrics.",
+        "No production opening before financial/security/operational/provider and business gates are satisfied."
+      ],
+      "checkpoint_and_integration_notes": [
+        "A backend/release-preparation checkpoint can unblock U18 without declaring production launch accepted. Final production opening waits for the combined engineering, UI, financial, security, operations, provider and applicable business/approval gates."
+      ],
+      "references": {
+        "stage_description": "../implementation-playbook-1.0.1/engineering/E18/README.md",
+        "stage_prompt": "../implementation-playbook-1.0.1/engineering/E18/PROMPT.md",
+        "source_reading_list": "../implementation-playbook-1.0.1/engineering/E18/SOURCE-READING-LIST.md"
+      }
+    },
+    {
+      "stage_id": "U0",
+      "title": "UI foundations and four application architecture",
+      "workstream": "ui",
+      "substage_count": 4,
+      "paired_stage_id": "E0",
+      "declared_stage_dependencies": [
+        "E0"
+      ],
+      "effective_stage_dependencies": [
+        "E0"
+      ],
+      "substage_dependencies": [
+        {
+          "substage_id": "U0.01",
+          "title": "Screen inventory and information architecture",
+          "dependencies": [
+            "E0"
+          ]
+        },
+        {
+          "substage_id": "U0.02",
+          "title": "Design tokens and accessible primitives",
+          "dependencies": [
+            "E0"
+          ]
+        },
+        {
+          "substage_id": "U0.03",
+          "title": "Four app shells and shared package boundaries",
+          "dependencies": [
+            "E0"
+          ]
+        },
+        {
+          "substage_id": "U0.04",
+          "title": "State, contracts and mutation interaction standard",
+          "dependencies": [
+            "E0"
+          ]
+        }
+      ],
+      "suggested_order_position": 2,
+      "session_pair_allocation": {
+        "status": "ALLOCATE_WHEN_DISPATCHED",
+        "pair_id": null,
+        "implementation_label": "S{dispatch_sequence}A",
+        "independent_review_label": "S{dispatch_sequence}B"
+      },
+      "planning_status": "NOT_A_RUNTIME_PROGRESS_RECORD",
+      "source_gate_text": [
+        "Four separate app shells and deployment artifacts specified",
+        "Every source screen and addendum traced to a UI task",
+        "Contract gaps have an owner and an integration blocker"
+      ],
+      "checkpoint_and_integration_notes": [
+        "Specify/build four separate application shells from authoritative documentation. Provisional contracts and fixtures must be labeled; exclude the rejected demo as a design or requirements source."
+      ],
+      "references": {
+        "stage_description": "../implementation-playbook-1.0.1/ui/U00/README.md",
+        "stage_prompt": "../implementation-playbook-1.0.1/ui/U00/PROMPT.md",
+        "source_reading_list": "../implementation-playbook-1.0.1/ui/U00/SOURCE-READING-LIST.md"
+      }
+    },
+    {
+      "stage_id": "U1",
+      "title": "Tenant context, branding and settings",
+      "workstream": "ui",
+      "substage_count": 5,
+      "paired_stage_id": "E1",
+      "declared_stage_dependencies": [
+        "E1",
+        "E2"
+      ],
+      "effective_stage_dependencies": [
+        "E1",
+        "E2",
+        "U0"
+      ],
+      "substage_dependencies": [
+        {
+          "substage_id": "U1.01",
+          "title": "Tenant identity and context transitions",
+          "dependencies": [
+            "E1",
+            "E2",
+            "U0"
+          ]
+        },
+        {
+          "substage_id": "U1.02",
+          "title": "Branding, localization and support configuration",
+          "dependencies": [
+            "E1",
+            "E2",
+            "U0"
+          ]
+        },
+        {
+          "substage_id": "U1.03",
+          "title": "Limits and historical time-window editors",
+          "dependencies": [
+            "E1",
+            "E2",
+            "U0"
+          ]
+        },
+        {
+          "substage_id": "U1.04",
+          "title": "Feature settings and SaaS feature boundaries",
+          "dependencies": [
+            "E1",
+            "E2",
+            "U0"
+          ]
+        },
+        {
+          "substage_id": "U1.05",
+          "title": "Financial configuration and snapshotted workflow policy",
+          "dependencies": [
+            "E1",
+            "E2",
+            "U0"
+          ]
+        }
+      ],
+      "suggested_order_position": 5,
+      "session_pair_allocation": {
+        "status": "ALLOCATE_WHEN_DISPATCHED",
+        "pair_id": null,
+        "implementation_label": "S{dispatch_sequence}A",
+        "independent_review_label": "S{dispatch_sequence}B"
+      },
+      "planning_status": "NOT_A_RUNTIME_PROGRESS_RECORD",
+      "source_gate_text": [
+        "Tenant bootstrap integration passes isolation scenarios",
+        "Historical windows and effective-feature contracts available",
+        "SaaS-owned settings absent from tenant mutation forms",
+        "Live bootstrap/configuration integration waits for E2 authentication/authorization; branding upload/preview/download additionally waits for the E2 Files package. Source-based design and explicitly provisional contract fixtures may proceed earlier."
+      ],
+      "checkpoint_and_integration_notes": [
+        "Explicit E1 and E2 prerequisites apply, and all substages require U0. Real branding scan/read behavior additionally waits for the recorded E2/E5 Files join."
+      ],
+      "references": {
+        "stage_description": "../implementation-playbook-1.0.1/ui/U01/README.md",
+        "stage_prompt": "../implementation-playbook-1.0.1/ui/U01/PROMPT.md",
+        "source_reading_list": "../implementation-playbook-1.0.1/ui/U01/SOURCE-READING-LIST.md"
+      }
+    },
+    {
+      "stage_id": "U2",
+      "title": "Authentication, authorization and approvals",
+      "workstream": "ui",
+      "substage_count": 5,
+      "paired_stage_id": "E2",
+      "declared_stage_dependencies": [
+        "E2"
+      ],
+      "effective_stage_dependencies": [
+        "E2",
+        "U0"
+      ],
+      "substage_dependencies": [
+        {
+          "substage_id": "U2.01",
+          "title": "Login and MFA by identity realm",
+          "dependencies": [
+            "E2",
+            "U0"
+          ]
+        },
+        {
+          "substage_id": "U2.02",
+          "title": "Profile, security and sessions",
+          "dependencies": [
+            "E2",
+            "U0"
+          ]
+        },
+        {
+          "substage_id": "U2.03",
+          "title": "Tenant users, roles, boundaries and overrides",
+          "dependencies": [
+            "E2",
+            "U0"
+          ]
+        },
+        {
+          "substage_id": "U2.04",
+          "title": "Dangerous confirmations and dual approval inbox",
+          "dependencies": [
+            "E2",
+            "U0"
+          ]
+        },
+        {
+          "substage_id": "U2.05",
+          "title": "SaaS identities and audited impersonation",
+          "dependencies": [
+            "E2",
+            "U0"
+          ]
+        }
+      ],
+      "suggested_order_position": 6,
+      "session_pair_allocation": {
+        "status": "ALLOCATE_WHEN_DISPATCHED",
+        "pair_id": null,
+        "implementation_label": "S{dispatch_sequence}A",
+        "independent_review_label": "S{dispatch_sequence}B"
+      },
+      "planning_status": "NOT_A_RUNTIME_PROGRESS_RECORD",
+      "source_gate_text": [
+        "E2 canonical role and dangerous-action catalogs ratified",
+        "Three identity realms isolated",
+        "Core dual-holder coverage and MFA scenarios pass"
+      ],
+      "checkpoint_and_integration_notes": [
+        "Use real E2 authority/session/MFA contracts for integration evidence; fixture-only shell behavior is an earlier checkpoint."
+      ],
+      "references": {
+        "stage_description": "../implementation-playbook-1.0.1/ui/U02/README.md",
+        "stage_prompt": "../implementation-playbook-1.0.1/ui/U02/PROMPT.md",
+        "source_reading_list": "../implementation-playbook-1.0.1/ui/U02/SOURCE-READING-LIST.md"
+      }
+    },
+    {
+      "stage_id": "U3",
+      "title": "Float, ledger and obligations",
+      "workstream": "ui",
+      "substage_count": 5,
+      "paired_stage_id": "E3",
+      "declared_stage_dependencies": [
+        "E3"
+      ],
+      "effective_stage_dependencies": [
+        "E3",
+        "U0"
+      ],
+      "substage_dependencies": [
+        {
+          "substage_id": "U3.01",
+          "title": "Agent dashboard and four float numbers",
+          "dependencies": [
+            "E3",
+            "U0"
+          ]
+        },
+        {
+          "substage_id": "U3.02",
+          "title": "Ledger, entries and own statement navigation",
+          "dependencies": [
+            "E3",
+            "U0"
+          ]
+        },
+        {
+          "substage_id": "U3.03",
+          "title": "Staff top-up, deduction, adjustment and reversal console",
+          "dependencies": [
+            "E3",
+            "U0"
+          ]
+        },
+        {
+          "substage_id": "U3.04",
+          "title": "Pending reversals and explicit recovery evaluation",
+          "dependencies": [
+            "E3",
+            "U0"
+          ]
+        },
+        {
+          "substage_id": "U3.05",
+          "title": "Manual commission credit and commission history",
+          "dependencies": [
+            "E3",
+            "U0"
+          ]
+        }
+      ],
+      "suggested_order_position": 8,
+      "session_pair_allocation": {
+        "status": "ALLOCATE_WHEN_DISPATCHED",
+        "pair_id": null,
+        "implementation_label": "S{dispatch_sequence}A",
+        "independent_review_label": "S{dispatch_sequence}B"
+      },
+      "planning_status": "NOT_A_RUNTIME_PROGRESS_RECORD",
+      "source_gate_text": [
+        "Four-number source contract available",
+        "Every ledger type and obligation outcome rendered",
+        "Financial mutation and read permissions independently tested"
+      ],
+      "checkpoint_and_integration_notes": [
+        "Complete every source-defined substage and gate with the actual integrated backend/UI contracts; provisional design evidence does not count as runtime acceptance."
+      ],
+      "references": {
+        "stage_description": "../implementation-playbook-1.0.1/ui/U03/README.md",
+        "stage_prompt": "../implementation-playbook-1.0.1/ui/U03/PROMPT.md",
+        "source_reading_list": "../implementation-playbook-1.0.1/ui/U03/SOURCE-READING-LIST.md"
+      }
+    },
+    {
+      "stage_id": "U4",
+      "title": "Agents, hierarchy and payment accounts",
+      "workstream": "ui",
+      "substage_count": 5,
+      "paired_stage_id": "E4",
+      "declared_stage_dependencies": [
+        "E4"
+      ],
+      "effective_stage_dependencies": [
+        "E4",
+        "U0"
+      ],
+      "substage_dependencies": [
+        {
+          "substage_id": "U4.01",
+          "title": "Agent roster, creation and detail workspace",
+          "dependencies": [
+            "E4",
+            "U0"
+          ]
+        },
+        {
+          "substage_id": "U4.02",
+          "title": "Lifecycle changes and disposition preview",
+          "dependencies": [
+            "E4",
+            "U0"
+          ]
+        },
+        {
+          "substage_id": "U4.03",
+          "title": "Hierarchy history and reparenting",
+          "dependencies": [
+            "E4",
+            "U0"
+          ]
+        },
+        {
+          "substage_id": "U4.04",
+          "title": "Agent payment account management",
+          "dependencies": [
+            "E4",
+            "U0"
+          ]
+        },
+        {
+          "substage_id": "U4.05",
+          "title": "Staff account approvals and method adoption",
+          "dependencies": [
+            "E4",
+            "U0"
+          ]
+        }
+      ],
+      "suggested_order_position": 10,
+      "session_pair_allocation": {
+        "status": "ALLOCATE_WHEN_DISPATCHED",
+        "pair_id": null,
+        "implementation_label": "S{dispatch_sequence}A",
+        "independent_review_label": "S{dispatch_sequence}B"
+      },
+      "planning_status": "NOT_A_RUNTIME_PROGRESS_RECORD",
+      "source_gate_text": [
+        "Every lifecycle/action matrix is represented",
+        "Account snapshot/version contract verified",
+        "Hierarchy creates no implicit permissions"
+      ],
+      "checkpoint_and_integration_notes": [
+        "Complete every source-defined substage and gate with the actual integrated backend/UI contracts; provisional design evidence does not count as runtime acceptance."
+      ],
+      "references": {
+        "stage_description": "../implementation-playbook-1.0.1/ui/U04/README.md",
+        "stage_prompt": "../implementation-playbook-1.0.1/ui/U04/PROMPT.md",
+        "source_reading_list": "../implementation-playbook-1.0.1/ui/U04/SOURCE-READING-LIST.md"
+      }
+    },
+    {
+      "stage_id": "U5",
+      "title": "Provider configuration and integration diagnostics",
+      "workstream": "ui",
+      "substage_count": 4,
+      "paired_stage_id": "E5",
+      "declared_stage_dependencies": [
+        "E5"
+      ],
+      "effective_stage_dependencies": [
+        "E5",
+        "U0"
+      ],
+      "substage_dependencies": [
+        {
+          "substage_id": "U5.01",
+          "title": "Platform method and provider catalogs",
+          "dependencies": [
+            "E5",
+            "U0"
+          ]
+        },
+        {
+          "substage_id": "U5.02",
+          "title": "Per-tenant integration and credential configuration",
+          "dependencies": [
+            "E5",
+            "U0"
+          ]
+        },
+        {
+          "substage_id": "U5.03",
+          "title": "Capability declaration and certification comparison",
+          "dependencies": [
+            "E5",
+            "U0"
+          ]
+        },
+        {
+          "substage_id": "U5.04",
+          "title": "Provider operations, circuits and safe diagnostics",
+          "dependencies": [
+            "E5",
+            "U0"
+          ]
+        }
+      ],
+      "suggested_order_position": 12,
+      "session_pair_allocation": {
+        "status": "ALLOCATE_WHEN_DISPATCHED",
+        "pair_id": null,
+        "implementation_label": "S{dispatch_sequence}A",
+        "independent_review_label": "S{dispatch_sequence}B"
+      },
+      "planning_status": "NOT_A_RUNTIME_PROGRESS_RECORD",
+      "source_gate_text": [
+        "Capability declaration matches certification evidence",
+        "FakeProvider fixtures cover all three withdrawal modes",
+        "Paydrom enablement remains evidence-gated"
+      ],
+      "checkpoint_and_integration_notes": [
+        "Keep real-provider certification/enablement separate from FakeProvider diagnostic UX."
+      ],
+      "references": {
+        "stage_description": "../implementation-playbook-1.0.1/ui/U05/README.md",
+        "stage_prompt": "../implementation-playbook-1.0.1/ui/U05/PROMPT.md",
+        "source_reading_list": "../implementation-playbook-1.0.1/ui/U05/SOURCE-READING-LIST.md"
+      }
+    },
+    {
+      "stage_id": "U6",
+      "title": "Deposits and customization",
+      "workstream": "ui",
+      "substage_count": 5,
+      "paired_stage_id": "E6",
+      "declared_stage_dependencies": [
+        "E6"
+      ],
+      "effective_stage_dependencies": [
+        "E6",
+        "U0"
+      ],
+      "substage_dependencies": [
+        {
+          "substage_id": "U6.01",
+          "title": "Deposit queues and immutable detail",
+          "dependencies": [
+            "E6",
+            "U0"
+          ]
+        },
+        {
+          "substage_id": "U6.02",
+          "title": "Exact confirmation and payment-not-found",
+          "dependencies": [
+            "E6",
+            "U0"
+          ]
+        },
+        {
+          "substage_id": "U6.03",
+          "title": "Customized confirmation and refusal recovery",
+          "dependencies": [
+            "E6",
+            "U0"
+          ]
+        },
+        {
+          "substage_id": "U6.04",
+          "title": "Staff resolve-on-behalf and deposit exceptions",
+          "dependencies": [
+            "E6",
+            "U0"
+          ]
+        },
+        {
+          "substage_id": "U6.05",
+          "title": "Provider reversal status and finality presentation",
+          "dependencies": [
+            "E6",
+            "U0"
+          ]
+        }
+      ],
+      "suggested_order_position": 14,
+      "session_pair_allocation": {
+        "status": "ALLOCATE_WHEN_DISPATCHED",
+        "pair_id": null,
+        "implementation_label": "S{dispatch_sequence}A",
+        "independent_review_label": "S{dispatch_sequence}B"
+      },
+      "planning_status": "NOT_A_RUNTIME_PROGRESS_RECORD",
+      "source_gate_text": [
+        "All deposit states map to exact action set",
+        "Exact/downward/upward/staff scenarios pass",
+        "No assigned-deposit redirect affordance"
+      ],
+      "checkpoint_and_integration_notes": [
+        "Revalidate affected UI after the E10 production-routing join and E17 provider adapter changes."
+      ],
+      "references": {
+        "stage_description": "../implementation-playbook-1.0.1/ui/U06/README.md",
+        "stage_prompt": "../implementation-playbook-1.0.1/ui/U06/PROMPT.md",
+        "source_reading_list": "../implementation-playbook-1.0.1/ui/U06/SOURCE-READING-LIST.md"
+      }
+    },
+    {
+      "stage_id": "U7",
+      "title": "Withdrawals, reasons, frozen review and cancellation",
+      "workstream": "ui",
+      "substage_count": 6,
+      "paired_stage_id": "E7",
+      "declared_stage_dependencies": [
+        "E7"
+      ],
+      "effective_stage_dependencies": [
+        "E7",
+        "U0"
+      ],
+      "substage_dependencies": [
+        {
+          "substage_id": "U7.01",
+          "title": "Withdrawal queues, assignment and destination",
+          "dependencies": [
+            "E7",
+            "U0"
+          ]
+        },
+        {
+          "substage_id": "U7.02",
+          "title": "Payout claim and issue safety attestation",
+          "dependencies": [
+            "E7",
+            "U0"
+          ]
+        },
+        {
+          "substage_id": "U7.03",
+          "title": "Withdrawal reason administration and protected set",
+          "dependencies": [
+            "E7",
+            "U0"
+          ]
+        },
+        {
+          "substage_id": "U7.04",
+          "title": "Staff cancellation and manual freeze",
+          "dependencies": [
+            "E7",
+            "U0"
+          ]
+        },
+        {
+          "substage_id": "U7.05",
+          "title": "Frozen review and three dual-controlled exits",
+          "dependencies": [
+            "E7",
+            "U0"
+          ]
+        },
+        {
+          "substage_id": "U7.06",
+          "title": "Post-payout exceptions and safe finality states",
+          "dependencies": [
+            "E7",
+            "U0"
+          ]
+        }
+      ],
+      "suggested_order_position": 16,
+      "session_pair_allocation": {
+        "status": "ALLOCATE_WHEN_DISPATCHED",
+        "pair_id": null,
+        "implementation_label": "S{dispatch_sequence}A",
+        "independent_review_label": "S{dispatch_sequence}B"
+      },
+      "planning_status": "NOT_A_RUNTIME_PROGRESS_RECORD",
+      "source_gate_text": [
+        "Full withdrawal status/action matrix specified",
+        "Three frozen exits and two post-payout outcomes governed",
+        "Payout and release finality never guessed"
+      ],
+      "checkpoint_and_integration_notes": [
+        "Revalidate affected UI after the E10 production-routing join and E17 provider adapter changes."
+      ],
+      "references": {
+        "stage_description": "../implementation-playbook-1.0.1/ui/U07/README.md",
+        "stage_prompt": "../implementation-playbook-1.0.1/ui/U07/PROMPT.md",
+        "source_reading_list": "../implementation-playbook-1.0.1/ui/U07/SOURCE-READING-LIST.md"
+      }
+    },
+    {
+      "stage_id": "U8",
+      "title": "Manual deposits, funding and parent transfers",
+      "workstream": "ui",
+      "substage_count": 7,
+      "paired_stage_id": "E8",
+      "declared_stage_dependencies": [
+        "E8"
+      ],
+      "effective_stage_dependencies": [
+        "E8",
+        "U0"
+      ],
+      "substage_dependencies": [
+        {
+          "substage_id": "U8.01",
+          "title": "Manual deposit lookup and input wizard",
+          "dependencies": [
+            "E8",
+            "U0"
+          ]
+        },
+        {
+          "substage_id": "U8.02",
+          "title": "Manual history and late-payment investigation",
+          "dependencies": [
+            "E8",
+            "U0"
+          ]
+        },
+        {
+          "substage_id": "U8.03",
+          "title": "Agent funding request wizard and timeline",
+          "dependencies": [
+            "E8",
+            "U0"
+          ]
+        },
+        {
+          "substage_id": "U8.04",
+          "title": "Finance funding review, proof and approval",
+          "dependencies": [
+            "E8",
+            "U0"
+          ]
+        },
+        {
+          "substage_id": "U8.05",
+          "title": "Parent transfer eligibility and private preview",
+          "dependencies": [
+            "E8",
+            "U0"
+          ]
+        },
+        {
+          "substage_id": "U8.06",
+          "title": "Transfer receipts and uncertain-result recovery",
+          "dependencies": [
+            "E8",
+            "U0"
+          ]
+        },
+        {
+          "substage_id": "U8.07",
+          "title": "Transfer policy and full correction workbench",
+          "dependencies": [
+            "E8",
+            "U0"
+          ]
+        }
+      ],
+      "suggested_order_position": 18,
+      "session_pair_allocation": {
+        "status": "ALLOCATE_WHEN_DISPATCHED",
+        "pair_id": null,
+        "implementation_label": "S{dispatch_sequence}A",
+        "independent_review_label": "S{dispatch_sequence}B"
+      },
+      "planning_status": "NOT_A_RUNTIME_PROGRESS_RECORD",
+      "source_gate_text": [
+        "Manual allowance and provider lookup gates pass",
+        "Funding evidence/SoD lifecycle complete",
+        "Transfers remain OFF until explicit limits/policy and backend proof"
+      ],
+      "checkpoint_and_integration_notes": [
+        "Render source-defined disabled/default-OFF states and requirements; UI completion never grants policy authority to enable money movement."
+      ],
+      "references": {
+        "stage_description": "../implementation-playbook-1.0.1/ui/U08/README.md",
+        "stage_prompt": "../implementation-playbook-1.0.1/ui/U08/PROMPT.md",
+        "source_reading_list": "../implementation-playbook-1.0.1/ui/U08/SOURCE-READING-LIST.md"
+      }
+    },
+    {
+      "stage_id": "U9",
+      "title": "Complete embedded checkout journeys",
+      "workstream": "ui",
+      "substage_count": 7,
+      "paired_stage_id": "E9",
+      "declared_stage_dependencies": [
+        "E9"
+      ],
+      "effective_stage_dependencies": [
+        "E9",
+        "U0"
+      ],
+      "substage_dependencies": [
+        {
+          "substage_id": "U9.01",
+          "title": "Session bootstrap, method and amount selection",
+          "dependencies": [
+            "E9",
+            "U0"
+          ]
+        },
+        {
+          "substage_id": "U9.02",
+          "title": "Deposit routing and immutable payment instructions",
+          "dependencies": [
+            "E9",
+            "U0"
+          ]
+        },
+        {
+          "substage_id": "U9.03",
+          "title": "Deposit reference, proof and submitted waiting",
+          "dependencies": [
+            "E9",
+            "U0"
+          ]
+        },
+        {
+          "substage_id": "U9.04",
+          "title": "Deposit terminal outcomes and support",
+          "dependencies": [
+            "E9",
+            "U0"
+          ]
+        },
+        {
+          "substage_id": "U9.05",
+          "title": "Withdrawal destination, hold and processing",
+          "dependencies": [
+            "E9",
+            "U0"
+          ]
+        },
+        {
+          "substage_id": "U9.06",
+          "title": "Withdrawal cancel, terminal and session resume",
+          "dependencies": [
+            "E9",
+            "U0"
+          ]
+        },
+        {
+          "substage_id": "U9.07",
+          "title": "Embedding protocol and technical configuration",
+          "dependencies": [
+            "E9",
+            "U0"
+          ]
+        }
+      ],
+      "suggested_order_position": 20,
+      "session_pair_allocation": {
+        "status": "ALLOCATE_WHEN_DISPATCHED",
+        "pair_id": null,
+        "implementation_label": "S{dispatch_sequence}A",
+        "independent_review_label": "S{dispatch_sequence}B"
+      },
+      "planning_status": "NOT_A_RUNTIME_PROGRESS_RECORD",
+      "source_gate_text": [
+        "All deposit/withdrawal branches and resume states covered",
+        "Exact-origin protocol and third-party-cookie independence verified",
+        "Fresh authorized session required for new attempt or ended-session status access"
+      ],
+      "checkpoint_and_integration_notes": [
+        "Complete every source-defined substage and gate with the actual integrated backend/UI contracts; provisional design evidence does not count as runtime acceptance."
+      ],
+      "references": {
+        "stage_description": "../implementation-playbook-1.0.1/ui/U09/README.md",
+        "stage_prompt": "../implementation-playbook-1.0.1/ui/U09/PROMPT.md",
+        "source_reading_list": "../implementation-playbook-1.0.1/ui/U09/SOURCE-READING-LIST.md"
+      }
+    },
+    {
+      "stage_id": "U10",
+      "title": "Routing, presence and operational availability",
+      "workstream": "ui",
+      "substage_count": 3,
+      "paired_stage_id": "E10",
+      "declared_stage_dependencies": [
+        "E10"
+      ],
+      "effective_stage_dependencies": [
+        "E10",
+        "U0"
+      ],
+      "substage_dependencies": [
+        {
+          "substage_id": "U10.01",
+          "title": "Presence indicator, BUSY and activity history",
+          "dependencies": [
+            "E10",
+            "U0"
+          ]
+        },
+        {
+          "substage_id": "U10.02",
+          "title": "Routing policy and candidate diagnostics",
+          "dependencies": [
+            "E10",
+            "U0"
+          ]
+        },
+        {
+          "substage_id": "U10.03",
+          "title": "Presence policy, outage and return context",
+          "dependencies": [
+            "E10",
+            "U0"
+          ]
+        }
+      ],
+      "suggested_order_position": 22,
+      "session_pair_allocation": {
+        "status": "ALLOCATE_WHEN_DISPATCHED",
+        "pair_id": null,
+        "implementation_label": "S{dispatch_sequence}A",
+        "independent_review_label": "S{dispatch_sequence}B"
+      },
+      "planning_status": "NOT_A_RUNTIME_PROGRESS_RECORD",
+      "source_gate_text": [
+        "Presence/source states and grace specified",
+        "Routing configuration maps exact owner fields",
+        "Redis loss blocks new routing while permitted flight remains usable"
+      ],
+      "checkpoint_and_integration_notes": [
+        "Complete every source-defined substage and gate with the actual integrated backend/UI contracts; provisional design evidence does not count as runtime acceptance."
+      ],
+      "references": {
+        "stage_description": "../implementation-playbook-1.0.1/ui/U10/README.md",
+        "stage_prompt": "../implementation-playbook-1.0.1/ui/U10/PROMPT.md",
+        "source_reading_list": "../implementation-playbook-1.0.1/ui/U10/SOURCE-READING-LIST.md"
+      }
+    },
+    {
+      "stage_id": "U11",
+      "title": "Realtime, Manual Refresh, notifications and Telegram",
+      "workstream": "ui",
+      "substage_count": 5,
+      "paired_stage_id": "E11",
+      "declared_stage_dependencies": [
+        "E11"
+      ],
+      "effective_stage_dependencies": [
+        "E11",
+        "U0"
+      ],
+      "substage_dependencies": [
+        {
+          "substage_id": "U11.01",
+          "title": "Connection status and authoritative Manual Refresh",
+          "dependencies": [
+            "E11",
+            "U0"
+          ]
+        },
+        {
+          "substage_id": "U11.02",
+          "title": "Notification center, preferences and push",
+          "dependencies": [
+            "E11",
+            "U0"
+          ]
+        },
+        {
+          "substage_id": "U11.03",
+          "title": "Telegram linking, primary/secondary and stale recovery",
+          "dependencies": [
+            "E11",
+            "U0"
+          ]
+        },
+        {
+          "substage_id": "U11.04",
+          "title": "Tenant notification and Telegram administration",
+          "dependencies": [
+            "E11",
+            "U0"
+          ]
+        },
+        {
+          "substage_id": "U11.05",
+          "title": "Multi-device and durable correction recovery",
+          "dependencies": [
+            "E11",
+            "U0"
+          ]
+        }
+      ],
+      "suggested_order_position": 24,
+      "session_pair_allocation": {
+        "status": "ALLOCATE_WHEN_DISPATCHED",
+        "pair_id": null,
+        "implementation_label": "S{dispatch_sequence}A",
+        "independent_review_label": "S{dispatch_sequence}B"
+      },
+      "planning_status": "NOT_A_RUNTIME_PROGRESS_RECORD",
+      "source_gate_text": [
+        "Refresh network audit proves pure reads",
+        "Dropped/out-of-order events converge",
+        "Telegram is notification/linking only"
+      ],
+      "checkpoint_and_integration_notes": [
+        "Complete every source-defined substage and gate with the actual integrated backend/UI contracts; provisional design evidence does not count as runtime acceptance."
+      ],
+      "references": {
+        "stage_description": "../implementation-playbook-1.0.1/ui/U11/README.md",
+        "stage_prompt": "../implementation-playbook-1.0.1/ui/U11/PROMPT.md",
+        "source_reading_list": "../implementation-playbook-1.0.1/ui/U11/SOURCE-READING-LIST.md"
+      }
+    },
+    {
+      "stage_id": "U12",
+      "title": "Ranking and performance UI",
+      "workstream": "ui",
+      "substage_count": 4,
+      "paired_stage_id": "E12",
+      "declared_stage_dependencies": [
+        "E12"
+      ],
+      "effective_stage_dependencies": [
+        "E12",
+        "U0"
+      ],
+      "substage_dependencies": [
+        {
+          "substage_id": "U12.01",
+          "title": "Agent performance and permitted leaderboard",
+          "dependencies": [
+            "E12",
+            "U0"
+          ]
+        },
+        {
+          "substage_id": "U12.02",
+          "title": "Ranking configuration and simulation",
+          "dependencies": [
+            "E12",
+            "U0"
+          ]
+        },
+        {
+          "substage_id": "U12.03",
+          "title": "Run history and governed run-now",
+          "dependencies": [
+            "E12",
+            "U0"
+          ]
+        },
+        {
+          "substage_id": "U12.04",
+          "title": "Rank overrides, history and cherry-picking context",
+          "dependencies": [
+            "E12",
+            "U0"
+          ]
+        }
+      ],
+      "suggested_order_position": 26,
+      "session_pair_allocation": {
+        "status": "ALLOCATE_WHEN_DISPATCHED",
+        "pair_id": null,
+        "implementation_label": "S{dispatch_sequence}A",
+        "independent_review_label": "S{dispatch_sequence}B"
+      },
+      "planning_status": "NOT_A_RUNTIME_PROGRESS_RECORD",
+      "source_gate_text": [
+        "Rank/config provenance visible",
+        "Every exclusion fixture passes",
+        "Overrides and run concurrency handled"
+      ],
+      "checkpoint_and_integration_notes": [
+        "Revisit E13 reviewed-case/ranking integration with actual source attribution when available."
+      ],
+      "references": {
+        "stage_description": "../implementation-playbook-1.0.1/ui/U12/README.md",
+        "stage_prompt": "../implementation-playbook-1.0.1/ui/U12/PROMPT.md",
+        "source_reading_list": "../implementation-playbook-1.0.1/ui/U12/SOURCE-READING-LIST.md"
+      }
+    },
+    {
+      "stage_id": "U13",
+      "title": "Fraud, provider reversal and debt-resolution workspaces",
+      "workstream": "ui",
+      "substage_count": 6,
+      "paired_stage_id": "E13",
+      "declared_stage_dependencies": [
+        "E13"
+      ],
+      "effective_stage_dependencies": [
+        "E13",
+        "U0"
+      ],
+      "substage_dependencies": [
+        {
+          "substage_id": "U13.01",
+          "title": "Fraud signal navigation and investigation queues",
+          "dependencies": [
+            "E13",
+            "U0"
+          ]
+        },
+        {
+          "substage_id": "U13.02",
+          "title": "Risk cases, rules and approved consequences",
+          "dependencies": [
+            "E13",
+            "U0"
+          ]
+        },
+        {
+          "substage_id": "U13.03",
+          "title": "Cross-tenant risk and provider reversal verdicts",
+          "dependencies": [
+            "E13",
+            "U0"
+          ]
+        },
+        {
+          "substage_id": "U13.04",
+          "title": "Debt policy and write-off evidence preparation",
+          "dependencies": [
+            "E13",
+            "U0"
+          ]
+        },
+        {
+          "substage_id": "U13.05",
+          "title": "Write-off approval, execution and recovery race",
+          "dependencies": [
+            "E13",
+            "U0"
+          ]
+        },
+        {
+          "substage_id": "U13.06",
+          "title": "Later external recovery, observations and disputes",
+          "dependencies": [
+            "E13",
+            "U0"
+          ]
+        }
+      ],
+      "suggested_order_position": 28,
+      "session_pair_allocation": {
+        "status": "ALLOCATE_WHEN_DISPATCHED",
+        "pair_id": null,
+        "implementation_label": "S{dispatch_sequence}A",
+        "independent_review_label": "S{dispatch_sequence}B"
+      },
+      "planning_status": "NOT_A_RUNTIME_PROGRESS_RECORD",
+      "source_gate_text": [
+        "All S1–S25 signal families mapped",
+        "Debt policy/loss bearer approval gates explicit",
+        "Independent approvals, recovery race and dispute scenarios complete"
+      ],
+      "checkpoint_and_integration_notes": [
+        "Loss bearer/recovery consent and independent approvals must remain explicit; no UI-generated substitute for required policy."
+      ],
+      "references": {
+        "stage_description": "../implementation-playbook-1.0.1/ui/U13/README.md",
+        "stage_prompt": "../implementation-playbook-1.0.1/ui/U13/PROMPT.md",
+        "source_reading_list": "../implementation-playbook-1.0.1/ui/U13/SOURCE-READING-LIST.md"
+      }
+    },
+    {
+      "stage_id": "U14",
+      "title": "Reporting, statements, support and SaaS business performance",
+      "workstream": "ui",
+      "substage_count": 13,
+      "paired_stage_id": "E14",
+      "declared_stage_dependencies": [
+        "E14"
+      ],
+      "effective_stage_dependencies": [
+        "E14",
+        "U0"
+      ],
+      "substage_dependencies": [
+        {
+          "substage_id": "U14.01",
+          "title": "Report catalog and common query controls",
+          "dependencies": [
+            "E14",
+            "U0"
+          ]
+        },
+        {
+          "substage_id": "U14.02",
+          "title": "Operational and payment-financial reports",
+          "dependencies": [
+            "E14",
+            "U0"
+          ]
+        },
+        {
+          "substage_id": "U14.03",
+          "title": "Funding, performance, risk and staff-resolution reports",
+          "dependencies": [
+            "E14",
+            "U0"
+          ]
+        },
+        {
+          "substage_id": "U14.04",
+          "title": "Corrections, provider reversal, debt and transfer reports",
+          "dependencies": [
+            "E14",
+            "U0"
+          ]
+        },
+        {
+          "substage_id": "U14.05",
+          "title": "Daily statements, availability and pinned final revisions",
+          "dependencies": [
+            "E14",
+            "U0"
+          ]
+        },
+        {
+          "substage_id": "U14.06",
+          "title": "Statement notices and evidence-backed replacement",
+          "dependencies": [
+            "E14",
+            "U0"
+          ]
+        },
+        {
+          "substage_id": "U14.07",
+          "title": "Daily float-control closing and evidence ties",
+          "dependencies": [
+            "E14",
+            "U0"
+          ]
+        },
+        {
+          "substage_id": "U14.08",
+          "title": "Monthly control artifact and completeness",
+          "dependencies": [
+            "E14",
+            "U0"
+          ]
+        },
+        {
+          "substage_id": "U14.09",
+          "title": "Export jobs, download authentication and retention",
+          "dependencies": [
+            "E14",
+            "U0"
+          ]
+        },
+        {
+          "substage_id": "U14.10",
+          "title": "Support lookup, immutable timeline and safe notes",
+          "dependencies": [
+            "E14",
+            "U0"
+          ]
+        },
+        {
+          "substage_id": "U14.11",
+          "title": "Audit browser and before-after evidence",
+          "dependencies": [
+            "E14",
+            "U0"
+          ]
+        },
+        {
+          "substage_id": "U14.12",
+          "title": "SaaS operational performance and attention",
+          "dependencies": [
+            "E14",
+            "U0"
+          ]
+        },
+        {
+          "substage_id": "U14.13",
+          "title": "SaaS commercial performance availability",
+          "dependencies": [
+            "E14",
+            "U0"
+          ]
+        }
+      ],
+      "suggested_order_position": 30,
+      "session_pair_allocation": {
+        "status": "ALLOCATE_WHEN_DISPATCHED",
+        "pair_id": null,
+        "implementation_label": "S{dispatch_sequence}A",
+        "independent_review_label": "S{dispatch_sequence}B"
+      },
+      "planning_status": "NOT_A_RUNTIME_PROGRESS_RECORD",
+      "source_gate_text": [
+        "Every report family and basis mapped to source",
+        "OPEN/CLOSING/FINAL and durable corrections verified",
+        "Commercial activation stays independently source/policy-gated"
+      ],
+      "checkpoint_and_integration_notes": [
+        "Operational reporting can proceed independently of commercial-source activation. Every enabled report family still needs actual capture/publication and UI evidence."
+      ],
+      "references": {
+        "stage_description": "../implementation-playbook-1.0.1/ui/U14/README.md",
+        "stage_prompt": "../implementation-playbook-1.0.1/ui/U14/PROMPT.md",
+        "source_reading_list": "../implementation-playbook-1.0.1/ui/U14/SOURCE-READING-LIST.md"
+      }
+    },
+    {
+      "stage_id": "U15",
+      "title": "Health, reconciliation and emergency controls",
+      "workstream": "ui",
+      "substage_count": 5,
+      "paired_stage_id": "E15",
+      "declared_stage_dependencies": [
+        "E15"
+      ],
+      "effective_stage_dependencies": [
+        "E15",
+        "U0"
+      ],
+      "substage_dependencies": [
+        {
+          "substage_id": "U15.01",
+          "title": "Tenant and platform health centers",
+          "dependencies": [
+            "E15",
+            "U0"
+          ]
+        },
+        {
+          "substage_id": "U15.02",
+          "title": "Reconciliation results and reporting-capture incidents",
+          "dependencies": [
+            "E15",
+            "U0"
+          ]
+        },
+        {
+          "substage_id": "U15.03",
+          "title": "Tenant emergency activation, preview and history",
+          "dependencies": [
+            "E15",
+            "U0"
+          ]
+        },
+        {
+          "substage_id": "U15.04",
+          "title": "Platform rail/provider-wide controls and financial stops",
+          "dependencies": [
+            "E15",
+            "U0"
+          ]
+        },
+        {
+          "substage_id": "U15.05",
+          "title": "Operational runbook links and alert routing",
+          "dependencies": [
+            "E15",
+            "U0"
+          ]
+        }
+      ],
+      "suggested_order_position": 32,
+      "session_pair_allocation": {
+        "status": "ALLOCATE_WHEN_DISPATCHED",
+        "pair_id": null,
+        "implementation_label": "S{dispatch_sequence}A",
+        "independent_review_label": "S{dispatch_sequence}B"
+      },
+      "planning_status": "NOT_A_RUNTIME_PROGRESS_RECORD",
+      "source_gate_text": [
+        "All seven emergency dimensions represented",
+        "Frozen/claimed/exception exclusions verified",
+        "Reconciliation issues route to explicit runbooks"
+      ],
+      "checkpoint_and_integration_notes": [
+        "Complete every source-defined substage and gate with the actual integrated backend/UI contracts; provisional design evidence does not count as runtime acceptance."
+      ],
+      "references": {
+        "stage_description": "../implementation-playbook-1.0.1/ui/U15/README.md",
+        "stage_prompt": "../implementation-playbook-1.0.1/ui/U15/PROMPT.md",
+        "source_reading_list": "../implementation-playbook-1.0.1/ui/U15/SOURCE-READING-LIST.md"
+      }
+    },
+    {
+      "stage_id": "U16",
+      "title": "UI hardening and full-surface acceptance",
+      "workstream": "ui",
+      "substage_count": 5,
+      "paired_stage_id": "E16",
+      "declared_stage_dependencies": [
+        "E16"
+      ],
+      "effective_stage_dependencies": [
+        "E16",
+        "U0"
+      ],
+      "substage_dependencies": [
+        {
+          "substage_id": "U16.01",
+          "title": "Accessibility, responsiveness and localization qualification",
+          "dependencies": [
+            "E16",
+            "U0"
+          ]
+        },
+        {
+          "substage_id": "U16.02",
+          "title": "PWA install, bank switching and safe updates",
+          "dependencies": [
+            "E16",
+            "U0"
+          ]
+        },
+        {
+          "substage_id": "U16.03",
+          "title": "Security, sessions, files and leakage qualification",
+          "dependencies": [
+            "E16",
+            "U0"
+          ]
+        },
+        {
+          "substage_id": "U16.04",
+          "title": "Performance, weak networks and financial races",
+          "dependencies": [
+            "E16",
+            "U0"
+          ]
+        },
+        {
+          "substage_id": "U16.05",
+          "title": "End-to-end feature and contract completion audit",
+          "dependencies": [
+            "E16",
+            "U0"
+          ]
+        }
+      ],
+      "suggested_order_position": 34,
+      "session_pair_allocation": {
+        "status": "ALLOCATE_WHEN_DISPATCHED",
+        "pair_id": null,
+        "implementation_label": "S{dispatch_sequence}A",
+        "independent_review_label": "S{dispatch_sequence}B"
+      },
+      "planning_status": "NOT_A_RUNTIME_PROGRESS_RECORD",
+      "source_gate_text": [
+        "Every screen/action test has executed evidence",
+        "Zero critical/high security findings per release gate",
+        "Full matrix includes release 2.0/2.1 additions and no waived financial invariant"
+      ],
+      "checkpoint_and_integration_notes": [
+        "Full-surface acceptance must cover the implemented screens/actions across all applicable roles/apps. Recheck affected browser/security evidence after real adapter or candidate changes."
+      ],
+      "references": {
+        "stage_description": "../implementation-playbook-1.0.1/ui/U16/README.md",
+        "stage_prompt": "../implementation-playbook-1.0.1/ui/U16/PROMPT.md",
+        "source_reading_list": "../implementation-playbook-1.0.1/ui/U16/SOURCE-READING-LIST.md"
+      }
+    },
+    {
+      "stage_id": "U17",
+      "title": "Provider certification and integration UX",
+      "workstream": "ui",
+      "substage_count": 3,
+      "paired_stage_id": "E17",
+      "declared_stage_dependencies": [
+        "E17"
+      ],
+      "effective_stage_dependencies": [
+        "E17",
+        "U0"
+      ],
+      "substage_dependencies": [
+        {
+          "substage_id": "U17.01",
+          "title": "Certification status and evidence checklist",
+          "dependencies": [
+            "E17",
+            "U0"
+          ]
+        },
+        {
+          "substage_id": "U17.02",
+          "title": "Tenant developer sandbox and embed verification",
+          "dependencies": [
+            "E17",
+            "U0"
+          ]
+        },
+        {
+          "substage_id": "U17.03",
+          "title": "Final statements and webhook/status consumer UX certification",
+          "dependencies": [
+            "E17",
+            "U0"
+          ]
+        }
+      ],
+      "suggested_order_position": 36,
+      "session_pair_allocation": {
+        "status": "ALLOCATE_WHEN_DISPATCHED",
+        "pair_id": null,
+        "implementation_label": "S{dispatch_sequence}A",
+        "independent_review_label": "S{dispatch_sequence}B"
+      },
+      "planning_status": "NOT_A_RUNTIME_PROGRESS_RECORD",
+      "source_gate_text": [
+        "Every real adapter capability bound to provider evidence",
+        "Sandbox scenario evidence accepted",
+        "Unconfirmed Paydrom remains fail-closed"
+      ],
+      "checkpoint_and_integration_notes": [
+        "Real-provider capability displays and sandbox evidence must match verified backend certification records; unknown semantics remain fail-closed."
+      ],
+      "references": {
+        "stage_description": "../implementation-playbook-1.0.1/ui/U17/README.md",
+        "stage_prompt": "../implementation-playbook-1.0.1/ui/U17/PROMPT.md",
+        "source_reading_list": "../implementation-playbook-1.0.1/ui/U17/SOURCE-READING-LIST.md"
+      }
+    },
+    {
+      "stage_id": "U18",
+      "title": "Onboarding, training and production UI readiness",
+      "workstream": "ui",
+      "substage_count": 5,
+      "paired_stage_id": "E18",
+      "declared_stage_dependencies": [
+        "E18"
+      ],
+      "effective_stage_dependencies": [
+        "E18",
+        "U0"
+      ],
+      "substage_dependencies": [
+        {
+          "substage_id": "U18.01",
+          "title": "SaaS tenant onboarding and activation checklist",
+          "dependencies": [
+            "E18",
+            "U0"
+          ]
+        },
+        {
+          "substage_id": "U18.02",
+          "title": "Tenant suspension, reactivation and offboarding review",
+          "dependencies": [
+            "E18",
+            "U0"
+          ]
+        },
+        {
+          "substage_id": "U18.03",
+          "title": "Agent operating handbook and contextual help",
+          "dependencies": [
+            "E18",
+            "U0"
+          ]
+        },
+        {
+          "substage_id": "U18.04",
+          "title": "Staff and SaaS operational training",
+          "dependencies": [
+            "E18",
+            "U0"
+          ]
+        },
+        {
+          "substage_id": "U18.05",
+          "title": "UI launch acceptance and support handover",
+          "dependencies": [
+            "E18",
+            "U0"
+          ]
+        }
+      ],
+      "suggested_order_position": 38,
+      "session_pair_allocation": {
+        "status": "ALLOCATE_WHEN_DISPATCHED",
+        "pair_id": null,
+        "implementation_label": "S{dispatch_sequence}A",
+        "independent_review_label": "S{dispatch_sequence}B"
+      },
+      "planning_status": "NOT_A_RUNTIME_PROGRESS_RECORD",
+      "source_gate_text": [
+        "Core onboarding and independent optional gates evidenced",
+        "Role-specific training includes failure/recovery paths",
+        "Production launch checklist remains unchecked until real evidence"
+      ],
+      "checkpoint_and_integration_notes": [
+        "Readiness/training work may proceed from E18 release preparation. Completion requires evidence for all applicable UI gates; combine with E18 and the project-wide gate audit before production launch."
+      ],
+      "references": {
+        "stage_description": "../implementation-playbook-1.0.1/ui/U18/README.md",
+        "stage_prompt": "../implementation-playbook-1.0.1/ui/U18/PROMPT.md",
+        "source_reading_list": "../implementation-playbook-1.0.1/ui/U18/SOURCE-READING-LIST.md"
+      }
+    }
+  ],
+  "previous_source": {
+    "playbook_version": "1.0.0",
+    "normative_source_release": "2.1.0",
+    "catalog_path": "../implementation-playbook-1.0.0/registers/CATALOG.json",
+    "catalog_sha256": "820e9a148edfdac81573600d5eb6bab5ba910f0bd89be89ac2cfaf4d43af8f0a",
+    "dependency_guide_path": "../implementation-playbook-1.0.0/governance/DEPENDENCIES-AND-SCHEDULING.md",
+    "dependency_guide_sha256": "c5a0eacc8f940fc76c76d082aedbed4906b55002b52d0a01be98fbb380dfbc50",
+    "scope_note": "Derived from the stable 1.0.0 catalog/guide requested for this plan. A concurrent 1.0.1 correction is not presumed approved; revalidate this plan against its final approved catalog before relying on changed mappings or gates."
+  },
+  "updated_at_utc": "2026-09-09T01:19:46.8489667Z"
+}

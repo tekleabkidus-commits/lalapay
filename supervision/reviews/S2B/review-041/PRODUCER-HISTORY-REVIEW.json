@@ -1,0 +1,692 @@
+{
+  "runs": [
+    {
+      "run": "prototype-20260909T211854Z",
+      "inputs": 142,
+      "pass": 0,
+      "fail": 9,
+      "commands": [
+        {
+          "command": [
+            "npm",
+            "run",
+            "typecheck"
+          ],
+          "cwd": "C:\\Users\\Kidus\\Documents\\ChatGPT\\Lapay\\frontend\\.verification\\metric-context-041-prototype-20260909T211854Z\\frontend",
+          "start": "2026-09-09T21:18:55.330961+00:00",
+          "end": "2026-09-09T21:19:01.078605+00:00",
+          "exitCode": 0,
+          "stdoutSha256": "920dd0a167c6bce0d87dfd7108c88d3238eb0df1815165af70b08b781bfea458",
+          "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "command": [
+            "npm",
+            "run",
+            "check:boundaries"
+          ],
+          "cwd": "C:\\Users\\Kidus\\Documents\\ChatGPT\\Lapay\\frontend\\.verification\\metric-context-041-prototype-20260909T211854Z\\frontend",
+          "start": "2026-09-09T21:19:01.080037+00:00",
+          "end": "2026-09-09T21:19:02.233379+00:00",
+          "exitCode": 0,
+          "stdoutSha256": "1db81081c17da8e8882adc76717b439525fe08af3aa9b24d8d20eb93422d435a",
+          "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "command": [
+            "npx",
+            "playwright",
+            "test",
+            "--config",
+            "playwright.repair.config.ts"
+          ],
+          "cwd": "C:\\Users\\Kidus\\Documents\\ChatGPT\\Lapay\\frontend\\.verification\\metric-context-041-prototype-20260909T211854Z\\frontend",
+          "start": "2026-09-09T21:19:02.241172+00:00",
+          "end": "2026-09-09T21:20:48.769019+00:00",
+          "exitCode": 1,
+          "stdoutSha256": "eab73302df08fa68625bd505346d1bba9e07761f87ce388f68df3f8efe3c38d1",
+          "stderrSha256": "905a4b49a3e8cad82610483711007731a8b3229f39a98528f112210e5fa43ffc"
+        }
+      ],
+      "observations": 9,
+      "failures": [
+        {
+          "title": "stale metric at 390 withholds a number without nonblank observation context",
+          "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator:  locator('#metric-example').locator('.metric-value')\nExpected: \u001b[32m\"Unavailable\"\u001b[39m\nReceived: \u001b[31m\"1,234.50 ETB\"\u001b[39m\nTimeout:  3000ms\n\nCall log:\n\u001b[2m  - Expect \"toHaveText\" locator('#metric-example').locator('.metric-value') with timeout 3000ms\u001b[22m\n\u001b[2m  - waiting for locator('#metric-example').locator('.metric-value')\u001b[22m\n\u001b[2m    10 × locator resolved to <strong class=\"metric-value\">1,234.50 ETB</strong>\u001b[22m\n\u001b[2m       - unexpected value \"1,234.50 ETB\"\u001b[22m\n"
+        },
+        {
+          "title": "metric at 390 preserves zero and source availability through transitions",
+          "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveCount\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator:  locator('#metric-example').locator('.badge')\nExpected: \u001b[32m0\u001b[39m\nReceived: \u001b[31m1\u001b[39m\nTimeout:  3000ms\n\nCall log:\n\u001b[2m  - Expect \"toHaveCount\" locator('#metric-example').locator('.badge') with timeout 3000ms\u001b[22m\n\u001b[2m  - waiting for locator('#metric-example').locator('.badge')\u001b[22m\n\u001b[2m    10 × locator resolved to 1 element\u001b[22m\n\u001b[2m       - unexpected value \"1\"\u001b[22m\n"
+        },
+        {
+          "title": "expanded metric context at 390 preserves layout focus and safe unavailable copy",
+          "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator:  locator('#metric-example').locator('.metric-value')\nExpected: \u001b[32m\"Unavailable Unavailable\"\u001b[39m\nReceived: \u001b[31m\"1,234.50 ETB\"\u001b[39m\nTimeout:  3000ms\n\nCall log:\n\u001b[2m  - Expect \"toHaveText\" locator('#metric-example').locator('.metric-value') with timeout 3000ms\u001b[22m\n\u001b[2m  - waiting for locator('#metric-example').locator('.metric-value')\u001b[22m\n\u001b[2m    10 × locator resolved to <strong class=\"metric-value\">1,234.50 ETB</strong>\u001b[22m\n\u001b[2m       - unexpected value \"1,234.50 ETB\"\u001b[22m\n"
+        },
+        {
+          "title": "stale metric at 800 withholds a number without nonblank observation context",
+          "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator:  locator('#metric-example').locator('.metric-value')\nExpected: \u001b[32m\"Unavailable\"\u001b[39m\nReceived: \u001b[31m\"1,234.50 ETB\"\u001b[39m\nTimeout:  3000ms\n\nCall log:\n\u001b[2m  - Expect \"toHaveText\" locator('#metric-example').locator('.metric-value') with timeout 3000ms\u001b[22m\n\u001b[2m  - waiting for locator('#metric-example').locator('.metric-value')\u001b[22m\n\u001b[2m    10 × locator resolved to <strong class=\"metric-value\">1,234.50 ETB</strong>\u001b[22m\n\u001b[2m       - unexpected value \"1,234.50 ETB\"\u001b[22m\n"
+        },
+        {
+          "title": "metric at 800 preserves zero and source availability through transitions",
+          "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveCount\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator:  locator('#metric-example').locator('.badge')\nExpected: \u001b[32m0\u001b[39m\nReceived: \u001b[31m1\u001b[39m\nTimeout:  3000ms\n\nCall log:\n\u001b[2m  - Expect \"toHaveCount\" locator('#metric-example').locator('.badge') with timeout 3000ms\u001b[22m\n\u001b[2m  - waiting for locator('#metric-example').locator('.badge')\u001b[22m\n\u001b[2m    10 × locator resolved to 1 element\u001b[22m\n\u001b[2m       - unexpected value \"1\"\u001b[22m\n"
+        },
+        {
+          "title": "expanded metric context at 800 preserves layout focus and safe unavailable copy",
+          "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator:  locator('#metric-example').locator('.metric-value')\nExpected: \u001b[32m\"Unavailable Unavailable\"\u001b[39m\nReceived: \u001b[31m\"1,234.50 ETB\"\u001b[39m\nTimeout:  3000ms\n\nCall log:\n\u001b[2m  - Expect \"toHaveText\" locator('#metric-example').locator('.metric-value') with timeout 3000ms\u001b[22m\n\u001b[2m  - waiting for locator('#metric-example').locator('.metric-value')\u001b[22m\n\u001b[2m    10 × locator resolved to <strong class=\"metric-value\">1,234.50 ETB</strong>\u001b[22m\n\u001b[2m       - unexpected value \"1,234.50 ETB\"\u001b[22m\n"
+        },
+        {
+          "title": "stale metric at 1280 withholds a number without nonblank observation context",
+          "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator:  locator('#metric-example').locator('.metric-value')\nExpected: \u001b[32m\"Unavailable\"\u001b[39m\nReceived: \u001b[31m\"1,234.50 ETB\"\u001b[39m\nTimeout:  3000ms\n\nCall log:\n\u001b[2m  - Expect \"toHaveText\" locator('#metric-example').locator('.metric-value') with timeout 3000ms\u001b[22m\n\u001b[2m  - waiting for locator('#metric-example').locator('.metric-value')\u001b[22m\n\u001b[2m    10 × locator resolved to <strong class=\"metric-value\">1,234.50 ETB</strong>\u001b[22m\n\u001b[2m       - unexpected value \"1,234.50 ETB\"\u001b[22m\n"
+        },
+        {
+          "title": "metric at 1280 preserves zero and source availability through transitions",
+          "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveCount\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator:  locator('#metric-example').locator('.badge')\nExpected: \u001b[32m0\u001b[39m\nReceived: \u001b[31m1\u001b[39m\nTimeout:  3000ms\n\nCall log:\n\u001b[2m  - Expect \"toHaveCount\" locator('#metric-example').locator('.badge') with timeout 3000ms\u001b[22m\n\u001b[2m  - waiting for locator('#metric-example').locator('.badge')\u001b[22m\n\u001b[2m    10 × locator resolved to 1 element\u001b[22m\n\u001b[2m       - unexpected value \"1\"\u001b[22m\n"
+        },
+        {
+          "title": "expanded metric context at 1280 preserves layout focus and safe unavailable copy",
+          "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator:  locator('#metric-example').locator('.metric-value')\nExpected: \u001b[32m\"Unavailable Unavailable\"\u001b[39m\nReceived: \u001b[31m\"1,234.50 ETB\"\u001b[39m\nTimeout:  3000ms\n\nCall log:\n\u001b[2m  - Expect \"toHaveText\" locator('#metric-example').locator('.metric-value') with timeout 3000ms\u001b[22m\n\u001b[2m  - waiting for locator('#metric-example').locator('.metric-value')\u001b[22m\n\u001b[2m    10 × locator resolved to <strong class=\"metric-value\">1,234.50 ETB</strong>\u001b[22m\n\u001b[2m       - unexpected value \"1,234.50 ETB\"\u001b[22m\n"
+        }
+      ]
+    },
+    {
+      "run": "prototype-20260909T212124Z",
+      "inputs": 142,
+      "pass": 9,
+      "fail": 0,
+      "commands": [
+        {
+          "command": [
+            "npm",
+            "run",
+            "typecheck"
+          ],
+          "cwd": "C:\\Users\\Kidus\\Documents\\ChatGPT\\Lapay\\frontend\\.verification\\metric-context-041-prototype-20260909T212124Z\\frontend",
+          "start": "2026-09-09T21:21:24.568118+00:00",
+          "end": "2026-09-09T21:21:30.818024+00:00",
+          "exitCode": 0,
+          "stdoutSha256": "920dd0a167c6bce0d87dfd7108c88d3238eb0df1815165af70b08b781bfea458",
+          "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "command": [
+            "npm",
+            "run",
+            "check:boundaries"
+          ],
+          "cwd": "C:\\Users\\Kidus\\Documents\\ChatGPT\\Lapay\\frontend\\.verification\\metric-context-041-prototype-20260909T212124Z\\frontend",
+          "start": "2026-09-09T21:21:30.820493+00:00",
+          "end": "2026-09-09T21:21:32.120170+00:00",
+          "exitCode": 0,
+          "stdoutSha256": "1db81081c17da8e8882adc76717b439525fe08af3aa9b24d8d20eb93422d435a",
+          "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "command": [
+            "npx",
+            "playwright",
+            "test",
+            "--config",
+            "playwright.repair.config.ts"
+          ],
+          "cwd": "C:\\Users\\Kidus\\Documents\\ChatGPT\\Lapay\\frontend\\.verification\\metric-context-041-prototype-20260909T212124Z\\frontend",
+          "start": "2026-09-09T21:21:32.123690+00:00",
+          "end": "2026-09-09T21:21:57.156308+00:00",
+          "exitCode": 0,
+          "stdoutSha256": "1f902c0dc2ef2b14a01978e7a5f779516527aafee7eebdb80d4d5674c745139b",
+          "stderrSha256": "c62bc6da7de5559c57c101b55404ee1a8710726319dbaad8df8f66d8fea1b8f3"
+        }
+      ],
+      "observations": 9,
+      "failures": []
+    },
+    {
+      "run": "prototype-20260909T212226Z",
+      "inputs": 142,
+      "pass": 9,
+      "fail": 0,
+      "commands": [
+        {
+          "command": [
+            "npm",
+            "run",
+            "typecheck"
+          ],
+          "cwd": "C:\\Users\\Kidus\\Documents\\ChatGPT\\Lapay\\frontend\\.verification\\metric-context-041-prototype-20260909T212226Z\\frontend",
+          "start": "2026-09-09T21:22:27.448557+00:00",
+          "end": "2026-09-09T21:22:36.204928+00:00",
+          "exitCode": 0,
+          "stdoutSha256": "920dd0a167c6bce0d87dfd7108c88d3238eb0df1815165af70b08b781bfea458",
+          "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "command": [
+            "npm",
+            "run",
+            "check:boundaries"
+          ],
+          "cwd": "C:\\Users\\Kidus\\Documents\\ChatGPT\\Lapay\\frontend\\.verification\\metric-context-041-prototype-20260909T212226Z\\frontend",
+          "start": "2026-09-09T21:22:36.207609+00:00",
+          "end": "2026-09-09T21:22:37.299104+00:00",
+          "exitCode": 0,
+          "stdoutSha256": "1db81081c17da8e8882adc76717b439525fe08af3aa9b24d8d20eb93422d435a",
+          "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "command": [
+            "npx",
+            "playwright",
+            "test",
+            "--config",
+            "playwright.repair.config.ts"
+          ],
+          "cwd": "C:\\Users\\Kidus\\Documents\\ChatGPT\\Lapay\\frontend\\.verification\\metric-context-041-prototype-20260909T212226Z\\frontend",
+          "start": "2026-09-09T21:22:37.302117+00:00",
+          "end": "2026-09-09T21:23:20.369377+00:00",
+          "exitCode": 0,
+          "stdoutSha256": "3b6681d77dbae9c85523b433056f53d10f4d736bf2ed1a58e338cd5984eca3d7",
+          "stderrSha256": "ce02adc52639b58a31539aaed7647539cfc6b6b7cf1853af9a418c83a2d4c729"
+        }
+      ],
+      "observations": 9,
+      "failures": []
+    },
+    {
+      "run": "20260909T212511Z",
+      "inputs": 142,
+      "pass": 253,
+      "fail": 1,
+      "commands": [
+        {
+          "command": [
+            "npm",
+            "run",
+            "typecheck"
+          ],
+          "cwd": "C:\\Users\\Kidus\\Documents\\ChatGPT\\Lapay\\frontend\\.verification\\preparation-041-20260909T212511Z\\frontend",
+          "start": "2026-09-09T21:25:12.164455+00:00",
+          "end": "2026-09-09T21:25:16.795552+00:00",
+          "exitCode": 0,
+          "stdout": "01-stdout.log",
+          "stdoutSha256": "920dd0a167c6bce0d87dfd7108c88d3238eb0df1815165af70b08b781bfea458",
+          "stderr": "01-stderr.log",
+          "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "command": [
+            "npm",
+            "run",
+            "check:boundaries"
+          ],
+          "cwd": "C:\\Users\\Kidus\\Documents\\ChatGPT\\Lapay\\frontend\\.verification\\preparation-041-20260909T212511Z\\frontend",
+          "start": "2026-09-09T21:25:16.797351+00:00",
+          "end": "2026-09-09T21:25:17.820970+00:00",
+          "exitCode": 0,
+          "stdout": "02-stdout.log",
+          "stdoutSha256": "1db81081c17da8e8882adc76717b439525fe08af3aa9b24d8d20eb93422d435a",
+          "stderr": "02-stderr.log",
+          "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "command": [
+            "npm",
+            "test"
+          ],
+          "cwd": "C:\\Users\\Kidus\\Documents\\ChatGPT\\Lapay\\frontend\\.verification\\preparation-041-20260909T212511Z\\frontend",
+          "start": "2026-09-09T21:25:17.822639+00:00",
+          "end": "2026-09-09T21:25:19.623342+00:00",
+          "exitCode": 0,
+          "stdout": "03-stdout.log",
+          "stdoutSha256": "6fe27923e116f7655c9e83b6479ce7e22b78fe361bc492ee0d2197aff4b2ef4f",
+          "stderr": "03-stderr.log",
+          "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "command": [
+            "npm",
+            "run",
+            "build"
+          ],
+          "cwd": "C:\\Users\\Kidus\\Documents\\ChatGPT\\Lapay\\frontend\\.verification\\preparation-041-20260909T212511Z\\frontend",
+          "start": "2026-09-09T21:25:19.625043+00:00",
+          "end": "2026-09-09T21:25:22.969501+00:00",
+          "exitCode": 0,
+          "stdout": "04-stdout.log",
+          "stdoutSha256": "a7856fc74ce137bf721e1ddcdeeed5c8c94aff865219e9892514b8b74bec664c",
+          "stderr": "04-stderr.log",
+          "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "command": [
+            "npm",
+            "run",
+            "check:artifacts"
+          ],
+          "cwd": "C:\\Users\\Kidus\\Documents\\ChatGPT\\Lapay\\frontend\\.verification\\preparation-041-20260909T212511Z\\frontend",
+          "start": "2026-09-09T21:25:22.971047+00:00",
+          "end": "2026-09-09T21:25:23.709418+00:00",
+          "exitCode": 0,
+          "stdout": "05-stdout.log",
+          "stdoutSha256": "f82cdc2c1918a8792a1e06d24387721d2fbdedc7fcd112a829a9ddbbe5154822",
+          "stderr": "05-stderr.log",
+          "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "command": [
+            "npm",
+            "run",
+            "test:browser"
+          ],
+          "cwd": "C:\\Users\\Kidus\\Documents\\ChatGPT\\Lapay\\frontend\\.verification\\preparation-041-20260909T212511Z\\frontend",
+          "start": "2026-09-09T21:25:23.711024+00:00",
+          "end": "2026-09-09T21:34:31.776973+00:00",
+          "exitCode": 1,
+          "stdout": "06-stdout.log",
+          "stdoutSha256": "4e71258b6aa4a6a6c581b45b8cac33663134b4502adda7e2b2467c32765a8d42",
+          "stderr": "06-stderr.log",
+          "stderrSha256": "f92529ac2ee39ff7418d1d0134736b712d4a2542e3cb709c226dd3b9b12a09d2"
+        }
+      ],
+      "observations": 9,
+      "failures": [
+        {
+          "title": "shared copy pack updates built-in labels and interpolation without declaring a tenant language",
+          "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: getByText('Unavailable Unavailable', { exact: true })\nExpected: visible\nError: strict mode violation: getByText('Unavailable Unavailable', { exact: true }) resolved to 2 elements:\n    1) <strong class=\"metric-value\">Unavailable Unavailable</strong> aka getByRole('article').filter({ hasText: 'Missing exampleUnavailable' }).getByRole('strong')\n    2) <strong class=\"metric-value\">Unavailable Unavailable</strong> aka getByRole('article').filter({ hasText: 'Stale exampleUnavailable' }).getByRole('strong')\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" getByText('Unavailable Unavailable', { exact: true }) with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for getByText('Unavailable Unavailable', { exact: true })\u001b[22m\n"
+        }
+      ]
+    },
+    {
+      "run": "legacy-prototype-20260909T213619Z",
+      "inputs": 142,
+      "pass": 1,
+      "fail": 0,
+      "commands": [
+        {
+          "command": [
+            "npm",
+            "run",
+            "typecheck"
+          ],
+          "cwd": "C:\\Users\\Kidus\\Documents\\ChatGPT\\Lapay\\frontend\\.verification\\metric-context-041-legacy-prototype-20260909T213619Z\\frontend",
+          "start": "2026-09-09T21:36:19.989522+00:00",
+          "end": "2026-09-09T21:36:24.469197+00:00",
+          "exitCode": 0,
+          "stdoutSha256": "920dd0a167c6bce0d87dfd7108c88d3238eb0df1815165af70b08b781bfea458",
+          "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "command": [
+            "npm",
+            "run",
+            "check:boundaries"
+          ],
+          "cwd": "C:\\Users\\Kidus\\Documents\\ChatGPT\\Lapay\\frontend\\.verification\\metric-context-041-legacy-prototype-20260909T213619Z\\frontend",
+          "start": "2026-09-09T21:36:24.469851+00:00",
+          "end": "2026-09-09T21:36:25.491110+00:00",
+          "exitCode": 0,
+          "stdoutSha256": "1db81081c17da8e8882adc76717b439525fe08af3aa9b24d8d20eb93422d435a",
+          "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "command": [
+            "npx",
+            "playwright",
+            "test",
+            "--config",
+            "playwright.repair.config.ts"
+          ],
+          "cwd": "C:\\Users\\Kidus\\Documents\\ChatGPT\\Lapay\\frontend\\.verification\\metric-context-041-legacy-prototype-20260909T213619Z\\frontend",
+          "start": "2026-09-09T21:36:25.491869+00:00",
+          "end": "2026-09-09T21:36:31.834057+00:00",
+          "exitCode": 0,
+          "stdoutSha256": "15d8ea1b05b458f963c3b301f0de9a10659766d96fc2820573fd75c830ab46d7",
+          "stderrSha256": "a7587e0d3f1d8ef95d3b111de19b76c5f158670e194d7a478173ea7eeb4cea9d"
+        }
+      ],
+      "observations": 0,
+      "failures": []
+    },
+    {
+      "run": "20260909T213739Z",
+      "inputs": 142,
+      "pass": 254,
+      "fail": 0,
+      "commands": [
+        {
+          "command": [
+            "npm",
+            "run",
+            "typecheck"
+          ],
+          "cwd": "C:\\Users\\Kidus\\Documents\\ChatGPT\\Lapay\\frontend\\.verification\\preparation-041-20260909T213739Z\\frontend",
+          "start": "2026-09-09T21:37:40.223245+00:00",
+          "end": "2026-09-09T21:37:46.462864+00:00",
+          "exitCode": 0,
+          "stdout": "01-stdout.log",
+          "stdoutSha256": "920dd0a167c6bce0d87dfd7108c88d3238eb0df1815165af70b08b781bfea458",
+          "stderr": "01-stderr.log",
+          "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "command": [
+            "npm",
+            "run",
+            "check:boundaries"
+          ],
+          "cwd": "C:\\Users\\Kidus\\Documents\\ChatGPT\\Lapay\\frontend\\.verification\\preparation-041-20260909T213739Z\\frontend",
+          "start": "2026-09-09T21:37:46.464063+00:00",
+          "end": "2026-09-09T21:37:47.693520+00:00",
+          "exitCode": 0,
+          "stdout": "02-stdout.log",
+          "stdoutSha256": "1db81081c17da8e8882adc76717b439525fe08af3aa9b24d8d20eb93422d435a",
+          "stderr": "02-stderr.log",
+          "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "command": [
+            "npm",
+            "test"
+          ],
+          "cwd": "C:\\Users\\Kidus\\Documents\\ChatGPT\\Lapay\\frontend\\.verification\\preparation-041-20260909T213739Z\\frontend",
+          "start": "2026-09-09T21:37:47.694283+00:00",
+          "end": "2026-09-09T21:37:49.782265+00:00",
+          "exitCode": 0,
+          "stdout": "03-stdout.log",
+          "stdoutSha256": "9497c39634b24decb5e8442d10f3b57a79498d6df2cd5469fbf861b123ef4154",
+          "stderr": "03-stderr.log",
+          "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "command": [
+            "npm",
+            "run",
+            "build"
+          ],
+          "cwd": "C:\\Users\\Kidus\\Documents\\ChatGPT\\Lapay\\frontend\\.verification\\preparation-041-20260909T213739Z\\frontend",
+          "start": "2026-09-09T21:37:49.782911+00:00",
+          "end": "2026-09-09T21:37:53.682468+00:00",
+          "exitCode": 0,
+          "stdout": "04-stdout.log",
+          "stdoutSha256": "d07808245ad7102f0f33aa192e586f4024e79689062b29613023176aca9ceec3",
+          "stderr": "04-stderr.log",
+          "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "command": [
+            "npm",
+            "run",
+            "check:artifacts"
+          ],
+          "cwd": "C:\\Users\\Kidus\\Documents\\ChatGPT\\Lapay\\frontend\\.verification\\preparation-041-20260909T213739Z\\frontend",
+          "start": "2026-09-09T21:37:53.683306+00:00",
+          "end": "2026-09-09T21:37:54.435362+00:00",
+          "exitCode": 0,
+          "stdout": "05-stdout.log",
+          "stdoutSha256": "f82cdc2c1918a8792a1e06d24387721d2fbdedc7fcd112a829a9ddbbe5154822",
+          "stderr": "05-stderr.log",
+          "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "command": [
+            "npm",
+            "run",
+            "test:browser"
+          ],
+          "cwd": "C:\\Users\\Kidus\\Documents\\ChatGPT\\Lapay\\frontend\\.verification\\preparation-041-20260909T213739Z\\frontend",
+          "start": "2026-09-09T21:37:54.436719+00:00",
+          "end": "2026-09-09T21:44:48.942562+00:00",
+          "exitCode": 0,
+          "stdout": "06-stdout.log",
+          "stdoutSha256": "e7d5f395c6810ecf4e20bff38c8a6160d50a8fda9d1c76166ef4010ff466d884",
+          "stderr": "06-stderr.log",
+          "stderrSha256": "7224e807447d769dda07f6bb019b19bafec2218ed1c6d7cb980f5e05531dac3c"
+        }
+      ],
+      "observations": 9,
+      "failures": []
+    }
+  ],
+  "failureTraces": [
+    {
+      "path": "prototype-20260909T211854Z/test-results/metric-context-stale-metri-f5a2c-onblank-observation-context/trace.zip",
+      "sha256": "89516488d9b87116a88cbed55c2061f06744a9af7423f4b0eac7b6a336b56623",
+      "errors": [
+        {
+          "type": "after",
+          "callId": "expect@49",
+          "endTime": 8913.643,
+          "annotations": [],
+          "error": {
+            "name": "",
+            "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator:  locator('#metric-example').locator('.metric-value')\nExpected: \u001b[32m\"Unavailable\"\u001b[39m\nReceived: \u001b[31m\"1,234.50 ETB\"\u001b[39m\nTimeout:  3000ms\n\nCall log:\n\u001b[2m  - Expect \"toHaveText\" locator('#metric-example').locator('.metric-value') with timeout 3000ms\u001b[22m\n\u001b[2m  - waiting for locator('#metric-example').locator('.metric-value')\u001b[22m\n\u001b[2m    10 × locator resolved to <strong class=\"metric-value\">1,234.50 ETB</strong>\u001b[22m\n\u001b[2m       - unexpected value \"1,234.50 ETB\"\u001b[22m\n",
+            "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator:  locator('#metric-example').locator('.metric-value')\nExpected: \u001b[32m\"Unavailable\"\u001b[39m\nReceived: \u001b[31m\"1,234.50 ETB\"\u001b[39m\nTimeout:  3000ms\n\nCall log:\n\u001b[2m  - Expect \"toHaveText\" locator('#metric-example').locator('.metric-value') with timeout 3000ms\u001b[22m\n\u001b[2m  - waiting for locator('#metric-example').locator('.metric-value')\u001b[22m\n\u001b[2m    10 × locator resolved to <strong class=\"metric-value\">1,234.50 ETB</strong>\u001b[22m\n\u001b[2m       - unexpected value \"1,234.50 ETB\"\u001b[22m\n\n    at C:\\Users\\Kidus\\Documents\\ChatGPT\\Lapay\\frontend\\.verification\\metric-context-041-prototype-20260909T211854Z\\frontend\\tests\\browser\\metric-context.spec.ts:11:133"
+          }
+        }
+      ]
+    },
+    {
+      "path": "prototype-20260909T211854Z/test-results/metric-context-metric-at-3-0fbbe-ability-through-transitions/trace.zip",
+      "sha256": "caaecc4784649f6d78b61d8604f164ec133e1a5a46227a95bdd5d4c9f30846db",
+      "errors": [
+        {
+          "type": "after",
+          "callId": "expect@60",
+          "endTime": 19140.124,
+          "annotations": [],
+          "error": {
+            "name": "",
+            "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveCount\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator:  locator('#metric-example').locator('.badge')\nExpected: \u001b[32m0\u001b[39m\nReceived: \u001b[31m1\u001b[39m\nTimeout:  3000ms\n\nCall log:\n\u001b[2m  - Expect \"toHaveCount\" locator('#metric-example').locator('.badge') with timeout 3000ms\u001b[22m\n\u001b[2m  - waiting for locator('#metric-example').locator('.badge')\u001b[22m\n\u001b[2m    10 × locator resolved to 1 element\u001b[22m\n\u001b[2m       - unexpected value \"1\"\u001b[22m\n",
+            "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveCount\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator:  locator('#metric-example').locator('.badge')\nExpected: \u001b[32m0\u001b[39m\nReceived: \u001b[31m1\u001b[39m\nTimeout:  3000ms\n\nCall log:\n\u001b[2m  - Expect \"toHaveCount\" locator('#metric-example').locator('.badge') with timeout 3000ms\u001b[22m\n\u001b[2m  - waiting for locator('#metric-example').locator('.badge')\u001b[22m\n\u001b[2m    10 × locator resolved to 1 element\u001b[22m\n\u001b[2m       - unexpected value \"1\"\u001b[22m\n\n    at C:\\Users\\Kidus\\Documents\\ChatGPT\\Lapay\\frontend\\.verification\\metric-context-041-prototype-20260909T211854Z\\frontend\\tests\\browser\\metric-context.spec.ts:17:190"
+          }
+        }
+      ]
+    },
+    {
+      "path": "prototype-20260909T211854Z/test-results/metric-context-expanded-me-8d628-s-and-safe-unavailable-copy/trace.zip",
+      "sha256": "b98da0dc4d5d2dbc28d42e3cc6ab888befb5b05f06d526edd84ad3895423654a",
+      "errors": [
+        {
+          "type": "after",
+          "callId": "expect@66",
+          "endTime": 27474.995,
+          "annotations": [],
+          "error": {
+            "name": "",
+            "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator:  locator('#metric-example').locator('.metric-value')\nExpected: \u001b[32m\"Unavailable Unavailable\"\u001b[39m\nReceived: \u001b[31m\"1,234.50 ETB\"\u001b[39m\nTimeout:  3000ms\n\nCall log:\n\u001b[2m  - Expect \"toHaveText\" locator('#metric-example').locator('.metric-value') with timeout 3000ms\u001b[22m\n\u001b[2m  - waiting for locator('#metric-example').locator('.metric-value')\u001b[22m\n\u001b[2m    10 × locator resolved to <strong class=\"metric-value\">1,234.50 ETB</strong>\u001b[22m\n\u001b[2m       - unexpected value \"1,234.50 ETB\"\u001b[22m\n",
+            "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator:  locator('#metric-example').locator('.metric-value')\nExpected: \u001b[32m\"Unavailable Unavailable\"\u001b[39m\nReceived: \u001b[31m\"1,234.50 ETB\"\u001b[39m\nTimeout:  3000ms\n\nCall log:\n\u001b[2m  - Expect \"toHaveText\" locator('#metric-example').locator('.metric-value') with timeout 3000ms\u001b[22m\n\u001b[2m  - waiting for locator('#metric-example').locator('.metric-value')\u001b[22m\n\u001b[2m    10 × locator resolved to <strong class=\"metric-value\">1,234.50 ETB</strong>\u001b[22m\n\u001b[2m       - unexpected value \"1,234.50 ETB\"\u001b[22m\n\n    at C:\\Users\\Kidus\\Documents\\ChatGPT\\Lapay\\frontend\\.verification\\metric-context-041-prototype-20260909T211854Z\\frontend\\tests\\browser\\metric-context.spec.ts:24:79"
+          }
+        }
+      ]
+    },
+    {
+      "path": "prototype-20260909T211854Z/test-results/metric-context-stale-metri-c1b00-onblank-observation-context/trace.zip",
+      "sha256": "482b4a4310e909d42b69994c0a5a8cc2e81a42105aca08bd837b7a649d8d8481",
+      "errors": [
+        {
+          "type": "after",
+          "callId": "expect@49",
+          "endTime": 33607.819,
+          "annotations": [],
+          "error": {
+            "name": "",
+            "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator:  locator('#metric-example').locator('.metric-value')\nExpected: \u001b[32m\"Unavailable\"\u001b[39m\nReceived: \u001b[31m\"1,234.50 ETB\"\u001b[39m\nTimeout:  3000ms\n\nCall log:\n\u001b[2m  - Expect \"toHaveText\" locator('#metric-example').locator('.metric-value') with timeout 3000ms\u001b[22m\n\u001b[2m  - waiting for locator('#metric-example').locator('.metric-value')\u001b[22m\n\u001b[2m    10 × locator resolved to <strong class=\"metric-value\">1,234.50 ETB</strong>\u001b[22m\n\u001b[2m       - unexpected value \"1,234.50 ETB\"\u001b[22m\n",
+            "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator:  locator('#metric-example').locator('.metric-value')\nExpected: \u001b[32m\"Unavailable\"\u001b[39m\nReceived: \u001b[31m\"1,234.50 ETB\"\u001b[39m\nTimeout:  3000ms\n\nCall log:\n\u001b[2m  - Expect \"toHaveText\" locator('#metric-example').locator('.metric-value') with timeout 3000ms\u001b[22m\n\u001b[2m  - waiting for locator('#metric-example').locator('.metric-value')\u001b[22m\n\u001b[2m    10 × locator resolved to <strong class=\"metric-value\">1,234.50 ETB</strong>\u001b[22m\n\u001b[2m       - unexpected value \"1,234.50 ETB\"\u001b[22m\n\n    at C:\\Users\\Kidus\\Documents\\ChatGPT\\Lapay\\frontend\\.verification\\metric-context-041-prototype-20260909T211854Z\\frontend\\tests\\browser\\metric-context.spec.ts:11:133"
+          }
+        }
+      ]
+    },
+    {
+      "path": "prototype-20260909T211854Z/test-results/metric-context-metric-at-8-346d2-ability-through-transitions/trace.zip",
+      "sha256": "c49d1c867045f6954c8cb9c53bc6abfd113adaf5de5f058f944832fc34da8f37",
+      "errors": [
+        {
+          "type": "after",
+          "callId": "expect@60",
+          "endTime": 39715.186,
+          "annotations": [],
+          "error": {
+            "name": "",
+            "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveCount\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator:  locator('#metric-example').locator('.badge')\nExpected: \u001b[32m0\u001b[39m\nReceived: \u001b[31m1\u001b[39m\nTimeout:  3000ms\n\nCall log:\n\u001b[2m  - Expect \"toHaveCount\" locator('#metric-example').locator('.badge') with timeout 3000ms\u001b[22m\n\u001b[2m  - waiting for locator('#metric-example').locator('.badge')\u001b[22m\n\u001b[2m    10 × locator resolved to 1 element\u001b[22m\n\u001b[2m       - unexpected value \"1\"\u001b[22m\n",
+            "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveCount\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator:  locator('#metric-example').locator('.badge')\nExpected: \u001b[32m0\u001b[39m\nReceived: \u001b[31m1\u001b[39m\nTimeout:  3000ms\n\nCall log:\n\u001b[2m  - Expect \"toHaveCount\" locator('#metric-example').locator('.badge') with timeout 3000ms\u001b[22m\n\u001b[2m  - waiting for locator('#metric-example').locator('.badge')\u001b[22m\n\u001b[2m    10 × locator resolved to 1 element\u001b[22m\n\u001b[2m       - unexpected value \"1\"\u001b[22m\n\n    at C:\\Users\\Kidus\\Documents\\ChatGPT\\Lapay\\frontend\\.verification\\metric-context-041-prototype-20260909T211854Z\\frontend\\tests\\browser\\metric-context.spec.ts:17:190"
+          }
+        }
+      ]
+    },
+    {
+      "path": "prototype-20260909T211854Z/test-results/metric-context-expanded-me-cac07-s-and-safe-unavailable-copy/trace.zip",
+      "sha256": "24811e157953a402d68a8b4fd5c1979ca25955b57e75be3aea9a6dd5bdf1fbb0",
+      "errors": [
+        {
+          "type": "after",
+          "callId": "expect@66",
+          "endTime": 46505.019,
+          "annotations": [],
+          "error": {
+            "name": "",
+            "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator:  locator('#metric-example').locator('.metric-value')\nExpected: \u001b[32m\"Unavailable Unavailable\"\u001b[39m\nReceived: \u001b[31m\"1,234.50 ETB\"\u001b[39m\nTimeout:  3000ms\n\nCall log:\n\u001b[2m  - Expect \"toHaveText\" locator('#metric-example').locator('.metric-value') with timeout 3000ms\u001b[22m\n\u001b[2m  - waiting for locator('#metric-example').locator('.metric-value')\u001b[22m\n\u001b[2m    10 × locator resolved to <strong class=\"metric-value\">1,234.50 ETB</strong>\u001b[22m\n\u001b[2m       - unexpected value \"1,234.50 ETB\"\u001b[22m\n",
+            "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator:  locator('#metric-example').locator('.metric-value')\nExpected: \u001b[32m\"Unavailable Unavailable\"\u001b[39m\nReceived: \u001b[31m\"1,234.50 ETB\"\u001b[39m\nTimeout:  3000ms\n\nCall log:\n\u001b[2m  - Expect \"toHaveText\" locator('#metric-example').locator('.metric-value') with timeout 3000ms\u001b[22m\n\u001b[2m  - waiting for locator('#metric-example').locator('.metric-value')\u001b[22m\n\u001b[2m    10 × locator resolved to <strong class=\"metric-value\">1,234.50 ETB</strong>\u001b[22m\n\u001b[2m       - unexpected value \"1,234.50 ETB\"\u001b[22m\n\n    at C:\\Users\\Kidus\\Documents\\ChatGPT\\Lapay\\frontend\\.verification\\metric-context-041-prototype-20260909T211854Z\\frontend\\tests\\browser\\metric-context.spec.ts:24:79"
+          }
+        }
+      ]
+    },
+    {
+      "path": "prototype-20260909T211854Z/test-results/metric-context-stale-metri-7315b-onblank-observation-context/trace.zip",
+      "sha256": "56583a0979e92f32fec6cdff7c6a13a3a2b724551be848bcae40a18947b07e3f",
+      "errors": [
+        {
+          "type": "after",
+          "callId": "expect@49",
+          "endTime": 52768.503,
+          "annotations": [],
+          "error": {
+            "name": "",
+            "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator:  locator('#metric-example').locator('.metric-value')\nExpected: \u001b[32m\"Unavailable\"\u001b[39m\nReceived: \u001b[31m\"1,234.50 ETB\"\u001b[39m\nTimeout:  3000ms\n\nCall log:\n\u001b[2m  - Expect \"toHaveText\" locator('#metric-example').locator('.metric-value') with timeout 3000ms\u001b[22m\n\u001b[2m  - waiting for locator('#metric-example').locator('.metric-value')\u001b[22m\n\u001b[2m    10 × locator resolved to <strong class=\"metric-value\">1,234.50 ETB</strong>\u001b[22m\n\u001b[2m       - unexpected value \"1,234.50 ETB\"\u001b[22m\n",
+            "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator:  locator('#metric-example').locator('.metric-value')\nExpected: \u001b[32m\"Unavailable\"\u001b[39m\nReceived: \u001b[31m\"1,234.50 ETB\"\u001b[39m\nTimeout:  3000ms\n\nCall log:\n\u001b[2m  - Expect \"toHaveText\" locator('#metric-example').locator('.metric-value') with timeout 3000ms\u001b[22m\n\u001b[2m  - waiting for locator('#metric-example').locator('.metric-value')\u001b[22m\n\u001b[2m    10 × locator resolved to <strong class=\"metric-value\">1,234.50 ETB</strong>\u001b[22m\n\u001b[2m       - unexpected value \"1,234.50 ETB\"\u001b[22m\n\n    at C:\\Users\\Kidus\\Documents\\ChatGPT\\Lapay\\frontend\\.verification\\metric-context-041-prototype-20260909T211854Z\\frontend\\tests\\browser\\metric-context.spec.ts:11:133"
+          }
+        }
+      ]
+    },
+    {
+      "path": "prototype-20260909T211854Z/test-results/metric-context-metric-at-1-d6cba-ability-through-transitions/trace.zip",
+      "sha256": "0841bfc050ae513186aa20506791e6e23fab8c8e86c2783222ff29aafa722c76",
+      "errors": [
+        {
+          "type": "after",
+          "callId": "expect@60",
+          "endTime": 95494.372,
+          "annotations": [],
+          "error": {
+            "name": "",
+            "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveCount\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator:  locator('#metric-example').locator('.badge')\nExpected: \u001b[32m0\u001b[39m\nReceived: \u001b[31m1\u001b[39m\nTimeout:  3000ms\n\nCall log:\n\u001b[2m  - Expect \"toHaveCount\" locator('#metric-example').locator('.badge') with timeout 3000ms\u001b[22m\n\u001b[2m  - waiting for locator('#metric-example').locator('.badge')\u001b[22m\n\u001b[2m    10 × locator resolved to 1 element\u001b[22m\n\u001b[2m       - unexpected value \"1\"\u001b[22m\n",
+            "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveCount\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator:  locator('#metric-example').locator('.badge')\nExpected: \u001b[32m0\u001b[39m\nReceived: \u001b[31m1\u001b[39m\nTimeout:  3000ms\n\nCall log:\n\u001b[2m  - Expect \"toHaveCount\" locator('#metric-example').locator('.badge') with timeout 3000ms\u001b[22m\n\u001b[2m  - waiting for locator('#metric-example').locator('.badge')\u001b[22m\n\u001b[2m    10 × locator resolved to 1 element\u001b[22m\n\u001b[2m       - unexpected value \"1\"\u001b[22m\n\n    at C:\\Users\\Kidus\\Documents\\ChatGPT\\Lapay\\frontend\\.verification\\metric-context-041-prototype-20260909T211854Z\\frontend\\tests\\browser\\metric-context.spec.ts:17:190"
+          }
+        }
+      ]
+    },
+    {
+      "path": "prototype-20260909T211854Z/test-results/metric-context-expanded-me-6fb69-s-and-safe-unavailable-copy/trace.zip",
+      "sha256": "18e3831817ffc05d714da60b269f0778609f75583fec9fa2f2d696621548a619",
+      "errors": [
+        {
+          "type": "after",
+          "callId": "expect@66",
+          "endTime": 102651.289,
+          "annotations": [],
+          "error": {
+            "name": "",
+            "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator:  locator('#metric-example').locator('.metric-value')\nExpected: \u001b[32m\"Unavailable Unavailable\"\u001b[39m\nReceived: \u001b[31m\"1,234.50 ETB\"\u001b[39m\nTimeout:  3000ms\n\nCall log:\n\u001b[2m  - Expect \"toHaveText\" locator('#metric-example').locator('.metric-value') with timeout 3000ms\u001b[22m\n\u001b[2m  - waiting for locator('#metric-example').locator('.metric-value')\u001b[22m\n\u001b[2m    10 × locator resolved to <strong class=\"metric-value\">1,234.50 ETB</strong>\u001b[22m\n\u001b[2m       - unexpected value \"1,234.50 ETB\"\u001b[22m\n",
+            "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator:  locator('#metric-example').locator('.metric-value')\nExpected: \u001b[32m\"Unavailable Unavailable\"\u001b[39m\nReceived: \u001b[31m\"1,234.50 ETB\"\u001b[39m\nTimeout:  3000ms\n\nCall log:\n\u001b[2m  - Expect \"toHaveText\" locator('#metric-example').locator('.metric-value') with timeout 3000ms\u001b[22m\n\u001b[2m  - waiting for locator('#metric-example').locator('.metric-value')\u001b[22m\n\u001b[2m    10 × locator resolved to <strong class=\"metric-value\">1,234.50 ETB</strong>\u001b[22m\n\u001b[2m       - unexpected value \"1,234.50 ETB\"\u001b[22m\n\n    at C:\\Users\\Kidus\\Documents\\ChatGPT\\Lapay\\frontend\\.verification\\metric-context-041-prototype-20260909T211854Z\\frontend\\tests\\browser\\metric-context.spec.ts:24:79"
+          }
+        }
+      ]
+    },
+    {
+      "path": "20260909T212511Z/test-results/typed-confirmation-shared--1e6f4-declaring-a-tenant-language/trace.zip",
+      "sha256": "fa84bc782cd8887fd3f2a61c265ca8d9874944dd7757af285f57740323f1ee0c",
+      "errors": [
+        {
+          "type": "after",
+          "callId": "expect@38",
+          "endTime": 513098.883,
+          "annotations": [],
+          "error": {
+            "name": "",
+            "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: getByText('Unavailable Unavailable', { exact: true })\nExpected: visible\nError: strict mode violation: getByText('Unavailable Unavailable', { exact: true }) resolved to 2 elements:\n    1) <strong class=\"metric-value\">Unavailable Unavailable</strong> aka getByRole('article').filter({ hasText: 'Missing exampleUnavailable' }).getByRole('strong')\n    2) <strong class=\"metric-value\">Unavailable Unavailable</strong> aka getByRole('article').filter({ hasText: 'Stale exampleUnavailable' }).getByRole('strong')\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" getByText('Unavailable Unavailable', { exact: true }) with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for getByText('Unavailable Unavailable', { exact: true })\u001b[22m\n",
+            "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: getByText('Unavailable Unavailable', { exact: true })\nExpected: visible\nError: strict mode violation: getByText('Unavailable Unavailable', { exact: true }) resolved to 2 elements:\n    1) <strong class=\"metric-value\">Unavailable Unavailable</strong> aka getByRole('article').filter({ hasText: 'Missing exampleUnavailable' }).getByRole('strong')\n    2) <strong class=\"metric-value\">Unavailable Unavailable</strong> aka getByRole('article').filter({ hasText: 'Stale exampleUnavailable' }).getByRole('strong')\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" getByText('Unavailable Unavailable', { exact: true }) with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for getByText('Unavailable Unavailable', { exact: true })\u001b[22m\n\n    at C:\\Users\\Kidus\\Documents\\ChatGPT\\Lapay\\frontend\\.verification\\preparation-041-20260909T212511Z\\frontend\\tests\\browser\\typed-confirmation.spec.ts:29:160"
+          }
+        }
+      ]
+    }
+  ],
+  "literalRepairs": "THREE_PRIMITIVE_SUBSTITUTIONS_ONE_UNDEFINED_CASE_ONE_TYPED_ASOF_ATTRIBUTE",
+  "inputDeltas": [
+    [
+      "packages/design-system/src/primitives.tsx"
+    ],
+    [
+      "tests/browser/metric-context.spec.ts"
+    ],
+    [
+      "playwright.repair.config.ts",
+      "tests/browser/metric-context.spec.ts",
+      "tools/serve-dialog-harness.mjs"
+    ],
+    [
+      "playwright.repair.config.ts",
+      "tests/browser/metric-context.spec.ts",
+      "tests/browser/typed-confirmation.spec.ts",
+      "tests/harness/dialog/TypedHarness.tsx",
+      "tools/serve-dialog-harness.mjs"
+    ],
+    [
+      "playwright.repair.config.ts",
+      "tests/browser/metric-context.spec.ts",
+      "tests/browser/typed-confirmation.spec.ts",
+      "tools/serve-dialog-harness.mjs"
+    ]
+  ],
+  "integrationFiles": 5,
+  "sixVisualIdentities": {
+    "firstFixedRun": "212124Z",
+    "finalExtendedRun": "212226Z",
+    "sixImagesByteEqual": true,
+    "images": [
+      {
+        "path": "metric-context-expanded-me-6fb69-s-and-safe-unavailable-copy\\stale-metric-1280.png",
+        "sha256": "3b055efe77d39ceb6095422ec3172cedee41746face0e3eeb1e845c1d769f1e9",
+        "sameFinal": true
+      },
+      {
+        "path": "metric-context-expanded-me-6fb69-s-and-safe-unavailable-copy\\withheld-metric-1280.png",
+        "sha256": "7704fc25ad06249a46baa181665c912254226f0db34949dbd34319473b2a9356",
+        "sameFinal": true
+      },
+      {
+        "path": "metric-context-expanded-me-8d628-s-and-safe-unavailable-copy\\stale-metric-390.png",
+        "sha256": "fb7e453b5bc87e10538dee12ace018deb033f04536051b67801c57e2da1a2cb1",
+        "sameFinal": true
+      },
+      {
+        "path": "metric-context-expanded-me-8d628-s-and-safe-unavailable-copy\\withheld-metric-390.png",
+        "sha256": "285d546895f4edab8e4595926de82f56a7b3d84d8445af329c7b73cc1238a8a9",
+        "sameFinal": true
+      },
+      {
+        "path": "metric-context-expanded-me-cac07-s-and-safe-unavailable-copy\\stale-metric-800.png",
+        "sha256": "2082582be5eadd5d1681e629e8b0758594b4d506d5cb3fdcedf7e664b17ff965",
+        "sameFinal": true
+      },
+      {
+        "path": "metric-context-expanded-me-cac07-s-and-safe-unavailable-copy\\withheld-metric-800.png",
+        "sha256": "299185c27a3a2612d8ddafb6fbb9c33d47e68e57e93250921643f0c2a40bc388",
+        "sameFinal": true
+      }
+    ],
+    "AImagesRead": [
+      "withheld-metric-390.png",
+      "stale-metric-800.png",
+      "stale-metric-1280.png"
+    ],
+    "qualification": "Three element crops visually read; preceding focused outside-button outline edge visible at top, content intact. Six final extended images byte-equal; no actual AT/device/fullpage claim."
+  },
+  "B040SealVerifiedFiles": 858
+}

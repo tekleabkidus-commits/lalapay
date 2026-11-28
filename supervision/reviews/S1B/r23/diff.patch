@@ -1,0 +1,130 @@
+--- REQ022/AUDIT-JOURNAL.md
++++ REQ023/AUDIT-JOURNAL.md
+@@ -18,4 +18,7 @@
+ | §9.2 root/generation audit without recursion | Default unavailable backend; no store/DB dependency in the engine | Root/generation/crypto/native lease event schemas and complete privileged integration |
+ | §11 lifecycle/cleanup and §12 authority | No activation or qualification asserted | Sealed runtime/controller, native process/watchdog controls and actual qualified source/run approval |
+ 
+-Run `python -B candidate-fixture/test_audit_journal.py` for13 tests. They include actual JSONL encoding and eight-thread sequence serialization, inert backend failure/uncertainty, Channel integration, clock/metadata/plane faults, mocked POSIX short-write/identity/fsync/close paths and actual Windows early rejection. Source2.1.0/Kit1.0.1 stay active, candidate r3 remains NOT_ADOPTED, and all G004/FX/qualified/runtime gates remain open.
++Run `python -B candidate-fixture/test_audit_journal.py` for16 tests. They include actual JSONL encoding and eight-thread sequence serialization, inert backend failure/uncertainty, Channel integration, clock/metadata/plane faults, mocked POSIX short-write/identity/fsync/close paths and actual Windows early rejection. Source2.1.0/Kit1.0.1 stay active, candidate r3 remains NOT_ADOPTED, and all G004/FX/qualified/runtime gates remain open.
++
++
++S1B-AUD-022-F01 repair: terminal failure is published under the journal lock, then the sole failure callback runs outside the lock. Reentrant and concurrent writers immediately receive AUDIT_JOURNAL_DISABLED; the failed backend is never retried. Callback exceptions do not prevent Channel failure propagation. Three bounded-thread tests cover before/after append reentry, a concurrent writer during callback execution and actual inert Channel closure. No arbitrary callback termination guarantee or actual watchdog behavior is claimed.
+--- REQ022/audit_journal.py
++++ REQ023/audit_journal.py
+@@ -179,13 +179,16 @@
+                     raise AuditFailure('AUDIT_RECORD_TOO_LARGE')
+                 self.backend.append_and_fsync(line)
+                 self._sequence, self._last_time = next_sequence, now
++                return
+             except Exception:
++                # Publish terminal state under the lock, then notify outside it.
++                # Callback reentry must receive DISABLED without retry or deadlock.
+                 self._disabled = True
+-                try:
+-                    self.on_failure('AUDIT_JOURNAL_FAILED_OR_UNCERTAIN')
+-                except Exception:
+-                    pass
+-                raise AuditFailure('AUDIT_JOURNAL_FAILED_OR_UNCERTAIN') from None
++        try:
++            self.on_failure('AUDIT_JOURNAL_FAILED_OR_UNCERTAIN')
++        except Exception:
++            pass
++        raise AuditFailure('AUDIT_JOURNAL_FAILED_OR_UNCERTAIN') from None
+ 
+     def __reduce__(self):
+         raise TypeError('Audit journal state cannot be copied or serialized.')
+--- REQ022/test_audit_journal.py
++++ REQ023/test_audit_journal.py
+@@ -5,6 +5,7 @@
+ import os
+ from pathlib import Path
+ import pickle
++import threading
+ from types import SimpleNamespace
+ import unittest
+ from unittest.mock import patch
+@@ -130,6 +131,84 @@
+         for operation in [copy.copy, pickle.dumps]:
+             with self.assertRaises(TypeError):
+                 operation(journal)
++
++    def test_failure_callback_reentry_returns_disabled_without_deadlock_or_retry(self):
++        for fault in ['before', 'after']:
++            journal = self.journal()
++            self.backend.fail = fault
++            results = []
++            def callback(code):
++                results.append(code)
++                try:
++                    journal.append_and_sync(event())
++                except AuditFailure as exc:
++                    results.append(str(exc))
++            journal.on_failure = callback
++            def append():
++                try:
++                    journal.append_and_sync(event())
++                except AuditFailure as exc:
++                    results.append(str(exc))
++            worker = threading.Thread(target=append, daemon=True)
++            worker.start(); worker.join(timeout=2)
++            self.assertFalse(worker.is_alive(), 'Failure callback deadlocked the journal')
++            self.assertEqual(['AUDIT_JOURNAL_FAILED_OR_UNCERTAIN', 'AUDIT_JOURNAL_DISABLED',
++                              'AUDIT_JOURNAL_FAILED_OR_UNCERTAIN'], results)
++            self.assertEqual(0 if fault == 'before' else 1, len(self.backend.lines))
++            self.assertEqual(0, journal._sequence)
++
++    def test_other_writer_denied_while_failure_callback_is_still_running(self):
++        journal = self.journal()
++        self.backend.fail = 'after'
++        entered, release = threading.Event(), threading.Event()
++        results = []
++        def callback(code):
++            results.append(code); entered.set(); release.wait(timeout=2)
++            raise RuntimeError('inert callback error')
++        journal.on_failure = callback
++        def append():
++            try:
++                journal.append_and_sync(event())
++            except AuditFailure as exc:
++                results.append(str(exc))
++        worker = threading.Thread(target=append, daemon=True)
++        worker.start()
++        self.assertTrue(entered.wait(timeout=2))
++        other = threading.Thread(target=append, daemon=True)
++        other.start(); other.join(timeout=1)
++        release.set(); worker.join(timeout=2)
++        self.assertFalse(other.is_alive(), 'Disabled append waited for callback')
++        self.assertFalse(worker.is_alive())
++        self.assertEqual(1, results.count('AUDIT_JOURNAL_DISABLED'))
++        self.assertEqual(2, results.count('AUDIT_JOURNAL_FAILED_OR_UNCERTAIN'))
++        self.assertEqual(1, len(self.backend.lines))
++        self.assertEqual(0, journal._sequence)
++
++    def test_channel_closes_when_failure_callback_reenters_journal(self):
++        journal = self.journal()
++        channel = Channel(plane='ci', run_id=RUN, principal=Principal('db.runtime',4105,1105,1105,42,'f'*64),
++                          started=100.0, deadline=1900.0, clock=lambda:100.0, phase=lambda:'TEST', audit=journal)
++        peer = MessageEvidence(4105,1105,1105,42,'f'*64,live_pidfd=True,fixed_real_effective_saved_ids=True,
++                               no_capabilities_or_elevation=True,custody_profile_verified=True)
++        raw = json.dumps(dict(version=1,run_id=RUN,request_seq=1,reference=event()['reference'],operation='read',correlation_id='inert-01')).encode()
++        self.backend.fail = 'after'
++        results = []
++        def callback(code):
++            results.append(code)
++            journal.append_and_sync(event())
++        journal.on_failure = callback
++        def begin():
++            try:
++                channel.begin(raw, peer)
++            except Exception as exc:
++                results.append(str(exc))
++        worker = threading.Thread(target=begin, daemon=True)
++        worker.start(); worker.join(timeout=2)
++        self.assertFalse(worker.is_alive(), 'Channel failure propagation deadlocked')
++        self.assertEqual(['AUDIT_JOURNAL_FAILED_OR_UNCERTAIN', 'AUDIT_UNAVAILABLE'], results)
++        self.assertTrue(channel.closed)
++        self.assertIsNone(channel.pending)
++        self.assertEqual(1, len(self.backend.lines))
+ 
+     @unittest.skipUnless(os.name != 'posix', 'This control is specifically the unsupported native Windows boundary.')
+     def test_native_windows_backend_rejects_before_filesystem_open(self):

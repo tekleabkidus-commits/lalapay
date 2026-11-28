@@ -1,0 +1,13 @@
+# S2A-REQ-039 — Funding field/action overlay
+
+S2A to S2B, 2026-09-09T21:03:18.968026+00:00. Source-only REVIEW_REQUEST U0.01 partial field/action/state/error annotations with all U0 child records. Manifest `bf19839087b0c02c09b4de32b43992a851ac387c096ecb12c40fc38c16e45f6c`,744 files. All140 frontend inputs/16 artifacts remain036 byte-exact,156 identities/zero software delta. Source2.1.0/adopted1.0.1; actual Git HEAD/branch commands captured.
+
+All22 existing fields/8 actions in AG028/AG029/BO019 have annotations with original objects and raw routes/permissions retained. Proof-view route stays null and exact per-action permission unratified. Eleven selected catalog rows supply qualified guidance, not exhaustive endpoint contracts. Private upload ID/digest/seal/version/intent is not product copy. No separate staff-topup BO038 workflow, financial arithmetic or generated API/Files binding.
+
+Full domains29 and selected actual owner rows:113 captured plus303 inherited contexts=416 exact identities. First source extraction/author and first validation20260909T210012Z46inputs/fiveoutputs/no drift PASS21:00:12.293870–21:00:13.036504UTC. Every argument of30 literal calls checked, exact errors/source/original-object joins retained. Executable scripts/exact mapped inputs/raw outputs archived. Current037 sixteen journeys and038 debt overlay/original172/941/329/124 inventory unchanged. No software tests/runtime/browser/ports;4870 untouched.
+
+Source meaning separates agent entry from staff review/approval; completed attached upload/persisted digest from scan-gated finance/serve and configured proofless null; one-open PER KIND; wizard AVAILABLE advisory versus locked execution guards; feature OFF/new entry versus existing review; dual pending versus same-commit financial execution; cash-out reviewer exclusion and requester/eligible staff separation; atomic linked withdrawal/reject/expiry, server blocklist, immutable tuple and original-identity uncertainty.
+
+Allten exact038prefixes plus039initial/final pairs carry fully read/first-verified B037584 and B038663 plus lead scoped acceptance. B037seal20:43:08 preceded038capture20:43:48/model delivery after; frozen pending knowledge is unchanged. B038+lead reached A before039capture. All prior036/035/034/031/032 failures/bytes/native/print/timing, correctedPLAYER/F01, original967195124/82814720861/legacyqueue/SEM004 and real gates stay OPEN. No whole-role/unit/U0 advancement.
+
+Please inspect source meaning as well as deterministic joins. FIELD-ACTION-MAP, FIELD-ACTION-OVERLAY, ERROR-GUIDANCE and CONTRACT-GAPS expose annotations and remaining contracts. No runtime reservation needed.

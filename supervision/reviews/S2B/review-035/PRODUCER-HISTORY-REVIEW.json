@@ -1,0 +1,174 @@
+{
+  "targeted": [
+    {
+      "run": "prototype-20260909T193039Z",
+      "inputs": 140,
+      "passes": 10,
+      "failures": 4,
+      "cases": [
+        {
+          "title": "completed pending upload can be locally inspected while finance and authorized preview remain separate",
+          "status": "failed",
+          "firstError": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: locator('#proof-examples').getByText('This attachment has completed upload. A pending scan does not block funding submission; finance review and file viewing must wait for the scan.', { exact: true })\nExpected: visible\nError: strict mode violation: locator('#proof-examples').getByText('This attachment has completed upload. A pending scan does not block funding submission; finance review and file viewing must wait for the scan.', { exact: true }) resolved to 2 elements:\n    1) <div>This attachment has completed upload. A pending s…</div> aka getByText('This attachment has completed').first()\n    2) <div>This attachment has completed upload. A pending s…</div> aka getByText('This attachment has completed').nth(1)\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" locator('#proof-examples').getByText('This attachment has completed upload. A pending scan does not block funding submission; finance review and file viewing must wait for the scan.', { exact: true }) with timeout 3000ms\u001b[22m\n\u001b[2m  - waiting for locator('#proof-examples').getByText('This attachment has completed upload. A pending scan does not block funding submission; finance review and file viewing must wait for the scan.', { exact: true })\u001b[22m\n"
+        },
+        {
+          "title": "required missing optional proofless and attached incomplete uploads have distinct source conditions",
+          "status": "failed",
+          "firstError": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: locator('#proof-examples').getByText('A required attachment must finish uploading before the request can continue.', { exact: true })\nExpected: visible\nError: strict mode violation: locator('#proof-examples').getByText('A required attachment must finish uploading before the request can continue.', { exact: true }) resolved to 2 elements:\n    1) <div>A required attachment must finish uploading befor…</div> aka getByText('A required attachment must').first()\n    2) <div>A required attachment must finish uploading befor…</div> aka getByText('A required attachment must').nth(1)\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" locator('#proof-examples').getByText('A required attachment must finish uploading before the request can continue.', { exact: true }) with timeout 3000ms\u001b[22m\n\u001b[2m  - waiting for locator('#proof-examples').getByText('A required attachment must finish uploading before the request can continue.', { exact: true })\u001b[22m\n"
+        },
+        {
+          "title": "quarantine used and blocked outcomes cannot be overridden by scan success or local reuse claims",
+          "status": "failed",
+          "firstError": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: locator('#proof-examples').getByText('The supplied file result is quarantined. A linked request is rejected by the server; this example does not change a request status.', { exact: true })\nExpected: visible\nError: strict mode violation: locator('#proof-examples').getByText('The supplied file result is quarantined. A linked request is rejected by the server; this example does not change a request status.', { exact: true }) resolved to 2 elements:\n    1) <div>The supplied file result is quarantined. A linked…</div> aka getByText('The supplied file result is').first()\n    2) <div>The supplied file result is quarantined. A linked…</div> aka getByText('The supplied file result is').nth(1)\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" locator('#proof-examples').getByText('The supplied file result is quarantined. A linked request is rejected by the server; this example does not change a request status.', { exact: true }) with timeout 3000ms\u001b[22m\n\u001b[2m  - waiting for locator('#proof-examples').getByText('The supplied file result is quarantined. A linked request is rejected by the server; this example does not change a request status.', { exact: true })\u001b[22m\n"
+        },
+        {
+          "title": "unknown policy stale offline and removed conditions expose no file metadata or old local review",
+          "status": "passed",
+          "firstError": null
+        },
+        {
+          "title": "foreign or missing attachment bindings and malformed names never become inspectable or visible",
+          "status": "failed",
+          "firstError": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: locator('#proof-examples').getByText('Current scoped information is required before showing the attachment or continuing.', { exact: true })\nExpected: visible\nError: strict mode violation: locator('#proof-examples').getByText('Current scoped information is required before showing the attachment or continuing.', { exact: true }) resolved to 2 elements:\n    1) <div>Current scoped information is required before sho…</div> aka getByText('Current scoped information is').first()\n    2) <div>Current scoped information is required before sho…</div> aka getByText('Current scoped information is').nth(1)\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" locator('#proof-examples').getByText('Current scoped information is required before showing the attachment or continuing.', { exact: true }) with timeout 3000ms\u001b[22m\n\u001b[2m  - waiting for locator('#proof-examples').getByText('Current scoped information is required before showing the attachment or continuing.', { exact: true })\u001b[22m\n"
+        },
+        {
+          "title": "literal true flags and recognized upload scan reuse conditions are required",
+          "status": "passed",
+          "firstError": null
+        },
+        {
+          "title": "material context replacement dismisses local review and never resurrects prior reviewed state",
+          "status": "passed",
+          "firstError": null
+        },
+        {
+          "title": "equal context and current copy preserve informational review while default restoration updates its message",
+          "status": "passed",
+          "firstError": null
+        },
+        {
+          "title": "file names are escaped literal text without a preview URL or executable content",
+          "status": "passed",
+          "firstError": null
+        },
+        {
+          "title": "printing masks the authorized synthetic filename visually and returning to screen preserves its condition",
+          "status": "passed",
+          "firstError": null
+        },
+        {
+          "title": "local inspection writes no filename or proof data into navigation or persistent stores",
+          "status": "passed",
+          "firstError": null
+        },
+        {
+          "title": "expanded attachment review at 390 retains keyboard target layout and semantic state",
+          "status": "passed",
+          "firstError": null
+        },
+        {
+          "title": "expanded attachment review at 800 retains keyboard target layout and semantic state",
+          "status": "passed",
+          "firstError": null
+        },
+        {
+          "title": "expanded attachment review at 1280 retains keyboard target layout and semantic state",
+          "status": "passed",
+          "firstError": null
+        }
+      ]
+    },
+    {
+      "run": "prototype-20260909T193217Z",
+      "inputs": 140,
+      "passes": 14,
+      "failures": 0,
+      "cases": [
+        {
+          "title": "completed pending upload can be locally inspected while finance and authorized preview remain separate",
+          "status": "passed",
+          "firstError": null
+        },
+        {
+          "title": "required missing optional proofless and attached incomplete uploads have distinct source conditions",
+          "status": "passed",
+          "firstError": null
+        },
+        {
+          "title": "quarantine used and blocked outcomes cannot be overridden by scan success or local reuse claims",
+          "status": "passed",
+          "firstError": null
+        },
+        {
+          "title": "unknown policy stale offline and removed conditions expose no file metadata or old local review",
+          "status": "passed",
+          "firstError": null
+        },
+        {
+          "title": "foreign or missing attachment bindings and malformed names never become inspectable or visible",
+          "status": "passed",
+          "firstError": null
+        },
+        {
+          "title": "literal true flags and recognized upload scan reuse conditions are required",
+          "status": "passed",
+          "firstError": null
+        },
+        {
+          "title": "material context replacement dismisses local review and never resurrects prior reviewed state",
+          "status": "passed",
+          "firstError": null
+        },
+        {
+          "title": "equal context and current copy preserve informational review while default restoration updates its message",
+          "status": "passed",
+          "firstError": null
+        },
+        {
+          "title": "file names are escaped literal text without a preview URL or executable content",
+          "status": "passed",
+          "firstError": null
+        },
+        {
+          "title": "printing masks the authorized synthetic filename visually and returning to screen preserves its condition",
+          "status": "passed",
+          "firstError": null
+        },
+        {
+          "title": "local inspection writes no filename or proof data into navigation or persistent stores",
+          "status": "passed",
+          "firstError": null
+        },
+        {
+          "title": "expanded attachment review at 390 retains keyboard target layout and semantic state",
+          "status": "passed",
+          "firstError": null
+        },
+        {
+          "title": "expanded attachment review at 800 retains keyboard target layout and semantic state",
+          "status": "passed",
+          "firstError": null
+        },
+        {
+          "title": "expanded attachment review at 1280 retains keyboard target layout and semantic state",
+          "status": "passed",
+          "firstError": null
+        }
+      ]
+    }
+  ],
+  "inputChanges": [
+    "tests/browser/funding-proof.spec.ts"
+  ],
+  "literalSelectorEdits": 11,
+  "selectorSerialization": "All47 line endings also LF-to-CRLF; normalized source otherwise exact. Verifier01 incorrectly assumed no line-ending conversion; original raw/script retained, exact conversion asserted in02. No product code changed.",
+  "literalAppHarnessRunnerChanges": "PASS",
+  "integrations": 8,
+  "canonicalEnd": "2026-09-09T19:43:55.010456+00:00",
+  "canonicalPasses": {
+    "units": 66,
+    "browser": 242
+  },
+  "freshProducerInstallOrAudit": "NOT_CLAIMED",
+  "visualQA": "2 unmodified390 viewport frames qualify tall element skip overlay; no physical-device/AT claim"
+}

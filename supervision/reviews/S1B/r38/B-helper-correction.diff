@@ -1,0 +1,11 @@
+--- retained_B_initial
++++ B_corrected
+@@ -61,7 +61,7 @@
+ try:
+  valid=c.assess_catalog(h.sample());denials=0
+  for value in (valid,c.CatalogAssessment(b'{}','0'*64,(),effect_authority='FORGED'),None):
+-  try:c.execute_catalog_reconciliation(value)
++  try:c.execute_catalog_recovery(value)
+   except c.CatalogExecutionUnavailable:denials+=1
+  assert denials==3 and calls==[]
+ finally:builtins.open,Path.open,Path.read_bytes,Path.read_text=originals

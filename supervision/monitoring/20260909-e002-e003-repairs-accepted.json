@@ -1,0 +1,58 @@
+{
+  "at_utc": "2026-09-09T01:50:46.128753+00:00",
+  "action": "Accepted independently retested named repairs only",
+  "closed_findings": [
+    "S1B-E002-RUN-003-F01",
+    "S1B-E002-SEM-003-F01",
+    "S1B-E002-SEM-003-F02",
+    "S1B-E002-SEM-003-F03",
+    "S1B-E003-006-F01"
+  ],
+  "remaining_open_engineering_findings": 0,
+  "reports": [
+    {
+      "path": "supervision/reviews/S1B/r8/S1B-REV-008.md",
+      "sha256": "ebdf488dca91114cd8bc9e493536b16f130f05fa2f92c509ced54d8ef56c7919"
+    },
+    {
+      "path": "supervision/reviews/S1B/r8/results.json",
+      "sha256": "5a050711b26374f82077445757c87ac03d861088c50d3d458469a88b9e41d91b"
+    },
+    {
+      "path": "supervision/reviews/S1B/r8/original-thirteen-results.json",
+      "sha256": "b0780ce17acb7cf584da163e06beea79e0ae485f75dc6cc7a8f70eeae6ffcc8d"
+    },
+    {
+      "path": "supervision/reviews/S1B/r8/original-cache-retest.json",
+      "sha256": "89ef0eb7946216c08c8cfe5b9986db6f25634f39b92cc497dd29a9f57e04b9da"
+    }
+  ],
+  "actual_independent_evidence": {
+    "request": "S1A-REQ-008",
+    "junit": {
+      "name": "C:\\Users\\Kidus\\Documents\\ChatGPT\\Lapay\\supervision\\reviews\\S1B\\r8\\application\\phpunit.xml",
+      "tests": "288",
+      "assertions": "2596",
+      "errors": "0",
+      "failures": "0",
+      "skipped": "0",
+      "time": "10.071883"
+    },
+    "original_probes_exit_code": 0,
+    "original_cache_retest": {
+      "exit_code": 1,
+      "cache_exists": false,
+      "synthetic_material_in_output": false,
+      "synthetic_material_in_runtime_files": []
+    },
+    "stability": {
+      "copied_originals_unchanged": true,
+      "snapshot_unchanged": true
+    },
+    "manual_app_directory_repairs": [],
+    "installed_packages": 102,
+    "commands_passed_expected": true
+  },
+  "lead_execution": "Read report and machine evidence; no redundant application run",
+  "stage_acceptance": "NOT_GRANTED"
+}

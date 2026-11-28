@@ -1,0 +1,1955 @@
+{
+  "created_at_utc": "2026-09-09T08:00:14.235128+00:00",
+  "request_files": 281,
+  "new_named_facts": 103,
+  "new_named_units": 12,
+  "distinct_source_context_refs": 172,
+  "literal_authoring_rows_reproduced_without_executing_producer": 103,
+  "source_context_identities": [
+    {
+      "unitId": "SRC072-U0042",
+      "docId": "frontend/03",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/frontend/03-TENANT-BACKOFFICE-UX.md",
+      "fileSha256": "ce28d3ade44f8b56a9caf0c86117e2d9d78b2ce8f10a334f1817b192d12d9285",
+      "startLine": 88,
+      "endLine": 88,
+      "text": "Dangerous actions use the design-system dangerous-dialog (type-to-confirm on the most severe: block, reversal, emergency); every mutation shows the audit note (\"this action is recorded\"); all lists virtualize + server-filter; every money figure uses the shared decimal renderer; masked-by-default everywhere with audited reveal components.",
+      "textSha256": "b3f4b10a8f9f4f7480b4bac59e4b580f6366dbe7655ff8ac7590e21912a4d3cb"
+    },
+    {
+      "unitId": "SRC070-U0014",
+      "docId": "frontend/01",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/frontend/01-FRONTEND-ARCHITECTURE.md",
+      "fileSha256": "dc1fcec44f9d36a6fd2d7b7fb1b8625e9aa0d82af2203996edac001fef1b0489",
+      "startLine": 46,
+      "endLine": 46,
+      "text": "1. **No financial truth client-side** (Spec §29.4): amounts, states, eligibility all render server data; client computes nothing money-relevant except display formatting via shared decimal utils (no float math — parity with §30.10).",
+      "textSha256": "948651cb9501381292ac34fa828d77039efb27cf3d11a51fe2b12d4c75c2a339"
+    },
+    {
+      "unitId": "SRC070-U0015",
+      "docId": "frontend/01",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/frontend/01-FRONTEND-ARCHITECTURE.md",
+      "fileSha256": "dc1fcec44f9d36a6fd2d7b7fb1b8625e9aa0d82af2203996edac001fef1b0489",
+      "startLine": 47,
+      "endLine": 47,
+      "text": "2. **Versions on every action:** components carry `resource_version`/`assignment_version`/`reason_version` from the last fetch into every mutation (`frontend/08 §5`); 409s auto-refetch (error-envelope `resource_version`, `api/09 §1`).",
+      "textSha256": "c1009ba3f165e32ced34d39d3326c5370ca37b3463ceef2ec79e1cbca075de62"
+    },
+    {
+      "unitId": "SRC070-U0016",
+      "docId": "frontend/01",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/frontend/01-FRONTEND-ARCHITECTURE.md",
+      "fileSha256": "dc1fcec44f9d36a6fd2d7b7fb1b8625e9aa0d82af2203996edac001fef1b0489",
+      "startLine": 48,
+      "endLine": 48,
+      "text": "3. **Idempotency keys** minted per user intent at the interaction layer (`frontend/08 §6`).",
+      "textSha256": "0e8ce223b6da8aade1206c4c216aa80fb8a697195009e6f91c9840b1de971133"
+    },
+    {
+      "unitId": "SRC125-U0010",
+      "docId": "security/03",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/security/03-IAM-RBAC-SECURITY.md",
+      "fileSha256": "7d5ee238b500964945ea5479f544eb1628cfb931b2b66371f772dabe318ad6c4",
+      "startLine": 37,
+      "endLine": 37,
+      "text": "Separate realms: SaaS permissions (SaaS users only; includes SaaSContext capabilities, `backend/07 §8`) never mix with tenant permissions; agents hold no staff permissions — agent capability is assignment/lifecycle-derived plus the explicit agent grants for manual deposits, funding requests and parent transfers (§7 and §14) below.",
+      "textSha256": "35d8177570fbd01a660792ed80cda9768a8cc94308aa4a308fe7e8d486a39282"
+    },
+    {
+      "unitId": "SRC125-U0011",
+      "docId": "security/03",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/security/03-IAM-RBAC-SECURITY.md",
+      "fileSha256": "7d5ee238b500964945ea5479f544eb1628cfb931b2b66371f772dabe318ad6c4",
+      "startLine": 39,
+      "endLine": 39,
+      "text": "## 3. Permission catalog",
+      "textSha256": "6a8a41b05a4c52b256d37678921f94b475fd5cd215f31ef48c47ae182e87e38f"
+    },
+    {
+      "unitId": "SRC125-U0012",
+      "docId": "security/03",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/security/03-IAM-RBAC-SECURITY.md",
+      "fileSha256": "7d5ee238b500964945ea5479f544eb1628cfb931b2b66371f772dabe318ad6c4",
+      "startLine": 41,
+      "endLine": 41,
+      "text": "Grouped; **bold = dangerous class** (§5). Tenant-side unless marked (SaaS). *Note (CHG-0005): group names below are documentation shorthand; the canonical seed strings, their assignment to the default templates, and the completed extension register are owned by `security/13 §4/§7` — the seed uses only those strings.*",
+      "textSha256": "8d3953364f0731aa6bf4777353d495c04ccf57e88177f2f18a738003d2044fc4"
+    },
+    {
+      "unitId": "SRC125-U0041",
+      "docId": "security/03",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/security/03-IAM-RBAC-SECURITY.md",
+      "fileSha256": "7d5ee238b500964945ea5479f544eb1628cfb931b2b66371f772dabe318ad6c4",
+      "startLine": 78,
+      "endLine": 78,
+      "text": "Mechanism: `dual_approval_requests` (`database/02 §5.13`) — initiator creates PENDING with exact `payload_hash`; a *different* holder of the same permission approves; the executing transaction validates APPROVED + hash match and marks EXECUTED in-commit (one approval = one execution). Expiry on PENDING (config, default 24h). Mandatory-dual core: FROZEN_FOR_REVIEW exits (Flows 14–16), confirm-type resolve-on-behalf and post-payout exception verdicts. Release 2.0 extensions are fully catalogued in §14/§14.1 and `security/13 §12`: debt policy/write-off/external-recovery, transfer correction, manual statement replacement and conditional risk-recipient policy approval. Config-optional dual: large top-up/deduction/adjustment/reversal above the ODR §50.9 threshold; PendingReversal creation if the owner opts in (`domains/06 §9`). Both approvers' identities, evidence refs, and reason are immutable audit facts.",
+      "textSha256": "8aac0ba9689837e0a747e958d8eb4f1f61e4cb709a0e551e29b77e4209278a30"
+    },
+    {
+      "unitId": "SRC058-U0009",
+      "docId": "domains/20",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/domains/20-REPORTING.md",
+      "fileSha256": "33f1edf368e45d4eb8efe7458b2cd53f781674816026315f2cc7adedd9b25c2c",
+      "startLine": 24,
+      "endLine": 24,
+      "text": "1. **Basis labeling:** every monetary report declares its amount basis (requested R vs confirmed C vs both) in metadata rendered on-screen and in export headers (`domains/08 §8`).",
+      "textSha256": "f85fa9c042f1e815789fdbd92575f5eb1446e6bcc83a09b3d49cf0ed10f5bf83"
+    },
+    {
+      "unitId": "SRC058-U0010",
+      "docId": "domains/20",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/domains/20-REPORTING.md",
+      "fileSha256": "33f1edf368e45d4eb8efe7458b2cd53f781674816026315f2cc7adedd9b25c2c",
+      "startLine": 25,
+      "endLine": 25,
+      "text": "2. **Source separation:** routed-deposit reports cannot include manual deposits (structural, `domains/09 §8`); combined views UNION explicitly with a source column.",
+      "textSha256": "fd3af7f0849a636560b0c1fe0d23191a9325cc9fecaa13923bdd2c6f01d47ee7"
+    },
+    {
+      "unitId": "SRC058-U0011",
+      "docId": "domains/20",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/domains/20-REPORTING.md",
+      "fileSha256": "33f1edf368e45d4eb8efe7458b2cd53f781674816026315f2cc7adedd9b25c2c",
+      "startLine": 26,
+      "endLine": 26,
+      "text": "3. **Snapshot reads only:** historical classification reads snapshots — reason snapshots (`domains/11 §8`), account snapshots, hierarchy `effective_parent` (`domains/03 §4`), ranking `config_version` context. No report joins historical transactions to current config (Spec §38.1) — static query audit item.",
+      "textSha256": "dc0d5b78487f37ceb136299fdd4467a082bd0d7526256501966c35be26e9e1ff"
+    },
+    {
+      "unitId": "SRC058-U0012",
+      "docId": "domains/20",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/domains/20-REPORTING.md",
+      "fileSha256": "33f1edf368e45d4eb8efe7458b2cd53f781674816026315f2cc7adedd9b25c2c",
+      "startLine": 27,
+      "endLine": 27,
+      "text": "4. **Obligation separation:** PendingReversals render separately from float. Show outstanding, recovered and written-off amounts as different measures (`domains/06`, `domains/30`); a write-off reduces the outstanding obligation only and never creates a ledger recovery or float.",
+      "textSha256": "dc4ec84dbcebd2140c5f458d7bf3faad71db2512dac6d03a1d86fe653f5b5b6a"
+    },
+    {
+      "unitId": "SRC058-U0013",
+      "docId": "domains/20",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/domains/20-REPORTING.md",
+      "fileSha256": "33f1edf368e45d4eb8efe7458b2cd53f781674816026315f2cc7adedd9b25c2c",
+      "startLine": 28,
+      "endLine": 28,
+      "text": "5. **Staff-resolution marking:** `resolved_on_behalf`/`resolved_by_staff` are visible dimensions; staff-resolution reports are their own family (Spec §12.13).",
+      "textSha256": "be4c443f5e8361e92bd6e8350b48be05f3118f809720254798a72c5e915dd715"
+    },
+    {
+      "unitId": "SRC058-U0014",
+      "docId": "domains/20",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/domains/20-REPORTING.md",
+      "fileSha256": "33f1edf368e45d4eb8efe7458b2cd53f781674816026315f2cc7adedd9b25c2c",
+      "startLine": 29,
+      "endLine": 29,
+      "text": "6. **Masking:** reports render masked forms; unmasked exports don't exist (support/risk work through their gated screens, not exports).",
+      "textSha256": "a1b832aeeb9d78a0bdca593ff6549f729c6e775fbd39d487d232d0c29ff8e381"
+    },
+    {
+      "unitId": "SRC058-U0015",
+      "docId": "domains/20",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/domains/20-REPORTING.md",
+      "fileSha256": "33f1edf368e45d4eb8efe7458b2cd53f781674816026315f2cc7adedd9b25c2c",
+      "startLine": 30,
+      "endLine": 30,
+      "text": "7. **Tenant scoping:** everything through TenantContext; cross-tenant analytics are SaaS capability paths, not \"reports.\"",
+      "textSha256": "26ce5611141a4335174f57ac92b5b6cb23073db563dbfd8a897998394675c583"
+    },
+    {
+      "unitId": "SRC058-U0016",
+      "docId": "domains/20",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/domains/20-REPORTING.md",
+      "fileSha256": "33f1edf368e45d4eb8efe7458b2cd53f781674816026315f2cc7adedd9b25c2c",
+      "startLine": 31,
+      "endLine": 31,
+      "text": "8. **Money display:** decimal-string fidelity end-to-end including CSV/XLSX exports (no float round-tripping — export writers use string cells for money).",
+      "textSha256": "cb0296da8b49111489e8c98c1a657885332da7316625a02f0473ae9322e4a4c8"
+    },
+    {
+      "unitId": "SRC061-U0021",
+      "docId": "domains/23",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/domains/23-EMERGENCY-CONTROLS.md",
+      "fileSha256": "b0eb41bad0bae9164fa63e915fcdfc1e8c9051959ccc765a25bb1dfdebc2711e",
+      "startLine": 40,
+      "endLine": 40,
+      "text": "An active control **blocks entry**: new checkout sessions in scope refused (`PROVIDER_UNAVAILABLE`/`SERVICE_UNAVAILABLE` class), new deposits/withdrawals uncreatable in scope, new routing suspended in scope; internal float-transfer entry follows §3.4. For payment routing, already-created requests park per their machines: deposits `CREATED` may go `NO_AGENT_AVAILABLE` under policy; withdrawals `PLAYER_BALANCE_HELD` wait per the routing window (`domains/10 §6.2`).",
+      "textSha256": "c5019c907b2672d07614263eca6563813b614b156095be07d36dd8d7442e4a6e"
+    },
+    {
+      "unitId": "SRC061-U0022",
+      "docId": "domains/23",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/domains/23-EMERGENCY-CONTROLS.md",
+      "fileSha256": "b0eb41bad0bae9164fa63e915fcdfc1e8c9051959ccc765a25bb1dfdebc2711e",
+      "startLine": 42,
+      "endLine": 42,
+      "text": "It **never mutates flight**: assigned/submitted/processing/claimed transactions continue their state machines; provider operations complete; recovery machinery runs; expiries run.",
+      "textSha256": "f5ea306a25a729851856fd3b172f0a8657583f1c0bfe4d7c70e7f2c8412967d7"
+    },
+    {
+      "unitId": "SRC061-U0023",
+      "docId": "domains/23",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/domains/23-EMERGENCY-CONTROLS.md",
+      "fileSha256": "b0eb41bad0bae9164fa63e915fcdfc1e8c9051959ccc765a25bb1dfdebc2711e",
+      "startLine": 44,
+      "endLine": 44,
+      "text": "**Cancellation-type emergency policies** (where a tenant's configured incident policy includes mass-cancelling withdrawals) apply **only to `PLAYER_BALANCE_HELD` and `AGENT_ASSIGNED`**, through the normal cancel pipeline. **`PROCESSING` rows in scope are never cancelled — they transition to `FROZEN_FOR_REVIEW` with cause `EMERGENCY` (Flow 13)**, because PROCESSING is the money-in-flight window (`domains/10 §8.1`) and no system actor can supply the §16.16 unpaid attestation (audit P0-005/INV-017). Allowlist-excluded entirely: `FROZEN_FOR_REVIEW` (Spec §21 exemption, absolute — `domains/10 §8.2`), `PAYOUT_CLAIMED+`, `CANCEL_PENDING`/`PROVIDER_RELEASE_PENDING` (already resolving), `EXCEPTION_*`. Server-enforced regardless of caller or UI (`api/05 §7` test; emergency fuzz includes PROCESSING).",
+      "textSha256": "726c837b47b3fac0ab9ccb4c684cd8be77c63f7907032c396e1437d4078936cb"
+    },
+    {
+      "unitId": "SRC061-U0024",
+      "docId": "domains/23",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/domains/23-EMERGENCY-CONTROLS.md",
+      "fileSha256": "b0eb41bad0bae9164fa63e915fcdfc1e8c9051959ccc765a25bb1dfdebc2711e",
+      "startLine": 46,
+      "endLine": 46,
+      "text": "### 3.1 Agent scope — \"stop one agent\" (normative)",
+      "textSha256": "b43f8c5fdd9a141613b97c05946d48314989bd72711223c9dfbd3aeb72a9ac50"
+    },
+    {
+      "unitId": "SRC061-U0025",
+      "docId": "domains/23",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/domains/23-EMERGENCY-CONTROLS.md",
+      "fileSha256": "b0eb41bad0bae9164fa63e915fcdfc1e8c9051959ccc765a25bb1dfdebc2711e",
+      "startLine": 48,
+      "endLine": 48,
+      "text": "An agent-scoped control is an **emergency exclusion, not a lifecycle change**:",
+      "textSha256": "a42be1b18200dfe7785b637b830b76e7449f55488bd9f17a68fae1017452e0f6"
+    },
+    {
+      "unitId": "SRC061-U0026",
+      "docId": "domains/23",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/domains/23-EMERGENCY-CONTROLS.md",
+      "fileSha256": "b0eb41bad0bae9164fa63e915fcdfc1e8c9051959ccc765a25bb1dfdebc2711e",
+      "startLine": 49,
+      "endLine": 49,
+      "text": "- Routing: immediate ineligibility via the Stage-2 hard gate `emergency_stopped` (`domains/12 §3/§4` — present in both stages per the no-Stage-1-only rule); no new deposit or withdrawal assignments; redirects never select the agent.",
+      "textSha256": "c4e1bb0b3843eee68a2b9039a6d6604e16e1dbece46b3a6cabca0d8e4e7bef1a"
+    },
+    {
+      "unitId": "SRC061-U0027",
+      "docId": "domains/23",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/domains/23-EMERGENCY-CONTROLS.md",
+      "fileSha256": "b0eb41bad0bae9164fa63e915fcdfc1e8c9051959ccc765a25bb1dfdebc2711e",
+      "startLine": 50,
+      "endLine": 50,
+      "text": "- New agent-initiated entry: manual-deposit creation, funding requests and normal float-transfer draft/confirmation involving the stopped agent as sender or recipient are refused (`SERVICE_UNAVAILABLE` class with the scope-explaining banner copy); **in-flight agent actions remain permitted** — confirm/PNF on a submitted deposit, start-processing/claim on an already-assigned withdrawal — because stopping them would strand the counterparty's money (Spec §21 \"does not silently destroy already-paid/in-progress transactions\"). If the incident requires stopping in-flight actions, the operator uses the lifecycle (`agents.suspend`/`agents.block`), which engages the disposition matrix (`domains/02 §3`) — the two mechanisms are deliberately different tools.",
+      "textSha256": "9d98557df9874228a243555b62fa000e3bf5ce6359c95d94748239eaa4e985d3"
+    },
+    {
+      "unitId": "SRC061-U0028",
+      "docId": "domains/23",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/domains/23-EMERGENCY-CONTROLS.md",
+      "fileSha256": "b0eb41bad0bae9164fa63e915fcdfc1e8c9051959ccc765a25bb1dfdebc2711e",
+      "startLine": 51,
+      "endLine": 51,
+      "text": "- Presence: displayed as `LIFECYCLE_RESTRICTED`-class \"stopped\" state without touching lifecycle (`domains/13 §3` derived state gains the `emergency_stopped` input).",
+      "textSha256": "911da58b9ad1e03d4fd42a2c1cf51e6cee6b012a2ce6f326a885a908e7df4da2"
+    },
+    {
+      "unitId": "SRC061-U0029",
+      "docId": "domains/23",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/domains/23-EMERGENCY-CONTROLS.md",
+      "fileSha256": "b0eb41bad0bae9164fa63e915fcdfc1e8c9051959ccc765a25bb1dfdebc2711e",
+      "startLine": 52,
+      "endLine": 52,
+      "text": "- Reversible instantly; auto-expiry; audited as an agent event (visible on the agent timeline); the agent sees the banner and their in-flight work.",
+      "textSha256": "6bfdb9851971ddc05527bc10261cc3b8dfa70e53ddbb31f0afacff3bd9994d50"
+    },
+    {
+      "unitId": "SRC061-U0030",
+      "docId": "domains/23",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/domains/23-EMERGENCY-CONTROLS.md",
+      "fileSha256": "b0eb41bad0bae9164fa63e915fcdfc1e8c9051959ccc765a25bb1dfdebc2711e",
+      "startLine": 53,
+      "endLine": 53,
+      "text": "- Tenant activation: `emergency.activate` with reason; an agent-scoped control open longer than the tenant threshold alarms (\"forgotten brake\").",
+      "textSha256": "f34111e37082ea2cd3a603d7f0f838a986cf0c9abc4a3db079f4c23897a0e7d6"
+    },
+    {
+      "unitId": "SRC072-U0004",
+      "docId": "frontend/03",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/frontend/03-TENANT-BACKOFFICE-UX.md",
+      "fileSha256": "ce28d3ade44f8b56a9caf0c86117e2d9d78b2ce8f10a334f1817b192d12d9285",
+      "startLine": 13,
+      "endLine": 14,
+      "text": "**Classification:** NORMATIVE for page inventory, action gating, and the staff dialog contracts (freeze exits, resolve-on-behalf, ledger ops). Inherits `frontend/01 §4–5`, `frontend/06 §2–3` (staff channel), `frontend/08`. Permission strings: `security/03 §3`; every action below is Policy-gated server-side — UI gating is `<PermissionGate>` rendering only.\n**Source requirements:** Spec §5, §12.13, §16.15, §16.17/§47, §21, §22, §23, §25, §35, §36, §38.4; master prompt §7.8.",
+      "textSha256": "42cfc4d01e3f63d78a7d700620e48134a3c3fc9265d960465d88164e8009496d"
+    },
+    {
+      "unitId": "SRC072-U0043",
+      "docId": "frontend/03",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/frontend/03-TENANT-BACKOFFICE-UX.md",
+      "fileSha256": "ce28d3ade44f8b56a9caf0c86117e2d9d78b2ce8f10a334f1817b192d12d9285",
+      "startLine": 90,
+      "endLine": 90,
+      "text": "## 7. Tests / acceptance criteria",
+      "textSha256": "56547a111e9b984294a38af9d9d29bbb5992c940771274ce754df588ce930370"
+    },
+    {
+      "unitId": "SRC072-U0044",
+      "docId": "frontend/03",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/frontend/03-TENANT-BACKOFFICE-UX.md",
+      "fileSha256": "ce28d3ade44f8b56a9caf0c86117e2d9d78b2ce8f10a334f1817b192d12d9285",
+      "startLine": 92,
+      "endLine": 92,
+      "text": "Permission-render matrix generated from `security/03 §3` (every action node × permission present/absent); dual-flow E2E incl. self-approval block and hash-drift rejection; freeze-queue exit trio journeys; on-behalf journeys; emergency-control frozen-exemption copy assertion; reason-page protected-row lock tests; reports basis-label presence scan. Acceptance: zero staff mutation reachable without its catalog permission (route×permission audit), all dialogs' consequence copy matches domain-doc semantics (fixture-linked).",
+      "textSha256": "28383a083f763f52c15ae951cbf6765c1b4906ffa516cad7a6405e51103913fd"
+    },
+    {
+      "unitId": "SRC072-U0048",
+      "docId": "frontend/03",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/frontend/03-TENANT-BACKOFFICE-UX.md",
+      "fileSha256": "ce28d3ade44f8b56a9caf0c86117e2d9d78b2ce8f10a334f1817b192d12d9285",
+      "startLine": 100,
+      "endLine": 100,
+      "text": "The report page shows each day's persisted historical timezone and UTC boundaries, **OPEN | CLOSING | FINAL**, revision, publication timestamp and download action. OPEN/Closing data is provisional and cannot be presented as a final statement. If completeness is uncertain, explain “Still closing” and link the support/ops case; do not offer “force final.” Final artifacts contain saved canonical rows and totals. Pagination and exports pin one revision. A correction publishes a new revision with supersedes link and durable notice; retain and label the old revision rather than overwriting it. Authorized staff follow the correction owner in `api/02 §8`/`api/03`, with evidence, reason and audit. Corrections change reporting, never execute a second wallet operation.",
+      "textSha256": "36d144bf1a1963b5ce05adc0d40624f476c219883df575853fbfd42809ca569e"
+    },
+    {
+      "unitId": "SRC008-U0049",
+      "docId": "api/02",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/api/02-PROVIDER-PUBLIC-API.md",
+      "fileSha256": "3fc0ab0b2fb103033d8ec43c3f3fc94caeab1b580f29fe834fa4057b57170163",
+      "startLine": 100,
+      "endLine": 100,
+      "text": "`DailyStatement` is `{schema_version:2,canonicalization:\"RFC8785\",day,timezone,window:{from,to},currency,state,closed,revision,supersedes_revision,row_count,totals,rows,digest,generated_at,preview_available,correction_notice,meta}`. State is OPEN/CLOSING/FINAL; closed is exactly `(state == FINAL)` for compatibility. FINAL has revision>=1, row_count/totals/digest present and non-null. For OPEN/CLOSING, revision/supersedes_revision are null; a captured preview has provisional totals/digest and `preview_available:true`. With no complete preview, use `preview_available:false`, row_count/totals/digest null and rows[] — unavailable is not zero. `correction_notice` is null for initial publication, otherwise §8.3 shape. `meta` includes next_cursor, has_more, snapshot_id and for provisional snapshots expires_at. Page row length is distinct from whole-artifact row_count.",
+      "textSha256": "d17853fb48026f7100eba7fee2763cc45b26f71b723ced2c69f18acb44e56414"
+    },
+    {
+      "unitId": "SRC008-U0050",
+      "docId": "api/02",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/api/02-PROVIDER-PUBLIC-API.md",
+      "fileSha256": "3fc0ab0b2fb103033d8ec43c3f3fc94caeab1b580f29fe834fa4057b57170163",
+      "startLine": 102,
+      "endLine": 102,
+      "text": "All totals are **for rows whose finality is in this statement's window**, even the field named requested_amount. They are not a same-day request-creation report. The exact totals shape is:",
+      "textSha256": "485a3152c02e9e680b0afd57d9fd6665312c8a3a5e34399179a3a1695f97d4f7"
+    },
+    {
+      "unitId": "SRC008-U0059",
+      "docId": "api/02",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/api/02-PROVIDER-PUBLIC-API.md",
+      "fileSha256": "3fc0ab0b2fb103033d8ec43c3f3fc94caeab1b580f29fe834fa4057b57170163",
+      "startLine": 112,
+      "endLine": 112,
+      "text": "| withdrawals.confirmed_provider_finalized_count / confirmed_provider_finalized_amount | Confirmed rows with provider_finality FINALIZED — proven wallet-finalized subset |",
+      "textSha256": "ff1ef7c8633c3872ece6696b334a090be034c01deb60ef6035b568b27cafc499"
+    },
+    {
+      "unitId": "SRC008-U0060",
+      "docId": "api/02",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/api/02-PROVIDER-PUBLIC-API.md",
+      "fileSha256": "3fc0ab0b2fb103033d8ec43c3f3fc94caeab1b580f29fe834fa4057b57170163",
+      "startLine": 113,
+      "endLine": 113,
+      "text": "| withdrawals.confirmed_provider_unfinalized_count / confirmed_provider_unfinalized_amount | Confirmed rows with provider_finality NONE — exception subset; never label wallet-finalized |",
+      "textSha256": "314539073f28f3f86056076c4143c2765843d0dd75e36ed745b7e2c9f286ea0f"
+    },
+    {
+      "unitId": "SRC008-U0064",
+      "docId": "api/02",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/api/02-PROVIDER-PUBLIC-API.md",
+      "fileSha256": "3fc0ab0b2fb103033d8ec43c3f3fc94caeab1b580f29fe834fa4057b57170163",
+      "startLine": 119,
+      "endLine": 119,
+      "text": "**Shared fixture `five-withdrawals-final-v2.json` (external integration/fixtures):** five 2,000-birr withdrawals all terminal that day, four confirmed with FINALIZED and one cancelled. row_count5; requested_amount10,000; confirmed_amount8,000; provider-finalized amount8,000; cancelled_amount2,000; counts5/4/1. Their creation dates may differ from the statement day. Fixture `zero-activity-final-v2.json`: a fully checked day with no entitled terminal rows is FINAL, row_count0, all counts0, all money `\"0.00\"` for ETB, rows[], and a valid digest over the empty statement content. It is not 404, missing data, or “not configured.” The third fixture adds customized deposit and exception credit for the distinct bases.",
+      "textSha256": "b68c59ec2915b121b0fe6eaa410d38e99c6ff052a2711e05350daceaa9c1f88c"
+    },
+    {
+      "unitId": "SRC008-U0065",
+      "docId": "api/02",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/api/02-PROVIDER-PUBLIC-API.md",
+      "fileSha256": "3fc0ab0b2fb103033d8ec43c3f3fc94caeab1b580f29fe834fa4057b57170163",
+      "startLine": 121,
+      "endLine": 121,
+      "text": "### 8.2 Closure, canonical contents and retention",
+      "textSha256": "6c6aa2bff4c2a0ce993caebc5d47f2c840a50c79288fff56ebc629e1567a8b6a"
+    },
+    {
+      "unitId": "SRC008-U0066",
+      "docId": "api/02",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/api/02-PROVIDER-PUBLIC-API.md",
+      "fileSha256": "3fc0ab0b2fb103033d8ec43c3f3fc94caeab1b580f29fe834fa4057b57170163",
+      "startLine": 123,
+      "endLine": 123,
+      "text": "Before window end state OPEN. After end state CLOSING until the `domains/20 §2.9` gate drains and an atomic capture with H>=window.to is verified and published. Failure stays CLOSING with ops alert/status reason; no elapsed grace or row-ID maximum establishes completeness. For an already FINAL day undergoing correction, continue serving the existing FINAL revision, mark correction pending in response metadata, and publish the replacement only when verified. Each daily capture covers one complete lineage/day (or the separate tenant-control/day), with all relevant historical source-version corrections. Oversize or cancellation leaves the day CLOSING, or the old FINAL revision available with correction pending; a day is never silently split into independently final fragments. A largest supported day that cannot meet the qualified capture budgets prevents publication enablement for that tier.",
+      "textSha256": "671cfacb53b01329e598c7adfaa69a93eada135a3ed26c89b7a063f661577ee4"
+    },
+    {
+      "unitId": "SRC008-U0070",
+      "docId": "api/02",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/api/02-PROVIDER-PUBLIC-API.md",
+      "fileSha256": "3fc0ab0b2fb103033d8ec43c3f3fc94caeab1b580f29fe834fa4057b57170163",
+      "startLine": 131,
+      "endLine": 131,
+      "text": "Every published revision is immutable. A new revision supersedes, never rewrites; same scope/day/revision always gives identical rows/totals/digest. Nightly artifact verification hashes stored bytes and independently recalculates totals. Source comparison recognizes explained later mutations and schedules correction; unexplained differences are M1. `source_max_ledger_id` is an audit aid only. Scheduled/on-demand publication converge by DB uniqueness. Retain all issued revisions and notices for at least the existing 400-day availability and applicable financial retention; historical revision request outside retained availability is RESOURCE_NOT_FOUND, future day VALIDATION_FAILED.",
+      "textSha256": "c6cde1fd2fde1ee5c14fdd21741b5d60c9af61386cf9a293a91b1313afc07102"
+    },
+    {
+      "unitId": "SRC008-U0071",
+      "docId": "api/02",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/api/02-PROVIDER-PUBLIC-API.md",
+      "fileSha256": "3fc0ab0b2fb103033d8ec43c3f3fc94caeab1b580f29fe834fa4057b57170163",
+      "startLine": 133,
+      "endLine": 133,
+      "text": "### 8.3 Corrections and durable notices",
+      "textSha256": "ea9e9298703bbd2220ecb15f603c9d26083cd6befbae52ee0b98359921b6419c"
+    },
+    {
+      "unitId": "SRC008-U0072",
+      "docId": "api/02",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/api/02-PROVIDER-PUBLIC-API.md",
+      "fileSha256": "3fc0ab0b2fb103033d8ec43c3f3fc94caeab1b580f29fe834fa4057b57170163",
+      "startLine": 135,
+      "endLine": 135,
+      "text": "`GET /v2/statement-notices?cursor=<opaque>&limit=<n>` (same feature, auth, lineage, rate/error envelope; default100/max200) returns `{data:[StatementNotice],meta:{next_cursor,has_more}}`. Notice shape: `{notice_id,day,revision,supersedes_revision,digest,published_at,reason}`; only replacement revisions (revision>=2), safe reason text without PII. Notices persist atomically with publication, ordered by a per-lineage publication sequence protected by a publication lock; a sequence allocated before commit alone is not a safe cursor. Cursor is lineage-bound and exclusive-after; response always returns the last scanned position, even with has_more:false, so it can be polled later. Starting without cursor enumerates all retained notices; retained cursor expiry returns VALIDATION_FAILED and requires rescan/dedup. Rotation inherits the same lineage.",
+      "textSha256": "ee58f85d5a4e5a61644cd3617ae58912b3cffa69dab93c6bdcf3328af75c519e"
+    },
+    {
+      "unitId": "SRC008-U0073",
+      "docId": "api/02",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/api/02-PROVIDER-PUBLIC-API.md",
+      "fileSha256": "3fc0ab0b2fb103033d8ec43c3f3fc94caeab1b580f29fe834fa4057b57170163",
+      "startLine": 137,
+      "endLine": 137,
+      "text": "Consumers persist notice_id and fetched revision/digest. Fetch the specific revision, finish all pages, verify digest/totals, then transactionally remove the previous contribution and replace it with the new complete day. A repeated notice/revision is a no-op. If already on a newer revision, retain the older notice as processed without downgrading. A gap in revision sequence requires retrieving the latest and its chain; it never justifies appending both amounts. Notices never instruct a wallet credit/debit. Optional UI alerts/webhooks cannot replace this pull contract.",
+      "textSha256": "2d154b9e011f5a287ebcdefae406dce3641501f1fe9fb7354261b9d933021550"
+    },
+    {
+      "unitId": "SRC008-U0074",
+      "docId": "api/02",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/api/02-PROVIDER-PUBLIC-API.md",
+      "fileSha256": "3fc0ab0b2fb103033d8ec43c3f3fc94caeab1b580f29fe834fa4057b57170163",
+      "startLine": 139,
+      "endLine": 139,
+      "text": "Example: revision1 has a 2,000-birr exception credit with NONE. The provider later proves finalization. Revision1 remains NONE; revision2 supersedes it with FINALIZED and adjusted subset totals, while total confirmed stays2,000. The consumer replaces that row's classification; no second 2,000-birr credit occurs. A separate deposit-provider-reversal case leaves provider_reversal_status outside both revisions' row shape.",
+      "textSha256": "d4feb6b2d11da11e4a7e033ad1c5bc166eca57e20f599d329d2ca8f502738801"
+    },
+    {
+      "unitId": "SRC011-U0066",
+      "docId": "api/05",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/api/05-BACKOFFICE-API.md",
+      "fileSha256": "d98c8b1a5abd838e28de1637f0c2164e4ab54d618104fca069489d729a511196",
+      "startLine": 104,
+      "endLine": 104,
+      "text": "`POST /backoffice/v1/statements/{publication_id}/corrections` accepts `{revision,source_type,source_ref,source_version,reason,evidence_refs}` with `reports.statements.correct`, MFA and Idempotency-Key; it returns the existing202 dual approval envelope. The independent checker authorizes recapture from corrected authoritative records, never arbitrary replacement rows. Automatic proven source corrections use the service path and durable source-version dedup instead. Operation state and resulting revision are read from the statement publication; a prior FINAL revision remains available while replacement is pending. Permissions, lineage/scope and revision are rechecked at execution.",
+      "textSha256": "c295cd3293c354ac60e744bd99454c8aa82d7306d9a6e946a6ca3ff63103dd10"
+    },
+    {
+      "unitId": "SRC058-U0017",
+      "docId": "domains/20",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/domains/20-REPORTING.md",
+      "fileSha256": "33f1edf368e45d4eb8efe7458b2cd53f781674816026315f2cc7adedd9b25c2c",
+      "startLine": 33,
+      "endLine": 33,
+      "text": "## 2.9 Time basis, admission barrier, and publication (CHG-0007)",
+      "textSha256": "4ea2e3411103ed959706d7888a575867abdf4e6d3a729c247bbfa0e21413da0e"
+    },
+    {
+      "unitId": "SRC058-U0018",
+      "docId": "domains/20",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/domains/20-REPORTING.md",
+      "fileSha256": "33f1edf368e45d4eb8efe7458b2cd53f781674816026315f2cc7adedd9b25c2c",
+      "startLine": 35,
+      "endLine": 35,
+      "text": "Every report declares its time basis: request `created_at` for demand/funnel views; recorded `finalized_at` for terminal financial views; ledger posting time for float movements. These are different measures. Provider event occurrence time is evidence, not permission to backdate a financial posting. Money and timestamp labels appear on screen, in exports, and in API metadata.",
+      "textSha256": "941a731c83212f189434d99ac1377ba1cb17c05dc9b62eb7e3132f1130da520a"
+    },
+    {
+      "unitId": "SRC058-U0029",
+      "docId": "domains/20",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/domains/20-REPORTING.md",
+      "fileSha256": "33f1edf368e45d4eb8efe7458b2cd53f781674816026315f2cc7adedd9b25c2c",
+      "startLine": 53,
+      "endLine": 53,
+      "text": "The reporting window is persisted from `tenant_settings_history` effective for that day, with timezone name, settings version, UTC `from` inclusive and `to` exclusive. Never resolve an old day through today's `tenants.timezone`. DST uses its actual 23/25-hour window. Timezone edits obey `domains/24 §4.2`; window continuity and unique day labels are validated before activation. Existing windows and previously admitted cap consumption are never rewritten.",
+      "textSha256": "11972c9d6b7e1508d2f02b2da0c29e84055095d8322ef4430962a5b7c9dd24a4"
+    },
+    {
+      "unitId": "SRC058-U0030",
+      "docId": "domains/20",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/domains/20-REPORTING.md",
+      "fileSha256": "33f1edf368e45d4eb8efe7458b2cd53f781674816026315f2cc7adedd9b25c2c",
+      "startLine": 55,
+      "endLine": 55,
+      "text": "| State | Meaning | Compatibility field |",
+      "textSha256": "215a22a02a4e235f0512c89d67f9736ebd76c4887c29b3b38597e5c149ad4cfc"
+    },
+    {
+      "unitId": "SRC058-U0031",
+      "docId": "domains/20",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/domains/20-REPORTING.md",
+      "fileSha256": "33f1edf368e45d4eb8efe7458b2cd53f781674816026315f2cc7adedd9b25c2c",
+      "startLine": 56,
+      "endLine": 56,
+      "text": "|---|---|---|",
+      "textSha256": "23cca02b74f386463efa24796c7a9011b0d2c93f0c38b4d15d5d276205b59b43"
+    },
+    {
+      "unitId": "SRC058-U0032",
+      "docId": "domains/20",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/domains/20-REPORTING.md",
+      "fileSha256": "33f1edf368e45d4eb8efe7458b2cd53f781674816026315f2cc7adedd9b25c2c",
+      "startLine": 57,
+      "endLine": 57,
+      "text": "| `OPEN` | Window has not ended; any served preview is provisional | `closed: false` |",
+      "textSha256": "218dd153f34f8d5481ea4bd6bd6729f1b4d7753499a85b476db3e63aae667288"
+    },
+    {
+      "unitId": "SRC058-U0033",
+      "docId": "domains/20",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/domains/20-REPORTING.md",
+      "fileSha256": "33f1edf368e45d4eb8efe7458b2cd53f781674816026315f2cc7adedd9b25c2c",
+      "startLine": 58,
+      "endLine": 58,
+      "text": "| `CLOSING` | Window ended; awaiting a drained capture with `H >= window.to`, verification or publication | `closed: false` |",
+      "textSha256": "42f6ec36d4fbc6d221453600d0c14dd5ede1662752b78a0e93bbba134d2d7ca5"
+    },
+    {
+      "unitId": "SRC058-U0034",
+      "docId": "domains/20",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/domains/20-REPORTING.md",
+      "fileSha256": "33f1edf368e45d4eb8efe7458b2cd53f781674816026315f2cc7adedd9b25c2c",
+      "startLine": 59,
+      "endLine": 59,
+      "text": "| `FINAL` | Complete canonical content published as an immutable revision | `closed: true` |",
+      "textSha256": "fb902bdf88577761907aa555393c8a26d295fe0f43ea29e90e2051e7c1091350"
+    },
+    {
+      "unitId": "SRC058-U0035",
+      "docId": "domains/20",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/domains/20-REPORTING.md",
+      "fileSha256": "33f1edf368e45d4eb8efe7458b2cd53f781674816026315f2cc7adedd9b25c2c",
+      "startLine": 61,
+      "endLine": 61,
+      "text": "If a lock cannot drain, history is missing, a capture is incomplete, or count/digest checks fail, remain CLOSING with an operations alert and a safe status reason. Elapsed grace does not turn CLOSING into FINAL. Scheduled and on-demand generation use the identical protocol; duplicate work converges through DB uniqueness. Previews are captured snapshots with `snapshot_id` and bound pages, not mixtures of successive live reads. An unavailable preview returns empty rows with `preview_available:false`, never misleading zero totals; totals/digest are null until a capture exists.",
+      "textSha256": "ae93b7b553d8cd36b9207a7da835f7338b066985f9575d0acdc2a0cb7793d423"
+    },
+    {
+      "unitId": "SRC125-U0073",
+      "docId": "security/03",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/security/03-IAM-RBAC-SECURITY.md",
+      "fileSha256": "7d5ee238b500964945ea5479f544eb1628cfb931b2b66371f772dabe318ad6c4",
+      "startLine": 130,
+      "endLine": 130,
+      "text": "`reports.statements.correct` is a tenant-staff dangerous permission, mandatory independent dual approval with evidence, limited to requesting a versioned replacement of a known statement from corrected authoritative source records. It cannot edit arbitrary canonical rows or move money. Automatic provider-finality corrections are service-authored from proven source changes and emit auditable notices.",
+      "textSha256": "2b0dbc772f96402e5c4fe64fbc5364b9be4abf4bd3cc350ee656b7d9356da97c"
+    },
+    {
+      "unitId": "SRC072-U0049",
+      "docId": "frontend/03",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/frontend/03-TENANT-BACKOFFICE-UX.md",
+      "fileSha256": "ce28d3ade44f8b56a9caf0c86117e2d9d78b2ce8f10a334f1817b192d12d9285",
+      "startLine": 102,
+      "endLine": 102,
+      "text": "Use the shared five-withdrawal fixture in `domains/20`: five requests ×2,000, four completed, one cancelled ⇒ requested 10,000 if viewing creation-based requests; confirmed 8,000 and cancelled 2,000 if all terminal events fall in the selected finality window. The request and completion days need not match. Exceptional provider-unfinalized agent credits have their own field and label. A zero-activity FINAL day has a valid empty artifact and zero-valued totals; “not available” is different from zero.",
+      "textSha256": "f629375ef026be45792bc3bcb2a1037288419de2275a91db619af513fd6acd09"
+    },
+    {
+      "unitId": "SRC072-U0050",
+      "docId": "frontend/03",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/frontend/03-TENANT-BACKOFFICE-UX.md",
+      "fileSha256": "ce28d3ade44f8b56a9caf0c86117e2d9d78b2ce8f10a334f1817b192d12d9285",
+      "startLine": 104,
+      "endLine": 104,
+      "text": "Limit editors and rejection details name the consumption event/day from `domains/24`, effective policy and server reset window. Daily assignment counters are not request-creation counters. An unsuccessful 2,000→2,500 cross-day increase leaves the request unchanged; guide staff to the normal evidence and resolution path, never advise an agent to enter a false received amount.",
+      "textSha256": "2b5b0a3cdd163af552880206c5f43b780d16b02097e41113c9d4b926c7c0e9dc"
+    },
+    {
+      "unitId": "SRC062-U0026",
+      "docId": "domains/24",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/domains/24-LIMITS-CAPS-AND-TIME-WINDOWS.md",
+      "fileSha256": "32aeba72c8e4d7cd68e6279c5ec302dab71586a02d7ecc97e6f99e7ef8396a24",
+      "startLine": 48,
+      "endLine": 55,
+      "text": "```text\nDAILY windows   = the calendar day in the TENANT's configured timezone\n                  as effective for the consumption event in tenant_settings_history.\n                  cap_day derives from the DB event_at sampled AFTER locks/admission,\n                  not transaction-start now() or the request's creation timestamp.\nHOURLY windows  = rolling 60 minutes ending the deciding event_at.\n\"VELOCITY\"      = rolling windows as configured (seconds), never calendar-aligned.\n```",
+      "textSha256": "2f733841e0e3f28e20b7364d8f38c4fa000fd4396a6bf165843e668d2094f4c7"
+    },
+    {
+      "unitId": "SRC062-U0030",
+      "docId": "domains/24",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/domains/24-LIMITS-CAPS-AND-TIME-WINDOWS.md",
+      "fileSha256": "32aeba72c8e4d7cd68e6279c5ec302dab71586a02d7ecc97e6f99e7ef8396a24",
+      "startLine": 62,
+      "endLine": 62,
+      "text": "- A tenant timezone change is scheduled no earlier than the next old-timezone midnight. Before activation, persist and validate contiguous UTC reporting windows from effective `tenant_settings_history`; no overlap, duplicate day label or omitted interval is allowed. A transition requiring an ambiguous/duplicate day label is refused with validation guidance; it must be rescheduled with a reviewed boundary plan. Old windows retain their timezone/version/from/to forever.",
+      "textSha256": "c7cb1837930ac328c86c1463d3c1330b4f66b733a2d9700e4e9b1a5c304b6a15"
+    },
+    {
+      "unitId": "SRC062-U0031",
+      "docId": "domains/24",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/domains/24-LIMITS-CAPS-AND-TIME-WINDOWS.md",
+      "fileSha256": "32aeba72c8e4d7cd68e6279c5ec302dab71586a02d7ecc97e6f99e7ef8396a24",
+      "startLine": 63,
+      "endLine": 63,
+      "text": "- A timezone edit itself never replenishes daily headroom. Carry consumption still belonging to the open old-zone cap window into the transition evaluation until that window ends; enforce both the inherited bound and the new-zone window where they overlap, using the stricter remaining headroom. This conservative transition prevents switching zones to obtain another allowance. No historical consumption row is moved, split or rewritten. A repeated timezone edit while transition protection is active is rejected. Test both eastward and westward changes; a reset occurs only at the stored applicable window end, never simply when a setting changes.",
+      "textSha256": "fb17df3fb3222e7ac0ebe5d39f809c14aaf2decb14b13269793b4423d81e6858"
+    },
+    {
+      "unitId": "SRC062-U0032",
+      "docId": "domains/24",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/domains/24-LIMITS-CAPS-AND-TIME-WINDOWS.md",
+      "fileSha256": "32aeba72c8e4d7cd68e6279c5ec302dab71586a02d7ecc97e6f99e7ef8396a24",
+      "startLine": 65,
+      "endLine": 65,
+      "text": "### 4.3 `cap_day` is snapshotted **on the consumption row** (schema addition; corrected by RV-004)",
+      "textSha256": "71e059f5f062e4815b3a4a394e15af0efc81d3a9b818cf0af41a6d12f623b444"
+    },
+    {
+      "unitId": "SRC062-U0033",
+      "docId": "domains/24",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/domains/24-LIMITS-CAPS-AND-TIME-WINDOWS.md",
+      "fileSha256": "32aeba72c8e4d7cd68e6279c5ec302dab71586a02d7ecc97e6f99e7ef8396a24",
+      "startLine": 67,
+      "endLine": 67,
+      "text": "`cap_day DATE NOT NULL` lives on the row created **at the consumption moment**, computed from its after-lock `event_at` and effective historical tenant window (persist settings version and UTC bounds alongside the day): `deposit_assignments.cap_day` (one per deposit — deposits assign exactly once), **each** `withdrawal_assignments` row's `cap_day` (a redirect's new assignment is a new consumption on its own day; the previous row keeps its day, which is how the never-released `daily_transaction_count` of two assignees on two days both persist), and `manual_deposits.cap_day` (Flow 5 Phase A is both creation and consumption). The upward confirmation delta of a customized deposit (§5) is its own consumption event: `deposit_customization_metadata.delta_cap_day DATE` records the confirmation statement's day, and the delta is checked against — and attributed to — **that** day's headroom. Request rows carry no `cap_day` (a request-level date cannot represent two assignees' days, and creation is not consumption). Daily sums/counts are computed from indexed consumption rows `(tenant_id, agent_id, cap_day)` (`database/10` R17–R19), so each boundary decision is captured once, immutable, and independent of later timezone edits — the same snapshot discipline as `expiry_at` and `max_reassignments`. Releases from the §5 table land on the `cap_day` of the consumption row they undo.",
+      "textSha256": "ab2735174d1c216f92cdd155549fd787639fc89573e4efc5242e5b9687dce791"
+    },
+    {
+      "unitId": "SRC062-U0037",
+      "docId": "domains/24",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/domains/24-LIMITS-CAPS-AND-TIME-WINDOWS.md",
+      "fileSha256": "32aeba72c8e4d7cd68e6279c5ec302dab71586a02d7ecc97e6f99e7ef8396a24",
+      "startLine": 73,
+      "endLine": 73,
+      "text": "| `deposit_daily_amount` | AGENT_ASSIGNED (Flow 1, with the exposure; consumption row = the assignment, its `cap_day`) | requested R; **re-checked at confirmation** for the upward delta (Flow 4: `C − R` must fit the remaining headroom of the **confirmation statement's day**, else `CAP_EXCEEDED` — no provider call; the delta is attributed to that day via `delta_cap_day`, §4.3) | EXPIRED, PAYMENT_NOT_FOUND, FAILED_PROVIDER, NO_AGENT_AVAILABLE (never assigned) — released on the assignment's `cap_day` | Successful exact: R on assignment day; upward: R on assignment day + (C−R) on confirmation day; downward: C on assignment day |",
+      "textSha256": "065a20cfbdf60dac615a69dc943332021ef96d23d6e7f79f03d2e14e82c36d4e"
+    },
+    {
+      "unitId": "SRC062-U0072",
+      "docId": "domains/24",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/domains/24-LIMITS-CAPS-AND-TIME-WINDOWS.md",
+      "fileSha256": "32aeba72c8e4d7cd68e6279c5ec302dab71586a02d7ecc97e6f99e7ef8396a24",
+      "startLine": 115,
+      "endLine": 115,
+      "text": "An agent is assigned **2,000 birr Monday at 23:58**, and confirms **2,500 birr Tuesday at 00:03**. Monday retains 2,000; Tuesday consumes only the extra 500. If Tuesday has 600 headroom, accept the 500 delta, leaving 100. If it has 400, return `CAP_EXCEEDED` for `deposit_daily_amount` before creating a hold/provider intent or sending a provider call. The request remains PAYMENT_SUBMITTED with its original 2,000 exposure/consumption, zero Tuesday delta, and unchanged assignment. Other legitimate actions stay available; staff may resolve the real received amount under authorized rules, never falsely describe a lower payment just to bypass a cap. An unchanged retry is a new decision only while no successful confirmation exists; after successful acceptance, idempotency replays that result.",
+      "textSha256": "a14aed890b1be197db1d68c814970c695b5b5373a748f12101130a0c065243b0"
+    },
+    {
+      "unitId": "SRC062-U0073",
+      "docId": "domains/24",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/domains/24-LIMITS-CAPS-AND-TIME-WINDOWS.md",
+      "fileSha256": "32aeba72c8e4d7cd68e6279c5ec302dab71586a02d7ecc97e6f99e7ef8396a24",
+      "startLine": 117,
+      "endLine": 117,
+      "text": "For **2,000 → 1,500** across midnight, release 500 against Monday's assignment consumption; Tuesday receives no negative consumption or extra allowance. The daily transaction count remains on Monday. A definitive provider failure releases both the still-counted original amount and any accepted upward delta on their respective stored days; counts remain. An ambiguous provider outcome retains both until authoritative finality. When assignment and confirmation occur on the same day, R plus delta equals C within the same bucket. Historical cap releases may update operational allowance history, but never silently alter a published financial statement revision.",
+      "textSha256": "b5ca0f0e82f99db31878dd934f2ebf83383d626df52aa216b42187df9708a09d"
+    },
+    {
+      "unitId": "SRC062-U0082",
+      "docId": "domains/24",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/domains/24-LIMITS-CAPS-AND-TIME-WINDOWS.md",
+      "fileSha256": "32aeba72c8e4d7cd68e6279c5ec302dab71586a02d7ecc97e6f99e7ef8396a24",
+      "startLine": 132,
+      "endLine": 132,
+      "text": "Edits to tenant settings or agent overrides apply to **decisions made after the edit** (Spec §2.6): open windows are not recomputed, in-flight requests keep their consumed amounts, and a lowered cap can leave an agent \"over\" for the rest of the window (they simply receive no further assignments). All edits are audited with before/after and the resolution level (`settings.limits.edit`, `agents.limits.override` — dangerous, MFA).",
+      "textSha256": "6cf8edd7474f294e9d45eee1ec086714a52783b672273123883b88aae4d7d663"
+    },
+    {
+      "unitId": "SRC072-U0052",
+      "docId": "frontend/03",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/frontend/03-TENANT-BACKOFFICE-UX.md",
+      "fileSha256": "ce28d3ade44f8b56a9caf0c86117e2d9d78b2ce8f10a334f1817b192d12d9285",
+      "startLine": 108,
+      "endLine": 108,
+      "text": "Owner `domains/30`; routes `/debt-writeoffs` and `/debt-writeoffs/{ref}`. Read permission `debt_writeoffs.view`; proposal/notes `debt_writeoffs.propose`; submission as first approver additionally `debt_writeoffs.approve`; independent checker `debt_writeoffs.approve`; policy configuration `debt_writeoffs.policy.manage` with two distinct authorized holders. Policies remain disabled until the loss-bearing party and authority are explicitly approved. The page may show existing cases while creation/execution are disabled and explains the missing policy.",
+      "textSha256": "5657087aa7fbdf589dd7014fd69d8321e95f340df8a1ae47c2b91e97f5c5a83e"
+    },
+    {
+      "unitId": "SRC011-U0046",
+      "docId": "api/05",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/api/05-BACKOFFICE-API.md",
+      "fileSha256": "d98c8b1a5abd838e28de1637f0c2164e4ab54d618104fca069489d729a511196",
+      "startLine": 78,
+      "endLine": 78,
+      "text": "| `POST /pending-reversals/evaluate` | `{agent_ref,operation_reference,reason}` →200 permanent receipt for EvaluateOutstandingObligations; full FIFO recovery from existing AVAILABLE, no synthetic credit; fresh staff intent requires fresh operation_reference | ledger.reverse + MFA |",
+      "textSha256": "05f8926d7fbc9f53038648e8e81e140ca5d2afd5161596214bcf2cc487d67db9"
+    },
+    {
+      "unitId": "SRC011-U0047",
+      "docId": "api/05",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/api/05-BACKOFFICE-API.md",
+      "fileSha256": "d98c8b1a5abd838e28de1637f0c2164e4ab54d618104fca069489d729a511196",
+      "startLine": 79,
+      "endLine": 79,
+      "text": "| `GET /debt-writeoffs[/{ref}]` | case, original obligation, immutable notes, approval/recovery links; masked evidence links authorized separately | debt_writeoffs.view |",
+      "textSha256": "00eb11789eb174c88d88396c7597789b6745ab73c9096d00338211cd81367947"
+    },
+    {
+      "unitId": "SRC011-U0048",
+      "docId": "api/05",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/api/05-BACKOFFICE-API.md",
+      "fileSha256": "d98c8b1a5abd838e28de1637f0c2164e4ab54d618104fca069489d729a511196",
+      "startLine": 80,
+      "endLine": 80,
+      "text": "| `POST /pending-reversals/{ref}/writeoff` | `{policy_id,reason,evidence_refs}` → 201 OPEN case; amount/currency/original derived from obligation, never client overwritten | debt_writeoffs.propose |",
+      "textSha256": "e79928da3afb9bf5712f464b82d754f657b503cf9d6e1db13617d7f4c8047246"
+    },
+    {
+      "unitId": "SRC011-U0049",
+      "docId": "api/05",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/api/05-BACKOFFICE-API.md",
+      "fileSha256": "d98c8b1a5abd838e28de1637f0c2164e4ab54d618104fca069489d729a511196",
+      "startLine": 81,
+      "endLine": 81,
+      "text": "| `POST /debt-writeoffs/{ref}/submit` | seal exact policy+evidence+full obligation payload →202 existing §4 approval shape | debt_writeoffs.propose + debt_writeoffs.approve as first approver |",
+      "textSha256": "c82a51a789c279c463e230db2940ce7e017cf8f635535da0b29b081e4186d23b"
+    },
+    {
+      "unitId": "SRC011-U0050",
+      "docId": "api/05",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/api/05-BACKOFFICE-API.md",
+      "fileSha256": "d98c8b1a5abd838e28de1637f0c2164e4ab54d618104fca069489d729a511196",
+      "startLine": 82,
+      "endLine": 82,
+      "text": "| `POST /debt-writeoffs/{ref}/withdraw` | permitted unexecuted case →WITHDRAWN; settle approval in same commit | own proposer or debt_writeoffs.approve |",
+      "textSha256": "4151a3d7d63fd10fba88ae43f78d755fc534b8adb8075cd19acfebfa7724439b"
+    },
+    {
+      "unitId": "SRC011-U0051",
+      "docId": "api/05",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/api/05-BACKOFFICE-API.md",
+      "fileSha256": "d98c8b1a5abd838e28de1637f0c2164e4ab54d618104fca069489d729a511196",
+      "startLine": 83,
+      "endLine": 83,
+      "text": "| `POST /debt-writeoffs/{ref}/notes` | append note/evidence; post-seal notes never mutate approved payload | debt_writeoffs.propose |",
+      "textSha256": "c0ce87c1936b2a8311ddb4a1b946b145d24b7cd01dfc8cb3a2e7efd58546e923"
+    },
+    {
+      "unitId": "SRC011-U0052",
+      "docId": "api/05",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/api/05-BACKOFFICE-API.md",
+      "fileSha256": "d98c8b1a5abd838e28de1637f0c2164e4ab54d618104fca069489d729a511196",
+      "startLine": 84,
+      "endLine": 84,
+      "text": "| `GET/POST /debt-resolution-policies` · `POST /debt-resolution-policies/{id}/submit` | create immutable versioned proposal; independent checker via `/approvals/{id}/approve`; incomplete loss evidence cannot enable | debt_writeoffs.policy.manage, always dual on policy activation/retirement |",
+      "textSha256": "bf7726516eb6b2b5be5e7c383b0ec402f71e247a267ce1eccbbc6f578c8eef72"
+    },
+    {
+      "unitId": "SRC011-U0053",
+      "docId": "api/05",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/api/05-BACKOFFICE-API.md",
+      "fileSha256": "d98c8b1a5abd838e28de1637f0c2164e4ab54d618104fca069489d729a511196",
+      "startLine": 85,
+      "endLine": 85,
+      "text": "| `POST /debt-resolution-policies/{id}/retire` | proposal to retire exact version →202 approval; no history deletion | debt_writeoffs.policy.manage |",
+      "textSha256": "baa18dc635a5edb36be0bf66ae7db252afe33b3190daf98bb5a59190fa416a7a"
+    },
+    {
+      "unitId": "SRC011-U0054",
+      "docId": "api/05",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/api/05-BACKOFFICE-API.md",
+      "fileSha256": "d98c8b1a5abd838e28de1637f0c2164e4ab54d618104fca069489d729a511196",
+      "startLine": 86,
+      "endLine": 86,
+      "text": "| `POST /debt-writeoffs/{ref}/recoveries` · `POST /debt-recoveries/{ref}/submit` | full external receipt evidence proposal then dual approval; only explicit approved recovery policy; no float ledger write | debt_writeoffs.record_recovery |",
+      "textSha256": "3fd56d90fe5fea001b2d7bf1a2e1c23fc0c468a250e2d95ae5ba46c54e9e866d"
+    },
+    {
+      "unitId": "SRC011-U0055",
+      "docId": "api/05",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/api/05-BACKOFFICE-API.md",
+      "fileSha256": "d98c8b1a5abd838e28de1637f0c2164e4ab54d618104fca069489d729a511196",
+      "startLine": 87,
+      "endLine": 87,
+      "text": "| `POST /debt-recoveries/{ref}/withdraw` | settle unrecorded proposal + approval | own proposer or debt_writeoffs.record_recovery |",
+      "textSha256": "a33bf02409706b5dbc05b72a287280bbe0d2a14256225a11fcb96b356e9b38dd"
+    },
+    {
+      "unitId": "SRC011-U0056",
+      "docId": "api/05",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/api/05-BACKOFFICE-API.md",
+      "fileSha256": "d98c8b1a5abd838e28de1637f0c2164e4ab54d618104fca069489d729a511196",
+      "startLine": 88,
+      "endLine": 88,
+      "text": "| `POST /debt-recoveries/{ref}/disputes` | `{version,reason,evidence_refs}` →200 immutable dispute annotation; RecordDebtRecoveryDispute; receipt remains RECORDED, live verification becomes DISPUTED, no ledger/receipt-field changes | debt_writeoffs.record_recovery + fresh MFA |",
+      "textSha256": "9335c3c50703f5a7611923b128c69069799f4bc1bc4995457c4fb47caad41369"
+    },
+    {
+      "unitId": "SRC011-U0057",
+      "docId": "api/05",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/api/05-BACKOFFICE-API.md",
+      "fileSha256": "d98c8b1a5abd838e28de1637f0c2164e4ab54d618104fca069489d729a511196",
+      "startLine": 89,
+      "endLine": 89,
+      "text": "| `GET /float/transfers[/{ref}]` | both signed entries, relation and policy snapshots, correction link, recovery effects | float_transfers.view |",
+      "textSha256": "2345a80b186ccda2117d11b0bc0e99f6711568df2be8bd5cca4a066254c0dbad"
+    },
+    {
+      "unitId": "SRC011-U0058",
+      "docId": "api/05",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/api/05-BACKOFFICE-API.md",
+      "fileSha256": "d98c8b1a5abd838e28de1637f0c2164e4ab54d618104fca069489d729a511196",
+      "startLine": 90,
+      "endLine": 90,
+      "text": "| `POST /float/transfers/{ref}/correction` | full original amount; swapped original accounts derived server-side; evidence/reason →correction draft | float_transfers.correct |",
+      "textSha256": "83c878fa210f911437bd55d376da9972b19f8b264f35c37afe96a6a9b2b5998b"
+    },
+    {
+      "unitId": "SRC011-U0059",
+      "docId": "api/05",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/api/05-BACKOFFICE-API.md",
+      "fileSha256": "d98c8b1a5abd838e28de1637f0c2164e4ab54d618104fca069489d729a511196",
+      "startLine": 91,
+      "endLine": 91,
+      "text": "| `POST /float/transfers/{ref}/submit` | correction only, seal →202 dual approval; checker executes Flow25 correction variant | float_transfers.correct |",
+      "textSha256": "02ef3f3007a934a76413344862cd99832f8c5f04330cc99c5257870245456b4e"
+    },
+    {
+      "unitId": "SRC011-U0060",
+      "docId": "api/05",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/api/05-BACKOFFICE-API.md",
+      "fileSha256": "d98c8b1a5abd838e28de1637f0c2164e4ab54d618104fca069489d729a511196",
+      "startLine": 92,
+      "endLine": 92,
+      "text": "| `POST /float/transfers/{ref}/withdraw` | unposted correction + linked approval settled atomically | float_transfers.correct |",
+      "textSha256": "4778af5f75c832820766d33009e6aa4941d0c1c0efb5763ae1bb24ca2846f836"
+    },
+    {
+      "unitId": "SRC011-U0061",
+      "docId": "api/05",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/api/05-BACKOFFICE-API.md",
+      "fileSha256": "d98c8b1a5abd838e28de1637f0c2164e4ab54d618104fca069489d729a511196",
+      "startLine": 94,
+      "endLine": 94,
+      "text": "Execution uses existing `/approvals/{id}/approve`; rejection uses `/approvals/{id}/reject` and atomically settles the subject per its owner. Retryable APPROVED subjects use `POST /debt-writeoffs/{ref}/execute`, `/debt-recoveries/{ref}/execute`, `/float/transfers/{ref}/execute` with the same dangerous execution permission, fresh MFA and existing exact approved hash; no new authorization can be inferred from an old response. Execution-time policy, roles and limits are rechecked. Stale/expired approval cannot execute.",
+      "textSha256": "a4e7dd63cc722fdb7b56f5c4f2afa2618eb3532b13f398c0a3e5c90bdc172898"
+    },
+    {
+      "unitId": "SRC011-U0062",
+      "docId": "api/05",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/api/05-BACKOFFICE-API.md",
+      "fileSha256": "d98c8b1a5abd838e28de1637f0c2164e4ab54d618104fca069489d729a511196",
+      "startLine": 96,
+      "endLine": 96,
+      "text": "The staff evaluation response contains `{operation_reference,agent_ref,outcome,posted_items,stopped_at_obligation_ref,available_before,available_after,currency,executed_at}`. `outcome` is POSTED or NO_OP; ordered posted_items contain only authorized public obligation/ledger references and decimal-string full amounts. Stopped reference is null if no unpaid obligation remains. Persistent `obligation_evaluation_runs` binds the actor/account/canonical payload; a cached or cache-expired retry returns the same receipt, including a prior NO_OP. An operation_reference reused for changed input is rejected using the standard idempotency mismatch error. No obligation selector or arbitrary amount is accepted, and this command does not unfreeze the agent.",
+      "textSha256": "112dfc54469ad89be8d36b40828e6ef93bc4c58c2061bd7f5ab2f0da360e7a61"
+    },
+    {
+      "unitId": "SRC011-U0063",
+      "docId": "api/05",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/api/05-BACKOFFICE-API.md",
+      "fileSha256": "d98c8b1a5abd838e28de1637f0c2164e4ab54d618104fca069489d729a511196",
+      "startLine": 98,
+      "endLine": 98,
+      "text": "Debt fields/lifecycles: `domains/30`; transfer fields/lifecycles: `domains/31`. Reuse errors `api/09`; missing/incomplete policy and partial requests return VALIDATION_FAILED, not a queued financial action. Exactly one full recovery receipt per write-off; separate externally sourced evidence never substitutes for a bank API success. No platform bank-payment automation or cash-out settlement screen is added.",
+      "textSha256": "9da9b7a85073f671509c77158a99b733a271e6c11555675d55b167fb489b3547"
+    },
+    {
+      "unitId": "SRC011-U0064",
+      "docId": "api/05",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/api/05-BACKOFFICE-API.md",
+      "fileSha256": "d98c8b1a5abd838e28de1637f0c2164e4ab54d618104fca069489d729a511196",
+      "startLine": 100,
+      "endLine": 100,
+      "text": "Recovery-dispute annotation uses Idempotency-Key plus receipt/projection version CAS and its permanent audit fact; cache-expired retries cannot create a second outcome. It requires no new dual approval to flag evidence as disputed. Changing a RECORDED receipt, replacing it, or restoring verified status through a dispute-resolution endpoint is disabled pending an explicit policy decision. Review notes/evidence may be appended to the linked case without modifying receipt amount, reference, recipient or recorded status.",
+      "textSha256": "5adc1c86418ae90e6484c86d4ce4b76a819da6e68ddbdd30bb394f883760fbbc"
+    },
+    {
+      "unitId": "SRC068-U0008",
+      "docId": "domains/30",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/domains/30-AGENT-DEBT-WRITE-OFF.md",
+      "fileSha256": "9eed765cc5c21bb1e0770cf4bec8b4b734d04d5bbb65d9b00a7b03218651dbf9",
+      "startLine": 20,
+      "endLine": 20,
+      "text": "## 2. Enablement and unresolved commercial policy",
+      "textSha256": "582cc403ea95be3256cb4e8e5ebfabf5a35b6590a0566bbf3596f4fde2ca817e"
+    },
+    {
+      "unitId": "SRC068-U0009",
+      "docId": "domains/30",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/domains/30-AGENT-DEBT-WRITE-OFF.md",
+      "fileSha256": "9eed765cc5c21bb1e0770cf4bec8b4b734d04d5bbb65d9b00a7b03218651dbf9",
+      "startLine": 22,
+      "endLine": 22,
+      "text": "The workflow is specified but execution is disabled until an effective, independently approved `debt_resolution_policies` version explicitly permits write-off for the tenant. This is a policy gate, not another key in the eleven-key feature catalog.",
+      "textSha256": "738e0d31adac7c91899f54cd3bff6b68177edee1ae13656e4b7c5cadebf3f756"
+    },
+    {
+      "unitId": "SRC068-U0010",
+      "docId": "domains/30",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/domains/30-AGENT-DEBT-WRITE-OFF.md",
+      "fileSha256": "9eed765cc5c21bb1e0770cf4bec8b4b734d04d5bbb65d9b00a7b03218651dbf9",
+      "startLine": 24,
+      "endLine": 24,
+      "text": "Each version identifies the loss-bearing party (`TENANT`, `LALAPAY`, or `OTHER` plus a resolvable party reference), contractual/policy evidence, who authorized that allocation, effective time, and whether later full external recovery may be recorded. `writeoff_enabled` and `allow_full_external_recovery` default false. A tenant selecting LalaPay or another party is not consent: the evidence must include that party's approval by an authorized representative. SaaS review of LalaPay liability is required; tenant staff cannot create it by configuration alone.",
+      "textSha256": "50d2a2191c51917c12da41a6ad7ec2a2250559b341a55e8d1beb05b01ccf6044"
+    },
+    {
+      "unitId": "SRC068-U0011",
+      "docId": "domains/30",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/domains/30-AGENT-DEBT-WRITE-OFF.md",
+      "fileSha256": "9eed765cc5c21bb1e0770cf4bec8b4b734d04d5bbb65d9b00a7b03218651dbf9",
+      "startLine": 26,
+      "endLine": 26,
+      "text": "`debt_writeoffs.policy.manage` is dangerous and always dual-controlled; the maker/checker cannot approve their own request. Retired versions remain immutable and linked to executed cases. A policy changed or retired before execution invalidates a pending proposal's policy hash; staff must withdraw/reject it and make a new proposal against the effective version. No financial effect occurs on policy failure.",
+      "textSha256": "db2b7bcc536afa9dd689effcadeb798dbeb31a615285156203bf02b9af8874e0"
+    },
+    {
+      "unitId": "SRC068-U0012",
+      "docId": "domains/30",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/domains/30-AGENT-DEBT-WRITE-OFF.md",
+      "fileSha256": "9eed765cc5c21bb1e0770cf4bec8b4b734d04d5bbb65d9b00a7b03218651dbf9",
+      "startLine": 28,
+      "endLine": 28,
+      "text": "**Still open:** D-50.1.1's actual loss allocation and collection terms for each tenant; partial collection/write-off support. The document supplies the mechanism, not an invented agreement. `partial_collections_enabled` is false and constrained false in this release.",
+      "textSha256": "25d793e21eb2e7976d45c93d2f154f6f7f054f9a054dcbcb4fc5abbbf4e690d3"
+    },
+    {
+      "unitId": "SRC068-U0013",
+      "docId": "domains/30",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/domains/30-AGENT-DEBT-WRITE-OFF.md",
+      "fileSha256": "9eed765cc5c21bb1e0770cf4bec8b4b734d04d5bbb65d9b00a7b03218651dbf9",
+      "startLine": 30,
+      "endLine": 30,
+      "text": "## 3. Case model and lifecycle",
+      "textSha256": "347a275d3b5d029d81663aa68af030cf918eaa20708182c0f32fa3053e68b6e9"
+    },
+    {
+      "unitId": "SRC068-U0014",
+      "docId": "domains/30",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/domains/30-AGENT-DEBT-WRITE-OFF.md",
+      "fileSha256": "9eed765cc5c21bb1e0770cf4bec8b4b734d04d5bbb65d9b00a7b03218651dbf9",
+      "startLine": 32,
+      "endLine": 32,
+      "text": "`debt_write_off_cases` reference one PendingReversal, its account and original ledger entry, tenant, currency, and full amount. Case reference: permanent `DWO-` plus ULID. The amount equals the obligation's immutable amount; because partial recovery is not supported, this is also the full unresolved amount. Zero, partial, excessive, cross-tenant, wrong-currency, already-posted, or already-written-off proposals cannot execute.",
+      "textSha256": "4ad72119fe9a5f08594c4f02632768a1e6b6a0e321fcfc4213042d52c2adeebc"
+    },
+    {
+      "unitId": "SRC068-U0015",
+      "docId": "domains/30",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/domains/30-AGENT-DEBT-WRITE-OFF.md",
+      "fileSha256": "9eed765cc5c21bb1e0770cf4bec8b4b734d04d5bbb65d9b00a7b03218651dbf9",
+      "startLine": 34,
+      "endLine": 34,
+      "text": "| State | Meaning | Permitted next states |",
+      "textSha256": "eb01746afeb95ce86a96d4f88143b8f2d03ed1c5736e7323684b0a854d02c16d"
+    },
+    {
+      "unitId": "SRC068-U0016",
+      "docId": "domains/30",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/domains/30-AGENT-DEBT-WRITE-OFF.md",
+      "fileSha256": "9eed765cc5c21bb1e0770cf4bec8b4b734d04d5bbb65d9b00a7b03218651dbf9",
+      "startLine": 35,
+      "endLine": 35,
+      "text": "|---|---|---|",
+      "textSha256": "23cca02b74f386463efa24796c7a9011b0d2c93f0c38b4d15d5d276205b59b43"
+    },
+    {
+      "unitId": "SRC068-U0017",
+      "docId": "domains/30",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/domains/30-AGENT-DEBT-WRITE-OFF.md",
+      "fileSha256": "9eed765cc5c21bb1e0770cf4bec8b4b734d04d5bbb65d9b00a7b03218651dbf9",
+      "startLine": 36,
+      "endLine": 36,
+      "text": "| `OPEN` | Staff gathering evidence; no approval and no money effect | `APPROVAL_PENDING`, `WITHDRAWN`, `SUPERSEDED` |",
+      "textSha256": "e3e89aa0b5cf123524f1952cb6d21e2d07b8ca9c451457b4ed445c97b6891057"
+    },
+    {
+      "unitId": "SRC068-U0018",
+      "docId": "domains/30",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/domains/30-AGENT-DEBT-WRITE-OFF.md",
+      "fileSha256": "9eed765cc5c21bb1e0770cf4bec8b4b734d04d5bbb65d9b00a7b03218651dbf9",
+      "startLine": 37,
+      "endLine": 37,
+      "text": "| `APPROVAL_PENDING` | Exact payload sealed; maker has requested dual approval | `APPROVED`, `REJECTED`, `WITHDRAWN`, `SUPERSEDED` |",
+      "textSha256": "c43714b0a2e49e5c8aed35c2d12f6763814dac7f54ea85626556bf925f4e472e"
+    },
+    {
+      "unitId": "SRC068-U0019",
+      "docId": "domains/30",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/domains/30-AGENT-DEBT-WRITE-OFF.md",
+      "fileSha256": "9eed765cc5c21bb1e0770cf4bec8b4b734d04d5bbb65d9b00a7b03218651dbf9",
+      "startLine": 38,
+      "endLine": 38,
+      "text": "| `APPROVED` | Distinct checker approved exact payload; execution still rechecks all guards | `EXECUTED`, `REJECTED`, `WITHDRAWN`, `SUPERSEDED` |",
+      "textSha256": "bed3ae436b4f87a2433b456e8224f0d724b5cf0e269236ba3743afddb2b1b01d"
+    },
+    {
+      "unitId": "SRC068-U0020",
+      "docId": "domains/30",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/domains/30-AGENT-DEBT-WRITE-OFF.md",
+      "fileSha256": "9eed765cc5c21bb1e0770cf4bec8b4b734d04d5bbb65d9b00a7b03218651dbf9",
+      "startLine": 39,
+      "endLine": 39,
+      "text": "| `EXECUTED` | Obligation `WRITTEN_OFF`; permanent resolution | terminal |",
+      "textSha256": "bb4346994d702d159c582ed328c1a8ad956848a3faf7f0879f9ddfe0303e4c52"
+    },
+    {
+      "unitId": "SRC068-U0021",
+      "docId": "domains/30",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/domains/30-AGENT-DEBT-WRITE-OFF.md",
+      "fileSha256": "9eed765cc5c21bb1e0770cf4bec8b4b734d04d5bbb65d9b00a7b03218651dbf9",
+      "startLine": 40,
+      "endLine": 40,
+      "text": "| `REJECTED` | Staff refused; reason retained; obligation unchanged | terminal |",
+      "textSha256": "1812600c9c10f18dd8bb786b2a2c6e96b2bbb1fc6858e8618ea7a63329d91e2b"
+    },
+    {
+      "unitId": "SRC068-U0022",
+      "docId": "domains/30",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/domains/30-AGENT-DEBT-WRITE-OFF.md",
+      "fileSha256": "9eed765cc5c21bb1e0770cf4bec8b4b734d04d5bbb65d9b00a7b03218651dbf9",
+      "startLine": 41,
+      "endLine": 41,
+      "text": "| `WITHDRAWN` | Proposer withdrew before execution; obligation unchanged | terminal |",
+      "textSha256": "416d3520033a2ffc7f77709a327cb20a73384ab201e8aa2226cc3409902764d9"
+    },
+    {
+      "unitId": "SRC068-U0023",
+      "docId": "domains/30",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/domains/30-AGENT-DEBT-WRITE-OFF.md",
+      "fileSha256": "9eed765cc5c21bb1e0770cf4bec8b4b734d04d5bbb65d9b00a7b03218651dbf9",
+      "startLine": 42,
+      "endLine": 42,
+      "text": "| `SUPERSEDED` | Obligation already recovered/resolved or proposal no longer applicable | terminal |",
+      "textSha256": "21a411346af0aa5395d467aa89ea108f221ac1a266e3051165b09cf21a6d6053"
+    },
+    {
+      "unitId": "SRC068-U0024",
+      "docId": "domains/30",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/domains/30-AGENT-DEBT-WRITE-OFF.md",
+      "fileSha256": "9eed765cc5c21bb1e0770cf4bec8b4b734d04d5bbb65d9b00a7b03218651dbf9",
+      "startLine": 44,
+      "endLine": 44,
+      "text": "Only one active case (`OPEN`, `APPROVAL_PENDING`, `APPROVED`) may exist per obligation. Historical rejected/withdrawn/superseded cases remain visible; a new proposal may be created if the obligation remains eligible. One obligation admits at most one executed case for all time.",
+      "textSha256": "904e1619ca365a4d00d5506b861a0c9303c67cdd18287c131f7e36b3e203bb46"
+    },
+    {
+      "unitId": "SRC068-U0025",
+      "docId": "domains/30",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/domains/30-AGENT-DEBT-WRITE-OFF.md",
+      "fileSha256": "9eed765cc5c21bb1e0770cf4bec8b4b734d04d5bbb65d9b00a7b03218651dbf9",
+      "startLine": 46,
+      "endLine": 46,
+      "text": "Submitting seals amount, obligation/account/original-entry identifiers, currency, reason, evidence object hashes, policy version and loss allocation into `payload_hash`. No in-place edit of that payload after submission. New notes and recovery observations append to the audit timeline without changing the approved payload. A material change requires withdrawal/rejection and a new case. Expired approvals require a fresh dual-approval request over the unchanged eligible case; they never confer execution authority.",
+      "textSha256": "b9c50e1aea21c7e3c452b4f76c79b4c0b3355b8c609e5a0c498166405d4986be"
+    },
+    {
+      "unitId": "SRC068-U0026",
+      "docId": "domains/30",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/domains/30-AGENT-DEBT-WRITE-OFF.md",
+      "fileSha256": "9eed765cc5c21bb1e0770cf4bec8b4b734d04d5bbb65d9b00a7b03218651dbf9",
+      "startLine": 48,
+      "endLine": 48,
+      "text": "## 4. Permissions and approvals",
+      "textSha256": "3728924512c8494a720b4e8f5d41a8a3511f57d5e77322eb682960da7044897f"
+    },
+    {
+      "unitId": "SRC068-U0027",
+      "docId": "domains/30",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/domains/30-AGENT-DEBT-WRITE-OFF.md",
+      "fileSha256": "9eed765cc5c21bb1e0770cf4bec8b4b734d04d5bbb65d9b00a7b03218651dbf9",
+      "startLine": 50,
+      "endLine": 50,
+      "text": "- `debt_writeoffs.view`: tenant-scoped case and resolution history; sensitive evidence follows existing proof permissions.",
+      "textSha256": "553af0717e1f611ed72fe037c2c707854d0180c1c67da6e572bdd644989c2efe"
+    },
+    {
+      "unitId": "SRC068-U0028",
+      "docId": "domains/30",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/domains/30-AGENT-DEBT-WRITE-OFF.md",
+      "fileSha256": "9eed765cc5c21bb1e0770cf4bec8b4b734d04d5bbb65d9b00a7b03218651dbf9",
+      "startLine": 51,
+      "endLine": 51,
+      "text": "- `debt_writeoffs.propose`: create a case, append recovery-attempt evidence, and withdraw an unexecuted case within role scope.",
+      "textSha256": "d3b5c85d5e6b755e7ec6ebec6a291bf5c844497d1097bf989b0dc02bb2073d07"
+    },
+    {
+      "unitId": "SRC068-U0029",
+      "docId": "domains/30",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/domains/30-AGENT-DEBT-WRITE-OFF.md",
+      "fileSha256": "9eed765cc5c21bb1e0770cf4bec8b4b734d04d5bbb65d9b00a7b03218651dbf9",
+      "startLine": 52,
+      "endLine": 52,
+      "text": "- `debt_writeoffs.approve`: dangerous, MFA, mandatory dual control for every amount. Maker and checker both hold this permission; the proposer may be the maker. The two approvers must be different people. This does not require a third approver.",
+      "textSha256": "b5dfe30bfccc9ba27de56d89764de7d0c6fc8b7ae1b48829e65e02a4363f004b"
+    },
+    {
+      "unitId": "SRC068-U0030",
+      "docId": "domains/30",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/domains/30-AGENT-DEBT-WRITE-OFF.md",
+      "fileSha256": "9eed765cc5c21bb1e0770cf4bec8b4b734d04d5bbb65d9b00a7b03218651dbf9",
+      "startLine": 53,
+      "endLine": 53,
+      "text": "- `debt_writeoffs.policy.manage`: dangerous, dual control over policy versions.",
+      "textSha256": "e9db4aa98b1fc8423df46401cda80cfc2b81940264f194b30058b8057e8737e4"
+    },
+    {
+      "unitId": "SRC068-U0031",
+      "docId": "domains/30",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/domains/30-AGENT-DEBT-WRITE-OFF.md",
+      "fileSha256": "9eed765cc5c21bb1e0770cf4bec8b4b734d04d5bbb65d9b00a7b03218651dbf9",
+      "startLine": 54,
+      "endLine": 54,
+      "text": "- `debt_writeoffs.record_recovery`: dangerous, dual control over a later full external-recovery record (§7).",
+      "textSha256": "f2c18cf456068360c827cbdda83b3c930d4a1fe701567808a0f6e5185d762f95"
+    },
+    {
+      "unitId": "SRC068-U0032",
+      "docId": "domains/30",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/domains/30-AGENT-DEBT-WRITE-OFF.md",
+      "fileSha256": "9eed765cc5c21bb1e0770cf4bec8b4b734d04d5bbb65d9b00a7b03218651dbf9",
+      "startLine": 56,
+      "endLine": 56,
+      "text": "No agent-facing approval or mutation exists. The ordinary `agents.release_risk_freeze` permission remains separate. Approval never implies it. PostgreSQL-resolved permissions, tenant boundary, actor status, MFA and payload hash are revalidated at execution; a revoked permission makes an existing approval unusable.",
+      "textSha256": "3fe3aa186e68810abfd2bc7ffa16d7d4ceb3016928488e1940ef8fc30ae98e4c"
+    },
+    {
+      "unitId": "SRC068-U0033",
+      "docId": "domains/30",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/domains/30-AGENT-DEBT-WRITE-OFF.md",
+      "fileSha256": "9eed765cc5c21bb1e0770cf4bec8b4b734d04d5bbb65d9b00a7b03218651dbf9",
+      "startLine": 58,
+      "endLine": 58,
+      "text": "## 5. Atomic execution and recovery race",
+      "textSha256": "47ec8fd799783e5bae866566a4ab66885a69a2080cb772ce63b8e65e78a46c25"
+    },
+    {
+      "unitId": "SRC068-U0034",
+      "docId": "domains/30",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/domains/30-AGENT-DEBT-WRITE-OFF.md",
+      "fileSha256": "9eed765cc5c21bb1e0770cf4bec8b4b734d04d5bbb65d9b00a7b03218651dbf9",
+      "startLine": 60,
+      "endLine": 60,
+      "text": "Every case execution runs under the shared tenant report-admission gate and account serialization of `backend/04 §5`. Lock the account first, then the target obligation, the case, and its approval row; never lock a case/approval and wait for its account. Case-only edits may lock only their case but may not acquire financial locks afterward. Case creation and eligibility changes also use account → obligation → case ordering.",
+      "textSha256": "a27c92570bc3235b2df1b41e453cacdfc5a7996ce06c3ee836afa341dd875248"
+    },
+    {
+      "unitId": "SRC068-U0035",
+      "docId": "domains/30",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/domains/30-AGENT-DEBT-WRITE-OFF.md",
+      "fileSha256": "9eed765cc5c21bb1e0770cf4bec8b4b734d04d5bbb65d9b00a7b03218651dbf9",
+      "startLine": 62,
+      "endLine": 62,
+      "text": "In one pure-DB commit:",
+      "textSha256": "ead3639891945111c592f7949d291d7a1678b0d4a177b9814406ced68b5675d8"
+    },
+    {
+      "unitId": "SRC068-U0036",
+      "docId": "domains/30",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/domains/30-AGENT-DEBT-WRITE-OFF.md",
+      "fileSha256": "9eed765cc5c21bb1e0770cf4bec8b4b734d04d5bbb65d9b00a7b03218651dbf9",
+      "startLine": 64,
+      "endLine": 64,
+      "text": "1. Validate `APPROVED`, matching sealed payload, effective approved loss policy, two valid distinct approvers, and unexpired authority.",
+      "textSha256": "953ef7099bda127cec72661275dd9db5d596b4e39f3fe8a5493020a5c1ace28d"
+    },
+    {
+      "unitId": "SRC068-U0037",
+      "docId": "domains/30",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/domains/30-AGENT-DEBT-WRITE-OFF.md",
+      "fileSha256": "9eed765cc5c21bb1e0770cf4bec8b4b734d04d5bbb65d9b00a7b03218651dbf9",
+      "startLine": 65,
+      "endLine": 65,
+      "text": "2. Validate obligation `OUTSTANDING`, full amount/currency/original linkage, no posted reversal and no executed write-off.",
+      "textSha256": "6cc0888ba7d9bd6f333a61abd8062c287f2a91bec9466c9dd4bd2ad781a56b97"
+    },
+    {
+      "unitId": "SRC068-U0038",
+      "docId": "domains/30",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/domains/30-AGENT-DEBT-WRITE-OFF.md",
+      "fileSha256": "9eed765cc5c21bb1e0770cf4bec8b4b734d04d5bbb65d9b00a7b03218651dbf9",
+      "startLine": 66,
+      "endLine": 66,
+      "text": "3. If AVAILABLE now suffices for full recovery, refuse write-off with `INVALID_STATE_TRANSITION` and leave it actionable for explicit staff recovery evaluation (`POST /backoffice/v1/pending-reversals/evaluate`, `ledger.reverse` + MFA, Flow 23). The command processes existing AVAILABLE oldest-first without a new credit; do not forgive presently recoverable debt or fabricate a top-up.",
+      "textSha256": "41538a526eb6e2b02ac7b72f27cb21068fb1bd04457f87ad0c2b6516526e0f41"
+    },
+    {
+      "unitId": "SRC068-U0039",
+      "docId": "domains/30",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/domains/30-AGENT-DEBT-WRITE-OFF.md",
+      "fileSha256": "9eed765cc5c21bb1e0770cf4bec8b4b734d04d5bbb65d9b00a7b03218651dbf9",
+      "startLine": 67,
+      "endLine": 67,
+      "text": "4. Set obligation `WRITTEN_OFF`, `written_off_case_id`, `written_off_at`; leave `posted_reversal_entry_id` and `posted_at` null.",
+      "textSha256": "1f49fb6ef3b661ed70eebce41cf40f11303723cd94a93ebe43f75c99a27876df"
+    },
+    {
+      "unitId": "SRC068-U0040",
+      "docId": "domains/30",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/domains/30-AGENT-DEBT-WRITE-OFF.md",
+      "fileSha256": "9eed765cc5c21bb1e0770cf4bec8b4b734d04d5bbb65d9b00a7b03218651dbf9",
+      "startLine": 68,
+      "endLine": 68,
+      "text": "5. Set case `EXECUTED`, execution time, and approval `EXECUTED`; append audit/state evidence and outbox `debt_write_off.case_changed` (transition EXECUTE) plus `pending_reversal.written_off`.",
+      "textSha256": "de36928a323f43a9fe4d78d70a6017136711b60c4edb215002b3756320ac115e"
+    },
+    {
+      "unitId": "SRC068-U0041",
+      "docId": "domains/30",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/domains/30-AGENT-DEBT-WRITE-OFF.md",
+      "fileSha256": "9eed765cc5c21bb1e0770cf4bec8b4b734d04d5bbb65d9b00a7b03218651dbf9",
+      "startLine": 70,
+      "endLine": 70,
+      "text": "The write-off's report time follows the admitted financial-event timestamp in `backend/04 §4`, not the time the proposal was created. No ledger append, balance projection update, provider operation, tenant-loss ledger, or transfer occurs.",
+      "textSha256": "9c64500df777550df84cda168b586a8d5b1b6399749a265365baa42a2c7edd89"
+    },
+    {
+      "unitId": "SRC068-U0042",
+      "docId": "domains/30",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/domains/30-AGENT-DEBT-WRITE-OFF.md",
+      "fileSha256": "9eed765cc5c21bb1e0770cf4bec8b4b734d04d5bbb65d9b00a7b03218651dbf9",
+      "startLine": 72,
+      "endLine": 72,
+      "text": "**Race outcomes:**",
+      "textSha256": "9effbe74ca42982dde48b6a297f96ae432b2515a99bec8137450e011415f0a0b"
+    },
+    {
+      "unitId": "SRC068-U0043",
+      "docId": "domains/30",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/domains/30-AGENT-DEBT-WRITE-OFF.md",
+      "fileSha256": "9eed765cc5c21bb1e0770cf4bec8b4b734d04d5bbb65d9b00a7b03218651dbf9",
+      "startLine": 74,
+      "endLine": 74,
+      "text": "- A credit and Flow 23 win first: obligation becomes `POSTED`; write-off execution does nothing financially, marks the active case `SUPERSEDED`, records the winner, and invalidates its unused approval.",
+      "textSha256": "e8d42ba12814a52a51e5298be374f0fdce55db724fbedcc0b7253518a010118b"
+    },
+    {
+      "unitId": "SRC068-U0044",
+      "docId": "domains/30",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/domains/30-AGENT-DEBT-WRITE-OFF.md",
+      "fileSha256": "9eed765cc5c21bb1e0770cf4bec8b4b734d04d5bbb65d9b00a7b03218651dbf9",
+      "startLine": 75,
+      "endLine": 75,
+      "text": "- Write-off wins first: subsequent Flow 23 selects only `OUTSTANDING`; it does not recover this debt again. Independently due credits still post normally and other obligations remain eligible.",
+      "textSha256": "2aaaaf1a1a630d952d827e535f44da47654611ec0995d0798c25fda5e7f202d8"
+    },
+    {
+      "unitId": "SRC068-U0045",
+      "docId": "domains/30",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/domains/30-AGENT-DEBT-WRITE-OFF.md",
+      "fileSha256": "9eed765cc5c21bb1e0770cf4bec8b4b734d04d5bbb65d9b00a7b03218651dbf9",
+      "startLine": 76,
+      "endLine": 76,
+      "text": "- Duplicate execution/approval: immutable case reference, one-executed-case constraint, obligation CAS and approval CAS return the existing outcome without a second resolution.",
+      "textSha256": "a96ab0289e29461b97a518c889eb45722647def3ed5e19801d90b493b4a410a3"
+    },
+    {
+      "unitId": "SRC068-U0046",
+      "docId": "domains/30",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/domains/30-AGENT-DEBT-WRITE-OFF.md",
+      "fileSha256": "9eed765cc5c21bb1e0770cf4bec8b4b734d04d5bbb65d9b00a7b03218651dbf9",
+      "startLine": 77,
+      "endLine": 77,
+      "text": "- Crash or timeout: resolution, case outcome, approval consumption, and audit/outbox commit together or all roll back. Retry reacquires gates/locks and reads the committed state.",
+      "textSha256": "95e6ae5a533c2be25912557951494254050ed1a2a3d1660732061bc22a9f4d4b"
+    },
+    {
+      "unitId": "SRC068-U0047",
+      "docId": "domains/30",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/domains/30-AGENT-DEBT-WRITE-OFF.md",
+      "fileSha256": "9eed765cc5c21bb1e0770cf4bec8b4b734d04d5bbb65d9b00a7b03218651dbf9",
+      "startLine": 78,
+      "endLine": 78,
+      "text": "- No credit arrives: no background worker posts a reversal. Cases may remain open with ageing alerts; staff may execute write-off only after satisfying this document's policy and approval gates.",
+      "textSha256": "853d16b40c112aad0b93d1969d03d6d1f26dbb085ef6b8fb2f2afc757d810cb4"
+    },
+    {
+      "unitId": "SRC068-U0048",
+      "docId": "domains/30",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/domains/30-AGENT-DEBT-WRITE-OFF.md",
+      "fileSha256": "9eed765cc5c21bb1e0770cf4bec8b4b734d04d5bbb65d9b00a7b03218651dbf9",
+      "startLine": 80,
+      "endLine": 80,
+      "text": "When one oldest obligation is written off, later credit evaluation continues oldest-first over the remaining `OUTSTANDING` set. It does not reinterpret a written-off obligation as a posted prefix member.",
+      "textSha256": "cfd111dede2926bb36d1416bea52647dd5a8bf2aa53379ae83b328cfe27d7123"
+    },
+    {
+      "unitId": "SRC068-U0049",
+      "docId": "domains/30",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/domains/30-AGENT-DEBT-WRITE-OFF.md",
+      "fileSha256": "9eed765cc5c21bb1e0770cf4bec8b4b734d04d5bbb65d9b00a7b03218651dbf9",
+      "startLine": 82,
+      "endLine": 82,
+      "text": "## 6. Restrictions and reporting",
+      "textSha256": "4b685a8a12b46a19dbf7431a396fe63a04e64466345142224f8ac9e915b8a613"
+    },
+    {
+      "unitId": "SRC068-U0050",
+      "docId": "domains/30",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/domains/30-AGENT-DEBT-WRITE-OFF.md",
+      "fileSha256": "9eed765cc5c21bb1e0770cf4bec8b4b734d04d5bbb65d9b00a7b03218651dbf9",
+      "startLine": 84,
+      "endLine": 84,
+      "text": "Write-off does not activate/unblock/release the agent, revoke unrelated risk restrictions, or alter in-flight provider work. Zero outstanding obligations permits staff to consider a separate risk-release decision, subject to the agent lifecycle and any other blocking reason. A write-off is not proof that the agent is safe to reactivate.",
+      "textSha256": "b008d98c2bd60ba332b6d7e3acc49b1ee9e5d50391bd32212cfde865d613c4c8"
+    },
+    {
+      "unitId": "SRC068-U0051",
+      "docId": "domains/30",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/domains/30-AGENT-DEBT-WRITE-OFF.md",
+      "fileSha256": "9eed765cc5c21bb1e0770cf4bec8b4b734d04d5bbb65d9b00a7b03218651dbf9",
+      "startLine": 86,
+      "endLine": 86,
+      "text": "Reports must show distinct values: outstanding debt, debt recovered by posted reversals, gross written-off amount, later externally recovered written-off amount, and net unrecovered write-off. Do not mix these with funding, spendable float, transaction volume, LalaPay revenue, or cash received. Write-off changes the obligation memo section but leaves tenant float-control liability unchanged. Written-off history remains accessible through the obligation, case, agent detail, original entry, and audit screens. Final daily artifacts follow `domains/20` revision rules; a subsequent write-off appears on its admitted event day, without rewriting the original entry or a published statement.",
+      "textSha256": "f02224fb98d74fde402984702fde23e6bf4d69b0d66cbd0f60214bf9d6755f28"
+    },
+    {
+      "unitId": "SRC068-U0052",
+      "docId": "domains/30",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/domains/30-AGENT-DEBT-WRITE-OFF.md",
+      "fileSha256": "9eed765cc5c21bb1e0770cf4bec8b4b734d04d5bbb65d9b00a7b03218651dbf9",
+      "startLine": 88,
+      "endLine": 88,
+      "text": "## 7. Money arrives after write-off",
+      "textSha256": "731ccb3d2b2e3b2918bee200e126948f64119ab254a68f2ac0765b7b535cfdbd"
+    },
+    {
+      "unitId": "SRC068-U0053",
+      "docId": "domains/30",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/domains/30-AGENT-DEBT-WRITE-OFF.md",
+      "fileSha256": "9eed765cc5c21bb1e0770cf4bec8b4b734d04d5bbb65d9b00a7b03218651dbf9",
+      "startLine": 90,
+      "endLine": 90,
+      "text": "A later agent float credit is **not** external recovery of written-off debt; it remains the agent's float and only currently `OUTSTANDING` obligations may consume it through Flow 23. Do not reopen the old obligation or run Flow 21 against its original entry: the preserved obligation prevents a second reversal path even in `WRITTEN_OFF`.",
+      "textSha256": "547723e8cdd41995dc9a9c92ab8dbe0670a6ad4b9939643d1ba6b938a06a6adb"
+    },
+    {
+      "unitId": "SRC068-U0054",
+      "docId": "domains/30",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/domains/30-AGENT-DEBT-WRITE-OFF.md",
+      "fileSha256": "9eed765cc5c21bb1e0770cf4bec8b4b734d04d5bbb65d9b00a7b03218651dbf9",
+      "startLine": 92,
+      "endLine": 92,
+      "text": "If the agent later pays the designated loss-bearing party outside LalaPay, staff may record the fact only when the effective approved policy explicitly permits **full external recovery**. Otherwise append the observation/evidence to the case, raise a finance action, and leave recovery recording disabled until policy approval. Receipt of money must not be fabricated from a promise or an unverified bank slip.",
+      "textSha256": "b88e206be8cf13d88216f5551ff71c457563c24d69140814bb2e2803103d9e03"
+    },
+    {
+      "unitId": "SRC068-U0055",
+      "docId": "domains/30",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/domains/30-AGENT-DEBT-WRITE-OFF.md",
+      "fileSha256": "9eed765cc5c21bb1e0770cf4bec8b4b734d04d5bbb65d9b00a7b03218651dbf9",
+      "startLine": 94,
+      "endLine": 94,
+      "text": "`debt_write_off_recoveries` use permanent `DWR-` references and `OPEN → APPROVAL_PENDING → APPROVED → RECORDED`, with pre-record `REJECTED`/`WITHDRAWN` exits. Submission seals written-off case, full amount/currency, policy version, actual receipt date, `recipient_party_type`/`recipient_party_reference`, normalized external reference token/scope, reason and clean evidence hashes. `debt_writeoffs.record_recovery` requires two distinct approvers and MFA. Under report admission then account → obligation → case → recovery → approval locks, verify the original case remains EXECUTED, no other RECORDED recovery exists, received amount equals the full write-off amount, and evidence proves payment to the authorized recipient. Record the receipt and `debt_write_off.recovery_recorded` atomically. This is an evidence record of an external receipt: **no agent ledger entry, no float credit/debit, no reversal, no obligation reopening**.",
+      "textSha256": "582d1cb428b1e54884da944feff44ea66020824926486c25a63abae835093f57"
+    },
+    {
+      "unitId": "SRC068-U0056",
+      "docId": "domains/30",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/domains/30-AGENT-DEBT-WRITE-OFF.md",
+      "fileSha256": "9eed765cc5c21bb1e0770cf4bec8b4b734d04d5bbb65d9b00a7b03218651dbf9",
+      "startLine": 96,
+      "endLine": 96,
+      "text": "One RECORDED recovery per write-off and permanent `(tenant_id, external_scope, external_reference_token)` dedup prevent duplicate recognition. A 10,000-birr write-off followed by verified 10,000-birr external payment shows gross write-off 10,000, recovery after write-off 10,000, net unrecovered 0; the obligation remains historically `WRITTEN_OFF`. A later 3,000-birr payment is a partial collection: record an observation and escalate, but the structured recovery operation is disabled in this release. Do not mislabel it as full recovery or grant float.",
+      "textSha256": "dae9c4498945b4e57a3273f46f476f7f3070420413db89191a8abd5d3dd1c72f"
+    },
+    {
+      "unitId": "SRC068-U0057",
+      "docId": "domains/30",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/domains/30-AGENT-DEBT-WRITE-OFF.md",
+      "fileSha256": "9eed765cc5c21bb1e0770cf4bec8b4b734d04d5bbb65d9b00a7b03218651dbf9",
+      "startLine": 98,
+      "endLine": 98,
+      "text": "A disputed or mistaken RECORDED receipt cannot be edited/deleted or silently offset. Staff with `debt_writeoffs.record_recovery`, fresh MFA and the current version may call `POST /backoffice/v1/debt-recoveries/{ref}/disputes` with reason/evidence and Idempotency-Key. `RecordDebtRecoveryDispute` locks the existing receipt under report admission and the normal account/obligation/case order, verifies RECORDED, and appends immutable audit evidence plus `debt_write_off.recovery_disputed` in one commit. Its live verification projection becomes DISPUTED while the original receipt remains RECORDED; it no longer contributes to verified-recovery totals. Duplicate retries do not create another dispute outcome or recovery. The append-only recovery-entity audit event stores prior/current projection version and canonical payload hash; version CAS and existing dispute fact are the durable replay backstop.",
+      "textSha256": "78f4b2e443b194c8c3b32e9bba47d9a6d8cfeca74f8eacc0fdee75b5a917afa5"
+    },
+    {
+      "unitId": "SRC068-U0058",
+      "docId": "domains/30",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/domains/30-AGENT-DEBT-WRITE-OFF.md",
+      "fileSha256": "9eed765cc5c21bb1e0770cf4bec8b4b734d04d5bbb65d9b00a7b03218651dbf9",
+      "startLine": 100,
+      "endLine": 100,
+      "text": "Preserve original receipt, review notes and published artifacts; an incorrect published report uses the separately authorized statement-revision workflow. Dispute resolution that would replace a receipt or restore verified status is disabled pending an explicit policy decision; staff may append review notes/evidence only. No amount, external reference, beneficiary or original receipt edits, second recovery record, ledger entry or float change are permitted. Actual return/refund of external cash remains the authorized recipient's documented off-platform process; this workflow cannot move it.",
+      "textSha256": "0444bbace798cfeefa01352214bda9c455a2ef74f645767420110988941a5585"
+    },
+    {
+      "unitId": "SRC125-U0059",
+      "docId": "security/03",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/security/03-IAM-RBAC-SECURITY.md",
+      "fileSha256": "7d5ee238b500964945ea5479f544eb1628cfb931b2b66371f772dabe318ad6c4",
+      "startLine": 112,
+      "endLine": 112,
+      "text": "| `debt_writeoffs.view` | tenant staff | read, masked | tenant cases/policy metadata/recovery evidence subject to file permission |",
+      "textSha256": "f2be93a27bc06fa99772ae8becd792a3675225f4834609cb364ff9103f96ea49"
+    },
+    {
+      "unitId": "SRC125-U0060",
+      "docId": "security/03",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/security/03-IAM-RBAC-SECURITY.md",
+      "fileSha256": "7d5ee238b500964945ea5479f544eb1628cfb931b2b66371f772dabe318ad6c4",
+      "startLine": 113,
+      "endLine": 113,
+      "text": "| `debt_writeoffs.propose` | tenant staff | MFA | create/evidence/submit or withdraw own proposal; submit also requires approval permission when acting as first approver |",
+      "textSha256": "1bef667a4e8abd36a7bbd2125f9f7f136bfc162ba7566b053bd1a3cfda273a64"
+    },
+    {
+      "unitId": "SRC125-U0061",
+      "docId": "security/03",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/security/03-IAM-RBAC-SECURITY.md",
+      "fileSha256": "7d5ee238b500964945ea5479f544eb1628cfb931b2b66371f772dabe318ad6c4",
+      "startLine": 114,
+      "endLine": 114,
+      "text": "| `debt_writeoffs.approve` | tenant staff | MFA + mandatory distinct second approver | write-off execution; no balance or lifecycle permission implied |",
+      "textSha256": "4c795377b7e42cd4d7a45b1eb9b3d85b596d997a4dd0ee3ad18f686cae7116ca"
+    },
+    {
+      "unitId": "SRC125-U0062",
+      "docId": "security/03",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/security/03-IAM-RBAC-SECURITY.md",
+      "fileSha256": "7d5ee238b500964945ea5479f544eb1628cfb931b2b66371f772dabe318ad6c4",
+      "startLine": 115,
+      "endLine": 115,
+      "text": "| `debt_writeoffs.policy.manage` | tenant staff | MFA + mandatory distinct second approver | versioned policy approval/retirement; cannot establish another entity's contractual liability without its recorded approval evidence |",
+      "textSha256": "d83b78c6ef6cdbd996a339fbbe681457af924b5dad1b2ce441c9302b3523ea35"
+    },
+    {
+      "unitId": "SRC125-U0063",
+      "docId": "security/03",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/security/03-IAM-RBAC-SECURITY.md",
+      "fileSha256": "7d5ee238b500964945ea5479f544eb1628cfb931b2b66371f772dabe318ad6c4",
+      "startLine": 116,
+      "endLine": 116,
+      "text": "| `debt_writeoffs.record_recovery` | tenant staff | MFA + mandatory distinct second approver | evidence-backed full external receipt after write-off under approved recovery policy; no float effect |",
+      "textSha256": "d4a12217ba7cae22392ae31183a50347ff6246a1a703144d825371aa29347490"
+    },
+    {
+      "unitId": "SRC072-U0053",
+      "docId": "frontend/03",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/frontend/03-TENANT-BACKOFFICE-UX.md",
+      "fileSha256": "ce28d3ade44f8b56a9caf0c86117e2d9d78b2ce8f10a334f1817b192d12d9285",
+      "startLine": 110,
+      "endLine": 110,
+      "text": "Show original obligation/entry, agent, original amount, full remaining amount, age, recovery efforts and immutable evidence links, policy version/loss bearer, maker/checker identities and timeline. State/action map follows `domains/30`: OPEN editing; APPROVAL_PENDING submitted evidence; APPROVED awaiting or retrying execution; EXECUTED terminal; REJECTED/WITHDRAWN/SUPERSEDED with reasons. No partial amount input in this release. For a mistaken RECORDED recovery receipt, show **Mark receipt disputed** only with `debt_writeoffs.record_recovery`, fresh MFA and the current version. It calls `POST /backoffice/v1/debt-recoveries/{ref}/disputes` with reason/evidence and Idempotency-Key. The original receipt remains RECORDED; its live verification badge becomes DISPUTED and its amount leaves verified-recovery totals. Preserve the receipt and linked immutable dispute evidence. Receipt replacement, restoring verified status and dispute-resolution actions remain disabled pending explicit policy; there is no resolve button or second recovery amount. Independent approval rechecks the exact payload and current obligation version; recovery that already satisfied the obligation makes an old proposal inapplicable, not a write-off success.",
+      "textSha256": "f70fe3e4963c4aac30ce41ac55f90eeb747e2e2097ebbc7de499886c938ac275"
+    },
+    {
+      "unitId": "SRC072-U0054",
+      "docId": "frontend/03",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/frontend/03-TENANT-BACKOFFICE-UX.md",
+      "fileSha256": "ce28d3ade44f8b56a9caf0c86117e2d9d78b2ce8f10a334f1817b192d12d9285",
+      "startLine": 112,
+      "endLine": 112,
+      "text": "Consequence-first confirmation: “Record {amount} as written off under {policy}. This does not pay the debt, add float, or restore the agent's access.” Written-off and recovered badges/amounts are distinct. If AVAILABLE now covers the debt, write-off is refused; staff holding `ledger.reverse` with MFA may request **Evaluate outstanding obligations** (the existing Flow-23 evaluator, full oldest-first recovery without a fabricated top-up), then refresh the case. The existing release-risk-freeze action remains separate and checks all obligations and facts. A later external recovery uses `debt_writeoffs.record_recovery` only with a separately approved recovery policy, full amount, evidence and dual approval; otherwise show escalation guidance and keep the financial action disabled. Do not present it as a top-up or a reopening of the old obligation.",
+      "textSha256": "7c54055b5f695c684a8387a8f9e7537d33247d6376bf6844d65fe5d10dc3a7e2"
+    },
+    {
+      "unitId": "SRC072-U0055",
+      "docId": "frontend/03",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/frontend/03-TENANT-BACKOFFICE-UX.md",
+      "fileSha256": "ce28d3ade44f8b56a9caf0c86117e2d9d78b2ce8f10a334f1817b192d12d9285",
+      "startLine": 114,
+      "endLine": 114,
+      "text": "Example: a 10,000-birr obligation that cannot be collected can, under the approved policy, become written off after independent review. Original ledger history remains visible and unchanged; the agent's balance and restrictions do not change automatically.",
+      "textSha256": "b542b7a59cf5eb99274b9fba2eca2d844b16f14775f9a1517da2275704ceb0b9"
+    },
+    {
+      "unitId": "SRC072-U0057",
+      "docId": "frontend/03",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/frontend/03-TENANT-BACKOFFICE-UX.md",
+      "fileSha256": "ce28d3ade44f8b56a9caf0c86117e2d9d78b2ce8f10a334f1817b192d12d9285",
+      "startLine": 118,
+      "endLine": 118,
+      "text": "Owner `domains/31`; `/float/transfers[/{ref}]` with `float_transfers.view`. List own-tenant transfers by time, parent/child, kind/status and shared FT reference; detail shows both balanced ledger legs, gross movement, recipient recovery and actor/relationship snapshot. It is internal movement, excluded from tenant top-up totals and revenue.",
+      "textSha256": "82ff935d7f1f1ae5148563a4bd9020611de134b6f83fcdfd3d4f93cc780fd825"
+    },
+    {
+      "unitId": "SRC011-U0067",
+      "docId": "api/05",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/api/05-BACKOFFICE-API.md",
+      "fileSha256": "d98c8b1a5abd838e28de1637f0c2164e4ab54d618104fca069489d729a511196",
+      "startLine": 106,
+      "endLine": 106,
+      "text": "Transfer policies: `GET/POST /backoffice/v1/float/transfer-policies`, `POST /float/transfer-policies/{id}/approve|retire`. These versioned config commands require `settings.features.edit`+MFA; a risk-frozen-recipient exception returns202 `TRANSFER_POLICY_APPROVE` and needs the risk-authorized distinct checker in `security/03 §14.1`. No policy edit rewrites already posted transfers; unposted intents must reconfirm the current policy and recipient impact.",
+      "textSha256": "3bec81ca9610869cfea70bfff1f094a7460ed3e194b8f27cbda03b32e42ca250"
+    },
+    {
+      "unitId": "SRC061-U0037",
+      "docId": "domains/23",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/domains/23-EMERGENCY-CONTROLS.md",
+      "fileSha256": "b0eb41bad0bae9164fa63e915fcdfc1e8c9051959ccc765a25bb1dfdebc2711e",
+      "startLine": 67,
+      "endLine": 67,
+      "text": "An active tenant-wide/platform-wide stop or agent stop matching either transfer party blocks new normal transfer drafts and POSTED execution, including confirmation of a draft prepared before activation. A draft/preview has moved no money and is not protected as an in-flight player payout. Recheck these controls with the other in-commit Flow 25 guards; refusal appends neither leg and retains an actionable case.",
+      "textSha256": "48cef2ed11ab5a40f92fe8d847bbfeeb9f64574dd3a28c4f0ec1b34fdf68c22b"
+    },
+    {
+      "unitId": "SRC061-U0038",
+      "docId": "domains/23",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/domains/23-EMERGENCY-CONTROLS.md",
+      "fileSha256": "b0eb41bad0bae9164fa63e915fcdfc1e8c9051959ccc765a25bb1dfdebc2711e",
+      "startLine": 69,
+      "endLine": 69,
+      "text": "The same applicable financial-write stops gate staff corrective posting. An existing APPROVED correction remains visible for investigation, retry after the stop lifts, withdrawal or rejection; approval never overrides the stop. Already POSTED transfers remain immutable and are not automatically undone. Existing player payment/recovery behavior in §3 is unchanged.",
+      "textSha256": "d40187a6cf87c807180bcb33ed22417f41b9cfd3a04a118bac61633ef5f3c9d7"
+    },
+    {
+      "unitId": "SRC061-U0039",
+      "docId": "domains/23",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/domains/23-EMERGENCY-CONTROLS.md",
+      "fileSha256": "b0eb41bad0bae9164fa63e915fcdfc1e8c9051959ccc765a25bb1dfdebc2711e",
+      "startLine": 71,
+      "endLine": 71,
+      "text": "Payment direction, method, rail, provider integration and payment threshold dimensions do not describe an internal same-currency transfer and cannot incidentally block it. Internal transfers have no external payment rail or provider call. UI must display the actual applicable tenant/platform or party stop and keep its policy limits (`domains/31`) distinct from payment thresholds. Test each party independently, draft-before-stop confirmation, correction retry and nonmatching payment scopes.",
+      "textSha256": "f516029f336d97e53ef7c25912c23dada7e9db303f7db03d6907b69f970dca8f"
+    },
+    {
+      "unitId": "SRC069-U0009",
+      "docId": "domains/31",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/domains/31-PARENT-SUBAGENT-TRANSFERS.md",
+      "fileSha256": "49df2e17d64a1c0737628b25e7021d288f10c67a30fd6dbf9f9ef2130dcb5eda",
+      "startLine": 22,
+      "endLine": 22,
+      "text": "The `parent_subagent_transfers` optional feature is OFF by default. The SaaS feature boundary, tenant setting, explicit per-agent allowance, `agent_float.transfer_to_child` agent permission, and configured versioned transfer policy must all permit a new transfer. The hierarchy alone grants none of these rights.",
+      "textSha256": "1fb8a2a4a25a11d8ef08122e34a3a1542a11b6083ddb46cd3a3e9aa49a83137a"
+    },
+    {
+      "unitId": "SRC069-U0010",
+      "docId": "domains/31",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/domains/31-PARENT-SUBAGENT-TRANSFERS.md",
+      "fileSha256": "49df2e17d64a1c0737628b25e7021d288f10c67a30fd6dbf9f9ef2130dcb5eda",
+      "startLine": 24,
+      "endLine": 24,
+      "text": "The tenant must explicitly configure positive decimal-string `min_amount`, `max_amount`, `daily_amount_cap`, and positive integer `daily_count_cap` in `float_transfer_policies` (currency = tenant currency; min ≤ max ≤ daily amount cap) before enablement. No monetary defaults are invented. Policies also contain `transfer_allow_risk_frozen_recipient=false`; enabling that exception requires `settings.features.edit` with MFA and mandatory dual `TRANSFER_POLICY_APPROVE` approval and must not imply release of restrictions. Policy changes are versioned and audited; effective configuration is re-read when confirming. The ordinary policy write requires `settings.features.edit` with MFA; it does not by itself approve the risk-recipient exception, which additionally requires the distinct second approver. Daily transfer limits are a dedicated transfer allowance, not player/assignment caps.",
+      "textSha256": "f5b89879efe375d7af2e4e5ac6715b44085dd12d87aa28bd2c09226f0f6fd741"
+    },
+    {
+      "unitId": "SRC069-U0011",
+      "docId": "domains/31",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/domains/31-PARENT-SUBAGENT-TRANSFERS.md",
+      "fileSha256": "49df2e17d64a1c0737628b25e7021d288f10c67a30fd6dbf9f9ef2130dcb5eda",
+      "startLine": 26,
+      "endLine": 26,
+      "text": "Normal direction is **currently linked parent → direct sub-agent**, same tenant, same currency, two distinct accounts. Parent must be `ACTIVE`, with no `OUTSTANDING` obligation or independent block/emergency stop. Recipient must be `ACTIVE`; `RISK_FROZEN` is eligible only with the explicitly approved risk-recipient policy. `PENDING`, `SUSPENDED`, and `BLOCKED` recipients are ineligible for this self-service path. Staff funding remains governed by its existing broader eligibility rules. Permissioned staff correction (§6) is a different actor path and cannot become arbitrary reverse/sibling funding.",
+      "textSha256": "e8f37617c3a9724645f27e42feed0930a2892c29d76ad8ca83cbe636a9f6e826"
+    },
+    {
+      "unitId": "SRC069-U0012",
+      "docId": "domains/31",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/domains/31-PARENT-SUBAGENT-TRANSFERS.md",
+      "fileSha256": "49df2e17d64a1c0737628b25e7021d288f10c67a30fd6dbf9f9ef2130dcb5eda",
+      "startLine": 28,
+      "endLine": 28,
+      "text": "Internal-transfer emergency applicability follows `domains/23`: active platform-wide or tenant-wide stops, or an AGENT stop matching either source or recipient, reject new normal draft creation, normal confirmation and staff correction execution. Corrections have no bypass; an already APPROVED correction remains visible and retryable/withdrawable/rejectable until the stop is lifted. Provider-payment DIRECTION, METHOD, RAIL, INTEGRATION and THRESHOLD scopes do not apply to an internal float transfer. Feature OFF's allowance for authorized correction does not override an applicable emergency stop.",
+      "textSha256": "ada7d17b1e05f5e459f1b7e45515f6fc2bc882bfb15f8c0d4eb4956a36d83abf"
+    },
+    {
+      "unitId": "SRC069-U0013",
+      "docId": "domains/31",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/domains/31-PARENT-SUBAGENT-TRANSFERS.md",
+      "fileSha256": "49df2e17d64a1c0737628b25e7021d288f10c67a30fd6dbf9f9ef2130dcb5eda",
+      "startLine": 30,
+      "endLine": 30,
+      "text": "Revalidate relationship, lifecycle, allowance, limits, policy and AVAILABLE at execution. Reparenting and transfers serialize through the same per-tenant hierarchy advisory gate before account locks. The transfer stores the hierarchy-history version that actually authorized it; later reparenting never rewrites that fact.",
+      "textSha256": "e1889dd82b815b3c92e88c67a27574fe6fe2f67ed67ab8d68132787ae07c512e"
+    },
+    {
+      "unitId": "SRC069-U0024",
+      "docId": "domains/31",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/domains/31-PARENT-SUBAGENT-TRANSFERS.md",
+      "fileSha256": "49df2e17d64a1c0737628b25e7021d288f10c67a30fd6dbf9f9ef2130dcb5eda",
+      "startLine": 50,
+      "endLine": 50,
+      "text": "| `DRAFT` | No funds held or moved; normal confirm → POSTED; correction submit → APPROVAL_PENDING; may WITHDRAW or REJECT |",
+      "textSha256": "518f1c14df293794ff2c17f15a61358fd3be78c0af209453681ca4392dbf9c3f"
+    },
+    {
+      "unitId": "SRC069-U0025",
+      "docId": "domains/31",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/domains/31-PARENT-SUBAGENT-TRANSFERS.md",
+      "fileSha256": "49df2e17d64a1c0737628b25e7021d288f10c67a30fd6dbf9f9ef2130dcb5eda",
+      "startLine": 51,
+      "endLine": 51,
+      "text": "| `APPROVAL_PENDING` | Correction only; sealed maker approval; checker → APPROVED; may REJECT/WITHDRAW/SUPERSEDE |",
+      "textSha256": "4267cff4df00191c938162a4b89ff90033d4a5fa45420c87184113b61fb1980e"
+    },
+    {
+      "unitId": "SRC069-U0026",
+      "docId": "domains/31",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/domains/31-PARENT-SUBAGENT-TRANSFERS.md",
+      "fileSha256": "49df2e17d64a1c0737628b25e7021d288f10c67a30fd6dbf9f9ef2130dcb5eda",
+      "startLine": 52,
+      "endLine": 52,
+      "text": "| `APPROVED` | Correction only; retryable full execution → POSTED; may REJECT/WITHDRAW/SUPERSEDE |",
+      "textSha256": "0ccb6f82b8b10818857da1703f3101c29e219d0ea930077d014dee85bcd1c0df"
+    },
+    {
+      "unitId": "SRC069-U0027",
+      "docId": "domains/31",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/domains/31-PARENT-SUBAGENT-TRANSFERS.md",
+      "fileSha256": "49df2e17d64a1c0737628b25e7021d288f10c67a30fd6dbf9f9ef2130dcb5eda",
+      "startLine": 53,
+      "endLine": 53,
+      "text": "| `POSTED` | Both entries and all resulting recovery entries committed; permanent |",
+      "textSha256": "ca01bfcb13fcdd06e75f539c1640dca3e3c591c0c004c9dfd5012fcb0cf5029c"
+    },
+    {
+      "unitId": "SRC069-U0028",
+      "docId": "domains/31",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/domains/31-PARENT-SUBAGENT-TRANSFERS.md",
+      "fileSha256": "49df2e17d64a1c0737628b25e7021d288f10c67a30fd6dbf9f9ef2130dcb5eda",
+      "startLine": 54,
+      "endLine": 54,
+      "text": "| `REJECTED`, `WITHDRAWN`, `SUPERSEDED` | Terminal with reason; no transfer entries |",
+      "textSha256": "1806a4e535d94df22fbdf14a99354f113d0929a1a2c5bb77f1651e5c5aef53b6"
+    },
+    {
+      "unitId": "SRC069-U0029",
+      "docId": "domains/31",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/domains/31-PARENT-SUBAGENT-TRANSFERS.md",
+      "fileSha256": "49df2e17d64a1c0737628b25e7021d288f10c67a30fd6dbf9f9ef2130dcb5eda",
+      "startLine": 56,
+      "endLine": 56,
+      "text": "An ordinary confirmation guard rejection leaves DRAFT usable; insufficient correction AVAILABLE leaves APPROVED usable. It never creates a partial transfer or pending debit obligation. Feature OFF blocks a new normal DRAFT/confirmation; a DRAFT is not an in-flight money movement. Existing receipts remain accessible; staff correction of a posted transfer remains available under its own authorization after feature OFF. No provider recovery phase exists for this pure-DB flow.",
+      "textSha256": "ea759b66546deaac660406a312b1dc5dfa7d3ed8cb83d6bbc95e3812c7a314f9"
+    },
+    {
+      "unitId": "SRC069-U0037",
+      "docId": "domains/31",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/domains/31-PARENT-SUBAGENT-TRANSFERS.md",
+      "fileSha256": "49df2e17d64a1c0737628b25e7021d288f10c67a30fd6dbf9f9ef2130dcb5eda",
+      "startLine": 72,
+      "endLine": 72,
+      "text": "Authorized staff use `float_transfers.correct` (dangerous, mandatory maker/checker and MFA) to propose a **full countertransfer** against one original POSTED `PARENT_TO_CHILD` transfer. It is Flow 25's `CORRECTION` variant with source = original child, destination = original parent, same tenant/currency/amount, mandatory reason/evidence and `correction_of_transfer_id`. This direction exception requires the original relationship snapshot; it never authorizes arbitrary child→parent or sibling transfers. Current reparenting does not erase the right to investigate the historical transfer. Staff must still validate both accounts and applicable emergency/financial-write restrictions.",
+      "textSha256": "fe0e551e8816586d236874419ae4b427bfbda9d20c35e6e95adbe88749272eeb"
+    },
+    {
+      "unitId": "SRC069-U0038",
+      "docId": "domains/31",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/domains/31-PARENT-SUBAGENT-TRANSFERS.md",
+      "fileSha256": "49df2e17d64a1c0737628b25e7021d288f10c67a30fd6dbf9f9ef2130dcb5eda",
+      "startLine": 74,
+      "endLine": 74,
+      "text": "Two distinct holders approve the immutable correction payload through `dual_approval_requests`. At execution, lock the original and correction records in ascending ID at position 1, then both accounts ascending at position 2, recheck original POSTED and not already corrected, full amount, approval hash, source AVAILABLE, and zero source OUTSTANDING obligations. Lifecycle restrictions alone do not prevent an authorized correction against suspended/blocked accounts; outstanding debt or insufficient AVAILABLE does. The correction cannot bypass debt recovery or create a PendingReversal against an ineligible transfer leg. If blocked, leave APPROVED for retry, withdraw, or reject; show the exact reason to authorized staff.",
+      "textSha256": "b9de119a201f05b9467c6da93268b712beabb547decb21783ced31cc99b3701c"
+    },
+    {
+      "unitId": "SRC069-U0039",
+      "docId": "domains/31",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/domains/31-PARENT-SUBAGENT-TRANSFERS.md",
+      "fileSha256": "49df2e17d64a1c0737628b25e7021d288f10c67a30fd6dbf9f9ef2130dcb5eda",
+      "startLine": 76,
+      "endLine": 76,
+      "text": "The receiving original parent may now be RISK_FROZEN. Its incoming correction credit invokes Flow 23 and the approval preview must disclose the resulting recovery; changed account/obligation versions require fresh approval. Both entries use the correction's own FT reference and normal TRANSFER_OUT/IN types. Unique posted `correction_of_transfer_id` permits at most one full correction. Original remains POSTED; its `corrected_by_transfer_id` is a read projection of the linked posted correction, not a rewritten original record. No correction-of-correction is supported in this release; disputes remain review cases for a separately approved future policy, not generic financial adjustments disguised as transfer repair.",
+      "textSha256": "8f3449b8f4f5ad0c84a2cddf2644bb5880cc8c497c42c876b213f73de4d4808b"
+    },
+    {
+      "unitId": "SRC069-U0040",
+      "docId": "domains/31",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/domains/31-PARENT-SUBAGENT-TRANSFERS.md",
+      "fileSha256": "49df2e17d64a1c0737628b25e7021d288f10c67a30fd6dbf9f9ef2130dcb5eda",
+      "startLine": 78,
+      "endLine": 78,
+      "text": "Example: 5,000 was sent to the wrong child. If that child still has 5,000 AVAILABLE and no outstanding debt, approved correction moves 5,000 back atomically. If only 2,000 is available, nothing moves; there is no partial clawback and no automatic debt. Staff investigate while both original and attempted correction remain visible.",
+      "textSha256": "67a8412423329e5bc4b8c70f772aa40aa74cd9bdcf99bd4b2eca69319d43dac1"
+    },
+    {
+      "unitId": "SRC069-U0041",
+      "docId": "domains/31",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/domains/31-PARENT-SUBAGENT-TRANSFERS.md",
+      "fileSha256": "49df2e17d64a1c0737628b25e7021d288f10c67a30fd6dbf9f9ef2130dcb5eda",
+      "startLine": 80,
+      "endLine": 80,
+      "text": "## 7. Reports, audit, and operations",
+      "textSha256": "9a99984a6ff5d95dbc81309946fbf9240981be01d20b42a6b77acaf8d1a6ebc1"
+    },
+    {
+      "unitId": "SRC069-U0042",
+      "docId": "domains/31",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/domains/31-PARENT-SUBAGENT-TRANSFERS.md",
+      "fileSha256": "49df2e17d64a1c0737628b25e7021d288f10c67a30fd6dbf9f9ef2130dcb5eda",
+      "startLine": 82,
+      "endLine": 82,
+      "text": "Both agents receive a clear transfer receipt with shared reference, direction, counterparty label within allowed scope, gross amount and committed date/time. Each sees their own resulting balance; only the recipient and authorized staff see any separate recipient debt recovery. Each own-account statement includes only its leg plus that account's recovery entries. Staff `float_transfers.view` can see both legs, approvals, hierarchy/policy snapshots and correction linkage; agents cannot use transfer history to inspect the other's full balance/history.",
+      "textSha256": "b6b3464bcd331014088d95b45931af8844b32de0979e44cb6846dd2b5bce3b08"
+    },
+    {
+      "unitId": "SRC069-U0043",
+      "docId": "domains/31",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/domains/31-PARENT-SUBAGENT-TRANSFERS.md",
+      "fileSha256": "49df2e17d64a1c0737628b25e7021d288f10c67a30fd6dbf9f9ef2130dcb5eda",
+      "startLine": 84,
+      "endLine": 84,
+      "text": "Tenant control totals include TRANSFER_IN and TRANSFER_OUT separately, with equal tenant-wide gross amounts and zero net per atomic transfer; correction pairs also net zero. Exclude transfers from new funding, deposits/withdrawals, commission, transaction routing performance and SaaS revenue. Include the separate REVERSAL entries produced by Flow 23 normally. Off-platform funding reports may show transfer drill-down separately but must not count it as money received externally.",
+      "textSha256": "526c1435d9fb3f5947ea1f28a1a32962cf313959fd25b9855c59aa6988720d01"
+    },
+    {
+      "unitId": "SRC069-U0044",
+      "docId": "domains/31",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/domains/31-PARENT-SUBAGENT-TRANSFERS.md",
+      "fileSha256": "49df2e17d64a1c0737628b25e7021d288f10c67a30fd6dbf9f9ef2130dcb5eda",
+      "startLine": 86,
+      "endLine": 86,
+      "text": "Events follow `domains/17 §12`: `float_transfer.case_changed` carries typed transition (`CREATE`, `SUBMIT`, `APPROVE`, `REJECT`, `WITHDRAW`, `SUPERSEDE`, `POST`), prior/current state, kind and version. `float_transfer.posted` contains kind and correction reference and accompanies both account `agent.float_changed` invalidations after commit; policy changes use `transfer_policy.changed`. A case lifecycle event does not imply money moved. Every action writes audit reason/actor/IP/correlation, relevant hashes and source/destination IDs. No bank details or risk evidence in notifications. Health metrics: count/amount by kind/outcome, denied eligibility/cap/availability, time awaiting correction, pair/projection drift (P1, stop affected financial writes and investigate; never repair by editing ledger).",
+      "textSha256": "b84741793145ef21772027664a98364aa36d195cc86405649507c42b7deb565d"
+    },
+    {
+      "unitId": "SRC125-U0065",
+      "docId": "security/03",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/security/03-IAM-RBAC-SECURITY.md",
+      "fileSha256": "7d5ee238b500964945ea5479f544eb1628cfb931b2b66371f772dabe318ad6c4",
+      "startLine": 118,
+      "endLine": 118,
+      "text": "| `float_transfers.view` | tenant staff | read, masked | tenant transfer history; no mutation implied |",
+      "textSha256": "b244f0a8e07d63a4843b24a311060dfa1f9ce0fda79ae767fa452c2a25407ebd"
+    },
+    {
+      "unitId": "SRC125-U0066",
+      "docId": "security/03",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/security/03-IAM-RBAC-SECURITY.md",
+      "fileSha256": "7d5ee238b500964945ea5479f544eb1628cfb931b2b66371f772dabe318ad6c4",
+      "startLine": 119,
+      "endLine": 119,
+      "text": "| `float_transfers.correct` | tenant staff | MFA + mandatory distinct second approver | full linked corrective transfer only (`domains/31`); no arbitrary reverse transfer |",
+      "textSha256": "bf0a1e4109e6356a68ae0ade11cbfd0d9fcb6efd692c2b33b9c483dcfb8faa79"
+    },
+    {
+      "unitId": "SRC125-U0074",
+      "docId": "security/03",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/security/03-IAM-RBAC-SECURITY.md",
+      "fileSha256": "7d5ee238b500964945ea5479f544eb1628cfb931b2b66371f772dabe318ad6c4",
+      "startLine": 132,
+      "endLine": 132,
+      "text": "Transfer policy versions use `settings.features.edit` with MFA. Enabling `transfer_allow_risk_frozen_recipient` additionally requires mandatory distinct approval action `TRANSFER_POLICY_APPROVE`; the checker must also hold `agents.risk_freeze` (risk authority), so an ADM cannot independently authorize the risk exception. Execution still requires the domain's source/recipient/preview guards. Normal policy editing does not grant the agent allowance.",
+      "textSha256": "077fcddad8e2aa2e47afd4d8125466b28f9b840c99d9db533084993e30809a3b"
+    },
+    {
+      "unitId": "SRC072-U0058",
+      "docId": "frontend/03",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/frontend/03-TENANT-BACKOFFICE-UX.md",
+      "fileSha256": "ce28d3ade44f8b56a9caf0c86117e2d9d78b2ce8f10a334f1817b192d12d9285",
+      "startLine": 120,
+      "endLine": 120,
+      "text": "Correction permission `float_transfers.correct` requires evidence, reason, MFA and independent approval. Full original amount only; correction sends the same amount from original recipient to original sender, linking both receipts without modifying the original POSTED record. Show preview including availability and recovery consequences. Insufficient original-recipient AVAILABLE refuses execution with both balances unchanged; approved requests remain reviewable/retryable/withdrawable under the owner. Never offer generic reversal of a single leg, correction-of-correction or partial correction. The general dual-approval inbox supplies approve/reject, not a new bypass button. Tenant/platform financial stops and a stop on either party gate correction execution; an approved case remains visible and retryable after the stop lifts (`domains/23 §3.4`). A risk-frozen-recipient policy opt-in uses distinct `TRANSFER_POLICY_APPROVE`, with `settings.features.edit` and a checker also holding `agents.risk_freeze` (`security/03 §14.1`).",
+      "textSha256": "4d97a1643734559fc2aa3aa370c98e55e166e7f134f504fe1d8365b2b69b21c3"
+    },
+    {
+      "unitId": "SRC072-U0059",
+      "docId": "frontend/03",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/frontend/03-TENANT-BACKOFFICE-UX.md",
+      "fileSha256": "ce28d3ade44f8b56a9caf0c86117e2d9d78b2ce8f10a334f1817b192d12d9285",
+      "startLine": 122,
+      "endLine": 122,
+      "text": "Acceptance additions: write-off policy absent, self-approval denial, full recovery vs write-off race, retry/withdraw/reject, later recovery policy gate, no auto-unblock; transfer full correction, insufficient recipient, duplicate checker, permissions and invariant/statement links; corrections retain old statement revisions. These are required validation scenarios, not executed test results.",
+      "textSha256": "10a541173a3235a4eb92f5f26a358b8340169d4a79655f7aae49a5831dd3151f"
+    }
+  ],
+  "legacy_byte_identity": [
+    {
+      "path": "delivery/ui/U00/semantic-004/FACT-LEDGER.json",
+      "equal_REQ004": true,
+      "sha256": "9f68c92739ce56c85b9510791aeb11353a1ade55cc01a6d71e71853fbfa1a753"
+    },
+    {
+      "path": "delivery/ui/U00/semantic-004/UNIT-RECONCILIATION-QUEUE.json",
+      "equal_REQ004": true,
+      "sha256": "1ca96186ca3e22fb40647aa039f06516123d69c9b0b417ab22f5fb5e4a5a1a3a"
+    },
+    {
+      "path": "delivery/ui/U00/semantic-004/NAVIGATION-DISCREPANCY.json",
+      "equal_REQ004": true,
+      "sha256": "8d551fbb2020b3dcb05cbc6fa17bdaa08b3d12fc04cf25242f358ecbd29eb1f6"
+    },
+    {
+      "path": "delivery/ui/U00/U0.01/source-coverage.csv",
+      "equal_REQ004": true,
+      "sha256": "266bf1f1295402f79753d1ece0c93528e5900335585a8b1504bf497ba6449e05"
+    },
+    {
+      "path": "implementation-playbook-1.0.1/registers/SOURCE-UNITS.csv",
+      "equal_REQ004": true,
+      "sha256": "fc8487a03a9c4e16ef534fd8d5457fd2d4444fa5b0b9c88b84b1579b2e965117"
+    },
+    {
+      "path": "implementation-playbook-1.0.1/registers/SOURCE-DOCUMENTS.csv",
+      "equal_REQ004": true,
+      "sha256": "664bac2c58d793d984a80633a2990818ffe29e0a7c44ee8c24ad4f71e9058145"
+    },
+    {
+      "path": "implementation-playbook-1.0.1/ui/U00/SOURCE-READING-LIST.md",
+      "equal_REQ004": true,
+      "sha256": "c77818eab1d90db94a7b662c6c6f4815b8ef0a3a9f69b395e1d8c422977c24d7"
+    },
+    {
+      "path": "delivery/ui/U00/preparation-016/FACT-LEDGER.json",
+      "equal_prior": "016",
+      "sha256": "7e0f26034b55bfcc1ca64fc292016feb53bf87f828ac83f5345a126f7880e81f"
+    },
+    {
+      "path": "delivery/ui/U00/preparation-016/CURRENT-REPRESENTATION.json",
+      "equal_prior": "016",
+      "sha256": "7afd60cfb2b452821d7b4b8511f04fdafce7cdb1a674c0ad4ac54d52ffe8a33c"
+    },
+    {
+      "path": "delivery/ui/U00/preparation-016/NAVIGATION-DISCREPANCY.json",
+      "equal_prior": "016",
+      "sha256": "b117eacecb63a392e44549de8f55d5d48b905e48d53e9d4fc90afe5676f7c83b"
+    },
+    {
+      "path": "delivery/ui/U00/preparation-019/FACT-LEDGER.json",
+      "equal_prior": "019",
+      "sha256": "88ce2307e75d0b1a7758da98ac1d650a7ae7703a208067d1a53d4b804ca43cc2"
+    },
+    {
+      "path": "delivery/ui/U00/preparation-019/CURRENT-REPRESENTATION.json",
+      "equal_prior": "019",
+      "sha256": "edf0c2ac3c81302dfb3d26a1a474a4b6a3cdbdfdf465d5d2c50661ae33d6d4be"
+    },
+    {
+      "path": "delivery/ui/U00/preparation-019/NAVIGATION-DISCREPANCY.json",
+      "equal_prior": "019",
+      "sha256": "0733e252e8745d040b65e0d9c05b55e89b30ae561f4ee5928eb69223ce0b0228"
+    }
+  ],
+  "union_count": 967,
+  "reading_only_count": 195,
+  "source_surface_units": 208,
+  "prior_named_facts": 439,
+  "prior_named_units": 81,
+  "combined_named_facts": 542,
+  "combined_named_units": 93,
+  "units_without_named_facts": 115,
+  "selected_units_outside_original967": 10,
+  "whole_unit_acceptance": "NOT_CLAIMED",
+  "new_implementation_statuses": {
+    "OPEN": 103
+  },
+  "records": [
+    {
+      "path": "delivery/ui/U00/EXECUTION.md",
+      "REQ021_prefix_preserved": true,
+      "append_bytes": 6335,
+      "sha256": "459bacd622aaa9b75497642929bb38fb88a6e6d672fb64200e33f43b1edacddd"
+    },
+    {
+      "path": "claude-codex-stage-kit-1.0.1/ui/U00/SESSION-HANDOFF.md",
+      "REQ021_prefix_preserved": true,
+      "append_bytes": 6335,
+      "sha256": "c418553f357ba49e84a28991c8ea518468b5740826014cc8d80602d6d9c141fc"
+    },
+    {
+      "path": "delivery/ui/U00/U0.01/EXECUTION.md",
+      "REQ021_prefix_preserved": true,
+      "append_bytes": 6352,
+      "sha256": "eb5a30b306f5ab2d66c6d6726aeb6df9f7d0dc290c9d734f5b192341772a65f2"
+    },
+    {
+      "path": "claude-codex-stage-kit-1.0.1/ui/U00/U0.01/SESSION-HANDOFF.md",
+      "REQ021_prefix_preserved": true,
+      "append_bytes": 6352,
+      "sha256": "89c981bba8c2a4cba0dab1b360e3ed177eeb06a6c1779c76661d3c7a9df0d08e"
+    },
+    {
+      "path": "delivery/ui/U00/U0.02/EXECUTION.md",
+      "REQ021_prefix_preserved": true,
+      "append_bytes": 6349,
+      "sha256": "cc1687363894e48596387dafede19e56f37c92d7c79bb683dda71cea4a9d64f4"
+    },
+    {
+      "path": "claude-codex-stage-kit-1.0.1/ui/U00/U0.02/SESSION-HANDOFF.md",
+      "REQ021_prefix_preserved": true,
+      "append_bytes": 6349,
+      "sha256": "be63206d2b5b4e1913a6b2b7c167c41a884eebcf3ac718fb1dd3402aaae0a5bf"
+    },
+    {
+      "path": "delivery/ui/U00/U0.03/EXECUTION.md",
+      "REQ021_prefix_preserved": true,
+      "append_bytes": 6348,
+      "sha256": "4cc01b87232f39ae39145ac8114f3e8b87f71d2df36ffac489f129042904d13a"
+    },
+    {
+      "path": "claude-codex-stage-kit-1.0.1/ui/U00/U0.03/SESSION-HANDOFF.md",
+      "REQ021_prefix_preserved": true,
+      "append_bytes": 6348,
+      "sha256": "ee5df016e1603d63ad75d89b5d598b1ab4705731d1ca2d3f60cf9ed108f9f4cd"
+    },
+    {
+      "path": "delivery/ui/U00/U0.04/EXECUTION.md",
+      "REQ021_prefix_preserved": true,
+      "append_bytes": 6352,
+      "sha256": "2f97dcbf65497f628c9389421cda1868c39845fab2fdfdac5b11192bbe2983c7"
+    },
+    {
+      "path": "claude-codex-stage-kit-1.0.1/ui/U00/U0.04/SESSION-HANDOFF.md",
+      "REQ021_prefix_preserved": true,
+      "append_bytes": 6352,
+      "sha256": "b6c1e7b1dd6d2a553eb5e99d4b1551db2cdd95469354744f7d6c7dc526ee5e70"
+    }
+  ],
+  "paired_appends": 5,
+  "producer_validations": [
+    {
+      "run": "validation-20260909T070908Z",
+      "record": {
+        "command": [
+          "C:\\Python314\\python.exe",
+          "-X",
+          "utf8",
+          "C:\\Users\\Kidus\\Documents\\ChatGPT\\Lapay\\delivery\\ui\\U00\\preparation-022\\build-reconciliation.py"
+        ],
+        "start": "2026-09-09T07:09:08.726263+00:00",
+        "end": "2026-09-09T07:09:09.113785+00:00",
+        "exitCode": 1,
+        "scriptSha256": "bc4908775b6b7a0de9abf0c0cd06b8abf52daf91d91e073a891787459032c2e0",
+        "scriptUnchanged": true,
+        "stdoutSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stderrSha256": "e5074221a4c22be6d6b6c936b3b5ac5836270cec646bda8c911ea072f3aab9db",
+        "inputManifestSha256": "982d42818024077ec3fff861cfcb2af8bcf23159a9667c7e9c9912907aa58eb3",
+        "outputs": [],
+        "boundary": "Source identities/fact anchors only; exact inputs and output bytes captured per invocation; no software or semantic acceptance."
+      },
+      "exact_inputs": 28,
+      "mapped_bytes_verified": true,
+      "outputs_verified": 0
+    },
+    {
+      "run": "validation-20260909T071001Z",
+      "record": {
+        "command": [
+          "C:\\Python314\\python.exe",
+          "-X",
+          "utf8",
+          "C:\\Users\\Kidus\\Documents\\ChatGPT\\Lapay\\delivery\\ui\\U00\\preparation-022\\build-reconciliation.py"
+        ],
+        "start": "2026-09-09T07:10:01.216932+00:00",
+        "end": "2026-09-09T07:10:01.819885+00:00",
+        "exitCode": 0,
+        "scriptSha256": "4199ceb469175ce4b79d7c70237f131af9594e82dc516db3707a68c9dc961146",
+        "scriptUnchanged": true,
+        "stdoutSha256": "0e2610df7741461a30899e47ed7e5e8a1ebdd097f926646f3a41e32aed5d7e33",
+        "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "inputManifestSha256": "b431b300b0695e098461b1a7d0c738460276254d008d4e57fbefe7e30c773e7a",
+        "outputs": [
+          {
+            "path": "FACT-LEDGER.json",
+            "sha256": "1de32c68b4d315869a9420a26a67048c2de4bf9772cd54eb5d07e4689d35aef3"
+          },
+          {
+            "path": "SOURCE-READS.json",
+            "sha256": "e7d4dbf274f8c2dada74c449a8d1e81a219dd1de260b0f61287cf53fdfd8bf67"
+          },
+          {
+            "path": "CURRENT-REPRESENTATION.json",
+            "sha256": "f7a40df4d36a27ac92205c8b8e7004ca0d28d01fcd602bbfd7a04461198e9bf6"
+          },
+          {
+            "path": "NAVIGATION-DISCREPANCY.json",
+            "sha256": "d26e4a8df633756f76077097a27e85e520fe5daf668fa3823826a340afd9126f"
+          },
+          {
+            "path": "SUPPLEMENTAL-SURFACE-SELECTION.json",
+            "sha256": "1f5b327fad1fe7aba4b603f35d3170b06103e427a6573b6f14252f37520d1692"
+          },
+          {
+            "path": "VALIDATION.json",
+            "sha256": "b3357051404e0be15d274892894392d04bb61906f7581d0ccee4fc12e5e46f3b"
+          }
+        ],
+        "boundary": "Source identities/fact anchors only; exact inputs and output bytes captured per invocation; no software or semantic acceptance."
+      },
+      "exact_inputs": 28,
+      "mapped_bytes_verified": true,
+      "outputs_verified": 6
+    }
+  ],
+  "supplemental_partial_history_files": 52,
+  "producer_scripts_executed_by_B": false,
+  "software_tests": "NOT_RERUN_UNCHANGED_128_INPUTS_AND_ARTIFACTS",
+  "B021_pending_at_capture": "TRUTHFUL; final021then023independent closure are separate frozen reports",
+  "agent_semantic_disposition": "PASS_SCOPED",
+  "confirmed_findings": [],
+  "stage_acceptance": "NOT_GRANTED"
+}

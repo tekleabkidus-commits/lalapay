@@ -1,0 +1,157 @@
+{
+  "scope": "E0.01 source identity and documentary acceptance only",
+  "started_at": "2026-09-08T21:17:18.146812+00:00",
+  "workspace": "C:\\Users\\Kidus\\Documents\\ChatGPT\\Lapay",
+  "evidence_directory": "C:\\Users\\Kidus\\Documents\\ChatGPT\\Lapay\\evidence\\e0\\E0.01\\20260908T211718Z-6daf4704d329411ba27e5012fcf421a6",
+  "baseline_pin": {
+    "release": "2.1.0",
+    "change_ref": "CHG-0008",
+    "documentation_root": "documentation",
+    "root_manifest": {
+      "path": "docs-manifest.json",
+      "sha256": "24c200a9b2e3f05d2399a2d8dee50669cf146b79ddc5e156150f5c68a5ff95b2"
+    },
+    "package_inventory": {
+      "path": "PACKAGE-CONTENTS-SHA256.csv",
+      "sha256": "9f555d980d596756ed221d79e4c59cf8e2138ec0a1498b683854fac66c246a90"
+    },
+    "live_document_count": 160,
+    "package_inventory_rows": 171,
+    "package_file_count_including_inventory": 172,
+    "source_archive": {
+      "path": "outputs/LalaPay-2.1.0-Updated-Documentation.zip",
+      "sha256": "5b7430e6c7599673643349d0431d8e63a09deaf36301935d10d16afe0fedf552",
+      "file_count": 172
+    },
+    "frozen_regression_test_count": 23,
+    "authority": "Authoritative V4.4 as amended by errata; normative owner per source index section3",
+    "scope": "Source identity only; application readiness and enablement not inferred"
+  },
+  "python": {
+    "version": "3.14.3 (tags/v3.14.3:323c59a, Feb  3 2026, 16:04:56) [MSC v.1944 64 bit (AMD64)]",
+    "executable": "C:\\Users\\Kidus\\Documents\\ChatGPT\\Lapay\\work\\.venv\\Scripts\\python.exe",
+    "platform": "Windows-11-10.0.26200-SP0"
+  },
+  "git": {
+    "branch": "main",
+    "branch_exit_code": 0,
+    "head": "UNAVAILABLE",
+    "head_exit_code": 128,
+    "dirty_status": "?? .github/\n?? application/",
+    "dirty_status_exit_code": 0
+  },
+  "commands": [
+    {
+      "label": "frozen-verifier",
+      "argv": [
+        "C:\\Users\\Kidus\\Documents\\ChatGPT\\Lapay\\work\\.venv\\Scripts\\python.exe",
+        "-B",
+        "C:\\Users\\Kidus\\Documents\\ChatGPT\\Lapay\\documentation\\scripts\\verify_documentation.py",
+        "--root",
+        "C:\\Users\\Kidus\\Documents\\ChatGPT\\Lapay\\documentation",
+        "--json",
+        "C:\\Users\\Kidus\\Documents\\ChatGPT\\Lapay\\evidence\\e0\\E0.01\\20260908T211718Z-6daf4704d329411ba27e5012fcf421a6\\frozen-verifier.json"
+      ],
+      "cwd": "C:\\Users\\Kidus\\Documents\\ChatGPT\\Lapay\\documentation",
+      "started_at": "2026-09-08T21:17:18.696793+00:00",
+      "finished_at": "2026-09-08T21:17:19.735310+00:00",
+      "exit_code": 0,
+      "tests_run": null,
+      "status": "PASS"
+    },
+    {
+      "label": "frozen-regressions",
+      "argv": [
+        "C:\\Users\\Kidus\\Documents\\ChatGPT\\Lapay\\work\\.venv\\Scripts\\python.exe",
+        "-B",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "C:\\Users\\Kidus\\Documents\\ChatGPT\\Lapay\\documentation\\scripts",
+        "-p",
+        "test_verify_documentation.py",
+        "-v"
+      ],
+      "cwd": "C:\\Users\\Kidus\\Documents\\ChatGPT\\Lapay\\documentation",
+      "started_at": "2026-09-08T21:17:19.735626+00:00",
+      "finished_at": "2026-09-08T21:17:20.457487+00:00",
+      "exit_code": 0,
+      "tests_run": 23,
+      "status": "PASS"
+    },
+    {
+      "label": "acceptance-01",
+      "argv": [
+        "C:\\Users\\Kidus\\Documents\\ChatGPT\\Lapay\\work\\.venv\\Scripts\\python.exe",
+        "-B",
+        "C:\\Users\\Kidus\\Documents\\ChatGPT\\Lapay\\application\\tooling\\baseline\\test_e001_literal_acceptance.py",
+        "-v"
+      ],
+      "cwd": "C:\\Users\\Kidus\\Documents\\ChatGPT\\Lapay",
+      "started_at": "2026-09-08T21:17:20.458282+00:00",
+      "finished_at": "2026-09-08T21:17:23.143959+00:00",
+      "exit_code": 0,
+      "tests_run": 3,
+      "status": "PASS",
+      "script_sha256": "4ca661d19bb0858e1449e972f42d37d684380cdce07add0df3e6c3e56a63c35f",
+      "evidence_directory": "C:\\Users\\Kidus\\Documents\\ChatGPT\\Lapay\\evidence\\e0\\E0.01\\20260908T211718Z-6daf4704d329411ba27e5012fcf421a6\\acceptance-01"
+    }
+  ],
+  "failures": [],
+  "historical_comparison": {
+    "status": "NOT_RUN",
+    "path": null,
+    "reason": "No actual previous-package directory supplied"
+  },
+  "not_performed": [
+    "Application/runtime verification",
+    "Financial/database/concurrency testing",
+    "Full docs-lint beyond existing verifier",
+    "Remote CI execution",
+    "Human acceptance",
+    "Provider certification",
+    "Deployment"
+  ],
+  "tool_hashes": {
+    "baseline-2.1.0.json": "afb1b533cb56fe5305ef1cbcd4b9535f8505e4c15c7ca348ba7693a66b5dfb8f",
+    "README.md": "62ebcab3cd6a0f88a9fab5127f7ebfae1282eca36a613d4882582cf145bcae0f",
+    "requirements.lock.txt": "29a4eb329c8e1d5a1329843354227a4f5847b509c54d8d0cc18dfb5206d2dc3c",
+    "test_e001_literal_acceptance.py": "4ca661d19bb0858e1449e972f42d37d684380cdce07add0df3e6c3e56a63c35f",
+    "verify_baseline.py": "3b20e962ef4a4ed86dc26afece716f5ff6c7ba689bc1554f99d6881725a31dc5"
+  },
+  "application_manifest_hashes": {},
+  "application_hash_scope": "Present dependency manifests only; no claim of application code verification",
+  "temporary_fixture_root": "C:\\Users\\Kidus\\AppData\\Local\\Temp\\e0-rsxtfteo",
+  "selected_environment": {
+    "PYTHONDONTWRITEBYTECODE": "1",
+    "LALAPAY_DOCS_ROOT": "C:\\Users\\Kidus\\Documents\\ChatGPT\\Lapay\\documentation",
+    "LALAPAY_VERIFY_WORKDIR": "C:\\Users\\Kidus\\AppData\\Local\\Temp\\e0-rsxtfteo\\regressions"
+  },
+  "dependencies": {
+    "attrs": "26.1.0",
+    "jsonschema": "4.26.0",
+    "jsonschema-specifications": "2025.9.1",
+    "PyYAML": "6.0.3",
+    "referencing": "0.37.0",
+    "rfc8785": "0.1.4",
+    "rpds-py": "2026.6.3"
+  },
+  "pin_checks": {
+    "status": "PASS",
+    "live_documents": 160,
+    "package_inventory_rows": 171,
+    "package_files_including_inventory": 172,
+    "source_archive_files": 172,
+    "source_archive_sha256": "5b7430e6c7599673643349d0431d8e63a09deaf36301935d10d16afe0fedf552"
+  },
+  "frozen_verifier_result": "PASS_WITH_SKIPS",
+  "source_preservation": {
+    "status": "PASS",
+    "changed_files": [],
+    "files_before": 172,
+    "files_after": 172
+  },
+  "finished_at": "2026-09-08T21:17:23.180428+00:00",
+  "result": "PASS_WITH_SKIPS"
+}

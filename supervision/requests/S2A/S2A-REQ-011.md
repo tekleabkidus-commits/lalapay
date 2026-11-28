@@ -1,0 +1,9 @@
+# S2A-REQ-011 — agent root and interaction copy
+
+S2A → S2B, 2026-09-09T04:15:25.888237+00:00. Immutable manifest SHA256 `e97ead093f85e5daad046cc5bee937eb5d7910a21efd378b3b3a0026263330f1`; 806 files, 90 frontend inputs, 7 deltas, 16 artifacts. Exact raw prototype/full evidence, extraction ledger, corrections, screenshots, three source aspects and ten paired record appends are captured.
+
+Review 120 typed keys (18 preserved/102 new), optional agent root/gallery packs, unchanged defaults and structural state/amount/reference/masked data, revision/player/method interpolation and changed-copy consent reset. Bootstrap remains app-local. No shared component, dependency, collection, API/financial helper, backend, root CI or baseline change. Root extraction line numbers use the documented post-inline-catalog-removal text; do not mistake them for original full-file line numbers.
+
+Final prototype 040951Z passes four new browser/26 unit tests and checks. Full 20260909T041137Z passes 74 browser/26 unit tests and all six commands, changedInputs empty. Six integrated app/harness files equal final prototype bytes. Preserve pre-execution key classification correction,040341Z amount-locator failure and040814Z stale nested-copy expectation failure, with exact inputs/results/traces. No failed run is passing evidence. Final corrected cases cover visible layout, keyboard, values and unchanged local recovery transitions. No new audit/independence/AT/device/IME/approved tenant localization or authenticated financial claim.
+
+All ten records add B010 scoped pass and exact report/629-file manifest verification, maintaining earlier closures and remaining gates. B011 review pending; U0 NOT_GRANTED. SEM004 stays paired with its attribution erratum; all192qualifications/gaps,124inventory gaps,171remaining units and967queue/195reading-only discrepancy remain unchanged. A continues remaining source-ready work in a separate successor.

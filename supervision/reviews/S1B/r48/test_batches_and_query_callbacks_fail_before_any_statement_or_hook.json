@@ -1,0 +1,26 @@
+{
+    "scope": "Actual Laravel PostgreSQL grammar and pretend capture; insertGetId return is explicitly simulated; no DB execution",
+    "pdo_calls": 0,
+    "observations": {
+        "mixed_batch": {
+            "exception": "App\\Kernel\\Tenancy\\TenantMismatchException",
+            "queries": []
+        },
+        "foreign_returning": {
+            "exception": "App\\Kernel\\Tenancy\\TenantMismatchException",
+            "queries": []
+        },
+        "foreign_get_id": {
+            "exception": "App\\Kernel\\Tenancy\\TenantMismatchException",
+            "queries": []
+        },
+        "union_delete": {
+            "exception": "App\\Kernel\\Tenancy\\UnsupportedTenantMutationException",
+            "queries": []
+        },
+        "before_query": {
+            "exception": "App\\Kernel\\Tenancy\\UnsupportedTenantMutationException",
+            "queries": []
+        }
+    }
+}

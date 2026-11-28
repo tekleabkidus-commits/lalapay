@@ -1,0 +1,149 @@
+{
+  "library_version": "1.0.0",
+  "source_release": "2.1.0",
+  "generated_at_utc": "2026-09-07T19:45:01.025615+00:00",
+  "result": "PASS",
+  "checks": [
+    {
+      "check": "stage_inventory_19_engineering_19_ui",
+      "status": "PASS",
+      "details": {
+        "actual": 38,
+        "expected": 38
+      }
+    },
+    {
+      "check": "unique_ids_and_required_detailed_fields",
+      "status": "PASS",
+      "details": {
+        "duplicates": [],
+        "errors": [],
+        "nodes": 265
+      }
+    },
+    {
+      "check": "source_ids_resolve",
+      "status": "PASS",
+      "details": {
+        "errors": [],
+        "baseline_documents": 160
+      }
+    },
+    {
+      "check": "dependency_references_and_effective_hierarchy_acyclic",
+      "status": "PASS",
+      "details": {
+        "missing": [],
+        "cycles": [],
+        "interpretation": "Includes stage-to-substage completion; UI integration consumes engineering backend-ready checkpoints. Full legacy epic acceptance additionally requires paired UI."
+      }
+    },
+    {
+      "check": "dedicated_description_and_prompt_for_every_stage_substage",
+      "status": "PASS",
+      "details": {
+        "pairs": 265,
+        "errors": []
+      }
+    },
+    {
+      "check": "all_160_live_baseline_hashes_preserved",
+      "status": "PASS",
+      "details": {
+        "count": 160,
+        "mismatches": []
+      }
+    },
+    {
+      "check": "baseline_packaging_companions_and_history_preserved",
+      "status": "PASS",
+      "details": {
+        "files_excluding_inventory_self": 171,
+        "mismatches": []
+      }
+    },
+    {
+      "check": "source_section_unit_allocation_and_complete_text_retention",
+      "status": "PASS",
+      "details": {
+        "documents": 160,
+        "sections": 2700,
+        "units": 12418,
+        "errors": [],
+        "limit": "All nonblank source lines preserved and allocated; semantic applicability/implementation mapping remains SOURCE_REVIEW_REQUIRED."
+      }
+    },
+    {
+      "check": "authored_local_links_and_source_guide_anchors",
+      "status": "PASS",
+      "details": {
+        "authored_markdown_files": 586,
+        "authored_links_checked": 13174,
+        "link_errors": [],
+        "guide_errors": [],
+        "excluded": "Unmodified baseline links and verbatim source-excerpt links are inherited source material, not newly certified navigation."
+      }
+    },
+    {
+      "check": "work_test_screen_register_parity",
+      "status": "PASS",
+      "details": {
+        "work_packages": 227,
+        "acceptance_scenarios": 1244,
+        "screen_contracts": 318
+      }
+    },
+    {
+      "check": "initial_planning_and_evidence_statuses_honest",
+      "status": "PASS",
+      "details": {
+        "errors": [],
+        "application_tests_run_by_this_validator": false
+      }
+    },
+    {
+      "check": "named_races_R1_R58_and_all_25_flows",
+      "status": "PASS",
+      "details": {
+        "named_races": 58,
+        "financial_flows": 25,
+        "flow_24": "withdrawal post-payout exception only"
+      }
+    },
+    {
+      "check": "no_prototype_source_dependency",
+      "status": "PASS",
+      "details": {
+        "source_inputs": "Frozen 2.1.0 manifest plus authored planning catalogs; no prototype source, component or screenshot input."
+      }
+    },
+    {
+      "check": "authored_text_encoding",
+      "status": "PASS",
+      "details": {
+        "replacement_character_files": []
+      }
+    }
+  ],
+  "counts": {
+    "source_documents": 160,
+    "source_sections": 2700,
+    "source_units": 12418,
+    "engineering_stages": 19,
+    "ui_stages": 19,
+    "engineering_substages": 125,
+    "ui_substages": 102,
+    "acceptance_scenarios": 1244,
+    "screen_contracts": 318,
+    "named_races": 58,
+    "financial_flows": 25,
+    "modules": 37
+  },
+  "limitations": [
+    "Mechanical planning/package verification only; no LalaPay application was implemented or tested.",
+    "Source allocation and complete text retention do not prove semantic completeness or correct implementation.",
+    "Every work-package acceptance scenario remains NOT_RUN and source applicability requires qualified review.",
+    "No provider certification, business approval, production deployment, live transaction or capacity measurement was performed.",
+    "Unmodified source/internal-reference defects are retained and identified separately from authored navigation."
+  ]
+}

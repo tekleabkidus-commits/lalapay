@@ -1,0 +1,67 @@
+# E5.06 — Run durable outbox publishers, isolated queues and scheduler infrastructure
+
+**Planning library 1.0.0 · source baseline 2.1.0 · 2026-09-07 · status: PLANNED / NOT IMPLEMENTED.**
+
+Workstream: engineering and delivery.
+
+Complete E0's transactional append contract with at-least-once transport, tenant-safe consumers and observable bounded failure handling.
+
+Parent stage: [E5](../README.md). Dedicated implementation prompt: [PROMPT.md](PROMPT.md).
+
+## Entry conditions and dependencies
+
+[E5.05](../E5.05/README.md)
+
+Read the source owners below, complete the contract worksheet and confirm predecessor evidence before dependent implementation. Source gaps do not block unrelated work; they do block inventing the affected API, policy or provider behavior.
+
+## Deliverables
+
+- [ ] SKIP LOCKED publisher, fan-out/event registry and durable consumer dedup.
+- [ ] financial-recovery/fanout/notifications/telegram/reports/maintenance queue configurations.
+- [ ] PlatformJob payload enforcement and tenant-safe scheduler base contracts.
+- [ ] Outbox lag/DEAD/queue age/scheduler heartbeat metrics and replay runbook.
+
+## Implementation procedure
+
+1. Claim due PENDING/FAILED outbox rows in ordered bounded SKIP LOCKED batches and map event types without business logic.
+2. Allow duplicate publish but require event_id dedup and resource-version/CAS checks for each consumer.
+3. Enforce IDs, tenant_id and schema_version payloads; prohibit serialized financial Eloquent models and clear context in finally.
+4. Configure worker timeouts and retry_after with margins, isolate provider/realtime/Telegram/report workloads and apply tenant fairness.
+5. Back off retryable infrastructure failures with jitter, complete obsolete guard outcomes as no-ops and retain/alert DEAD messages.
+6. Register owner-defined sweeps/cadences and missed-run catch-up contracts; publish source-stage pending entries for expiry, hold horizon, dispositions, ranking and reporting rather than fabricating implementations.
+
+## Acceptance scenarios
+
+| Test ID | Required observable outcome | Evidence status |
+| --- | --- | --- |
+| E5.06-AC01 | Parallel publishers claim safely and duplicate dispatch yields one consumer effect. | NOT RUN |
+| E5.06-AC02 | Crash after dispatch before PUBLISHED is harmless on replay. | NOT RUN |
+| E5.06-AC03 | Queue outage accumulates durable outbox records without rolling back committed financial state. | NOT RUN |
+| E5.06-AC04 | A poison event reaches DEAD after its bounded policy and remains inspectable. | NOT RUN |
+| E5.06-AC05 | A reused worker does not retain tenant context after a failed job. | NOT RUN |
+| E5.06-AC06 | Bare dispatch inside a financial closure and stale Eloquent payloads fail architecture checks. | NOT RUN |
+
+## UI and cross-team handoff
+
+- Provide operational lag, delivery/dead-letter and reconnect-safe state metadata.
+- Financial receipt screens must not wait for Telegram/webhook delivery to establish committed success.
+
+## Boundary and prohibited shortcuts
+
+Transport readiness does not claim that every later-domain consumer exists. Domain-specific repair/closing jobs retain owner rules; PendingReversal aging never posts and transfer legs never use separate jobs.
+
+## Governing source documents
+
+| Owner/reference | Version; classification | Source and review guide |
+| --- | --- | --- |
+| backend/05 | 2.0.0; NORMATIVE | [Original](../../../reference/baseline-2.1.0/docs-engineering/backend/05-QUEUE-JOBS-AND-OUTBOX.md) · [Section guide](../../../reference/source-guides/backend-05.md) |
+| backend/06 | 1.0.0; NORMATIVE | [Original](../../../reference/baseline-2.1.0/docs-engineering/backend/06-SCHEDULERS-AND-BACKGROUND-PROCESSES.md) · [Section guide](../../../reference/source-guides/backend-06.md) |
+| database/02 | 2.1.0; NORMATIVE | [Original](../../../reference/baseline-2.1.0/docs-engineering/database/02-FULL-DATABASE-SCHEMA.md) · [Section guide](../../../reference/source-guides/database-02.md) |
+| infrastructure/06 | 2.0.0; NORMATIVE | [Original](../../../reference/baseline-2.1.0/docs-engineering/infrastructure/06-WORKER-QUEUE-INFRASTRUCTURE.md) · [Section guide](../../../reference/source-guides/infrastructure-06.md) |
+| operations/08 | 1.1.0; OPERATIONAL | [Original](../../../reference/baseline-2.1.0/docs-engineering/operations/08-QUEUE-BACKLOG-RUNBOOK.md) · [Section guide](../../../reference/source-guides/operations-08.md) |
+| qa/06 | 2.1.0; NORMATIVE | [Original](../../../reference/baseline-2.1.0/docs-engineering/qa/06-CONCURRENCY-RACE-TESTS.md) · [Section guide](../../../reference/source-guides/qa-06.md) |
+| qa/12 | 1.1.1; NORMATIVE | [Original](../../../reference/baseline-2.1.0/docs-engineering/qa/12-CHAOS-FAILURE-TESTS.md) · [Section guide](../../../reference/source-guides/qa-12.md) |
+
+## Completion and review
+
+Complete the [contract worksheet](../../../templates/CONTRACT-WORKSHEET.md) for exact schema/API/permission/error/event/state identifiers. Map relevant [source units](../../../registers/SOURCE-UNITS.csv) to implementation and tests. Use [the evidence record](../../../templates/WORK-PACKAGE-EVIDENCE.md) and [artifact-specific DoD](../../../governance/DELIVERY-CONTRACT.md). No unchecked requirement, unrun scenario or unresolved activation gate becomes complete through this document.

@@ -1,0 +1,1415 @@
+{
+  "U0": {
+    "execution_hash": "4c7aa0d40cf9225a2c4c2f6bcb19a496c3e66996ac2da73cc69aa63db932cc91",
+    "handoff_hash": "05c4755011d01436443cd895502c38787c7d54318aeb21df1c83369a47e285ca",
+    "current_reconciliation_equal": true
+  },
+  "U0.01": {
+    "execution_hash": "3cf23f2097fd2b4b1138fd6ad2dfdba9255d9fbeb1894b6119632a2349fd43e6",
+    "handoff_hash": "a7a1a74868c46de99bf89ad951ba0c41c47fa91b3672cce82faa57862c3d92cf",
+    "current_reconciliation_equal": true
+  },
+  "U0.02": {
+    "execution_hash": "c098e94a87659192807f01de429776dfcefdbe17bdad7bbbe3f5178810a6a878",
+    "handoff_hash": "6b0c9833b334dc42fd58c5d9d675033c12a472d8d00020c2ed0f9ba1dd0ed097",
+    "current_reconciliation_equal": true
+  },
+  "U0.03": {
+    "execution_hash": "d41dcfc7e5033dd66e5cb99e2091285fc13fe320da3727b73d0149635e72ffc4",
+    "handoff_hash": "7656178a63fc28314d5f89e8560b4558508b9b03e5d95bcd49dfaf4fb3f0f7d0",
+    "current_reconciliation_equal": true
+  },
+  "U0.04": {
+    "execution_hash": "cf888459f7173ba36b6ffc04fc7352d42440bbd0680f372f7329238348e9b771",
+    "handoff_hash": "834b79babe36669bcd7c9c2bff6ef64d4fcebb6c4fac0b36e4535b766b645710",
+    "current_reconciliation_equal": true
+  },
+  "inventory-agent-backoffice.json": {
+    "screen_count": 102,
+    "keys": [
+      "id",
+      "sourceRefs",
+      "surface",
+      "title",
+      "kind",
+      "uiRoute",
+      "roles",
+      "fields",
+      "actions",
+      "states",
+      "journeys",
+      "derivedScreenIds",
+      "derivedMappingStatus",
+      "implementationStatus",
+      "gaps"
+    ],
+    "list_field_counts": {
+      "sourceRefs": 266,
+      "roles": 102,
+      "fields": 628,
+      "actions": 242,
+      "states": 816,
+      "journeys": 102,
+      "derivedScreenIds": 180,
+      "gaps": 102
+    }
+  },
+  "inventory-admin-checkout.json": {
+    "screen_count": 70,
+    "keys": [
+      "id",
+      "key",
+      "sourceRefs",
+      "surface",
+      "title",
+      "kind",
+      "roles",
+      "fields",
+      "actions",
+      "states",
+      "journeys",
+      "derivedScreenIds",
+      "derivedMappingStatus",
+      "implementationStatus",
+      "gaps",
+      "navigation",
+      "interactionStandard"
+    ],
+    "list_field_counts": {
+      "sourceRefs": 126,
+      "roles": 70,
+      "fields": 313,
+      "actions": 87,
+      "states": 561,
+      "journeys": 70,
+      "derivedScreenIds": 69,
+      "gaps": 136
+    }
+  },
+  "critical_inventory_rows": [
+    {
+      "id": "UIINV-BO-049",
+      "sourceRefs": [
+        {
+          "path": "implementation-playbook-1.0.0/reference/baseline-2.1.0/docs-engineering/frontend/03-TENANT-BACKOFFICE-UX.md",
+          "section": "6A. Final statements, corrections and limits (CHG-0007)",
+          "lineStart": 98,
+          "lineEnd": 100
+        },
+        {
+          "path": "implementation-playbook-1.0.0/reference/baseline-2.1.0/docs-engineering/api/05-BACKOFFICE-API.md",
+          "section": "9.1 Manual statement correction",
+          "lineStart": 104,
+          "lineEnd": 104
+        }
+      ],
+      "surface": "backoffice",
+      "title": "Statement correction / comparison",
+      "kind": "workspace",
+      "uiRoute": null,
+      "roles": [
+        "Tenant staff;effective exact permissions intersect boundary/DENY;security13 interim default template matrix;no SaaS realm"
+      ],
+      "fields": [
+        {
+          "name": "durable notice",
+          "sourceRef": {
+            "path": "implementation-playbook-1.0.0/reference/baseline-2.1.0/docs-engineering/frontend/03-TENANT-BACKOFFICE-UX.md",
+            "section": "6A. Final statements, corrections and limits (CHG-0007)",
+            "lineStart": 98,
+            "lineEnd": 100
+          },
+          "projectionStatus": "SOURCE_CONCEPT_ONLY;exact generated DTO field/type/nullability unratified"
+        },
+        {
+          "name": "old/new revisions",
+          "sourceRef": {
+            "path": "implementation-playbook-1.0.0/reference/baseline-2.1.0/docs-engineering/frontend/03-TENANT-BACKOFFICE-UX.md",
+            "section": "6A. Final statements, corrections and limits (CHG-0007)",
+            "lineStart": 98,
+            "lineEnd": 100
+          },
+          "projectionStatus": "SOURCE_CONCEPT_ONLY;exact generated DTO field/type/nullability unratified"
+        },
+        {
+          "name": "supersedes",
+          "sourceRef": {
+            "path": "implementation-playbook-1.0.0/reference/baseline-2.1.0/docs-engineering/frontend/03-TENANT-BACKOFFICE-UX.md",
+            "section": "6A. Final statements, corrections and limits (CHG-0007)",
+            "lineStart": 98,
+            "lineEnd": 100
+          },
+          "projectionStatus": "SOURCE_CONCEPT_ONLY;exact generated DTO field/type/nullability unratified"
+        },
+        {
+          "name": "source type/ref/version",
+          "sourceRef": {
+            "path": "implementation-playbook-1.0.0/reference/baseline-2.1.0/docs-engineering/frontend/03-TENANT-BACKOFFICE-UX.md",
+            "section": "6A. Final statements, corrections and limits (CHG-0007)",
+            "lineStart": 98,
+            "lineEnd": 100
+          },
+          "projectionStatus": "SOURCE_CONCEPT_ONLY;exact generated DTO field/type/nullability unratified"
+        },
+        {
+          "name": "reason",
+          "sourceRef": {
+            "path": "implementation-playbook-1.0.0/reference/baseline-2.1.0/docs-engineering/frontend/03-TENANT-BACKOFFICE-UX.md",
+            "section": "6A. Final statements, corrections and limits (CHG-0007)",
+            "lineStart": 98,
+            "lineEnd": 100
+          },
+          "projectionStatus": "SOURCE_CONCEPT_ONLY;exact generated DTO field/type/nullability unratified"
+        },
+        {
+          "name": "evidence",
+          "sourceRef": {
+            "path": "implementation-playbook-1.0.0/reference/baseline-2.1.0/docs-engineering/frontend/03-TENANT-BACKOFFICE-UX.md",
+            "section": "6A. Final statements, corrections and limits (CHG-0007)",
+            "lineStart": 98,
+            "lineEnd": 100
+          },
+          "projectionStatus": "SOURCE_CONCEPT_ONLY;exact generated DTO field/type/nullability unratified"
+        },
+        {
+          "name": "MFA",
+          "sourceRef": {
+            "path": "implementation-playbook-1.0.0/reference/baseline-2.1.0/docs-engineering/frontend/03-TENANT-BACKOFFICE-UX.md",
+            "section": "6A. Final statements, corrections and limits (CHG-0007)",
+            "lineStart": 98,
+            "lineEnd": 100
+          },
+          "projectionStatus": "SOURCE_CONCEPT_ONLY;exact generated DTO field/type/nullability unratified"
+        },
+        {
+          "name": "canonical comparison",
+          "sourceRef": {
+            "path": "implementation-playbook-1.0.0/reference/baseline-2.1.0/docs-engineering/frontend/03-TENANT-BACKOFFICE-UX.md",
+            "section": "6A. Final statements, corrections and limits (CHG-0007)",
+            "lineStart": 98,
+            "lineEnd": 100
+          },
+          "projectionStatus": "SOURCE_CONCEPT_ONLY;exact generated DTO field/type/nullability unratified"
+        }
+      ],
+      "actions": [
+        {
+          "name": "statement correct",
+          "bindingKey": "statement-correct",
+          "sourceRef": {
+            "path": "implementation-playbook-1.0.0/reference/baseline-2.1.0/docs-engineering/frontend/03-TENANT-BACKOFFICE-UX.md",
+            "section": "6A. Final statements, corrections and limits (CHG-0007)",
+            "lineStart": 98,
+            "lineEnd": 100
+          },
+          "apiSourceRef": {
+            "path": "implementation-playbook-1.0.0/reference/baseline-2.1.0/docs-engineering/api/05-BACKOFFICE-API.md",
+            "section": "9.1 Manual statement correction",
+            "lineStart": 104,
+            "lineEnd": 104
+          },
+          "route": "POST /backoffice/v1/statements/{publication_id}/corrections",
+          "permission": "reports.statements.correct;MFA;Idempotency-Key;mandatory distinct dual",
+          "permissionSourceRefs": [
+            {
+              "path": "implementation-playbook-1.0.0/reference/baseline-2.1.0/docs-engineering/security/03-IAM-RBAC-SECURITY.md",
+              "section": "3. Permission catalog",
+              "lineStart": 39,
+              "lineEnd": 62
+            },
+            {
+              "path": "implementation-playbook-1.0.0/reference/baseline-2.1.0/docs-engineering/security/13-DEFAULT-ROLE-TEMPLATES.md",
+              "section": "4. Matrix (normative interim default)",
+              "lineStart": 48,
+              "lineEnd": 106
+            },
+            {
+              "path": "implementation-playbook-1.0.0/reference/baseline-2.1.0/docs-engineering/security/13-DEFAULT-ROLE-TEMPLATES.md",
+              "section": "12. Extension template matrix (CHG-0007; canonical meanings \u2192 security/03 \u00a714)",
+              "lineStart": 157,
+              "lineEnd": 177
+            }
+          ],
+          "contractStatus": "SOURCE_ROUTE_PARTIAL_DTO_UNRATIFIED",
+          "dto": {
+            "status": "UNRATIFIED",
+            "sourceDescription": "`POST /backoffice/v1/statements/{publication_id}/corrections` accepts `{revision,source_type,source_ref,source_version,reason,evidence_refs}` with `reports.statements.correct`, MFA and Idempotency-Key; it returns the existing202 dual approval envelope. The independent checker authorizes recapture from corrected authoritative records, never arbitrary replacement rows. Automatic proven source corrections use the service path and durable source-version dedup instead. Operation state and resulting revision are read from the statement publication; a prior FINAL revision remains available while replacement is pending. Permissions, lineage/scope and revision are rechecked at execution."
+          },
+          "disabledBehavior": "No live binding;financial/unknown-authority actions disabled;fixture-only illustration permitted"
+        },
+        {
+          "name": "open revision",
+          "bindingKey": "open-revision",
+          "sourceRef": {
+            "path": "implementation-playbook-1.0.0/reference/baseline-2.1.0/docs-engineering/frontend/03-TENANT-BACKOFFICE-UX.md",
+            "section": "6A. Final statements, corrections and limits (CHG-0007)",
+            "lineStart": 98,
+            "lineEnd": 100
+          },
+          "apiSourceRef": null,
+          "route": null,
+          "permission": "CONTRACT_REQUIRED: exact per-action permission/allowed-action mapping",
+          "permissionSourceRefs": [
+            {
+              "path": "implementation-playbook-1.0.0/reference/baseline-2.1.0/docs-engineering/security/03-IAM-RBAC-SECURITY.md",
+              "section": "3. Permission catalog",
+              "lineStart": 39,
+              "lineEnd": 62
+            },
+            {
+              "path": "implementation-playbook-1.0.0/reference/baseline-2.1.0/docs-engineering/security/13-DEFAULT-ROLE-TEMPLATES.md",
+              "section": "4. Matrix (normative interim default)",
+              "lineStart": 48,
+              "lineEnd": 106
+            },
+            {
+              "path": "implementation-playbook-1.0.0/reference/baseline-2.1.0/docs-engineering/security/13-DEFAULT-ROLE-TEMPLATES.md",
+              "section": "12. Extension template matrix (CHG-0007; canonical meanings \u2192 security/03 \u00a714)",
+              "lineStart": 157,
+              "lineEnd": 177
+            }
+          ],
+          "contractStatus": "LOCAL_NAVIGATION_TARGET_CONTRACT_REQUIRED",
+          "dto": {
+            "status": "UNRATIFIED",
+            "sourceDescription": null
+          },
+          "disabledBehavior": "No live binding;financial/unknown-authority actions disabled;fixture-only illustration permitted"
+        }
+      ],
+      "states": [
+        "Initial loading: labeled skeleton;financial actions disabled until authority",
+        "True empty preserves filters;missing number never zero",
+        "Safe field error and uniform404 for foreign refs",
+        "Revoked permission/session clears unauthorized detail",
+        "API loss/offline retains last good in-memory timestamp;mutations disabled",
+        "Stale conflict refetches server truth;changed facts require explicit reconfirmation",
+        "Uncertain unchanged command checks original intent/result before original-key retry;no optimistic financial success or offline replay",
+        "Prior FINAL available while replacement pending api05:104;no arbitrary replacement rows or second wallet operation"
+      ],
+      "journeys": [
+        "Permitted owning app entry \u2192 scoped current projection \u2192 Statement correction / comparison \u2192 source-legal action/review \u2192 authoritative result or refusal/uncertainty recovery \u2192 original context; no cross-realm grant."
+      ],
+      "derivedScreenIds": [
+        "U14.06-SC01",
+        "U14.06-SC02",
+        "U14.06-SC03"
+      ],
+      "derivedMappingStatus": "MAPPED_INPUT_NOT_COMPLETENESS_PROOF",
+      "implementationStatus": {
+        "inventory": "SOURCE_MAPPED_DRAFT",
+        "design": "NOT_IMPLEMENTED",
+        "contract": "PARTIAL_SOURCE_ONLY",
+        "implementation": "NOT_IMPLEMENTED",
+        "integration": "BLOCKED",
+        "verification": "NOT_RUN",
+        "enablement": "NOT_GRANTED"
+      },
+      "gaps": [
+        "UIGAP-BO-049"
+      ]
+    },
+    {
+      "id": "UIINV-BO-051",
+      "sourceRefs": [
+        {
+          "path": "implementation-playbook-1.0.0/reference/baseline-2.1.0/docs-engineering/frontend/03-TENANT-BACKOFFICE-UX.md",
+          "section": "6B. Debt Write-offs workbench (CHG-0007)",
+          "lineStart": 106,
+          "lineEnd": 110
+        },
+        {
+          "path": "implementation-playbook-1.0.0/reference/baseline-2.1.0/docs-engineering/api/05-BACKOFFICE-API.md",
+          "section": "9. Debt resolution and transfer corrections (CHG-0007)",
+          "lineStart": 79,
+          "lineEnd": 79
+        }
+      ],
+      "surface": "backoffice",
+      "title": "Debt Write-offs list",
+      "kind": "page",
+      "uiRoute": "/debt-writeoffs",
+      "roles": [
+        "Tenant staff;effective exact permissions intersect boundary/DENY;security13 interim default template matrix;no SaaS realm"
+      ],
+      "fields": [
+        {
+          "name": "original obligation/entry",
+          "sourceRef": {
+            "path": "implementation-playbook-1.0.0/reference/baseline-2.1.0/docs-engineering/frontend/03-TENANT-BACKOFFICE-UX.md",
+            "section": "6B. Debt Write-offs workbench (CHG-0007)",
+            "lineStart": 106,
+            "lineEnd": 110
+          },
+          "projectionStatus": "SOURCE_CONCEPT_ONLY;exact generated DTO field/type/nullability unratified"
+        },
+        {
+          "name": "agent",
+          "sourceRef": {
+            "path": "implementation-playbook-1.0.0/reference/baseline-2.1.0/docs-engineering/frontend/03-TENANT-BACKOFFICE-UX.md",
+            "section": "6B. Debt Write-offs workbench (CHG-0007)",
+            "lineStart": 106,
+            "lineEnd": 110
+          },
+          "projectionStatus": "SOURCE_CONCEPT_ONLY;exact generated DTO field/type/nullability unratified"
+        },
+        {
+          "name": "original amount",
+          "sourceRef": {
+            "path": "implementation-playbook-1.0.0/reference/baseline-2.1.0/docs-engineering/frontend/03-TENANT-BACKOFFICE-UX.md",
+            "section": "6B. Debt Write-offs workbench (CHG-0007)",
+            "lineStart": 106,
+            "lineEnd": 110
+          },
+          "projectionStatus": "SOURCE_CONCEPT_ONLY;exact generated DTO field/type/nullability unratified"
+        },
+        {
+          "name": "full remaining amount",
+          "sourceRef": {
+            "path": "implementation-playbook-1.0.0/reference/baseline-2.1.0/docs-engineering/frontend/03-TENANT-BACKOFFICE-UX.md",
+            "section": "6B. Debt Write-offs workbench (CHG-0007)",
+            "lineStart": 106,
+            "lineEnd": 110
+          },
+          "projectionStatus": "SOURCE_CONCEPT_ONLY;exact generated DTO field/type/nullability unratified"
+        },
+        {
+          "name": "age",
+          "sourceRef": {
+            "path": "implementation-playbook-1.0.0/reference/baseline-2.1.0/docs-engineering/frontend/03-TENANT-BACKOFFICE-UX.md",
+            "section": "6B. Debt Write-offs workbench (CHG-0007)",
+            "lineStart": 106,
+            "lineEnd": 110
+          },
+          "projectionStatus": "SOURCE_CONCEPT_ONLY;exact generated DTO field/type/nullability unratified"
+        },
+        {
+          "name": "recovery efforts",
+          "sourceRef": {
+            "path": "implementation-playbook-1.0.0/reference/baseline-2.1.0/docs-engineering/frontend/03-TENANT-BACKOFFICE-UX.md",
+            "section": "6B. Debt Write-offs workbench (CHG-0007)",
+            "lineStart": 106,
+            "lineEnd": 110
+          },
+          "projectionStatus": "SOURCE_CONCEPT_ONLY;exact generated DTO field/type/nullability unratified"
+        },
+        {
+          "name": "immutable evidence",
+          "sourceRef": {
+            "path": "implementation-playbook-1.0.0/reference/baseline-2.1.0/docs-engineering/frontend/03-TENANT-BACKOFFICE-UX.md",
+            "section": "6B. Debt Write-offs workbench (CHG-0007)",
+            "lineStart": 106,
+            "lineEnd": 110
+          },
+          "projectionStatus": "SOURCE_CONCEPT_ONLY;exact generated DTO field/type/nullability unratified"
+        },
+        {
+          "name": "policy version",
+          "sourceRef": {
+            "path": "implementation-playbook-1.0.0/reference/baseline-2.1.0/docs-engineering/frontend/03-TENANT-BACKOFFICE-UX.md",
+            "section": "6B. Debt Write-offs workbench (CHG-0007)",
+            "lineStart": 106,
+            "lineEnd": 110
+          },
+          "projectionStatus": "SOURCE_CONCEPT_ONLY;exact generated DTO field/type/nullability unratified"
+        },
+        {
+          "name": "loss bearer",
+          "sourceRef": {
+            "path": "implementation-playbook-1.0.0/reference/baseline-2.1.0/docs-engineering/frontend/03-TENANT-BACKOFFICE-UX.md",
+            "section": "6B. Debt Write-offs workbench (CHG-0007)",
+            "lineStart": 106,
+            "lineEnd": 110
+          },
+          "projectionStatus": "SOURCE_CONCEPT_ONLY;exact generated DTO field/type/nullability unratified"
+        },
+        {
+          "name": "maker/checker",
+          "sourceRef": {
+            "path": "implementation-playbook-1.0.0/reference/baseline-2.1.0/docs-engineering/frontend/03-TENANT-BACKOFFICE-UX.md",
+            "section": "6B. Debt Write-offs workbench (CHG-0007)",
+            "lineStart": 106,
+            "lineEnd": 110
+          },
+          "projectionStatus": "SOURCE_CONCEPT_ONLY;exact generated DTO field/type/nullability unratified"
+        },
+        {
+          "name": "timeline",
+          "sourceRef": {
+            "path": "implementation-playbook-1.0.0/reference/baseline-2.1.0/docs-engineering/frontend/03-TENANT-BACKOFFICE-UX.md",
+            "section": "6B. Debt Write-offs workbench (CHG-0007)",
+            "lineStart": 106,
+            "lineEnd": 110
+          },
+          "projectionStatus": "SOURCE_CONCEPT_ONLY;exact generated DTO field/type/nullability unratified"
+        },
+        {
+          "name": "state",
+          "sourceRef": {
+            "path": "implementation-playbook-1.0.0/reference/baseline-2.1.0/docs-engineering/frontend/03-TENANT-BACKOFFICE-UX.md",
+            "section": "6B. Debt Write-offs workbench (CHG-0007)",
+            "lineStart": 106,
+            "lineEnd": 110
+          },
+          "projectionStatus": "SOURCE_CONCEPT_ONLY;exact generated DTO field/type/nullability unratified"
+        }
+      ],
+      "actions": [
+        {
+          "name": "debt read",
+          "bindingKey": "debt-read",
+          "sourceRef": {
+            "path": "implementation-playbook-1.0.0/reference/baseline-2.1.0/docs-engineering/frontend/03-TENANT-BACKOFFICE-UX.md",
+            "section": "6B. Debt Write-offs workbench (CHG-0007)",
+            "lineStart": 106,
+            "lineEnd": 110
+          },
+          "apiSourceRef": {
+            "path": "implementation-playbook-1.0.0/reference/baseline-2.1.0/docs-engineering/api/05-BACKOFFICE-API.md",
+            "section": "9. Debt resolution and transfer corrections (CHG-0007)",
+            "lineStart": 79,
+            "lineEnd": 79
+          },
+          "route": "GET /debt-writeoffs[/{ref}]",
+          "permission": "debt_writeoffs.view",
+          "permissionSourceRefs": [
+            {
+              "path": "implementation-playbook-1.0.0/reference/baseline-2.1.0/docs-engineering/security/03-IAM-RBAC-SECURITY.md",
+              "section": "3. Permission catalog",
+              "lineStart": 39,
+              "lineEnd": 62
+            },
+            {
+              "path": "implementation-playbook-1.0.0/reference/baseline-2.1.0/docs-engineering/security/13-DEFAULT-ROLE-TEMPLATES.md",
+              "section": "4. Matrix (normative interim default)",
+              "lineStart": 48,
+              "lineEnd": 106
+            },
+            {
+              "path": "implementation-playbook-1.0.0/reference/baseline-2.1.0/docs-engineering/security/13-DEFAULT-ROLE-TEMPLATES.md",
+              "section": "12. Extension template matrix (CHG-0007; canonical meanings \u2192 security/03 \u00a714)",
+              "lineStart": 157,
+              "lineEnd": 177
+            }
+          ],
+          "contractStatus": "SOURCE_ROUTE_PARTIAL_DTO_UNRATIFIED",
+          "dto": {
+            "status": "UNRATIFIED",
+            "sourceDescription": "| `GET /debt-writeoffs[/{ref}]` | case, original obligation, immutable notes, approval/recovery links; masked evidence links authorized separately | debt_writeoffs.view |"
+          },
+          "disabledBehavior": "No live binding;financial/unknown-authority actions disabled;fixture-only illustration permitted"
+        },
+        {
+          "name": "open debt proposal",
+          "bindingKey": "open-debt-proposal",
+          "sourceRef": {
+            "path": "implementation-playbook-1.0.0/reference/baseline-2.1.0/docs-engineering/frontend/03-TENANT-BACKOFFICE-UX.md",
+            "section": "6B. Debt Write-offs workbench (CHG-0007)",
+            "lineStart": 106,
+            "lineEnd": 110
+          },
+          "apiSourceRef": null,
+          "route": null,
+          "permission": "CONTRACT_REQUIRED: exact per-action permission/allowed-action mapping",
+          "permissionSourceRefs": [
+            {
+              "path": "implementation-playbook-1.0.0/reference/baseline-2.1.0/docs-engineering/security/03-IAM-RBAC-SECURITY.md",
+              "section": "3. Permission catalog",
+              "lineStart": 39,
+              "lineEnd": 62
+            },
+            {
+              "path": "implementation-playbook-1.0.0/reference/baseline-2.1.0/docs-engineering/security/13-DEFAULT-ROLE-TEMPLATES.md",
+              "section": "4. Matrix (normative interim default)",
+              "lineStart": 48,
+              "lineEnd": 106
+            },
+            {
+              "path": "implementation-playbook-1.0.0/reference/baseline-2.1.0/docs-engineering/security/13-DEFAULT-ROLE-TEMPLATES.md",
+              "section": "12. Extension template matrix (CHG-0007; canonical meanings \u2192 security/03 \u00a714)",
+              "lineStart": 157,
+              "lineEnd": 177
+            }
+          ],
+          "contractStatus": "LOCAL_NAVIGATION_TARGET_CONTRACT_REQUIRED",
+          "dto": {
+            "status": "UNRATIFIED",
+            "sourceDescription": null
+          },
+          "disabledBehavior": "No live binding;financial/unknown-authority actions disabled;fixture-only illustration permitted"
+        }
+      ],
+      "states": [
+        "Initial loading: labeled skeleton;financial actions disabled until authority",
+        "True empty preserves filters;missing number never zero",
+        "Safe field error and uniform404 for foreign refs",
+        "Revoked permission/session clears unauthorized detail",
+        "API loss/offline retains last good in-memory timestamp;mutations disabled",
+        "Stale conflict refetches server truth;changed facts require explicit reconfirmation",
+        "Uncertain unchanged command checks original intent/result before original-key retry;no optimistic financial success or offline replay",
+        "Policy missing still permits scoped existing cases;creation/execution disabled;states distinct"
+      ],
+      "journeys": [
+        "Permitted owning app entry \u2192 scoped current projection \u2192 Debt Write-offs list \u2192 source-legal action/review \u2192 authoritative result or refusal/uncertainty recovery \u2192 original context; no cross-realm grant."
+      ],
+      "derivedScreenIds": [
+        "U13.04-SC02"
+      ],
+      "derivedMappingStatus": "MAPPED_INPUT_NOT_COMPLETENESS_PROOF",
+      "implementationStatus": {
+        "inventory": "SOURCE_MAPPED_DRAFT",
+        "design": "NOT_IMPLEMENTED",
+        "contract": "PARTIAL_SOURCE_ONLY",
+        "implementation": "NOT_IMPLEMENTED",
+        "integration": "BLOCKED",
+        "verification": "NOT_RUN",
+        "enablement": "NOT_GRANTED"
+      },
+      "gaps": [
+        "UIGAP-BO-051"
+      ]
+    },
+    {
+      "id": "UIINV-BO-056",
+      "sourceRefs": [
+        {
+          "path": "implementation-playbook-1.0.0/reference/baseline-2.1.0/docs-engineering/frontend/03-TENANT-BACKOFFICE-UX.md",
+          "section": "6B. Debt Write-offs workbench (CHG-0007)",
+          "lineStart": 110,
+          "lineEnd": 110
+        },
+        {
+          "path": "implementation-playbook-1.0.0/reference/baseline-2.1.0/docs-engineering/api/05-BACKOFFICE-API.md",
+          "section": "9. Debt resolution and transfer corrections (CHG-0007)",
+          "lineStart": 88,
+          "lineEnd": 88
+        }
+      ],
+      "surface": "backoffice",
+      "title": "Recovery receipt / mark disputed",
+      "kind": "dialog",
+      "uiRoute": null,
+      "roles": [
+        "Tenant staff;effective exact permissions intersect boundary/DENY;security13 interim default template matrix;no SaaS realm"
+      ],
+      "fields": [
+        {
+          "name": "original RECORDED receipt",
+          "sourceRef": {
+            "path": "implementation-playbook-1.0.0/reference/baseline-2.1.0/docs-engineering/frontend/03-TENANT-BACKOFFICE-UX.md",
+            "section": "6B. Debt Write-offs workbench (CHG-0007)",
+            "lineStart": 110,
+            "lineEnd": 110
+          },
+          "projectionStatus": "SOURCE_CONCEPT_ONLY;exact generated DTO field/type/nullability unratified"
+        },
+        {
+          "name": "live verification badge",
+          "sourceRef": {
+            "path": "implementation-playbook-1.0.0/reference/baseline-2.1.0/docs-engineering/frontend/03-TENANT-BACKOFFICE-UX.md",
+            "section": "6B. Debt Write-offs workbench (CHG-0007)",
+            "lineStart": 110,
+            "lineEnd": 110
+          },
+          "projectionStatus": "SOURCE_CONCEPT_ONLY;exact generated DTO field/type/nullability unratified"
+        },
+        {
+          "name": "immutable dispute evidence",
+          "sourceRef": {
+            "path": "implementation-playbook-1.0.0/reference/baseline-2.1.0/docs-engineering/frontend/03-TENANT-BACKOFFICE-UX.md",
+            "section": "6B. Debt Write-offs workbench (CHG-0007)",
+            "lineStart": 110,
+            "lineEnd": 110
+          },
+          "projectionStatus": "SOURCE_CONCEPT_ONLY;exact generated DTO field/type/nullability unratified"
+        },
+        {
+          "name": "reason",
+          "sourceRef": {
+            "path": "implementation-playbook-1.0.0/reference/baseline-2.1.0/docs-engineering/frontend/03-TENANT-BACKOFFICE-UX.md",
+            "section": "6B. Debt Write-offs workbench (CHG-0007)",
+            "lineStart": 110,
+            "lineEnd": 110
+          },
+          "projectionStatus": "SOURCE_CONCEPT_ONLY;exact generated DTO field/type/nullability unratified"
+        },
+        {
+          "name": "current version",
+          "sourceRef": {
+            "path": "implementation-playbook-1.0.0/reference/baseline-2.1.0/docs-engineering/frontend/03-TENANT-BACKOFFICE-UX.md",
+            "section": "6B. Debt Write-offs workbench (CHG-0007)",
+            "lineStart": 110,
+            "lineEnd": 110
+          },
+          "projectionStatus": "SOURCE_CONCEPT_ONLY;exact generated DTO field/type/nullability unratified"
+        },
+        {
+          "name": "verified totals",
+          "sourceRef": {
+            "path": "implementation-playbook-1.0.0/reference/baseline-2.1.0/docs-engineering/frontend/03-TENANT-BACKOFFICE-UX.md",
+            "section": "6B. Debt Write-offs workbench (CHG-0007)",
+            "lineStart": 110,
+            "lineEnd": 110
+          },
+          "projectionStatus": "SOURCE_CONCEPT_ONLY;exact generated DTO field/type/nullability unratified"
+        }
+      ],
+      "actions": [
+        {
+          "name": "recovery dispute",
+          "bindingKey": "recovery-dispute",
+          "sourceRef": {
+            "path": "implementation-playbook-1.0.0/reference/baseline-2.1.0/docs-engineering/frontend/03-TENANT-BACKOFFICE-UX.md",
+            "section": "6B. Debt Write-offs workbench (CHG-0007)",
+            "lineStart": 110,
+            "lineEnd": 110
+          },
+          "apiSourceRef": {
+            "path": "implementation-playbook-1.0.0/reference/baseline-2.1.0/docs-engineering/api/05-BACKOFFICE-API.md",
+            "section": "9. Debt resolution and transfer corrections (CHG-0007)",
+            "lineStart": 88,
+            "lineEnd": 88
+          },
+          "route": "POST /debt-recoveries/{ref}/disputes",
+          "permission": "debt_writeoffs.record_recovery;fresh MFA;CAS;Idempotency-Key;no new dual",
+          "permissionSourceRefs": [
+            {
+              "path": "implementation-playbook-1.0.0/reference/baseline-2.1.0/docs-engineering/security/03-IAM-RBAC-SECURITY.md",
+              "section": "3. Permission catalog",
+              "lineStart": 39,
+              "lineEnd": 62
+            },
+            {
+              "path": "implementation-playbook-1.0.0/reference/baseline-2.1.0/docs-engineering/security/13-DEFAULT-ROLE-TEMPLATES.md",
+              "section": "4. Matrix (normative interim default)",
+              "lineStart": 48,
+              "lineEnd": 106
+            },
+            {
+              "path": "implementation-playbook-1.0.0/reference/baseline-2.1.0/docs-engineering/security/13-DEFAULT-ROLE-TEMPLATES.md",
+              "section": "12. Extension template matrix (CHG-0007; canonical meanings \u2192 security/03 \u00a714)",
+              "lineStart": 157,
+              "lineEnd": 177
+            }
+          ],
+          "contractStatus": "SOURCE_ROUTE_PARTIAL_DTO_UNRATIFIED",
+          "dto": {
+            "status": "UNRATIFIED",
+            "sourceDescription": "| `POST /debt-recoveries/{ref}/disputes` | `{version,reason,evidence_refs}` \u2192200 immutable dispute annotation; RecordDebtRecoveryDispute; receipt remains RECORDED, live verification becomes DISPUTED, no ledger/receipt-field changes | debt_writeoffs.record_recovery + fresh MFA |"
+          },
+          "disabledBehavior": "No live binding;financial/unknown-authority actions disabled;fixture-only illustration permitted"
+        }
+      ],
+      "states": [
+        "Initial loading: labeled skeleton;financial actions disabled until authority",
+        "True empty preserves filters;missing number never zero",
+        "Safe field error and uniform404 for foreign refs",
+        "Revoked permission/session clears unauthorized detail",
+        "API loss/offline retains last good in-memory timestamp;mutations disabled",
+        "Stale conflict refetches server truth;changed facts require explicit reconfirmation",
+        "Uncertain unchanged command checks original intent/result before original-key retry;no optimistic financial success or offline replay",
+        "Receipt remains RECORDED;verification becomes DISPUTED leaving verified totals;no new dual for flag;replacement/restoring/resolve disabled pending policy"
+      ],
+      "journeys": [
+        "Permitted owning app entry \u2192 scoped current projection \u2192 Recovery receipt / mark disputed \u2192 source-legal action/review \u2192 authoritative result or refusal/uncertainty recovery \u2192 original context; no cross-realm grant."
+      ],
+      "derivedScreenIds": [
+        "U13.06-SC03"
+      ],
+      "derivedMappingStatus": "MAPPED_INPUT_NOT_COMPLETENESS_PROOF",
+      "implementationStatus": {
+        "inventory": "SOURCE_MAPPED_DRAFT",
+        "design": "NOT_IMPLEMENTED",
+        "contract": "PARTIAL_SOURCE_ONLY",
+        "implementation": "NOT_IMPLEMENTED",
+        "integration": "BLOCKED",
+        "verification": "NOT_RUN",
+        "enablement": "NOT_GRANTED"
+      },
+      "gaps": [
+        "UIGAP-BO-056"
+      ]
+    }
+  ],
+  "coverage_count": 967,
+  "coverage_columns": [
+    "unit_id",
+    "section_id",
+    "doc_id",
+    "section_title",
+    "source_text_excerpt",
+    "source_path",
+    "start_line",
+    "end_line",
+    "text_sha256",
+    "source_content_hash_status",
+    "original_primary_stage",
+    "original_candidate_work_packages",
+    "original_requirement_classification",
+    "original_review_status",
+    "original_implemented_by",
+    "original_verified_by",
+    "original_disposition_reason",
+    "section_mapping_basis",
+    "fallback_allocation_preserved",
+    "proposed_owning_substage",
+    "proposal_status",
+    "citation_overlap_inventory_ids",
+    "full_unit_range_inventory_ids",
+    "narrow_field_action_inventory_ids",
+    "linked_obligation_ids",
+    "unallocated_content_lines",
+    "structural_disposition",
+    "semantic_gap_id",
+    "semantic_status",
+    "implementation_status",
+    "verification_status",
+    "disposition_reason",
+    "next_evidence"
+  ],
+  "coverage_first_row": {
+    "unit_id": "SRC002-U0001",
+    "section_id": "SRC002-S001",
+    "doc_id": "00-README",
+    "section_title": "Document preamble and metadata",
+    "source_text_excerpt": "---\ndoc_id: 00-README\ndoc_version: 2.1.0\nstatus: NORMATIVE\nchanged_on: 2026-09-06\nchange_ref: CHG-0008\nsupersedes: 2.0.0\n---",
+    "source_path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/00-README-DOCUMENTATION-INDEX.md",
+    "start_line": "1",
+    "end_line": "8",
+    "text_sha256": "41c5a9f9beebad73e1e9d3f5077ada99f78cc518deec47f1ffc7511d69db4ddb",
+    "source_content_hash_status": "MATCH",
+    "original_primary_stage": "E0",
+    "original_candidate_work_packages": "E0.01",
+    "original_requirement_classification": "UNCLASSIFIED_SOURCE_UNIT",
+    "original_review_status": "SOURCE_REVIEW_REQUIRED",
+    "original_implemented_by": "",
+    "original_verified_by": "",
+    "original_disposition_reason": "",
+    "section_mapping_basis": "document-level fallback",
+    "fallback_allocation_preserved": "true",
+    "proposed_owning_substage": "U0.01 allocation review; actual owner unresolved",
+    "proposal_status": "PROPOSED_NOT_ACCEPTED; preserve original allocation",
+    "citation_overlap_inventory_ids": "",
+    "full_unit_range_inventory_ids": "",
+    "narrow_field_action_inventory_ids": "",
+    "linked_obligation_ids": "",
+    "unallocated_content_lines": "",
+    "structural_disposition": "REFERENCE_ONLY_STRUCTURAL_MARKUP",
+    "semantic_gap_id": "",
+    "semantic_status": "REFERENCE_ONLY_MARKUP_CLASSIFICATION",
+    "implementation_status": "NOT_EVIDENCED_BY_THIS_VERIFIER",
+    "verification_status": "STRUCTURAL_SOURCE_CHECK_ONLY; PRODUCT_TESTS_NOT_RUN",
+    "disposition_reason": "Syntactic metadata/heading/separator/fence only; not a product implementation obligation.",
+    "next_evidence": "S2A owning substage field/action/evidence mapping and S2B semantic review; no automatic acceptance"
+  },
+  "supplement_count": 60,
+  "supplement_dispositions": {
+    "AUTHORITY_REFERENCE": 8,
+    "IMPLEMENTED_PREPARATION": 7,
+    "PARTIAL": 31,
+    "PARTIAL_VERIFICATION": 10,
+    "DEPENDENCY_GAP": 4
+  },
+  "supplement_rows": [
+    {
+      "unit_id": "SRC070-U0004",
+      "source_path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/frontend/01-FRONTEND-ARCHITECTURE.md",
+      "start_line": "13",
+      "end_line": "14",
+      "owning_substage": "U0.01/U0.03",
+      "disposition": "AUTHORITY_REFERENCE",
+      "implementation_or_evidence": "delivery/ui/U00/U0.03/ARCHITECTURE-AND-TOOLING.md",
+      "practical_limits": "Normative authority/purpose; no product action conferred."
+    },
+    {
+      "unit_id": "SRC070-U0007",
+      "source_path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/frontend/01-FRONTEND-ARCHITECTURE.md",
+      "start_line": "20",
+      "end_line": "20",
+      "owning_substage": "U0.01/U0.03",
+      "disposition": "AUTHORITY_REFERENCE",
+      "implementation_or_evidence": "delivery/ui/U00/U0.03/ARCHITECTURE-AND-TOOLING.md",
+      "practical_limits": "Normative authority/purpose; no product action conferred."
+    },
+    {
+      "unit_id": "SRC070-U0009",
+      "source_path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/frontend/01-FRONTEND-ARCHITECTURE.md",
+      "start_line": "24",
+      "end_line": "36",
+      "owning_substage": "U0.03",
+      "disposition": "IMPLEMENTED_PREPARATION",
+      "implementation_or_evidence": "frontend/apps/;frontend/packages/;frontend/tools/check-boundaries.mjs",
+      "practical_limits": "Four bundles/packages present; no live realm credential or complete generated client."
+    },
+    {
+      "unit_id": "SRC070-U0010",
+      "source_path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/frontend/01-FRONTEND-ARCHITECTURE.md",
+      "start_line": "38",
+      "end_line": "38",
+      "owning_substage": "U0.03",
+      "disposition": "IMPLEMENTED_PREPARATION",
+      "implementation_or_evidence": "frontend/apps/;frontend/packages/;frontend/tools/check-boundaries.mjs",
+      "practical_limits": "Four bundles/packages present; no live realm credential or complete generated client."
+    },
+    {
+      "unit_id": "SRC070-U0012",
+      "source_path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/frontend/01-FRONTEND-ARCHITECTURE.md",
+      "start_line": "42",
+      "end_line": "42",
+      "owning_substage": "U0.03",
+      "disposition": "PARTIAL",
+      "implementation_or_evidence": "frontend/tools/serve-artifacts.mjs;frontend/tools/verify-independence.mjs",
+      "practical_limits": "Local response headers, hashes and retained files tested; deployed hostnames/session-derived framing/retention contract open."
+    },
+    {
+      "unit_id": "SRC070-U0014",
+      "source_path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/frontend/01-FRONTEND-ARCHITECTURE.md",
+      "start_line": "46",
+      "end_line": "46",
+      "owning_substage": "U0.02/U0.04",
+      "disposition": "PARTIAL",
+      "implementation_or_evidence": "frontend/packages/shared-utils/src/index.ts;frontend/packages/api-client/src/intent.ts",
+      "practical_limits": "Decimal display/current versions/intents/code mapping implemented as fixtures. Full translations, real scoped reveals and endpoint contracts missing."
+    },
+    {
+      "unit_id": "SRC070-U0015",
+      "source_path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/frontend/01-FRONTEND-ARCHITECTURE.md",
+      "start_line": "47",
+      "end_line": "47",
+      "owning_substage": "U0.02/U0.04",
+      "disposition": "PARTIAL",
+      "implementation_or_evidence": "frontend/packages/shared-utils/src/index.ts;frontend/packages/api-client/src/intent.ts",
+      "practical_limits": "Decimal display/current versions/intents/code mapping implemented as fixtures. Full translations, real scoped reveals and endpoint contracts missing."
+    },
+    {
+      "unit_id": "SRC070-U0016",
+      "source_path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/frontend/01-FRONTEND-ARCHITECTURE.md",
+      "start_line": "48",
+      "end_line": "48",
+      "owning_substage": "U0.02/U0.04",
+      "disposition": "PARTIAL",
+      "implementation_or_evidence": "frontend/packages/shared-utils/src/index.ts;frontend/packages/api-client/src/intent.ts",
+      "practical_limits": "Decimal display/current versions/intents/code mapping implemented as fixtures. Full translations, real scoped reveals and endpoint contracts missing."
+    },
+    {
+      "unit_id": "SRC070-U0017",
+      "source_path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/frontend/01-FRONTEND-ARCHITECTURE.md",
+      "start_line": "49",
+      "end_line": "49",
+      "owning_substage": "U0.02/U0.04",
+      "disposition": "PARTIAL",
+      "implementation_or_evidence": "frontend/packages/shared-utils/src/index.ts;frontend/packages/api-client/src/intent.ts",
+      "practical_limits": "Decimal display/current versions/intents/code mapping implemented as fixtures. Full translations, real scoped reveals and endpoint contracts missing."
+    },
+    {
+      "unit_id": "SRC070-U0018",
+      "source_path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/frontend/01-FRONTEND-ARCHITECTURE.md",
+      "start_line": "50",
+      "end_line": "50",
+      "owning_substage": "U0.02/U0.04",
+      "disposition": "PARTIAL",
+      "implementation_or_evidence": "frontend/packages/shared-utils/src/index.ts;frontend/packages/api-client/src/intent.ts",
+      "practical_limits": "Decimal display/current versions/intents/code mapping implemented as fixtures. Full translations, real scoped reveals and endpoint contracts missing."
+    },
+    {
+      "unit_id": "SRC070-U0019",
+      "source_path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/frontend/01-FRONTEND-ARCHITECTURE.md",
+      "start_line": "51",
+      "end_line": "51",
+      "owning_substage": "U0.02/U0.04",
+      "disposition": "PARTIAL",
+      "implementation_or_evidence": "frontend/packages/shared-utils/src/index.ts;frontend/packages/api-client/src/intent.ts",
+      "practical_limits": "Decimal display/current versions/intents/code mapping implemented as fixtures. Full translations, real scoped reveals and endpoint contracts missing."
+    },
+    {
+      "unit_id": "SRC070-U0020",
+      "source_path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/frontend/01-FRONTEND-ARCHITECTURE.md",
+      "start_line": "52",
+      "end_line": "52",
+      "owning_substage": "U0.02/U0.04",
+      "disposition": "PARTIAL",
+      "implementation_or_evidence": "frontend/packages/shared-utils/src/index.ts;frontend/packages/api-client/src/intent.ts",
+      "practical_limits": "Decimal display/current versions/intents/code mapping implemented as fixtures. Full translations, real scoped reveals and endpoint contracts missing."
+    },
+    {
+      "unit_id": "SRC070-U0022",
+      "source_path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/frontend/01-FRONTEND-ARCHITECTURE.md",
+      "start_line": "56",
+      "end_line": "56",
+      "owning_substage": "U0.02",
+      "disposition": "PARTIAL",
+      "implementation_or_evidence": "frontend/packages/design-system/src/primitives.tsx",
+      "practical_limits": "18 exports including AppFrame; searchable combobox, virtualization/server pagination and all composed product screens incomplete."
+    },
+    {
+      "unit_id": "SRC070-U0024",
+      "source_path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/frontend/01-FRONTEND-ARCHITECTURE.md",
+      "start_line": "60",
+      "end_line": "60",
+      "owning_substage": "U0.02/U0.03",
+      "disposition": "PARTIAL_VERIFICATION",
+      "implementation_or_evidence": "frontend/tests/browser/foundations.spec.ts;frontend/tools/check-artifacts.mjs",
+      "practical_limits": "26unit/16browser checks cover foundations; backend drift/real golden journeys/numeric budget/production deployment not established."
+    },
+    {
+      "unit_id": "SRC070-U0026",
+      "source_path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/frontend/01-FRONTEND-ARCHITECTURE.md",
+      "start_line": "64",
+      "end_line": "64",
+      "owning_substage": "U0.02/U0.03",
+      "disposition": "PARTIAL_VERIFICATION",
+      "implementation_or_evidence": "frontend/tests/browser/foundations.spec.ts;frontend/tools/check-artifacts.mjs",
+      "practical_limits": "26unit/16browser checks cover foundations; backend drift/real golden journeys/numeric budget/production deployment not established."
+    },
+    {
+      "unit_id": "SRC070-U0028",
+      "source_path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/frontend/01-FRONTEND-ARCHITECTURE.md",
+      "start_line": "68",
+      "end_line": "68",
+      "owning_substage": "U0.03",
+      "disposition": "DEPENDENCY_GAP",
+      "implementation_or_evidence": "frontend/tools/check-boundaries.mjs",
+      "practical_limits": "Workspace and raw-network ban implemented; generated API consumer remains missing pending ratified owner export."
+    },
+    {
+      "unit_id": "SRC077-U0004",
+      "source_path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/frontend/08-FRONTEND-STATE-MANAGEMENT.md",
+      "start_line": "13",
+      "end_line": "14",
+      "owning_substage": "U0.04",
+      "disposition": "AUTHORITY_REFERENCE",
+      "implementation_or_evidence": "delivery/ui/U00/U0.04/STATE-CONTRACT-STANDARD.md",
+      "practical_limits": "Scope/taxonomy authority; no complete production state implementation claimed."
+    },
+    {
+      "unit_id": "SRC077-U0007",
+      "source_path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/frontend/08-FRONTEND-STATE-MANAGEMENT.md",
+      "start_line": "20",
+      "end_line": "20",
+      "owning_substage": "U0.04",
+      "disposition": "AUTHORITY_REFERENCE",
+      "implementation_or_evidence": "delivery/ui/U00/U0.04/STATE-CONTRACT-STANDARD.md",
+      "practical_limits": "Scope/taxonomy authority; no complete production state implementation claimed."
+    },
+    {
+      "unit_id": "SRC077-U0011",
+      "source_path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/frontend/08-FRONTEND-STATE-MANAGEMENT.md",
+      "start_line": "26",
+      "end_line": "26",
+      "owning_substage": "U0.04",
+      "disposition": "PARTIAL",
+      "implementation_or_evidence": "frontend/packages/api-client/src/authority.ts;frontend/apps/agent-portal/src/InteractionGallery.tsx",
+      "practical_limits": "Separate draft/resource/local UI example; no query-library adapter, real bootstrap, TTL/window-focus or full reference-cache strategy."
+    },
+    {
+      "unit_id": "SRC077-U0012",
+      "source_path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/frontend/08-FRONTEND-STATE-MANAGEMENT.md",
+      "start_line": "27",
+      "end_line": "27",
+      "owning_substage": "U0.04",
+      "disposition": "PARTIAL",
+      "implementation_or_evidence": "frontend/packages/api-client/src/authority.ts;frontend/apps/agent-portal/src/InteractionGallery.tsx",
+      "practical_limits": "Separate draft/resource/local UI example; no query-library adapter, real bootstrap, TTL/window-focus or full reference-cache strategy."
+    },
+    {
+      "unit_id": "SRC077-U0013",
+      "source_path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/frontend/08-FRONTEND-STATE-MANAGEMENT.md",
+      "start_line": "28",
+      "end_line": "28",
+      "owning_substage": "U0.04",
+      "disposition": "PARTIAL",
+      "implementation_or_evidence": "frontend/packages/api-client/src/authority.ts;frontend/apps/agent-portal/src/InteractionGallery.tsx",
+      "practical_limits": "Separate draft/resource/local UI example; no query-library adapter, real bootstrap, TTL/window-focus or full reference-cache strategy."
+    },
+    {
+      "unit_id": "SRC077-U0014",
+      "source_path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/frontend/08-FRONTEND-STATE-MANAGEMENT.md",
+      "start_line": "29",
+      "end_line": "29",
+      "owning_substage": "U0.04",
+      "disposition": "PARTIAL",
+      "implementation_or_evidence": "frontend/packages/api-client/src/authority.ts;frontend/apps/agent-portal/src/InteractionGallery.tsx",
+      "practical_limits": "Separate draft/resource/local UI example; no query-library adapter, real bootstrap, TTL/window-focus or full reference-cache strategy."
+    },
+    {
+      "unit_id": "SRC077-U0015",
+      "source_path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/frontend/08-FRONTEND-STATE-MANAGEMENT.md",
+      "start_line": "30",
+      "end_line": "30",
+      "owning_substage": "U0.04",
+      "disposition": "PARTIAL",
+      "implementation_or_evidence": "frontend/packages/api-client/src/authority.ts;frontend/apps/agent-portal/src/InteractionGallery.tsx",
+      "practical_limits": "Separate draft/resource/local UI example; no query-library adapter, real bootstrap, TTL/window-focus or full reference-cache strategy."
+    },
+    {
+      "unit_id": "SRC077-U0016",
+      "source_path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/frontend/08-FRONTEND-STATE-MANAGEMENT.md",
+      "start_line": "31",
+      "end_line": "31",
+      "owning_substage": "U0.04",
+      "disposition": "PARTIAL",
+      "implementation_or_evidence": "frontend/packages/api-client/src/authority.ts;frontend/apps/agent-portal/src/InteractionGallery.tsx",
+      "practical_limits": "Separate draft/resource/local UI example; no query-library adapter, real bootstrap, TTL/window-focus or full reference-cache strategy."
+    },
+    {
+      "unit_id": "SRC077-U0017",
+      "source_path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/frontend/08-FRONTEND-STATE-MANAGEMENT.md",
+      "start_line": "33",
+      "end_line": "33",
+      "owning_substage": "U0.04",
+      "disposition": "PARTIAL",
+      "implementation_or_evidence": "frontend/packages/api-client/src/authority.ts;frontend/apps/agent-portal/src/InteractionGallery.tsx",
+      "practical_limits": "Separate draft/resource/local UI example; no query-library adapter, real bootstrap, TTL/window-focus or full reference-cache strategy."
+    },
+    {
+      "unit_id": "SRC077-U0019",
+      "source_path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/frontend/08-FRONTEND-STATE-MANAGEMENT.md",
+      "start_line": "37",
+      "end_line": "37",
+      "owning_substage": "U0.04",
+      "disposition": "PARTIAL",
+      "implementation_or_evidence": "frontend/packages/api-client/src/authority.ts;frontend/packages/api-client/src/intent.ts;frontend/tests/state-contracts.test.ts",
+      "practical_limits": "Immutable single-resource entries and submit-time version test; list id/version references, actual auto-refetch and network adapter missing."
+    },
+    {
+      "unit_id": "SRC077-U0021",
+      "source_path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/frontend/08-FRONTEND-STATE-MANAGEMENT.md",
+      "start_line": "41",
+      "end_line": "41",
+      "owning_substage": "U0.04",
+      "disposition": "PARTIAL",
+      "implementation_or_evidence": "frontend/packages/api-client/src/authority.ts;frontend/packages/api-client/src/intent.ts;frontend/tests/state-contracts.test.ts",
+      "practical_limits": "Immutable single-resource entries and submit-time version test; list id/version references, actual auto-refetch and network adapter missing."
+    },
+    {
+      "unit_id": "SRC077-U0023",
+      "source_path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/frontend/08-FRONTEND-STATE-MANAGEMENT.md",
+      "start_line": "45",
+      "end_line": "51",
+      "owning_substage": "U0.04",
+      "disposition": "IMPLEMENTED_PREPARATION",
+      "implementation_or_evidence": "frontend/packages/api-client/src/intent.ts;frontend/tests/state-contracts.test.ts",
+      "practical_limits": "Stable uncertain/MFA retry and retire/new key behavior tested; generic provisional payload is not generated endpoint money typing or live mandatory-header proof."
+    },
+    {
+      "unit_id": "SRC077-U0024",
+      "source_path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/frontend/08-FRONTEND-STATE-MANAGEMENT.md",
+      "start_line": "53",
+      "end_line": "53",
+      "owning_substage": "U0.04",
+      "disposition": "IMPLEMENTED_PREPARATION",
+      "implementation_or_evidence": "frontend/packages/api-client/src/intent.ts;frontend/tests/state-contracts.test.ts",
+      "practical_limits": "Stable uncertain/MFA retry and retire/new key behavior tested; generic provisional payload is not generated endpoint money typing or live mandatory-header proof."
+    },
+    {
+      "unit_id": "SRC077-U0026",
+      "source_path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/frontend/08-FRONTEND-STATE-MANAGEMENT.md",
+      "start_line": "57",
+      "end_line": "57",
+      "owning_substage": "U0.04",
+      "disposition": "PARTIAL",
+      "implementation_or_evidence": "frontend/packages/api-client/src/intent.ts;frontend/packages/api-client/src/authority.ts",
+      "practical_limits": "Pure phases and session purge/LRU implemented; routing persistence hook, outstanding live command reconciliation and virtualization absent."
+    },
+    {
+      "unit_id": "SRC077-U0028",
+      "source_path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/frontend/08-FRONTEND-STATE-MANAGEMENT.md",
+      "start_line": "61",
+      "end_line": "61",
+      "owning_substage": "U0.04",
+      "disposition": "PARTIAL",
+      "implementation_or_evidence": "frontend/packages/api-client/src/intent.ts;frontend/packages/api-client/src/authority.ts",
+      "practical_limits": "Pure phases and session purge/LRU implemented; routing persistence hook, outstanding live command reconciliation and virtualization absent."
+    },
+    {
+      "unit_id": "SRC077-U0030",
+      "source_path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/frontend/08-FRONTEND-STATE-MANAGEMENT.md",
+      "start_line": "65",
+      "end_line": "65",
+      "owning_substage": "U0.04",
+      "disposition": "PARTIAL_VERIFICATION",
+      "implementation_or_evidence": "frontend/tests/state-contracts.test.ts;frontend/tests/browser/foundations.spec.ts",
+      "practical_limits": "Local key/cache/purge/browser storage checks pass. No real network-header or generated endpoint type test; source suggests a query-class adapter still pending."
+    },
+    {
+      "unit_id": "SRC077-U0032",
+      "source_path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/frontend/08-FRONTEND-STATE-MANAGEMENT.md",
+      "start_line": "69",
+      "end_line": "69",
+      "owning_substage": "U0.04",
+      "disposition": "PARTIAL_VERIFICATION",
+      "implementation_or_evidence": "frontend/tests/state-contracts.test.ts;frontend/tests/browser/foundations.spec.ts",
+      "practical_limits": "Local key/cache/purge/browser storage checks pass. No real network-header or generated endpoint type test; source suggests a query-class adapter still pending."
+    },
+    {
+      "unit_id": "SRC077-U0033",
+      "source_path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/frontend/08-FRONTEND-STATE-MANAGEMENT.md",
+      "start_line": "72",
+      "end_line": "72",
+      "owning_substage": "U0.04",
+      "disposition": "DEPENDENCY_GAP",
+      "implementation_or_evidence": "frontend/packages/api-client/src/fixtures.ts;frontend/packages/api-client/src/errors.ts",
+      "practical_limits": "Money fixture exact decimal and feature invalidation instructions exist; all real exact-scale request DTOs/FeatureGate refresh adapters remain unratified."
+    },
+    {
+      "unit_id": "SRC077-U0035",
+      "source_path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/frontend/08-FRONTEND-STATE-MANAGEMENT.md",
+      "start_line": "76",
+      "end_line": "76",
+      "owning_substage": "U0.04",
+      "disposition": "PARTIAL",
+      "implementation_or_evidence": "frontend/packages/api-client/src/statements.ts;frontend/tests/state-contracts.test.ts",
+      "practical_limits": "Revision/cursor identity and latest metadata isolation tested; actual transfer preview/debt approval adapters and private server consequences absent."
+    },
+    {
+      "unit_id": "SRC077-U0036",
+      "source_path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/frontend/08-FRONTEND-STATE-MANAGEMENT.md",
+      "start_line": "78",
+      "end_line": "78",
+      "owning_substage": "U0.04",
+      "disposition": "PARTIAL",
+      "implementation_or_evidence": "frontend/packages/api-client/src/statements.ts;frontend/tests/state-contracts.test.ts",
+      "practical_limits": "Revision/cursor identity and latest metadata isolation tested; actual transfer preview/debt approval adapters and private server consequences absent."
+    },
+    {
+      "unit_id": "SRC078-U0004",
+      "source_path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/frontend/09-FRONTEND-SECURITY.md",
+      "start_line": "13",
+      "end_line": "14",
+      "owning_substage": "U0.02/U0.03/U0.04",
+      "disposition": "AUTHORITY_REFERENCE",
+      "implementation_or_evidence": "delivery/ui/U00/U0.03/ARCHITECTURE-AND-TOOLING.md",
+      "practical_limits": "Security scope applies to all apps; source references are not runtime proof."
+    },
+    {
+      "unit_id": "SRC078-U0007",
+      "source_path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/frontend/09-FRONTEND-SECURITY.md",
+      "start_line": "20",
+      "end_line": "20",
+      "owning_substage": "U0.02/U0.03/U0.04",
+      "disposition": "AUTHORITY_REFERENCE",
+      "implementation_or_evidence": "delivery/ui/U00/U0.03/ARCHITECTURE-AND-TOOLING.md",
+      "practical_limits": "Security scope applies to all apps; source references are not runtime proof."
+    },
+    {
+      "unit_id": "SRC078-U0009",
+      "source_path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/frontend/09-FRONTEND-SECURITY.md",
+      "start_line": "24",
+      "end_line": "24",
+      "owning_substage": "U0.03",
+      "disposition": "PARTIAL",
+      "implementation_or_evidence": "frontend/tools/check-boundaries.mjs;frontend/packages/shared-utils/src/index.ts",
+      "practical_limits": "React text and safe external URL helper plus raw HTML ban; actual Files sandbox viewer absent."
+    },
+    {
+      "unit_id": "SRC078-U0011",
+      "source_path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/frontend/09-FRONTEND-SECURITY.md",
+      "start_line": "28",
+      "end_line": "35",
+      "owning_substage": "U0.03",
+      "disposition": "PARTIAL",
+      "implementation_or_evidence": "frontend/tools/serve-artifacts.mjs;frontend/tests/browser/foundations.spec.ts",
+      "practical_limits": "Local hardening response headers and no third-party scripts; tenant framing, CSP report telemetry and deployed policy security review missing."
+    },
+    {
+      "unit_id": "SRC078-U0012",
+      "source_path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/frontend/09-FRONTEND-SECURITY.md",
+      "start_line": "37",
+      "end_line": "37",
+      "owning_substage": "U0.03",
+      "disposition": "PARTIAL",
+      "implementation_or_evidence": "frontend/tools/serve-artifacts.mjs;frontend/tests/browser/foundations.spec.ts",
+      "practical_limits": "Local hardening response headers and no third-party scripts; tenant framing, CSP report telemetry and deployed policy security review missing."
+    },
+    {
+      "unit_id": "SRC078-U0014",
+      "source_path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/frontend/09-FRONTEND-SECURITY.md",
+      "start_line": "41",
+      "end_line": "41",
+      "owning_substage": "U0.03/U0.04",
+      "disposition": "DEPENDENCY_GAP",
+      "implementation_or_evidence": "frontend/packages/api-client/src/authority.ts;frontend/tools/serve-artifacts.mjs",
+      "practical_limits": "No real sessions/cookies/XSRF/token transport; all framing denied locally. Pure hygiene fixtures do not close live authentication."
+    },
+    {
+      "unit_id": "SRC078-U0016",
+      "source_path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/frontend/09-FRONTEND-SECURITY.md",
+      "start_line": "45",
+      "end_line": "45",
+      "owning_substage": "U0.03/U0.04",
+      "disposition": "DEPENDENCY_GAP",
+      "implementation_or_evidence": "frontend/packages/api-client/src/authority.ts;frontend/tools/serve-artifacts.mjs",
+      "practical_limits": "No real sessions/cookies/XSRF/token transport; all framing denied locally. Pure hygiene fixtures do not close live authentication."
+    },
+    {
+      "unit_id": "SRC078-U0018",
+      "source_path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/frontend/09-FRONTEND-SECURITY.md",
+      "start_line": "49",
+      "end_line": "49",
+      "owning_substage": "U0.02",
+      "disposition": "IMPLEMENTED_PREPARATION",
+      "implementation_or_evidence": "frontend/packages/design-system/src/primitives.tsx;frontend/tests/browser/foundations.spec.ts",
+      "practical_limits": "Standard/severe examples have confirmation consequence, context, affirmation, audit copy, cancel first/Enter block; complete dangerous-action tier map still missing."
+    },
+    {
+      "unit_id": "SRC078-U0020",
+      "source_path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/frontend/09-FRONTEND-SECURITY.md",
+      "start_line": "53",
+      "end_line": "53",
+      "owning_substage": "U0.02/U0.03",
+      "disposition": "PARTIAL",
+      "implementation_or_evidence": "frontend/packages/design-system/src/primitives.tsx;frontend/tests/browser/foundations.spec.ts",
+      "practical_limits": "No real secrets/data or telemetry in examples; storage check does not prove future URL/history/log/print/clipboard production redaction."
+    },
+    {
+      "unit_id": "SRC078-U0022",
+      "source_path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/frontend/09-FRONTEND-SECURITY.md",
+      "start_line": "57",
+      "end_line": "57",
+      "owning_substage": "U0.03",
+      "disposition": "IMPLEMENTED_PREPARATION",
+      "implementation_or_evidence": "frontend/package-lock.json;frontend/.npmrc;delivery/ui/U00/verification/20260908T220612Z/08---audit-level-high.log",
+      "practical_limits": "Pinned dependencies, install scripts disabled, audit zero at run; actual shared CI supply-chain gate not integrated."
+    },
+    {
+      "unit_id": "SRC078-U0024",
+      "source_path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/frontend/09-FRONTEND-SECURITY.md",
+      "start_line": "61",
+      "end_line": "61",
+      "owning_substage": "U0.02/U0.03/U0.04",
+      "disposition": "PARTIAL_VERIFICATION",
+      "implementation_or_evidence": "frontend/tools/check-boundaries.mjs;frontend/tests/browser/foundations.spec.ts",
+      "practical_limits": "Selected lint/header/keyboard/storage checks; real session expiry/XSRF/tier generation/penetration tests not run."
+    },
+    {
+      "unit_id": "SRC078-U0026",
+      "source_path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/frontend/09-FRONTEND-SECURITY.md",
+      "start_line": "65",
+      "end_line": "65",
+      "owning_substage": "U0.02/U0.03/U0.04",
+      "disposition": "PARTIAL_VERIFICATION",
+      "implementation_or_evidence": "frontend/tools/check-boundaries.mjs;frontend/tests/browser/foundations.spec.ts",
+      "practical_limits": "Selected lint/header/keyboard/storage checks; real session expiry/XSRF/tier generation/penetration tests not run."
+    },
+    {
+      "unit_id": "SRC079-U0004",
+      "source_path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/frontend/10-FRONTEND-ACCESSIBILITY-RESPONSIVENESS.md",
+      "start_line": "13",
+      "end_line": "14",
+      "owning_substage": "U0.02",
+      "disposition": "AUTHORITY_REFERENCE",
+      "implementation_or_evidence": "delivery/ui/U00/U0.02/DESIGN-SYSTEM.md",
+      "practical_limits": "Target WCAG2.1AA and component ownership; not conformance certification."
+    },
+    {
+      "unit_id": "SRC079-U0007",
+      "source_path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/frontend/10-FRONTEND-ACCESSIBILITY-RESPONSIVENESS.md",
+      "start_line": "20",
+      "end_line": "20",
+      "owning_substage": "U0.02",
+      "disposition": "AUTHORITY_REFERENCE",
+      "implementation_or_evidence": "delivery/ui/U00/U0.02/DESIGN-SYSTEM.md",
+      "practical_limits": "Target WCAG2.1AA and component ownership; not conformance certification."
+    },
+    {
+      "unit_id": "SRC079-U0009",
+      "source_path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/frontend/10-FRONTEND-ACCESSIBILITY-RESPONSIVENESS.md",
+      "start_line": "24",
+      "end_line": "24",
+      "owning_substage": "U0.02",
+      "disposition": "PARTIAL",
+      "implementation_or_evidence": "frontend/packages/design-system/src/primitives.tsx;frontend/tests/browser/foundations.spec.ts",
+      "practical_limits": "Native semantic controls, roving tabs, modal wrap/return, skip links, text badges verified; exhaustive control/screen-reader and realtime debouncing still absent."
+    },
+    {
+      "unit_id": "SRC079-U0011",
+      "source_path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/frontend/10-FRONTEND-ACCESSIBILITY-RESPONSIVENESS.md",
+      "start_line": "28",
+      "end_line": "28",
+      "owning_substage": "U0.02",
+      "disposition": "PARTIAL",
+      "implementation_or_evidence": "frontend/packages/design-system/src/primitives.tsx;frontend/tests/browser/foundations.spec.ts",
+      "practical_limits": "Native semantic controls, roving tabs, modal wrap/return, skip links, text badges verified; exhaustive control/screen-reader and realtime debouncing still absent."
+    },
+    {
+      "unit_id": "SRC079-U0013",
+      "source_path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/frontend/10-FRONTEND-ACCESSIBILITY-RESPONSIVENESS.md",
+      "start_line": "32",
+      "end_line": "32",
+      "owning_substage": "U0.02",
+      "disposition": "IMPLEMENTED_PREPARATION",
+      "implementation_or_evidence": "frontend/packages/design-system/src/primitives.tsx;frontend/tests/browser/foundations.spec.ts",
+      "practical_limits": "Visible labels, hint/error association, error-summary links and consequence-describedby tested on present fixtures."
+    },
+    {
+      "unit_id": "SRC079-U0015",
+      "source_path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/frontend/10-FRONTEND-ACCESSIBILITY-RESPONSIVENESS.md",
+      "start_line": "36",
+      "end_line": "36",
+      "owning_substage": "U0.02",
+      "disposition": "PARTIAL_VERIFICATION",
+      "implementation_or_evidence": "frontend/packages/design-system/src/styles.css;frontend/tests/tokens.test.ts;frontend/tests/browser/foundations.spec.ts",
+      "practical_limits": "Shipped light text token audit/serious axe/44px and reduced-motion checks; every state/focus pair and full component set still requires review."
+    },
+    {
+      "unit_id": "SRC079-U0017",
+      "source_path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/frontend/10-FRONTEND-ACCESSIBILITY-RESPONSIVENESS.md",
+      "start_line": "40",
+      "end_line": "40",
+      "owning_substage": "U0.02",
+      "disposition": "PARTIAL_VERIFICATION",
+      "implementation_or_evidence": "frontend/packages/design-system/src/styles.css;frontend/tests/tokens.test.ts;frontend/tests/browser/foundations.spec.ts",
+      "practical_limits": "Shipped light text token audit/serious axe/44px and reduced-motion checks; every state/focus pair and full component set still requires review."
+    },
+    {
+      "unit_id": "SRC079-U0019",
+      "source_path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/frontend/10-FRONTEND-ACCESSIBILITY-RESPONSIVENESS.md",
+      "start_line": "44",
+      "end_line": "44",
+      "owning_substage": "U0.02",
+      "disposition": "PARTIAL",
+      "implementation_or_evidence": "frontend/packages/design-system/src/styles.css;frontend/tests/browser/foundations.spec.ts",
+      "practical_limits": "390/800/1280 control parity, cards/mobile sheets, 2x text and logical CSS; 2x translated strings, orientation/RTL and all layouts incomplete."
+    },
+    {
+      "unit_id": "SRC079-U0021",
+      "source_path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/frontend/10-FRONTEND-ACCESSIBILITY-RESPONSIVENESS.md",
+      "start_line": "48",
+      "end_line": "48",
+      "owning_substage": "U0.02",
+      "disposition": "PARTIAL",
+      "implementation_or_evidence": "frontend/packages/design-system/src/styles.css;frontend/tests/browser/foundations.spec.ts",
+      "practical_limits": "390/800/1280 control parity, cards/mobile sheets, 2x text and logical CSS; 2x translated strings, orientation/RTL and all layouts incomplete."
+    },
+    {
+      "unit_id": "SRC079-U0023",
+      "source_path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/frontend/10-FRONTEND-ACCESSIBILITY-RESPONSIVENESS.md",
+      "start_line": "52",
+      "end_line": "52",
+      "owning_substage": "U0.02",
+      "disposition": "PARTIAL_VERIFICATION",
+      "implementation_or_evidence": "frontend/tests/browser/foundations.spec.ts",
+      "practical_limits": "Foundation browser checks pass; four real golden journeys/NVDA/VoiceOver and release-wide parity NOT_RUN."
+    },
+    {
+      "unit_id": "SRC079-U0025",
+      "source_path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/frontend/10-FRONTEND-ACCESSIBILITY-RESPONSIVENESS.md",
+      "start_line": "56",
+      "end_line": "56",
+      "owning_substage": "U0.02",
+      "disposition": "PARTIAL_VERIFICATION",
+      "implementation_or_evidence": "frontend/tests/browser/foundations.spec.ts",
+      "practical_limits": "Foundation browser checks pass; four real golden journeys/NVDA/VoiceOver and release-wide parity NOT_RUN."
+    },
+    {
+      "unit_id": "SRC079-U0027",
+      "source_path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/frontend/10-FRONTEND-ACCESSIBILITY-RESPONSIVENESS.md",
+      "start_line": "60",
+      "end_line": "60",
+      "owning_substage": "U0.02",
+      "disposition": "PARTIAL",
+      "implementation_or_evidence": "frontend/apps/backoffice/src/main.tsx;frontend/packages/design-system/src/primitives.tsx",
+      "practical_limits": "Write-off consequence and distinct statement/debt/availability labels present; parent/child transfer privacy dialog and both saved artifact links need real scoped DTOs."
+    }
+  ]
+}

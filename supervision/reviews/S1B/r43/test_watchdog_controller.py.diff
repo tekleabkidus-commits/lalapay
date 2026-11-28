@@ -1,0 +1,89 @@
+--- REQ042/candidate-fixture/test_watchdog_controller.py
++++ REQ043/candidate-fixture/test_watchdog_controller.py
+@@ -1,7 +1,10 @@
+ import copy
++import ast
+ from dataclasses import FrozenInstanceError
+ import hashlib
+ import json
++from pathlib import Path
++import re
+ import threading
+ import unittest
+ from unittest.mock import patch
+@@ -50,6 +53,24 @@
+ FAILURE_ACTIONS=['revoke-all-access','terminate-clients-and-sessions','terminate-native-families','remove-private-leases',
+     'remove-encrypted-object-map','destroy-accessible-root','terminate-broker-and-pid-namespace',
+     'verify-network-tmpfs-fd-trust-absence','verify-host-residue']
++
++
++def source_active_phases():
++    root=Path(__file__).resolve().parents[1]
++    def declared(name):
++        tree=ast.parse((root/'candidate-fixture'/name).read_bytes())
++        return next(ast.literal_eval(n.value) for n in tree.body if isinstance(n,ast.Assign)
++            and any(isinstance(t,ast.Name) and t.id=='PHASES' for t in n.targets))
++    owner=(root/'candidate-documentation-3.0.0-r3/docs-engineering/security/09-SECRETS-KEY-MANAGEMENT.md').read_text(encoding='utf-8')
++    section=owner.split('## 10. Bootstrap, TLS and role separation\n',1)[1].split('\n## 11.',1)[0]
++    line=next(line for line in section.splitlines() if line.startswith('Sequence: '))
++    sequence=line.removeprefix('Sequence: ').split('. Any failure transitions',1)[0]
++    phases=tuple(re.match(r'[A-Z_]+',part.strip()).group() for part in sequence.split('→'))
++    assert phases==declared('protocol.py')
++    assert 'Any failure transitions to TEARDOWN or CLEANUP_PENDING and disables consumers.' in line
++    active=tuple(p for p in phases if p!='DESTROYED')+('CLEANUP_PENDING',)
++    assert active==declared('registry_records.py') and len(active)==11 and 'TLS_VERIFIED' in active
++    return active
+ 
+ 
+ class WatchdogTests(unittest.TestCase):
+@@ -449,5 +470,50 @@
+         self.assertEqual(len(set(s.requests)),9)
+         for out in results:self.assertPending(out)
+ 
++    def test_source_derived_all_phases_health_deadline_compatibility(self):
++        cases=0
++        for plane in ('local','ci'):
++            for phase in source_active_phases():
++                for health in ('OK_REPORTED','FAILED','MISSING'):
++                    for delta in (-1,0,1):
++                        with self.subTest(plane=plane,phase=phase,health=health,delta=delta):
++                            s=Seams(run(plane));s.obs['phase']=phase;s.obs['health']['host']=health
++                            s.obs['clock']['monotonic_ns']=s.run['deadline_monotonic_ns']+delta
++                            out=s.controller().step();failure=health!='OK_REPORTED' or delta>=0
++                            self.assertEqual(data(out)['mode'],'FAILURE' if failure else 'MONITORING')
++                            self.assertFalse(data(out)['progress_blocked'])
++                            self.assertEqual([json.loads(r)['action'] for r in s.requests],['revoke-all-access'] if failure else [])
++                            self.assertEqual(data(out)['verified_actions'],[])
++                            if failure:self.assertPending(out)
++                            self.assertEqual(out.admission_authority,'NONE');cases+=1
++        self.assertEqual(cases,198)
++
++    def test_valid_tls_verified_transition_then_failure_or_deadline(self):
++        self.assertIn('TLS_VERIFIED',source_active_phases());cases=0
++        for plane in ('local','ci'):
++            for trigger in ('critical-in-TLS_VERIFIED','critical-after-TEST','deadline-in-TLS_VERIFIED','deadline-after-TEST'):
++                s=Seams(run(plane));s.obs['phase']='TLS_START';c=s.controller()
++                first=c.step();self.assertEqual(data(first)['mode'],'MONITORING');self.assertFalse(data(first)['progress_blocked'])
++                s.obs['phase']='TLS_VERIFIED';second=c.step()
++                self.assertEqual(data(second)['mode'],'MONITORING');self.assertFalse(data(second)['progress_blocked']);self.assertEqual(s.requests,[])
++                prefix=data(second)['events']
++                if trigger.endswith('after-TEST'):s.obs['phase']='TEST'
++                if trigger.startswith('critical'):s.obs['health']['host']='FAILED'
++                else:s.obs['clock']['monotonic_ns']=s.run['deadline_monotonic_ns']
++                out=c.step();self.assertPending(out);self.assertFalse(data(out)['progress_blocked'])
++                self.assertEqual(json.loads(s.requests[0])['action'],'revoke-all-access')
++                self.assertEqual(data(out)['events'][:len(prefix)],prefix);self.assertEqual(data(out)['original_run'],run(plane));cases+=1
++        self.assertEqual(cases,8)
++
++    def test_real_phase_admission_does_not_expand_orderly_or_output_authority(self):
++        for plane in ('local','ci'):
++            s=Seams(run(plane));s.obs['phase']='TLS_VERIFIED';out=s.controller().step(orderly=True)
++            self.assertPending(out);self.assertEqual(data(out)['mode'],'FAILURE')
++            self.assertEqual(json.loads(s.requests[0])['action'],'revoke-all-access')
++            for phase in ('DESTROYED','TLS_VERIFIED_OTHER','tls_verified','',None,True):
++                s=Seams(run(plane));s.obs['phase']=phase;out=s.controller().step()
++                self.assertPending(out);self.assertTrue(data(out)['progress_blocked']);self.assertEqual(s.requests,[])
++                self.assertEqual(out.assessment041_authority,'NONE');self.assertEqual(out.source_adoption,'NOT_ADOPTED')
++
+ 
+ if __name__=='__main__':unittest.main(verbosity=2)

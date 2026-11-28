@@ -1,0 +1,7 @@
+import {createRequire} from 'node:module';import {fileURLToPath,pathToFileURL} from 'node:url';import path from 'node:path';import {writeFile} from 'node:fs/promises';
+const out=path.dirname(fileURLToPath(import.meta.url)),root=path.resolve(out,'../../../..'),require=createRequire(path.join(root,'frontend/package.json'));
+const {chromium}=require('@playwright/test'),{createServer}=await import(pathToFileURL(require.resolve('vite')).href);
+const server=await createServer({configFile:false,root:path.join(root,'frontend/.verification/preparation-008-20260909T032520Z/frontend/tests/harness/dialog'),cacheDir:path.join(out,'console-diagnostic-cache'),server:{host:'127.0.0.1',port:4940,strictPort:true}});
+const observed=[];let browser;
+try{await server.listen();browser=await chromium.launch({channel:'msedge',headless:true});const page=await browser.newPage();page.on('response',response=>{if(response.status()>=400)observed.push({kind:'response',url:response.url(),status:response.status()});});page.on('console',message=>{if(message.type()==='error')observed.push({kind:'console',text:message.text(),location:message.location()});});await page.goto('http://127.0.0.1:4940/?collection');await page.waitForTimeout(500);}finally{await browser?.close();await server.close();await writeFile(path.join(out,'CONSOLE-DIAGNOSTIC.json'),JSON.stringify(observed,null,2)+'\n');}
+console.log(JSON.stringify(observed));

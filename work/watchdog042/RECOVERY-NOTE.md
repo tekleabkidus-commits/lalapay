@@ -1,0 +1,9 @@
+# Recovery of the assigned042 turn
+
+Recorded on 2026-09-09 UTC during the recovered implementation turn. The supervisor reported that the prior remote context compaction ended with the exact error: `Connection failed: error sending request`. This is a supervisor-reported transport/compaction failure. There is no captured local command stdout, stack trace, code/test failure or fabricated reproduction attached to that report.
+
+The current CONTROL.json read identifies S1A as RESUMED042_AFTER_CONFIRMED_COMPACTION_CONNECTION_FAILURE, last action time2026-09-09T17:56:08.276119+00:00, and S1B as legitimately waiting for immutable REQ042. It records active user-authorized supervision and no user pause. The dispatch is supervision/dispatches/E0-watchdog-controller-preparation-042.md, SHA256 f356ce35525099ac9321c949350fb8efee49846cb59505676786ace5213dc6aa.
+
+The recovery rechecked local file inventory. At that inspection the042 dispatch existed, but no042 candidate controller/test/contract or request had been saved. The previous turn's summarized read-only lifecycle/audit/cleanup investigation was recovered by reading the actual governing source and contracts. Completed A51/r41 and REQ041 remain intact; no completed checkpoint was restarted. Long read outputs were sometimes truncated, so relevant source/contract sections were also read in focused ranges and their full bytes are checked in the preservation script. This is a reading limitation, not a test result.
+
+New042 files were created only after that check. The initial controller and28-test inputs were copied before the initial command. Any subsequent changes, command failures or corrections must remain separately identified with their own input bytes and logs. Prior historical failures and review records are preserved. Recovery does not imply host availability, watchdog qualification or correction of an application defect.

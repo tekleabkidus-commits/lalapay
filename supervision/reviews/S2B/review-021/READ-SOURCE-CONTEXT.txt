@@ -1,0 +1,24 @@
+SRC070-U0009 frontend/01 24-36
+```text
+apps/
+  agent-portal/     React+TS, responsive PWA          — auth:agent surface
+  backoffice/       React+TS desktop-first responsive — auth:tenant_user surface
+  saas-admin/       React+TS                          — auth:saas_user surface
+  iframe-checkout/  React+TS, ultra-light bundle      — session-token surface
+packages/
+  design-system/    tokens, primitives, composite components, a11y baked in
+  api-client/       typed client generated from API contracts (api/03–06),
+                    error-catalog types (api/09), money/decimal types
+  realtime-client/  connection mgr, envelope types, sync protocol (frontend/06)
+  shared-utils/     formatting (money/date/masking), i18n runtime
+```
+
+SRC070-U0020 frontend/01 52-52
+7. **i18n** runtime in shared-utils; all copy keyed; tenant language packs.
+
+SRC079-U0004 frontend/10 13-14
+**Classification:** NORMATIVE for all four apps; implemented at the design-system layer (`frontend/01 §5`) so compliance is the default, not per-feature effort. Target: WCAG 2.1 AA on staff apps and iframe-checkout; agent portal AA with the mobile-operational patterns below.
+**Source requirements:** master prompt §7.13; `frontend/01 §4.6`.
+
+SRC079-U0009 frontend/10 24-24
+Full keyboard operability: every interactive element reachable/actionable (Tab order = visual order; roving tabindex in composite widgets); visible focus indicators always (never `outline: none` without replacement — lint); dialogs/drawers trap focus, restore to invoker on close, Esc closes (except severe-tier DangerousDialog where Esc = cancel explicitly announced); skip-to-content links on staff apps; keyboard shortcuts (if any) discoverable + remappable-later architecture, never overriding AT keys.

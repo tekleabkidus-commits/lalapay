@@ -1,0 +1,194 @@
+{
+  "contexts": [
+    {
+      "unitId": "SRC079-U0009",
+      "docId": "frontend/10",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/frontend/10-FRONTEND-ACCESSIBILITY-RESPONSIVENESS.md",
+      "fileSha256": "69e0317322e786cf836d838fdd48f6d4a8a690c4f589a5300b4aae54b2d773af",
+      "startLine": 24,
+      "endLine": 24,
+      "text": "Full keyboard operability: every interactive element reachable/actionable (Tab order = visual order; roving tabindex in composite widgets); visible focus indicators always (never `outline: none` without replacement — lint); dialogs/drawers trap focus, restore to invoker on close, Esc closes (except severe-tier DangerousDialog where Esc = cancel explicitly announced); skip-to-content links on staff apps; keyboard shortcuts (if any) discoverable + remappable-later architecture, never overriding AT keys.",
+      "textSha256": "c46139343be268305b45c01cac7263fd4139df1fc3ac83c21d040cd6d36ced9e"
+    },
+    {
+      "unitId": "SRC079-U0011",
+      "docId": "frontend/10",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/frontend/10-FRONTEND-ACCESSIBILITY-RESPONSIVENESS.md",
+      "fileSha256": "69e0317322e786cf836d838fdd48f6d4a8a690c4f589a5300b4aae54b2d773af",
+      "startLine": 28,
+      "endLine": 28,
+      "text": "Native elements first (button/a/input/select) — ARIA only where composites require (tables with sort state, tabs, comboboxes per APG patterns from the design system); landmark structure per app shell (header/nav/main); status badges carry text, never color-only meaning; live regions: realtime list updates announce politely (debounced summaries — \"2 new assignments\", not per-event chatter), Manual Refresh outcome announced, form errors `role=alert`; icons decorative-by-default with labeled exceptions.",
+      "textSha256": "815350cf75e8ac82170c31409d9203008be7303cdc06a475adc2830d4bc24ecd"
+    },
+    {
+      "unitId": "SRC079-U0019",
+      "docId": "frontend/10",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/frontend/10-FRONTEND-ACCESSIBILITY-RESPONSIVENESS.md",
+      "fileSha256": "69e0317322e786cf836d838fdd48f6d4a8a690c4f589a5300b4aae54b2d773af",
+      "startLine": 44,
+      "endLine": 44,
+      "text": "Token breakpoints (mobile <640 / tablet <1024 / desktop); **content-parity rule:** no capability exists only at one breakpoint — mobile collapses layout (tables→cards, sidebars→tabs/sheets), never removes actions; dialogs→full-screen sheets on mobile; density toggle on staff tables (desktop); iframe fluid within embed constraints (`frontend/05 §6`); orientation tolerated everywhere (no portrait-locking of function).",
+      "textSha256": "82c9162e139cb0193955a9e6b401701c06e5406e6e1da4aeb1d87903cf82aa31"
+    },
+    {
+      "unitId": "SRC077-U0012",
+      "docId": "frontend/08",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/frontend/08-FRONTEND-STATE-MANAGEMENT.md",
+      "fileSha256": "bd7b9d3ff37c8d349ca039c741aff17b532d92c564a57b3ad40c558e5d80f11a",
+      "startLine": 27,
+      "endLine": 27,
+      "text": "| **Local UI state** | open drawers, table filters, tabs | component/app store | free-form; never derived financial meaning |",
+      "textSha256": "878a6bec4322427cf13e6ef82865d07534d3cb72f7312270135bbac06be2a3c9"
+    },
+    {
+      "unitId": "SRC079-U0023",
+      "docId": "frontend/10",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/frontend/10-FRONTEND-ACCESSIBILITY-RESPONSIVENESS.md",
+      "fileSha256": "69e0317322e786cf836d838fdd48f6d4a8a690c4f589a5300b4aae54b2d773af",
+      "startLine": 52,
+      "endLine": 52,
+      "text": "Design-system: axe-class automation + keyboard-walk tests per component + token contrast audit — release-gating at the package level. Apps: E2E keyboard journeys for the golden paths (deposit confirm, claim, frozen exit dual-flow, checkout deposit) — completable keyboard-only; screen-reader smoke scripts (NVDA/VoiceOver) per release on the financial dialogs; reduced-motion snapshot suite; breakpoint content-parity audit (generated: action inventory per screen equal across breakpoints); touch-target automated audit. Acceptance: zero serious/critical axe findings; parity audit green; the four golden keyboard journeys pass.",
+      "textSha256": "6b928ba3ca0437f311a834613fee305b8013a709d16e7a32fc3d34ce475485ef"
+    },
+    {
+      "unitId": "SRC077-U0013",
+      "docId": "frontend/08",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/frontend/08-FRONTEND-STATE-MANAGEMENT.md",
+      "fileSha256": "bd7b9d3ff37c8d349ca039c741aff17b532d92c564a57b3ad40c558e5d80f11a",
+      "startLine": 28,
+      "endLine": 28,
+      "text": "| **Session state** | identity, permissions snapshot, tenant branding | app bootstrap cache | refreshed on auth events; permission snapshot is render-hinting only — server enforces (`frontend/01 §5`) |",
+      "textSha256": "b11308ddbe79f10bc145afdbfe4bd2303de13dfc171eefcf2f92741b9bd25405"
+    },
+    {
+      "unitId": "SRC077-U0028",
+      "docId": "frontend/08",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/frontend/08-FRONTEND-STATE-MANAGEMENT.md",
+      "fileSha256": "bd7b9d3ff37c8d349ca039c741aff17b532d92c564a57b3ad40c558e5d80f11a",
+      "startLine": 61,
+      "endLine": 61,
+      "text": "On logout/session-expiry: purge all caches, drafts, keys. On tenant-branding/user switch (SaaS impersonation): full cache namespace reset (tenant-keyed cache namespaces prevent bleed — mirror of `security/04 §3.6` client-side). Memory bounds: LRU caps per store; list virtualization pairs with windowed cache retention.",
+      "textSha256": "18620633100ddae247fa3194aa27e715d52c311beddc29660520b6e31028356e"
+    }
+  ],
+  "aspects": [
+    {
+      "unitId": "SRC079-U0009",
+      "docId": "frontend/10",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/frontend/10-FRONTEND-ACCESSIBILITY-RESPONSIVENESS.md",
+      "fileSha256": "69e0317322e786cf836d838fdd48f6d4a8a690c4f589a5300b4aae54b2d773af",
+      "startLine": 24,
+      "endLine": 24,
+      "text": "Full keyboard operability: every interactive element reachable/actionable (Tab order = visual order; roving tabindex in composite widgets); visible focus indicators always (never `outline: none` without replacement — lint); dialogs/drawers trap focus, restore to invoker on close, Esc closes (except severe-tier DangerousDialog where Esc = cancel explicitly announced); skip-to-content links on staff apps; keyboard shortcuts (if any) discoverable + remappable-later architecture, never overriding AT keys.",
+      "textSha256": "c46139343be268305b45c01cac7263fd4139df1fc3ac83c21d040cd6d36ced9e",
+      "boundedPreparationAspect": "Keep one selected roving-tab entry after caller item changes; recover focus only when the currently focused node disappears. Modified keys are left to browser/assistive technology.",
+      "remainingOwnedGap": [
+        "Caller supplies unique stable item IDs, permitted contents and context identity. Component reacts only to the supplied list; it is not an authorization resolver, permission snapshot or backend cache. Identity/session changes must remount/purge the owning application context.",
+        "Panels for still-supplied permitted items remain mounted while hidden, preserving local drafts. Removed items unmount. Reintroducing an item is a new panel instance; no old active selection is restored automatically. DOM removal is not forensic erasure, and parent-owned data remains parent responsibility.",
+        "Empty fallback copy is an English implementation label through the existing reviewed-copy provider, not a claimed supported locale. Full translation packs and actual AT/device/browser/PWA matrix remain OPEN.",
+        "Focus recovery only applies when focus was inside a removed node, or inside the owned empty fallback as sections return. Outside focus is not stolen. Browser-native focus events and Playwright checks are local evidence, not universal device/AT proof.",
+        "No new shared primitive count, dependencies, endpoints, permissions, financial arithmetic, upload operations or provider actions. All21 shared interactive primitives and existing app boundaries remain. No semantic-ledger facts added;828/147/208/61 and original967/exact195/124 remain OPEN. SEM004 agent-attribution qualification retained."
+      ],
+      "wholeUnitAcceptance": "NOT_CLAIMED",
+      "semanticQueueMutation": "NONE"
+    },
+    {
+      "unitId": "SRC079-U0011",
+      "docId": "frontend/10",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/frontend/10-FRONTEND-ACCESSIBILITY-RESPONSIVENESS.md",
+      "fileSha256": "69e0317322e786cf836d838fdd48f6d4a8a690c4f589a5300b4aae54b2d773af",
+      "startLine": 28,
+      "endLine": 28,
+      "text": "Native elements first (button/a/input/select) — ARIA only where composites require (tables with sort state, tabs, comboboxes per APG patterns from the design system); landmark structure per app shell (header/nav/main); status badges carry text, never color-only meaning; live regions: realtime list updates announce politely (debounced summaries — \"2 new assignments\", not per-event chatter), Manual Refresh outcome announced, form errors `role=alert`; icons decorative-by-default with labeled exceptions.",
+      "textSha256": "815350cf75e8ac82170c31409d9203008be7303cdc06a475adc2830d4bc24ecd",
+      "boundedPreparationAspect": "Native buttons/tabpanel relationships and localized honest empty state; no empty tablist. Actual assistive technology qualification remains OPEN.",
+      "remainingOwnedGap": [
+        "Caller supplies unique stable item IDs, permitted contents and context identity. Component reacts only to the supplied list; it is not an authorization resolver, permission snapshot or backend cache. Identity/session changes must remount/purge the owning application context.",
+        "Panels for still-supplied permitted items remain mounted while hidden, preserving local drafts. Removed items unmount. Reintroducing an item is a new panel instance; no old active selection is restored automatically. DOM removal is not forensic erasure, and parent-owned data remains parent responsibility.",
+        "Empty fallback copy is an English implementation label through the existing reviewed-copy provider, not a claimed supported locale. Full translation packs and actual AT/device/browser/PWA matrix remain OPEN.",
+        "Focus recovery only applies when focus was inside a removed node, or inside the owned empty fallback as sections return. Outside focus is not stolen. Browser-native focus events and Playwright checks are local evidence, not universal device/AT proof.",
+        "No new shared primitive count, dependencies, endpoints, permissions, financial arithmetic, upload operations or provider actions. All21 shared interactive primitives and existing app boundaries remain. No semantic-ledger facts added;828/147/208/61 and original967/exact195/124 remain OPEN. SEM004 agent-attribution qualification retained."
+      ],
+      "wholeUnitAcceptance": "NOT_CLAIMED",
+      "semanticQueueMutation": "NONE"
+    },
+    {
+      "unitId": "SRC079-U0019",
+      "docId": "frontend/10",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/frontend/10-FRONTEND-ACCESSIBILITY-RESPONSIVENESS.md",
+      "fileSha256": "69e0317322e786cf836d838fdd48f6d4a8a690c4f589a5300b4aae54b2d773af",
+      "startLine": 44,
+      "endLine": 44,
+      "text": "Token breakpoints (mobile <640 / tablet <1024 / desktop); **content-parity rule:** no capability exists only at one breakpoint — mobile collapses layout (tables→cards, sidebars→tabs/sheets), never removes actions; dialogs→full-screen sheets on mobile; density toggle on staff tables (desktop); iframe fluid within embed constraints (`frontend/05 §6`); orientation tolerated everywhere (no portrait-locking of function).",
+      "textSha256": "82c9162e139cb0193955a9e6b401701c06e5406e6e1da4aeb1d87903cf82aa31",
+      "boundedPreparationAspect": "Preserve caller-permitted sections and controls at390/800/1280 with expanded copy/reduced motion. No breakpoint or tab label grants authority.",
+      "remainingOwnedGap": [
+        "Caller supplies unique stable item IDs, permitted contents and context identity. Component reacts only to the supplied list; it is not an authorization resolver, permission snapshot or backend cache. Identity/session changes must remount/purge the owning application context.",
+        "Panels for still-supplied permitted items remain mounted while hidden, preserving local drafts. Removed items unmount. Reintroducing an item is a new panel instance; no old active selection is restored automatically. DOM removal is not forensic erasure, and parent-owned data remains parent responsibility.",
+        "Empty fallback copy is an English implementation label through the existing reviewed-copy provider, not a claimed supported locale. Full translation packs and actual AT/device/browser/PWA matrix remain OPEN.",
+        "Focus recovery only applies when focus was inside a removed node, or inside the owned empty fallback as sections return. Outside focus is not stolen. Browser-native focus events and Playwright checks are local evidence, not universal device/AT proof.",
+        "No new shared primitive count, dependencies, endpoints, permissions, financial arithmetic, upload operations or provider actions. All21 shared interactive primitives and existing app boundaries remain. No semantic-ledger facts added;828/147/208/61 and original967/exact195/124 remain OPEN. SEM004 agent-attribution qualification retained."
+      ],
+      "wholeUnitAcceptance": "NOT_CLAIMED",
+      "semanticQueueMutation": "NONE"
+    },
+    {
+      "unitId": "SRC077-U0012",
+      "docId": "frontend/08",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/frontend/08-FRONTEND-STATE-MANAGEMENT.md",
+      "fileSha256": "bd7b9d3ff37c8d349ca039c741aff17b532d92c564a57b3ad40c558e5d80f11a",
+      "startLine": 27,
+      "endLine": 27,
+      "text": "| **Local UI state** | open drawers, table filters, tabs | component/app store | free-form; never derived financial meaning |",
+      "textSha256": "878a6bec4322427cf13e6ef82865d07534d3cb72f7312270135bbac06be2a3c9",
+      "boundedPreparationAspect": "Selection is local UI state; retain existing selection/draft on reorder/equal render but discard removed-item selection. No derived financial semantics.",
+      "remainingOwnedGap": [
+        "Caller supplies unique stable item IDs, permitted contents and context identity. Component reacts only to the supplied list; it is not an authorization resolver, permission snapshot or backend cache. Identity/session changes must remount/purge the owning application context.",
+        "Panels for still-supplied permitted items remain mounted while hidden, preserving local drafts. Removed items unmount. Reintroducing an item is a new panel instance; no old active selection is restored automatically. DOM removal is not forensic erasure, and parent-owned data remains parent responsibility.",
+        "Empty fallback copy is an English implementation label through the existing reviewed-copy provider, not a claimed supported locale. Full translation packs and actual AT/device/browser/PWA matrix remain OPEN.",
+        "Focus recovery only applies when focus was inside a removed node, or inside the owned empty fallback as sections return. Outside focus is not stolen. Browser-native focus events and Playwright checks are local evidence, not universal device/AT proof.",
+        "No new shared primitive count, dependencies, endpoints, permissions, financial arithmetic, upload operations or provider actions. All21 shared interactive primitives and existing app boundaries remain. No semantic-ledger facts added;828/147/208/61 and original967/exact195/124 remain OPEN. SEM004 agent-attribution qualification retained."
+      ],
+      "wholeUnitAcceptance": "NOT_CLAIMED",
+      "semanticQueueMutation": "NONE"
+    }
+  ],
+  "playerRepair": [
+    {
+      "unitId": "SRC074-U0018",
+      "docId": "frontend/05",
+      "sourceVersion": "1.1.1",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/frontend/05-IFRAME-CHECKOUT-UX.md",
+      "sourceSha256": "2d6f271b8fbbd2d9ab01ec3f587952a1456ef06de44bae6304c6bbb79658d882",
+      "startLine": 40,
+      "endLine": 40,
+      "textSha256": "3ae12dcd87acbc56295d41aec4887831af2f6a9e1bcc2061a3ae6c5dfa82a65e",
+      "text": "- **Payment Submitted:** waiting state — \"the agent is confirming your payment\", elapsed indicator, no countdown (submission stops expiry, `domains/07 §5.3`); polling tight."
+    },
+    {
+      "unitId": "SRC074-U0021",
+      "docId": "frontend/05",
+      "sourceVersion": "1.1.1",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/frontend/05-IFRAME-CHECKOUT-UX.md",
+      "sourceSha256": "2d6f271b8fbbd2d9ab01ec3f587952a1456ef06de44bae6304c6bbb79658d882",
+      "startLine": 43,
+      "endLine": 43,
+      "textSha256": "3613387e2071845a24e4edbe73133cc642fbccff63162b9a41953373713498c7",
+      "text": "- **Expired:** window-passed copy; \"if you already paid, contact support\" (late-payment recovery is agent/support-side, `domains/09 §7`); new-request CTA."
+    },
+    {
+      "unitId": "SRC056-U0009",
+      "docId": "domains/18",
+      "sourceVersion": "1.0.0",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/domains/18-IFRAME.md",
+      "sourceSha256": "2e80446a0a2b889dc7b785b34d35e93328d5dcea6a401a2b1587430b5c5658e3",
+      "startLine": 23,
+      "endLine": 38,
+      "textSha256": "3f9cf330ea7c118287f12fa6336ed021b3547cded233288f96334997c9e1d51f",
+      "text": "```text\nTenant/provider backend → server-to-server CREATE SESSION\n  (credential-authenticated; tenant derived from credential — never payload;\n   inputs: player provider-id, direction, amount policy, method allowlist,\n   locale; provider intent bound where applicable — provider_intents Kind-2)\n→ session row: ACTIVE, token minted (opaque, high-entropy, stored HASHED),\n  expires_at (short; direction-tuned defaults)\n→ tenant embeds iframe URL carrying the token\n→ iframe API calls authenticate by token → session row → TenantContext\n→ CONSUMED on transaction creation (one session : one transaction intent);\n  EXPIRED by sweep; REVOKED by tenant/staff/emergency action\nPost-consumption: the bound transaction's status remains viewable through the\nsession's status-view mode until session end-of-life; after that, status-view\nrequires a fresh session or the tenant's own UI (interpretation fixed here —\ntransactions never become publicly pollable by ref alone).\n```"
+    }
+  ],
+  "finding": "S2B-SRC-033-F01 CLOSED_SCOPED",
+  "newFacts": 0,
+  "stageAcceptance": "NOT_GRANTED"
+}

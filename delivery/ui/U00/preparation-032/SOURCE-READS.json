@@ -1,0 +1,145 @@
+{
+  "records": [
+    {
+      "unitId": "SRC071-U0042",
+      "docId": "frontend/02",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/frontend/02-AGENT-PORTAL-UX.md",
+      "fileSha256": "b899d432d6aff05a828ec0f8136264832d5655e7d4296c9dda8279f9ceafb236",
+      "startLine": 69,
+      "endLine": 69,
+      "text": "**Data:** reference, status timeline, amount, method, payout destination card (unmasked to the current assignee only — reveal component, audited; holder name + match guidance where tenant enforces `domains/10 §9.2`), assignment_version (internal; drives actions), redirect-count context per tenant handover policy (`domains/10 §6.4`), reason picker data (live reasons with versions + shown action, `domains/11 §6`).",
+      "textSha256": "167b06685c0c137b4917de79583e83cbff5a44f27973bc1b4ac6b75e8c790434"
+    },
+    {
+      "unitId": "SRC071-U0059",
+      "docId": "frontend/02",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/frontend/02-AGENT-PORTAL-UX.md",
+      "fileSha256": "b899d432d6aff05a828ec0f8136264832d5655e7d4296c9dda8279f9ceafb236",
+      "startLine": 100,
+      "endLine": 100,
+      "text": "Unmasked destination/identifier renders only in assignee context via reveal components; no sensitive values in URLs; copy-to-clipboard allowed for payout destination (working need) with audit event; screenshots not technically preventable — training copy notes discretion; all inputs sanitized/escaped by default (React) with no dangerouslySetInnerHTML anywhere in this app (`frontend/09`).",
+      "textSha256": "464c8c907899d2fb22ef5a9c236e1a52450eb045e3a0806e09fa286cd6f139b1"
+    },
+    {
+      "unitId": "SRC078-U0020",
+      "docId": "frontend/09",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/frontend/09-FRONTEND-SECURITY.md",
+      "fileSha256": "75f4abbcb115671d28ec82a451b674419dd82a8987d3555857c08b0991450414",
+      "startLine": 53,
+      "endLine": 53,
+      "text": "No PII/financial values in: URLs (route params are public refs only), document titles, browser history state, console logs (prod log-stripping), error reports (client telemetry redacts payloads — correlation_id only), clipboard beyond the sanctioned copy affordances (`frontend/02 §9`), or any persistent storage (§4 + `frontend/07 §9` scan). Print styles mask by default.",
+      "textSha256": "d15b6112a0b25724a6f1c941f43afc4a1062d25ecb739bd32d2c61906dbbead9"
+    },
+    {
+      "unitId": "SRC077-U0028",
+      "docId": "frontend/08",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/frontend/08-FRONTEND-STATE-MANAGEMENT.md",
+      "fileSha256": "bd7b9d3ff37c8d349ca039c741aff17b532d92c564a57b3ad40c558e5d80f11a",
+      "startLine": 61,
+      "endLine": 61,
+      "text": "On logout/session-expiry: purge all caches, drafts, keys. On tenant-branding/user switch (SaaS impersonation): full cache namespace reset (tenant-keyed cache namespaces prevent bleed — mirror of `security/04 §3.6` client-side). Memory bounds: LRU caps per store; list virtualization pairs with windowed cache retention.",
+      "textSha256": "18620633100ddae247fa3194aa27e715d52c311beddc29660520b6e31028356e"
+    },
+    {
+      "unitId": "SRC079-U0009",
+      "docId": "frontend/10",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/frontend/10-FRONTEND-ACCESSIBILITY-RESPONSIVENESS.md",
+      "fileSha256": "69e0317322e786cf836d838fdd48f6d4a8a690c4f589a5300b4aae54b2d773af",
+      "startLine": 24,
+      "endLine": 24,
+      "text": "Full keyboard operability: every interactive element reachable/actionable (Tab order = visual order; roving tabindex in composite widgets); visible focus indicators always (never `outline: none` without replacement — lint); dialogs/drawers trap focus, restore to invoker on close, Esc closes (except severe-tier DangerousDialog where Esc = cancel explicitly announced); skip-to-content links on staff apps; keyboard shortcuts (if any) discoverable + remappable-later architecture, never overriding AT keys.",
+      "textSha256": "c46139343be268305b45c01cac7263fd4139df1fc3ac83c21d040cd6d36ced9e"
+    },
+    {
+      "unitId": "SRC010-U0014",
+      "docId": "api/04",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/api/04-AGENT-PORTAL-API.md",
+      "fileSha256": "e14916b09461de8d0ae703ca269937ef72e8a5142af292dd280a09e919cdeefa",
+      "startLine": 29,
+      "endLine": 29,
+      "text": "| `GET /agent/v1/withdrawals…` · `/{ref}` | idem (§5 there); detail includes destination unmasked for current assignee (server-audited reveal) |",
+      "textSha256": "9507420fe26165791f5a490e7b4883323a61e3a1ef2f28673623d0d919fff0fd"
+    },
+    {
+      "unitId": "SRC071-U0061",
+      "docId": "frontend/02",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/frontend/02-AGENT-PORTAL-UX.md",
+      "fileSha256": "b899d432d6aff05a828ec0f8136264832d5655e7d4296c9dda8279f9ceafb236",
+      "startLine": 104,
+      "endLine": 104,
+      "text": "Per screen: constants-map render tests (every status → exact action set); dialog contract tests (§4–6 copy/consequence lines, §16.16 interposition, 409 re-confirmation loops); wizard validation matrix; reveal-component audit emission; responsive snapshots at breakpoints; E2E: the three golden journeys (deposit confirm exact; withdrawal assign→process→claim; manual-deposit late-payment recovery) on mobile viewport. Acceptance: no action button exists for any status outside the maps (generated test), Manual Refresh reachable from every screen.",
+      "textSha256": "4599ac98a3b501bd5812186cf4b8943339a9d964ffa1c4d99cc1acf6515b9a7b"
+    },
+    {
+      "unitId": "SRC072-U0015",
+      "docId": "frontend/03",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/frontend/03-TENANT-BACKOFFICE-UX.md",
+      "fileSha256": "ce28d3ade44f8b56a9caf0c86117e2d9d78b2ce8f10a334f1817b192d12d9285",
+      "startLine": 36,
+      "endLine": 36,
+      "text": "**Withdrawals** — table: ref, status, amount, method, agent, version/redirect count, ages; filters incl. status families; Detail: timeline, destination masked (unmask `withdrawals.view_sensitive`, audited), reason snapshots per assignment, claim block (payout ref), staff actions: **Cancel with reason** (`withdrawals.cancel`, §16.16-equivalent guard when PROCESSING), **Manual freeze** (`withdrawals.freeze`, PROCESSING only), post-payout exception entry (`withdrawals.resolve_post_payout_exception`, runbook-linked).",
+      "textSha256": "976882804fb9870544741a0e87ecf2f51633ffbbff2811459d979f193d3d00a7"
+    },
+    {
+      "unitId": "SRC072-U0042",
+      "docId": "frontend/03",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/frontend/03-TENANT-BACKOFFICE-UX.md",
+      "fileSha256": "ce28d3ade44f8b56a9caf0c86117e2d9d78b2ce8f10a334f1817b192d12d9285",
+      "startLine": 88,
+      "endLine": 88,
+      "text": "Dangerous actions use the design-system dangerous-dialog (type-to-confirm on the most severe: block, reversal, emergency); every mutation shows the audit note (\"this action is recorded\"); all lists virtualize + server-filter; every money figure uses the shared decimal renderer; masked-by-default everywhere with audited reveal components.",
+      "textSha256": "b3f4b10a8f9f4f7480b4bac59e4b580f6366dbe7655ff8ac7590e21912a4d3cb"
+    },
+    {
+      "unitId": "SRC125-U0017",
+      "docId": "security/03",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/security/03-IAM-RBAC-SECURITY.md",
+      "fileSha256": "7d5ee238b500964945ea5479f544eb1628cfb931b2b66371f772dabe318ad6c4",
+      "startLine": 47,
+      "endLine": 47,
+      "text": "- **Withdrawals:** `withdrawals.view`, `withdrawals.view_sensitive` (unmasked destination), **`withdrawals.cancel`**, **`withdrawals.reassign`**, **`withdrawals.freeze`**, **`withdrawals.resolve_frozen_paid`** (dual), **`withdrawals.resolve_frozen_unpaid_redirect`** (dual), **`withdrawals.resolve_frozen_unpaid_cancel`** (dual), **`withdrawals.resolve_post_payout_exception`** (dual — both Flow 24 exits, `backend/04 §29A`)",
+      "textSha256": "cd1f28ca4ef1a46581ec47244ff92b8470aa97e14574f0366e504e7067bc6e98"
+    },
+    {
+      "unitId": "SRC078-U0014",
+      "docId": "frontend/09",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/frontend/09-FRONTEND-SECURITY.md",
+      "fileSha256": "75f4abbcb115671d28ec82a451b674419dd82a8987d3555857c08b0991450414",
+      "startLine": 41,
+      "endLine": 41,
+      "text": "Session cookies HttpOnly+Secure+SameSite=Lax (staff/agent apps) — JS never reads credentials; **nothing secret in localStorage/sessionStorage ever** (list of banned keys patterns + the automated storage scan, `frontend/08 §8`); CSRF via framework XSRF-cookie pairing on all state-changing calls (api-client attaches automatically); iframe surface authenticates by session token in the Authorization header (not cookies — third-party-cookie independence, `domains/18 §2`) making CSRF structurally inapplicable there; session-expiry UX: proactive warning before idle timeout on staff apps, silent-to-login on expiry with draft-hygiene purge (`frontend/08 §7`), never a token-refresh loop that masks revocation (`backend/08 §2` revocability rationale).",
+      "textSha256": "72a9f0a17bd0f225b090b7784e30e8cfdf4415c0c0178a5aaa41cb2ab54ec8ee"
+    },
+    {
+      "unitId": "SRC076-U0011",
+      "docId": "frontend/07",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/frontend/07-PWA-MOBILE-BEHAVIOR.md",
+      "fileSha256": "2c4457ff0ba5ccdbdc1f6cdc642832118569ba0f57ea2035b60b357e81e5f4a6",
+      "startLine": 28,
+      "endLine": 33,
+      "text": "```text\nCACHED (cache-first, versioned):  app shell, JS/CSS bundles, fonts, icons,\n                                  static branding assets\nNETWORK-ONLY (never cached):      every /api response, /sync/state, auth,\n                                  uploads, signed URLs\n```",
+      "textSha256": "9fee989983a0e3f3c9706793e296f2f1be8631a87ebf2f214f155eee5f1e00a2"
+    },
+    {
+      "unitId": "SRC076-U0012",
+      "docId": "frontend/07",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/frontend/07-PWA-MOBILE-BEHAVIOR.md",
+      "fileSha256": "2c4457ff0ba5ccdbdc1f6cdc642832118569ba0f57ea2035b60b357e81e5f4a6",
+      "startLine": 35,
+      "endLine": 35,
+      "text": "No API response is ever served from SW cache — financial data staleness must come only from the visible, timestamped in-memory cache (`frontend/08`), never invisibly from a worker. Navigation requests: network-first with shell fallback (offline shell renders the §5 posture). This boundary is a lint/audit rule on the SW config.",
+      "textSha256": "2ec17b96bb8f180974206693a755b2bdf169ef44238c9d01cefbe631caa139c3"
+    },
+    {
+      "unitId": "SRC076-U0027",
+      "docId": "frontend/07",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/frontend/07-PWA-MOBILE-BEHAVIOR.md",
+      "fileSha256": "2c4457ff0ba5ccdbdc1f6cdc642832118569ba0f57ea2035b60b357e81e5f4a6",
+      "startLine": 62,
+      "endLine": 62,
+      "text": "SW config audit (no API routes cacheable — generated test); offline-mode E2E (actions disabled, honest staleness, recovery sync); backgrounding E2E (grace + return reconciliation + server-derived timers); install/standalone smoke on iOS+Android matrices; update-flow tests incl. kill-switch; WebView degradation smoke. Acceptance: zero financial data in Cache Storage/IndexedDB after a full journey (automated storage scan, extends `frontend/08 §8`).",
+      "textSha256": "23f81bf3a429b4215d9e995471d8c4d3e14e3edf93085f669fa59350539e5643"
+    }
+  ],
+  "boundary": "Five bounded masked reveal/lifecycle/focus aspects with complete frozen ownercontext."
+}

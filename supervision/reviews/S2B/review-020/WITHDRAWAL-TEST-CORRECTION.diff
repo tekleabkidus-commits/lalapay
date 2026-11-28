@@ -1,0 +1,10 @@
+--- REQ019/frontend/tests/browser/withdrawal-dialogs.spec.ts
++++ REQ020/frontend/tests/browser/withdrawal-dialogs.spec.ts
+@@ -66,6 +66,6 @@
+  }
+  await input.focus();await page.evaluate(()=>window.dispatchEvent(new CustomEvent('fixture-withdrawal-update',{detail:{copy:{bank:'Bank transfer',resultLabel:'Updated local result label'}}})));
+  await expect(input).toBeFocused();await expect(dialog.getByRole('checkbox')).toBeChecked();await expect(confirm).toBeEnabled();
+- await page.evaluate(()=>window.dispatchEvent(new CustomEvent('fixture-withdrawal-update',{detail:{copy:undefined}})));await expect(input).toBeFocused();await expect(dialog.getByRole('checkbox')).toBeChecked();await expect(confirm).toBeEnabled();
++ await page.evaluate(()=>window.dispatchEvent(new CustomEvent('fixture-withdrawal-update',{detail:{copy:{}}})));await expect(input).toBeFocused();await expect(dialog.getByRole('checkbox')).toBeChecked();await expect(confirm).toBeEnabled();
+  await confirm.click();await expect(dialog).not.toBeVisible();await expect(section.getByRole('status')).toContainText('was reviewed locally. No withdrawal command or financial action was submitted.');
+ });

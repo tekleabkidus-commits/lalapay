@@ -1,0 +1,89 @@
+--- REQ037/CATALOG-RECONCILIATION.md
++++ REQ038/CATALOG-RECONCILIATION.md
+@@ -67,3 +67,15 @@
+ A future concrete catalog or recovery writer still needs an exact transaction and ownership contract tying durable membership/seen-run records to per-file creation, append and independent expected-tip acknowledgment; trusted storage and writer identities; retained ambiguous/torn/rollback history across restart; real observation/absence; original-deadline watchdog; exact recovery evidence ownership after broker failure; and target Linux filesystem/crash qualification. A same-store extra file, public hash match, supplied identity or positive pure test is insufficient. No signing key, qualified identity or source/run permission is chosen here.
+ 
+ REQ037 freezes these three new files and all40 unchanged accepted candidate/182 source files, scoped evidence/source joins/preservation and all15 A42 ordinary records. E0 remains partial: documentary skips, historical311tests/2744assertions, actual empty-migration FAIL/missing DB roles/schema/grants/rollback, DB audit/outbox and five BLOCKED lanes/overall FAIL remain separate. All source fallbacks, prior findings/failures/A FIFO-helper qualification, SUP-G001–003/12 UI joins/G004-A/B/C/FX01–13/qualified/full-fixture/full-E0/UI/hosted gates remain. No actual registry/candidate runtime, filesystem reference read, private material/crypto/process/socket/container/DB/deletion, archive or unchanged full suite ran.
++
++## Separate sparse-dictionary repair after REQ037 review
++
++B reproduced a missing pre-copy key check at all nine dictionary boundaries. Python3.14.3's actual builtin dict.copy can compact a sparse table and invoke custom equality between colliding keys. In27 of36 compact/deleted-slot cases, the initial implementation invoked a foreign callback before eventually rejecting the malformed payload. B also retained a bounded callback barrier and stack pointing to result=value.copy(). The previous comment asserting that builtin shallow copy cannot invoke foreign equality was incorrect. Original REQ037/r37 and the original24-method pass remain frozen history, not proof that this enforcement was complete.
++
++The separate repair validates every source dictionary key is exactly builtin str before copying, while retaining the exact type/length guard and complete post-copy key/type/field-set revalidation. No foreign key reaches copy in a stable supplied dictionary; valid builtin keys and sparse deletion histories remain supported. The existing limitation concerning concurrent caller mutation or hostile in-process code still applies; no transactional snapshot or host boundary is added by this preflight.
++
++A's first targeted before run, evidence/e0/resumed/commands/20260909T081455-fixture-catalog-copy-repair-before-f7cf37.json/.log, records27 callback regression failures plus one derived test-tally failure because the attempt counter increment followed a failing assertion. Its complete initial test file is retained as work/persistent-registry/copy038-initial-before-test.py. A moved only the counter increment before the assertion;081530 fixture-catalog-copy-repair-before-controls-557ffd then records exactly27 callback failures, with all36 attempts counted and the sparse builtin-key positive method passing. Production code remained unchanged for both before runs.
++
++After adding the pre-copy key preflight,081532 fixture-catalog-copy-repair-final-762e3f passes all26 methods without skips, exit0. The36 original-style key/deleted-slot cases now reject with zero custom equality calls; all nine builtin dictionary boundaries remain faithful through each of four deletion histories. Existing24 scope, losslessness, discrepancy, ordering, time, bounds and unavailable-effect tests still pass. Test receipts preserve exact Python3.14.3/Windows/argv/cwd; no actual catalog/storage/clock/identity/watchdog/Linux/operational activity, archive or unchanged full suite ran. Independent closure remains pending the narrow repair retest.
++
++The sealed report is S1B-REV-037, P2 S1B-CAT-037-F01, SHA256 a0d59638cfc5ba886190017f9eb107cffdc5d08ea9d0bfef2443475ef679a218. Index0817 SHA256 c356c4c934683bcded002e7ddeb9d8f2aff19400b6e794e0f5a14ce537d90de0 binds the original counterexamples and other independently passing controls. REQ038 is a separate narrow repair overlay; it preserves the full original report and cannot mark this finding closed before independent retest.
+--- REQ037/catalog_reconciliation.py
++++ REQ038/catalog_reconciliation.py
+@@ -23,8 +23,9 @@
+ 
+ def _obj(value,keys):
+     if type(value) is not dict or len(value)!=len(keys):raise ValueError()
+-    # Builtin shallow copy invokes no foreign key hash/equality and isolates the
+-    # dictionary before validation. Never deepcopy a caller-controlled graph.
++    # Sparse dict.copy may rebuild its table and invoke equality on colliding
++    # foreign keys. Preflight every key before copying; recheck the snapshot too.
++    if any(type(k) is not str for k in value):raise ValueError()
+     result=value.copy()
+     if any(type(k) is not str for k in result) or result.keys()!=set(keys):raise ValueError()
+     return result
+--- REQ037/test_catalog_reconciliation.py
++++ REQ038/test_catalog_reconciliation.py
+@@ -218,6 +218,54 @@
+                 self.assertEqual(0,key.calls);cases+=1
+         self.assertGreater(cases,50)
+ 
++    def test_sparse_colliding_foreign_keys_reject_before_dictionary_copy_equality(self):
++        class Key(str):
++            def __new__(cls,collision):
++                obj=super().__new__(cls,'FOREIGN-SPARSE-KEY');obj.collision=collision;obj.calls=0;return obj
++            def __hash__(self):return hash(self.collision)
++            def __eq__(self,other):self.calls+=1;return False
++            def __ne__(self,other):self.calls+=1;return True
++        def dictionaries(value,path=()):
++            if type(value) is dict:
++                yield path,value
++                for key,item in value.items():yield from dictionaries(item,path+(key,))
++            elif type(value) is list:
++                for i,item in enumerate(value):yield from dictionaries(item,path+(i,))
++        cases=0
++        for path,source in dictionaries(sample()):
++            for deleted in (0,16,64,256):
++                with self.subTest(path=path,deleted=deleted):
++                    cases+=1
++                    p=sample();node=p
++                    for part in path:node=node[part]
++                    fields=list(source);value=node.pop(fields[0]);key=Key(fields[-1]);replacement={key:value,**node}
++                    for i in range(deleted):replacement['DELETED-'+str(i)]=None
++                    for i in range(deleted):del replacement['DELETED-'+str(i)]
++                    if path:
++                        parent=p
++                        for part in path[:-1]:parent=parent[part]
++                        parent[path[-1]]=replacement
++                    else:p=replacement
++                    key.calls=0
++                    with self.assertRaisesRegex(c.CatalogValidationFailure,'^CATALOG_PUBLIC_SCHEMA_INVALID$'):c.assess_catalog(p)
++                    self.assertEqual(0,key.calls)
++        self.assertEqual(36,cases)
++
++    def test_sparse_builtin_key_controls_remain_faithful_at_every_boundary(self):
++        def dictionaries(value):
++            if type(value) is dict:
++                yield value
++                for item in list(value.values()):yield from dictionaries(item)
++            elif type(value) is list:
++                for item in value:yield from dictionaries(item)
++        for deleted in (0,16,64,256):
++            p=sample();original=copy.deepcopy(p);nodes=list(dictionaries(p))
++            self.assertEqual(9,len(nodes))
++            for node in nodes:
++                for i in range(deleted):node['DELETED-'+str(i)]=None
++                for i in range(deleted):del node['DELETED-'+str(i)]
++            result=self.assess(p);self.assertEqual(original,json.loads(result.metadata_json))
++
+     def test_foreign_values_collections_bool_and_unknown_nested_keys_fail_without_hooks(self):
+         class Foreign:
+             def __eq__(self,other):raise AssertionError('foreign equality')

@@ -1,0 +1,175 @@
+{
+  "from": "S2A-REQ-015",
+  "manifestSha256": "1817c7c7990fc3c95377246fb7c768e50818b56118d64e993665fb6fb37981b8",
+  "frontendInputs": {
+    ".gitignore": "5d606fb0f88dd6e7b082023e491b34b163040ebb94eb2bc691b322a598c4a822",
+    ".npmrc": "b6cd21f5dbc7be423e7b31e3014be09c8e2fe578a817a0eb2d03952706a2c8c6",
+    "package-lock.json": "e3419df8a7d446a691f2bfcf644eb001e1e5fd4b0f18431605b43580aee80343",
+    "package.json": "5217e360209eff8d3d5376fd3e54b5df1e25f8d2b3b2473e87251f6b4c74ef79",
+    "playwright.config.ts": "7649a08c8e9e1be6bf4ab9f50b66f3b946ca4b850dfab28152c068cefbb03f30",
+    "playwright.repair.config.ts": "16942b25ad2e30cc361a13ccfc6e41a087a81fac81fd06f61a6c8a343e69451e",
+    "tsconfig.json": "c010d52fcbe5424186e01a76d175b61e4df532007bbfa61ae484a91a6413d27c",
+    "vitest.config.ts": "31ecac77543ab4c38dbb56bebad072071cf1640467629db472da0c91c6e8097e",
+    "tests/helper-copy.test.ts": "b16efb738e92864ad09a4b162757d3caee08dbc847247c18907e17b0a867ed54",
+    "tests/shared-utils.test.ts": "6ddca792db053b91e1f849c25547aea007e1962aad694e1b53a2d9601da176df",
+    "tests/state-contracts.test.ts": "d5982fad27474f25196b587fbb9cfdd5ae94fa782a4008650c4e498e02c9ef98",
+    "tests/tokens.test.ts": "19b124c8389fe4297a85fec608a5d082376ae2945ec2e3dd0fa47cb0a850ee1e",
+    "tools/check-artifacts.mjs": "a64e58fd8053f85d6e8ac2a87eca51e624733fa9d9a8b9d54772766904089bc2",
+    "tools/check-boundaries.mjs": "d48c2d1ca7ed384dffad4a02c7a0a8e84f4e1b2ccfc71c748ace359d1c680f22",
+    "tools/init-workspace.py": "677e4788ab9a008adc4641e9bad193938234bf4e69a6c4c61717f8d6aa44ea80",
+    "tools/probe-boundaries.mjs": "f9e5d292af0fd0f2e3446d4b4e48b55331c233a81009f6e0dd8dc4f781a857ef",
+    "tools/run-preparation.py": "ec23b75ea87c51f3ad606bbcaee1cc1d86a1c0b95aee30ec06d1df898e591b1b",
+    "tools/run-repair-003.py": "4b8b436bab1e75d142777d580b1d199a8496b5868d3a1471c01d1c4f2e8d8bc1",
+    "tools/run-verification.py": "4ee784fecfc0c1fae2b3961f30d0bb4e50af3d26bf4b07f4ada562976164ffdf",
+    "tools/serve-artifacts.mjs": "76e62cc598ff542c05214f49f2d346af3dd0716813e06ab72dc1c37101419069",
+    "tools/serve-dialog-harness.mjs": "2713534b970b62d6d89dbb57be2653d295fd8a9420e5f1cb0daed2385c1005a8",
+    "tools/verify-independence.mjs": "945cbd5ad06b21ee4d013dc9fc53a5455834e42857dd9eee9b2e7c80214c4090",
+    "tests/browser/agent-copy.spec.ts": "6736e5fce0c56099ae70e03eaa84e00ef05c93c8d92b48e8c7e528f728db9439",
+    "tests/browser/app-copy.spec.ts": "7c2f220c12716d6d0e7ebdce320a60b1b0013e71de5029686786f838acaf2363",
+    "tests/browser/child-copy.spec.ts": "0736db76577ad072db8fbb1d4135d8a64f7bd0baf274e305ae79eb39a41e4d52",
+    "tests/browser/collection-repair.spec.ts": "13de5f4a961a8ce94f15738e7cdc208fbe83363fe00fa8f864761ec78f6c4350",
+    "tests/browser/combobox-editing-repair.spec.ts": "b8afa5f1fda3b0c58c84920283e9e55287366cb03f7d9e42e2a4fe705435fa99",
+    "tests/browser/combobox.spec.ts": "3db7e3ffb0fc51de247e937b2568a47c7082271cc5fce99d805589d5ac2db2e4",
+    "tests/browser/deposit-dialogs.spec.ts": "ffeb32b2b8ac2a179f30cf275301c16d2b6bfbec7fed1de264e3168f485e2622",
+    "tests/browser/foundation-followup.spec.ts": "63c0f14df80142a1f9fba0ed2bc65fa021e9688bb16609a8183de6e02c8abae6",
+    "tests/browser/foundation-repairs.spec.ts": "c2865c15b136b76a82eaa75c42f79a03455c035a6ce219f28d63592a46534efc",
+    "tests/browser/foundations.spec.ts": "2d996684255af652a3af9e28701b6ad9b47830e35c0ce0aed796d10ef939348a",
+    "tests/browser/helper-copy.spec.ts": "a498c3d9cb0469c9b3e92952f82f97e81feeedc911db35a43c4146a7ace16413",
+    "tests/browser/large-collection.spec.ts": "c2ce61e159d2a54392f8f75a98187859cc2859c2499d5369de907d233aa98a57",
+    "tests/browser/notice-copy-repair.spec.ts": "e769b0a93c0cf2c3306c8b168833d017d27f63cae1851a98c9d1ead9a98af534",
+    "tests/browser/target-audit.ts": "ad740a65d2b8497b55d0f8f4930352c9752a459a101521e2fda2f31f0e4ef947",
+    "tests/browser/typed-confirmation.spec.ts": "79ccdf4d04855f8f63afbe4de6f9ba8fe9d839b07be7415a1587ec548a6fad8f",
+    "tests/harness/dialog/AppCopyHarness.tsx": "6082c1c9bf7c0c4c9de6eb6ef7ace2d5a218702accc9b7ac7fed5f501fe5b100",
+    "tests/harness/dialog/ChildCopyHarness.tsx": "b141d2312f6be4f10c9402c0259a88980daf9ce6247443122e33b8cb4842d552",
+    "tests/harness/dialog/CollectionRepairHarness.tsx": "e6064c0fc85eb32d04cda67aa43132633e1db86de4b23f14ed75dc10db31a7f8",
+    "tests/harness/dialog/ComboboxHarness.tsx": "1c5e167d44fb2d711bca4212453a8f69a1022044eaa853953bbaa6fb485cd7ae",
+    "tests/harness/dialog/DepositHarness.tsx": "9eef485dddda821be754417c730065fa66a6764095ad0cc90f17bafa03e8d7c7",
+    "tests/harness/dialog/index.html": "5b800b44992579784377e7f867668503bea8330b73432cf11ad0786895be57aa",
+    "tests/harness/dialog/main.tsx": "3b7840fae19b88fa9b3726c6277fe401e114ceba15bdac1dd5cc87607bdbda8e",
+    "tests/harness/dialog/TypedHarness.tsx": "7f1c5873eb67a8dab9a1cdbd8b188315cd8974181641e5e6dda3fda68bb0367b",
+    "packages/api-client/package.json": "53deace3526210bd88a6dd2e4ebaf77804685d3c54539c543c0c8026a663efcd",
+    "packages/design-system/package.json": "0918b9f33544b8d6aabcf84a617ba3786c3f0c4152f5bc0edbc999066723aff2",
+    "packages/realtime-client/package.json": "de9e40231240ddb1ec2d0ff81c7e3b8f8f3986f2170dd5c1c7f465f2188a4860",
+    "packages/shared-utils/package.json": "04477181126022f03d7bcc63630abcd0a7577f8cea4e1d366a285fbe59182896",
+    "packages/shared-utils/src/index.ts": "68cd657152e2e77f903870d152b9946576c0d48b4765cffd051d8c36c6b8e96a",
+    "packages/realtime-client/src/index.ts": "e10cdcb52ed5b26481a06021afeeb1f01448fd13465897863731b40a13049859",
+    "packages/design-system/src/component-copy.tsx": "9f42a5aece70cc205db01eb5e33879fe8efe7c8aa413ca27c4ffc5bd5235b51c",
+    "packages/design-system/src/index.ts": "98a9bbd620cd06b03a55c7d7ff3e55ae77f4ba1d34d4f8e2674518f327a94cf7",
+    "packages/design-system/src/primitives.tsx": "a906702ac377bfe2a3eaf955d270281e69fa55289d6ae0312106b7262dbb46d0",
+    "packages/design-system/src/SearchableCombobox.tsx": "5ee150f23b9429a16b33642af01a42d40cd5630c937da3fa2e6d29fc468a7c67",
+    "packages/design-system/src/styles.css": "25bb29d3499c32ea16bdefecaadaccc4e39e09d5a197a8157b42e7401a9d6497",
+    "packages/design-system/src/TypedConfirmationDialog.tsx": "faf59fefcbd62e11795530d3bfa180a07f12dedc9b2634fea8b1a81b21f10b0c",
+    "packages/design-system/src/virtualized-table.css": "9ef587540e5e4390522484eb48b9bd715e4e887f35b1ac108d84014ea4ac61a2",
+    "packages/design-system/src/VirtualizedTable.tsx": "e2853be59758e50e3c01a7ff2106ab7bf492f1ed2b03b576d3a477c0b41f8e4d",
+    "packages/api-client/src/authority.ts": "cf1bfd95d3b0220df4b83a3fb6c98a67d0209949a75327310c3b89e612b17642",
+    "packages/api-client/src/errors.ts": "6a9b0805852d3e5d974a5a5a97487047f3e8c7cdc91f56bbf7234338f97d68e5",
+    "packages/api-client/src/fixtures.ts": "6997e1873f87ee9a161ddc741ff95b94bdf3a9e30750483168d4517703d0bc03",
+    "packages/api-client/src/index.ts": "79d89f0170844a5c96f66935f0c464dc38fb6aef065902bb72ccd18daf5a8ddc",
+    "packages/api-client/src/intent.ts": "c30bf3e9e6e4134a755b6112fb0725b056934999dde88c2b922d5db62d4ca164",
+    "packages/api-client/src/statements.ts": "86da08ac5bb95f1d5c2623ebe63562cd0bbd7b62a85e718424ade539bd70d26c",
+    "apps/agent-portal/index.html": "4a6be726ce6edd89052d4ad14bdae8a210d12154dd8f7747aacb909023957779",
+    "apps/agent-portal/package.json": "6ed76e4d14fd7619c1908c3462a6408da9cd74eb79b28e2df287778192302393",
+    "apps/agent-portal/vite.config.ts": "4014f7642bfff4c332720f937378b0968e41e0efce9167be17805d7ef07cc0fc",
+    "apps/backoffice/index.html": "c29109e4bba2c1efcdd24023cb8e1f26b11c5221cb2296453e48ba305ecb74c7",
+    "apps/backoffice/package.json": "41613b1892f02c44e8f472459498aa99f21a2db48aa8c5e083d7d2697877c135",
+    "apps/backoffice/vite.config.ts": "4014f7642bfff4c332720f937378b0968e41e0efce9167be17805d7ef07cc0fc",
+    "apps/iframe-checkout/index.html": "84a98a6e5c7645e4ee34b74f92290d7c3e6c9bcc0f6170d96b1236a33809905a",
+    "apps/iframe-checkout/package.json": "be761df4f5b1be566c540564b6296d370e4f46e897f1577e26ef1be5e7516926",
+    "apps/iframe-checkout/vite.config.ts": "4014f7642bfff4c332720f937378b0968e41e0efce9167be17805d7ef07cc0fc",
+    "apps/saas-admin/index.html": "2bef9fafc894b2c43756016536357c55b9166709aa756dab3d4a2c54faebf1c8",
+    "apps/saas-admin/package.json": "93fb0dba1e1c7236418ce8373a7b55a719b031d43e5214f6954c9418c0eb8333",
+    "apps/saas-admin/vite.config.ts": "4014f7642bfff4c332720f937378b0968e41e0efce9167be17805d7ef07cc0fc",
+    "apps/saas-admin/src/app-copy.ts": "df76ef75ef5618ea5085fc11218acf5252fbb290bb533f226320cd09d4d69e22",
+    "apps/saas-admin/src/App.tsx": "faac7199f0ae53ba86960292a1ccc2a0a79528699e9ca5994fed01ec0393e85a",
+    "apps/saas-admin/src/main.tsx": "da21853fb55f7b734a86b1a5af5f7c76d8d0f36b56efad083a7d158d2ba25da0",
+    "apps/iframe-checkout/src/app-copy.ts": "ce069a226e7255fa3f1c4d99aa506804d89771bd47331a576d89aba870403310",
+    "apps/iframe-checkout/src/App.tsx": "4cd5c3d575c17ebbda57b495e38f97a2970c9672c1863bdae517b5f0a253415b",
+    "apps/iframe-checkout/src/main.tsx": "1a3ace56efd7a71da63fe176045882c73afffa5ac4e94b196db8c35bd7a62367",
+    "apps/backoffice/src/app-copy.ts": "49e4eb0e5525a6fc5bbfaa57a8f5ddd3958aa1716e38cecb58f6697179fc799f",
+    "apps/backoffice/src/App.tsx": "a7ae0b87fad83ab871eeb17eef8d5b20b216505f899a469c2245d2bdc1a60106",
+    "apps/backoffice/src/confirmation-copy.ts": "adb9d901db74fd0e5f6da1d2421d9efd1484c5771eb11f27ddfa3d7aa69850ff",
+    "apps/backoffice/src/ConfirmationExamples.tsx": "30cb5229b9c5ffabdddea8e41494ad2f58a9a9a6f218af23e642e2b7b18b0099",
+    "apps/backoffice/src/main.tsx": "da21853fb55f7b734a86b1a5af5f7c76d8d0f36b56efad083a7d158d2ba25da0",
+    "apps/agent-portal/src/app-copy.ts": "0a13541a9b57ff070fc31e70d02850269fc01afa8b1ff84be619ac1406e9318e",
+    "apps/agent-portal/src/App.tsx": "bdb0eead5071a50f4a2809b8f8af6a493e0dee7dfe9a912ba2c2d2ec0827443d",
+    "apps/agent-portal/src/collection-copy.ts": "a608b22e3f973c3f4dff2421378f4de285ad893aebdb9d798100a2e5ac4b32fe",
+    "apps/agent-portal/src/CollectionExample.tsx": "9d46aa1a3194852e7832920c8ce26337618666a80b39eee25ac35adee8f2e9c7",
+    "apps/agent-portal/src/deposit-copy.ts": "39b32e06cabb2e5843d5724e281be7ceb81f20ce8d4b72a53590416b51a0c502",
+    "apps/agent-portal/src/deposit-fixtures.ts": "f6892f46e8288db38e3462fb416ad8c80c33c3936e3a8035a760738a79249a21",
+    "apps/agent-portal/src/DepositExamples.tsx": "fb19bdaa45b915c9d00ee74e6d09a56c0aad9ee88d242f79ccf9dfd30dfd5a71",
+    "apps/agent-portal/src/foundation-copy.ts": "a5894f697b5560be9f4b0e6c1e9c1086b4d2cd24eb140ea9d474b428da87b4b2",
+    "apps/agent-portal/src/FoundationInputs.tsx": "8ea1e27e53c1d5809fb47e6cb08f3f046c642cd47e73dd8bea3054e1eae5c3d2",
+    "apps/agent-portal/src/interaction-copy.ts": "1c2ccbc8036a0b50bf4f5447d93034f17e80293ce17ef23c17107ee93ca04f18",
+    "apps/agent-portal/src/InteractionGallery.tsx": "d73d9e3dc5f99c9492dd55d823fb160ed7d88c4e9caea30b4b448273dae0d2fd",
+    "apps/agent-portal/src/main.tsx": "da21853fb55f7b734a86b1a5af5f7c76d8d0f36b56efad083a7d158d2ba25da0"
+  },
+  "builtArtifacts": [
+    {
+      "path": "frontend/apps/agent-portal/dist/.vite/manifest.json",
+      "sha256": "ddd48a4ff3ac09c5f5965a0f101de50be41be87b73265f21adeb2c381ba5a247"
+    },
+    {
+      "path": "frontend/apps/agent-portal/dist/assets/index-BedgzD9n.js",
+      "sha256": "6fa522b608f831015bfd443c2d85919f277fbdb80ec9b7335bcc916c6bd91a19"
+    },
+    {
+      "path": "frontend/apps/agent-portal/dist/assets/index-BzAuDKYA.css",
+      "sha256": "5f2e382c77185cbde385e62901d922f26f4fbd34ba331ad328c9eaf48500aa08"
+    },
+    {
+      "path": "frontend/apps/agent-portal/dist/index.html",
+      "sha256": "99ef6968efa3f621060357cd2cc74f43257d6395118aa1bf16d0df2ebe4c7115"
+    },
+    {
+      "path": "frontend/apps/backoffice/dist/.vite/manifest.json",
+      "sha256": "5d942012c99075c0724405d45f6d609e0e5e42ddf7944568c6bf2a72ecdf3845"
+    },
+    {
+      "path": "frontend/apps/backoffice/dist/assets/index-1qujJFnc.js",
+      "sha256": "98a8d1818b9f1f01344c4f22886571d0c2d62db5e45d0433622b88db5d50c986"
+    },
+    {
+      "path": "frontend/apps/backoffice/dist/assets/index-BzAuDKYA.css",
+      "sha256": "5f2e382c77185cbde385e62901d922f26f4fbd34ba331ad328c9eaf48500aa08"
+    },
+    {
+      "path": "frontend/apps/backoffice/dist/index.html",
+      "sha256": "c1547af60722bc1acc897b2cf60f62f87051ee92d4f387d2f7b29cd795718f56"
+    },
+    {
+      "path": "frontend/apps/iframe-checkout/dist/.vite/manifest.json",
+      "sha256": "c7f368bb7b2ca3a8212d5a4caa6d168279929508e656659cce8c8e6da729d409"
+    },
+    {
+      "path": "frontend/apps/iframe-checkout/dist/assets/index-BUFo-y92.js",
+      "sha256": "c8f3794fcbc0b0764c6164e23294d9f062307b513c4793199f8d9c48bbecbf01"
+    },
+    {
+      "path": "frontend/apps/iframe-checkout/dist/assets/index-BzAuDKYA.css",
+      "sha256": "5f2e382c77185cbde385e62901d922f26f4fbd34ba331ad328c9eaf48500aa08"
+    },
+    {
+      "path": "frontend/apps/iframe-checkout/dist/index.html",
+      "sha256": "b26b6519faade8fccfae2fde6a96e8578eda3071621a685b0bc6bbdd72970513"
+    },
+    {
+      "path": "frontend/apps/saas-admin/dist/.vite/manifest.json",
+      "sha256": "505b41c760b61bec11e44cfc5882f913a7a7966b35175d5ba59b33b27d7fc69c"
+    },
+    {
+      "path": "frontend/apps/saas-admin/dist/assets/index-BzAuDKYA.css",
+      "sha256": "5f2e382c77185cbde385e62901d922f26f4fbd34ba331ad328c9eaf48500aa08"
+    },
+    {
+      "path": "frontend/apps/saas-admin/dist/assets/index-CHRK8Bol.js",
+      "sha256": "bc8122ae0f47f0d27f4498fe46aa8e3c1b376f453d1a90476cf050ab4d74ee54"
+    },
+    {
+      "path": "frontend/apps/saas-admin/dist/index.html",
+      "sha256": "601b4659d02f0fe656150108062f50d87779013b498cf25b79cb249f5fd143b1"
+    }
+  ],
+  "frontendDelta": [],
+  "newSoftwareTests": "NONE",
+  "producer015Evidence": "Final052150Z97 browser/30 unit/all six checks pass; B015 review pending, no new016 qualification"
+}

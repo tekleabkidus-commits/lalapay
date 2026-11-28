@@ -1,0 +1,18 @@
+{
+  "files": [
+    {
+      "path": "frontend/apps/agent-portal/src/App.tsx",
+      "beforeSha256": "e22ec97956b0bb0c99c042a30a95323d1b59ebdc5e44e65399b257a204d3ceb6",
+      "afterSha256": "11d5f1080df98c93070636e29c428a14ba143f3c1b0d73a85bb0eb5b654ca7a1"
+    },
+    {
+      "path": "frontend/apps/agent-portal/src/app-copy.ts",
+      "beforeSha256": "fb8821c6916b150472be8fe822d5176e254e33c4fd5ce87fca660ce1e9d76c36",
+      "afterSha256": "fea771d76b64361cfe4e559e421a22bea1e3f6f2d58f95a0fc8b0f6d3567406e"
+    }
+  ],
+  "appLiteralOld": "<div className=\"panel\"><h3>{t('fundingRequestTimeline')}</h3><Timeline label={t('fundingRequestFixture')} entries={[{label:t('submitted'),detail:t('theRequestHasBeenRecorded')},{label:t('underReview'),detail:t('financeReviewIsPendingFloatHasNot')}]}/><div className=\"inline\"><StatusBadge label={t('writtenOff')}/><StatusBadge label={t('recovered')} tone=\"positive\"/></div></div>",
+  "appLiteralNew": "<section className=\"panel\" aria-labelledby=\"funding-example-title\"><h3 id=\"funding-example-title\">{t('fundingRequestTimeline')}</h3><Timeline label={t('fundingRequestFixture')} entries={[{label:t('submitted'),detail:t('theRequestHasBeenRecorded')},{label:t('underReview'),detail:t('financeReviewIsPendingFloatHasNot')}]}/></section><section className=\"panel\" aria-labelledby=\"debt-example-title\"><h3 id=\"debt-example-title\">{t('debtDispositionExamples')}</h3><StatusBadge label={t('writtenOff')}/><p>{t('writeOffMeaning')}</p><StatusBadge label={t('externalRecoveryRecorded')}/><p>{t('externalRecoveryMeaning')}</p><p className=\"hint\">{t('disputedRecoveryMeaning')}</p></section>",
+  "copyInsertion": "  \"debtDispositionExamples\": \"Debt disposition examples\",\n  \"writeOffMeaning\": \"Writing off debt does not recover money, change float or release a risk freeze.\",\n  \"externalRecoveryRecorded\": \"External recovery recorded\",\n  \"externalRecoveryMeaning\": \"A separately verified full external receipt requires an approved policy. The obligation remains written off; recording the receipt does not change float or reopen the obligation.\",\n  \"disputedRecoveryMeaning\": \"A disputed receipt remains recorded and is excluded from verified recovery totals.\",\n",
+  "qualification": "Python text IO serializes existing line endings; compare exact archived bytes. Existing recovered copy key retained for compatibility but no longer rendered in agent gallery. Receipt badge neutral: recorded alone does not imply verified status. No actions or shared primitive changes."
+}

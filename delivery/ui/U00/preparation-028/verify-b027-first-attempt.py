@@ -1,0 +1,13 @@
+"""Verify the immutable scoped checkout source review without altering its history."""
+from pathlib import Path
+import csv,hashlib,json
+ROOT=Path(__file__).resolve().parents[4];OUT=Path(__file__).resolve().parent;B=ROOT/'supervision/reviews/S2B';report=B/'review-027/S2B-SEM-027.md';manifest=B/'review-027/REPORT-MANIFEST.json';facts=B/'review-027/FACT-REVIEW.csv'
+def sha(p):return hashlib.sha256(p.read_bytes()).hexdigest()
+assert sha(report)=='9a49472848b7ba9d10e7a67691e5ef9793f34243880e4a5b44b284c0cecd619b'
+assert sha(manifest)=='8f9449491c0c6ee7d4f278e988e1670a71d6cd261caba8a2a7ff56a1adf303'
+assert sha(facts)=='9afa782d094a568e8080bc13600791e0d77ca5b92b7f054c31db398866fd2023'
+rows=json.loads(manifest.read_text())['files'];assert len(rows)==304 and all(sha(B/r['path'])==r['sha256'] for r in rows)
+assert len(list(csv.DictReader(facts.open(encoding='utf-8-sig'))))==53
+d={'reportPath':report.relative_to(ROOT).as_posix(),'reportSha256':sha(report),'manifestPath':manifest.relative_to(ROOT).as_posix(),'manifestSha256':sha(manifest),'factReviewPath':facts.relative_to(ROOT).as_posix(),'factReviewSha256':sha(facts),'verifiedFiles':304,'disposition':'PASS_SCOPED_53_QUALIFIED_CHECKOUT_INTERPRETATIONS_NO_FINDINGS','confidence':'high','evidence':'Full frontend05,53literalASTfacts/15disjointnewunits/168context units across11documents;35shortmappedinputs6outputs/firstproducer archivedPASS and B owncapture/verifier firstPASS.689facts128/20880unnamed with allimplementationOPEN/no wholeunitacceptance. Original967/exact195/124, priorledgers andallten026prefix5pairs/B025302entries/exact94rows verified.','qualification':'Fresh server session for new attempt and publicref not authority; consumed/expired session support resume restrictions, terminal expired/PNF and separately agent-verified linked manual cash with tenant linkage and reference-supersede policy intact; authoritative expiry/submittednoexpiry and finality-safe outcomes; sessionpolling/noiframebroadcast/SW, exact safePostMessage/realWebViewsection7, qualitativebundlebudget/ODRretry hooks remain. Same135software026/no newsoftwaretests/resources. Capture-authorhelperfailure diagnostic only/nofullraw;18replacementdiagnostics verified. Historical pending026 label remains truthful; later026closure separate. No actual session/Files/backend/provider/device/AT/locale/deployment/wholeunit/U0 acceptance.','AReview':'Full final report read andall304entries/exact53rowhash verified.028facts remain proposed and independent.'}
+(OUT/'B027-DISPOSITION.json').write_text(json.dumps(d,indent=2,ensure_ascii=False)+'\n',encoding='utf-8')
+print(json.dumps({'verifiedFiles':304,'facts':53,'status':d['disposition']}))

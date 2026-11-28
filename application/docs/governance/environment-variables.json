@@ -1,0 +1,60 @@
+{
+  "contract_version": "e0.03-1",
+  "source_release": "2.1.0",
+  "sources": ["infrastructure/02 sections 1-3", "security/09 sections 1-3", "backend/02 section 4", "implementation/03 DS-B14"],
+  "scope": "Exact current application env() inputs; deferred services are separately incomplete.",
+  "variables": {
+    "APP_ENV": {
+      "owner": "E0.03 infrastructure",
+      "purpose": "Select infrastructure plane and secret namespace policy, never provider integration mode.",
+      "required": "Required for an explicitly configured environment; local is a development-only default.",
+      "type": "local|ci|staging|production",
+      "default": "local",
+      "example": "local",
+      "classification": "NON_SECRET",
+      "validation": "Canonical EnvironmentPlane; invalid value aborts configuration.",
+      "state": "IMPLEMENTED_CONFIG; actual infrastructure separation incomplete"
+    },
+    "APP_URL": {
+      "owner": "E0.03 infrastructure/API owner",
+      "purpose": "Framework base URL; it is not a published four-surface frontend API or callback contract.",
+      "required": "Optional for disabled local boot; actual deployments require reviewed public origin configuration.",
+      "type": "public URL",
+      "default": "http://localhost",
+      "example": "http://localhost",
+      "classification": "NON_SECRET",
+      "validation": "Framework value only; surface host/TLS/callback validation remains incomplete.",
+      "state": "PARTIAL; no deployment or frontend target published"
+    },
+    "APP_KEY_REFERENCE": {
+      "owner": "E0.03 secrets/security owner",
+      "purpose": "Canonical reference to the application session/encryption key class; never key material.",
+      "required": "Optional while encryption is disabled; required by a configured audited encryption consumer.",
+      "type": "canonical secret reference or unset/empty disabled",
+      "default": null,
+      "example": "secret://local/framework/app-key",
+      "classification": "REFERENCE_ONLY",
+      "validation": "SecretReference plus exact environment/namespace policy at config ingress.",
+      "state": "IMPLEMENTED_INGRESS; use-time encrypter seam with denied unconfigured store/audit"
+    },
+    "APP_PREVIOUS_KEY_REFERENCES": {
+      "owner": "E0.03 secrets/security owner",
+      "purpose": "References to prior app keys for the controlled decryption overlap during rotation.",
+      "required": "Optional; empty means no previous key. Rotation requires its reviewed key window.",
+      "type": "comma-separated canonical references or empty",
+      "default": "",
+      "example": "",
+      "classification": "REFERENCE_ONLY",
+      "validation": "Every entry passes canonical plane/namespace checks; empty entries rejected, exact duplicates deduplicated.",
+      "state": "IMPLEMENTED_INGRESS; actual operational rotation and durable store/audit qualification pending"
+    }
+  },
+  "deferred": [
+    {"owner": "E0.03/E0.04 database", "requirement": "Separate app_rw/app_ro/app_migrate connection and credential refs, TLS/session/pooling settings", "state": "BLOCKED_AUTHENTICATED_RUNTIME; SUP-G004-A/B/C OPEN under SUP-008/009; source candidate authoring allowed, no credential or TLS-key issuance"},
+    {"owner": "E0.03 infrastructure", "requirement": "Separate Redis/object stores, environment prefixes and callback/host topology", "state": "INCOMPLETE; no actual services or published frontend baseURLs"},
+    {"owner": "E0/E5 worker owners", "requirement": "Six canonical workload queues, pool mapping, reserved financial capacity, timeout/retry margins", "state": "SUP-G001_OPEN; workers/publishers disabled"},
+    {"owner": "E0.03/E0.05 security and audit", "requirement": "Audited use-time resolver, current/previous key rotation, connector reconnect and safe readiness", "state": "PARTIAL: app encrypter resolves and audits per use with current/previous references; real stores, durable audit, connector reconnect, readiness and operational rotation incomplete"},
+    {"owner": "E0.03 and S2A U0.03/U0.04", "requirement": "Explicit plane labels and source-distinct provider SANDBOX/PRODUCTION indicators plus per-build API baseURLs", "state": "REFERENCE_ONLY / NOT_PUBLISHED"}
+  ],
+  "limitations": "Framework launcher/cache-path overrides are internal tooling controls rather than application configuration inputs. Hosted namespace ACLs, real identity/rotation/readiness, target runtime and cross-stream contracts need their own evidence. No credentials or source inventory rows are provisioned by this registry."
+}

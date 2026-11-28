@@ -1,0 +1,1712 @@
+{
+  "schemaVersion": 1,
+  "inventoryPath": "delivery/ui/U00/U0.01/inventory-admin-checkout.json",
+  "inventorySha256": "753feb04cf572f233c256ae273556d5b634bfef2c367e6dd251f1c8d29596110",
+  "screens": [
+    {
+      "screenId": "UIINV-CO-017",
+      "title": "Withdrawal destination entry",
+      "fields": 3,
+      "actions": 1
+    },
+    {
+      "screenId": "UIINV-CO-018",
+      "title": "Withdrawal holder name entry",
+      "fields": 3,
+      "actions": 1
+    },
+    {
+      "screenId": "UIINV-CO-019",
+      "title": "Immutable withdrawal destination confirmation",
+      "fields": 5,
+      "actions": 1
+    },
+    {
+      "screenId": "UIINV-CO-020",
+      "title": "Provider hold wait",
+      "fields": 1,
+      "actions": 1
+    },
+    {
+      "screenId": "UIINV-CO-021",
+      "title": "Withdrawal hold failed",
+      "fields": 2,
+      "actions": 2
+    },
+    {
+      "screenId": "UIINV-CO-022",
+      "title": "Waiting assignment / processing",
+      "fields": 4,
+      "actions": 1
+    },
+    {
+      "screenId": "UIINV-CO-023",
+      "title": "Player cancellation confirmation",
+      "fields": 3,
+      "actions": 1
+    },
+    {
+      "screenId": "UIINV-CO-024",
+      "title": "Withdrawal cancellation pending",
+      "fields": 1,
+      "actions": 1
+    },
+    {
+      "screenId": "UIINV-CO-025",
+      "title": "Withdrawal confirmed",
+      "fields": 2,
+      "actions": 1
+    },
+    {
+      "screenId": "UIINV-CO-026",
+      "title": "Withdrawal cancelled",
+      "fields": 5,
+      "actions": 2
+    }
+  ],
+  "fields": [
+    {
+      "screenId": "UIINV-CO-017",
+      "inventoryFieldName": "per-method destination",
+      "presentationMode": "AUTHORIZED_DRAFT_INPUT",
+      "sourceConstraint": "Collect destination for the current session-permitted method. Server validates per method and snapshots before routing; a draft input is untrusted and not proof of destination ownership. No URL/parent/client-storage authority or invented account lookup. Exact input formats and DTO remain owner contracts.",
+      "sourceUnitIds": [
+        "SRC074-U0025",
+        "SRC048-U0025",
+        "SRC048-U0026",
+        "SRC139-U0938",
+        "SRC139-U0942",
+        "SRC056-U0012"
+      ],
+      "originalInventoryField": {
+        "name": "per-method destination",
+        "sourceRef": {
+          "path": "implementation-playbook-1.0.0/reference/baseline-2.1.0/docs-engineering/frontend/05-IFRAME-CHECKOUT-UX.md",
+          "section": "4. Withdrawal flow screens",
+          "lineStart": 54,
+          "lineEnd": 54
+        },
+        "projectionStatus": "SOURCE_SEMANTICS_EXPLICIT; EXACT_DTO_BINDING_UNRATIFIED; NOT_IMPLEMENTED",
+        "projectionContract": {
+          "member": null,
+          "schemaType": "CONTRACT_REQUIRED unless expressly stated in source semantics",
+          "requiredOptionalDefault": "CONTRACT_REQUIRED; source naming is not a complete DTO schema",
+          "boundsFormat": "Owner-defined; not invented from label",
+          "unitBasis": "As cited; exact units/currency/time basis preserved where specified",
+          "maskRevealEntitlement": "Source-specific; no sensitive render outside owning authenticated projection",
+          "freshness": "Current authoritative projection; stale marked and mutations disabled",
+          "ownerGapIds": [
+            "UIGAP-CO-001",
+            "UIGAP-CO-004"
+          ]
+        }
+      },
+      "sharedSourceUnits": [
+        "SRC015-U0009",
+        "SRC015-U0011"
+      ]
+    },
+    {
+      "screenId": "UIINV-CO-017",
+      "inventoryFieldName": "format validation",
+      "presentationMode": "SERVER_OWNED_FORMAT_GUIDANCE",
+      "sourceConstraint": "Use actual method validation guidance and safe fields errors. Local format checks are convenience, not automated holder verification or server acceptance. Do not invent a regex, rail lookup or known-account signal.",
+      "sourceUnitIds": [
+        "SRC074-U0025",
+        "SRC048-U0026",
+        "SRC048-U0110",
+        "SRC015-U0048"
+      ],
+      "originalInventoryField": {
+        "name": "format validation",
+        "sourceRef": {
+          "path": "implementation-playbook-1.0.0/reference/baseline-2.1.0/docs-engineering/frontend/05-IFRAME-CHECKOUT-UX.md",
+          "section": "4. Withdrawal flow screens",
+          "lineStart": 54,
+          "lineEnd": 54
+        },
+        "projectionStatus": "SOURCE_SEMANTICS_EXPLICIT; EXACT_DTO_BINDING_UNRATIFIED; NOT_IMPLEMENTED",
+        "projectionContract": {
+          "member": null,
+          "schemaType": "CONTRACT_REQUIRED unless expressly stated in source semantics",
+          "requiredOptionalDefault": "CONTRACT_REQUIRED; source naming is not a complete DTO schema",
+          "boundsFormat": "Owner-defined; not invented from label",
+          "unitBasis": "As cited; exact units/currency/time basis preserved where specified",
+          "maskRevealEntitlement": "Source-specific; no sensitive render outside owning authenticated projection",
+          "freshness": "Current authoritative projection; stale marked and mutations disabled",
+          "ownerGapIds": [
+            "UIGAP-CO-001",
+            "UIGAP-CO-004"
+          ]
+        }
+      },
+      "sharedSourceUnits": [
+        "SRC015-U0009",
+        "SRC015-U0011"
+      ]
+    },
+    {
+      "screenId": "UIINV-CO-017",
+      "inventoryFieldName": "provider source prefill if supplied",
+      "presentationMode": "PERMITTED_PREFILL_NOT_DEFAULT_POLICY",
+      "sourceConstraint": "Provider-supplied or player-entered destination are supported; default source remains open. Use only the current authorized prefill contract where actually supplied, never arbitrary query/parent data. No stored full-destination read entitlement is created.",
+      "sourceUnitIds": [
+        "SRC048-U0025",
+        "SRC074-U0025",
+        "SRC139-U0940",
+        "SRC139-U0941",
+        "SRC056-U0012"
+      ],
+      "originalInventoryField": {
+        "name": "provider source prefill if supplied",
+        "sourceRef": {
+          "path": "implementation-playbook-1.0.0/reference/baseline-2.1.0/docs-engineering/frontend/05-IFRAME-CHECKOUT-UX.md",
+          "section": "4. Withdrawal flow screens",
+          "lineStart": 54,
+          "lineEnd": 54
+        },
+        "projectionStatus": "SOURCE_SEMANTICS_EXPLICIT; EXACT_DTO_BINDING_UNRATIFIED; NOT_IMPLEMENTED",
+        "projectionContract": {
+          "member": null,
+          "schemaType": "CONTRACT_REQUIRED unless expressly stated in source semantics",
+          "requiredOptionalDefault": "CONTRACT_REQUIRED; source naming is not a complete DTO schema",
+          "boundsFormat": "Owner-defined; not invented from label",
+          "unitBasis": "As cited; exact units/currency/time basis preserved where specified",
+          "maskRevealEntitlement": "Source-specific; no sensitive render outside owning authenticated projection",
+          "freshness": "Current authoritative projection; stale marked and mutations disabled",
+          "ownerGapIds": [
+            "UIGAP-CO-001",
+            "UIGAP-CO-004"
+          ]
+        }
+      },
+      "sharedSourceUnits": [
+        "SRC015-U0009",
+        "SRC015-U0011"
+      ]
+    },
+    {
+      "screenId": "UIINV-CO-018",
+      "inventoryFieldName": "holder name",
+      "presentationMode": "AUTHORIZED_DRAFT_INPUT",
+      "sourceConstraint": "Collect holder name for the selected method under the current session. Required schema and source prefill are owner-defined; no player-identity endpoint or proof of account ownership is implied. Keep sensitive draft in permitted memory only.",
+      "sourceUnitIds": [
+        "SRC074-U0025",
+        "SRC048-U0025",
+        "SRC012-U0021",
+        "SRC056-U0012"
+      ],
+      "originalInventoryField": {
+        "name": "holder name",
+        "sourceRef": {
+          "path": "implementation-playbook-1.0.0/reference/baseline-2.1.0/docs-engineering/frontend/05-IFRAME-CHECKOUT-UX.md",
+          "section": "4. Withdrawal flow screens",
+          "lineStart": 54,
+          "lineEnd": 54
+        },
+        "projectionStatus": "SOURCE_SEMANTICS_EXPLICIT; EXACT_DTO_BINDING_UNRATIFIED; NOT_IMPLEMENTED",
+        "projectionContract": {
+          "member": null,
+          "schemaType": "CONTRACT_REQUIRED unless expressly stated in source semantics",
+          "requiredOptionalDefault": "CONTRACT_REQUIRED; source naming is not a complete DTO schema",
+          "boundsFormat": "Owner-defined; not invented from label",
+          "unitBasis": "As cited; exact units/currency/time basis preserved where specified",
+          "maskRevealEntitlement": "Source-specific; no sensitive render outside owning authenticated projection",
+          "freshness": "Current authoritative projection; stale marked and mutations disabled",
+          "ownerGapIds": [
+            "UIGAP-CO-001",
+            "UIGAP-CO-004"
+          ]
+        }
+      },
+      "sharedSourceUnits": [
+        "SRC015-U0009",
+        "SRC015-U0011"
+      ]
+    },
+    {
+      "screenId": "UIINV-CO-018",
+      "inventoryFieldName": "tenant-enforced matching guidance",
+      "presentationMode": "CONDITIONAL_MATCHING_GUIDANCE",
+      "sourceConstraint": "Show matching guidance only where tenant enforcement and supporting data exist. The agent identifies the protected CANCEL-locked mismatch reason; no automated name verification is claimed where the rail exposes no name data. Evidence policy for such rails remains an open business decision.",
+      "sourceUnitIds": [
+        "SRC048-U0110",
+        "SRC049-U0033",
+        "SRC049-U0038",
+        "SRC074-U0025"
+      ],
+      "originalInventoryField": {
+        "name": "tenant-enforced matching guidance",
+        "sourceRef": {
+          "path": "implementation-playbook-1.0.0/reference/baseline-2.1.0/docs-engineering/frontend/05-IFRAME-CHECKOUT-UX.md",
+          "section": "4. Withdrawal flow screens",
+          "lineStart": 54,
+          "lineEnd": 54
+        },
+        "projectionStatus": "SOURCE_SEMANTICS_EXPLICIT; EXACT_DTO_BINDING_UNRATIFIED; NOT_IMPLEMENTED",
+        "projectionContract": {
+          "member": null,
+          "schemaType": "CONTRACT_REQUIRED unless expressly stated in source semantics",
+          "requiredOptionalDefault": "CONTRACT_REQUIRED; source naming is not a complete DTO schema",
+          "boundsFormat": "Owner-defined; not invented from label",
+          "unitBasis": "As cited; exact units/currency/time basis preserved where specified",
+          "maskRevealEntitlement": "Source-specific; no sensitive render outside owning authenticated projection",
+          "freshness": "Current authoritative projection; stale marked and mutations disabled",
+          "ownerGapIds": [
+            "UIGAP-CO-001",
+            "UIGAP-CO-004"
+          ]
+        }
+      },
+      "sharedSourceUnits": [
+        "SRC015-U0009",
+        "SRC015-U0011"
+      ]
+    },
+    {
+      "screenId": "UIINV-CO-018",
+      "inventoryFieldName": "provider prefill if supplied",
+      "presentationMode": "PERMITTED_PREFILL_NOT_DEFAULT_POLICY",
+      "sourceConstraint": "Use an actually supplied and authorized provider prefill under the current session. Both provider and player source paths are supported; the default-source decision is unresolved. Do not retrieve arbitrary player history or restore secrets from storage.",
+      "sourceUnitIds": [
+        "SRC074-U0025",
+        "SRC048-U0025",
+        "SRC012-U0021",
+        "SRC056-U0012"
+      ],
+      "originalInventoryField": {
+        "name": "provider prefill if supplied",
+        "sourceRef": {
+          "path": "implementation-playbook-1.0.0/reference/baseline-2.1.0/docs-engineering/frontend/05-IFRAME-CHECKOUT-UX.md",
+          "section": "4. Withdrawal flow screens",
+          "lineStart": 54,
+          "lineEnd": 54
+        },
+        "projectionStatus": "SOURCE_SEMANTICS_EXPLICIT; EXACT_DTO_BINDING_UNRATIFIED; NOT_IMPLEMENTED",
+        "projectionContract": {
+          "member": null,
+          "schemaType": "CONTRACT_REQUIRED unless expressly stated in source semantics",
+          "requiredOptionalDefault": "CONTRACT_REQUIRED; source naming is not a complete DTO schema",
+          "boundsFormat": "Owner-defined; not invented from label",
+          "unitBasis": "As cited; exact units/currency/time basis preserved where specified",
+          "maskRevealEntitlement": "Source-specific; no sensitive render outside owning authenticated projection",
+          "freshness": "Current authoritative projection; stale marked and mutations disabled",
+          "ownerGapIds": [
+            "UIGAP-CO-001",
+            "UIGAP-CO-004"
+          ]
+        }
+      },
+      "sharedSourceUnits": [
+        "SRC015-U0009",
+        "SRC015-U0011"
+      ]
+    },
+    {
+      "screenId": "UIINV-CO-019",
+      "inventoryFieldName": "full destination review",
+      "presentationMode": "PRECREATE_REVIEW_NOT_STORED_UNMASK_GRANT",
+      "sourceConstraint": "Review the permitted pre-create draft in full as the checkout copy owner requires. This does not grant a full stored destination API: immutable stored snapshots follow the assigned-agent/permissioned support-risk unmask rule. Reload may restore only an actually persisted authorized draft; never bypass that rule for a consumed session. Exact prefill/draft projection is still open.",
+      "sourceUnitIds": [
+        "SRC074-U0026",
+        "SRC139-U0945",
+        "SRC048-U0109",
+        "SRC074-U0033",
+        "SRC056-U0009"
+      ],
+      "originalInventoryField": {
+        "name": "full destination review",
+        "sourceRef": {
+          "path": "implementation-playbook-1.0.0/reference/baseline-2.1.0/docs-engineering/frontend/05-IFRAME-CHECKOUT-UX.md",
+          "section": "4. Withdrawal flow screens",
+          "lineStart": 55,
+          "lineEnd": 55
+        },
+        "projectionStatus": "SOURCE_SEMANTICS_EXPLICIT; EXACT_DTO_BINDING_UNRATIFIED; NOT_IMPLEMENTED",
+        "projectionContract": {
+          "member": null,
+          "schemaType": "CONTRACT_REQUIRED unless expressly stated in source semantics",
+          "requiredOptionalDefault": "CONTRACT_REQUIRED; source naming is not a complete DTO schema",
+          "boundsFormat": "Owner-defined; not invented from label",
+          "unitBasis": "As cited; exact units/currency/time basis preserved where specified",
+          "maskRevealEntitlement": "Source-specific; no sensitive render outside owning authenticated projection",
+          "freshness": "Current authoritative projection; stale marked and mutations disabled",
+          "ownerGapIds": [
+            "UIGAP-CO-001",
+            "UIGAP-CO-004"
+          ]
+        }
+      },
+      "sharedSourceUnits": [
+        "SRC015-U0009",
+        "SRC015-U0011"
+      ]
+    },
+    {
+      "screenId": "UIINV-CO-019",
+      "inventoryFieldName": "method",
+      "presentationMode": "SESSION_BOUND_REVIEW_VALUE",
+      "sourceConstraint": "Show the selected permitted withdrawal method from the current session/draft. Create revalidates withdrawal enablement and policy. A reviewed method or parent hint is not a feature/capability grant.",
+      "sourceUnitIds": [
+        "SRC048-U0026",
+        "SRC012-U0018",
+        "SRC056-U0010",
+        "SRC056-U0012"
+      ],
+      "originalInventoryField": {
+        "name": "method",
+        "sourceRef": {
+          "path": "implementation-playbook-1.0.0/reference/baseline-2.1.0/docs-engineering/frontend/05-IFRAME-CHECKOUT-UX.md",
+          "section": "4. Withdrawal flow screens",
+          "lineStart": 55,
+          "lineEnd": 55
+        },
+        "projectionStatus": "SOURCE_SEMANTICS_EXPLICIT; EXACT_DTO_BINDING_UNRATIFIED; NOT_IMPLEMENTED",
+        "projectionContract": {
+          "member": null,
+          "schemaType": "CONTRACT_REQUIRED unless expressly stated in source semantics",
+          "requiredOptionalDefault": "CONTRACT_REQUIRED; source naming is not a complete DTO schema",
+          "boundsFormat": "Owner-defined; not invented from label",
+          "unitBasis": "As cited; exact units/currency/time basis preserved where specified",
+          "maskRevealEntitlement": "Source-specific; no sensitive render outside owning authenticated projection",
+          "freshness": "Current authoritative projection; stale marked and mutations disabled",
+          "ownerGapIds": [
+            "UIGAP-CO-001",
+            "UIGAP-CO-004"
+          ]
+        }
+      },
+      "sharedSourceUnits": [
+        "SRC015-U0009",
+        "SRC015-U0011"
+      ]
+    },
+    {
+      "screenId": "UIINV-CO-019",
+      "inventoryFieldName": "holder name",
+      "presentationMode": "PRECREATE_REVIEW_VALUE",
+      "sourceConstraint": "Review the actual current holder input or authorized prefill. Confirmation does not certify automated name/account matching. Material draft changes require renewed review under the eventual command contract.",
+      "sourceUnitIds": [
+        "SRC074-U0025",
+        "SRC074-U0026",
+        "SRC048-U0110",
+        "SRC012-U0018"
+      ],
+      "originalInventoryField": {
+        "name": "holder name",
+        "sourceRef": {
+          "path": "implementation-playbook-1.0.0/reference/baseline-2.1.0/docs-engineering/frontend/05-IFRAME-CHECKOUT-UX.md",
+          "section": "4. Withdrawal flow screens",
+          "lineStart": 55,
+          "lineEnd": 55
+        },
+        "projectionStatus": "SOURCE_SEMANTICS_EXPLICIT; EXACT_DTO_BINDING_UNRATIFIED; NOT_IMPLEMENTED",
+        "projectionContract": {
+          "member": null,
+          "schemaType": "CONTRACT_REQUIRED unless expressly stated in source semantics",
+          "requiredOptionalDefault": "CONTRACT_REQUIRED; source naming is not a complete DTO schema",
+          "boundsFormat": "Owner-defined; not invented from label",
+          "unitBasis": "As cited; exact units/currency/time basis preserved where specified",
+          "maskRevealEntitlement": "Source-specific; no sensitive render outside owning authenticated projection",
+          "freshness": "Current authoritative projection; stale marked and mutations disabled",
+          "ownerGapIds": [
+            "UIGAP-CO-001",
+            "UIGAP-CO-004"
+          ]
+        }
+      },
+      "sharedSourceUnits": [
+        "SRC015-U0009",
+        "SRC015-U0011"
+      ]
+    },
+    {
+      "screenId": "UIINV-CO-019",
+      "inventoryFieldName": "amount/currency",
+      "presentationMode": "SESSION_BOUND_MONEY_REVIEW",
+      "sourceConstraint": "Review the exact amount/currency under session policy, tenant currency and player/method limits; no client financial arithmetic, FX or invented provider balance. Actual serialization/bounds/current authority remain owner contracts.",
+      "sourceUnitIds": [
+        "SRC048-U0026",
+        "SRC056-U0010",
+        "SRC056-U0012",
+        "SRC012-U0018"
+      ],
+      "originalInventoryField": {
+        "name": "amount/currency",
+        "sourceRef": {
+          "path": "implementation-playbook-1.0.0/reference/baseline-2.1.0/docs-engineering/spec/agent_payment_platform_authoritative_v4_4_Final.md",
+          "section": "28.3 Withdrawal iframe",
+          "lineStart": 2969,
+          "lineEnd": 2978
+        },
+        "projectionStatus": "SOURCE_SEMANTICS_EXPLICIT; EXACT_DTO_BINDING_UNRATIFIED; NOT_IMPLEMENTED",
+        "projectionContract": {
+          "member": null,
+          "schemaType": "CONTRACT_REQUIRED unless expressly stated in source semantics",
+          "requiredOptionalDefault": "CONTRACT_REQUIRED; source naming is not a complete DTO schema",
+          "boundsFormat": "Owner-defined; not invented from label",
+          "unitBasis": "As cited; exact units/currency/time basis preserved where specified",
+          "maskRevealEntitlement": "Source-specific; no sensitive render outside owning authenticated projection",
+          "freshness": "Current authoritative projection; stale marked and mutations disabled",
+          "ownerGapIds": [
+            "UIGAP-CO-001",
+            "UIGAP-CO-004"
+          ]
+        }
+      },
+      "sharedSourceUnits": [
+        "SRC015-U0009",
+        "SRC015-U0011"
+      ]
+    },
+    {
+      "screenId": "UIINV-CO-019",
+      "inventoryFieldName": "details cannot be changed after this step — wrong details will cancel the withdrawal",
+      "presentationMode": "EXPLICIT_IMMUTABILITY_CONFIRMATION_COPY",
+      "sourceConstraint": "Preserve this contract copy and require explicit destination_confirmed:true for create. It warns that wrong destination requires guarded cancellation and a new request; it is not a promise of immediate cancellation from any later state. Snapshot is never edited/reused; player cancellation is forbidden from PROCESSING and protected states.",
+      "sourceUnitIds": [
+        "SRC074-U0026",
+        "SRC012-U0018",
+        "SRC048-U0109",
+        "SRC139-U0946",
+        "SRC065-U0011",
+        "SRC065-U0014"
+      ],
+      "originalInventoryField": {
+        "name": "details cannot be changed after this step — wrong details will cancel the withdrawal",
+        "sourceRef": {
+          "path": "implementation-playbook-1.0.0/reference/baseline-2.1.0/docs-engineering/frontend/05-IFRAME-CHECKOUT-UX.md",
+          "section": "4. Withdrawal flow screens",
+          "lineStart": 55,
+          "lineEnd": 55
+        },
+        "projectionStatus": "SOURCE_SEMANTICS_EXPLICIT; EXACT_DTO_BINDING_UNRATIFIED; NOT_IMPLEMENTED",
+        "projectionContract": {
+          "member": null,
+          "schemaType": "CONTRACT_REQUIRED unless expressly stated in source semantics",
+          "requiredOptionalDefault": "CONTRACT_REQUIRED; source naming is not a complete DTO schema",
+          "boundsFormat": "Owner-defined; not invented from label",
+          "unitBasis": "As cited; exact units/currency/time basis preserved where specified",
+          "maskRevealEntitlement": "Source-specific; no sensitive render outside owning authenticated projection",
+          "freshness": "Current authoritative projection; stale marked and mutations disabled",
+          "ownerGapIds": [
+            "UIGAP-CO-001",
+            "UIGAP-CO-004"
+          ]
+        }
+      },
+      "sharedSourceUnits": [
+        "SRC015-U0009",
+        "SRC015-U0011"
+      ]
+    },
+    {
+      "screenId": "UIINV-CO-020",
+      "inventoryFieldName": "hold spinner",
+      "presentationMode": "PROVIDER_HOLD_PENDING_PROJECTION",
+      "sourceConstraint": "Show permitted pending status until server proves hold/debit finality. Ambiguous provider outcome remains HOLD_PENDING recovery; no routing or success is inferred from spinner duration, timeout, local request acceptance or parent message. No provider balance is invented.",
+      "sourceUnitIds": [
+        "SRC048-U0027",
+        "SRC048-U0028",
+        "SRC048-U0030",
+        "SRC074-U0027",
+        "SRC012-U0015"
+      ],
+      "originalInventoryField": {
+        "name": "hold spinner",
+        "sourceRef": {
+          "path": "implementation-playbook-1.0.0/reference/baseline-2.1.0/docs-engineering/frontend/05-IFRAME-CHECKOUT-UX.md",
+          "section": "4. Withdrawal flow screens",
+          "lineStart": 56,
+          "lineEnd": 56
+        },
+        "projectionStatus": "SOURCE_SEMANTICS_EXPLICIT; EXACT_DTO_BINDING_UNRATIFIED; NOT_IMPLEMENTED",
+        "projectionContract": {
+          "member": null,
+          "schemaType": "CONTRACT_REQUIRED unless expressly stated in source semantics",
+          "requiredOptionalDefault": "CONTRACT_REQUIRED; source naming is not a complete DTO schema",
+          "boundsFormat": "Owner-defined; not invented from label",
+          "unitBasis": "As cited; exact units/currency/time basis preserved where specified",
+          "maskRevealEntitlement": "Source-specific; no sensitive render outside owning authenticated projection",
+          "freshness": "Current authoritative projection; stale marked and mutations disabled",
+          "ownerGapIds": [
+            "UIGAP-CO-001"
+          ]
+        }
+      },
+      "sharedSourceUnits": [
+        "SRC015-U0009",
+        "SRC015-U0011"
+      ]
+    },
+    {
+      "screenId": "UIINV-CO-021",
+      "inventoryFieldName": "balance/provider message class",
+      "presentationMode": "PLAYER_SAFE_HOLD_FAILED_CLASS",
+      "sourceConstraint": "Show the current owner-projected terminal HOLD_FAILED balance/provider message class. Internal PROVIDER_AMBIGUOUS instead remains pending; do not expose provider debug text or infer failure from transport timeout. HOLD_FAILED is not agent-attributed.",
+      "sourceUnitIds": [
+        "SRC074-U0027",
+        "SRC048-U0029",
+        "SRC048-U0030",
+        "SRC048-U0031",
+        "SRC012-U0023"
+      ],
+      "originalInventoryField": {
+        "name": "balance/provider message class",
+        "sourceRef": {
+          "path": "implementation-playbook-1.0.0/reference/baseline-2.1.0/docs-engineering/frontend/05-IFRAME-CHECKOUT-UX.md",
+          "section": "4. Withdrawal flow screens",
+          "lineStart": 56,
+          "lineEnd": 56
+        },
+        "projectionStatus": "SOURCE_SEMANTICS_EXPLICIT; EXACT_DTO_BINDING_UNRATIFIED; NOT_IMPLEMENTED",
+        "projectionContract": {
+          "member": null,
+          "schemaType": "CONTRACT_REQUIRED unless expressly stated in source semantics",
+          "requiredOptionalDefault": "CONTRACT_REQUIRED; source naming is not a complete DTO schema",
+          "boundsFormat": "Owner-defined; not invented from label",
+          "unitBasis": "As cited; exact units/currency/time basis preserved where specified",
+          "maskRevealEntitlement": "Source-specific; no sensitive render outside owning authenticated projection",
+          "freshness": "Current authoritative projection; stale marked and mutations disabled",
+          "ownerGapIds": [
+            "UIGAP-CO-001",
+            "UIGAP-CO-002"
+          ]
+        }
+      },
+      "sharedSourceUnits": [
+        "SRC015-U0009",
+        "SRC015-U0011"
+      ]
+    },
+    {
+      "screenId": "UIINV-CO-021",
+      "inventoryFieldName": "retry-new-request guidance",
+      "presentationMode": "NEW_AUTHORIZED_INTENT_GUIDANCE",
+      "sourceConstraint": "After proven terminal hold failure, guide a separately authorized new request/session. Preserve the original null route until a real target is ratified. Unknown hold outcome must first resolve through authorized status; do not create a replacement merely to escape uncertainty.",
+      "sourceUnitIds": [
+        "SRC074-U0027",
+        "SRC048-U0028",
+        "SRC048-U0029",
+        "SRC056-U0009",
+        "SRC056-U0010"
+      ],
+      "originalInventoryField": {
+        "name": "retry-new-request guidance",
+        "sourceRef": {
+          "path": "implementation-playbook-1.0.0/reference/baseline-2.1.0/docs-engineering/frontend/05-IFRAME-CHECKOUT-UX.md",
+          "section": "4. Withdrawal flow screens",
+          "lineStart": 56,
+          "lineEnd": 56
+        },
+        "projectionStatus": "SOURCE_SEMANTICS_EXPLICIT; EXACT_DTO_BINDING_UNRATIFIED; NOT_IMPLEMENTED",
+        "projectionContract": {
+          "member": null,
+          "schemaType": "CONTRACT_REQUIRED unless expressly stated in source semantics",
+          "requiredOptionalDefault": "CONTRACT_REQUIRED; source naming is not a complete DTO schema",
+          "boundsFormat": "Owner-defined; not invented from label",
+          "unitBasis": "As cited; exact units/currency/time basis preserved where specified",
+          "maskRevealEntitlement": "Source-specific; no sensitive render outside owning authenticated projection",
+          "freshness": "Current authoritative projection; stale marked and mutations disabled",
+          "ownerGapIds": [
+            "UIGAP-CO-001",
+            "UIGAP-CO-002"
+          ]
+        }
+      },
+      "sharedSourceUnits": [
+        "SRC015-U0009",
+        "SRC015-U0011"
+      ]
+    },
+    {
+      "screenId": "UIINV-CO-022",
+      "inventoryFieldName": "finding an agent / your withdrawal is being processed",
+      "presentationMode": "PLAYER_SAFE_PROGRESS_PROJECTION",
+      "sourceConstraint": "Render the server progression from finding an agent to processing. FROZEN_FOR_REVIEW and RECOVERY_PENDING remain generic Processing, without investigation detail or inferred cancellation legality. Do not expose assignments/internal state to derive a button.",
+      "sourceUnitIds": [
+        "SRC074-U0028",
+        "SRC012-U0023",
+        "SRC048-U0094",
+        "SRC065-U0030"
+      ],
+      "originalInventoryField": {
+        "name": "finding an agent / your withdrawal is being processed",
+        "sourceRef": {
+          "path": "implementation-playbook-1.0.0/reference/baseline-2.1.0/docs-engineering/frontend/05-IFRAME-CHECKOUT-UX.md",
+          "section": "4. Withdrawal flow screens",
+          "lineStart": 57,
+          "lineEnd": 57
+        },
+        "projectionStatus": "SOURCE_SEMANTICS_EXPLICIT; EXACT_DTO_BINDING_UNRATIFIED; NOT_IMPLEMENTED",
+        "projectionContract": {
+          "member": null,
+          "schemaType": "CONTRACT_REQUIRED unless expressly stated in source semantics",
+          "requiredOptionalDefault": "CONTRACT_REQUIRED; source naming is not a complete DTO schema",
+          "boundsFormat": "Owner-defined; not invented from label",
+          "unitBasis": "As cited; exact units/currency/time basis preserved where specified",
+          "maskRevealEntitlement": "Source-specific; no sensitive render outside owning authenticated projection",
+          "freshness": "Current authoritative projection; stale marked and mutations disabled",
+          "ownerGapIds": [
+            "UIGAP-CO-001",
+            "UIGAP-CO-005"
+          ]
+        }
+      },
+      "sharedSourceUnits": [
+        "SRC015-U0009",
+        "SRC015-U0011"
+      ]
+    },
+    {
+      "screenId": "UIINV-CO-022",
+      "inventoryFieldName": "elapsed time",
+      "presentationMode": "NONFINALIZING_SERVER_TIME_CONTEXT",
+      "sourceConstraint": "Use owner-supplied elapsed/time context as informational display. No timer proves payout, triggers cancel, releases a hold or expires a frozen/recovery state. Exact timestamp/clock/schema and locale treatment remain open.",
+      "sourceUnitIds": [
+        "SRC074-U0028",
+        "SRC048-U0065",
+        "SRC048-U0092",
+        "SRC012-U0015"
+      ],
+      "originalInventoryField": {
+        "name": "elapsed time",
+        "sourceRef": {
+          "path": "implementation-playbook-1.0.0/reference/baseline-2.1.0/docs-engineering/frontend/05-IFRAME-CHECKOUT-UX.md",
+          "section": "4. Withdrawal flow screens",
+          "lineStart": 57,
+          "lineEnd": 57
+        },
+        "projectionStatus": "SOURCE_SEMANTICS_EXPLICIT; EXACT_DTO_BINDING_UNRATIFIED; NOT_IMPLEMENTED",
+        "projectionContract": {
+          "member": null,
+          "schemaType": "CONTRACT_REQUIRED unless expressly stated in source semantics",
+          "requiredOptionalDefault": "CONTRACT_REQUIRED; source naming is not a complete DTO schema",
+          "boundsFormat": "Owner-defined; not invented from label",
+          "unitBasis": "As cited; exact units/currency/time basis preserved where specified",
+          "maskRevealEntitlement": "Source-specific; no sensitive render outside owning authenticated projection",
+          "freshness": "Current authoritative projection; stale marked and mutations disabled",
+          "ownerGapIds": [
+            "UIGAP-CO-001",
+            "UIGAP-CO-005"
+          ]
+        }
+      },
+      "sharedSourceUnits": [
+        "SRC015-U0009",
+        "SRC015-U0011"
+      ]
+    },
+    {
+      "screenId": "UIINV-CO-022",
+      "inventoryFieldName": "calm status copy",
+      "presentationMode": "PLAYER_SAFE_NEUTRAL_COPY",
+      "sourceConstraint": "Use calm generic processing language with support reachable under session authority. Never reveal investigation/recovery details or promise a completion time or returned funds before verified finality.",
+      "sourceUnitIds": [
+        "SRC074-U0028",
+        "SRC074-U0009",
+        "SRC048-U0094",
+        "SRC048-U0065",
+        "SRC056-U0009"
+      ],
+      "originalInventoryField": {
+        "name": "calm status copy",
+        "sourceRef": {
+          "path": "implementation-playbook-1.0.0/reference/baseline-2.1.0/docs-engineering/frontend/05-IFRAME-CHECKOUT-UX.md",
+          "section": "4. Withdrawal flow screens",
+          "lineStart": 57,
+          "lineEnd": 57
+        },
+        "projectionStatus": "SOURCE_SEMANTICS_EXPLICIT; EXACT_DTO_BINDING_UNRATIFIED; NOT_IMPLEMENTED",
+        "projectionContract": {
+          "member": null,
+          "schemaType": "CONTRACT_REQUIRED unless expressly stated in source semantics",
+          "requiredOptionalDefault": "CONTRACT_REQUIRED; source naming is not a complete DTO schema",
+          "boundsFormat": "Owner-defined; not invented from label",
+          "unitBasis": "As cited; exact units/currency/time basis preserved where specified",
+          "maskRevealEntitlement": "Source-specific; no sensitive render outside owning authenticated projection",
+          "freshness": "Current authoritative projection; stale marked and mutations disabled",
+          "ownerGapIds": [
+            "UIGAP-CO-001",
+            "UIGAP-CO-005"
+          ]
+        }
+      },
+      "sharedSourceUnits": [
+        "SRC015-U0009",
+        "SRC015-U0011"
+      ]
+    },
+    {
+      "screenId": "UIINV-CO-022",
+      "inventoryFieldName": "cancellable boolean",
+      "presentationMode": "EXPLICIT_SERVER_BOOLEAN_ONLY",
+      "sourceConstraint": "Render the player cancel control only for explicit current cancellable:true, never generic Processing, substate, elapsed time or local feature defaults. Server window is PLAYER_BALANCE_HELD or AGENT_ASSIGNED only; current feature/capability/session/rate gates still apply. Missing, stale or malformed permission must not enable a command.",
+      "sourceUnitIds": [
+        "SRC074-U0030",
+        "SRC012-U0020",
+        "SRC065-U0011",
+        "SRC065-U0012",
+        "SRC065-U0030",
+        "SRC065-U0034"
+      ],
+      "originalInventoryField": {
+        "name": "cancellable boolean",
+        "sourceRef": {
+          "path": "implementation-playbook-1.0.0/reference/baseline-2.1.0/docs-engineering/api/06-IFRAME-API.md",
+          "section": "4. Projection rules (restated binding)",
+          "lineStart": 43,
+          "lineEnd": 43
+        },
+        "projectionStatus": "SOURCE_SEMANTICS_EXPLICIT; EXACT_DTO_BINDING_UNRATIFIED; NOT_IMPLEMENTED",
+        "projectionContract": {
+          "member": "cancellable",
+          "schemaType": "boolean per api/06 §4",
+          "requiredOptionalDefault": "Explicit server true|false; never status-inferred",
+          "boundsFormat": "Owner-defined; not invented from label",
+          "unitBasis": "As cited; exact units/currency/time basis preserved where specified",
+          "maskRevealEntitlement": "Source-specific; no sensitive render outside owning authenticated projection",
+          "freshness": "Current authoritative projection; stale marked and mutations disabled",
+          "ownerGapIds": [
+            "UIGAP-CO-001",
+            "UIGAP-CO-005"
+          ]
+        }
+      },
+      "sharedSourceUnits": [
+        "SRC015-U0009",
+        "SRC015-U0011"
+      ]
+    },
+    {
+      "screenId": "UIINV-CO-023",
+      "inventoryFieldName": "your balance will be released back to your account",
+      "presentationMode": "PROSPECTIVE_CANCEL_CONFIRMATION_COPY",
+      "sourceConstraint": "Preserve the source confirmation promise as prospective: an accepted cancel begins pending release/refund. Do not present funds as already returned, a wallet balance or terminal CANCELLED until proven finality. Losing the start-processing race instead renders the current being-processed result.",
+      "sourceUnitIds": [
+        "SRC074-U0030",
+        "SRC065-U0014",
+        "SRC065-U0018",
+        "SRC065-U0030"
+      ],
+      "originalInventoryField": {
+        "name": "your balance will be released back to your account",
+        "sourceRef": {
+          "path": "implementation-playbook-1.0.0/reference/baseline-2.1.0/docs-engineering/frontend/05-IFRAME-CHECKOUT-UX.md",
+          "section": "4. Withdrawal flow screens",
+          "lineStart": 59,
+          "lineEnd": 59
+        },
+        "projectionStatus": "SOURCE_SEMANTICS_EXPLICIT; EXACT_DTO_BINDING_UNRATIFIED; NOT_IMPLEMENTED",
+        "projectionContract": {
+          "member": null,
+          "schemaType": "CONTRACT_REQUIRED unless expressly stated in source semantics",
+          "requiredOptionalDefault": "CONTRACT_REQUIRED; source naming is not a complete DTO schema",
+          "boundsFormat": "Owner-defined; not invented from label",
+          "unitBasis": "As cited; exact units/currency/time basis preserved where specified",
+          "maskRevealEntitlement": "Source-specific; no sensitive render outside owning authenticated projection",
+          "freshness": "Current authoritative projection; stale marked and mutations disabled",
+          "ownerGapIds": [
+            "UIGAP-CO-001",
+            "UIGAP-CO-005"
+          ]
+        }
+      },
+      "sharedSourceUnits": [
+        "SRC015-U0009",
+        "SRC015-U0011"
+      ]
+    },
+    {
+      "screenId": "UIINV-CO-023",
+      "inventoryFieldName": "cancellable boolean",
+      "presentationMode": "CURRENT_RECONFIRMED_SERVER_BOOLEAN",
+      "sourceConstraint": "Opening a dialog is no durable permission. Submit must use current creating-session authority, explicit cancellable:true and owner resource version; server rechecks strict window and feature/capability. No player assignment_version or agent unpaid-confirmation/reason selector is invented.",
+      "sourceUnitIds": [
+        "SRC012-U0020",
+        "SRC065-U0011",
+        "SRC065-U0012",
+        "SRC065-U0029",
+        "SRC065-U0034",
+        "SRC007-U0013"
+      ],
+      "originalInventoryField": {
+        "name": "cancellable boolean",
+        "sourceRef": {
+          "path": "implementation-playbook-1.0.0/reference/baseline-2.1.0/docs-engineering/api/06-IFRAME-API.md",
+          "section": "4. Projection rules (restated binding)",
+          "lineStart": 43,
+          "lineEnd": 43
+        },
+        "projectionStatus": "SOURCE_SEMANTICS_EXPLICIT; EXACT_DTO_BINDING_UNRATIFIED; NOT_IMPLEMENTED",
+        "projectionContract": {
+          "member": "cancellable",
+          "schemaType": "boolean per api/06 §4",
+          "requiredOptionalDefault": "Explicit server true|false; never status-inferred",
+          "boundsFormat": "Owner-defined; not invented from label",
+          "unitBasis": "As cited; exact units/currency/time basis preserved where specified",
+          "maskRevealEntitlement": "Source-specific; no sensitive render outside owning authenticated projection",
+          "freshness": "Current authoritative projection; stale marked and mutations disabled",
+          "ownerGapIds": [
+            "UIGAP-CO-001",
+            "UIGAP-CO-005"
+          ]
+        }
+      },
+      "sharedSourceUnits": [
+        "SRC015-U0009",
+        "SRC015-U0011"
+      ]
+    },
+    {
+      "screenId": "UIINV-CO-023",
+      "inventoryFieldName": "window_ends_at limit reset time",
+      "presentationMode": "SERVER_CAP_RESET_CONTEXT",
+      "sourceConstraint": "On LIMIT_EXCEEDED display reset time from owner window_ends_at with correct locale/timezone. Cap uses tenant-local calendar day; interim daily default 3 is not hardcoded authority. Per-session 5/hour iframe ceiling is a separate throttle, not the daily cap. Missing reset data is not guessed and a timer does not authorize retry.",
+      "sourceUnitIds": [
+        "SRC074-U0030",
+        "SRC015-U0029",
+        "SRC065-U0025",
+        "SRC065-U0047",
+        "SRC012-U0020"
+      ],
+      "originalInventoryField": {
+        "name": "window_ends_at limit reset time",
+        "sourceRef": {
+          "path": "implementation-playbook-1.0.0/reference/baseline-2.1.0/docs-engineering/api/06-IFRAME-API.md",
+          "section": "5. Errors",
+          "lineStart": 47,
+          "lineEnd": 47
+        },
+        "projectionStatus": "SOURCE_SEMANTICS_EXPLICIT; EXACT_DTO_BINDING_UNRATIFIED; NOT_IMPLEMENTED",
+        "projectionContract": {
+          "member": null,
+          "schemaType": "CONTRACT_REQUIRED unless expressly stated in source semantics",
+          "requiredOptionalDefault": "CONTRACT_REQUIRED; source naming is not a complete DTO schema",
+          "boundsFormat": "Owner-defined; not invented from label",
+          "unitBasis": "As cited; exact units/currency/time basis preserved where specified",
+          "maskRevealEntitlement": "Source-specific; no sensitive render outside owning authenticated projection",
+          "freshness": "Current authoritative projection; stale marked and mutations disabled",
+          "ownerGapIds": [
+            "UIGAP-CO-001",
+            "UIGAP-CO-005"
+          ]
+        }
+      },
+      "sharedSourceUnits": [
+        "SRC015-U0009",
+        "SRC015-U0011"
+      ]
+    },
+    {
+      "screenId": "UIINV-CO-024",
+      "inventoryFieldName": "cancellation in progress",
+      "presentationMode": "NONTERMINAL_RELEASE_PENDING",
+      "sourceConstraint": "After accepted cancellation show the owner pending sequence while provider release/refund is unresolved. No optimistic CANCELLED or funds-returned assertion. Feature OFF after entry does not stop pending cancellation; no repeated fresh-intent taps or release action is exposed.",
+      "sourceUnitIds": [
+        "SRC065-U0014",
+        "SRC065-U0029",
+        "SRC065-U0034",
+        "SRC074-U0030",
+        "SRC012-U0020"
+      ],
+      "originalInventoryField": {
+        "name": "cancellation in progress",
+        "sourceRef": {
+          "path": "implementation-playbook-1.0.0/reference/baseline-2.1.0/docs-engineering/frontend/05-IFRAME-CHECKOUT-UX.md",
+          "section": "4. Withdrawal flow screens",
+          "lineStart": 59,
+          "lineEnd": 59
+        },
+        "projectionStatus": "SOURCE_SEMANTICS_EXPLICIT; EXACT_DTO_BINDING_UNRATIFIED; NOT_IMPLEMENTED",
+        "projectionContract": {
+          "member": null,
+          "schemaType": "CONTRACT_REQUIRED unless expressly stated in source semantics",
+          "requiredOptionalDefault": "CONTRACT_REQUIRED; source naming is not a complete DTO schema",
+          "boundsFormat": "Owner-defined; not invented from label",
+          "unitBasis": "As cited; exact units/currency/time basis preserved where specified",
+          "maskRevealEntitlement": "Source-specific; no sensitive render outside owning authenticated projection",
+          "freshness": "Current authoritative projection; stale marked and mutations disabled",
+          "ownerGapIds": [
+            "UIGAP-CO-001",
+            "UIGAP-CO-005"
+          ]
+        }
+      },
+      "sharedSourceUnits": [
+        "SRC015-U0009",
+        "SRC015-U0011"
+      ]
+    },
+    {
+      "screenId": "UIINV-CO-025",
+      "inventoryFieldName": "paid confirmation",
+      "presentationMode": "SERVER_PROVEN_CONFIRMED_OUTCOME",
+      "sourceConstraint": "Render paid success only from the current authorized confirmed projection after provider finality. An agent payout claim, spinner, local callback, parent message or stale response is not confirmation. Protected ambiguity remains Processing. No agent float or provider balance is computed/displayed here.",
+      "sourceUnitIds": [
+        "SRC048-U0060",
+        "SRC048-U0061",
+        "SRC048-U0064",
+        "SRC048-U0065",
+        "SRC074-U0029",
+        "SRC012-U0023"
+      ],
+      "originalInventoryField": {
+        "name": "paid confirmation",
+        "sourceRef": {
+          "path": "implementation-playbook-1.0.0/reference/baseline-2.1.0/docs-engineering/frontend/05-IFRAME-CHECKOUT-UX.md",
+          "section": "4. Withdrawal flow screens",
+          "lineStart": 58,
+          "lineEnd": 58
+        },
+        "projectionStatus": "SOURCE_SEMANTICS_EXPLICIT; EXACT_DTO_BINDING_UNRATIFIED; NOT_IMPLEMENTED",
+        "projectionContract": {
+          "member": null,
+          "schemaType": "CONTRACT_REQUIRED unless expressly stated in source semantics",
+          "requiredOptionalDefault": "CONTRACT_REQUIRED; source naming is not a complete DTO schema",
+          "boundsFormat": "Owner-defined; not invented from label",
+          "unitBasis": "As cited; exact units/currency/time basis preserved where specified",
+          "maskRevealEntitlement": "Source-specific; no sensitive render outside owning authenticated projection",
+          "freshness": "Current authoritative projection; stale marked and mutations disabled",
+          "ownerGapIds": [
+            "UIGAP-CO-001"
+          ]
+        }
+      },
+      "sharedSourceUnits": [
+        "SRC015-U0009",
+        "SRC015-U0011"
+      ]
+    },
+    {
+      "screenId": "UIINV-CO-025",
+      "inventoryFieldName": "masked destination echo",
+      "presentationMode": "SERVER_MASKED_STORED_DESTINATION",
+      "sourceConstraint": "Confirmed withdrawal echoes only the permitted masked destination. Do not retrieve/store full snapshot and CSS-hide it, offer reveal by analogy to staff controls, or reuse the pre-create full draft as a post-create entitlement. Actual safe projection/masking needs its owner DTO.",
+      "sourceUnitIds": [
+        "SRC074-U0029",
+        "SRC048-U0109",
+        "SRC139-U0945",
+        "SRC012-U0023"
+      ],
+      "originalInventoryField": {
+        "name": "masked destination echo",
+        "sourceRef": {
+          "path": "implementation-playbook-1.0.0/reference/baseline-2.1.0/docs-engineering/frontend/05-IFRAME-CHECKOUT-UX.md",
+          "section": "4. Withdrawal flow screens",
+          "lineStart": 58,
+          "lineEnd": 58
+        },
+        "projectionStatus": "SOURCE_SEMANTICS_EXPLICIT; EXACT_DTO_BINDING_UNRATIFIED; NOT_IMPLEMENTED",
+        "projectionContract": {
+          "member": null,
+          "schemaType": "CONTRACT_REQUIRED unless expressly stated in source semantics",
+          "requiredOptionalDefault": "CONTRACT_REQUIRED; source naming is not a complete DTO schema",
+          "boundsFormat": "Owner-defined; not invented from label",
+          "unitBasis": "As cited; exact units/currency/time basis preserved where specified",
+          "maskRevealEntitlement": "Masked echo only on confirmed withdrawal",
+          "freshness": "Current authoritative projection; stale marked and mutations disabled",
+          "ownerGapIds": [
+            "UIGAP-CO-001"
+          ]
+        }
+      },
+      "sharedSourceUnits": [
+        "SRC015-U0009",
+        "SRC015-U0011"
+      ]
+    },
+    {
+      "screenId": "UIINV-CO-026",
+      "inventoryFieldName": "category-level player-safe reason",
+      "presentationMode": "PLAYER_SAFE_REASON_CATEGORY",
+      "sourceConstraint": "Use current projected category-level copy keys, not internal reason text, staff/agent identity or investigation detail. Player/provider cancellation keys remain distinct. No selectable protected reason list is added to player UI.",
+      "sourceUnitIds": [
+        "SRC074-U0031",
+        "SRC012-U0023",
+        "SRC065-U0014",
+        "SRC049-U0084"
+      ],
+      "originalInventoryField": {
+        "name": "category-level player-safe reason",
+        "sourceRef": {
+          "path": "implementation-playbook-1.0.0/reference/baseline-2.1.0/docs-engineering/frontend/05-IFRAME-CHECKOUT-UX.md",
+          "section": "4. Withdrawal flow screens",
+          "lineStart": 60,
+          "lineEnd": 60
+        },
+        "projectionStatus": "SOURCE_SEMANTICS_EXPLICIT; EXACT_DTO_BINDING_UNRATIFIED; NOT_IMPLEMENTED",
+        "projectionContract": {
+          "member": null,
+          "schemaType": "CONTRACT_REQUIRED unless expressly stated in source semantics",
+          "requiredOptionalDefault": "CONTRACT_REQUIRED; source naming is not a complete DTO schema",
+          "boundsFormat": "Owner-defined; not invented from label",
+          "unitBasis": "As cited; exact units/currency/time basis preserved where specified",
+          "maskRevealEntitlement": "Source-specific; no sensitive render outside owning authenticated projection",
+          "freshness": "Current authoritative projection; stale marked and mutations disabled",
+          "ownerGapIds": [
+            "UIGAP-CO-001",
+            "UIGAP-CO-002",
+            "UIGAP-CO-005"
+          ]
+        }
+      },
+      "sharedSourceUnits": [
+        "SRC015-U0009",
+        "SRC015-U0011"
+      ]
+    },
+    {
+      "screenId": "UIINV-CO-026",
+      "inventoryFieldName": "destination-issue guidance",
+      "presentationMode": "CORRECTED_NEW_REQUEST_ONLY",
+      "sourceConstraint": "Explain that payout details could not be used and a corrected new withdrawal is needed after legal cancellation finality. Protected destination-unsafe reasons remain CANCEL-locked; never edit old snapshot or redirect an identified unsafe destination. New session/route authority must be ratified.",
+      "sourceUnitIds": [
+        "SRC074-U0031",
+        "SRC048-U0109",
+        "SRC139-U0946",
+        "SRC049-U0033",
+        "SRC049-U0034",
+        "SRC049-U0035",
+        "SRC049-U0038",
+        "SRC056-U0010"
+      ],
+      "originalInventoryField": {
+        "name": "destination-issue guidance",
+        "sourceRef": {
+          "path": "implementation-playbook-1.0.0/reference/baseline-2.1.0/docs-engineering/frontend/05-IFRAME-CHECKOUT-UX.md",
+          "section": "4. Withdrawal flow screens",
+          "lineStart": 60,
+          "lineEnd": 60
+        },
+        "projectionStatus": "SOURCE_SEMANTICS_EXPLICIT; EXACT_DTO_BINDING_UNRATIFIED; NOT_IMPLEMENTED",
+        "projectionContract": {
+          "member": null,
+          "schemaType": "CONTRACT_REQUIRED unless expressly stated in source semantics",
+          "requiredOptionalDefault": "CONTRACT_REQUIRED; source naming is not a complete DTO schema",
+          "boundsFormat": "Owner-defined; not invented from label",
+          "unitBasis": "As cited; exact units/currency/time basis preserved where specified",
+          "maskRevealEntitlement": "Source-specific; no sensitive render outside owning authenticated projection",
+          "freshness": "Current authoritative projection; stale marked and mutations disabled",
+          "ownerGapIds": [
+            "UIGAP-CO-001",
+            "UIGAP-CO-002",
+            "UIGAP-CO-005"
+          ]
+        }
+      },
+      "sharedSourceUnits": [
+        "SRC015-U0009",
+        "SRC015-U0011"
+      ]
+    },
+    {
+      "screenId": "UIINV-CO-026",
+      "inventoryFieldName": "neutral system/agent-side guidance",
+      "presentationMode": "NEUTRAL_PLAYER_SAFE_OUTCOME_COPY",
+      "sourceConstraint": "Render neutral could-not-complete guidance from the authorized category; no investigation detail or agent penalty explanation. Any funds-returned wording is restricted to proven release/refund finality and must not appear for pending cancellation.",
+      "sourceUnitIds": [
+        "SRC074-U0031",
+        "SRC048-U0052",
+        "SRC065-U0014",
+        "SRC012-U0023"
+      ],
+      "originalInventoryField": {
+        "name": "neutral system/agent-side guidance",
+        "sourceRef": {
+          "path": "implementation-playbook-1.0.0/reference/baseline-2.1.0/docs-engineering/frontend/05-IFRAME-CHECKOUT-UX.md",
+          "section": "4. Withdrawal flow screens",
+          "lineStart": 60,
+          "lineEnd": 60
+        },
+        "projectionStatus": "SOURCE_SEMANTICS_EXPLICIT; EXACT_DTO_BINDING_UNRATIFIED; NOT_IMPLEMENTED",
+        "projectionContract": {
+          "member": null,
+          "schemaType": "CONTRACT_REQUIRED unless expressly stated in source semantics",
+          "requiredOptionalDefault": "CONTRACT_REQUIRED; source naming is not a complete DTO schema",
+          "boundsFormat": "Owner-defined; not invented from label",
+          "unitBasis": "As cited; exact units/currency/time basis preserved where specified",
+          "maskRevealEntitlement": "Source-specific; no sensitive render outside owning authenticated projection",
+          "freshness": "Current authoritative projection; stale marked and mutations disabled",
+          "ownerGapIds": [
+            "UIGAP-CO-001",
+            "UIGAP-CO-002",
+            "UIGAP-CO-005"
+          ]
+        }
+      },
+      "sharedSourceUnits": [
+        "SRC015-U0009",
+        "SRC015-U0011"
+      ]
+    },
+    {
+      "screenId": "UIINV-CO-026",
+      "inventoryFieldName": "funds returned after release finality",
+      "presentationMode": "SERVER_PROVEN_RELEASE_OUTCOME",
+      "sourceConstraint": "Show returned-funds assurance only after actual release/refund finality supports terminal CANCELLED. Cancellation request acceptance is pending, not proof. Agent float is unchanged; no client balance arithmetic or inferred refund after timeout.",
+      "sourceUnitIds": [
+        "SRC074-U0031",
+        "SRC048-U0052",
+        "SRC048-U0053",
+        "SRC065-U0014"
+      ],
+      "originalInventoryField": {
+        "name": "funds returned after release finality",
+        "sourceRef": {
+          "path": "implementation-playbook-1.0.0/reference/baseline-2.1.0/docs-engineering/frontend/05-IFRAME-CHECKOUT-UX.md",
+          "section": "4. Withdrawal flow screens",
+          "lineStart": 60,
+          "lineEnd": 60
+        },
+        "projectionStatus": "SOURCE_SEMANTICS_EXPLICIT; EXACT_DTO_BINDING_UNRATIFIED; NOT_IMPLEMENTED",
+        "projectionContract": {
+          "member": null,
+          "schemaType": "CONTRACT_REQUIRED unless expressly stated in source semantics",
+          "requiredOptionalDefault": "CONTRACT_REQUIRED; source naming is not a complete DTO schema",
+          "boundsFormat": "Owner-defined; not invented from label",
+          "unitBasis": "As cited; exact units/currency/time basis preserved where specified",
+          "maskRevealEntitlement": "Source-specific; no sensitive render outside owning authenticated projection",
+          "freshness": "Current authoritative projection; stale marked and mutations disabled",
+          "ownerGapIds": [
+            "UIGAP-CO-001",
+            "UIGAP-CO-002",
+            "UIGAP-CO-005"
+          ]
+        }
+      },
+      "sharedSourceUnits": [
+        "SRC015-U0009",
+        "SRC015-U0011"
+      ]
+    },
+    {
+      "screenId": "UIINV-CO-026",
+      "inventoryFieldName": "player_cancelled / provider_cancelled copy keys",
+      "presentationMode": "OWNER_PROJECTED_DISTINCT_CANCEL_ORIGIN",
+      "sourceConstraint": "Select player_cancelled or provider_cancelled from the current player-safe projection as specified. Do not infer cause from a local tap, race timing or parent message; CAS determines the winning cause. Exact category/key envelope remains a DTO gate.",
+      "sourceUnitIds": [
+        "SRC074-U0030",
+        "SRC012-U0023",
+        "SRC065-U0018",
+        "SRC065-U0023",
+        "SRC065-U0032",
+        "SRC065-U0036"
+      ],
+      "originalInventoryField": {
+        "name": "player_cancelled / provider_cancelled copy keys",
+        "sourceRef": {
+          "path": "implementation-playbook-1.0.0/reference/baseline-2.1.0/docs-engineering/api/06-IFRAME-API.md",
+          "section": "4. Projection rules (restated binding)",
+          "lineStart": 43,
+          "lineEnd": 43
+        },
+        "projectionStatus": "SOURCE_SEMANTICS_EXPLICIT; EXACT_DTO_BINDING_UNRATIFIED; NOT_IMPLEMENTED",
+        "projectionContract": {
+          "member": null,
+          "schemaType": "CONTRACT_REQUIRED unless expressly stated in source semantics",
+          "requiredOptionalDefault": "CONTRACT_REQUIRED; source naming is not a complete DTO schema",
+          "boundsFormat": "Owner-defined; not invented from label",
+          "unitBasis": "As cited; exact units/currency/time basis preserved where specified",
+          "maskRevealEntitlement": "Source-specific; no sensitive render outside owning authenticated projection",
+          "freshness": "Current authoritative projection; stale marked and mutations disabled",
+          "ownerGapIds": [
+            "UIGAP-CO-001",
+            "UIGAP-CO-002",
+            "UIGAP-CO-005"
+          ]
+        }
+      },
+      "sharedSourceUnits": [
+        "SRC015-U0009",
+        "SRC015-U0011"
+      ]
+    }
+  ],
+  "actions": [
+    {
+      "screenId": "UIINV-CO-017",
+      "inventoryActionName": "Continue",
+      "sourceAuthority": "Local draft step; original LOCAL route and null permission remain.",
+      "currentPreconditions": "Current authorized session and permitted input context; format guidance is not server validation or a financial grant.",
+      "authoritativeOutcome": "Advance to the holder step with safe draft memory; no create, snapshot update or provider hold.",
+      "uncertainty": "Missing method/prefill/schema remains owner-bound; on session loss clear unauthorized detail rather than restoring client-stored secrets.",
+      "sourceUnitIds": [
+        "SRC074-U0025",
+        "SRC056-U0012",
+        "SRC074-U0033"
+      ],
+      "originalInventoryAction": {
+        "name": "Continue",
+        "sourceRef": {
+          "path": "implementation-playbook-1.0.0/reference/baseline-2.1.0/docs-engineering/frontend/05-IFRAME-CHECKOUT-UX.md",
+          "section": "4. Withdrawal flow screens",
+          "lineStart": 54,
+          "lineEnd": 54
+        },
+        "route": "LOCAL: holder step",
+        "permission": null,
+        "contractStatus": "PRESENTATION_ONLY; NO_SERVER_COMMAND"
+      },
+      "sourceRouteRaw": "LOCAL: holder step",
+      "originalPermissionRaw": null,
+      "sharedSourceUnits": [
+        "SRC015-U0009",
+        "SRC015-U0011"
+      ]
+    },
+    {
+      "screenId": "UIINV-CO-018",
+      "inventoryActionName": "Review destination",
+      "sourceAuthority": "Local review step; original LOCAL route and null permission remain.",
+      "currentPreconditions": "Review actual current destination/holder/method/amount context, with permitted prefill and conditional matching guidance.",
+      "authoritativeOutcome": "Present explicit pre-create immutability review; no command or stored destination read.",
+      "uncertainty": "Local navigation is not accepted destination_confirmed or server ownership/name verification. Material edits require renewed review under the future contract.",
+      "sourceUnitIds": [
+        "SRC074-U0025",
+        "SRC074-U0026",
+        "SRC048-U0110",
+        "SRC012-U0018"
+      ],
+      "originalInventoryAction": {
+        "name": "Review destination",
+        "sourceRef": {
+          "path": "implementation-playbook-1.0.0/reference/baseline-2.1.0/docs-engineering/frontend/05-IFRAME-CHECKOUT-UX.md",
+          "section": "4. Withdrawal flow screens",
+          "lineStart": 54,
+          "lineEnd": 54
+        },
+        "route": "LOCAL: confirmation",
+        "permission": null,
+        "contractStatus": "PRESENTATION_ONLY; NO_SERVER_COMMAND"
+      },
+      "sourceRouteRaw": "LOCAL: confirmation",
+      "originalPermissionRaw": null,
+      "sharedSourceUnits": [
+        "SRC015-U0009",
+        "SRC015-U0011"
+      ]
+    },
+    {
+      "screenId": "UIINV-CO-019",
+      "inventoryActionName": "Confirm/create withdrawal",
+      "sourceAuthority": "Current valid unexpired creating session bearer, tenant/method/amount policy and explicit destination_confirmed:true; no staff permission.",
+      "currentPreconditions": "Server validates active tenant, operational provider path, currency/method/player limits and destination. Mandatory key scoped to session/operation/intent; authoritative snapshot before routing. Exact DTO/headers and eventual error envelope remain unratified.",
+      "authoritativeOutcome": "Create consumes session and begins hold. Poll current bound transaction; route only after proven hold. Destination snapshot is immutable. No client financial finality or agent float reserve.",
+      "uncertainty": "Same unchanged uncertain intent keeps key while resolving status; in-flight conflict follows Retry-After, mismatch never retries automatically. HOLD_PENDING ambiguity is not HOLD_FAILED or a reason for a new create; a new business attempt requires new session.",
+      "sourceUnitIds": [
+        "SRC012-U0018",
+        "SRC048-U0026",
+        "SRC048-U0027",
+        "SRC048-U0028",
+        "SRC048-U0120",
+        "SRC014-U0015",
+        "SRC014-U0022",
+        "SRC014-U0024",
+        "SRC056-U0009",
+        "SRC056-U0010"
+      ],
+      "originalInventoryAction": {
+        "name": "Confirm/create withdrawal",
+        "sourceRef": {
+          "path": "implementation-playbook-1.0.0/reference/baseline-2.1.0/docs-engineering/api/06-IFRAME-API.md",
+          "section": "3. Endpoint catalog",
+          "lineStart": 35,
+          "lineEnd": 35
+        },
+        "route": "POST /checkout/v1/withdrawals",
+        "permission": "Creating-session bearer; amount/method/tenant/player session-bound; no staff permission",
+        "contractStatus": "ROUTE_LITERAL_EXPLICIT; DTO_ERRORS_RUNTIME_UNVERIFIED"
+      },
+      "sourceRouteRaw": "POST /checkout/v1/withdrawals",
+      "originalPermissionRaw": "Creating-session bearer; amount/method/tenant/player session-bound; no staff permission",
+      "sharedSourceUnits": [
+        "SRC015-U0009",
+        "SRC015-U0011"
+      ]
+    },
+    {
+      "screenId": "UIINV-CO-020",
+      "inventoryActionName": "Read player-safe transaction",
+      "sourceAuthority": "Current bearer bound to the one session-created withdrawal within permitted status-view lifetime.",
+      "currentPreconditions": "Authenticate each read, current transaction relation/player-safe projection; use server poll hints.",
+      "authoritativeOutcome": "Render proven hold state or safe pending/terminal outcome; no routing before hold proof.",
+      "uncertainty": "Timeout or ambiguous provider result remains unknown/pending, not failure/refund. Session end-of-life requires fresh session or tenant UI; no public-reference poll.",
+      "sourceUnitIds": [
+        "SRC012-U0015",
+        "SRC012-U0023",
+        "SRC048-U0028",
+        "SRC048-U0030",
+        "SRC056-U0009"
+      ],
+      "originalInventoryAction": {
+        "name": "Read player-safe transaction",
+        "sourceRef": {
+          "path": "implementation-playbook-1.0.0/reference/baseline-2.1.0/docs-engineering/api/06-IFRAME-API.md",
+          "section": "3. Endpoint catalog",
+          "lineStart": 32,
+          "lineEnd": 32
+        },
+        "route": "GET /checkout/v1/transaction",
+        "permission": "Creating-session bearer; amount/method/tenant/player session-bound; no staff permission",
+        "contractStatus": "ROUTE_LITERAL_EXPLICIT; DTO_ERRORS_RUNTIME_UNVERIFIED"
+      },
+      "sourceRouteRaw": "GET /checkout/v1/transaction",
+      "originalPermissionRaw": "Creating-session bearer; amount/method/tenant/player session-bound; no staff permission",
+      "sharedSourceUnits": [
+        "SRC015-U0009",
+        "SRC015-U0011"
+      ]
+    },
+    {
+      "screenId": "UIINV-CO-021",
+      "inventoryActionName": "Read support context",
+      "sourceAuthority": "Current session bearer and permitted tenant/player/transaction support context.",
+      "currentPreconditions": "Authenticate read and session lifetime; support from every state is not new API authorization after EOL.",
+      "authoritativeOutcome": "Return permitted tenant links and public reference for quotation; no support message or player history.",
+      "uncertainty": "Missing/expired safe help context requires owner fallback; do not derive authority from public reference or arbitrary return link.",
+      "sourceUnitIds": [
+        "SRC012-U0019",
+        "SRC074-U0009",
+        "SRC056-U0009",
+        "SRC012-U0021"
+      ],
+      "originalInventoryAction": {
+        "name": "Read support context",
+        "sourceRef": {
+          "path": "implementation-playbook-1.0.0/reference/baseline-2.1.0/docs-engineering/api/06-IFRAME-API.md",
+          "section": "3. Endpoint catalog",
+          "lineStart": 36,
+          "lineEnd": 36
+        },
+        "route": "GET /checkout/v1/support-context",
+        "permission": "Creating-session bearer; amount/method/tenant/player session-bound; no staff permission",
+        "contractStatus": "ROUTE_LITERAL_EXPLICIT; DTO_ERRORS_RUNTIME_UNVERIFIED"
+      },
+      "sourceRouteRaw": "GET /checkout/v1/support-context",
+      "originalPermissionRaw": "Creating-session bearer; amount/method/tenant/player session-bound; no staff permission",
+      "sharedSourceUnits": [
+        "SRC015-U0009",
+        "SRC015-U0011"
+      ]
+    },
+    {
+      "screenId": "UIINV-CO-021",
+      "inventoryActionName": "Retry new request",
+      "sourceAuthority": "Original null route remains unbound; a new backend-created session and new business intent need actual owner contracts.",
+      "currentPreconditions": "Only after authoritative terminal HOLD_FAILED and separately valid current authorization; never while original hold outcome is ambiguous.",
+      "authoritativeOutcome": "Guide a new attempt with its own reviewed destination and key, without editing/reusing the old withdrawal or consumed session.",
+      "uncertainty": "No endpoint is invented from a compact source row. Preserve unresolved original intent and poll/tenant UI path instead of double creation.",
+      "sourceUnitIds": [
+        "SRC074-U0027",
+        "SRC048-U0028",
+        "SRC056-U0009",
+        "SRC056-U0010",
+        "SRC014-U0022"
+      ],
+      "originalInventoryAction": {
+        "name": "Retry new request",
+        "sourceRef": {
+          "path": "implementation-playbook-1.0.0/reference/baseline-2.1.0/docs-engineering/api/06-IFRAME-API.md",
+          "section": "3. Endpoint catalog",
+          "lineStart": 35,
+          "lineEnd": 35
+        },
+        "route": null,
+        "permission": "Creating-session bearer; amount/method/tenant/player session-bound; no staff permission",
+        "contractStatus": "COMPACT_OR_MISSING_CONTRACT; EXACT_ROUTE_DTO_PERMISSION_REQUIRED"
+      },
+      "sourceRouteRaw": null,
+      "originalPermissionRaw": "Creating-session bearer; amount/method/tenant/player session-bound; no staff permission",
+      "sharedSourceUnits": [
+        "SRC015-U0009",
+        "SRC015-U0011"
+      ]
+    },
+    {
+      "screenId": "UIINV-CO-022",
+      "inventoryActionName": "Read player-safe transaction",
+      "sourceAuthority": "Current bound session bearer; no internal assignment or financial authority.",
+      "currentPreconditions": "Session lifetime and player-safe allowlist on each read; current boolean is explicit and server poll cadence applies.",
+      "authoritativeOutcome": "Render neutral progress/elapsed context and only currently projected permissible action; frozen/recovery stay Processing.",
+      "uncertainty": "Status text/substate/timer does not authorize cancellation or establish payout finality; missing/malformed permission fails closed.",
+      "sourceUnitIds": [
+        "SRC012-U0015",
+        "SRC012-U0023",
+        "SRC074-U0028",
+        "SRC074-U0030",
+        "SRC065-U0011",
+        "SRC056-U0009"
+      ],
+      "originalInventoryAction": {
+        "name": "Read player-safe transaction",
+        "sourceRef": {
+          "path": "implementation-playbook-1.0.0/reference/baseline-2.1.0/docs-engineering/api/06-IFRAME-API.md",
+          "section": "3. Endpoint catalog",
+          "lineStart": 32,
+          "lineEnd": 32
+        },
+        "route": "GET /checkout/v1/transaction",
+        "permission": "Creating-session bearer; amount/method/tenant/player session-bound; no staff permission",
+        "contractStatus": "ROUTE_LITERAL_EXPLICIT; DTO_ERRORS_RUNTIME_UNVERIFIED"
+      },
+      "sourceRouteRaw": "GET /checkout/v1/transaction",
+      "originalPermissionRaw": "Creating-session bearer; amount/method/tenant/player session-bound; no staff permission",
+      "sharedSourceUnits": [
+        "SRC015-U0009",
+        "SRC015-U0011"
+      ]
+    },
+    {
+      "screenId": "UIINV-CO-023",
+      "inventoryActionName": "Cancel creating-session withdrawal",
+      "sourceAuthority": "Creating-session bearer for its withdrawal; explicit cancellable:true; effective player_withdrawal_cancel and release/refund capability. No agent allowance or player assignment_version.",
+      "currentPreconditions": "Mandatory session/operation intent key and resource_version. Server CAS permits only PLAYER_BALANCE_HELD or AGENT_ASSIGNED, plus current cap/throttle/feature/session gates. Player reason is protected PLAYER_CANCELLED_SYSTEM; no agent/staff reason chooser or unpaid confirmation.",
+      "authoritativeOutcome": "Accepted request is pending; Flow 10 records PLAYER cause, revokes assignment and releases/refunds to proven CANCELLED finality. Destination/registry and agent float stay unchanged. No optimistic returned funds.",
+      "uncertainty": "Lost start-processing race: INVALID_STATE_TRANSITION, current being-processed copy/refetch. LIMIT_EXCEEDED uses server reset time; FEATURE_DISABLED hides button/refetches. Same-key in-flight is Retry-After, not stale state; payload mismatch never auto-retries. Unknown result retains unchanged intent identity and resolves current truth, not fresh cancel taps.",
+      "sourceUnitIds": [
+        "SRC012-U0020",
+        "SRC007-U0013",
+        "SRC065-U0011",
+        "SRC065-U0012",
+        "SRC065-U0014",
+        "SRC065-U0025",
+        "SRC065-U0029",
+        "SRC065-U0034",
+        "SRC065-U0036",
+        "SRC049-U0084",
+        "SRC014-U0022",
+        "SRC014-U0024",
+        "SRC074-U0030"
+      ],
+      "originalInventoryAction": {
+        "name": "Cancel creating-session withdrawal",
+        "sourceRef": {
+          "path": "implementation-playbook-1.0.0/reference/baseline-2.1.0/docs-engineering/api/06-IFRAME-API.md",
+          "section": "3. Endpoint catalog",
+          "lineStart": 37,
+          "lineEnd": 37
+        },
+        "route": "POST /checkout/v1/withdrawals/cancel",
+        "permission": "Creating-session bearer; amount/method/tenant/player session-bound; no staff permission; explicit cancellable:true; player_withdrawal_cancel enabled",
+        "contractStatus": "ROUTE_LITERAL_EXPLICIT; DTO_ERRORS_RUNTIME_UNVERIFIED"
+      },
+      "sourceRouteRaw": "POST /checkout/v1/withdrawals/cancel",
+      "originalPermissionRaw": "Creating-session bearer; amount/method/tenant/player session-bound; no staff permission; explicit cancellable:true; player_withdrawal_cancel enabled",
+      "sharedSourceUnits": [
+        "SRC015-U0009",
+        "SRC015-U0011"
+      ]
+    },
+    {
+      "screenId": "UIINV-CO-024",
+      "inventoryActionName": "Read player-safe transaction",
+      "sourceAuthority": "Current bound session bearer within status-view lifetime.",
+      "currentPreconditions": "Current player-safe state and server poll guidance; no new cancel/release authority.",
+      "authoritativeOutcome": "Render pending until proven release/refund finality, then cancelled copy. Entry toggle OFF does not abort in-progress cancellation.",
+      "uncertainty": "Timeout is not proof of restored funds; never replay release, locally finalize or resume privileged reads after session EOL.",
+      "sourceUnitIds": [
+        "SRC012-U0015",
+        "SRC065-U0014",
+        "SRC065-U0034",
+        "SRC056-U0009",
+        "SRC074-U0030"
+      ],
+      "originalInventoryAction": {
+        "name": "Read player-safe transaction",
+        "sourceRef": {
+          "path": "implementation-playbook-1.0.0/reference/baseline-2.1.0/docs-engineering/api/06-IFRAME-API.md",
+          "section": "3. Endpoint catalog",
+          "lineStart": 32,
+          "lineEnd": 32
+        },
+        "route": "GET /checkout/v1/transaction",
+        "permission": "Creating-session bearer; amount/method/tenant/player session-bound; no staff permission",
+        "contractStatus": "ROUTE_LITERAL_EXPLICIT; DTO_ERRORS_RUNTIME_UNVERIFIED"
+      },
+      "sourceRouteRaw": "GET /checkout/v1/transaction",
+      "originalPermissionRaw": "Creating-session bearer; amount/method/tenant/player session-bound; no staff permission",
+      "sharedSourceUnits": [
+        "SRC015-U0009",
+        "SRC015-U0011"
+      ]
+    },
+    {
+      "screenId": "UIINV-CO-025",
+      "inventoryActionName": "Read player-safe transaction",
+      "sourceAuthority": "Current bound session bearer and safe terminal projection.",
+      "currentPreconditions": "Authorize current read; server-confirmed finality and masked destination only.",
+      "authoritativeOutcome": "Show paid confirmation and masked echo; terminal one-way. No receipt/Files/unmasked destination grant added.",
+      "uncertainty": "Local taps/messages/old draft do not establish finality or access; session EOL uses fresh session/tenant UI.",
+      "sourceUnitIds": [
+        "SRC012-U0015",
+        "SRC012-U0023",
+        "SRC074-U0029",
+        "SRC048-U0064",
+        "SRC139-U0945",
+        "SRC056-U0009",
+        "SRC074-U0033"
+      ],
+      "originalInventoryAction": {
+        "name": "Read player-safe transaction",
+        "sourceRef": {
+          "path": "implementation-playbook-1.0.0/reference/baseline-2.1.0/docs-engineering/api/06-IFRAME-API.md",
+          "section": "3. Endpoint catalog",
+          "lineStart": 32,
+          "lineEnd": 32
+        },
+        "route": "GET /checkout/v1/transaction",
+        "permission": "Creating-session bearer; amount/method/tenant/player session-bound; no staff permission",
+        "contractStatus": "ROUTE_LITERAL_EXPLICIT; DTO_ERRORS_RUNTIME_UNVERIFIED"
+      },
+      "sourceRouteRaw": "GET /checkout/v1/transaction",
+      "originalPermissionRaw": "Creating-session bearer; amount/method/tenant/player session-bound; no staff permission",
+      "sharedSourceUnits": [
+        "SRC015-U0009",
+        "SRC015-U0011"
+      ]
+    },
+    {
+      "screenId": "UIINV-CO-026",
+      "inventoryActionName": "Read player-safe transaction",
+      "sourceAuthority": "Current bound session bearer and player-safe terminal projection.",
+      "currentPreconditions": "Current cancellation category/origin and proven release/refund finality; no raw internal reason or staff identity.",
+      "authoritativeOutcome": "Show correct player/provider/category copy and funds-returned assurance only when proven.",
+      "uncertainty": "Do not infer the winning cancel cause from local intent or timeout. Missing safe projection is not permission to expose internal fields or poll by public reference.",
+      "sourceUnitIds": [
+        "SRC012-U0015",
+        "SRC012-U0023",
+        "SRC074-U0030",
+        "SRC074-U0031",
+        "SRC065-U0014",
+        "SRC065-U0023",
+        "SRC056-U0009"
+      ],
+      "originalInventoryAction": {
+        "name": "Read player-safe transaction",
+        "sourceRef": {
+          "path": "implementation-playbook-1.0.0/reference/baseline-2.1.0/docs-engineering/api/06-IFRAME-API.md",
+          "section": "3. Endpoint catalog",
+          "lineStart": 32,
+          "lineEnd": 32
+        },
+        "route": "GET /checkout/v1/transaction",
+        "permission": "Creating-session bearer; amount/method/tenant/player session-bound; no staff permission",
+        "contractStatus": "ROUTE_LITERAL_EXPLICIT; DTO_ERRORS_RUNTIME_UNVERIFIED"
+      },
+      "sourceRouteRaw": "GET /checkout/v1/transaction",
+      "originalPermissionRaw": "Creating-session bearer; amount/method/tenant/player session-bound; no staff permission",
+      "sharedSourceUnits": [
+        "SRC015-U0009",
+        "SRC015-U0011"
+      ]
+    },
+    {
+      "screenId": "UIINV-CO-026",
+      "inventoryActionName": "Start corrected new withdrawal",
+      "sourceAuthority": "Original null route remains unbound; new valid backend-created session and separate request required.",
+      "currentPreconditions": "Old cancellation is terminal on proven release/refund; new request must pass current policy/limits/destination confirmation and authority.",
+      "authoritativeOutcome": "Start only the separately ratified new-intent flow; old payout snapshot/request remain immutable and are never reused.",
+      "uncertainty": "Wrong destination does not authorize immediate cancel from PROCESSING/protected states, a redirect, snapshot editing or automatic new create after ambiguous outcome.",
+      "sourceUnitIds": [
+        "SRC139-U0946",
+        "SRC048-U0109",
+        "SRC049-U0038",
+        "SRC065-U0011",
+        "SRC065-U0014",
+        "SRC056-U0010",
+        "SRC012-U0018"
+      ],
+      "originalInventoryAction": {
+        "name": "Start corrected new withdrawal",
+        "sourceRef": {
+          "path": "implementation-playbook-1.0.0/reference/baseline-2.1.0/docs-engineering/api/06-IFRAME-API.md",
+          "section": "3. Endpoint catalog",
+          "lineStart": 35,
+          "lineEnd": 35
+        },
+        "route": null,
+        "permission": "Creating-session bearer; amount/method/tenant/player session-bound; no staff permission",
+        "contractStatus": "COMPACT_OR_MISSING_CONTRACT; EXACT_ROUTE_DTO_PERMISSION_REQUIRED"
+      },
+      "sourceRouteRaw": null,
+      "originalPermissionRaw": "Creating-session bearer; amount/method/tenant/player session-bound; no staff permission",
+      "sharedSourceUnits": [
+        "SRC015-U0009",
+        "SRC015-U0011"
+      ]
+    }
+  ],
+  "authorityQualifications": [
+    {
+      "id": "DRAFT_REVIEW_VERSUS_STORED_DESTINATION",
+      "sourceUnits": [
+        "SRC074-U0026",
+        "SRC139-U0945",
+        "SRC048-U0109",
+        "SRC074-U0033"
+      ],
+      "meaning": "Frontend full pre-create review is not a full stored snapshot read entitlement. Review permitted draft/prefill only; persisted snapshot unmask rules and confirmed masked echo remain binding. Exact provider-prefill/draft projection remains open."
+    },
+    {
+      "id": "PLAYER_WINDOW_VERSUS_PROJECTED_PROCESSING",
+      "sourceUnits": [
+        "SRC065-U0011",
+        "SRC065-U0012",
+        "SRC065-U0030",
+        "SRC074-U0030",
+        "SRC012-U0023"
+      ],
+      "meaning": "The player-safe Processing display may cover legal pre-processing substates and forbidden internal processing/frozen/recovery states. Never derive legality from that display; use explicit current cancellable:true plus server guards. resource_version is required where listed; player assignment_version is not."
+    },
+    {
+      "id": "IMMUTABILITY_COPY_IS_NOT_UNCONDITIONAL_CANCELLATION",
+      "sourceUnits": [
+        "SRC074-U0026",
+        "SRC048-U0109",
+        "SRC065-U0011",
+        "SRC065-U0014"
+      ],
+      "meaning": "Wrong-details cancellation/new-request copy is prospective and subject to the legal guarded cancellation path. It does not authorize editing/redirect of unsafe destination, cancellation from protected states or a replacement request before original uncertainty is resolved."
+    },
+    {
+      "id": "PENDING_IS_NOT_RETURNED_FUNDS",
+      "sourceUnits": [
+        "SRC065-U0014",
+        "SRC065-U0034",
+        "SRC074-U0030",
+        "SRC074-U0031"
+      ],
+      "meaning": "Accepted cancel is pending until proven release/refund; prospective confirmation copy is not terminal returned-funds assurance. Entry feature OFF leaves pending cancellation completion intact."
+    },
+    {
+      "id": "CAPS_THROTTLES_AND_DEFAULTS",
+      "sourceUnits": [
+        "SRC065-U0025",
+        "SRC065-U0047",
+        "SRC012-U0020",
+        "SRC015-U0029"
+      ],
+      "meaning": "Tenant-local daily cancel cap (interim default 3, DEC-019 open) and iframe per-session 5/hour ceiling are separate. Use server window_ends_at for applicable limit guidance; elapsed time or default configuration grants no retry authority."
+    }
+  ],
+  "sharedConstraints": [
+    "Session EOL/status-view/support qualifications from 042 remain controlling. No URL/query/Origin/parent/client storage authority, optimistic finality or sensitive telemetry.",
+    "No cancellation/create/hold/release/provider/Files command implemented. Source requirements are not an approved DTO, effective grant, verified rail capability or actual audit receipt."
+  ],
+  "planningPrivacyRules": {
+    "path": "implementation-playbook-1.0.1/ui/U00/U0.01/PROMPT.md",
+    "sha256": "972d1d11b64893b0ed10f3940df8087dd101f2318a8db82588e5c7db715da659",
+    "lines": [
+      {
+        "line": 65,
+        "text": "- Capture field provenance for: application and audience|screen and dialog ID|source requirement ID|entry point and back navigation|state family|permission and feature dependencies|contract owner|design/integration/enablement status. Public references are navigation identifiers; internal IDs, lock names, preview tokens and policy hashes are never product copy."
+      },
+      {
+        "line": 67,
+        "text": "- The screen-specific actor, action and permission contract below overrides the work-package audience summary. Mixed-audience work packages never authorize shared mutations. Concurrency/intent/preview tokens stay private in api-client DTOs; public configuration and statement revisions remain visible only as required by their owners."
+      }
+    ]
+  },
+  "stageAcceptance": "NOT_GRANTED"
+}

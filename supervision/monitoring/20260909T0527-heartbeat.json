@@ -1,0 +1,58 @@
+{
+  "at_utc": "2026-09-09T05:28:05.752833+00:00",
+  "trigger_at_utc": "2026-09-09T05:27:08.472Z",
+  "control_before_sha256": "9a470017f3967006be3f7b876ddcd841b3b45e5ff92592ad219aaeb86422519c",
+  "control_after_sha256": "7f1ab9a3142e3e446d37ea99f2546d79989583cea3c80e02809235eb2405d464",
+  "observations": [
+    {
+      "label": "S1A",
+      "thread_id": "01a082ae-1be9-7901-aa6c-8553fe198cb1",
+      "cursor": "16b692b0-43ae-4d1a-b3e9-cda9fd51035b:7",
+      "status": "active"
+    },
+    {
+      "label": "S1B",
+      "thread_id": "01a082e3-caf3-73c0-a346-faeba32c9d67",
+      "cursor": "976a209d-23b1-4cf6-9792-c06eec22c3cd:15",
+      "status": "idle"
+    },
+    {
+      "label": "S2A",
+      "thread_id": "01a082f0-3a43-7b03-8cdd-bda7bacbb1ae",
+      "cursor": "b5d9a7d5-1691-471b-912b-17c15ebc710d:2",
+      "status": "active"
+    },
+    {
+      "label": "S2B",
+      "thread_id": "01a082f0-efb7-7212-9b0f-e44153dc2e62",
+      "cursor": "47e5d605-eb9b-4c3a-a1a9-26c0e03a26fb:14",
+      "status": "idle"
+    }
+  ],
+  "fresh_artifacts": [
+    {
+      "path": "candidate-fixture/PRODUCER-JOURNAL.md",
+      "bytes": 7486,
+      "modified_at_utc": "2026-09-09T05:25:48.942004+00:00"
+    },
+    {
+      "path": "candidate-fixture/test_producer_journal.py",
+      "bytes": 21897,
+      "modified_at_utc": "2026-09-09T05:24:37.173241+00:00"
+    },
+    {
+      "path": "delivery/ui/U00/preparation-015/SOURCE-READS.json",
+      "bytes": 23219,
+      "modified_at_utc": "2026-09-09T05:26:56.465743+00:00"
+    },
+    {
+      "path": "delivery/ui/U00/preparation-015/CAPTURE-NARRATIVE.md",
+      "bytes": 7939,
+      "modified_at_utc": "2026-09-09T05:26:55.607946+00:00"
+    }
+  ],
+  "interpretation": "Fresh engineering compatibility code/tests/documentation and UI015 capture/source maps establish progress. Both reviewers have completed their previous reports and legitimately await the next immutable checkpoints. S2A interrupted-turn metadata remains stale; no duplicate resume.",
+  "actions": "Saved new S2B completion cursor and monitor timestamp. No new dispatch, interruption, acceptance, unchanged-suite rerun or authority change.",
+  "stage_readiness": "E0 and U0 incomplete; no later stage ready.",
+  "notification": "DONT_NOTIFY"
+}

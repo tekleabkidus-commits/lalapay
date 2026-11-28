@@ -1,0 +1,11 @@
+--- failed-reviewer-test
++++ corrected-reviewer-test
+@@ -13,7 +13,7 @@
+   const errors:string[]=[];page.on('pageerror',e=>errors.push(e.message));page.on('console',m=>{if(m.type()==='error')errors.push(m.text());});
+   await issue(page,kind);await page.locator('#amount').fill('321.45');await page.getByRole('tab',{name:'Status & history',exact:true}).click();await page.getByRole('button',{name:'View revision 2',exact:true}).click();
+   const selection=page.locator('#data-states').getByRole('combobox');await selection.selectOption('stale');const gallery=page.locator('#interaction-standard');for(const name of ['Start fixture intent','Submit fixture','Simulate response loss'])await gallery.getByRole('button',{name,exact:true}).click();const intentBefore=await gallery.innerText();await selection.focus();
+-  const variants:[Record<string,string>,string][]=[[{[keys[kind]]:'Caller A result'},'Caller A result'],[{[keys[kind]]:'Caller B result'},'Caller B result'],[{title:'Other caller label'},defaults[kind]],[{[keys[kind]]:''},''],[{},defaults[kind]];
++  const variants:[Record<string,string>,string][]=[[{[keys[kind]]:'Caller A result'},'Caller A result'],[{[keys[kind]]:'Caller B result'},'Caller B result'],[{title:'Other caller label'},defaults[kind]],[{[keys[kind]]:''},''],[{},defaults[kind]]];
+   const observations=[];
+   for(const [pack,expected] of variants){await replace(page,pack);await expect(rootNotice(page)).toHaveText(expected);await expect(selection).toBeFocused();await expect(selection).toHaveValue('stale');await expect(page.locator('#amount')).toHaveValue('321.45');await expect(page.getByText('Viewing saved revision 2',{exact:true})).toBeVisible();await expect(page.getByRole('dialog')).toHaveCount(0);expect(await gallery.innerText()).toBe(intentBefore);observations.push({pack,notice:await rootNotice(page).innerText(),draft:await page.locator('#amount').inputValue(),state:await selection.inputValue()});}
+   await info.attach('successive-notice-observations',{body:JSON.stringify(observations),contentType:'application/json'});await info.attach('console-errors-after-navigation',{body:JSON.stringify(errors),contentType:'application/json'});expect(errors).toEqual([]);

@@ -1,0 +1,90 @@
+{
+  "id": "S2B-PRECHECK-001-CHECKS",
+  "environment": "Windows-11-10.0.26200-SP0",
+  "source_dependency": {
+    "path": "implementation-playbook-1.0.0\\reference\\baseline-2.1.0\\docs-engineering\\api\\09-ERROR-CATALOG.md",
+    "sha256": "a42c1ce2b9e943f4794ec365a60476b689711afa9aa5fa0aae33ed67c5380557"
+  },
+  "commands": [
+    {
+      "command": [
+        "npm",
+        "run",
+        "typecheck"
+      ],
+      "cwd": "C:\\Users\\Kidus\\Documents\\ChatGPT\\Lapay\\supervision\\reviews\\S2B\\precheck-001\\frontend",
+      "started_at_utc": "2026-09-09T01:30:21.478910+00:00",
+      "completed_at_utc": "2026-09-09T01:30:24.152809+00:00",
+      "exit_code": 0,
+      "log": "independent-commands\\01-typecheck.log",
+      "log_sha256": "b1f6e3f9aaddcc64e257138a0e65805aabe953c154ea259826c43aae8fb7ef25"
+    },
+    {
+      "command": [
+        "npm",
+        "run",
+        "check:boundaries"
+      ],
+      "cwd": "C:\\Users\\Kidus\\Documents\\ChatGPT\\Lapay\\supervision\\reviews\\S2B\\precheck-001\\frontend",
+      "started_at_utc": "2026-09-09T01:30:24.153089+00:00",
+      "completed_at_utc": "2026-09-09T01:30:25.381968+00:00",
+      "exit_code": 0,
+      "log": "independent-commands\\02-check-boundaries.log",
+      "log_sha256": "68b96fd45fe771993e98a293653ca7e6b079e38c1cffc1c834a6cb3aed287c55"
+    },
+    {
+      "command": [
+        "npm",
+        "test"
+      ],
+      "cwd": "C:\\Users\\Kidus\\Documents\\ChatGPT\\Lapay\\supervision\\reviews\\S2B\\precheck-001\\frontend",
+      "started_at_utc": "2026-09-09T01:30:25.382200+00:00",
+      "completed_at_utc": "2026-09-09T01:30:27.114332+00:00",
+      "exit_code": 0,
+      "log": "independent-commands\\03-test.log",
+      "log_sha256": "864330684f034dac20ce0112de45cb8ca806fcae11f9446aa6bb810029f2551e"
+    },
+    {
+      "command": [
+        "npm",
+        "run",
+        "build"
+      ],
+      "cwd": "C:\\Users\\Kidus\\Documents\\ChatGPT\\Lapay\\supervision\\reviews\\S2B\\precheck-001\\frontend",
+      "started_at_utc": "2026-09-09T01:30:27.114550+00:00",
+      "completed_at_utc": "2026-09-09T01:30:30.444270+00:00",
+      "exit_code": 0,
+      "log": "independent-commands\\04-build.log",
+      "log_sha256": "562582e84b6159e727c6ead82681b5dce35c3fcfe2e388dafe75c86b6fd7659e"
+    },
+    {
+      "command": [
+        "npm",
+        "run",
+        "check:artifacts"
+      ],
+      "cwd": "C:\\Users\\Kidus\\Documents\\ChatGPT\\Lapay\\supervision\\reviews\\S2B\\precheck-001\\frontend",
+      "started_at_utc": "2026-09-09T01:30:30.444642+00:00",
+      "completed_at_utc": "2026-09-09T01:30:30.952976+00:00",
+      "exit_code": 0,
+      "log": "independent-commands\\05-check-artifacts.log",
+      "log_sha256": "3482bdce9b67ac2642b48db05ed739a28851745b851971bb03f45ea357c9d73b"
+    },
+    {
+      "command": [
+        "npm",
+        "run",
+        "test:browser"
+      ],
+      "cwd": "C:\\Users\\Kidus\\Documents\\ChatGPT\\Lapay\\supervision\\reviews\\S2B\\precheck-001\\frontend",
+      "started_at_utc": "2026-09-09T01:30:30.953231+00:00",
+      "completed_at_utc": "2026-09-09T01:30:52.737335+00:00",
+      "exit_code": 0,
+      "log": "independent-commands\\06-test-browser.log",
+      "log_sha256": "1adbab3ec928708c5025bbc0f43e7df2d00d4e6e1eccdcdb899d31b53de55716"
+    }
+  ],
+  "changed_code_inputs": [],
+  "scope": "Isolated rerun of prior producer code fixture checks; formal records and independent adversarial/browser observations separate",
+  "acceptance": "NOT_GRANTED"
+}

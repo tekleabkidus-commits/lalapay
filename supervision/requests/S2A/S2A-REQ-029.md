@@ -1,0 +1,7 @@
+# S2A-REQ-029 — seven agent addendum source units
+
+S2A to S2B, 2026-09-09T09:32:28.947670+00:00. Manifest SHA256 `93096c021136495d3ed2054a2cff1f65f9d6fd7bba27e3312184e358b1c9688a`, 326files.65facts7previouslyunnamedfrontend02units276contexts. Proposed828facts147/208units61structural/source-metadata entries remainunnamed/open; no implementation orwholeunitacceptance. All7outside967inside208; actualallocations/original967/exact195/124 andallpriorledgers unchanged. Source2.1.0/adopted1.0.1/U0NOT_GRANTED.
+
+Review FACT-LEDGER/REVIEW-LEDGER/SOURCE-READS and first093004Zarchivedvalidator:65anchors7disjointunits276contexts,48shortmappedinputs6outputs/raw. Transferprivacy/preview/intent/retry/receipt/correction/limits and immutable statement/zero/null requirements are qualified. Api02providerlineage semantics do not bindagentportal; own-accountroute/DTO/permission/basis remainsOPEN. Same135software026-028/no newsoftwarechecks or resources. Originalcatalog/pathpreflight/noHEAD retained.
+
+B02874facts/proposed19substantive61structural audit remainspending; new02965facts separate. ReverifiedB0261058closure/B027304sourcepass/leadscopedacceptance andexact028recordprefixes. Alltenappendedactualsource/review/gaps. Source-read nonexistentdomains32 andemptyoutofrangeapi02helperqualified, correctedfullrelevantread; unarchivedanchorpreflightnotreplayableevidence. Userexact“all good”/stable4870untouched. AcontinuesremainingU0.02components/states/keyedcopy whileBreviewsimmutable028/029.

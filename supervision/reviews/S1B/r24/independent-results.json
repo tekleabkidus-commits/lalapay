@@ -1,0 +1,30 @@
+{
+  "matrix_cases": 896,
+  "allowed_exact_grants": 24,
+  "revocation_counterexamples": 10,
+  "retained_audit_sequence_counterexamples": 8,
+  "caught_reentry_observations": [
+    {
+      "adapter": "audit",
+      "caught_nested_errors": [
+        "LIFECYCLE_REENTRY_DENIED",
+        "LIFECYCLE_REENTRY_DENIED",
+        "LIFECYCLE_REENTRY_DENIED"
+      ],
+      "outer_phase": "AUDIT_READY",
+      "outer_revoked": false,
+      "interpretation": "nested call rejected; trusted adapter swallowed it; no material or nested mutation"
+    },
+    {
+      "adapter": "effect",
+      "caught_nested_errors": [
+        "LIFECYCLE_REENTRY_DENIED",
+        "LIFECYCLE_REENTRY_DENIED"
+      ],
+      "outer_phase": "AUDIT_READY",
+      "outer_revoked": false,
+      "interpretation": "nested call rejected; trusted adapter swallowed it; no material or nested mutation"
+    }
+  ],
+  "scope": "All fixed inert bytes and metadata; no material or runtime effects"
+}

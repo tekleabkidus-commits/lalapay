@@ -1,0 +1,27 @@
+{
+  "schema_version": 1,
+  "event": "U0_REQ047_P3_MATRIX_READY_FOR_INDEPENDENT_REVIEW",
+  "at_utc": "2026-09-11T23:20:00.000000Z",
+  "request": "supervision/requests/S2A/S2A-REQ-047.md",
+  "request_sha256": "15b2fe3e179b2b441bec280b7ba40dcca9bd8b71f41d2c2921c5320de12e9801",
+  "manifest": "supervision/requests/S2A/S2A-REQ-047/SNAPSHOT-MANIFEST.json",
+  "manifest_sha256": "9c08be317ea22c23274855dd1e61c4fdbb4b1b8507b03dcef1c6d49ae85328d1",
+  "manifest_entries": 33,
+  "matrix": "delivery/ui/U00/consolidation-p3/COMPONENT-TIER-MATRIX.md",
+  "result": "PASS_SCOPED",
+  "result_sha256": "7c00db680259657c203151e0ad9d510f92960bd69abe20a60ef6c6115d1892a0",
+  "checks": [
+    "All 21 shared exports indexed",
+    "Targeted Vitest exit 0",
+    "CSS/accessibility/keyboard/announcement checks pass",
+    "Ten continuity records before/after hashes"
+  ],
+  "scope": "Local component/tier/qualification matrix and targeted checks only",
+  "review_routing": "S2B independent review required",
+  "prohibitions": [
+    "Preserve REQ044 through B046",
+    "No real AT/device/language/backend/Auth/Files/MFA/provider/deployed/production inference",
+    "No U0 acceptance or 4870 activity"
+  ],
+  "acceptance": "U0_NOT_GRANTED"
+}

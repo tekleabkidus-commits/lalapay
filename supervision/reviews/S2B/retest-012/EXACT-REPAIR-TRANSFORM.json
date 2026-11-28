@@ -1,0 +1,22 @@
+{
+  "transformations": [
+    [
+      "[notice,setNotice]=useState('')",
+      "[notice,setNotice]=useState<'updated'|'confirmationInteractionReviewedNoPaymentWasSubmitted'|null>(null)"
+    ],
+    [
+      "setNotice(t('updated'))",
+      "setNotice('updated')"
+    ],
+    [
+      "{notice}</p>",
+      "{notice?t(notice):''}</p>"
+    ],
+    [
+      "setNotice(t('confirmationInteractionReviewedNoPaymentWasSubmitted'))",
+      "setNotice('confirmationInteractionReviewedNoPaymentWasSubmitted')"
+    ]
+  ],
+  "only_these_four_text_changes_plus_newline_serialization": true,
+  "no_effect_or_action_replay_added": true
+}

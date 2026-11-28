@@ -1,0 +1,9 @@
+# Independent probe and diagnostic history
+
+The first B suite added six state/geometry probes against the exact imported component: four passed and two failed. It preserved raw streams, JSON, failure traces and the paged-focus screenshot in independent-probes/. The initial mobile failure occurred on the 200 → 1 jump after increasing row heights; row 1 was focused while rows 197–200 remained at the scroll position.
+
+A separate geometry diagnostic repeated the relevant mobile sequence to determine the first off-screen target. It failed earlier, on the original-height 200 → 7 jump. Its body attached observations only after all preparatory assertions, so that early failure produced a trace but no geometry attachment. An attempted extraction correctly raised StopIteration because that attachment did not exist; no output was fabricated. The first diagnostic source is retained at jump-diagnostic/jump-diagnostic.attempt-1.spec.ts.txt.
+
+The second diagnostic adds only an afterEach geometry/screenshot capture and uses a separate config/output directory; its navigation and assertions are unchanged. It again fails on the original-height 200 → 7 jump, with row 7 focused at negative viewport coordinates while scrollTop remains at the end. The final geometry attachment and viewport screenshot are retained in jump-diagnostic-02/. This is diagnostic refinement of a confirmed failure, not a failed run relabeled as passing. The diagnostic title mentions taller-window navigation, but these two diagnostic attempts fail before reaching the taller-window portion; the report distinguishes that from the first suite's later failure.
+
+The original reviewer collection-probes.spec.ts remains unchanged. Later diagnostic files live in the same reviewer-tests directory; the original six-test run preceded those additions. Future repair retests should select their scope explicitly. All tests import the producer's exact component; no producer input was edited by B.

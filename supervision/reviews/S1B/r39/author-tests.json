@@ -1,0 +1,32 @@
+[
+  {
+    "receipt": "evidence/e0/resumed/commands/20260909T084723-fixture-transaction-core-tests-626334.json",
+    "exit_code": 1,
+    "log_sha256": "7614e8cac39dfbe0e5cf43587d2d2eac801d880ec9da184604597f9054c4124b",
+    "tail": "ers\\Kidus\\Documents\\ChatGPT\\Lapay\\candidate-fixture\\test_transaction_coordinator.py\", line 144, in test_short_internal_chunks_can_complete_but_short_reported_append_is_terminal\n    self.owner();self.store.fail_stream='membership';self.store.fault='short_ack'\n    ~~~~~~~~~~^^\nTypeError: 'TransactionCoordinator' object is not callable\n\n----------------------------------------------------------------------\nRan 10 tests in 0.022s\n\nFAILED (errors=27)\n"
+  },
+  {
+    "receipt": "evidence/e0/resumed/commands/20260909T085304-fixture-transaction-core-repaired-dd7fa8.json",
+    "exit_code": 0,
+    "log_sha256": "2ffc237fe4ad43b87028c0646900c0c0115168eec5fbeb0210694dbf83f61775",
+    "tail": "e_rejects_reopen_new_namespace_or_new_run_after_close (__main__.TransactionTests.test_pending_store_rejects_reopen_new_namespace_or_new_run_after_close) ... ok\ntest_short_internal_chunks_can_complete_but_short_reported_append_is_terminal (__main__.TransactionTests.test_short_internal_chunks_can_complete_but_short_reported_append_is_terminal) ... ok\n\n----------------------------------------------------------------------\nRan 10 tests in 0.041s\n\nOK\n"
+  },
+  {
+    "receipt": "evidence/e0/resumed/commands/20260909T085523-fixture-transaction-expanded-tests-0c4ae4.json",
+    "exit_code": 0,
+    "log_sha256": "d020d0128391c47d02c39dd0edeaca34d7057049bb7e90efe3eaf198f3ad4a46",
+    "tail": "t_two_contenders_cannot_claim_same_owned_memory_pending_store (__main__.TransactionTests.test_two_contenders_cannot_claim_same_owned_memory_pending_store) ... ok\ntest_wrong_types_and_fields_rejected_before_input_equality_or_storage_append (__main__.TransactionTests.test_wrong_types_and_fields_rejected_before_input_equality_or_storage_append) ... ok\n\n----------------------------------------------------------------------\nRan 22 tests in 0.080s\n\nOK\n"
+  },
+  {
+    "receipt": "evidence/e0/resumed/commands/20260909T085606-fixture-transaction-interrupt-before-c1080e.json",
+    "exit_code": 1,
+    "log_sha256": "46c65712d4f00b19536056c174af20d5fef89731c048b4f2547c089a18c3448e",
+    "tail": "interruptions_latch_terminal_before_propagation\n    self.assertEqual('TERMINAL_UNCERTAIN_PENDING',self.owner.snapshot().state)\n    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: 'TERMINAL_UNCERTAIN_PENDING' != 'READY_FOR_PUBLIC_INTENT'\n- TERMINAL_UNCERTAIN_PENDING\n+ READY_FOR_PUBLIC_INTENT\n\n\n----------------------------------------------------------------------\nRan 1 test in 0.003s\n\nFAILED (failures=4)\n"
+  },
+  {
+    "receipt": "evidence/e0/resumed/commands/20260909T085632-fixture-transaction-final-tests-af7be3.json",
+    "exit_code": 0,
+    "log_sha256": "e83a260e807bae0dbbd8ef4245dab19dab4eadab54bc33014a4fd21ebf7ba04a",
+    "tail": "t_two_contenders_cannot_claim_same_owned_memory_pending_store (__main__.TransactionTests.test_two_contenders_cannot_claim_same_owned_memory_pending_store) ... ok\ntest_wrong_types_and_fields_rejected_before_input_equality_or_storage_append (__main__.TransactionTests.test_wrong_types_and_fields_rejected_before_input_equality_or_storage_append) ... ok\n\n----------------------------------------------------------------------\nRan 24 tests in 0.089s\n\nOK\n"
+  }
+]

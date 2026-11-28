@@ -1,0 +1,59 @@
+{
+    "scope": "Actual Laravel PostgreSQL grammar and pretend capture; insertGetId return is explicitly simulated; no DB execution",
+    "pdo_calls": 0,
+    "observations": {
+        "limited_update": [
+            {
+                "query": "update \"e0_test\".\"probe_records\" set \"counter\" = 6 where \"ctid\" in (select \"e0_test\".\"probe_records\".\"ctid\" from \"e0_test\".\"probe_records\" where (\"counter\" = 3 or \"counter\" = 4) and \"e0_test\".\"probe_records\".\"tenant_id\" = 21 order by \"id\" asc limit 1)",
+                "bindings": [
+                    6,
+                    3,
+                    4,
+                    21
+                ],
+                "time": 0,
+                "readWriteType": null
+            }
+        ],
+        "limited_delete": [
+            {
+                "query": "delete from \"e0_test\".\"probe_records\" where \"ctid\" in (select \"e0_test\".\"probe_records\".\"ctid\" from \"e0_test\".\"probe_records\" where (\"counter\" = 3 or \"counter\" = 4) and \"e0_test\".\"probe_records\".\"tenant_id\" = 21 order by \"id\" asc limit 1)",
+                "bindings": [
+                    3,
+                    4,
+                    21
+                ],
+                "time": 0,
+                "readWriteType": null
+            }
+        ],
+        "reuse_first": [
+            {
+                "query": "update \"mutation_repair_probe\" set \"counter\" = 7 where (\"id\" = 9 or \"id\" = 10) and \"mutation_repair_probe\".\"tenant_id\" = 21",
+                "bindings": [
+                    7,
+                    9,
+                    10,
+                    21
+                ],
+                "time": 0,
+                "readWriteType": null
+            }
+        ],
+        "reuse_current_tenant": [
+            {
+                "query": "delete from \"mutation_repair_probe\" where ((\"id\" = 9 or \"id\" = 10) and \"mutation_repair_probe\".\"tenant_id\" = 21 or \"id\" = 11) and \"mutation_repair_probe\".\"tenant_id\" = 22 and \"mutation_repair_probe\".\"id\" = 12",
+                "bindings": [
+                    9,
+                    10,
+                    21,
+                    11,
+                    22,
+                    12
+                ],
+                "time": 0,
+                "readWriteType": null
+            }
+        ]
+    }
+}

@@ -1,0 +1,118 @@
+{
+  "status": "BOUNDED_LOCAL_ATTACHMENT_PRESENTATION",
+  "unitAspects": [
+    {
+      "unitId": "SRC071-U0052",
+      "docId": "frontend/02",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/frontend/02-AGENT-PORTAL-UX.md",
+      "fileSha256": "b899d432d6aff05a828ec0f8136264832d5655e7d4296c9dda8279f9ceafb236",
+      "startLine": 86,
+      "endLine": 86,
+      "text": "**Funding Request wizard** (features `agent_topup_requests` / `agent_cashout_requests`, `domains/29 §7`): (1) kind (top-up / cash-out — each rendered only when its key is effective for this agent, `domains/28 §5.4`); (2) amount (string money, `frontend/08`), bank/transfer reference, proof upload when required by policy or voluntarily attached (Files pipeline; an attached upload must **complete** before submit is enabled — its returned content digest is what the payload hash seals, `domains/29 §3` RV-002; the scan may still be pending: a scan-pending badge is shown and gates finance review, not submission; a policy-permitted proofless request seals a null proof digest and does not wait for a nonexistent upload); (3) review — the exact payload that will be hashed; (4) MFA step-up → submit (intent key rules `frontend/08 §5`). **Status timeline** per request (SUBMITTED → UNDER_REVIEW → APPROVED/REJECTED → EXECUTED; WITHDRAWN); a `SUBMITTED`, `UNDER_REVIEW`, or first-approved (`APPROVED`) request may be withdrawn from the timeline (RV-003); `NORMATIVE:` the portal never shows a float change until the request is `EXECUTED` (the realtime `agent.float_changed` event drives the balance, not the request status); `NORMATIVE:` one open request per kind — the wizard is disabled while one is open (server enforces `ux_ffr_one_open_per_agent_kind`). `NORMATIVE:` a REJECTED request renders the reviewer's reason and, from `rejection_resubmittable`, either \"you may resubmit with the same proof\" or \"this proof cannot be used again\" (R4-002).",
+      "textSha256": "9cc84e7005966c1a49997d2f7efa6dfd148e8202dda6c195d13ab4bea1236090",
+      "boundedPreparationAspect": "Local attachment condition distinguishes required missing proof, optional proofless/null seal, incomplete upload and completed upload with pending scan. No complete funding wizard, MFA, request or float effect.",
+      "remainingOwnedGap": [
+        "Attachment-condition display only. Local fixture flags are explicitly synthetic; no ratified DTO, persisted digest, upload proof or effective authority is established. The actual funding request still needs complete kind/amount/currency/reference/sealed tuple, current feature/allowance/MFA/one-open/request state and owner API guards.",
+        "Frontend02 section6A/domains29 RV-002 explicitly allow attached completed upload with scan pending at submission, while scan gates finance review. Backend09 section8 broad outage wording is retained but cannot flatten the specific funding submission/review distinction. Optional proofless policy seals null; no nonexistent upload to await.",
+        "Available scan status does not authorize preview/read or finance action. Actual entity-bound Files authorization, signed URLs/audit and sandboxed viewer remain unimplemented. No file picker/upload/preview/download/network/storage/clipboard/scan/digest/OCR/financial operation.",
+        "Server-provided used/blocked/quarantine/reuse outcomes remain separate. Scan success cannot override a blocked digest. Rejection_resubmittable and tenant-wide digest/blocklist race enforcement are backend obligations; no simulated source status transition is treated as actual rejection.",
+        "Caller owns identity/current policy/allowed contents; removed/unknown scope hides file metadata. Current-copy updates are presentation only, not policy changes. Full browser/AT/device/locale/privacy telemetry and real Auth/Files/provider/runtime gates remain open.",
+        "Five bounded aspects and20 full source contexts add no semantic-ledger facts.828/147/208/61/967exact195124 and SEM004agent attribution remain; B033sourcefinding has local034repair awaiting independent retest, B034software review separate."
+      ],
+      "wholeUnitAcceptance": "NOT_CLAIMED",
+      "semanticQueueMutation": "NONE"
+    },
+    {
+      "unitId": "SRC067-U0011",
+      "docId": "domains/29",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/domains/29-AGENT-FUNDING-REQUESTS.md",
+      "fileSha256": "b78f75a31a71fbf6ba5dfb73b06b1d7ac10fb0ed4efcb05aed9cd9ac5ca03674",
+      "startLine": 28,
+      "endLine": 28,
+      "text": "A **funding request** is a non-financial workflow row (`float_funding_requests`) with `kind ∈ {TOPUP, CASHOUT}`, an `amount` at currency scale (`backend/11`), the agent's stated off-platform reference (`agent_bank_ref` — the transfer/slip id the agent says they used or want paid to), an optional-by-config proof object, and an immutable `payload_hash` **sealed at submission** over `(kind, amount, currency, agent_bank_ref, proof_digest)`. Sealing is only possible because the digest already exists: the upload step persists the proof and returns its content digest synchronously (`backend/09 §5` digest rule, RV-002 — proof objects are byte-stable after persist; the scan never rewrites them), so submission carries the authoritative digest even while the scan is still pending. A request can never be submitted with a proof still uploading; scan state gates **review**, not submission, and `QUARANTINED` auto-rejects (`rejection_resubmittable = false`, §6). Rules:",
+      "textSha256": "9f4f45e737c0a619f09727fe86fe3d9a19674147fe3f7f34793931f94a9b0687",
+      "boundedPreparationAspect": "Persisted content digest must already exist before an attached funding proof can be sealed; accepted upload completion and finance review are separate. Local booleans only illustrate that prerequisite, never supply an actual digest or authorization.",
+      "remainingOwnedGap": [
+        "Attachment-condition display only. Local fixture flags are explicitly synthetic; no ratified DTO, persisted digest, upload proof or effective authority is established. The actual funding request still needs complete kind/amount/currency/reference/sealed tuple, current feature/allowance/MFA/one-open/request state and owner API guards.",
+        "Frontend02 section6A/domains29 RV-002 explicitly allow attached completed upload with scan pending at submission, while scan gates finance review. Backend09 section8 broad outage wording is retained but cannot flatten the specific funding submission/review distinction. Optional proofless policy seals null; no nonexistent upload to await.",
+        "Available scan status does not authorize preview/read or finance action. Actual entity-bound Files authorization, signed URLs/audit and sandboxed viewer remain unimplemented. No file picker/upload/preview/download/network/storage/clipboard/scan/digest/OCR/financial operation.",
+        "Server-provided used/blocked/quarantine/reuse outcomes remain separate. Scan success cannot override a blocked digest. Rejection_resubmittable and tenant-wide digest/blocklist race enforcement are backend obligations; no simulated source status transition is treated as actual rejection.",
+        "Caller owns identity/current policy/allowed contents; removed/unknown scope hides file metadata. Current-copy updates are presentation only, not policy changes. Full browser/AT/device/locale/privacy telemetry and real Auth/Files/provider/runtime gates remain open.",
+        "Five bounded aspects and20 full source contexts add no semantic-ledger facts.828/147/208/61/967exact195124 and SEM004agent attribution remain; B033sourcefinding has local034repair awaiting independent retest, B034software review separate."
+      ],
+      "wholeUnitAcceptance": "NOT_CLAIMED",
+      "semanticQueueMutation": "NONE"
+    },
+    {
+      "unitId": "SRC067-U0034",
+      "docId": "domains/29",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/domains/29-AGENT-FUNDING-REQUESTS.md",
+      "fileSha256": "b78f75a31a71fbf6ba5dfb73b06b1d7ac10fb0ed4efcb05aed9cd9ac5ca03674",
+      "startLine": 73,
+      "endLine": 73,
+      "text": "- Proofs go through the `backend/09` Files pipeline (`proof` class, `entity_type = funding_request`); a request with a proof is reviewable only when that proof is `AVAILABLE` (scan passed); a permitted proofless request skips this file-state guard; a `QUARANTINED` proof rejects the request automatically with a security signal.",
+      "textSha256": "0dff0f026c71abd0e55c3b5665d2f4d069c645d6918ae6b74425de67eecfff4a",
+      "boundedPreparationAspect": "Pending proof is unservable and not finance-reviewable; available evidence is a prerequisite, not an authorization grant. Quarantine remains server-owned rejection; local fixture does not auto-transition a request.",
+      "remainingOwnedGap": [
+        "Attachment-condition display only. Local fixture flags are explicitly synthetic; no ratified DTO, persisted digest, upload proof or effective authority is established. The actual funding request still needs complete kind/amount/currency/reference/sealed tuple, current feature/allowance/MFA/one-open/request state and owner API guards.",
+        "Frontend02 section6A/domains29 RV-002 explicitly allow attached completed upload with scan pending at submission, while scan gates finance review. Backend09 section8 broad outage wording is retained but cannot flatten the specific funding submission/review distinction. Optional proofless policy seals null; no nonexistent upload to await.",
+        "Available scan status does not authorize preview/read or finance action. Actual entity-bound Files authorization, signed URLs/audit and sandboxed viewer remain unimplemented. No file picker/upload/preview/download/network/storage/clipboard/scan/digest/OCR/financial operation.",
+        "Server-provided used/blocked/quarantine/reuse outcomes remain separate. Scan success cannot override a blocked digest. Rejection_resubmittable and tenant-wide digest/blocklist race enforcement are backend obligations; no simulated source status transition is treated as actual rejection.",
+        "Caller owns identity/current policy/allowed contents; removed/unknown scope hides file metadata. Current-copy updates are presentation only, not policy changes. Full browser/AT/device/locale/privacy telemetry and real Auth/Files/provider/runtime gates remain open.",
+        "Five bounded aspects and20 full source contexts add no semantic-ledger facts.828/147/208/61/967exact195124 and SEM004agent attribution remain; B033sourcefinding has local034repair awaiting independent retest, B034software review separate."
+      ],
+      "wholeUnitAcceptance": "NOT_CLAIMED",
+      "semanticQueueMutation": "NONE"
+    },
+    {
+      "unitId": "SRC067-U0035",
+      "docId": "domains/29",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/domains/29-AGENT-FUNDING-REQUESTS.md",
+      "fileSha256": "b78f75a31a71fbf6ba5dfb73b06b1d7ac10fb0ed4efcb05aed9cd9ac5ca03674",
+      "startLine": 74,
+      "endLine": 74,
+      "text": "- **Digest dedup:** the upload-persist step records the object's authoritative content digest; scanning verifies the same byte-stable object; `ux_ffr_proof_digest (tenant_id, proof_digest)` over rows in `SUBMITTED/UNDER_REVIEW/APPROVED/EXECUTED` makes it structurally impossible for one proof to back more than one live or executed request; a rejected insert is signal S22 (`domains/15`) and the agent sees \"this proof was already used\". A proof becomes reusable only once every prior request carrying it is `WITHDRAWN` or `REJECTED` **with `rejection_resubmittable = true`** (R4-002 — a timing rejection such as \"transfer not yet visible, resubmit tomorrow\" must not burn a legitimate slip). `rejection_resubmittable = false` is **enforced, not advisory** (RV-005): the rejecting commit inserts the digest into `funding_proof_blocklist (tenant_id, proof_digest)` (`database/02 §5.16`), and every submission takes `pg_advisory_xact_lock(hashtext(tenant_id||':proofdigest:'||digest))` — as does the blocklisting rejection — then checks the blocklist inside the transaction, so a blocked digest is rejected at submission (`VALIDATION_FAILED`, `fields.proof = 'PROOF_BLOCKED'`, tenant-wide, any agent) with no race against a concurrent rejection (`qa/06` R44); a resubmission (same digest, any agent) is rendered to the reviewer with the digest-match flag listing every prior request and its outcome, and cross-agent reuse of a rejected proof is S22 with elevated severity. Digest equality against deposit proof objects is signal S23 (flag-only).",
+      "textSha256": "6199807ea5b8212ef3f7ccbdaae87eb26234f5b1e5e12ea52c6d6d19fa60a61c",
+      "boundedPreparationAspect": "Used/blocked proof outcomes and permitted reuse are server decisions; never derive reuse from scan success or local prior state. No digest arithmetic, registry or blocklist lookup.",
+      "remainingOwnedGap": [
+        "Attachment-condition display only. Local fixture flags are explicitly synthetic; no ratified DTO, persisted digest, upload proof or effective authority is established. The actual funding request still needs complete kind/amount/currency/reference/sealed tuple, current feature/allowance/MFA/one-open/request state and owner API guards.",
+        "Frontend02 section6A/domains29 RV-002 explicitly allow attached completed upload with scan pending at submission, while scan gates finance review. Backend09 section8 broad outage wording is retained but cannot flatten the specific funding submission/review distinction. Optional proofless policy seals null; no nonexistent upload to await.",
+        "Available scan status does not authorize preview/read or finance action. Actual entity-bound Files authorization, signed URLs/audit and sandboxed viewer remain unimplemented. No file picker/upload/preview/download/network/storage/clipboard/scan/digest/OCR/financial operation.",
+        "Server-provided used/blocked/quarantine/reuse outcomes remain separate. Scan success cannot override a blocked digest. Rejection_resubmittable and tenant-wide digest/blocklist race enforcement are backend obligations; no simulated source status transition is treated as actual rejection.",
+        "Caller owns identity/current policy/allowed contents; removed/unknown scope hides file metadata. Current-copy updates are presentation only, not policy changes. Full browser/AT/device/locale/privacy telemetry and real Auth/Files/provider/runtime gates remain open.",
+        "Five bounded aspects and20 full source contexts add no semantic-ledger facts.828/147/208/61/967exact195124 and SEM004agent attribution remain; B033sourcefinding has local034repair awaiting independent retest, B034software review separate."
+      ],
+      "wholeUnitAcceptance": "NOT_CLAIMED",
+      "semanticQueueMutation": "NONE"
+    },
+    {
+      "unitId": "SRC025-U0027",
+      "docId": "backend/09",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/backend/09-FILE-STORAGE.md",
+      "fileSha256": "5e3155ac61c54b218cf76bae83db65d1b73597ed55ec949c6996d43cfd31c1af",
+      "startLine": 55,
+      "endLine": 74,
+      "text": "```text\n1. Client requests upload intent (authenticated, permissioned endpoint)\n   → server validates: class, entity binding, content-type allowlist,\n     max size per class (Spec §37.5 limits), tenant context\n2. Server issues short-lived signed PUT (or accepts direct upload ≤ small-size\n   threshold through the app) bound to the exact key + content-type + size cap\n3. Client uploads; server records the file row status=UPLOADED, scan_status=PENDING\n4. Scan job (queue: maintenance/scan lane, backend/05) runs malware/content scan\n   → PASSED: status=AVAILABLE   → FAILED: status=QUARANTINED + security signal\n   Digest rule (CHG-0006 / RV-002): the object's content digest (sha256) is computed\n   SYNCHRONOUSLY at upload completion, over the bytes as PERSISTED — any validation,\n   stripping, or re-encoding happens BEFORE persist, and for digest-consuming classes\n   (proof) the stored object is byte-stable thereafter: the scan reads those bytes and\n   NEVER rewrites the object (a transform it would want = QUARANTINED instead). The\n   digest is stored on the file row at persist time and returned to the client with the\n   upload result, so consumers can bind it before any scan finishes (funding-request\n   payload hash, domains/29 §3/§6; signal S23, domains/15). Scan state gates USE\n   (review/serve), never the digest's existence.\n5. Only AVAILABLE files are ever servable; PENDING renders as \"processing\"\n```",
+      "textSha256": "56f1a5a5d3894c6f9bd8675634ae9e214c1a48ab25f62068f04bafb43b8dceb5",
+      "boundedPreparationAspect": "Completion returns synchronous digest of already-persisted immutable bytes; scan reads those bytes, never rewrites them. Local example contains no file bytes, signed URL, upload, scan or hashing.",
+      "remainingOwnedGap": [
+        "Attachment-condition display only. Local fixture flags are explicitly synthetic; no ratified DTO, persisted digest, upload proof or effective authority is established. The actual funding request still needs complete kind/amount/currency/reference/sealed tuple, current feature/allowance/MFA/one-open/request state and owner API guards.",
+        "Frontend02 section6A/domains29 RV-002 explicitly allow attached completed upload with scan pending at submission, while scan gates finance review. Backend09 section8 broad outage wording is retained but cannot flatten the specific funding submission/review distinction. Optional proofless policy seals null; no nonexistent upload to await.",
+        "Available scan status does not authorize preview/read or finance action. Actual entity-bound Files authorization, signed URLs/audit and sandboxed viewer remain unimplemented. No file picker/upload/preview/download/network/storage/clipboard/scan/digest/OCR/financial operation.",
+        "Server-provided used/blocked/quarantine/reuse outcomes remain separate. Scan success cannot override a blocked digest. Rejection_resubmittable and tenant-wide digest/blocklist race enforcement are backend obligations; no simulated source status transition is treated as actual rejection.",
+        "Caller owns identity/current policy/allowed contents; removed/unknown scope hides file metadata. Current-copy updates are presentation only, not policy changes. Full browser/AT/device/locale/privacy telemetry and real Auth/Files/provider/runtime gates remain open.",
+        "Five bounded aspects and20 full source contexts add no semantic-ledger facts.828/147/208/61/967exact195124 and SEM004agent attribution remain; B033sourcefinding has local034repair awaiting independent retest, B034software review separate."
+      ],
+      "wholeUnitAcceptance": "NOT_CLAIMED",
+      "semanticQueueMutation": "NONE"
+    }
+  ],
+  "qualifications": [
+    "Attachment-condition display only. Local fixture flags are explicitly synthetic; no ratified DTO, persisted digest, upload proof or effective authority is established. The actual funding request still needs complete kind/amount/currency/reference/sealed tuple, current feature/allowance/MFA/one-open/request state and owner API guards.",
+    "Frontend02 section6A/domains29 RV-002 explicitly allow attached completed upload with scan pending at submission, while scan gates finance review. Backend09 section8 broad outage wording is retained but cannot flatten the specific funding submission/review distinction. Optional proofless policy seals null; no nonexistent upload to await.",
+    "Available scan status does not authorize preview/read or finance action. Actual entity-bound Files authorization, signed URLs/audit and sandboxed viewer remain unimplemented. No file picker/upload/preview/download/network/storage/clipboard/scan/digest/OCR/financial operation.",
+    "Server-provided used/blocked/quarantine/reuse outcomes remain separate. Scan success cannot override a blocked digest. Rejection_resubmittable and tenant-wide digest/blocklist race enforcement are backend obligations; no simulated source status transition is treated as actual rejection.",
+    "Caller owns identity/current policy/allowed contents; removed/unknown scope hides file metadata. Current-copy updates are presentation only, not policy changes. Full browser/AT/device/locale/privacy telemetry and real Auth/Files/provider/runtime gates remain open.",
+    "Five bounded aspects and20 full source contexts add no semantic-ledger facts.828/147/208/61/967exact195124 and SEM004agent attribution remain; B033sourcefinding has local034repair awaiting independent retest, B034software review separate."
+  ]
+}

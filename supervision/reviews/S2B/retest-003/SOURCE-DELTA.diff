@@ -1,0 +1,299 @@
+--- BASE/frontend/apps/agent-portal/src/main.tsx
++++ REQ003/frontend/apps/agent-portal/src/main.tsx
+@@ -21,7 +21,7 @@
+   <section id="data-states"><div className="section-heading"><h2>Data and recovery states</h2></div><div className="panel"><ChoiceField label="Review data state" value={state} options={['ready','loading','empty','stale','notfound','denied'].map(value=>({value,label:value}))} onChange={setState}/>
+     {state==='loading'?<Skeleton label="Loading authorized information…"/>:state==='empty'?<Notice title={t('empty')}>{t('emptyBody')}</Notice>:state==='stale'?<Notice title={t('stale')} tone="warning">{t('staleBody')}</Notice>:state==='notfound'?<Notice title={t('notfound')}>{t('notfoundBody')}</Notice>:state==='denied'?<Notice title={t('denied')}>{t('deniedBody')}</Notice>:<Notice title="Ready for review">This fixture contains no authenticated financial data.</Notice>}
+     <Button disabled>Financial action unavailable</Button></div></section>
+-  <DangerousDialog open={dialog} title="Confirm the exact amount" consequence="Confirm only after verifying that this exact amount arrived in your account." context={<><p><strong>{formatMoney('1000.00','ETB')}</strong></p><p>Player •••• 4321 · Bank transfer</p></>} affirmation="I verified this exact amount arrived in my account" auditNotice="A live confirmation must be authorized and recorded in the audit trail. This review sends no command." cancelLabel="Cancel" confirmLabel="Review confirmation" onClose={()=>setDialog(false)} onConfirm={()=>{setDialog(false);setNotice('Confirmation interaction reviewed. No payment was submitted.');}}/>
++  <DangerousDialog reviewedContextId="fixture-deposit-01-preview-1" open={dialog} title="Confirm the exact amount" consequence="Confirm only after verifying that this exact amount arrived in your account." context={<><p><strong>{formatMoney('1000.00','ETB')}</strong></p><p>Player •••• 4321 · Bank transfer</p></>} affirmation="I verified this exact amount arrived in my account" auditNotice="A live confirmation must be authorized and recorded in the audit trail. This review sends no command." cancelLabel="Cancel" confirmLabel="Review confirmation" onClose={()=>setDialog(false)} onConfirm={()=>{setDialog(false);setNotice('Confirmation interaction reviewed. No payment was submitted.');}}/>
+   <Drawer open={drawer} title="Notifications" description="Contract-only notification center. No realtime connection is active." onClose={()=>setDrawer(false)}><Notice title="No new notifications">New assignments and updates appear here.</Notice></Drawer>
+  <InteractionGallery/></AppFrame>;
+ }
+
+--- BASE/frontend/apps/backoffice/src/main.tsx
++++ REQ003/frontend/apps/backoffice/src/main.tsx
+@@ -7,6 +7,6 @@
+  <Notice title="Local component review">No staff session, permission or approved loss policy is active. These components do not execute an action.</Notice>
+  <section id="review" className="grid"><div className="panel"><p className="eyebrow">Severe confirmation pattern</p><h2>Debt write-off review</h2><p>The confirmation must explain the effect on the obligation and distinguish it from recovery or a float credit.</p><Notice title="Access and float do not change">Writing off debt does not record recovered money and does not automatically unblock the agent.</Notice><Button onClick={()=>setOpen(true)}>Review severe confirmation</Button><p className="hint" role="status">{reviewed?'Confirmation interaction reviewed. No approval or write-off was created.':''}</p></div><div className="panel"><h2>Authority and approval</h2><Timeline label="Required live gates" entries={[{label:'Permission and current MFA',detail:'Server authorization required for the exact command.'},{label:'Distinct maker and checker',detail:'Approvals must bind the sealed payload.'},{label:'Approved policy',detail:'Required before the mechanism can be enabled.'}]}/><StatusBadge label="Not enabled" tone="warning"/></div></section>
+  <section id="history" data-density={density}><div className="section-heading"><h2>History and density</h2><Button onClick={()=>setDensity(density==='comfortable'?'compact':'comfortable')}>{density==='comfortable'?'Use compact rows':'Use comfortable rows'}</Button></div><ResponsiveTable caption="Obligation display states · fixture" columns={['Disposition','Meaning','Float effect']} rows={[{key:'writtenoff',cells:[<StatusBadge label="Written off"/>,'Policy-approved loss resolution','No float change']},{key:'recovered',cells:[<StatusBadge label="Recovered" tone="positive"/>,'Separately verified external receipt','No float credit']}]}/></section>
+- <DangerousDialog severe open={open} title="Review full debt write-off" consequence="This resolves the selected obligation as written off. It does not recover money, change float or unblock the agent." context={<p>Selected obligation · Contract-only example</p>} affirmation="I understand that access and float do not change" auditNotice="A live request requires approved policy, current MFA, distinct approval and an immutable audit record." cancelLabel="Cancel" confirmLabel="Review affirmation" onClose={()=>setOpen(false)} onConfirm={()=>{setOpen(false);setReviewed(true);}}/>
++ <DangerousDialog reviewedContextId="fixture-writeoff-01-preview-1" severe open={open} title="Review full debt write-off" consequence="This resolves the selected obligation as written off. It does not recover money, change float or unblock the agent." context={<p>Selected obligation · Contract-only example</p>} affirmation="I understand that access and float do not change" auditNotice="A live request requires approved policy, current MFA, distinct approval and an immutable audit record." cancelLabel="Cancel" confirmLabel="Review affirmation" onClose={()=>setOpen(false)} onConfirm={()=>{setOpen(false);setReviewed(true);}}/>
+  </AppFrame>;}
+ createRoot(document.getElementById('root')!).render(<React.StrictMode><App/></React.StrictMode>);
+
+--- BASE/frontend/packages/design-system/src/primitives.tsx
++++ REQ003/frontend/packages/design-system/src/primitives.tsx
+@@ -29,7 +29,7 @@
+   return <article className="metric"><p>{label}</p><strong className="metric-value">{valid ? formatMoney(amount,currency) : state === 'NOT_CONFIGURED' ? 'Not configured' : 'Unavailable'}</strong><p className="hint">{basis}</p>{state === 'STALE' && <StatusBadge label="Stale" tone="warning"/>}{asOf && <p className="hint">{asOf}</p>}</article>;
+ }
+ export function ErrorSummary({title,errors}:{title:string;errors:readonly {id:string;text:string}[]}) {
+-  return <div className="notice notice--danger" role="alert"><strong>{title}</strong><ul>{errors.map(e=><li key={e.id}><a href={`#${e.id}`} onClick={()=>document.getElementById(e.id)?.focus()}>{e.text}</a></li>)}</ul></div>;
++  return <div className="notice notice--danger error-summary" role="alert"><strong>{title}</strong><ul>{errors.map(e=><li key={e.id}><a href={`#${e.id}`} onClick={()=>document.getElementById(e.id)?.focus()}>{e.text}</a></li>)}</ul></div>;
+ }
+ export function Tabs({label,items}:{label:string;items:readonly {id:string;label:string;content:ReactNode}[]}) {
+   const uid=useId(); const [current,setCurrent]=useState(items[0]?.id); const refs=useRef<(HTMLButtonElement|null)[]>([]);
+@@ -67,16 +67,26 @@
+   }}>
+     <div className="dialog-content"><h2 id={`${id}-title`}>{title}</h2><p id={`${id}-description`}>{description}</p>{children}</div></dialog>;
+ }
+-export function DangerousDialog({open,title,consequence,context,affirmation,auditNotice,cancelLabel,confirmLabel,onClose,onConfirm,severe=false,busy=false}:{
+-  open:boolean;title:string;consequence:string;context:ReactNode;affirmation:string;auditNotice:string;cancelLabel:string;confirmLabel:string;onClose:()=>void;onConfirm:()=>void;severe?:boolean;busy?:boolean;
+-}) {
++type DangerousDialogProps = {
++  reviewedContextId:string;open:boolean;title:string;consequence:string;context:ReactNode;affirmation:string;auditNotice:string;cancelLabel:string;confirmLabel:string;onClose:()=>void;onConfirm:()=>void;severe?:boolean;busy?:boolean;
++};
++/**
++ * Stable identity for the exact reviewed intent/preview and its consequences.
++ * Callers change it when amount, recipient, authority, preview or consequences change.
++ * It is not a ReactNode identity, request credential or proof of server authorization.
++ * Replacing the keyed dialog synchronously discards consent and focuses Cancel again.
++ */
++export function DangerousDialog(props:DangerousDialogProps) {
++  return <ReviewedDangerousDialog key={props.reviewedContextId} {...props}/>;
++}
++function ReviewedDangerousDialog({open,title,consequence,context,affirmation,auditNotice,cancelLabel,confirmLabel,onClose,onConfirm,severe=false,busy=false}:DangerousDialogProps) {
+   const [affirmed,setAffirmed]=useState(false);const id=useId();
+   useEffect(()=>{if(!open)setAffirmed(false);},[open]);
+   return <Modal open={open} title={title} description={consequence} onClose={onClose} severe={severe}>
+     <div className="dialog-context">{context}</div><p id={`${id}-consequence`}>{consequence}</p>
+     <label className="check-label"><input type="checkbox" checked={affirmed} disabled={busy} onChange={e=>setAffirmed(e.target.checked)}/><span>{affirmation}</span></label>
+     <p className="hint">{auditNotice}</p>{severe && <p className="hint">Escape cancels. Use Space to activate a focused button; Enter will not confirm.</p>}
+-    <div className="dialog-actions"><Button data-cancel="true" onClick={onClose} disabled={busy}>{cancelLabel}</Button><Button kind="danger" disabled={!affirmed||busy} onClick={onConfirm} aria-describedby={`${id}-consequence`}>{busy?'Checking result…':confirmLabel}</Button></div>
++    <div className="dialog-actions"><Button data-cancel="true" onClick={onClose} disabled={busy}>{cancelLabel}</Button><Button kind="danger" disabled={!affirmed||busy} onClick={()=>{if(affirmed&&!busy)onConfirm();}} aria-describedby={`${id}-consequence`}>{busy?'Checking result…':confirmLabel}</Button></div>
+   </Modal>;
+ }
+ /** The caller supplies only the server-masked projection; no hidden secret in DOM. */
+
+--- BASE/frontend/packages/design-system/src/styles.css
++++ REQ003/frontend/packages/design-system/src/styles.css
+@@ -6,6 +6,9 @@
+   * {box-sizing:border-box;} body {margin:0;} button,input,select,textarea {font:inherit;} button,a,input,select {touch-action:manipulation;} button {cursor:pointer;} a {color:var(--accent);text-underline-offset:4px;} p,h1,h2,h3 {margin-block:0 16px;} h1 {font-size:clamp(1.8rem,3vw,2.45rem);line-height:1.15;letter-spacing:-.045em;} h2 {font-size:1.25rem;letter-spacing:-.02em;} h3 {font-size:1rem;} :focus-visible {outline:3px solid var(--focus);outline-offset:4px;} [hidden] {display:none!important;} input,select {min-inline-size:0;max-inline-size:100%;} button:disabled {cursor:not-allowed;opacity:1;color:#626b6e;background:#e6e9e8;border-color:#c4cfce;} :where(p,span,strong,a,td,button,label) {overflow-wrap:anywhere;} @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important;}}
+ }
+ @layer components {
++  summary {min-block-size:var(--target);min-inline-size:var(--target);padding-block:10px;cursor:pointer;touch-action:manipulation;}
++  .error-summary a {display:flex;align-items:center;min-block-size:var(--target);min-inline-size:var(--target);padding-block:8px;}
++  .error-summary li+li {margin-block-start:4px;}
+   .spaced-panel {margin-block-start:24px;} .checkout-page main {padding:0;}
+   .sidebar :focus-visible {outline-color:#cbe6d7;}
+   .button:disabled {color:#626b6e;background:#e6e9e8;border-color:#c4cfce;cursor:not-allowed;}
+
+--- BASE/frontend/playwright.config.ts
++++ REQ003/frontend/playwright.config.ts
+@@ -2,5 +2,5 @@
+ export default defineConfig({testDir:'./tests/browser',fullyParallel:false,workers:1,timeout:30000,
+  reporter:[['list'],['json',{outputFile:'../delivery/ui/U00/browser-results.json'}]],
+  use:{browserName:'chromium',channel:process.platform==='win32'?'msedge':undefined,headless:true,trace:'retain-on-failure'},
+- webServer:['agent-portal','backoffice','saas-admin','iframe-checkout'].map((app,index)=>({command:`node tools/serve-artifacts.mjs ${app} ${4310+index}`,url:`http://127.0.0.1:${4310+index}`,reuseExistingServer:false,timeout:60000}))
++ webServer:[...['agent-portal','backoffice','saas-admin','iframe-checkout'].map((app,index)=>({command:`node tools/serve-artifacts.mjs ${app} ${4310+index}`,url:`http://127.0.0.1:${4310+index}`,reuseExistingServer:false,timeout:60000})),{command:'node tools/serve-dialog-harness.mjs',url:'http://127.0.0.1:4320',reuseExistingServer:false,timeout:60000}]
+ });
+
+--- BASE/frontend/playwright.repair.config.ts
++++ REQ003/frontend/playwright.repair.config.ts
+@@ -0,0 +1,5 @@
++import {defineConfig} from '@playwright/test';
++import base from './playwright.config';
++export default defineConfig({...base,
++ reporter:[['list'],['json',{outputFile:'../delivery/ui/U00/repair-browser-results.json'}]]
++});
+
+--- BASE/frontend/tests/browser/foundation-repairs.spec.ts
++++ REQ003/frontend/tests/browser/foundation-repairs.spec.ts
+@@ -0,0 +1,45 @@
++import {test,expect} from '@playwright/test';
++import {undersizedTargets} from './target-audit';
++
++for(const width of [390,800,1280]) {
++ test(`F01 links and disclosures meet 44px in default and error states at ${width}px`,async({page},testInfo)=>{
++  await page.setViewportSize({width,height:900});await page.goto('http://127.0.0.1:4310');
++  const defaultState=await undersizedTargets(page);
++  await page.getByRole('textbox',{name:'Amount (ETB)'}).fill('invalid');
++  await page.getByRole('button',{name:'Check input format'}).click();
++  const errorLink=page.getByRole('link',{name:'Use a decimal amount, for example 1000.00.'});
++  await expect(errorLink).toBeVisible();const errorState=await undersizedTargets(page);
++  await testInfo.attach('target-measurements',{body:JSON.stringify({width,defaultState,errorState},null,2),contentType:'application/json'});
++  await errorLink.click();await expect(page.getByRole('textbox',{name:'Amount (ETB)'})).toBeFocused();
++  const disclosure=page.locator('summary').filter({hasText:'Support details'});
++  await disclosure.focus();await page.keyboard.press('Enter');await expect(page.locator('details')).toHaveAttribute('open','');
++  await page.screenshot({path:testInfo.outputPath(`targets-${width}.png`),fullPage:true});
++  expect({defaultState,errorState}).toEqual({defaultState:[],errorState:[]});
++ });
++}
++
++for(const severe of [false,true]) {
++ test(`F02 ${severe?'severe':'standard'} consent binds reviewed identity and survives an unchanged rerender`,async({page})=>{
++  await page.goto(`http://127.0.0.1:4320/?severe=${severe}`);
++  const opener=page.getByRole('button',{name:'Open confirmation'});await opener.click();
++  const dialog=page.getByRole('dialog'),affirmation=dialog.getByRole('checkbox');
++  const confirm=dialog.getByRole('button',{name:'Confirm current preview',exact:true}),cancel=dialog.getByRole('button',{name:'Cancel',exact:true});
++  await expect(cancel).toBeFocused();await expect(confirm).toBeDisabled();
++  await affirmation.check();await dialog.getByRole('button',{name:'Rerender unchanged preview'}).click();
++  await expect(dialog.getByText('Rerenders: 1')).toBeVisible();await expect(affirmation).toBeChecked();await expect(confirm).toBeEnabled();
++  await dialog.getByRole('button',{name:'Apply changed preview'}).click();
++  await expect(dialog.getByText('200.00 ETB · Recipient B')).toBeVisible();await expect(affirmation).not.toBeChecked();await expect(confirm).toBeDisabled();
++  await dialog.getByRole('button',{name:'Restore earlier preview'}).click();
++  await expect(dialog.getByText('100.00 ETB · Recipient A')).toBeVisible();await expect(affirmation).not.toBeChecked();await expect(confirm).toBeDisabled();
++  await affirmation.check();await dialog.getByRole('button',{name:'Apply worse consequence'}).click();
++  await expect(dialog.getByText('Consequence revision: 1')).toBeVisible();await expect(affirmation).not.toBeChecked();await expect(confirm).toBeDisabled();
++  await affirmation.check();await confirm.focus();
++  if(severe){await page.keyboard.press('Enter');await expect(dialog).toBeVisible();await expect(page.getByRole('status')).toHaveText('Confirmations: 0');}
++  await page.keyboard.press('Tab');await expect(dialog.getByRole('button',{name:'Rerender unchanged preview'})).toBeFocused();
++  await page.keyboard.press('Shift+Tab');await expect(confirm).toBeFocused();
++  await page.keyboard.press('Escape');await expect(dialog).not.toBeVisible();await expect(opener).toBeFocused();
++  await opener.click();await expect(affirmation).not.toBeChecked();await expect(confirm).toBeDisabled();await expect(cancel).toBeFocused();
++  await affirmation.check();await confirm.focus();await page.keyboard.press('Space');await expect(dialog).not.toBeVisible();await expect(opener).toBeFocused();
++  await expect(page.getByRole('status')).toHaveText('Confirmations: 1');
++ });
++}
+
+--- BASE/frontend/tests/browser/foundations.spec.ts
++++ REQ003/frontend/tests/browser/foundations.spec.ts
+@@ -1,21 +1,26 @@
+ import {test,expect} from '@playwright/test';
+ import AxeBuilder from '@axe-core/playwright';
++import {interactiveTargets,undersizedTargets} from './target-audit';
+ const widths=[390,800,1280];
+ for(const [index,app] of ['agent-portal','backoffice','saas-admin','iframe-checkout'].entries()){
+  for(const width of widths){test(`${app} ${width}px: accessibility, parity and no storage`,async({page})=>{
+    await page.setViewportSize({width:1280,height:900});const response=await page.goto(`http://127.0.0.1:${4310+index}`);
+    expect(response?.headers()['content-security-policy']).toContain("frame-ancestors 'none'");
+    if(app!=='iframe-checkout')expect(response?.headers()['x-frame-options']).toBe('DENY');
+-   const controlNames=()=>page.locator('button:visible,input:visible,select:visible').evaluateAll(nodes=>nodes.map(n=>n.getAttribute('aria-label')||n.getAttribute('id')||n.textContent));
++   const controlNames=()=>page.locator(interactiveTargets).evaluateAll(nodes=>nodes.map(n=>n.getAttribute('aria-label')||n.getAttribute('id')||n.textContent));
+    const desktopControls=await controlNames();await page.setViewportSize({width,height:900});expect(await controlNames()).toEqual(desktopControls);
+    await expect(page.locator('h1')).toBeVisible();
+    const result=await new AxeBuilder({page}).withTags(['wcag2a','wcag2aa','wcag21aa']).analyze();
+    expect(result.violations.filter(v=>v.impact==='serious'||v.impact==='critical')).toEqual([]);
+    expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
+    expect(await page.evaluate(()=>({local:localStorage.length,session:sessionStorage.length}))).toEqual({local:0,session:0});
+-   const controls=await page.locator('button:visible,input:visible,select:visible').evaluateAll(nodes=>nodes.map(n=>({label:n.getAttribute('aria-label')||n.textContent,width:n.getBoundingClientRect().width,height:n.getBoundingClientRect().height})));
+-   expect(controls.filter(c=>c.width<43.9||c.height<43.9)).toEqual([]);
++   expect(await undersizedTargets(page)).toEqual([]);
+    await page.screenshot({path:`../delivery/ui/U00/screenshots/${app}-${width}.png`,fullPage:true});
++   if(app==='agent-portal'){
++    await page.getByRole('textbox',{name:'Amount (ETB)'}).fill('invalid');await page.getByRole('button',{name:'Check input format'}).click();
++    const errorControls=await controlNames();await page.setViewportSize({width:1280,height:900});expect(await controlNames()).toEqual(errorControls);
++    await page.setViewportSize({width,height:900});expect(await undersizedTargets(page)).toEqual([]);
++   }
+  });}
+ }
+ test('severe dialog: cancel first, trap, affirmation, Enter blocked, Escape and focus return',async({page})=>{
+
+--- BASE/frontend/tests/browser/target-audit.ts
++++ REQ003/frontend/tests/browser/target-audit.ts
+@@ -0,0 +1,10 @@
++import type {Page} from '@playwright/test';
++
++/** Includes navigation, error links and native disclosure controls, including disabled controls. */
++export const interactiveTargets = 'button:visible,input:visible,select:visible,textarea:visible,a[href]:visible,summary:visible,[role="button"]:visible';
++export async function undersizedTargets(page:Page) {
++  return page.locator(interactiveTargets).evaluateAll(nodes=>nodes.map(n=>({
++    element:n.tagName.toLowerCase(),label:n.getAttribute('aria-label')||n.textContent?.trim()||n.getAttribute('id'),
++    width:n.getBoundingClientRect().width,height:n.getBoundingClientRect().height
++  })).filter(n=>n.width<44||n.height<44));
++}
+
+--- BASE/frontend/tests/harness/dialog/index.html
++++ REQ003/frontend/tests/harness/dialog/index.html
+@@ -0,0 +1 @@
++<!doctype html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>DangerousDialog regression harness</title></head><body><div id="root"></div><script type="module" src="/main.tsx"></script></body></html>
+
+--- BASE/frontend/tests/harness/dialog/main.tsx
++++ REQ003/frontend/tests/harness/dialog/main.tsx
+@@ -0,0 +1,16 @@
++import React,{useState} from 'react';
++import {createRoot} from 'react-dom/client';
++import {Button,DangerousDialog} from '@lalapay/design-system';
++import '@lalapay/design-system/styles.css';
++
++/** Isolated synthetic regression harness; never included in any app build. */
++function Harness(){
++ const [open,setOpen]=useState(false),[preview,setPreview]=useState('A'),[revision,setRevision]=useState(0),[renders,setRenders]=useState(0),[confirmations,setConfirmations]=useState(0);
++ const severe=new URLSearchParams(location.search).get('severe')==='true';
++ return <main><h1>DangerousDialog regression harness</h1><Button onClick={()=>setOpen(true)}>Open confirmation</Button><p role="status">Confirmations: {confirmations}</p>
++  <DangerousDialog open={open} severe={severe} reviewedContextId={`synthetic-intent:${preview}:consequence:${revision}`} title="Review current preview" consequence={revision?'The revised preview has a greater recovery consequence.':'Review the amount and recipient before confirming.'}
++   context={<><p>{preview==='A'?'100.00 ETB · Recipient A':'200.00 ETB · Recipient B'}</p><p>Rerenders: {renders}</p><p>Consequence revision: {revision}</p><div className="inline"><Button onClick={()=>setRenders(n=>n+1)}>Rerender unchanged preview</Button><Button onClick={()=>setPreview('B')}>Apply changed preview</Button><Button onClick={()=>setPreview('A')}>Restore earlier preview</Button><Button onClick={()=>setRevision(n=>n+1)}>Apply worse consequence</Button></div></>}
++   affirmation="I reviewed this exact context" auditNotice="Synthetic component test; no request is sent." cancelLabel="Cancel" confirmLabel="Confirm current preview" onClose={()=>setOpen(false)} onConfirm={()=>{setConfirmations(n=>n+1);setOpen(false);}}/>
++ </main>;
++}
++createRoot(document.getElementById('root')!).render(<React.StrictMode><Harness/></React.StrictMode>);
+
+--- BASE/frontend/tools/run-repair-003.py
++++ REQ003/frontend/tools/run-repair-003.py
+@@ -0,0 +1,69 @@
++"""Retain before/after evidence in fresh isolated workspaces; never overwrite prior runs."""
++from pathlib import Path
++import datetime,hashlib,json,shutil,subprocess,sys
++
++FRONTEND=Path(__file__).resolve().parents[1]
++ROOT=FRONTEND.parent
++phase=sys.argv[1]
++if phase not in ('before','after','default'):raise SystemExit('Use before, after or default')
++stamp=datetime.datetime.now(datetime.timezone.utc).strftime('%Y%m%dT%H%M%SZ')
++name=f'{phase}-{stamp}'
++run=FRONTEND/'.verification'/f'repair-003-{name}'
++work=run/'frontend'
++evidence=ROOT/'delivery/ui/U00/repair-003'/name
++evidence.mkdir(parents=True,exist_ok=False)
++shutil.copytree(FRONTEND,work,ignore=shutil.ignore_patterns('node_modules','.verification','dist','test-results','playwright-report','__pycache__'))
++(run/'delivery/ui/U00').mkdir(parents=True)
++source_relative=Path('implementation-playbook-1.0.0/reference/baseline-2.1.0/docs-engineering/api/09-ERROR-CATALOG.md')
++(run/source_relative).parent.mkdir(parents=True)
++shutil.copyfile(ROOT/source_relative,run/source_relative)
++(evidence/'SOURCE-INPUT.json').write_text(json.dumps({'path':source_relative.as_posix(),'sha256':hashlib.sha256((run/source_relative).read_bytes()).hexdigest(),'purpose':'Frozen source read directly by the existing catalog unit test; identical baseline 2.1.0 source retained.'},indent=2)+'\n',encoding='utf-8')
++link_script="""
++import {mkdir,readdir,stat,symlink,copyFile} from 'node:fs/promises';
++import path from 'node:path';
++const [source,target]=process.argv.slice(1);
++await mkdir(path.join(target,'node_modules','@lalapay'),{recursive:true});
++for(const item of await readdir(path.join(source,'node_modules'))){
++ if(item==='@lalapay')continue;
++ const from=path.join(source,'node_modules',item),to=path.join(target,'node_modules',item);
++ if((await stat(from)).isDirectory())await symlink(from,to,'junction');else await copyFile(from,to);
++}
++for(const name of ['design-system','api-client','realtime-client','shared-utils'])await symlink(path.join(target,'packages',name),path.join(target,'node_modules','@lalapay',name),'junction');
++"""
++subprocess.run([shutil.which('node'),'--input-type=module','-e',link_script,str(FRONTEND),str(work)],check=True)
++def manifest():
++ return {p.relative_to(work).as_posix():hashlib.sha256(p.read_bytes()).hexdigest() for p in work.rglob('*') if p.is_file() and not any(part in p.parts for part in ['node_modules','dist','test-results','__pycache__','.vite'])}
++inputs=manifest()
++(evidence/'INPUT-MANIFEST.json').write_text(json.dumps(inputs,indent=2)+'\n',encoding='utf-8')
++reused_build=None
++if phase=='default':
++ prior=ROOT/'delivery/ui/U00/repair-003/after-20260909T014653Z'
++ prior_inputs=json.loads((prior/'INPUT-MANIFEST.json').read_text(encoding='utf-8'))
++ build_inputs=[p for p in prior_inputs if p.startswith(('apps/','packages/')) or p in ('package.json','package-lock.json','tsconfig.json','.npmrc')]
++ if any(inputs.get(p)!=prior_inputs[p] for p in build_inputs):raise SystemExit('Cannot reuse artifacts after a build input change')
++ if json.loads((prior/'RESULTS.json').read_text(encoding='utf-8'))['status']!='PASS_SCOPED':raise SystemExit('Prior artifacts were not verified')
++ for app in ['agent-portal','backoffice','saas-admin','iframe-checkout']:shutil.copytree(prior/'built'/app/'dist',work/'apps'/app/'dist')
++ reused_build={'evidence':prior.relative_to(ROOT).as_posix(),'resultsSha256':hashlib.sha256((prior/'RESULTS.json').read_bytes()).hexdigest(),'unchangedBuildInputs':build_inputs}
++commands=([['npm','run','build'],['npm','exec','--','playwright','test','foundation-repairs.spec.ts','--config','playwright.repair.config.ts']] if phase=='before' else [
++ ['npm','run','typecheck'],['npm','run','check:boundaries'],['npm','test'],['npm','run','build'],['npm','run','check:artifacts'],['npm','exec','--','playwright','test','--config','playwright.repair.config.ts']])
++if phase=='default':commands=[['npm','run','typecheck'],['npm','run','test:browser']]
++results=[]
++for i,command in enumerate(commands,1):
++ start=datetime.datetime.now(datetime.timezone.utc).isoformat()
++ result=subprocess.run([shutil.which(command[0]),*command[1:]],cwd=work,capture_output=True)
++ # Save raw streams without decode/re-encode replacement or invented combined ordering.
++ stdout=f'{i:02d}-stdout.log';stderr=f'{i:02d}-stderr.log'
++ (evidence/stdout).write_bytes(result.stdout);(evidence/stderr).write_bytes(result.stderr)
++ row={'command':command,'cwd':str(work),'start':start,'end':datetime.datetime.now(datetime.timezone.utc).isoformat(),'exitCode':result.returncode,'stdout':stdout,'stderr':stderr}
++ results.append(row);print(json.dumps(row),flush=True)
++ (evidence/'COMMANDS.json').write_text(json.dumps(results,indent=2)+'\n',encoding='utf-8')
++ if result.returncode:break
++changed=[p for p,h in inputs.items() if not (work/p).exists() or hashlib.sha256((work/p).read_bytes()).hexdigest()!=h]
++shutil.copytree(run/'delivery/ui/U00',evidence/'artifacts')
++if (work/'test-results').exists():shutil.copytree(work/'test-results',evidence/'test-results')
++if phase in ('after','default'):
++ for app in ['agent-portal','backoffice','saas-admin','iframe-checkout']:
++  if (work/'apps'/app/'dist').exists():shutil.copytree(work/'apps'/app/'dist',evidence/'built'/app/'dist')
++report={'phase':phase,'inputManifestSha256':hashlib.sha256((evidence/'INPUT-MANIFEST.json').read_bytes()).hexdigest(),'commands':results,'changedInputs':changed,'reusedBuild':reused_build,'status':'EXPECTED_FAILURE_EVIDENCE' if phase=='before' else ('PASS_SCOPED' if len(results)==len(commands) and all(r['exitCode']==0 for r in results) and not changed else 'INCOMPLETE_OR_FAILED'),'limitations':['Synthetic UI fixtures and local Edge browser only','Does not establish endpoint intent/preview identity contracts, authorization or execution','No manual screen-reader, real device or deployed host qualification']}
++(evidence/'RESULTS.json').write_text(json.dumps(report,indent=2)+'\n',encoding='utf-8')
++print(json.dumps({'evidence':str(evidence),'status':report['status'],'changedInputs':changed}),flush=True)
+
+--- BASE/frontend/tools/serve-dialog-harness.mjs
++++ REQ003/frontend/tools/serve-dialog-harness.mjs
+@@ -0,0 +1,4 @@
++/** Local test-only Vite harness. Not an app entry or a production host. */
++import {createServer} from 'vite';
++const server=await createServer({configFile:false,root:'tests/harness/dialog',server:{host:'127.0.0.1',port:4320,strictPort:true}});
++await server.listen();

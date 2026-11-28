@@ -1,0 +1,86 @@
+{
+  "at_utc": "2026-09-09T07:10:34.125311+00:00",
+  "platform": "Windows-11-10.0.26200-SP0",
+  "python": "3.14.3 (tags/v3.14.3:323c59a, Feb  3 2026, 16:04:56) [MSC v.1944 64 bit (AMD64)]",
+  "scope": "ACTUAL_HOST_PUBLIC_SCRATCH_READ_WRITE_ONLY_NO_LINUX_QUALIFICATION",
+  "directory": "evidence/registry-fs-tests/20260909T071034113248",
+  "files": [
+    {
+      "path": "evidence/registry-fs-tests/20260909T071034113248/complete.jsonl",
+      "bytes": 2041,
+      "sha256": "cc792b33efddaa120b4d3eae41df420d55a8fb59d3ca6f61979204844bf9f1f0",
+      "disposition": "VALID_PREFIX_PENDING_UNVERIFIED",
+      "safe_records": 4,
+      "pending_ownership": true,
+      "identity_conflicts": [],
+      "tail_completeness": "NOT_PROVEN_WITHOUT_INDEPENDENT_EXPECTED_TIP",
+      "unchanged_after_replay_and_denied_recreate": true
+    },
+    {
+      "path": "evidence/registry-fs-tests/20260909T071034113248/partial-tail.jsonl",
+      "bytes": 2319,
+      "sha256": "4a38e6bd2e3c572423ea4e5c265726413c3a15fd514b37cf1861aef605549084",
+      "disposition": "DAMAGED_OR_UNCERTAIN_PENDING",
+      "safe_records": 4,
+      "pending_ownership": true,
+      "identity_conflicts": [],
+      "tail_completeness": "NOT_PROVEN_WITHOUT_INDEPENDENT_EXPECTED_TIP",
+      "unchanged_after_replay_and_denied_recreate": true
+    },
+    {
+      "path": "evidence/registry-fs-tests/20260909T071034113248/identity-conflict.jsonl",
+      "bytes": 2598,
+      "sha256": "9b1d4856a98d52571cb463f8fdbad06feaf251cbe8fff97ff63021302f733917",
+      "disposition": "VALID_PREFIX_PENDING_UNVERIFIED",
+      "safe_records": 5,
+      "pending_ownership": true,
+      "identity_conflicts": [
+        "55555555555555555555555555555555"
+      ],
+      "tail_completeness": "NOT_PROVEN_WITHOUT_INDEPENDENT_EXPECTED_TIP",
+      "unchanged_after_replay_and_denied_recreate": true
+    },
+    {
+      "path": "evidence/registry-fs-tests/20260909T071034113248/unknown-tail.jsonl",
+      "bytes": 2073,
+      "sha256": "76c81661cbc0d4c73b80d724d6f9662184af4d7a2de797f6769599c17b1a6fda",
+      "disposition": "DAMAGED_OR_UNCERTAIN_PENDING",
+      "safe_records": 4,
+      "pending_ownership": true,
+      "identity_conflicts": [],
+      "tail_completeness": "NOT_PROVEN_WITHOUT_INDEPENDENT_EXPECTED_TIP",
+      "unchanged_after_replay_and_denied_recreate": true
+    },
+    {
+      "path": "evidence/registry-fs-tests/20260909T071034113248/whole-record-suffix-loss.jsonl",
+      "bytes": 1484,
+      "sha256": "f7c2f286892cda3fea9ce04b3b15a3f12fc65928397cd0da6986271cbcbb4faf",
+      "disposition": "VALID_PREFIX_PENDING_UNVERIFIED",
+      "safe_records": 3,
+      "pending_ownership": true,
+      "identity_conflicts": [],
+      "tail_completeness": "NOT_PROVEN_WITHOUT_INDEPENDENT_EXPECTED_TIP",
+      "unchanged_after_replay_and_denied_recreate": true
+    },
+    {
+      "path": "evidence/registry-fs-tests/20260909T071034113248/empty-create-failure.jsonl",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "disposition": "DAMAGED_OR_UNCERTAIN_PENDING",
+      "safe_records": 0,
+      "pending_ownership": true,
+      "identity_conflicts": [],
+      "tail_completeness": "NOT_PROVEN_WITHOUT_INDEPENDENT_EXPECTED_TIP",
+      "unchanged_after_replay_and_denied_recreate": true
+    }
+  ],
+  "exclusive_create_outcomes": [
+    "CREATED",
+    "EXISTING_DENIED"
+  ],
+  "adapter_disposition": "REGISTRY_LINUX_ADAPTER_UNAVAILABLE",
+  "cleanup": "ALL_PUBLIC_TEST_FILES_RETAINED_NO_DELETE",
+  "linux_nofollow_permissions_fsync_flock_crash_qualification": "NOT_RUN",
+  "operational_resources_or_material": "NONE",
+  "effect_authority": "NONE"
+}

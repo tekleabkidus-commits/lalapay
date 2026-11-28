@@ -1,0 +1,956 @@
+{
+  "screens": [
+    {
+      "screenId": "UIINV-BO-051",
+      "title": "Debt Write-offs list",
+      "fields": 12,
+      "actions": 2
+    },
+    {
+      "screenId": "UIINV-BO-052",
+      "title": "Debt case / approval / retry",
+      "fields": 8,
+      "actions": 7
+    },
+    {
+      "screenId": "UIINV-BO-053",
+      "title": "Debt policies",
+      "fields": 5,
+      "actions": 4
+    },
+    {
+      "screenId": "UIINV-BO-054",
+      "title": "Evaluate outstanding obligations",
+      "fields": 9,
+      "actions": 1
+    },
+    {
+      "screenId": "UIINV-BO-055",
+      "title": "External recovery proposal / review",
+      "fields": 6,
+      "actions": 4
+    },
+    {
+      "screenId": "UIINV-BO-056",
+      "title": "Recovery receipt / mark disputed",
+      "fields": 6,
+      "actions": 1
+    }
+  ],
+  "fields": [
+    {
+      "screenId": "UIINV-BO-051",
+      "name": "original obligation/entry",
+      "sourceUnits": [
+        "SRC072-U0053",
+        "SRC011-U0047",
+        "SRC068-U0014"
+      ],
+      "originalObjectSha256": "6652ce481d0c827f1df779974ada85f49a1550c99237b8340a2ec375c3a3afc5",
+      "sourceMeaning": "PASS_SCOPED",
+      "dto": "UNRATIFIED"
+    },
+    {
+      "screenId": "UIINV-BO-051",
+      "name": "agent",
+      "sourceUnits": [
+        "SRC072-U0053",
+        "SRC011-U0047",
+        "SRC068-U0014"
+      ],
+      "originalObjectSha256": "83e948e534f77ac07845ae600db2a9d678a4fb91d144667fec3d88111a0a18ee",
+      "sourceMeaning": "PASS_SCOPED",
+      "dto": "UNRATIFIED"
+    },
+    {
+      "screenId": "UIINV-BO-051",
+      "name": "original amount",
+      "sourceUnits": [
+        "SRC072-U0053",
+        "SRC011-U0047",
+        "SRC068-U0014",
+        "SRC077-U0033"
+      ],
+      "originalObjectSha256": "51390d34638e7466ff8401bf9faf09d94eafc4cfd2c4e97457b7031fc2d92251",
+      "sourceMeaning": "PASS_SCOPED",
+      "dto": "UNRATIFIED"
+    },
+    {
+      "screenId": "UIINV-BO-051",
+      "name": "full remaining amount",
+      "sourceUnits": [
+        "SRC072-U0053",
+        "SRC011-U0047",
+        "SRC068-U0014"
+      ],
+      "originalObjectSha256": "ee8348dc7f005fb7d5daa94b3739882c5ddfd832a2cef83eea345889d445df02",
+      "sourceMeaning": "PASS_SCOPED",
+      "dto": "UNRATIFIED"
+    },
+    {
+      "screenId": "UIINV-BO-051",
+      "name": "age",
+      "sourceUnits": [
+        "SRC072-U0053",
+        "SRC011-U0047",
+        "SRC068-U0014",
+        "SRC068-U0061"
+      ],
+      "originalObjectSha256": "91a6cec0bfbfa0b2dfdb767c9a09e4c20e9ac74e1cd0ac55d2a40506a509fd37",
+      "sourceMeaning": "PASS_SCOPED",
+      "dto": "UNRATIFIED"
+    },
+    {
+      "screenId": "UIINV-BO-051",
+      "name": "recovery efforts",
+      "sourceUnits": [
+        "SRC072-U0053",
+        "SRC011-U0047",
+        "SRC068-U0014",
+        "SRC068-U0025"
+      ],
+      "originalObjectSha256": "4a4ea66be5d8e5c3c8eb09e4bafca312abd97dcb37f7f7eafae3f2a17529abed",
+      "sourceMeaning": "PASS_SCOPED",
+      "dto": "UNRATIFIED"
+    },
+    {
+      "screenId": "UIINV-BO-051",
+      "name": "immutable evidence",
+      "sourceUnits": [
+        "SRC072-U0053",
+        "SRC011-U0047",
+        "SRC068-U0014",
+        "SRC125-U0059"
+      ],
+      "originalObjectSha256": "7941cdc0a9276f788a30aae04f4289af861f64b6aa352515a7ca166238d5e068",
+      "sourceMeaning": "PASS_SCOPED",
+      "dto": "UNRATIFIED"
+    },
+    {
+      "screenId": "UIINV-BO-051",
+      "name": "policy version",
+      "sourceUnits": [
+        "SRC072-U0053",
+        "SRC011-U0047",
+        "SRC068-U0014",
+        "SRC068-U0011"
+      ],
+      "originalObjectSha256": "c08d38a290b2209be2948ee2d80e367a761a55274ee00e76883c6eacea25c4d3",
+      "sourceMeaning": "PASS_SCOPED",
+      "dto": "UNRATIFIED"
+    },
+    {
+      "screenId": "UIINV-BO-051",
+      "name": "loss bearer",
+      "sourceUnits": [
+        "SRC072-U0053",
+        "SRC011-U0047",
+        "SRC068-U0014",
+        "SRC068-U0010"
+      ],
+      "originalObjectSha256": "f41fc1288aac9bde1b8e73c1c469e52d1719599366ddfc098bfc20b82ed59f92",
+      "sourceMeaning": "PASS_SCOPED",
+      "dto": "UNRATIFIED"
+    },
+    {
+      "screenId": "UIINV-BO-051",
+      "name": "maker/checker",
+      "sourceUnits": [
+        "SRC072-U0053",
+        "SRC011-U0047",
+        "SRC068-U0014",
+        "SRC068-U0029"
+      ],
+      "originalObjectSha256": "f7750b5825cd1f972ec49177fcffbb327e747cad63d4daba661c8b376f0f2883",
+      "sourceMeaning": "PASS_SCOPED",
+      "dto": "UNRATIFIED"
+    },
+    {
+      "screenId": "UIINV-BO-051",
+      "name": "timeline",
+      "sourceUnits": [
+        "SRC072-U0053",
+        "SRC011-U0047",
+        "SRC068-U0014",
+        "SRC068-U0060"
+      ],
+      "originalObjectSha256": "3b4f40a09354d3072bba2868473da5a9f850a85e402afc8139b01f8d528119db",
+      "sourceMeaning": "PASS_SCOPED",
+      "dto": "UNRATIFIED"
+    },
+    {
+      "screenId": "UIINV-BO-051",
+      "name": "state",
+      "sourceUnits": [
+        "SRC072-U0053",
+        "SRC011-U0047",
+        "SRC068-U0014",
+        "SRC068-U0017",
+        "SRC068-U0018",
+        "SRC068-U0019",
+        "SRC068-U0020",
+        "SRC068-U0021",
+        "SRC068-U0022",
+        "SRC068-U0023"
+      ],
+      "originalObjectSha256": "d3f7934440338baec8f6080a501cda5fc9ba3aa7215ac86f6a5b23c060ee7a75",
+      "sourceMeaning": "PASS_SCOPED",
+      "dto": "UNRATIFIED"
+    },
+    {
+      "screenId": "UIINV-BO-052",
+      "name": "full remaining amount NO_PARTIAL",
+      "sourceUnits": [
+        "SRC011-U0048",
+        "SRC068-U0014"
+      ],
+      "originalObjectSha256": "2a09fce4fab4034897c908c19e551363a854e3d10515547e4a1501259dea46c3",
+      "sourceMeaning": "PASS_SCOPED",
+      "dto": "UNRATIFIED"
+    },
+    {
+      "screenId": "UIINV-BO-052",
+      "name": "original source",
+      "sourceUnits": [
+        "SRC068-U0014",
+        "SRC011-U0047"
+      ],
+      "originalObjectSha256": "d131669bb95479ff2e2bdba610016e27414f460c7ab4b86896e41d74a8058eee",
+      "sourceMeaning": "PASS_SCOPED",
+      "dto": "UNRATIFIED"
+    },
+    {
+      "screenId": "UIINV-BO-052",
+      "name": "recovery efforts/evidence",
+      "sourceUnits": [
+        "SRC125-U0060",
+        "SRC011-U0051",
+        "SRC068-U0025"
+      ],
+      "originalObjectSha256": "586eb11a0116a670a689a2199297f46fd284ce39f327e799dd222d007f393904",
+      "sourceMeaning": "PASS_SCOPED",
+      "dto": "UNRATIFIED"
+    },
+    {
+      "screenId": "UIINV-BO-052",
+      "name": "reason",
+      "sourceUnits": [
+        "SRC011-U0048",
+        "SRC068-U0025"
+      ],
+      "originalObjectSha256": "36dcf59cf75d3f1047da5d86e5fb1754cd05961998c872951df8abdbf9431e00",
+      "sourceMeaning": "PASS_SCOPED",
+      "dto": "UNRATIFIED"
+    },
+    {
+      "screenId": "UIINV-BO-052",
+      "name": "policy/loss bearer",
+      "sourceUnits": [
+        "SRC072-U0052",
+        "SRC068-U0010",
+        "SRC068-U0011"
+      ],
+      "originalObjectSha256": "f376ce9009a338c062d45fc48ce6450f84992d2b1c75185bc9b50befc0d5de70",
+      "sourceMeaning": "PASS_SCOPED",
+      "dto": "UNRATIFIED"
+    },
+    {
+      "screenId": "UIINV-BO-052",
+      "name": "sealed payload PRIVATE",
+      "sourceUnits": [
+        "SRC068-U0025",
+        "SRC011-U0031",
+        "SRC077-U0021"
+      ],
+      "originalObjectSha256": "b22b902aa2adbb031b48fcf50acd8f88c3df5efb00d4771bb12f4318801b916b",
+      "sourceMeaning": "PASS_SCOPED",
+      "dto": "UNRATIFIED"
+    },
+    {
+      "screenId": "UIINV-BO-052",
+      "name": "checker",
+      "sourceUnits": [
+        "SRC068-U0029",
+        "SRC068-U0036"
+      ],
+      "originalObjectSha256": "40cb8b5042752fd6c024354f8ef722ce6d68cfd9e876058cb9968662cbb6a3b9",
+      "sourceMeaning": "PASS_SCOPED",
+      "dto": "UNRATIFIED"
+    },
+    {
+      "screenId": "UIINV-BO-052",
+      "name": "execution state",
+      "sourceUnits": [
+        "SRC068-U0019",
+        "SRC068-U0043",
+        "SRC068-U0046",
+        "SRC068-U0050"
+      ],
+      "originalObjectSha256": "0c41b69ad5541ac3405f4d20b04a3b271aa54121ae1da024dd0099e57d78eed0",
+      "sourceMeaning": "PASS_SCOPED",
+      "dto": "UNRATIFIED"
+    },
+    {
+      "screenId": "UIINV-BO-053",
+      "name": "immutable policy version",
+      "sourceUnits": [
+        "SRC068-U0011",
+        "SRC011-U0052",
+        "SRC011-U0053"
+      ],
+      "originalObjectSha256": "9618ba1c0430d9468d38b947b9223cd654f5ffc7f2e0ae68815f15daf5c08554",
+      "sourceMeaning": "PASS_SCOPED",
+      "dto": "UNRATIFIED"
+    },
+    {
+      "screenId": "UIINV-BO-053",
+      "name": "loss-bearing party",
+      "sourceUnits": [
+        "SRC068-U0010",
+        "SRC125-U0062"
+      ],
+      "originalObjectSha256": "22a85020178936607df710cf508b3d24d0036678f3d0c37a47260a8687d3c4de",
+      "sourceMeaning": "PASS_SCOPED",
+      "dto": "UNRATIFIED"
+    },
+    {
+      "screenId": "UIINV-BO-053",
+      "name": "authority evidence",
+      "sourceUnits": [
+        "SRC068-U0010",
+        "SRC125-U0062"
+      ],
+      "originalObjectSha256": "119a51414044f76097ad0517f73601fade1e9f8c183adb04f4f7881542e7a959",
+      "sourceMeaning": "PASS_SCOPED",
+      "dto": "UNRATIFIED"
+    },
+    {
+      "screenId": "UIINV-BO-053",
+      "name": "enablement",
+      "sourceUnits": [
+        "SRC068-U0009",
+        "SRC068-U0010",
+        "SRC068-U0012"
+      ],
+      "originalObjectSha256": "fc161ab41e85f2002dff68ce8310461ed23c1370d3eb73f615656eaa5fbf1ca2",
+      "sourceMeaning": "PASS_SCOPED",
+      "dto": "UNRATIFIED"
+    },
+    {
+      "screenId": "UIINV-BO-053",
+      "name": "distinct holders",
+      "sourceUnits": [
+        "SRC068-U0011",
+        "SRC072-U0052",
+        "SRC125-U0062"
+      ],
+      "originalObjectSha256": "4e2877bb39f8481aad4f0737aca57ddcdabea4b0097c5401f8e613c1d43edd9f",
+      "sourceMeaning": "PASS_SCOPED",
+      "dto": "UNRATIFIED"
+    },
+    {
+      "screenId": "UIINV-BO-054",
+      "name": "agent ref",
+      "sourceUnits": [
+        "SRC011-U0046",
+        "SRC011-U0062"
+      ],
+      "originalObjectSha256": "90e4fd5454178b296bd4e7d7d84934fe0019f6e9a388671ae66ea8228ef496be",
+      "sourceMeaning": "PASS_SCOPED",
+      "dto": "UNRATIFIED"
+    },
+    {
+      "screenId": "UIINV-BO-054",
+      "name": "operation ref",
+      "sourceUnits": [
+        "SRC011-U0046",
+        "SRC011-U0062"
+      ],
+      "originalObjectSha256": "dee6b0bc8ef2b4b744793e278151b4e2645c7514d069828c3d524859ebc207e2",
+      "sourceMeaning": "PASS_SCOPED",
+      "dto": "UNRATIFIED"
+    },
+    {
+      "screenId": "UIINV-BO-054",
+      "name": "reason",
+      "sourceUnits": [
+        "SRC011-U0046",
+        "SRC011-U0062"
+      ],
+      "originalObjectSha256": "18168d054b95ca2a0848b5ca6d432adf3b50a775e02ce286497f0fbddce57802",
+      "sourceMeaning": "PASS_SCOPED",
+      "dto": "UNRATIFIED"
+    },
+    {
+      "screenId": "UIINV-BO-054",
+      "name": "outcome",
+      "sourceUnits": [
+        "SRC011-U0062"
+      ],
+      "originalObjectSha256": "7cc6fc3644e22b0c76e5620dbabf2ce7b5d803cc1989b43250133c34bb56ac88",
+      "sourceMeaning": "PASS_SCOPED",
+      "dto": "UNRATIFIED"
+    },
+    {
+      "screenId": "UIINV-BO-054",
+      "name": "posted items",
+      "sourceUnits": [
+        "SRC011-U0062"
+      ],
+      "originalObjectSha256": "f04e21834bb679bed5753e4dc26ffb7792aa3b421be3bfbe2e141e4ec0bf27e6",
+      "sourceMeaning": "PASS_SCOPED",
+      "dto": "UNRATIFIED"
+    },
+    {
+      "screenId": "UIINV-BO-054",
+      "name": "stopped obligation ref",
+      "sourceUnits": [
+        "SRC011-U0062"
+      ],
+      "originalObjectSha256": "8fe80847fdf8fe6c3a979dd71a88d6a0090c8634d883c187fca46976d9cff268",
+      "sourceMeaning": "PASS_SCOPED",
+      "dto": "UNRATIFIED"
+    },
+    {
+      "screenId": "UIINV-BO-054",
+      "name": "AVAILABLE before/after",
+      "sourceUnits": [
+        "SRC011-U0062",
+        "SRC077-U0017",
+        "SRC077-U0033"
+      ],
+      "originalObjectSha256": "afb1850b245d2ca6c749e5bb63fae7a789cc59918c996b2192f322952f765491",
+      "sourceMeaning": "PASS_SCOPED",
+      "dto": "UNRATIFIED"
+    },
+    {
+      "screenId": "UIINV-BO-054",
+      "name": "currency",
+      "sourceUnits": [
+        "SRC011-U0062",
+        "SRC077-U0033"
+      ],
+      "originalObjectSha256": "eb9b7a4de2f88734712c4b50875ff3151a070b23f3f2a5e8992e7a70a8982004",
+      "sourceMeaning": "PASS_SCOPED",
+      "dto": "UNRATIFIED"
+    },
+    {
+      "screenId": "UIINV-BO-054",
+      "name": "executed time",
+      "sourceUnits": [
+        "SRC011-U0062"
+      ],
+      "originalObjectSha256": "61214f1da72a79617cef894838570d14648a8a99097069c0e3bed7ae8c4fb7f4",
+      "sourceMeaning": "PASS_SCOPED",
+      "dto": "UNRATIFIED"
+    },
+    {
+      "screenId": "UIINV-BO-055",
+      "name": "full external receipt amount",
+      "sourceUnits": [
+        "SRC068-U0054",
+        "SRC068-U0055",
+        "SRC068-U0056"
+      ],
+      "originalObjectSha256": "fa7e57ff14470549fb704e3946125b4cdbc2978de159628dfd3fcc727991b063",
+      "sourceMeaning": "PASS_SCOPED",
+      "dto": "UNRATIFIED"
+    },
+    {
+      "screenId": "UIINV-BO-055",
+      "name": "evidence",
+      "sourceUnits": [
+        "SRC068-U0054",
+        "SRC068-U0055"
+      ],
+      "originalObjectSha256": "f869ee29e00d504d95bed98879d7c810a6f317407c53a26c6f85aa45a35d64a6",
+      "sourceMeaning": "PASS_SCOPED",
+      "dto": "UNRATIFIED"
+    },
+    {
+      "screenId": "UIINV-BO-055",
+      "name": "separate approved recovery policy",
+      "sourceUnits": [
+        "SRC068-U0054",
+        "SRC068-U0055"
+      ],
+      "originalObjectSha256": "136e884ff878f155b0a7febfffb9205428297f4da319c4df6eaa5ebea367c957",
+      "sourceMeaning": "PASS_SCOPED",
+      "dto": "UNRATIFIED"
+    },
+    {
+      "screenId": "UIINV-BO-055",
+      "name": "reason",
+      "sourceUnits": [
+        "SRC068-U0055",
+        "SRC068-U0058"
+      ],
+      "originalObjectSha256": "a337dfecf0f4fc10d44f2ff0cf9740b0ffc6693dc82fdb2ba65d0deb97bc81f7",
+      "sourceMeaning": "PASS_SCOPED",
+      "dto": "UNRATIFIED"
+    },
+    {
+      "screenId": "UIINV-BO-055",
+      "name": "maker/checker",
+      "sourceUnits": [
+        "SRC068-U0055",
+        "SRC011-U0064"
+      ],
+      "originalObjectSha256": "78af263824423bc5358f60b5df12c4c8af1176c7ad4c558902f58e0f0ec8685c",
+      "sourceMeaning": "PASS_SCOPED",
+      "dto": "UNRATIFIED"
+    },
+    {
+      "screenId": "UIINV-BO-055",
+      "name": "receipt state",
+      "sourceUnits": [
+        "SRC068-U0055",
+        "SRC068-U0056",
+        "SRC068-U0057"
+      ],
+      "originalObjectSha256": "1486276d66b2d3bd1d06cd0ee74065fb4ee353aa35e55fc9a34f3bcca04af5cc",
+      "sourceMeaning": "PASS_SCOPED",
+      "dto": "UNRATIFIED"
+    },
+    {
+      "screenId": "UIINV-BO-056",
+      "name": "original RECORDED receipt",
+      "sourceUnits": [
+        "SRC068-U0057",
+        "SRC068-U0058"
+      ],
+      "originalObjectSha256": "581cadf2647dc71424dd3cd812aadf38998e77a4a107d8f7faa5f1e2f4a0819f",
+      "sourceMeaning": "PASS_SCOPED",
+      "dto": "UNRATIFIED"
+    },
+    {
+      "screenId": "UIINV-BO-056",
+      "name": "live verification badge",
+      "sourceUnits": [
+        "SRC068-U0057",
+        "SRC011-U0064"
+      ],
+      "originalObjectSha256": "c41ef81e1306c7f6788adbd5f313cb6f6e6d36fc94037ae41418770a18dfc645",
+      "sourceMeaning": "PASS_SCOPED",
+      "dto": "UNRATIFIED"
+    },
+    {
+      "screenId": "UIINV-BO-056",
+      "name": "immutable dispute evidence",
+      "sourceUnits": [
+        "SRC011-U0056",
+        "SRC068-U0057"
+      ],
+      "originalObjectSha256": "06448c762d89f98e9fe9bb0ad90964a8f00e763d5f650489ed42403711f45a74",
+      "sourceMeaning": "PASS_SCOPED",
+      "dto": "UNRATIFIED"
+    },
+    {
+      "screenId": "UIINV-BO-056",
+      "name": "reason",
+      "sourceUnits": [
+        "SRC011-U0056",
+        "SRC011-U0064"
+      ],
+      "originalObjectSha256": "4beaa6a18fc4df57e70ece6e69ee232a8457f4c7ebda1af59047129ffb761ac1",
+      "sourceMeaning": "PASS_SCOPED",
+      "dto": "UNRATIFIED"
+    },
+    {
+      "screenId": "UIINV-BO-056",
+      "name": "current version",
+      "sourceUnits": [
+        "SRC011-U0056",
+        "SRC011-U0064",
+        "SRC077-U0021"
+      ],
+      "originalObjectSha256": "f6663f3e5af1fd917b9bc6cab85de1885021297f70df4eaaf0c6fc3e4d149125",
+      "sourceMeaning": "PASS_SCOPED",
+      "dto": "UNRATIFIED"
+    },
+    {
+      "screenId": "UIINV-BO-056",
+      "name": "verified totals",
+      "sourceUnits": [
+        "SRC068-U0057",
+        "SRC068-U0058",
+        "SRC077-U0035"
+      ],
+      "originalObjectSha256": "b0e0e320e8bdb447b701c8d6eb309cfbc75bad4bfe9f81d77befe9868387a665",
+      "sourceMeaning": "PASS_SCOPED",
+      "dto": "UNRATIFIED"
+    }
+  ],
+  "actions": [
+    {
+      "screenId": "UIINV-BO-051",
+      "bindingKey": "debt-read",
+      "sourceUnits": [
+        "SRC011-U0047",
+        "SRC072-U0052",
+        "SRC125-U0059"
+      ],
+      "originalObjectSha256": "52a48ffdb2b8da64fb68d496467246a79d87e0382aa88129c2e4c9074054ec2e",
+      "sourceRouteRaw": "GET /debt-writeoffs[/{ref}]",
+      "originalPermissionRaw": "debt_writeoffs.view",
+      "sourceMeaning": "PASS_SCOPED",
+      "liveBinding": "OPEN"
+    },
+    {
+      "screenId": "UIINV-BO-051",
+      "bindingKey": "open-debt-proposal",
+      "sourceUnits": [
+        "SRC072-U0052",
+        "SRC011-U0048",
+        "SRC077-U0012"
+      ],
+      "originalObjectSha256": "0c34f2fa3075e48ea00d90039a5ea83bb7e4926dd71ce8ced4fac1098cb01093",
+      "sourceRouteRaw": null,
+      "originalPermissionRaw": "CONTRACT_REQUIRED: exact per-action permission/allowed-action mapping",
+      "sourceMeaning": "PASS_SCOPED",
+      "liveBinding": "OPEN"
+    },
+    {
+      "screenId": "UIINV-BO-052",
+      "bindingKey": "debt-create",
+      "sourceUnits": [
+        "SRC011-U0048",
+        "SRC125-U0060",
+        "SRC068-U0014",
+        "SRC068-U0024",
+        "SRC072-U0052"
+      ],
+      "originalObjectSha256": "f706c8a5879ba96e2eaa5dfe3962958cb9462c77a944db55d4a34ab4a4d9c5fa",
+      "sourceRouteRaw": "POST /pending-reversals/{ref}/writeoff",
+      "originalPermissionRaw": "debt_writeoffs.propose;MFA;approved complete policy",
+      "sourceMeaning": "PASS_SCOPED",
+      "liveBinding": "OPEN"
+    },
+    {
+      "screenId": "UIINV-BO-052",
+      "bindingKey": "debt-notes",
+      "sourceUnits": [
+        "SRC011-U0051",
+        "SRC125-U0060",
+        "SRC068-U0025"
+      ],
+      "originalObjectSha256": "24d9218996ac2832be2801025e8e7251fd1c85bc2e9e2129ca0d574692dd79ad",
+      "sourceRouteRaw": "POST /debt-writeoffs/{ref}/notes",
+      "originalPermissionRaw": "debt_writeoffs.propose",
+      "sourceMeaning": "PASS_SCOPED",
+      "liveBinding": "OPEN"
+    },
+    {
+      "screenId": "UIINV-BO-052",
+      "bindingKey": "debt-submit",
+      "sourceUnits": [
+        "SRC011-U0049",
+        "SRC011-U0031",
+        "SRC068-U0017",
+        "SRC068-U0025",
+        "SRC068-U0029"
+      ],
+      "originalObjectSha256": "8b59f09beb3867df27c2114ec4c9915e0d37f00cbe9914f3256844720e659c54",
+      "sourceRouteRaw": "POST /debt-writeoffs/{ref}/submit",
+      "originalPermissionRaw": "debt_writeoffs.propose + debt_writeoffs.approve;MFA;first approver",
+      "sourceMeaning": "PASS_SCOPED",
+      "liveBinding": "OPEN"
+    },
+    {
+      "screenId": "UIINV-BO-052",
+      "bindingKey": "debt-withdraw",
+      "sourceUnits": [
+        "SRC011-U0050",
+        "SRC068-U0017",
+        "SRC068-U0018",
+        "SRC068-U0019",
+        "SRC068-U0022"
+      ],
+      "originalObjectSha256": "398f12ca6cd68d255b4f5c3aeee735a4bd600f9a08862b09eb4d9ab3ca0f1cf3",
+      "sourceRouteRaw": "POST /debt-writeoffs/{ref}/withdraw",
+      "originalPermissionRaw": "Own proposer or debt_writeoffs.approve;allowed unexecuted state",
+      "sourceMeaning": "PASS_SCOPED",
+      "liveBinding": "OPEN"
+    },
+    {
+      "screenId": "UIINV-BO-052",
+      "bindingKey": "debt-execute",
+      "sourceUnits": [
+        "SRC011-U0061",
+        "SRC068-U0036",
+        "SRC068-U0037",
+        "SRC068-U0038",
+        "SRC068-U0043",
+        "SRC068-U0046"
+      ],
+      "originalObjectSha256": "6aedb052be4fbf0e1d17995551e68a00276508048f4275afb5c86e208e78c1e0",
+      "sourceRouteRaw": "POST /debt-writeoffs/{ref}/execute",
+      "originalPermissionRaw": "debt_writeoffs.approve;fresh MFA;existing exact approved hash;current guards",
+      "sourceMeaning": "PASS_SCOPED",
+      "liveBinding": "OPEN"
+    },
+    {
+      "screenId": "UIINV-BO-052",
+      "bindingKey": "approval-approve",
+      "sourceUnits": [
+        "SRC011-U0031",
+        "SRC011-U0061",
+        "SRC125-U0041"
+      ],
+      "originalObjectSha256": "eaf06ad1ea62d4efef7c618af256cc68de3a4fef8fa461e50cd97ba255efa110",
+      "sourceRouteRaw": "POST /approvals/{id}/approve|reject",
+      "originalPermissionRaw": "Exact subject dangerous permission(s);MFA;distinct initiator/checker;hash/current-authority check",
+      "sourceMeaning": "PASS_SCOPED",
+      "liveBinding": "OPEN"
+    },
+    {
+      "screenId": "UIINV-BO-052",
+      "bindingKey": "approval-reject",
+      "sourceUnits": [
+        "SRC011-U0031",
+        "SRC011-U0061"
+      ],
+      "originalObjectSha256": "a8a6e413a77c87c3c94774a7821e7ac1c0d54c2503d07f3bae915a3569b49fb3",
+      "sourceRouteRaw": "POST /approvals/{id}/approve|reject",
+      "originalPermissionRaw": "Exact subject permission(s);permitted actor;reason;owner state machine",
+      "sourceMeaning": "PASS_SCOPED",
+      "liveBinding": "OPEN"
+    },
+    {
+      "screenId": "UIINV-BO-053",
+      "bindingKey": "debt-policy-read",
+      "sourceUnits": [
+        "SRC011-U0052",
+        "SRC125-U0059",
+        "SRC125-U0062",
+        "SRC011-U0047"
+      ],
+      "originalObjectSha256": "fdbcb9c041a8896cf64ce987fc690846433de6faff9b01c8dd0b2fdcdffbe406",
+      "sourceRouteRaw": "GET/POST /debt-resolution-policies",
+      "originalPermissionRaw": "debt_writeoffs.policy.manage;exact read metadata binding may use debt_writeoffs.view;ratify",
+      "sourceMeaning": "PASS_SCOPED",
+      "liveBinding": "OPEN"
+    },
+    {
+      "screenId": "UIINV-BO-053",
+      "bindingKey": "debt-policy-create",
+      "sourceUnits": [
+        "SRC011-U0052",
+        "SRC068-U0010",
+        "SRC068-U0011",
+        "SRC125-U0062"
+      ],
+      "originalObjectSha256": "9a5eb260fc4fd5d1ff50031ed90dee76585b9c8db77a61d379733237fde936de",
+      "sourceRouteRaw": "GET/POST /debt-resolution-policies",
+      "originalPermissionRaw": "debt_writeoffs.policy.manage;MFA;immutable proposal",
+      "sourceMeaning": "PASS_SCOPED",
+      "liveBinding": "OPEN"
+    },
+    {
+      "screenId": "UIINV-BO-053",
+      "bindingKey": "debt-policy-submit",
+      "sourceUnits": [
+        "SRC011-U0052",
+        "SRC011-U0031",
+        "SRC068-U0011",
+        "SRC125-U0062"
+      ],
+      "originalObjectSha256": "e96c5cc4e2f04fdb0ed7ccb2bb9fe586468b760ccf8bf0d687d72004c6eb7eed",
+      "sourceRouteRaw": "POST /debt-resolution-policies/{id}/submit",
+      "originalPermissionRaw": "debt_writeoffs.policy.manage;MFA;mandatory distinct dual",
+      "sourceMeaning": "PASS_SCOPED",
+      "liveBinding": "OPEN"
+    },
+    {
+      "screenId": "UIINV-BO-053",
+      "bindingKey": "debt-policy-retire",
+      "sourceUnits": [
+        "SRC011-U0053",
+        "SRC068-U0011",
+        "SRC125-U0062"
+      ],
+      "originalObjectSha256": "ef4f34124627cab986c8a21ab04b07d6fc63f25bb4e97c8e91d14ab4695849e6",
+      "sourceRouteRaw": "POST /debt-resolution-policies/{id}/retire",
+      "originalPermissionRaw": "debt_writeoffs.policy.manage;MFA;mandatory distinct dual",
+      "sourceMeaning": "PASS_SCOPED",
+      "liveBinding": "OPEN"
+    },
+    {
+      "screenId": "UIINV-BO-054",
+      "bindingKey": "evaluate-obligations",
+      "sourceUnits": [
+        "SRC011-U0046",
+        "SRC011-U0062",
+        "SRC072-U0054",
+        "SRC068-U0038"
+      ],
+      "originalObjectSha256": "5e7708e1578b6935d0854d29798ea0162dc1558db0e195708c6c5f1768f8d5c6",
+      "sourceRouteRaw": "POST /pending-reversals/evaluate",
+      "originalPermissionRaw": "ledger.reverse;MFA;fresh operation_reference for new intent",
+      "sourceMeaning": "PASS_SCOPED",
+      "liveBinding": "OPEN"
+    },
+    {
+      "screenId": "UIINV-BO-055",
+      "bindingKey": "recovery-create",
+      "sourceUnits": [
+        "SRC011-U0054",
+        "SRC068-U0054",
+        "SRC068-U0055",
+        "SRC068-U0056",
+        "SRC125-U0063"
+      ],
+      "originalObjectSha256": "95499f9ebd50f0262cd4658321bd4183c2f12b276ee1f23a008e00bc4a3ab594",
+      "sourceRouteRaw": "POST /debt-writeoffs/{ref}/recoveries",
+      "originalPermissionRaw": "debt_writeoffs.record_recovery;MFA;separate approved recovery policy",
+      "sourceMeaning": "PASS_SCOPED",
+      "liveBinding": "OPEN"
+    },
+    {
+      "screenId": "UIINV-BO-055",
+      "bindingKey": "recovery-submit",
+      "sourceUnits": [
+        "SRC011-U0054",
+        "SRC068-U0055",
+        "SRC125-U0063"
+      ],
+      "originalObjectSha256": "59f57bb8d056917253303bbe54bf936e14af540226bfe94f890b38a5a3123bc7",
+      "sourceRouteRaw": "POST /debt-recoveries/{ref}/submit",
+      "originalPermissionRaw": "debt_writeoffs.record_recovery;MFA;mandatory distinct dual",
+      "sourceMeaning": "PASS_SCOPED",
+      "liveBinding": "OPEN"
+    },
+    {
+      "screenId": "UIINV-BO-055",
+      "bindingKey": "recovery-withdraw",
+      "sourceUnits": [
+        "SRC011-U0055",
+        "SRC068-U0055",
+        "SRC068-U0058"
+      ],
+      "originalObjectSha256": "5a7f35615359edd604e4c8e5e23f41b48983eefbe4343d6b033c890e3196fcf3",
+      "sourceRouteRaw": "POST /debt-recoveries/{ref}/withdraw",
+      "originalPermissionRaw": "Own proposer or debt_writeoffs.record_recovery",
+      "sourceMeaning": "PASS_SCOPED",
+      "liveBinding": "OPEN"
+    },
+    {
+      "screenId": "UIINV-BO-055",
+      "bindingKey": "recovery-execute",
+      "sourceUnits": [
+        "SRC011-U0061",
+        "SRC068-U0055",
+        "SRC068-U0056"
+      ],
+      "originalObjectSha256": "05e3423b557448f733160658fb2a28596f0268f4c039f6f3d112e759c6b20038",
+      "sourceRouteRaw": "POST /debt-recoveries/{ref}/execute",
+      "originalPermissionRaw": "debt_writeoffs.record_recovery;fresh MFA;existing exact approved hash;current guards",
+      "sourceMeaning": "PASS_SCOPED",
+      "liveBinding": "OPEN"
+    },
+    {
+      "screenId": "UIINV-BO-056",
+      "bindingKey": "recovery-dispute",
+      "sourceUnits": [
+        "SRC011-U0056",
+        "SRC011-U0064",
+        "SRC068-U0057",
+        "SRC068-U0058"
+      ],
+      "originalObjectSha256": "2091353abf3e2b0b4937cf6d2a7ee6d423856b4e36cb293b855e8d7b67348419",
+      "sourceRouteRaw": "POST /debt-recoveries/{ref}/disputes",
+      "originalPermissionRaw": "debt_writeoffs.record_recovery;fresh MFA;CAS;Idempotency-Key;no new dual",
+      "sourceMeaning": "PASS_SCOPED",
+      "liveBinding": "OPEN"
+    }
+  ],
+  "errorGuidance": {
+    "records": [
+      {
+        "code": "INVALID_STATE_TRANSITION",
+        "unit": "SRC015-U0017",
+        "meaning": "Refetch current record; action may no longer apply. No automatic repeat or false success.",
+        "sourceRaw": "| `INVALID_STATE_TRANSITION` | 409 | after refresh | refresh record; action no longer applies | A |",
+        "httpStatusRaw": "409",
+        "retryabilityRaw": "after refresh",
+        "qualification": "Seven codes are the domains30 owner set with source-catalog guidance; per-action full error/envelope contracts remain unratified. Do not claim every code is emitted by every action or treat safe404 as forbidden enumeration."
+      },
+      {
+        "code": "STALE_RESOURCE_VERSION",
+        "unit": "SRC015-U0020",
+        "meaning": "Invalidate/refetch using owner version, re-render changed facts and require fresh confirmation.",
+        "sourceRaw": "| `STALE_RESOURCE_VERSION` | 409 | after refresh | generic optimistic-lock conflict (config edits, rank overrides) | – |",
+        "httpStatusRaw": "409",
+        "retryabilityRaw": "after refresh",
+        "qualification": "Seven codes are the domains30 owner set with source-catalog guidance; per-action full error/envelope contracts remain unratified. Do not claim every code is emitted by every action or treat safe404 as forbidden enumeration."
+      },
+      {
+        "code": "IDEMPOTENCY_PAYLOAD_MISMATCH",
+        "unit": "SRC015-U0028",
+        "meaning": "Do not auto-retry or replace the key to bypass mismatch; reconcile prior outcome and correct the intent flow.",
+        "sourceRaw": "| `IDEMPOTENCY_PAYLOAD_MISMATCH` | 422 | no | client bug/attack; do not auto-retry (`api/08 §4`) | S |",
+        "httpStatusRaw": "422",
+        "retryabilityRaw": "no",
+        "qualification": "Seven codes are the domains30 owner set with source-catalog guidance; per-action full error/envelope contracts remain unratified. Do not claim every code is emitted by every action or treat safe404 as forbidden enumeration."
+      },
+      {
+        "code": "DUAL_APPROVAL_REQUIRED",
+        "unit": "SRC015-U0032",
+        "meaning": "Show pending maker/checker process; do not imply execution or self-approval.",
+        "sourceRaw": "| `DUAL_APPROVAL_REQUIRED` | 403 | after approval | maker/checker pending state UX | A |",
+        "httpStatusRaw": "403",
+        "retryabilityRaw": "after approval",
+        "qualification": "Seven codes are the domains30 owner set with source-catalog guidance; per-action full error/envelope contracts remain unratified. Do not claim every code is emitted by every action or treat safe404 as forbidden enumeration."
+      },
+      {
+        "code": "FORBIDDEN",
+        "unit": "SRC015-U0038",
+        "meaning": "Safe permission refusal with no capability enumeration; unauthorized-to-know reference uses uniform404 instead.",
+        "sourceRaw": "| `FORBIDDEN` | 403 | no | permission denied; no capability enumeration in detail | S |",
+        "httpStatusRaw": "403",
+        "retryabilityRaw": "no",
+        "qualification": "Seven codes are the domains30 owner set with source-catalog guidance; per-action full error/envelope contracts remain unratified. Do not claim every code is emitted by every action or treat safe404 as forbidden enumeration."
+      },
+      {
+        "code": "MFA_REAUTH_REQUIRED",
+        "unit": "SRC015-U0039",
+        "meaning": "Preserve the unchanged intent/key through step-up; current server guards still apply.",
+        "sourceRaw": "| `MFA_REAUTH_REQUIRED` | 403 | after step-up | step-up modal, then replay intent (same idempotency key) | A |",
+        "httpStatusRaw": "403",
+        "retryabilityRaw": "after step-up",
+        "qualification": "Seven codes are the domains30 owner set with source-catalog guidance; per-action full error/envelope contracts remain unratified. Do not claim every code is emitted by every action or treat safe404 as forbidden enumeration."
+      },
+      {
+        "code": "VALIDATION_FAILED",
+        "unit": "SRC015-U0048",
+        "meaning": "Map safe fields guidance inline; missing/incomplete policy and partial requests are refusals, not queued actions.",
+        "sourceRaw": "| `VALIDATION_FAILED` | 422 | with input | `fields` map drives inline errors | – |",
+        "httpStatusRaw": "422",
+        "retryabilityRaw": "with input",
+        "qualification": "Seven codes are the domains30 owner set with source-catalog guidance; per-action full error/envelope contracts remain unratified. Do not claim every code is emitted by every action or treat safe404 as forbidden enumeration."
+      }
+    ],
+    "uniform404Unit": "SRC015-U0011",
+    "envelopeUnit": "SRC015-U0009",
+    "qualification": "Seven codes are the domains30 owner set with source-catalog guidance; per-action full error/envelope contracts remain unratified. Do not claim every code is emitted by every action or treat safe404 as forbidden enumeration.",
+    "stageAcceptance": "NOT_GRANTED"
+  },
+  "sourceRequiredReceiptDetails": {
+    "screenId": "UIINV-BO-055",
+    "unit": "SRC068-U0055",
+    "concepts": [
+      "written-off case",
+      "full amount/currency",
+      "policy version",
+      "actual receipt date",
+      "recipient party type/reference",
+      "normalized external reference token/scope",
+      "reason",
+      "clean evidence hashes"
+    ],
+    "meaning": "Required source details inside aggregate receipt/evidence concepts, not ratified JSON properties or newly numbered historical inventory fields"
+  },
+  "originalInventory": "172/941/329/124 preserved",
+  "sourceMeaning": "No new findings; source-owned full amount/consent/dual/current-authority/refusal/retry/evaluation/receipt-dispute/private-metadata boundaries retained",
+  "stageAcceptance": "NOT_GRANTED"
+}

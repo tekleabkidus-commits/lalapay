@@ -1,0 +1,49 @@
+# S2B U0 exit-assessment challenge
+
+10 September 2026. **No premature stage closure found. Continue the selected composed state-lifecycle package, with the two assessment follow-ups below.** The assessment includes all 16 deliverables, all 20 acceptance IDs, the three parent gates and the six exit-record items. This is an independent agent review of a working assessment and bounded source/code evidence, not U0 acceptance or qualified accessibility, backend, provider or deployment evidence.
+
+Reviewed target: [captured assessment](inputs/delivery/ui/U00/U0-EXIT-ASSESSMENT.md), 29,535 bytes, SHA256 `2bd38ce0eeeb527ad61a12b0f1cfd779b4983e8a58987254a8b5f235b80ffc4d`. Its capture predates the completed B042/B043 dispositions; the pending wording is historical, not a defect. Update it during the next substantive handoff. The [lead dispatch](inputs/supervision/dispatches/U0-foundation-exit-consolidation.md) controls this challenge.
+
+The assessment correctly keeps source annotations, local implementation, generated/live contracts, real AT/device qualification and deployment separate. It retains the original 172 screens/941 fields/329 actions/124 gaps, distinct source denominators and zero accepted whole units. The saved 044 deposit plan/source reads are not an authored overlay. It also correctly recognizes that isolated helpers, selected gallery examples, preserved old assets and static absence of credentials do not prove integrated lifecycle, session continuity or server authorization. No new business approval or owner gate is needed to continue its authorized synthetic package.
+
+## Assessment follow-ups
+
+**S2B-U0-C01 — Make the named-screen denominator explicit.** Assessment lines 43 and 51 describe the 172 concepts and later actual screens alongside U0.01 AC04/05 without listing the two screens those scenarios name. The corresponding rows elsewhere remain generic. This creates ambiguity about which local U0 fixtures must be completed now and which downstream screen obligations remain with their owning stages. The controlling README screen specifications name exactly these ten screens:
+
+| Substage | Named U0 screens |
+| --- | --- |
+| U0.01 | Four-app navigation inventory; Role and journey map |
+| U0.02 | Design-system component library; Financial dialog gallery |
+| U0.03 | Agent shell; Tenant backoffice shell; SaaS admin shell; Checkout shell |
+| U0.04 | Shared form intent state gallery; Error and stale-data gallery |
+
+S2A should add a compact index linking each name to its existing or missing fixture and the seven AC04 states, plus its AC05 action/width/AT evidence status. Keep the 172 inventory concepts and all financial refusal/ambiguity/finality obligations linked separately to their exact owning tasks. This neither narrows those obligations nor makes all domain screen implementation an unexplained prerequisite for completing a U0 gallery. One composed gallery may serve multiple named specifications if the mapping is explicit; ten new routes or separate implementations are not requested. This is an assessment specificity gap, not a confirmed runtime defect. Address it in the next substantive assessment/package update.
+
+**S2B-U0-C02 — Carry specific local announcement/error behaviors into P1/P3.** The assessment's U0.02 and P1/P3 rows name generic keyboard/axe/AT coverage, but do not explicitly account for [frontend/10 §§3–4](baseline041/snapshot/implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/frontend/10-FRONTEND-ACCESSIBILITY-RESPONSIVENESS.md): debounced polite summaries of realtime list updates, an announced Manual Refresh outcome, and submit-failure errors with alert semantics plus a summary linking to fields. These matter directly to the planned realtime/refresh/edit/rejection composition. The substage screen contracts also require polite debounced updates and associated errors.
+
+S2A should mark each behavior as evidenced, missing local work, or not yet assessed and assign its next action to P1/P3 as appropriate. Reuse existing evidence where it actually exercises the behavior; add targeted fixtures/checks only for a demonstrated gap or changed behavior. DOM/keyboard assertions can establish local wiring; actual announcement quality still needs real AT evidence. This review has not inspected every component/error test and does **not** assert that all these behaviors are absent from the product. A generic real-AT dependency must not hide an unassessed local implementation obligation. No separate acknowledgment checkpoint or broad unchanged suite is needed.
+
+## Confirmed detail for the already planned independence repair
+
+**S2B-U0-C03 — Both mutation probes need repair.** Assessment U0.03-AC02 correctly identifies the obsolete Backoffice replacement and schedules repair in its P2 package. Read-only inspection of the [041 script](baseline041/frontend/tools/verify-independence.mjs) confirms two obsolete targets:
+
+- Backoffice replaces `Consequences before confirmation` in `apps/backoffice/src/main.tsx`; the target is absent from the captured entry point.
+- Checkout later replaces `Your payment, clearly explained` in `apps/iframe-checkout/src/main.tsx`; that target is also absent from its captured entry point.
+
+The script already rejects unchanged Backoffice and Checkout artifacts. It therefore fails closed on these no-op replacements; this is not evidence of a false PASS. Repair both against current copied sources and retain the assertions proving an actual Backoffice delta, unchanged Checkout after that delta, and an actual new Checkout artifact. Retained files still do not prove an old session finishes after a new deployment. This supplements an existing repair; it is not a new blocker for the state-lifecycle package. No build was rerun for this inspection.
+
+## Review boundary for the selected next package
+
+The existing P1 scope is appropriate. Review its immutable submission when ready for latest-at-submit versions, same unchanged request/key through uncertainty and MFA, new intent after edited facts or definitive retirement, distinct processing/stale conflict behavior, actual refresh without replay, two rendered views sharing authoritative resources, pinned statement contents separated from revision notices, and full rendered/draft/key/realtime/late-result purge across tenant, subject and session changes. Preserve the boundary between abandoning a local draft and a server-confirmed financial cancellation. No synthetic success may imply a real authenticated or financial effect.
+
+The assessment already lists route-surviving intent ownership, focus/TTL/refetch, reference/feature integration and memory/unsubscribe obligations as incomplete. P1 must not claim to close these merely by composing existing helpers. [frontend/08 §§2–10](baseline041/snapshot/implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/frontend/08-FRONTEND-STATE-MANAGEMENT.md) remains controlling. Budget ratification and generated-client/error/event drift checks remain under the actual E0/API owners; [frontend/01](inputs/implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/frontend/01-FRONTEND-ARCHITECTURE.md) supplies no numeric budget to invent here. Only source-required dependencies stay gated.
+
+## Evidence and limits
+
+The parent U0 and all four substage READMEs, captured assessment and dispatch were read. Supplemental full reads cover frontend/01, frontend/08, frontend/10 and seven baseline041 code files: AuthorityStore, IntentController, realtime buffer, InteractionGallery, independence script and the two entry points. The initial capture includes 29 documents; capture is not a claim of reading every duplicate prompt/checklist. Parent PROMPT and parent context checklist were read; Kit parent review role/focus/failure/evidence sections and U0.04 review prompt through its first screen-contract heading were inspected. Other copied Kit/implementation prompt material is provided context, not newly claimed full review. Historical governing context and reviews remain applicable; this challenge does not recertify all source units or predecessor readiness.
+
+[Input manifest](INPUT-MANIFEST.json), [supplement manifest](SUPPLEMENT-MANIFEST.json) and [read-only checks](READ-ONLY-CHECKS.json) identify the evidence. A one-time capture/check script verified 16 deliverable occurrences, 20 distinct acceptance IDs, ten exact named-screen headings and both absent probe strings with both existing artifact-delta guards. These checks establish structure and code facts only. All checks completed on their first execution; no application or browser suite ran, and no new runtime result is claimed. Some exploratory combined text displays were truncated; conclusions use the bounded/full reads recorded above and exact copied files, not unseen display content.
+
+Software evidence is reused from sealed [B041](../review-041/S2B-UI-041.md): A's 66/254 final canonical run, B's 253 passes/unchanged screenshot timeout across the observation gap, separate zero-selected retry and corrected one-pass, unresolved timeout cause, retained full-page capture anomaly and verifier qualification. None is recast as an uninterrupted clean B suite. Sealed [B042](../review-042/S2B-SRC-042.md) and [B043](../review-043/S2B-SRC-043.md) are scoped source reviews, with no software changes or new runtime proof.
+
+Only `supervision/reviews/S2B/` was written. No author code, live assessment, handoff/register, backend, CI or historical seal was changed. No browser or server was started; the independently owned viewer on 4870 was untouched and unprobed. Source 2.1.0 and adopted Playbook/Kit 1.0.1 remain controlling; the rejected demo remains excluded. Lead owns acceptance and scheduling. Next action: S2A incorporates C01/C02 and the C03 repair detail in substantive work; S2B reviews the resulting immutable implementation package and changed assessment.

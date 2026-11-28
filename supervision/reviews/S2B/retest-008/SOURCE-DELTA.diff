@@ -1,0 +1,215 @@
+--- REQ007/frontend/apps/agent-portal/src/collection-copy.ts
++++ REQ008/frontend/apps/agent-portal/src/collection-copy.ts
+@@ -9,6 +9,6 @@
+  open:'Review {reference}',opened:'Opened local details for {reference}. No server request was made.',unavailable:'Financial action unavailable',
+  viewMode:'Collection view',scrolling:'Scrolling view',pages:'Paged view',previous:'Previous page',next:'Next page',
+  jumpLabel:'Row in retained window',jumpHint:'Choose a row from 1 to the number of loaded rows. Paged view also gives access to every loaded row.',jumpAction:'Go to row',invalidJump:'Enter a whole row number within the loaded window.',
+- invalidJumpTitle:'Check the row number',loading:'Loading examples…',empty:'No examples match this filter.',error:'Examples could not be loaded.',stale:'These examples are stale. Financial actions remain unavailable.',retry:'Refresh local collection',refreshed:'Local collection refreshed. No server request was made.',
++ jumpFailure:'The row could not be brought into view. Try again or use the paged view.',invalidJumpTitle:'Check the row number',loading:'Loading examples…',empty:'No examples match this filter.',error:'Examples could not be loaded.',stale:'These examples are stale. Financial actions remain unavailable.',retry:'Refresh local collection',refreshed:'Local collection refreshed. No server request was made.',
+  range:'Rows {first}–{last} of {total}',unknownRange:'Rows {first}–{last}; total unknown',resultLabel:'Collection review result'
+ };
+
+--- REQ007/frontend/apps/agent-portal/src/CollectionExample.tsx
++++ REQ008/frontend/apps/agent-portal/src/CollectionExample.tsx
+@@ -19,7 +19,7 @@
+   <div className="inline"><Button disabled={!windowStart} onClick={()=>setWindowStart(Math.max(0,windowStart-1000))}>{t('previousWindow')}</Button><Button disabled={windowStart+1000>=window.total} onClick={()=>setWindowStart(windowStart+1000)}>{t('nextWindow')}</Button><Button onClick={()=>setExpanded(!expanded)}>{t(expanded?'shortCopy':'longCopy')}</Button><Button onClick={()=>setUnknown(!unknown)}>{t(unknown?'knownTotal':'unknownTotal')}</Button></div>
+   <ChoiceField label={t('stateLabel')} value={state} onChange={value=>setState(value as typeof state)} options={(['ready','loading','error','stale'] as const).map(value=>({value,label:t(`state_${value}`)}))}/>
+   <VirtualizedTable caption={t('caption')} windowKey={JSON.stringify([filter,windowStart])} columns={[t('reference'),t('descriptionHeading'),t('stateHeading'),t('actions')]} rows={rows} totalRows={unknown?null:window.total} startIndex={windowStart} state={state} onRetry={()=>{setState('ready');setDetail(t('refreshed'));}}
+-   text={{viewMode:t('viewMode'),scrolling:t('scrolling'),pages:t('pages'),previous:t('previous'),next:t('next'),jumpLabel:t('jumpLabel'),jumpHint:t('jumpHint'),jumpAction:t('jumpAction'),invalidJump:t('invalidJump'),invalidJumpTitle:t('invalidJumpTitle'),loading:t('loading'),empty:t('empty'),error:t('error'),stale:t('stale'),retry:t('retry'),range:(first,last,total)=>t(total===null?'unknownRange':'range',{first:String(first),last:String(last),total:String(total)})}}/>
++   text={{viewMode:t('viewMode'),scrolling:t('scrolling'),pages:t('pages'),previous:t('previous'),next:t('next'),jumpLabel:t('jumpLabel'),jumpHint:t('jumpHint'),jumpAction:t('jumpAction'),invalidJump:t('invalidJump'),invalidJumpTitle:t('invalidJumpTitle'),jumpFailure:t('jumpFailure'),loading:t('loading'),empty:t('empty'),error:t('error'),stale:t('stale'),retry:t('retry'),range:(first,last,total)=>t(total===null?'unknownRange':'range',{first:String(first),last:String(last),total:String(total)})}}/>
+   <p role="status" aria-label={t('resultLabel')}>{detail}</p>
+  </div></section>;
+ }
+
+--- REQ007/frontend/packages/design-system/src/VirtualizedTable.tsx
++++ REQ008/frontend/packages/design-system/src/VirtualizedTable.tsx
+@@ -6,7 +6,7 @@
+ export interface CollectionRow {key:string;cells:readonly ReactNode[]}
+ export interface VirtualizedTableText {
+  viewMode:string; scrolling:string; pages:string; previous:string; next:string;
+- jumpLabel:string; jumpHint:string; jumpAction:string; invalidJump:string; invalidJumpTitle:string;
++ jumpLabel:string; jumpHint:string; jumpAction:string; invalidJump:string; invalidJumpTitle:string; jumpFailure?:string;
+  loading:string; empty:string; error:string; stale:string; retry:string;
+  range:(first:number,last:number,total:number|null)=>string;
+ }
+@@ -24,8 +24,9 @@
+ 
+ /** Presentation of one caller-owned retained window. No fetching, filtering, sorting or authority inference. */
+ export function VirtualizedTable({caption,columns,rows,windowKey,totalRows,startIndex=0,state,text,onRetry}:VirtualizedTableProps){
+- const id=useId(),viewport=useRef<HTMLDivElement>(null),rowElements=useRef(new Map<string,HTMLDivElement>());
++ const id=useId(),viewport=useRef<HTMLDivElement>(null),rowElements=useRef(new Map<string,HTMLDivElement>()),jumpOrigin=useRef<Element|null>(null);
+  const [mode,setMode]=useState<'scrolling'|'pages'>('scrolling'),[page,setPage]=useState(0),[jump,setJump]=useState(''),[jumpError,setJumpError]=useState(false);
++ const [jumpFailed,setJumpFailed]=useState(false);
+  const [focusedKey,setFocusedKey]=useState<string|null>(null),[target,setTarget]=useState<string|null>(null);
+  const visibleRows=state==='loading'||state==='error'?[]:rows;
+  const count=visibleRows.length,pageSize=25,pageCount=Math.max(1,Math.ceil(count/pageSize)),currentPage=Math.min(page,pageCount-1);
+@@ -35,7 +36,7 @@
+  const virtualizer=useVirtualizer({count,getScrollElement:()=>viewport.current,estimateSize:()=>240,overscan:3,getItemKey,rangeExtractor,enabled:mode==='scrolling'&&count>0});
+  const items=virtualizer.getVirtualItems();
+  // A replaced retained window must not accumulate measurements or detached element references.
+- useLayoutEffect(()=>{virtualizer.measure();virtualizer.measureElement(null);virtualizer.scrollToOffset(0);setPage(0);setTarget(null);setJumpError(false);},[virtualizer,windowKey]);
++ useLayoutEffect(()=>{virtualizer.measure();virtualizer.measureElement(null);virtualizer.scrollToOffset(0);setPage(0);setTarget(null);setJumpError(false);setJumpFailed(false);},[virtualizer,windowKey]);
+  useLayoutEffect(()=>{virtualizer.measureElement(null);},[virtualizer,rows]);
+  // Width changes invalidate off-screen estimates. Mounted row size changes are measured by ResizeObserver.
+  useLayoutEffect(()=>{
+@@ -45,22 +46,53 @@
+   observer.observe(element);return()=>observer.disconnect();
+  },[virtualizer]);
+  useLayoutEffect(()=>{
+-  if(focusedKey!==null&&focusedIndex<0){viewport.current?.focus();setFocusedKey(null);}
++  const outsidePage=mode==='pages'&&(focusedIndex<currentPage*pageSize||focusedIndex>=(currentPage+1)*pageSize);
++  if(focusedKey!==null&&(focusedIndex<0||outsidePage)){
++   // A page reset can unmount a still-present data row. Only recover focus lost by that removal.
++   if(document.activeElement===document.body||document.activeElement===viewport.current)viewport.current?.focus();
++   setFocusedKey(null);
++  }
+   if(target!==null&&targetIndex<0)setTarget(null);
+- },[focusedKey,focusedIndex,target,targetIndex]);
++ },[focusedKey,focusedIndex,target,targetIndex,mode,currentPage]);
+  useLayoutEffect(()=>{
+   if(target===null||targetIndex<0)return;
+-  if(mode==='scrolling')virtualizer.scrollToIndex(targetIndex,{align:'start',behavior:'auto'});
+-  const element=rowElements.current.get(target);
+-  if(element){element.focus({preventScroll:true});if(mode==='pages')element.scrollIntoView({block:'nearest'});setTarget(null);}
+- },[target,targetIndex,mode,currentPage,virtualizer,items]);
++  const origin=jumpOrigin.current;
++  if(document.activeElement!==origin){setTarget(null);return;}
++  let frame=0,stableFrames=0,cancelled=false;const started=performance.now();
++  const position=()=>{
++   const element=rowElements.current.get(target),view=viewport.current;
++   if(!element||!view)return false;
++   if(mode==='scrolling')virtualizer.scrollToIndex(targetIndex,{align:'start',behavior:'auto'});
++   else element.scrollIntoView({block:'nearest',behavior:'instant'});
++   return true;
++  };
++  const settle=()=>{
++   if(cancelled)return;
++   const element=rowElements.current.get(target),view=viewport.current;
++   const row=element?.getBoundingClientRect(),box=view?.getBoundingClientRect();
++   const visible=!!row&&!!box&&box.height>2&&row.top>=box.top-1&&row.top<box.bottom-1&&(row.height>box.height-2||row.bottom<=box.bottom+1);
++   stableFrames=visible?stableFrames+1:0;
++   if(stableFrames>=2&&element){element.scrollIntoView({block:'nearest',behavior:'instant'});element.focus({preventScroll:true});setTarget(null);return;}
++   if(performance.now()-started>5000){setJumpFailed(true);setTarget(null);view?.focus();return;}
++   if(!visible)position();
++   frame=requestAnimationFrame(settle);
++  };
++  // A pinned element is only a render prerequisite. Complete the jump after visible measured layout.
++  const cancel=()=>{cancelled=true;cancelAnimationFrame(frame);setTarget(null);};
++  const focusChanged=(event:FocusEvent)=>{if(event.target!==origin&&!rowElements.current.get(target)?.contains(event.target as Node))cancel();};
++  position();frame=requestAnimationFrame(settle);
++  document.addEventListener('keydown',cancel,true);document.addEventListener('pointerdown',cancel,true);document.addEventListener('wheel',cancel,true);
++  document.addEventListener('focusin',focusChanged,true);
++  return()=>{cancelled=true;cancelAnimationFrame(frame);document.removeEventListener('keydown',cancel,true);document.removeEventListener('pointerdown',cancel,true);document.removeEventListener('wheel',cancel,true);document.removeEventListener('focusin',focusChanged,true);};
++ },[target,targetIndex,mode,currentPage,virtualizer,windowKey]);
+  const first=mode==='pages'?currentPage*pageSize:virtualizer.range?.startIndex??0;
+  const last=mode==='pages'?Math.min(count,first+pageSize)-1:virtualizer.range?.endIndex??-1;
+  const shown=mode==='pages'?visibleRows.slice(first,first+pageSize).map((row,index)=>({row,index:first+index,top:undefined})):items.map(item=>({row:visibleRows[item.index],index:item.index,top:item.start}));
+  function go(){
+   const number=/^\d+$/.test(jump)?Number(jump):NaN;
+   if(!Number.isSafeInteger(number)||number<1||number>count){setJumpError(true);return;}
+-  setJumpError(false);setPage(Math.floor((number-1)/pageSize));setTarget(visibleRows[number-1].key);
++  jumpOrigin.current=document.activeElement;
++  setJumpError(false);setJumpFailed(false);setPage(Math.floor((number-1)/pageSize));setTarget(visibleRows[number-1].key);
+  }
+  return <section className="virtual-collection" aria-labelledby={`${id}-caption`}>
+   <h3 id={`${id}-caption`}>{caption}</h3>
+@@ -71,6 +103,7 @@
+    </form>
+   </div>
+   <p role="status" aria-live="polite">{state==='loading'?text.loading:state==='error'?text.error:count?text.range(startIndex+first+1,startIndex+last+1,totalRows):text.empty}</p>
++  {jumpFailed&&<p role="alert">{text.jumpFailure??text.error}</p>}
+   {state==='stale'&&<p className="collection-stale" role="status">{text.stale}</p>}
+   {(state==='error'||state==='stale')&&<Button onClick={onRetry}>{text.retry}</Button>}
+   <div role="region" aria-label={caption}>
+@@ -79,7 +112,11 @@
+     <div ref={viewport} className={`collection-viewport collection-viewport--${mode}`} tabIndex={0} role="rowgroup">
+     <div role="presentation" className="collection-body" style={mode==='scrolling'?{height:virtualizer.getTotalSize()}:undefined}>
+      {shown.map(({row,index,top})=><div key={row.key} data-index={index} data-row-key={row.key} role="row" aria-rowindex={startIndex+index+2} tabIndex={-1}
+-      ref={element=>{if(element)rowElements.current.set(row.key,element);else rowElements.current.delete(row.key);if(mode==='scrolling')virtualizer.measureElement(element);}}
++      ref={element=>{
++       if(element)rowElements.current.set(row.key,element);else rowElements.current.delete(row.key);
++       // Measurement may notify the React adapter synchronously; run it after the ref commit.
++       if(mode==='scrolling'){if(element)queueMicrotask(()=>{if(element.isConnected)virtualizer.measureElement(element);});else virtualizer.measureElement(null);}
++      }}
+       onFocusCapture={()=>setFocusedKey(row.key)} onBlurCapture={event=>{if(!event.currentTarget.contains(event.relatedTarget))setFocusedKey(null);}}
+       className="collection-row" style={top===undefined?undefined:{position:'absolute',insetBlockStart:top,inlineSize:'100%'}}>
+       {row.cells.map((cell,column)=><div role="cell" key={column}><span className="collection-card-label" aria-hidden="true">{columns[column]}</span>{cell}</div>)}
+
+--- REQ007/frontend/tests/browser/collection-repair.spec.ts
++++ REQ008/frontend/tests/browser/collection-repair.spec.ts
+@@ -0,0 +1,38 @@
++import {test,expect,type Page} from '@playwright/test';
++async function jump(page:Page,row:number){await page.getByRole('textbox',{name:'Row in retained window'}).fill(String(row));await page.getByRole('button',{name:'Go to row',exact:true}).click();await expect(page.locator(`[data-row-key="row-${row}"]`)).toBeFocused();}
++async function inViewport(page:Page,row:number){return page.locator(`[data-row-key="row-${row}"]`).evaluate(element=>{const box=element.getBoundingClientRect(),view=element.closest('.collection-viewport')!.getBoundingClientRect();return box.bottom>view.top+1&&box.top<view.bottom-1;});}
++test.beforeEach(async({page})=>{await page.goto('http://127.0.0.1:4320/?collection');});
++
++test('paged window reset restores collection focus when the focused row stays in data but leaves the page',async({page})=>{
++ await page.getByRole('radio',{name:'Paged view',exact:true}).check();await jump(page,100);await page.getByRole('button',{name:'Inspect row 100',exact:true}).focus();
++ await page.getByRole('button',{name:'Replace retained window',exact:true}).dispatchEvent('click');await expect(page.locator('[data-row-key="row-1"]')).toBeVisible();await expect(page.locator('[data-row-key="row-100"]')).toHaveCount(0);await expect(page.locator('.collection-viewport')).toBeFocused();
++});
++test('paged window reset leaves an outside initiating control focused',async({page})=>{
++ await page.getByRole('radio',{name:'Paged view',exact:true}).check();await jump(page,100);await page.getByRole('button',{name:'Inspect row 100',exact:true}).focus();
++ const replace=page.getByRole('button',{name:'Replace retained window',exact:true});await replace.click();await expect(page.locator('[data-row-key="row-1"]')).toBeVisible();await expect(replace).toBeFocused();
++});
++test('a newer outside focus move cancels a pending jump instead of pulling focus back',async({page})=>{
++ await page.getByRole('textbox',{name:'Row in retained window'}).fill('200');
++ await page.evaluate(()=>{const input=document.querySelector<HTMLInputElement>('input[inputmode="numeric"]')!;input.closest('form')!.requestSubmit();Array.from(document.querySelectorAll<HTMLButtonElement>('button')).find(button=>button.textContent==='Replace retained window')!.focus();});
++ const outside=page.getByRole('button',{name:'Replace retained window',exact:true});await expect(outside).toBeFocused();
++ await page.evaluate(()=>new Promise<void>(resolve=>requestAnimationFrame(()=>requestAnimationFrame(()=>requestAnimationFrame(()=>resolve())))));
++ await expect(outside).toBeFocused();
++});
++for(const width of [390,1280])test(`collection ${width}px distant jumps keep the requested row visibly focused after height replacement`,async({page},info)=>{
++ await page.setViewportSize({width,height:900});
++ for(const row of [1,100,200,7]){await jump(page,row);await expect.poll(()=>inViewport(page,row)).toBe(true);expect(await page.locator('[data-row-key]').count()).toBeLessThan(40);}
++ await page.getByRole('button',{name:'Replace window with different heights'}).click();
++ for(const row of [100,200,1]){await jump(page,row);await expect.poll(()=>inViewport(page,row)).toBe(true);}
++ await page.locator('.collection-viewport').screenshot({path:info.outputPath(`jump-first-${width}.png`)});
++});
++test('collection keeps a focused control mounted across scrolling and restores fallback on removal',async({page})=>{
++ await jump(page,100);await page.getByRole('button',{name:'Inspect row 100',exact:true}).focus();await page.locator('.collection-viewport').evaluate(element=>{element.scrollTop=0;});await expect(page.getByRole('button',{name:'Inspect row 100',exact:true})).toBeFocused();
++ await page.getByRole('button',{name:'Remove focused row 100',exact:true}).dispatchEvent('click');await expect(page.locator('.collection-viewport')).toBeFocused();await expect(page.locator('[data-row-key="row-100"]')).toHaveCount(0);
++});
++test('collection retains valid indices and nonoverlapping measured rows after height replacement',async({page})=>{
++ await jump(page,100);await page.getByRole('button',{name:'Replace window with different heights'}).dispatchEvent('click');await jump(page,180);
++ await expect.poll(async()=>page.locator('[data-row-key]').evaluateAll(rows=>rows.every((row,index)=>index===0||rows[index-1].getBoundingClientRect().bottom<=row.getBoundingClientRect().top+1))).toBe(true);await expect(page.locator('[data-row-key="row-180"]')).toHaveAttribute('aria-rowindex','181');await expect.poll(()=>inViewport(page,180)).toBe(true);
++});
++test('loading removes collection row controls and restores focus to the viewport',async({page})=>{
++ await jump(page,100);await page.getByRole('button',{name:'Inspect row 100',exact:true}).focus();await page.getByRole('button',{name:'Toggle loading'}).dispatchEvent('click');await expect(page.locator('.collection-viewport')).toBeFocused();await expect(page.locator('[data-row-key]')).toHaveCount(0);await expect(page.getByRole('table')).toHaveAttribute('aria-busy','true');
++});
+
+--- REQ007/frontend/tests/harness/dialog/CollectionRepairHarness.tsx
++++ REQ008/frontend/tests/harness/dialog/CollectionRepairHarness.tsx
+@@ -0,0 +1,16 @@
++import {useMemo,useState} from 'react';
++import {Button,VirtualizedTable,type CollectionRow} from '@lalapay/design-system';
++
++/** Local regression adaptation of S2B's independent valid-window probe; not included in app builds. */
++export function CollectionRepairHarness(){
++ const [revision,setRevision]=useState(0),[tall,setTall]=useState(false),[removed,setRemoved]=useState<number|null>(null),[state,setState]=useState<'ready'|'loading'|'error'|'stale'>('ready');
++ const rows:CollectionRow[]=useMemo(()=>Array.from({length:200},(_,index)=>index+1).filter(index=>index!==removed).map(index=>({key:`row-${index}`,cells:[`Row ${index}`,<div style={{minHeight:tall?350+(index%5)*50:50+(index%3)*30}}>Variable row {index}. {('Descriptive text that wraps at narrow widths. ').repeat(index%7===0?10:1)}</div>,<Button>Inspect row {index}</Button>]})),[removed,tall]);
++ return <main style={{padding:24,maxWidth:1100}}><h1>Collection repair harness</h1><div className="inline">
++  <Button onClick={()=>setRevision(value=>value+1)}>Replace retained window</Button>
++  <Button onClick={()=>{setRevision(value=>value+1);setTall(value=>!value);}}>Replace window with different heights</Button>
++  <Button onClick={()=>{setRevision(value=>value+1);setRemoved(100);}}>Remove focused row 100</Button>
++  <Button onClick={()=>setState(value=>value==='ready'?'loading':'ready')}>Toggle loading</Button>
++ </div><VirtualizedTable caption="Review records" columns={['Reference','Description','Actions']} rows={rows} windowKey={`window-${revision}`} totalRows={rows.length} state={state} onRetry={()=>setState('ready')}
++ text={{viewMode:'View mode',scrolling:'Scrolling view',pages:'Paged view',previous:'Previous page',next:'Next page',jumpLabel:'Row in retained window',jumpHint:'Choose a loaded row',jumpAction:'Go to row',invalidJump:'Choose a valid row',invalidJumpTitle:'Check row',loading:'Loading records',empty:'No records',error:'Records unavailable',stale:'Records stale',retry:'Retry records',range:(first,last,total)=>`${first} through ${last} of ${total}`}}/>
++ </main>;
++}
+
+--- REQ007/frontend/tests/harness/dialog/main.tsx
++++ REQ008/frontend/tests/harness/dialog/main.tsx
+@@ -3,6 +3,7 @@
+ import {Button,DangerousDialog} from '@lalapay/design-system';
+ import '@lalapay/design-system/styles.css';
+ import {ComboboxHarness} from './ComboboxHarness';
++import {CollectionRepairHarness} from './CollectionRepairHarness';
+ 
+ /** Isolated synthetic regression harness; never included in any app build. */
+ function Harness(){
+@@ -14,4 +15,4 @@
+    affirmation="I reviewed this exact context" auditNotice="Synthetic component test; no request is sent." cancelLabel="Cancel" confirmLabel="Confirm current preview" onClose={()=>setOpen(false)} onConfirm={()=>{setConfirmations(n=>n+1);setOpen(false);}}/>
+  </main>;
+ }
+-createRoot(document.getElementById('root')!).render(<React.StrictMode>{new URLSearchParams(location.search).has('combobox')?<ComboboxHarness/>:<Harness/>}</React.StrictMode>);
++createRoot(document.getElementById('root')!).render(new URLSearchParams(location.search).has('collection')?<CollectionRepairHarness/>:<React.StrictMode>{new URLSearchParams(location.search).has('combobox')?<ComboboxHarness/>:<Harness/>}</React.StrictMode>);

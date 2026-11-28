@@ -1,0 +1,136 @@
+[
+  {
+    "label": "policy-tests",
+    "started_at_utc": "2026-09-10T15:13:12.304104+00:00",
+    "argv": [
+      "C:/Python314/python.exe",
+      "-X",
+      "utf8",
+      "-B",
+      "-m",
+      "unittest",
+      "discover",
+      "-s",
+      "application/tooling/security",
+      "-p",
+      "test_scan_policy.py",
+      "-v"
+    ],
+    "cwd": "C:\\Users\\Kidus\\Documents\\ChatGPT\\Lapay\\supervision\\reviews\\S1B\\r49\\packet",
+    "exit_code": 0,
+    "raw_log_sha256": "112ea3d7e00c051edd1ac9b38183a4dda6e8d603a6161c86205389b06b60b74b",
+    "copied_application_inputs_changed": []
+  },
+  {
+    "label": "runner-tests",
+    "started_at_utc": "2026-09-10T15:13:13.746806+00:00",
+    "argv": [
+      "C:/Python314/python.exe",
+      "-X",
+      "utf8",
+      "-B",
+      "-m",
+      "unittest",
+      "discover",
+      "-s",
+      "application/tooling/ci",
+      "-p",
+      "test_run_foundation.py",
+      "-v"
+    ],
+    "cwd": "C:\\Users\\Kidus\\Documents\\ChatGPT\\Lapay\\supervision\\reviews\\S1B\\r49\\packet",
+    "exit_code": 0,
+    "raw_log_sha256": "afa2850beb861bda0bcb8078d83f4b7ab4e83559258f3fa1a21e870c3db978e8",
+    "copied_application_inputs_changed": []
+  },
+  {
+    "label": "actual-scanner-controls",
+    "started_at_utc": "2026-09-10T15:14:07.464640+00:00",
+    "argv": [
+      "C:/Python314/python.exe",
+      "-X",
+      "utf8",
+      "-B",
+      "work/scans/run_controls.py"
+    ],
+    "cwd": "C:\\Users\\Kidus\\Documents\\ChatGPT\\Lapay\\supervision\\reviews\\S1B\\r49\\packet",
+    "exit_code": 0,
+    "raw_log_sha256": "ffd1d752bc37edc43fec1e8e1999d4f19d67fe274da84cacb5a71324ecadc27e",
+    "copied_application_inputs_changed": []
+  },
+  {
+    "label": "independent-ignore-bypass",
+    "started_at_utc": "2026-09-10T15:16:05.419413+00:00",
+    "argv": [
+      "C:/Python314/python.exe",
+      "-X",
+      "utf8",
+      "-B",
+      "../probes/ignore_bypass.py"
+    ],
+    "cwd": "C:\\Users\\Kidus\\Documents\\ChatGPT\\Lapay\\supervision\\reviews\\S1B\\r49\\packet",
+    "exit_code": 1,
+    "raw_log_sha256": "4f0b74cd469bc40c8847eb6e805bb0d87a5f4ec7649d1243b5c067fefd691470",
+    "copied_application_inputs_changed": []
+  },
+  {
+    "label": "independent-source-and-nested-controls",
+    "started_at_utc": "2026-09-10T15:18:19.472957+00:00",
+    "argv": [
+      "C:/Python314/python.exe",
+      "-X",
+      "utf8",
+      "-B",
+      "../probes/independent_controls.py"
+    ],
+    "cwd": "C:\\Users\\Kidus\\Documents\\ChatGPT\\Lapay\\supervision\\reviews\\S1B\\r49\\packet",
+    "exit_code": 0,
+    "raw_log_sha256": "315d52cfd017408da0b86206575ead43902e9d78cf9686e97478dc81805e0638",
+    "copied_application_inputs_changed": []
+  },
+  {
+    "label": "evidence-audit",
+    "started_at_utc": "2026-09-10T15:20:41.554968+00:00",
+    "argv": [
+      "C:/Python314/python.exe",
+      "-X",
+      "utf8",
+      "-B",
+      "../evidence_audit.py"
+    ],
+    "cwd": "C:\\Users\\Kidus\\Documents\\ChatGPT\\Lapay\\supervision\\reviews\\S1B\\r49\\packet",
+    "exit_code": 0,
+    "raw_log_sha256": "4dd75b12b8fed72058f2ff336e36d3b1c75291c5e39802ba338aa5cec8c6dd48",
+    "copied_application_inputs_changed": []
+  },
+  {
+    "label": "independent-git-ignore-bypass",
+    "started_at_utc": "2026-09-10T15:21:59.466178+00:00",
+    "argv": [
+      "C:/Python314/python.exe",
+      "-X",
+      "utf8",
+      "-B",
+      "../probes/git_ignore_bypass.py"
+    ],
+    "cwd": "C:\\Users\\Kidus\\Documents\\ChatGPT\\Lapay\\supervision\\reviews\\S1B\\r49\\packet",
+    "exit_code": 1,
+    "raw_log_sha256": "db2b29a951e399ed5125600ae3a63a06d3ae10035c4ce5a12980b5f3c5836bb8",
+    "copied_application_inputs_changed": []
+  },
+  {
+    "label": "independent-stdin-finding",
+    "started_at_utc": "2026-09-10T15:23:39.974771+00:00",
+    "argv": [
+      "C:/Python314/python.exe",
+      "-X",
+      "utf8",
+      "-B",
+      "../probes/stdin_finding.py"
+    ],
+    "cwd": "C:\\Users\\Kidus\\Documents\\ChatGPT\\Lapay\\supervision\\reviews\\S1B\\r49\\packet",
+    "exit_code": 1,
+    "raw_log_sha256": "c16c1c0585d7521cf386c27b5f1f382f1a6a52ccf3ce6d3f9b9ea27e990d45b2",
+    "copied_application_inputs_changed": []
+  }
+]

@@ -1,0 +1,151 @@
+{
+  "scope": "Inert structural record/AAD and single-process allocator thread checks; no key, AES/GCM, authenticated value, or material generated",
+  "aad_cases": [
+    {
+      "plane": "local",
+      "namespace": "database-app-migrate",
+      "item": "password",
+      "aad_length": 205,
+      "max_uint64_expiry_supported": true
+    },
+    {
+      "plane": "local",
+      "namespace": "database-app-ro",
+      "item": "password",
+      "aad_length": 200,
+      "max_uint64_expiry_supported": true
+    },
+    {
+      "plane": "local",
+      "namespace": "database-app-rw",
+      "item": "password",
+      "aad_length": 200,
+      "max_uint64_expiry_supported": true
+    },
+    {
+      "plane": "local",
+      "namespace": "database-bootstrap",
+      "item": "password",
+      "aad_length": 203,
+      "max_uint64_expiry_supported": true
+    },
+    {
+      "plane": "local",
+      "namespace": "database-role-verifier",
+      "item": "app_migrate",
+      "aad_length": 210,
+      "max_uint64_expiry_supported": true
+    },
+    {
+      "plane": "local",
+      "namespace": "database-role-verifier",
+      "item": "app_ro",
+      "aad_length": 205,
+      "max_uint64_expiry_supported": true
+    },
+    {
+      "plane": "local",
+      "namespace": "database-role-verifier",
+      "item": "app_rw",
+      "aad_length": 205,
+      "max_uint64_expiry_supported": true
+    },
+    {
+      "plane": "local",
+      "namespace": "database-tls-issuer",
+      "item": "private-key",
+      "aad_length": 208,
+      "max_uint64_expiry_supported": true
+    },
+    {
+      "plane": "local",
+      "namespace": "database-tls-server",
+      "item": "private-key",
+      "aad_length": 208,
+      "max_uint64_expiry_supported": true
+    },
+    {
+      "plane": "ci",
+      "namespace": "database-app-migrate",
+      "item": "password",
+      "aad_length": 202,
+      "max_uint64_expiry_supported": true
+    },
+    {
+      "plane": "ci",
+      "namespace": "database-app-ro",
+      "item": "password",
+      "aad_length": 197,
+      "max_uint64_expiry_supported": true
+    },
+    {
+      "plane": "ci",
+      "namespace": "database-app-rw",
+      "item": "password",
+      "aad_length": 197,
+      "max_uint64_expiry_supported": true
+    },
+    {
+      "plane": "ci",
+      "namespace": "database-bootstrap",
+      "item": "password",
+      "aad_length": 200,
+      "max_uint64_expiry_supported": true
+    },
+    {
+      "plane": "ci",
+      "namespace": "database-role-verifier",
+      "item": "app_migrate",
+      "aad_length": 207,
+      "max_uint64_expiry_supported": true
+    },
+    {
+      "plane": "ci",
+      "namespace": "database-role-verifier",
+      "item": "app_ro",
+      "aad_length": 202,
+      "max_uint64_expiry_supported": true
+    },
+    {
+      "plane": "ci",
+      "namespace": "database-role-verifier",
+      "item": "app_rw",
+      "aad_length": 202,
+      "max_uint64_expiry_supported": true
+    },
+    {
+      "plane": "ci",
+      "namespace": "database-tls-issuer",
+      "item": "private-key",
+      "aad_length": 205,
+      "max_uint64_expiry_supported": true
+    },
+    {
+      "plane": "ci",
+      "namespace": "database-tls-server",
+      "item": "private-key",
+      "aad_length": 205,
+      "max_uint64_expiry_supported": true
+    }
+  ],
+  "negative_structural_binding_cases": 123,
+  "exact_16384_record_8192_ciphertext_boundaries": "PASS",
+  "valid_length_tag_tamper": "Still UnverifiedRecord; all four crypto methods raise FixtureExecutionDisabled",
+  "threaded_allocator": {
+    "threads": 8,
+    "attempts": 128,
+    "unique_successes": 32,
+    "exhaustion_denials": 96,
+    "counters": "1..32",
+    "post_exhaustion_denials": 3
+  },
+  "disable_and_copy_controls": "Explicit disable remains terminal; copy/deepcopy/pickle rejected for allocator and record",
+  "known_unimplemented_boundaries": [
+    "sealed expected authority",
+    "run/root association and reserved-object identity",
+    "phase/object deletion/replay authorization",
+    "actual cryptography and nonce use",
+    "durable audit",
+    "cross-process/fork/recovery"
+  ]
+}

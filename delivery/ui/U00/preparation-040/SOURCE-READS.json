@@ -1,0 +1,565 @@
+{
+  "records": [
+    {
+      "unitId": "SRC009-U0004",
+      "docId": "api/03",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/api/03-INTERNAL-API.md",
+      "fileSha256": "e92fc9634463925ddc444e5dc4d1a0fbb8d42afe04ab36833be8f607edb06b9b",
+      "startLine": 13,
+      "endLine": 14,
+      "text": "**Classification:** NORMATIVE endpoint catalog for the `saas` and `internal` surfaces. Conventions inherit `api/01`; SaaS realm auth `backend/08`; SaaSContext rules `backend/07 §8`; page-level consumers `frontend/04`.\n**Source requirements:** Spec §2, §4, §6, §7, §16.18, §22.4, §26, §36; `security/03 §3` SaaS realm.",
+      "textSha256": "f1342bb48a3cc975a3a9a3fa9c794215fed439fa7022d9b7371c40c7d9a2c574"
+    },
+    {
+      "unitId": "SRC009-U0007",
+      "docId": "api/03",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/api/03-INTERNAL-API.md",
+      "fileSha256": "e92fc9634463925ddc444e5dc4d1a0fbb8d42afe04ab36833be8f607edb06b9b",
+      "startLine": 20,
+      "endLine": 20,
+      "text": "Catalog the platform-operator API (everything `frontend/04` renders) and the network-restricted ops endpoints — keeping both strictly outside tenant-operational mutation (`frontend/04 §3` exclusivity, enforced here at the route layer).",
+      "textSha256": "4109d06b96968c5a2cdf45e27df356780ce757dfeccb176cdf75932c707685fc"
+    },
+    {
+      "unitId": "SRC009-U0008",
+      "docId": "api/03",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/api/03-INTERNAL-API.md",
+      "fileSha256": "e92fc9634463925ddc444e5dc4d1a0fbb8d42afe04ab36833be8f607edb06b9b",
+      "startLine": 22,
+      "endLine": 22,
+      "text": "## 2. SaaS surface catalog (`/saas/v1/…`, auth:saas_user + permission per row)",
+      "textSha256": "f1875e0f7b878109db6ccdf03f7d4b229a4b0379cb8fd5c120a62344a0f289a8"
+    },
+    {
+      "unitId": "SRC009-U0041",
+      "docId": "api/03",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/api/03-INTERNAL-API.md",
+      "fileSha256": "e92fc9634463925ddc444e5dc4d1a0fbb8d42afe04ab36833be8f607edb06b9b",
+      "startLine": 70,
+      "endLine": 70,
+      "text": "`GET /saas/v1/business-metrics?from&to&tenant_ref&granularity=day|month` requires `saas.business_metrics.view` AND `cross_tenant.health`; operational catalog and definitions → `domains/20`. `GET /saas/v1/commercial-metrics` with the same filter shape requires `saas.commercial_metrics.view` AND `cross_tenant.business_metrics`. Every call uses audited SaaSContext and returns `meta.audit_ref`, source/data-as-of, basis and completeness metadata.",
+      "textSha256": "37550afeb318b31a4292ba06f5d24634f34f6458b2c47cc7ec8fbb4e0208b8e2"
+    },
+    {
+      "unitId": "SRC023-U0023",
+      "docId": "backend/07",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/backend/07-TENANT-CONTEXT.md",
+      "fileSha256": "2e27f5ad492ed4c31af19cb01f7ce883f067dbe81cc8f9844cb13cc6443919b3",
+      "startLine": 54,
+      "endLine": 54,
+      "text": "| saas | **unbound by default**; per-request SaaSContext or explicit single-tenant impersonation binding (audited) | ambient defaults |",
+      "textSha256": "9cdca595c8ff517528856c151687a432b3a67c5f0d964f9901cd56d36c56b279"
+    },
+    {
+      "unitId": "SRC023-U0038",
+      "docId": "backend/07",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/backend/07-TENANT-CONTEXT.md",
+      "fileSha256": "2e27f5ad492ed4c31af19cb01f7ce883f067dbe81cc8f9844cb13cc6443919b3",
+      "startLine": 74,
+      "endLine": 74,
+      "text": "- **Audit:** every audit/state event row carries tenant_id from context (SaaS-scope events carry NULL + SaaSContext actor marker).",
+      "textSha256": "272c44f929ceb18366e667e51615e9289bd2be5be67f7bd2f09b66280b904afa"
+    },
+    {
+      "unitId": "SRC023-U0040",
+      "docId": "backend/07",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/backend/07-TENANT-CONTEXT.md",
+      "fileSha256": "2e27f5ad492ed4c31af19cb01f7ce883f067dbe81cc8f9844cb13cc6443919b3",
+      "startLine": 77,
+      "endLine": 77,
+      "text": "## 8. SaaSContext — the cross-tenant escape hatch (normative)",
+      "textSha256": "2b6b3388ad300b135af8a3a45dad62cd1a8c4e318f61cbb0a56e42fd146e8ef5"
+    },
+    {
+      "unitId": "SRC023-U0041",
+      "docId": "backend/07",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/backend/07-TENANT-CONTEXT.md",
+      "fileSha256": "2e27f5ad492ed4c31af19cb01f7ce883f067dbe81cc8f9844cb13cc6443919b3",
+      "startLine": 79,
+      "endLine": 79,
+      "text": "*Source: Spec §22.4, §29.13.4.*",
+      "textSha256": "456e077d6753162b3fb0723567f60567bf26c109656f96ed6f1673a23cf3c1af"
+    },
+    {
+      "unitId": "SRC023-U0042",
+      "docId": "backend/07",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/backend/07-TENANT-CONTEXT.md",
+      "fileSha256": "2e27f5ad492ed4c31af19cb01f7ce883f067dbe81cc8f9844cb13cc6443919b3",
+      "startLine": 81,
+      "endLine": 88,
+      "text": "```php\nSaaSContext::execute(\n    capability: 'cross_tenant.fraud_analytics',   // from the SaaS permission catalog\n    actorId: $saasUserId,\n    reason: 'weekly duplicate-ref sweep',\n    fn: function () { /* unscoped reads via CrossTenantRepository only */ }\n);\n```",
+      "textSha256": "e567a15cac0c01935f1559a731a9c1107602277e9496e56f88f5867ef0ee3879"
+    },
+    {
+      "unitId": "SRC023-U0043",
+      "docId": "backend/07",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/backend/07-TENANT-CONTEXT.md",
+      "fileSha256": "2e27f5ad492ed4c31af19cb01f7ce883f067dbe81cc8f9844cb13cc6443919b3",
+      "startLine": 90,
+      "endLine": 90,
+      "text": "Rules: (1) capability must be held by the actor (SaaS permission, `security/03`); (2) every execution writes an audit event (actor, capability, reason, correlation) — no silent cross-tenant reads; (3) only `CrossTenantRepository` classes may run inside (architecture-tested; normal repositories still throw — SaaSContext does not disable the tenant scope, it enables the dedicated cross-tenant read paths); (4) **read-only by default**: cross-tenant *writes* are limited to enumerated SaaS operations (tenant lifecycle, protected-reason seeding, platform emergency controls), each its own audited command; (5) code paths using SaaSContext require code-owner review (CODEOWNERS on the CrossTenant namespaces — master prompt §13 requirement).",
+      "textSha256": "91d0e8bf8524127202c003fb35855b1fb57e098337331c4ff6e611a2a90dc8e4"
+    },
+    {
+      "unitId": "SRC023-U0044",
+      "docId": "backend/07",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/backend/07-TENANT-CONTEXT.md",
+      "fileSha256": "2e27f5ad492ed4c31af19cb01f7ce883f067dbe81cc8f9844cb13cc6443919b3",
+      "startLine": 92,
+      "endLine": 92,
+      "text": "Sanctioned uses: SaaS admin portal reads, cross-tenant risk analytics (flag-only, Spec §12.8/§22.4), platform health aggregation, tenant onboarding/offboarding operations.",
+      "textSha256": "99f2e627c4ca7e50a8709d74b31b6e2821d1b3a423aece0a64afc41c0492ed75"
+    },
+    {
+      "unitId": "SRC023-U0046",
+      "docId": "backend/07",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/backend/07-TENANT-CONTEXT.md",
+      "fileSha256": "2e27f5ad492ed4c31af19cb01f7ce883f067dbe81cc8f9844cb13cc6443919b3",
+      "startLine": 96,
+      "endLine": 96,
+      "text": "`MissingTenantContext` (500-class, alarmed — always a defect), `TenantMismatch` (security event + rejection), `TENANT_NOT_FOUND` (uniform 404 semantics per catalog), SaaSContext capability denial (403 + security event).",
+      "textSha256": "871c58ad4b42504f7fe851098c975fd7da0ad894fe13177b97c8a1c368304e89"
+    },
+    {
+      "unitId": "SRC023-U0060",
+      "docId": "backend/07",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/backend/07-TENANT-CONTEXT.md",
+      "fileSha256": "2e27f5ad492ed4c31af19cb01f7ce883f067dbe81cc8f9844cb13cc6443919b3",
+      "startLine": 124,
+      "endLine": 124,
+      "text": "Report-admission locks are keyed by the authenticated tenant using the advisory namespace in `database/01`; a client-provided tenant or account key never determines the gate. Every financial/report-affecting callback, worker, administrative writer and recovery path establishes TenantContext before admission. Cross-tenant transfers are unrepresentable in the new schema and forbidden by `domains/31`.",
+      "textSha256": "edd589e781db18da337284fac482938e2387ff7fcc25f731f68607bef5cfd0ab"
+    },
+    {
+      "unitId": "SRC023-U0061",
+      "docId": "backend/07",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/backend/07-TENANT-CONTEXT.md",
+      "fileSha256": "2e27f5ad492ed4c31af19cb01f7ce883f067dbe81cc8f9844cb13cc6443919b3",
+      "startLine": 126,
+      "endLine": 126,
+      "text": "SaaSContext adds `cross_tenant.business_metrics` for aggregate approved commercial-source reads only, paired with `saas.commercial_metrics.view`. Operational business metrics pair `cross_tenant.health` with `saas.business_metrics.view`. Audit identifies actor, capability, filters and source. Neither capability grants raw tenant operational mutation, full player evidence, or float transfer/write-off authority.",
+      "textSha256": "4a3a085ce34622f2eb7f33e2e40c595c2bc2ba084bdf64bf8d93f7efdeb78876"
+    },
+    {
+      "unitId": "SRC058-U0066",
+      "docId": "domains/20",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/domains/20-REPORTING.md",
+      "fileSha256": "33f1edf368e45d4eb8efe7458b2cd53f781674816026315f2cc7adedd9b25c2c",
+      "startLine": 120,
+      "endLine": 120,
+      "text": "## 8. SaaS business performance catalog (CHG-0007)",
+      "textSha256": "6a4d0c16d6e1b712b92a2a316c419bec1ae3874378464e0adc38f3b5cec3d7c0"
+    },
+    {
+      "unitId": "SRC058-U0067",
+      "docId": "domains/20",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/domains/20-REPORTING.md",
+      "fileSha256": "33f1edf368e45d4eb8efe7458b2cd53f781674816026315f2cc7adedd9b25c2c",
+      "startLine": 122,
+      "endLine": 122,
+      "text": "Extend the existing SaaS dashboard (`frontend/04`) and health pages; tenant transaction reports remain scoped. All metrics return `metric_id`, labeled basis/window, `currency` where relevant, `value`, `availability: AVAILABLE | STALE | NOT_CONFIGURED | UNAVAILABLE`, `as_of`, source and safe reason. No cross-currency totals. NOT_CONFIGURED/UNAVAILABLE have `value:null`; a proven zero with complete source is AVAILABLE. STALE carries the last verified value and as-of instant. Cross-tenant paths require audited SaaSContext; operational reads require `saas.business_metrics.view` plus `cross_tenant.health`, commercial reads require `saas.commercial_metrics.view` plus `cross_tenant.business_metrics` (`api/03`, `security/13`). No tenant role inherits these capabilities.",
+      "textSha256": "27647008a2db820181d07392d78957b19933a39ac6d55b929f83fb2ebd2ac187"
+    },
+    {
+      "unitId": "SRC058-U0068",
+      "docId": "domains/20",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/domains/20-REPORTING.md",
+      "fileSha256": "33f1edf368e45d4eb8efe7458b2cd53f781674816026315f2cc7adedd9b25c2c",
+      "startLine": 124,
+      "endLine": 124,
+      "text": "| Metric ID | Exact basis and source | Refresh / dependency |",
+      "textSha256": "e9b939ef4f9ab6a43417c9aae3dd366d7ab594cb899750dae980c8e9fe8b719d"
+    },
+    {
+      "unitId": "SRC058-U0069",
+      "docId": "domains/20",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/domains/20-REPORTING.md",
+      "fileSha256": "33f1edf368e45d4eb8efe7458b2cd53f781674816026315f2cc7adedd9b25c2c",
+      "startLine": 125,
+      "endLine": 125,
+      "text": "|---|---|---|",
+      "textSha256": "23cca02b74f386463efa24796c7a9011b0d2c93f0c38b4d15d5d276205b59b43"
+    },
+    {
+      "unitId": "SRC058-U0070",
+      "docId": "domains/20",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/domains/20-REPORTING.md",
+      "fileSha256": "33f1edf368e45d4eb8efe7458b2cd53f781674816026315f2cc7adedd9b25c2c",
+      "startLine": 126,
+      "endLine": 126,
+      "text": "| `onboarded_tenant_count` | Qualifying production tenants (scope rule below) with recorded first lifecycle transition to ACTIVE at or before as-of; includes subsequently inactive qualifying tenants | Hourly; tenant lifecycle history |",
+      "textSha256": "3a3eeba07d1c9108e3ee959f0db77645f25a0948a99f13e255da6a92448a479e"
+    },
+    {
+      "unitId": "SRC058-U0071",
+      "docId": "domains/20",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/domains/20-REPORTING.md",
+      "fileSha256": "33f1edf368e45d4eb8efe7458b2cd53f781674816026315f2cc7adedd9b25c2c",
+      "startLine": 127,
+      "endLine": 127,
+      "text": "| `active_tenant_count` | Distinct qualifying production tenants with >=1 player deposit/withdrawal request from a PRODUCTION integration created in `[from,to)`; **activity**, not lifecycle ACTIVE | Hourly; request creation source |",
+      "textSha256": "096eae21aa9cb06111d091a3300e6a52b922cc44af033f611767de67a8d953ce"
+    },
+    {
+      "unitId": "SRC058-U0072",
+      "docId": "domains/20",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/domains/20-REPORTING.md",
+      "fileSha256": "33f1edf368e45d4eb8efe7458b2cd53f781674816026315f2cc7adedd9b25c2c",
+      "startLine": 128,
+      "endLine": 128,
+      "text": "| `transaction_count` / `requested_amount` | PRODUCTION-integration requests created in window by direction, including cancelled/failed; amount R; manual deposits separate source | Hourly; request source, currency-specific |",
+      "textSha256": "d82449aeaa1d57296acff2cae754ab101db3aa04a40fb69dee7b913f959734be"
+    },
+    {
+      "unitId": "SRC058-U0073",
+      "docId": "domains/20",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/domains/20-REPORTING.md",
+      "fileSha256": "33f1edf368e45d4eb8efe7458b2cd53f781674816026315f2cc7adedd9b25c2c",
+      "startLine": 129,
+      "endLine": 129,
+      "text": "| `finalized_count` / `confirmed_amount` | Finalized rows in window, public outcome; C for deposits; withdrawal amounts split by provider-finalized/unfinalized; latest verified statement revisions | After checkpoint/publication, labeled finality basis |",
+      "textSha256": "3fb58a57279934b9bec62fa992b5cc2b82d6db3658e23d5be1e084254a070f10"
+    },
+    {
+      "unitId": "SRC058-U0074",
+      "docId": "domains/20",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/domains/20-REPORTING.md",
+      "fileSha256": "33f1edf368e45d4eb8efe7458b2cd53f781674816026315f2cc7adedd9b25c2c",
+      "startLine": 130,
+      "endLine": 130,
+      "text": "| `last_activity_at` | Most recent PRODUCTION-integration player-request creation by tenant; null with reason NO_ACTIVITY for a complete empty source | At most 15 minutes; activity feed |",
+      "textSha256": "63dc7744177857e107e0772da2177c1d59883f49fc3d87e4ea93e54b3ff62b6c"
+    },
+    {
+      "unitId": "SRC058-U0075",
+      "docId": "domains/20",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/domains/20-REPORTING.md",
+      "fileSha256": "33f1edf368e45d4eb8efe7458b2cd53f781674816026315f2cc7adedd9b25c2c",
+      "startLine": 131,
+      "endLine": 131,
+      "text": "| `tenant_health` | Existing integration/callback/queue/frozen-work health dimensions; no invented numeric health score | Existing health collection; link `operations/02` |",
+      "textSha256": "36f33aa1b2826e60361f4b206346003e06fc249fb68d51930de640c12c75db25"
+    },
+    {
+      "unitId": "SRC058-U0076",
+      "docId": "domains/20",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/domains/20-REPORTING.md",
+      "fileSha256": "33f1edf368e45d4eb8efe7458b2cd53f781674816026315f2cc7adedd9b25c2c",
+      "startLine": 132,
+      "endLine": 132,
+      "text": "| `billed_fees` | Issued fee invoice amounts minus issued credit notes in invoice-issue window; exclude draft/void invoices, distinguish tax from fee revenue | Daily after billing source; DEC-027 dependency |",
+      "textSha256": "e2680326b4b456b55915a2e6448d8d35c8d27f20bde88fac6d0645b1cb1f218f"
+    },
+    {
+      "unitId": "SRC058-U0077",
+      "docId": "domains/20",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/domains/20-REPORTING.md",
+      "fileSha256": "33f1edf368e45d4eb8efe7458b2cd53f781674816026315f2cc7adedd9b25c2c",
+      "startLine": 133,
+      "endLine": 133,
+      "text": "| `collected_payments` | Posted payment receipts less refunds by receipt/refund posting date; money actually received, not invoice issuance | Daily after payment source; allocation trace |",
+      "textSha256": "d60e3e954ebc08e317f97de6aaeb1e80f4a05af09cb7b82331f377c3616740c9"
+    },
+    {
+      "unitId": "SRC058-U0078",
+      "docId": "domains/20",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/domains/20-REPORTING.md",
+      "fileSha256": "33f1edf368e45d4eb8efe7458b2cd53f781674816026315f2cc7adedd9b25c2c",
+      "startLine": 134,
+      "endLine": 134,
+      "text": "| `outstanding_invoices` | As-of issued invoice obligations minus allocated receipts/credits; nonnegative remainder by currency | Daily billing + receipt allocation source |",
+      "textSha256": "cdea8c07ed210b4ffc87498258e7d3d93f6c1aeceb68375a6c61563f3ab7cd3f"
+    },
+    {
+      "unitId": "SRC058-U0079",
+      "docId": "domains/20",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/domains/20-REPORTING.md",
+      "fileSha256": "33f1edf368e45d4eb8efe7458b2cd53f781674816026315f2cc7adedd9b25c2c",
+      "startLine": 135,
+      "endLine": 135,
+      "text": "| `overdue_invoices` | Subset of outstanding amount whose due instant is before as-of; no guessed due dates | Daily; approved billing terms |",
+      "textSha256": "02e64a4f7d1b3ed4136a0fee0781e64bf05450e2e1382bb3de74ef86352ab929"
+    },
+    {
+      "unitId": "SRC058-U0080",
+      "docId": "domains/20",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/domains/20-REPORTING.md",
+      "fileSha256": "33f1edf368e45d4eb8efe7458b2cd53f781674816026315f2cc7adedd9b25c2c",
+      "startLine": 136,
+      "endLine": 136,
+      "text": "| `mrr` | As-of contracted recurring net fees normalized to month (annual/12); active service contracts only, exclude usage/one-time fees/tax; nonpayment alone does not silently cancel a contract | Daily; approved recurring pricing + contract lifecycle |",
+      "textSha256": "358a7270b92bec712461ed72f67a053334e3b681275ac86059ad7656c437505d"
+    },
+    {
+      "unitId": "SRC058-U0081",
+      "docId": "domains/20",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/domains/20-REPORTING.md",
+      "fileSha256": "33f1edf368e45d4eb8efe7458b2cd53f781674816026315f2cc7adedd9b25c2c",
+      "startLine": 138,
+      "endLine": 138,
+      "text": "DEC-027 leaves pricing/billing ownership unresolved; commercial shapes are specified but display NOT_CONFIGURED until verified sources and commercial rules exist. This change does not implement invoicing, collections or automatic charging. Transaction volume and agent float are not SaaS revenue. Trend comparisons use equal, explicitly bounded periods and show the source's freshness. Rebuilds reconcile to underlying records; formula/config versions are retained for previously exported measures.",
+      "textSha256": "fd80a1c624934f626f20cf13ecb0797cec59a7743060ef49f9ea6ffee445209e"
+    },
+    {
+      "unitId": "SRC058-U0082",
+      "docId": "domains/20",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/domains/20-REPORTING.md",
+      "fileSha256": "33f1edf368e45d4eb8efe7458b2cd53f781674816026315f2cc7adedd9b25c2c",
+      "startLine": 140,
+      "endLine": 140,
+      "text": "**Example:** five 2,000-birr withdrawals created Monday, four finalized Tuesday and one cancelled Tuesday: Monday demand is 10,000 birr; Tuesday confirmed amount is 8,000 birr. Neither is LalaPay revenue. With no billing source, commercial cards show “Not configured.” An invoice for 1,000 birr with 600 collected shows billed 1,000, collected 600 and outstanding 400 for the applicable date bases; overdue applies only after its due date. A 12,000 annual recurring fee gives 1,000 MRR; a 2,000 setup fee gives no MRR.",
+      "textSha256": "8d8fee0efe398aafc16b3de7847129a74fc0cf16f46452a28ac0a31fdf91ff08"
+    },
+    {
+      "unitId": "SRC058-U0083",
+      "docId": "domains/20",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/domains/20-REPORTING.md",
+      "fileSha256": "33f1edf368e45d4eb8efe7458b2cd53f781674816026315f2cc7adedd9b25c2c",
+      "startLine": 142,
+      "endLine": 142,
+      "text": "## 9. New financial report dimensions",
+      "textSha256": "6fd21070dee3e371fd57f825717f3ddce41c60ef430626c9c9fd3e1b15a04b1c"
+    },
+    {
+      "unitId": "SRC058-U0084",
+      "docId": "domains/20",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/domains/20-REPORTING.md",
+      "fileSha256": "33f1edf368e45d4eb8efe7458b2cd53f781674816026315f2cc7adedd9b25c2c",
+      "startLine": 144,
+      "endLine": 144,
+      "text": "Debt-resolution reports (`domains/30`) show recovered vs written-off and remaining obligations, decision evidence, approvers, age and post-write-off case links, never write-off as ledger recovery. Transfer reports (`domains/31`) show parent debit and child credit under one transfer reference, equal gross amount, resulting balances and any separate Flow-23 recovery. Tenant transfer-in minus transfer-out is zero; transfer gross volume is neither new funding nor revenue. Permissions and masking apply to both report families.",
+      "textSha256": "a03e7ad5a890e7d4596d410164c2df672fee5be9a802e6ef99e490aa87005259"
+    },
+    {
+      "unitId": "SRC058-U0085",
+      "docId": "domains/20",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/domains/20-REPORTING.md",
+      "fileSha256": "33f1edf368e45d4eb8efe7458b2cd53f781674816026315f2cc7adedd9b25c2c",
+      "startLine": 146,
+      "endLine": 146,
+      "text": "### 8.1 Production population and source completeness",
+      "textSha256": "af0310aaac2fda5ac8d806f08694595a7e3c362725244e986eaa4f647a84d13c"
+    },
+    {
+      "unitId": "SRC058-U0086",
+      "docId": "domains/20",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/domains/20-REPORTING.md",
+      "fileSha256": "33f1edf368e45d4eb8efe7458b2cd53f781674816026315f2cc7adedd9b25c2c",
+      "startLine": 148,
+      "endLine": 148,
+      "text": "For §8 operational metrics, scope is the production deployment and integrations whose immutable `environment=PRODUCTION`. A qualifying tenant has at least one recorded certified production integration at or before as-of (integration/audit history), even if that integration or tenant is now disabled. SANDBOX integration transactions never enter production activity, count or amount measures, including for a tenant that also has production integrations. Synthetic fixtures belong in local/CI/staging or SANDBOX integrations; there is no invented `tenants.is_test` field. If test traffic has been mislabeled PRODUCTION, record and approve an explicit versioned exclusion mapping before publishing the affected metric; incomplete classification/history yields UNAVAILABLE with coverage/reason, not silent omission or fabricated zero. Changes to a mapping retain the prior version for exported results.",
+      "textSha256": "f33575823e4d72615298efb1f6abe67b247be5263f8c6e6d3315055eb01081aa"
+    },
+    {
+      "unitId": "SRC058-U0087",
+      "docId": "domains/20",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/domains/20-REPORTING.md",
+      "fileSha256": "33f1edf368e45d4eb8efe7458b2cd53f781674816026315f2cc7adedd9b25c2c",
+      "startLine": 150,
+      "endLine": 150,
+      "text": "Onboarded count requires proven onboarding/lifecycle history; do not infer a missing first ACTIVE event from today's status. Every production measure includes the applied environment/exclusion mapping version in its source metadata. Mixed SANDBOX/PRODUCTION fixtures and missing historical classification are required acceptance cases.",
+      "textSha256": "c27db161ead442db054ff66fe327b1d406f15f352c23f535210d6434c17347ad"
+    },
+    {
+      "unitId": "SRC073-U0028",
+      "docId": "frontend/04",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/frontend/04-SAAS-ADMIN-UX.md",
+      "fileSha256": "08786501be97886a1cb641ecb7d3264a0176d25ba0cca329daae3e28ee6db411",
+      "startLine": 62,
+      "endLine": 62,
+      "text": "## 2A. Platform business performance (CHG-0007)",
+      "textSha256": "d3db8efdf9bd73312a2b3bead61d0923b2ad99b64cfbd9526099e698a4d680e3"
+    },
+    {
+      "unitId": "SRC073-U0029",
+      "docId": "frontend/04",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/frontend/04-SAAS-ADMIN-UX.md",
+      "fileSha256": "08786501be97886a1cb641ecb7d3264a0176d25ba0cca329daae3e28ee6db411",
+      "startLine": 64,
+      "endLine": 64,
+      "text": "This extends the existing Dashboard; it is not a second tenant backoffice and does not implement billing. Definitions are owned by `domains/20 §8`, endpoints by `api/03`: `GET /saas/v1/business-metrics` and `GET /saas/v1/commercial-metrics`. Each card/drill-down shows its definition, source, `[from,to)` or as-of basis, currency, filters and last successful data timestamp. Missing data and zero are distinct; server values only, no frontend revenue arithmetic.",
+      "textSha256": "fda92a5831058da886aef4a0b024fdf800efa176e256611371daea0ced67b5c3"
+    },
+    {
+      "unitId": "SRC073-U0030",
+      "docId": "frontend/04",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/frontend/04-SAAS-ADMIN-UX.md",
+      "fileSha256": "08786501be97886a1cb641ecb7d3264a0176d25ba0cca329daae3e28ee6db411",
+      "startLine": 66,
+      "endLine": 66,
+      "text": "| View | Cards and meaning | Display contract |",
+      "textSha256": "2218b9c218f65dbca3aed8b83da68b6e2ea05d5bdd5eba40c421aac28b5227f7"
+    },
+    {
+      "unitId": "SRC073-U0031",
+      "docId": "frontend/04",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/frontend/04-SAAS-ADMIN-UX.md",
+      "fileSha256": "08786501be97886a1cb641ecb7d3264a0176d25ba0cca329daae3e28ee6db411",
+      "startLine": 67,
+      "endLine": 67,
+      "text": "|---|---|---|",
+      "textSha256": "23cca02b74f386463efa24796c7a9011b0d2c93f0c38b4d15d5d276205b59b43"
+    },
+    {
+      "unitId": "SRC073-U0032",
+      "docId": "frontend/04",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/frontend/04-SAAS-ADMIN-UX.md",
+      "fileSha256": "08786501be97886a1cb641ecb7d3264a0176d25ba0cca329daae3e28ee6db411",
+      "startLine": 68,
+      "endLine": 68,
+      "text": "| Operational | Onboarded tenant count (production tenants whose recorded first-ever ACTIVE transition is at or before as-of, including those subsequently inactive); active tenant count (at least one created player request in the interval); request counts and requested amounts by creation; finalized counts/confirmed amounts by finality, separated from provider-unfinalized exceptions; last activity and trends | Completed onboarding and current activity are different: an onboarded tenant can have no requests or be inactive. Manual deposits remain separate. Never label transaction volume as revenue or sum different currencies without an explicitly sourced FX policy. |",
+      "textSha256": "57126db9db779f4322341110d2fcc5fc877001290216d008b57604a3d9bb55e0"
+    },
+    {
+      "unitId": "SRC073-U0033",
+      "docId": "frontend/04",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/frontend/04-SAAS-ADMIN-UX.md",
+      "fileSha256": "08786501be97886a1cb641ecb7d3264a0176d25ba0cca329daae3e28ee6db411",
+      "startLine": 69,
+      "endLine": 69,
+      "text": "| Attention | Tenant last-activity changes, health indicators, anomalies using existing Health Center thresholds | Link only permitted aggregate health; inactive activity is a review cue, not proof of churn. No automatic suspension or message to a tenant. |",
+      "textSha256": "ac2a167f1defccb3d36c3e81fc19a39b755a05d0a90687af35ce7347b4d94b5b"
+    },
+    {
+      "unitId": "SRC073-U0034",
+      "docId": "frontend/04",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/frontend/04-SAAS-ADMIN-UX.md",
+      "fileSha256": "08786501be97886a1cb641ecb7d3264a0176d25ba0cca329daae3e28ee6db411",
+      "startLine": 70,
+      "endLine": 70,
+      "text": "| Commercial | Billed fees by invoice issuance, collected payments by posted receipt, outstanding/overdue invoices as-of, normalized recurring contract revenue (MRR) | Defined dependencies on approved pricing and trusted billing/receipt/contract source. Usage charges and one-time fees are excluded from MRR. Billed amounts are not cash collected; agent float and payment volume are never revenue. |",
+      "textSha256": "9a142821a7a31c74d30903706a81ff460b40c9f476d042dbeadc554c13a95c41"
+    },
+    {
+      "unitId": "SRC073-U0035",
+      "docId": "frontend/04",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/frontend/04-SAAS-ADMIN-UX.md",
+      "fileSha256": "08786501be97886a1cb641ecb7d3264a0176d25ba0cca329daae3e28ee6db411",
+      "startLine": 72,
+      "endLine": 72,
+      "text": "The envelope's `availability` governs display: NOT_CONFIGURED ⇒ “Not configured,” null value and dependency explanation; UNAVAILABLE ⇒ unavailable with diagnostic correlation; STALE ⇒ last known value visibly marked stale with its timestamp; AVAILABLE with a true zero ⇒ “0.” Do not fill empty commercial cards with synthetic estimates or infer fees from payment volume. Configuration is a link to the owning policy process, not a pricing editor on this dashboard.",
+      "textSha256": "da398f9d67b5e1c763a557e2ba73951ff573a3078c0b996825125201ad7908f5"
+    },
+    {
+      "unitId": "SRC073-U0036",
+      "docId": "frontend/04",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/frontend/04-SAAS-ADMIN-UX.md",
+      "fileSha256": "08786501be97886a1cb641ecb7d3264a0176d25ba0cca329daae3e28ee6db411",
+      "startLine": 74,
+      "endLine": 74,
+      "text": "Examples: a tenant processes 100,000 birr but has no billing source ⇒ show operational volume 100,000 and commercial “Not configured.” An invoice of 3,000 with no recorded payment ⇒ billed 3,000, collected 0 only if the receipt source is complete, outstanding 3,000. A recurring monthly contract of 1,000 plus a one-time setup fee of 500 ⇒ MRR 1,000, with the invoice/collection amounts independently sourced. A tenant that stops activity is highlighted without claiming a lost subscription.",
+      "textSha256": "8ea0019a8ec4dff22a7aa7ab77d4e20e2588f479fe94ed5416025023c36b89c1"
+    },
+    {
+      "unitId": "SRC073-U0037",
+      "docId": "frontend/04",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/frontend/04-SAAS-ADMIN-UX.md",
+      "fileSha256": "08786501be97886a1cb641ecb7d3264a0176d25ba0cca329daae3e28ee6db411",
+      "startLine": 76,
+      "endLine": 76,
+      "text": "Acceptance: reconcile every card to the canonical source fixture; lifecycle-vs-activity difference; creation-vs-finality difference; no-billing, true-zero, stale/failed source cases; recurring/one-time separation; cross-currency grouping; permission denial and SaaSContext audit; no tenant operational mutations. Implementation and commercial activation remain separately evidenced gates, not claimed complete by this specification.",
+      "textSha256": "a3099ad12849f98ab74feda7e8b0da547543f8b4a020c4f34b8707eab93d1939"
+    },
+    {
+      "unitId": "SRC073-U0038",
+      "docId": "frontend/04",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/frontend/04-SAAS-ADMIN-UX.md",
+      "fileSha256": "08786501be97886a1cb641ecb7d3264a0176d25ba0cca329daae3e28ee6db411",
+      "startLine": 78,
+      "endLine": 78,
+      "text": "Production filters and missing-history behavior use `domains/20 §8.1` exactly: SANDBOX integrations are excluded even inside mixed tenants, and unproven classifications show Unavailable with coverage. Tenant lifecycle ACTIVE alone is neither the onboarded count nor the activity count.",
+      "textSha256": "8be1bdc213f9380c3fac53058b93ad7c5ac8c09815fc1417af6ebd2c64d24fa1"
+    },
+    {
+      "unitId": "SRC125-U0010",
+      "docId": "security/03",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/security/03-IAM-RBAC-SECURITY.md",
+      "fileSha256": "7d5ee238b500964945ea5479f544eb1628cfb931b2b66371f772dabe318ad6c4",
+      "startLine": 37,
+      "endLine": 37,
+      "text": "Separate realms: SaaS permissions (SaaS users only; includes SaaSContext capabilities, `backend/07 §8`) never mix with tenant permissions; agents hold no staff permissions — agent capability is assignment/lifecycle-derived plus the explicit agent grants for manual deposits, funding requests and parent transfers (§7 and §14) below.",
+      "textSha256": "35d8177570fbd01a660792ed80cda9768a8cc94308aa4a308fe7e8d486a39282"
+    },
+    {
+      "unitId": "SRC125-U0045",
+      "docId": "security/03",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/security/03-IAM-RBAC-SECURITY.md",
+      "fileSha256": "7d5ee238b500964945ea5479f544eb1628cfb931b2b66371f772dabe318ad6c4",
+      "startLine": 86,
+      "endLine": 86,
+      "text": "Effective sets cached per user (tenant-prefixed Redis, TTL minutes) purely for latency; **cache is never authority** (H10, `backend/05 §8`): dangerous actions and dual-control validation resolve from PostgreSQL directly. Invalidation events on any role/override/boundary change (targeted purge + version bump); Policies read through one resolver so the bypass-for-dangerous rule is centralized.",
+      "textSha256": "9490bdb5ee4acb9a2953307ece0867f0f8ccfbabee7c6d54bd91ea7198b7a9c7"
+    },
+    {
+      "unitId": "SRC125-U0067",
+      "docId": "security/03",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/security/03-IAM-RBAC-SECURITY.md",
+      "fileSha256": "7d5ee238b500964945ea5479f544eb1628cfb931b2b66371f772dabe318ad6c4",
+      "startLine": 120,
+      "endLine": 120,
+      "text": "| `saas.business_metrics.view` | SaaS | audited read | operational business dashboard; also requires `cross_tenant.health` |",
+      "textSha256": "5e76a8236cbea22e8e31c1f1ba1f64d2d7ecb4e2ee18ba551ff46d31d53d6b3f"
+    },
+    {
+      "unitId": "SRC125-U0068",
+      "docId": "security/03",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/security/03-IAM-RBAC-SECURITY.md",
+      "fileSha256": "7d5ee238b500964945ea5479f544eb1628cfb931b2b66371f772dabe318ad6c4",
+      "startLine": 121,
+      "endLine": 121,
+      "text": "| `saas.commercial_metrics.view` | SaaS | audited read | commercial dashboard; also requires `cross_tenant.business_metrics` |",
+      "textSha256": "c18c74f2c9cb014fa47ae4c212a1a037b3e24b0b7a64feff0ab3601d9f56e074"
+    },
+    {
+      "unitId": "SRC125-U0069",
+      "docId": "security/03",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/security/03-IAM-RBAC-SECURITY.md",
+      "fileSha256": "7d5ee238b500964945ea5479f544eb1628cfb931b2b66371f772dabe318ad6c4",
+      "startLine": 122,
+      "endLine": 122,
+      "text": "| `cross_tenant.business_metrics` | SaaS capability | audited read | scoped aggregated commercial measures from approved source; no tenant ledger mutation |",
+      "textSha256": "d0e8d499380d5802bf537d1cbd05f31a42e2ba053194fff12a9ec9968e9e1d97"
+    }
+  ],
+  "inherited": [
+    {
+      "path": "delivery/ui/U00/preparation-039/SOURCE-READS.json",
+      "sha256": "a607c2490498e0440c6e6a244eb1c6391c933b1244e08e0062b11b47d5535f4a",
+      "contexts": 113,
+      "meaning": "Previously fully read source contexts; current identities rejoined, not new whole-unit or effective-authority acceptance"
+    },
+    {
+      "path": "delivery/ui/U00/preparation-038/SOURCE-READS.json",
+      "sha256": "6020e375daf75947ce54ed2553aabaf82d4ccf3b53b6b4b8be6ae0851b5ed817",
+      "contexts": 81,
+      "meaning": "Previously fully read source contexts; current identities rejoined, not new whole-unit or effective-authority acceptance"
+    },
+    {
+      "path": "delivery/ui/U00/preparation-037/SOURCE-READS.json",
+      "sha256": "26337eba240a0405451f2bfa7ff5b93bb24e0609f606863869e1a9419e70fb99",
+      "contexts": 91,
+      "meaning": "Previously fully read source contexts; current identities rejoined, not new whole-unit or effective-authority acceptance"
+    },
+    {
+      "path": "delivery/ui/U00/preparation-037/INHERITED-AUTHORITY.json",
+      "sha256": "29dce73775ddfd7b1fbbbc4a337c33883bee7ea1617fabafcdcc8e87914adb41",
+      "contexts": 131,
+      "meaning": "Previously fully read source contexts; current identities rejoined, not new whole-unit or effective-authority acceptance"
+    }
+  ],
+  "planningPrivacyRules": {
+    "path": "implementation-playbook-1.0.1/ui/U00/U0.01/PROMPT.md",
+    "sha256": "972d1d11b64893b0ed10f3940df8087dd101f2318a8db82588e5c7db715da659",
+    "lines": [
+      {
+        "line": 65,
+        "text": "- Capture field provenance for: application and audience|screen and dialog ID|source requirement ID|entry point and back navigation|state family|permission and feature dependencies|contract owner|design/integration/enablement status. Public references are navigation identifiers; internal IDs, lock names, preview tokens and policy hashes are never product copy."
+      },
+      {
+        "line": 67,
+        "text": "- The screen-specific actor, action and permission contract below overrides the work-package audience summary. Mixed-audience work packages never authorize shared mutations. Concurrency/intent/preview tokens stay private in api-client DTOs; public configuration and statement revisions remain visible only as required by their owners."
+      }
+    ]
+  },
+  "scope": "Full domains20 U66–87 and frontend04 U28–38 metric contexts plus selected API03/IAM/SaaSContext owners. Inherited funding/debt/state/privacy/authority contexts remain separately qualified; no live cross-tenant read or commercial source approval."
+}

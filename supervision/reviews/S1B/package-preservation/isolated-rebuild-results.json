@@ -1,0 +1,291 @@
+{
+  "review_id": "S1B-PKG-001",
+  "timestamp_utc": "2026-09-08T21:30:31.302738+00:00",
+  "python": "3.14.3 (tags/v3.14.3:323c59a, Feb  3 2026, 16:04:56) [MSC v.1944 64 bit (AMD64)]",
+  "isolated_root": "C:\\Users\\Kidus\\Documents\\ChatGPT\\Lapay\\supervision\\reviews\\S1B\\package-preservation\\isolated-20260908T2129",
+  "module_hashes": {
+    "LalaPay-Implementation-Playbook-1.0.1\\authoring\\build_library.py": "e0ba515820cfbddc777066de055b1fac49c36f5680ed1d1800ff8399846af471",
+    "LalaPay-Implementation-Playbook-1.0.1\\authoring\\build_operations_catalog.py": "5514e96fea7e107d6efefd295b719bca2e751fe674ecd663ffbdf9be5f8ab5e5",
+    "LalaPay-Implementation-Playbook-1.0.1\\authoring\\build_payment_catalog.py": "da5e42b729fa704da6c0318002e9d11219fbc173da98a3ea7bdc4df27bfcdda8",
+    "LalaPay-Implementation-Playbook-1.0.1\\authoring\\build_ui_catalog.py": "13c33ccccd19df1ffa8922ac92750263c764604a58a00f67948f62292143ed88",
+    "LalaPay-Implementation-Playbook-1.0.1\\authoring\\governance_content.py": "b40b06fde6e8c743f06c174bfd81940b95051afe2e70eebb9a69371ff2e4d098",
+    "LalaPay-Implementation-Playbook-1.0.1\\authoring\\live_registers.py": "2a5d42d202f4baa3b7c2454c2246b9e2fc53fcde881aa8565a78b3d0df28bef3",
+    "LalaPay-Implementation-Playbook-1.0.1\\authoring\\package_library.py": "f3e9e8f44ff2b12dd601d928b49abcd0e63ca6b166546efe08b84966d39ee18b",
+    "LalaPay-Implementation-Playbook-1.0.1\\authoring\\release_checks.py": "2a827e1dfaf63ceb206a2805bb67e264818072be5115502e3a525259d1f5fd8a",
+    "LalaPay-Implementation-Playbook-1.0.1\\authoring\\section_mapping.py": "5b41da93d88595559bc4388601e4b467af88ea2dd5893466c4e57cf9a76fac91",
+    "LalaPay-Implementation-Playbook-1.0.1\\authoring\\test_release_corrections.py": "5633db517ef51649103924bd2ee8812d940fc0d2c8a5ba898590e070357afff9",
+    "LalaPay-Implementation-Playbook-1.0.1\\authoring\\ui_screen_refinements.py": "8f15156bb37ce2ca8d18415c8cc133ba36f1f02df8d23f57d381e577713ff084",
+    "LalaPay-Implementation-Playbook-1.0.1\\authoring\\validate_library.py": "d924fb1bfaa0e655df61e699333a9377ee3cb3765ffcb63a5234a2c1821416d6",
+    "LalaPay-Claude-Codex-Stage-Kit-1.0.1\\authoring\\build_kit.py": "3313ccb27b653351a39f82456e3faaa8f5090cc34b6e78ca2b042efbb90edf5c",
+    "LalaPay-Claude-Codex-Stage-Kit-1.0.1\\authoring\\check_live_preservation.py": "2e0677e12c7f854d2c38930d3d55c2287095182a9ad971d51281001a0fb925bd",
+    "LalaPay-Claude-Codex-Stage-Kit-1.0.1\\authoring\\package_kit.py": "5ec36e7e9c216dafe21c62c60dffbce3f60b75bf5b0adea6574595af987d70ba",
+    "LalaPay-Claude-Codex-Stage-Kit-1.0.1\\authoring\\validate_kit.py": "78eb2bfbb16c0d8fbdb79af0eafc4820342ab425236f61cdd06d43710eb18425"
+  },
+  "result": "PASS",
+  "errors": [],
+  "checks": [
+    {
+      "command": "kit-snapshot-seven-checks",
+      "argv": [
+        "C:\\Python314\\python.exe",
+        "-B",
+        "C:\\Users\\Kidus\\Documents\\ChatGPT\\Lapay\\supervision\\reviews\\S1B\\package-preservation\\isolated-20260908T2129\\LalaPay-Claude-Codex-Stage-Kit-1.0.1\\authoring\\validate_kit.py"
+      ],
+      "cwd": "C:\\Users\\Kidus\\Documents\\ChatGPT\\Lapay\\supervision\\reviews\\S1B\\package-preservation\\isolated-20260908T2129\\LalaPay-Claude-Codex-Stage-Kit-1.0.1",
+      "started_utc": "2026-09-08T21:30:02.377295+00:00",
+      "finished_utc": "2026-09-08T21:30:21.558198+00:00",
+      "exit_code": 0
+    },
+    {
+      "check": "kit-snapshot-seven-checks exits successfully",
+      "result": "PASS",
+      "details": null
+    },
+    {
+      "command": "playbook-rebuild-with-live-fixtures",
+      "argv": [
+        "C:\\Python314\\python.exe",
+        "-B",
+        "C:\\Users\\Kidus\\Documents\\ChatGPT\\Lapay\\supervision\\reviews\\S1B\\package-preservation\\isolated-20260908T2129\\LalaPay-Implementation-Playbook-1.0.1\\authoring\\build_library.py"
+      ],
+      "cwd": "C:\\Users\\Kidus\\Documents\\ChatGPT\\Lapay\\supervision\\reviews\\S1B\\package-preservation\\isolated-20260908T2129\\LalaPay-Implementation-Playbook-1.0.1",
+      "started_utc": "2026-09-08T21:30:22.105265+00:00",
+      "finished_utc": "2026-09-08T21:30:24.804885+00:00",
+      "exit_code": 0
+    },
+    {
+      "check": "playbook-rebuild-with-live-fixtures exits successfully",
+      "result": "PASS",
+      "details": null
+    },
+    {
+      "check": "Rebuild preserves IDs: WORK-PACKAGES.csv",
+      "result": "PASS",
+      "details": {
+        "rows": 227
+      }
+    },
+    {
+      "check": "Rebuild preserves live/custom fields: WORK-PACKAGES.csv",
+      "result": "PASS",
+      "details": []
+    },
+    {
+      "check": "Rebuild preserves IDs: ACCEPTANCE-SCENARIOS.csv",
+      "result": "PASS",
+      "details": {
+        "rows": 1244
+      }
+    },
+    {
+      "check": "Rebuild preserves live/custom fields: ACCEPTANCE-SCENARIOS.csv",
+      "result": "PASS",
+      "details": []
+    },
+    {
+      "check": "Rebuild preserves IDs: SCREEN-INVENTORY.csv",
+      "result": "PASS",
+      "details": {
+        "rows": 318
+      }
+    },
+    {
+      "check": "Rebuild preserves live/custom fields: SCREEN-INVENTORY.csv",
+      "result": "PASS",
+      "details": []
+    },
+    {
+      "check": "Rebuild preserves IDs: SOURCE-DOCUMENTS.csv",
+      "result": "PASS",
+      "details": {
+        "rows": 160
+      }
+    },
+    {
+      "check": "Rebuild preserves live/custom fields: SOURCE-DOCUMENTS.csv",
+      "result": "PASS",
+      "details": []
+    },
+    {
+      "check": "Rebuild preserves IDs: SOURCE-SECTIONS.csv",
+      "result": "PASS",
+      "details": {
+        "rows": 2700
+      }
+    },
+    {
+      "check": "Rebuild preserves live/custom fields: SOURCE-SECTIONS.csv",
+      "result": "PASS",
+      "details": []
+    },
+    {
+      "check": "Rebuild preserves IDs: SOURCE-UNITS.csv",
+      "result": "PASS",
+      "details": {
+        "rows": 12418
+      }
+    },
+    {
+      "check": "Rebuild preserves live/custom fields: SOURCE-UNITS.csv",
+      "result": "PASS",
+      "details": []
+    },
+    {
+      "check": "Rebuild preserves IDs: NAMED-RACES.csv",
+      "result": "PASS",
+      "details": {
+        "rows": 58
+      }
+    },
+    {
+      "check": "Rebuild preserves live/custom fields: NAMED-RACES.csv",
+      "result": "PASS",
+      "details": []
+    },
+    {
+      "check": "Rebuild preserves IDs: FINANCIAL-FLOWS.csv",
+      "result": "PASS",
+      "details": {
+        "rows": 25
+      }
+    },
+    {
+      "check": "Rebuild preserves live/custom fields: FINANCIAL-FLOWS.csv",
+      "result": "PASS",
+      "details": []
+    },
+    {
+      "check": "Rebuild preserves IDs: MODULE-OWNERSHIP.csv",
+      "result": "PASS",
+      "details": {
+        "rows": 37
+      }
+    },
+    {
+      "check": "Rebuild preserves live/custom fields: MODULE-OWNERSHIP.csv",
+      "result": "PASS",
+      "details": []
+    },
+    {
+      "check": "Rebuild preserves IDs: DEPENDENCIES.csv",
+      "result": "PASS",
+      "details": {
+        "rows": 393
+      }
+    },
+    {
+      "check": "Rebuild preserves live/custom fields: DEPENDENCIES.csv",
+      "result": "PASS",
+      "details": []
+    },
+    {
+      "check": "Reconciliation prior history retained",
+      "result": "PASS",
+      "details": null
+    },
+    {
+      "check": "Changed definition recorded for revalidation",
+      "result": "PASS",
+      "details": [
+        {
+          "register": "ACCEPTANCE-SCENARIOS.csv",
+          "id": "E0.01-AC01",
+          "definition_changes": {
+            "scenario": {
+              "before": "S1B old scenario definition",
+              "after": "Replacing the root manifest with the historical archive inventory fails verification."
+            }
+          },
+          "execution_fields_preserved": true,
+          "evidence_disposition": "REVALIDATE_IF_REFERENCED; prior evidence and status retained"
+        }
+      ]
+    },
+    {
+      "check": "Authored governance/templates preserved",
+      "result": "PASS",
+      "details": {
+        "files": 7
+      }
+    },
+    {
+      "command": "playbook-second-rebuild",
+      "argv": [
+        "C:\\Python314\\python.exe",
+        "-B",
+        "C:\\Users\\Kidus\\Documents\\ChatGPT\\Lapay\\supervision\\reviews\\S1B\\package-preservation\\isolated-20260908T2129\\LalaPay-Implementation-Playbook-1.0.1\\authoring\\build_library.py"
+      ],
+      "cwd": "C:\\Users\\Kidus\\Documents\\ChatGPT\\Lapay\\supervision\\reviews\\S1B\\package-preservation\\isolated-20260908T2129\\LalaPay-Implementation-Playbook-1.0.1",
+      "started_utc": "2026-09-08T21:30:25.135306+00:00",
+      "finished_utc": "2026-09-08T21:30:27.908409+00:00",
+      "exit_code": 0
+    },
+    {
+      "check": "playbook-second-rebuild exits successfully",
+      "result": "PASS",
+      "details": null
+    },
+    {
+      "check": "Second rebuild retains all register/governance/template bytes",
+      "result": "PASS",
+      "details": {
+        "files": 17
+      }
+    },
+    {
+      "check": "Removed stable ID fails without overwriting original fixture",
+      "result": "PASS",
+      "details": null
+    },
+    {
+      "check": "Missing evidence rejected: PASS",
+      "result": "PASS",
+      "details": null
+    },
+    {
+      "check": "Missing evidence rejected: PASSED",
+      "result": "PASS",
+      "details": null
+    },
+    {
+      "command": "kit-rebuild-with-live-fixtures",
+      "argv": [
+        "C:\\Python314\\python.exe",
+        "-B",
+        "C:\\Users\\Kidus\\Documents\\ChatGPT\\Lapay\\supervision\\reviews\\S1B\\package-preservation\\isolated-20260908T2129\\LalaPay-Claude-Codex-Stage-Kit-1.0.1\\authoring\\build_kit.py"
+      ],
+      "cwd": "C:\\Users\\Kidus\\Documents\\ChatGPT\\Lapay\\supervision\\reviews\\S1B\\package-preservation\\isolated-20260908T2129\\LalaPay-Claude-Codex-Stage-Kit-1.0.1",
+      "started_utc": "2026-09-08T21:30:27.976584+00:00",
+      "finished_utc": "2026-09-08T21:30:30.385904+00:00",
+      "exit_code": 0
+    },
+    {
+      "check": "kit-rebuild-with-live-fixtures exits successfully",
+      "result": "PASS",
+      "details": null
+    },
+    {
+      "check": "Kit rebuild preserves live, contracts, review and evidence bytes",
+      "result": "PASS",
+      "details": {
+        "live_files": 268,
+        "additional_files": 47
+      }
+    },
+    {
+      "check": "Original archive remains unchanged: LalaPay-Implementation-Playbook-1.0.1.zip",
+      "result": "PASS",
+      "details": null
+    },
+    {
+      "check": "Original archive remains unchanged: LalaPay-Claude-Codex-Stage-Kit-1.0.1.zip",
+      "result": "PASS",
+      "details": null
+    }
+  ],
+  "limitations": [
+    "Synthetic evidence tests retention only, not application execution or acceptance.",
+    "Prior-release 2.0.0 comparison NOT_RUN.",
+    "No original generator, migration or test was run against S1A live files."
+  ]
+}

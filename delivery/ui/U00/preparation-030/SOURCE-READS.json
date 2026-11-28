@@ -1,0 +1,65 @@
+{
+  "records": [
+    {
+      "unitId": "SRC077-U0023",
+      "docId": "frontend/08",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/frontend/08-FRONTEND-STATE-MANAGEMENT.md",
+      "fileSha256": "bd7b9d3ff37c8d349ca039c741aff17b532d92c564a57b3ad40c558e5d80f11a",
+      "startLine": 45,
+      "endLine": 51,
+      "text": "```text\nUser intent begins (opens confirm dialog / starts wizard final step)\n→ mint key (uuid) bound to that intent instance\nRetry of the SAME intent (network error, MFA step-up replay) → SAME key\nUser cancels/edits inputs → intent ends → next attempt = NEW key\nSuccess/definitive rejection → key retired\n```",
+      "textSha256": "49d505702b66a2a3c7edabfc4e92d86131f55516c10fe33dd35a5685eeb3965c"
+    },
+    {
+      "unitId": "SRC077-U0026",
+      "docId": "frontend/08",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/frontend/08-FRONTEND-STATE-MANAGEMENT.md",
+      "fileSha256": "bd7b9d3ff37c8d349ca039c741aff17b532d92c564a57b3ad40c558e5d80f11a",
+      "startLine": 57,
+      "endLine": 57,
+      "text": "Every financial mutation renders: idle → confirming (dangerous-action dialog where classed) → in-flight (button locked, spinner, no duplicate submits — key protects anyway; UI prevents anxiety-clicks) → terminal (success invalidates affected scopes; failure maps catalog code to inline guidance). In-flight across navigation: intents survive route changes within the session; abandoned in-flight resolves via cache invalidation when the event lands.",
+      "textSha256": "559ea93d1b8ea6546af6d25a6f6f42e54929615f6d2b70c42e4c0d8b026582f5"
+    },
+    {
+      "unitId": "SRC077-U0036",
+      "docId": "frontend/08",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/frontend/08-FRONTEND-STATE-MANAGEMENT.md",
+      "fileSha256": "bd7b9d3ff37c8d349ca039c741aff17b532d92c564a57b3ad40c558e5d80f11a",
+      "startLine": 78,
+      "endLine": 78,
+      "text": "Transfer previews and debt-case approval payloads are versioned server state. Changes to amount/recipient end the transfer intent and require a fresh preview; worse recovery/availability consequences require explicit reconfirmation. Both transfers and write-offs have uncertain-response recovery via their original intent/receipt, never optimistic balance updates. A write-off result invalidates obligation totals and case status, but the UI must not invent a float balance delta or lifecycle transition.",
+      "textSha256": "b8736ac6d4efc12270e1f09e79173cffe6c7cbb938cf02fb655d8c097fbed425"
+    },
+    {
+      "unitId": "SRC078-U0018",
+      "docId": "frontend/09",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/frontend/09-FRONTEND-SECURITY.md",
+      "fileSha256": "75f4abbcb115671d28ec82a451b674419dd82a8987d3555857c08b0991450414",
+      "startLine": 49,
+      "endLine": 49,
+      "text": "Design-system `<DangerousDialog>`: consequence-first copy (what will happen, sourced from domain-doc semantics), context re-statement (amount/target inline), explicit affirmation (checkbox or type-to-confirm on the severe tier — block, reversal, emergency, frozen exits), audit notice line, no default-focused confirm button (focus lands on cancel), no Enter-key submit on severe tier. Which actions take which tier: severe = the `security/03` dual/MFA classes; standard = other mutations with irreversible effect.",
+      "textSha256": "036379fd160fd0f8441b1099edd634cccbbb19867d025f04c411d97aa71ae30a"
+    },
+    {
+      "unitId": "SRC079-U0009",
+      "docId": "frontend/10",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/frontend/10-FRONTEND-ACCESSIBILITY-RESPONSIVENESS.md",
+      "fileSha256": "69e0317322e786cf836d838fdd48f6d4a8a690c4f589a5300b4aae54b2d773af",
+      "startLine": 24,
+      "endLine": 24,
+      "text": "Full keyboard operability: every interactive element reachable/actionable (Tab order = visual order; roving tabindex in composite widgets); visible focus indicators always (never `outline: none` without replacement — lint); dialogs/drawers trap focus, restore to invoker on close, Esc closes (except severe-tier DangerousDialog where Esc = cancel explicitly announced); skip-to-content links on staff apps; keyboard shortcuts (if any) discoverable + remappable-later architecture, never overriding AT keys.",
+      "textSha256": "c46139343be268305b45c01cac7263fd4139df1fc3ac83c21d040cd6d36ced9e"
+    },
+    {
+      "unitId": "SRC079-U0013",
+      "docId": "frontend/10",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/frontend/10-FRONTEND-ACCESSIBILITY-RESPONSIVENESS.md",
+      "fileSha256": "69e0317322e786cf836d838fdd48f6d4a8a690c4f589a5300b4aae54b2d773af",
+      "startLine": 32,
+      "endLine": 32,
+      "text": "Every input labeled (visible label; placeholder never a label); required/format hints programmatically associated (`aria-describedby`); error messaging inline + summary block on submit-fail with links to fields; catalog-code error copy (`api/09`) written in plain language per code; the consequence lines in financial dialogs (`frontend/02 §4–5`) are part of the accessible name/description of the confirm control (screen-reader users hear what they're confirming).",
+      "textSha256": "9c3e81cd0a9d094a1981688108f58d1f3c43253f9d7bcfa7c851ab6601451bc1"
+    }
+  ],
+  "boundary": "Six exact owner units for a shared confirmation-label/tier repair only."
+}

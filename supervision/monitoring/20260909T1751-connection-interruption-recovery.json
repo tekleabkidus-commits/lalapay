@@ -1,0 +1,53 @@
+{
+  "at_utc": "2026-09-09T17:56:08.276119+00:00",
+  "heartbeat_trigger_utc": "2026-09-09T17:51:18.563Z",
+  "automation_id": "supervise-lalapay-delivery",
+  "control_before_sha256": "3887c0ffda5dcc43dc5ff6e55feb285f3d661a6b0f2f60533520c040061c9b2d",
+  "control_after_sha256": "19eda39e86630cb816e2f1f675a713464c2a079dc4a01c89481ae89b7c9f920d",
+  "progress_backup": "supervision/monitoring/PROGRESS-before-20260909T175608Z.md",
+  "recovery": {
+    "at_utc": "2026-09-09T17:56:08.276119+00:00",
+    "reason": "Confirmedfailed remotecompaction connection turns andinactive notLoadedtasks aftermonitoringgap; nopause.",
+    "messages_sent": [
+      "S1Acontinueexact042",
+      "S2Aresumesaved032",
+      "S2Bresume031preserveanddiagnosefailedbrowser"
+    ],
+    "failures": [
+      {
+        "task": "S1A",
+        "failed_turn": "01a08620-0b3b-7e32-ae91-5f6eb749795c",
+        "error": "Error running remote compact task: Connection failed: error sending request",
+        "completed_at_utc": "2026-09-09T13:06:14+00:00",
+        "last_saved_scope": "042source/lifecycle/audit/cleanup reads; no042code/request found."
+      },
+      {
+        "task": "S2B",
+        "failed_turn": "01a0861b-c47d-7b02-96aa-2cf75bdc5a80",
+        "error": "Error running remote compact task: Connection failed: error sending request",
+        "completed_at_utc": "2026-09-09T13:06:14+00:00",
+        "last_saved_scope": "031review capture andfirstindependentcommandrun. Browserexit1 at13:06:31, previous seven setup/checkcommands exit0; actualbrowsercause pendingB diagnosis, no productfinding inferred."
+      }
+    ],
+    "scope": "One targetedresumption pertask; no duplicateS1Bresume becauseit completed legitimatewait042. No newtask/acceptedstage/runtimeauthority.",
+    "coverage_limit": "No successfulleadmonitoringrecord between12:26:12 and17:51wake;13:06trigger didnotcompletea recordedcheck. Unavailableintervalnotclaimed monitored, exacthost/networkcausebeyondobservedconnectionerrorunknown."
+  },
+  "confirmed_resumption": {
+    "S1A": "active newturn01a0874d-8bef-7ea0-a07d-d7b9132568bf",
+    "S2A": "active surface, old interruptedturn metadata stale; no newcodeclaimed",
+    "S2B": "active newturn01a0874d-91a2-7861-89f3-8464da84c335",
+    "S1B": "notLoaded butlegitimatewait042; notresumed"
+  },
+  "preview": {
+    "url": "http://127.0.0.1:4870/",
+    "managed_terminal_session_id": 66036,
+    "at_utc": "2026-09-09T17:56:08.276119+00:00",
+    "source_request": "S2A-REQ-020",
+    "owner": "Lead userpreview",
+    "previous_record": "supervision/monitoring/SERVER-before-20260909T175608Z.json",
+    "startup_history": "Originalsession93117 historical; at17:51recovery checkGETrefusedWin10061. All16exact020artifacts verifiedunchanged; unchangedallowlistserver restarted inmanagedforegroundsession66036andGET200. No hiddenlaunch or assetchange."
+  },
+  "user_notification": "Connection failure interruptedengineering/review; tasksresumedfromsavedwork andsampleviewer restored. No actionrequired.",
+  "new_acceptance": false,
+  "user_action_required": false
+}

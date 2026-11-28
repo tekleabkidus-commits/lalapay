@@ -1,0 +1,107 @@
+{
+  "records": [
+    {
+      "code": "INVALID_STATE_TRANSITION",
+      "unit": "SRC015-U0017",
+      "guidance": "Refresh current request; action may no longer apply. For one-open conflict inspect own current request; for execution guard failure retain server pre-execution state and current retry/reject choices.",
+      "sourceRaw": "| `INVALID_STATE_TRANSITION` | 409 | after refresh | refresh record; action no longer applies | A |",
+      "httpStatusRaw": "409",
+      "retryabilityRaw": "after refresh",
+      "qualification": "Eleven selected catalog records: eight domain29 named errors plus shared concurrency/idempotency/permission guidance. Not exhaustive, not every code emitted by every action, not a generated endpoint contract. Uniform404 and envelope remain separate."
+    },
+    {
+      "code": "STALE_RESOURCE_VERSION",
+      "unit": "SRC015-U0020",
+      "guidance": "Selected shared concurrency guidance, not a claimed funding endpoint emission: refetch and reconfirm current owner intent; no automatic changed-version replay.",
+      "sourceRaw": "| `STALE_RESOURCE_VERSION` | 409 | after refresh | generic optimistic-lock conflict (config edits, rank overrides) | – |",
+      "httpStatusRaw": "409",
+      "retryabilityRaw": "after refresh",
+      "qualification": "Eleven selected catalog records: eight domain29 named errors plus shared concurrency/idempotency/permission guidance. Not exhaustive, not every code emitted by every action, not a generated endpoint contract. Uniform404 and envelope remain separate."
+    },
+    {
+      "code": "INSUFFICIENT_AVAILABLE_FLOAT",
+      "unit": "SRC015-U0026",
+      "guidance": "Funding cash-out execution refusal: show authorized current AVAILABLE and retain UNDER_REVIEW/APPROVED for current finance retry/reject. Deposit-specific catalog upward-confirm text does not become a funding action.",
+      "sourceRaw": "| `INSUFFICIENT_AVAILABLE_FLOAT` | 422 | after float change | show AVAILABLE; upward-confirm keeps deposit actionable (`domains/08 §4.3`) | A |",
+      "httpStatusRaw": "422",
+      "retryabilityRaw": "after float change",
+      "qualification": "Eleven selected catalog records: eight domain29 named errors plus shared concurrency/idempotency/permission guidance. Not exhaustive, not every code emitted by every action, not a generated endpoint contract. Uniform404 and envelope remain separate."
+    },
+    {
+      "code": "IDEMPOTENCY_PAYLOAD_MISMATCH",
+      "unit": "SRC015-U0028",
+      "guidance": "Do not auto-retry or bypass mismatch with a fresh key; reconcile immutable original intent. Changed intent needs new review under its owner.",
+      "sourceRaw": "| `IDEMPOTENCY_PAYLOAD_MISMATCH` | 422 | no | client bug/attack; do not auto-retry (`api/08 §4`) | S |",
+      "httpStatusRaw": "422",
+      "retryabilityRaw": "no",
+      "qualification": "Eleven selected catalog records: eight domain29 named errors plus shared concurrency/idempotency/permission guidance. Not exhaustive, not every code emitted by every action, not a generated endpoint contract. Uniform404 and envelope remain separate."
+    },
+    {
+      "code": "DUAL_APPROVAL_REQUIRED",
+      "unit": "SRC015-U0032",
+      "guidance": "Show current linked pending approval; first approval is not EXECUTED or balance movement. Current distinct eligible staff and cash-out reviewer exclusion remain required.",
+      "sourceRaw": "| `DUAL_APPROVAL_REQUIRED` | 403 | after approval | maker/checker pending state UX | A |",
+      "httpStatusRaw": "403",
+      "retryabilityRaw": "after approval",
+      "qualification": "Eleven selected catalog records: eight domain29 named errors plus shared concurrency/idempotency/permission guidance. Not exhaustive, not every code emitted by every action, not a generated endpoint contract. Uniform404 and envelope remain separate."
+    },
+    {
+      "code": "DUAL_APPROVAL_INVALID",
+      "unit": "SRC015-U0033",
+      "guidance": "No retry of invalid approver/payload drift. Refresh source state and handle security/owner refusal without editing the approved tuple or resurrecting expired/rejected approval.",
+      "sourceRaw": "| `DUAL_APPROVAL_INVALID` | 409 | no | approver=initiator / payload drift (`database/02 §5.13`) | S |",
+      "httpStatusRaw": "409",
+      "retryabilityRaw": "no",
+      "qualification": "Eleven selected catalog records: eight domain29 named errors plus shared concurrency/idempotency/permission guidance. Not exhaustive, not every code emitted by every action, not a generated endpoint contract. Uniform404 and envelope remain separate."
+    },
+    {
+      "code": "FORBIDDEN",
+      "unit": "SRC015-U0038",
+      "guidance": "Safe permission refusal without capability enumeration; separate uniform unauthorized-to-know404. Never infer grants from template or a previously enabled button.",
+      "sourceRaw": "| `FORBIDDEN` | 403 | no | permission denied; no capability enumeration in detail | S |",
+      "httpStatusRaw": "403",
+      "retryabilityRaw": "no",
+      "qualification": "Eleven selected catalog records: eight domain29 named errors plus shared concurrency/idempotency/permission guidance. Not exhaustive, not every code emitted by every action, not a generated endpoint contract. Uniform404 and envelope remain separate."
+    },
+    {
+      "code": "MFA_REAUTH_REQUIRED",
+      "unit": "SRC015-U0039",
+      "guidance": "Complete actual current step-up then replay unchanged intent with same idempotency key only under current owner guards.",
+      "sourceRaw": "| `MFA_REAUTH_REQUIRED` | 403 | after step-up | step-up modal, then replay intent (same idempotency key) | A |",
+      "httpStatusRaw": "403",
+      "retryabilityRaw": "after step-up",
+      "qualification": "Eleven selected catalog records: eight domain29 named errors plus shared concurrency/idempotency/permission guidance. Not exhaustive, not every code emitted by every action, not a generated endpoint contract. Uniform404 and envelope remain separate."
+    },
+    {
+      "code": "VALIDATION_FAILED",
+      "unit": "SRC015-U0048",
+      "guidance": "Use safe fields-map inline guidance for owner input/dependency/allowance/amount/proof refusal; PROOF_BLOCKED is a fields.proof value, not a new top-level error. No client blocklist override.",
+      "sourceRaw": "| `VALIDATION_FAILED` | 422 | with input | `fields` map drives inline errors | – |",
+      "httpStatusRaw": "422",
+      "retryabilityRaw": "with input",
+      "qualification": "Eleven selected catalog records: eight domain29 named errors plus shared concurrency/idempotency/permission guidance. Not exhaustive, not every code emitted by every action, not a generated endpoint contract. Uniform404 and envelope remain separate."
+    },
+    {
+      "code": "FEATURE_DISABLED",
+      "unit": "SRC015-U0049",
+      "guidance": "Uniform entry refusal; refetch effective feature projection and hide unavailable wizard. Existing review/approval continues under its normal authority; do not cancel in-flight requests.",
+      "sourceRaw": "| `FEATURE_DISABLED` | 403 | no | tenant toggle off (`domains/28 §5` — uniform body, no distinctive tamper response) or capability gate off (`domains/19 §5`) | – |",
+      "httpStatusRaw": "403",
+      "retryabilityRaw": "no",
+      "qualification": "Eleven selected catalog records: eight domain29 named errors plus shared concurrency/idempotency/permission guidance. Not exhaustive, not every code emitted by every action, not a generated endpoint contract. Uniform404 and envelope remain separate."
+    },
+    {
+      "code": "SERVICE_UNAVAILABLE",
+      "unit": "SRC015-U0059",
+      "guidance": "Explain applicable maintenance/emergency scope without changing lifecycle or assuming request rollback; preserve state and reconcile original intent before a later authorized retry.",
+      "sourceRaw": "| `SERVICE_UNAVAILABLE` | 503 | later | generic maintenance/emergency control | P |",
+      "httpStatusRaw": "503",
+      "retryabilityRaw": "later",
+      "qualification": "Eleven selected catalog records: eight domain29 named errors plus shared concurrency/idempotency/permission guidance. Not exhaustive, not every code emitted by every action, not a generated endpoint contract. Uniform404 and envelope remain separate."
+    }
+  ],
+  "uniform404Unit": "SRC015-U0011",
+  "envelopeUnit": "SRC015-U0009",
+  "qualification": "Eleven selected catalog records: eight domain29 named errors plus shared concurrency/idempotency/permission guidance. Not exhaustive, not every code emitted by every action, not a generated endpoint contract. Uniform404 and envelope remain separate.",
+  "stageAcceptance": "NOT_GRANTED"
+}

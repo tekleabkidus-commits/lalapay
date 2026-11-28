@@ -1,0 +1,62 @@
+{
+  "trigger_at_utc": "2026-09-09T18:36:49.212Z",
+  "observed_at_utc": "2026-09-09T18:38:08.880945+00:00",
+  "control_before_sha256": "d5c9a3816d91252069383b2e78f4594efa51540fbcd1b7c23b10859987437267",
+  "control_after_sha256": "f9f4f405a78e89ddaf8e263636ea37a26b74b72d55c8dce30377b29d23782802",
+  "observations": [
+    {
+      "path": "supervision/reviews/S1B/r43/evidence-audit.json",
+      "bytes": 8807,
+      "sha256": "aa1906efce4050e4bb4a736a66ba8ea1d055ba52b46cdad6500fdaee84a7d8dc",
+      "modified_at_utc": "2026-09-09T18:37:08.422764+00:00"
+    },
+    {
+      "path": "supervision/reviews/S1B/r43/phase-retest-results.json",
+      "bytes": 68386,
+      "sha256": "9be8ff27f9f513479fc44baf84c9b9ca53db7a89ddb8aae91cbbf0e5348abe7f",
+      "modified_at_utc": "2026-09-09T18:35:18.833127+00:00"
+    },
+    {
+      "path": "supervision/reviews/S2B/review-032/independent-commands/RESULTS.json",
+      "bytes": 5495,
+      "sha256": "f63a531926aed693ecc0f5e5c5b3564a2d54434870bec841d396cd14691fe7e4",
+      "modified_at_utc": "2026-09-09T18:37:19.517591+00:00"
+    },
+    {
+      "path": "supervision/reviews/S2B/review-032/POST-RUN-IDENTITY.json",
+      "bytes": 27596,
+      "sha256": "b2b91850c3d3a16a69c6a30fd10b36b9cbaa9c67d0bcb1b803cff044d4b34c4e",
+      "modified_at_utc": "2026-09-09T18:37:19.638343+00:00"
+    },
+    {
+      "path": "delivery/ui/U00/preparation-033/AUTHORED-JOURNEYS.json",
+      "bytes": 29777,
+      "sha256": "fb45ec9fa3707922184248173d3b5a445baf2d338d6657b569b8c69dd97c0ab2",
+      "modified_at_utc": "2026-09-09T18:23:43.545191+00:00"
+    },
+    {
+      "path": "delivery/ui/U00/preparation-033/PLAN.md",
+      "bytes": 3931,
+      "sha256": "35ea74b1eea6c0b7da5a970d474b376d173127ff28250a000991bae5702ea233",
+      "modified_at_utc": "2026-09-09T18:16:21.836872+00:00"
+    },
+    {
+      "path": "claude-codex-stage-kit-1.0.1/engineering/E00/SESSION-HANDOFF.md",
+      "bytes": 264576,
+      "sha256": "da6ed2f1282336eebb57cf7ce04c8cd527a80bebfb7cf47552ef5cd4758cbcb9",
+      "modified_at_utc": "2026-09-09T18:31:03.544509+00:00"
+    },
+    {
+      "path": "claude-codex-stage-kit-1.0.1/ui/U00/SESSION-HANDOFF.md",
+      "bytes": 217350,
+      "sha256": "b307f1be3003159bc1b1614d82a521333188ee4cf743e250907beb10ef86c0b7",
+      "modified_at_utc": "2026-09-09T18:16:22.753994+00:00"
+    }
+  ],
+  "engineering": "A legitimately waits043; B fresh phase/audit outputs, no sealed verdict.",
+  "ui": "A source033 draft newly tracked; B032 fresh run outputs; no sealed verdict.",
+  "actions": "Recorded progress and corrected stale cursor/wait labels. No duplicate messages, resumes, tests or acceptance.",
+  "finding": "WDG042-F01_OPEN_PENDING_INDEPENDENT_RETEST",
+  "stage_acceptance": "NOT_GRANTED",
+  "notification": "DONT_NOTIFY"
+}

@@ -1,0 +1,45 @@
+--- REQ009/application/tests/Architecture/SecretAccessPathTest.php
++++ REQ010/application/tests/Architecture/SecretAccessPathTest.php
+@@ -22,9 +22,11 @@
+ 
+     public static function storeTypes(): iterable
+     {
+-        yield ['App\\Kernel\\Secrets\\SecretStore'];
+-        yield ['App\\Kernel\\Secrets\\InMemoryLocalSecretStore'];
+-        yield ['App\\Kernel\\Secrets\\UnavailableSecretStore'];
++        foreach (['App\\Kernel\\Secrets\\SecretStore', 'App\\Kernel\\Secrets\\InMemoryLocalSecretStore', 'App\\Kernel\\Secrets\\UnavailableSecretStore'] as $type) {
++            yield $type.' canonical' => [$type];
++            yield $type.' lowercase' => [strtolower($type)];
++            yield $type.' uppercase' => [strtoupper($type)];
++        }
+     }
+ 
+     public function test_audited_resolver_and_ordinary_file_reader_are_allowed(): void
+@@ -34,5 +36,9 @@
+             '<?php declare(strict_types=1); namespace App\\Kernel\\Secrets; function probe(SecretStore $store, $ref): void { $store->read($ref); }'));
+         self::assertSame([], $scanner->inspectSource('app/Kernel/Files/Reader.php',
+             '<?php declare(strict_types=1); namespace App\\Kernel\\Files; function probe(FileReader $file): void { $file->read(); }'));
++        self::assertSame([], $scanner->inspectSource('app/Kernel/Secrets/SecretResolver.php',
++            '<?php declare(strict_types=1); namespace App\\Kernel\\Secrets; function probe(secretstore $store, $ref): void { $store->read($ref); }'));
++        self::assertSame([], $scanner->inspectSource('app/Kernel/Files/Reader.php',
++            '<?php declare(strict_types=1); namespace App\\Kernel\\Files; function probe(FILEREADER $file): void { $file->read(); }'));
+     }
+ }
+
+--- REQ009/application/tools/architecture/ArchitectureScanner.php
++++ REQ010/application/tools/architecture/ArchitectureScanner.php
+@@ -397,10 +397,10 @@
+         $method = $this->callName($node);
+         $info = $this->callReceiver($node, $context);
+         $type = $info['type'];
+-        $secretStore = in_array($type, [
+-            'App\\Kernel\\Secrets\\SecretStore',
+-            'App\\Kernel\\Secrets\\InMemoryLocalSecretStore',
+-            'App\\Kernel\\Secrets\\UnavailableSecretStore',
++        $secretStore = in_array(strtolower($type), [
++            'app\\kernel\\secrets\\secretstore',
++            'app\\kernel\\secrets\\inmemorylocalsecretstore',
++            'app\\kernel\\secrets\\unavailablesecretstore',
+         ], true);
+         if ($secretStore && strtolower($method) === 'read' && $this->file !== 'app/Kernel/Secrets/SecretResolver.php') {
+             $this->add('secret-access-path', $node, 'Registered secret adapters are read only through the audited SecretResolver.');

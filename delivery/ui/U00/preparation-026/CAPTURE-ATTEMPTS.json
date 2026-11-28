@@ -1,0 +1,71 @@
+{
+  "failedAttempt": {
+    "scriptPath": "capture-first-attempt.py",
+    "scriptSha256": "5b55bb58e32b8ca28e5e6a472546407c73658aa1bba573a4550d8cc392418992",
+    "failure": "AssertionError at len(ri)==120; both archived runs119, all input bytes match. Existing original024playwright.repair.config.ts was rewritten in isolation, not a new file.",
+    "toolTranscriptExcerpt": "capture-checkpoint.py line22: ri=json.loads((run/INPUT-MANIFEST.json).read_text());assert len(ri)==120 and all(...); AssertionError. Shell then reported026 capture failed; inspect before retry.",
+    "rawProcessStream": "NOT_SEPARATELY_CAPTURED; tool transcript excerpt only",
+    "mutationBeforeFailure": "Copied final119input archives; no dist move, handoff append or request directory creation."
+  },
+  "preexistingConfigSha256": "16942b25ad2e30cc361a13ccfc6e41a087a81fac81fd06f61a6c8a343e69451e",
+  "targetedArchives": [
+    {
+      "run": "baseline-20260909T083819Z",
+      "count": 119,
+      "configSha256": "2e0b2666f2c0a25c1daae4941d6fc92e4fb3682d9f016082ce041de845e3e006",
+      "allArchivesMatch": true
+    },
+    {
+      "run": "fixed-20260909T084014Z",
+      "count": 119,
+      "configSha256": "2e0b2666f2c0a25c1daae4941d6fc92e4fb3682d9f016082ce041de845e3e006",
+      "allArchivesMatch": true
+    }
+  ],
+  "verifiedUnchangedRecords": [
+    {
+      "path": "delivery/ui/U00/EXECUTION.md",
+      "sha256": "a5eecf09100241c816e6c5a9a06b3c5857372c72eb2574a29eae527dff4b2915"
+    },
+    {
+      "path": "claude-codex-stage-kit-1.0.1/ui/U00/SESSION-HANDOFF.md",
+      "sha256": "41a0ff712a562f87562ea9f2544915e14bc4fe33d8f95b874a5eba4409b5de91"
+    },
+    {
+      "path": "delivery/ui/U00/U0.01/EXECUTION.md",
+      "sha256": "e974affdcb13b51600b3d575c00d6b6faacddcbff254690cee4e6a2f1f1cbd5d"
+    },
+    {
+      "path": "claude-codex-stage-kit-1.0.1/ui/U00/U0.01/SESSION-HANDOFF.md",
+      "sha256": "334f27d19ac88a99a3be8a678b5a391ec1972fb99f538380c4585070893b1f47"
+    },
+    {
+      "path": "delivery/ui/U00/U0.02/EXECUTION.md",
+      "sha256": "b7243225cb627fc4f89a6d9ce6324dbf387b90144889dc53cd666014eb1fa9fb"
+    },
+    {
+      "path": "claude-codex-stage-kit-1.0.1/ui/U00/U0.02/SESSION-HANDOFF.md",
+      "sha256": "2ecb458142827c8a6141ba93139538ce238839637f1d6e3c68eb423b8e626dbb"
+    },
+    {
+      "path": "delivery/ui/U00/U0.03/EXECUTION.md",
+      "sha256": "ce0c8c1a947b876a69992a20e4bb505e00e163e1157ae7bf60103af1b89dd0a9"
+    },
+    {
+      "path": "claude-codex-stage-kit-1.0.1/ui/U00/U0.03/SESSION-HANDOFF.md",
+      "sha256": "77f4d27ec6ca2b16f4b1f7d4fc33dfbb23b5351b5e0cdd8557482344c873a248"
+    },
+    {
+      "path": "delivery/ui/U00/U0.04/EXECUTION.md",
+      "sha256": "03a386df0ed7abf3fdbe7a76af5849de277a0d8b5eef464d112a5606d091592e"
+    },
+    {
+      "path": "claude-codex-stage-kit-1.0.1/ui/U00/U0.04/SESSION-HANDOFF.md",
+      "sha256": "e06fce38425ad31b2870e3302a182c7e162bb33960fe3d16b949c0f36d840c78"
+    }
+  ],
+  "requestAbsent": true,
+  "distBackupAbsent": true,
+  "correctedScriptSha256": "8a06dc8e8f5298214a93e1d9e0170ead9a450791c915d7f1c1d032d07694fc50",
+  "softwareChanged": "NONE"
+}

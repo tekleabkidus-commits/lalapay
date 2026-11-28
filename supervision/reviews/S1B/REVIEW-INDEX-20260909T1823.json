@@ -1,0 +1,32 @@
+{
+  "at_utc": "2026-09-09T18:23:54.810967+00:00",
+  "previous_index": {
+    "path": "REVIEW-INDEX-20260909T1218.json",
+    "sha256": "1d29e0843e2feed55d819f8d2dfb3db57aec15f168c73d446bf3d7d5153893c4"
+  },
+  "reports_and_evidence": [
+    {
+      "path": "r42/S1B-REV-042.md",
+      "sha256": "7add16a48563e13d4efa4e2fcb153f0af05d980de8451b1cc4b3e1241c7ba273"
+    },
+    {
+      "path": "r42/REVIEW-EVIDENCE-SHA256.json",
+      "sha256": "4f71ca17f73e4d54510e4d371e92b9046854c592bb52851ad1b290715aa1a11b"
+    }
+  ],
+  "disposition": "REPAIR_REQUIRED_PROPOSED_WATCHDOG_CONTROLLER",
+  "open_current_repair_findings": [
+    {
+      "id": "WDG042-F01",
+      "priority": 2,
+      "file": "candidate-fixture/watchdog_controller.py",
+      "line": 101,
+      "title": "Accept actual TLS_VERIFIED observation phase",
+      "status": "OPEN"
+    }
+  ],
+  "source_adoption": "NOT_GRANTED",
+  "actual_independent_host_deadline_enforcement": "NOT_GRANTED",
+  "SUP-G004": "A/B/C OPEN",
+  "stage_acceptance": "NOT_GRANTED"
+}

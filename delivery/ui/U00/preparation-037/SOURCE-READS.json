@@ -1,0 +1,915 @@
+{
+  "records": [
+    {
+      "unitId": "SRC068-U0001",
+      "docId": "domains/30",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/domains/30-AGENT-DEBT-WRITE-OFF.md",
+      "fileSha256": "9eed765cc5c21bb1e0770cf4bec8b4b734d04d5bbb65d9b00a7b03218651dbf9",
+      "startLine": 1,
+      "endLine": 7,
+      "text": "---\ndoc_id: domains/30\ndoc_version: 1.0.0\nstatus: NORMATIVE\nchanged_on: 2026-09-06\nchange_ref: CHG-0007\n---",
+      "textSha256": "4094abb9e1aaeba0d366e4a4e126dc3636d09d3ec6ec592332ddfbff035ba5af"
+    },
+    {
+      "unitId": "SRC068-U0002",
+      "docId": "domains/30",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/domains/30-AGENT-DEBT-WRITE-OFF.md",
+      "fileSha256": "9eed765cc5c21bb1e0770cf4bec8b4b734d04d5bbb65d9b00a7b03218651dbf9",
+      "startLine": 9,
+      "endLine": 9,
+      "text": "# DOMAINS 30 — AGENT DEBT WRITE-OFF",
+      "textSha256": "f8c85ad83a328570d235a65bd38befe8a25383c5b3d5687ebb36ccda97e2ac77"
+    },
+    {
+      "unitId": "SRC068-U0003",
+      "docId": "domains/30",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/domains/30-AGENT-DEBT-WRITE-OFF.md",
+      "fileSha256": "9eed765cc5c21bb1e0770cf4bec8b4b734d04d5bbb65d9b00a7b03218651dbf9",
+      "startLine": 10,
+      "endLine": 10,
+      "text": "## Resolve an unrecoverable obligation without changing float or erasing history",
+      "textSha256": "408e5b05c459145dbaf9c3ea4360cc6d48f1c6a7b0429878c486800fa055aec4"
+    },
+    {
+      "unitId": "SRC068-U0004",
+      "docId": "domains/30",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/domains/30-AGENT-DEBT-WRITE-OFF.md",
+      "fileSha256": "9eed765cc5c21bb1e0770cf4bec8b4b734d04d5bbb65d9b00a7b03218651dbf9",
+      "startLine": 12,
+      "endLine": 12,
+      "text": "**Classification:** NORMATIVE. Owner of obligation-resolution cases, policy gates, approvals, write-off outcomes, and evidence of later external recovery. PendingReversal posting remains owned by `domains/06` and `backend/04` Flows 21–23; physical tables by `database/02 §5.17` and obligation linkage by `database/03`; permissions by `security/03/13`. This is the deliberate CHG-0007 extension to Spec §38.4/§50.1.1 recorded in `spec/ERRATA-V4.4.md` and DEC-025. It does not assume that either the tenant or LalaPay bears a loss.",
+      "textSha256": "df48cbc53be7b82b8af27070520648a3b41e39174844baba6506f1bc46b80d9b"
+    },
+    {
+      "unitId": "SRC068-U0005",
+      "docId": "domains/30",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/domains/30-AGENT-DEBT-WRITE-OFF.md",
+      "fileSha256": "9eed765cc5c21bb1e0770cf4bec8b4b734d04d5bbb65d9b00a7b03218651dbf9",
+      "startLine": 14,
+      "endLine": 14,
+      "text": "## 1. Purpose and example",
+      "textSha256": "da347e9a2d137bb6c9e663550dede73ec2c61c0de73a641fdb0ab13a41c503c0"
+    },
+    {
+      "unitId": "SRC068-U0006",
+      "docId": "domains/30",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/domains/30-AGENT-DEBT-WRITE-OFF.md",
+      "fileSha256": "9eed765cc5c21bb1e0770cf4bec8b4b734d04d5bbb65d9b00a7b03218651dbf9",
+      "startLine": 16,
+      "endLine": 16,
+      "text": "An agent owes 10,000 birr after a reversal but has stopped operating. The original entry remains visible, the unpaid obligation ages, and staff record recovery attempts. After an approved contractual decision, the business may stop treating this obligation as collectible.",
+      "textSha256": "438bd78fae1b63eb091040a3301f996a9a80f824eaae97b0699849b98121fb74"
+    },
+    {
+      "unitId": "SRC068-U0007",
+      "docId": "domains/30",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/domains/30-AGENT-DEBT-WRITE-OFF.md",
+      "fileSha256": "9eed765cc5c21bb1e0770cf4bec8b4b734d04d5bbb65d9b00a7b03218651dbf9",
+      "startLine": 18,
+      "endLine": 18,
+      "text": "An executed write-off changes the obligation from `OUTSTANDING` to `WRITTEN_OFF`. It posts **no ledger entry**, changes none of the four float numbers, and does not mark the debt `POSTED`, paid, or recovered. The original 10,000-birr entry and its complete evidence remain intact. The case records who approved the loss and which approved policy assigns responsibility for it.",
+      "textSha256": "f85516ab0f7db2aa8f49643a5dff2f6b4ba8e654eeea2ce747c266e65a7a95b7"
+    },
+    {
+      "unitId": "SRC068-U0008",
+      "docId": "domains/30",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/domains/30-AGENT-DEBT-WRITE-OFF.md",
+      "fileSha256": "9eed765cc5c21bb1e0770cf4bec8b4b734d04d5bbb65d9b00a7b03218651dbf9",
+      "startLine": 20,
+      "endLine": 20,
+      "text": "## 2. Enablement and unresolved commercial policy",
+      "textSha256": "582cc403ea95be3256cb4e8e5ebfabf5a35b6590a0566bbf3596f4fde2ca817e"
+    },
+    {
+      "unitId": "SRC068-U0009",
+      "docId": "domains/30",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/domains/30-AGENT-DEBT-WRITE-OFF.md",
+      "fileSha256": "9eed765cc5c21bb1e0770cf4bec8b4b734d04d5bbb65d9b00a7b03218651dbf9",
+      "startLine": 22,
+      "endLine": 22,
+      "text": "The workflow is specified but execution is disabled until an effective, independently approved `debt_resolution_policies` version explicitly permits write-off for the tenant. This is a policy gate, not another key in the eleven-key feature catalog.",
+      "textSha256": "738e0d31adac7c91899f54cd3bff6b68177edee1ae13656e4b7c5cadebf3f756"
+    },
+    {
+      "unitId": "SRC068-U0010",
+      "docId": "domains/30",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/domains/30-AGENT-DEBT-WRITE-OFF.md",
+      "fileSha256": "9eed765cc5c21bb1e0770cf4bec8b4b734d04d5bbb65d9b00a7b03218651dbf9",
+      "startLine": 24,
+      "endLine": 24,
+      "text": "Each version identifies the loss-bearing party (`TENANT`, `LALAPAY`, or `OTHER` plus a resolvable party reference), contractual/policy evidence, who authorized that allocation, effective time, and whether later full external recovery may be recorded. `writeoff_enabled` and `allow_full_external_recovery` default false. A tenant selecting LalaPay or another party is not consent: the evidence must include that party's approval by an authorized representative. SaaS review of LalaPay liability is required; tenant staff cannot create it by configuration alone.",
+      "textSha256": "50d2a2191c51917c12da41a6ad7ec2a2250559b341a55e8d1beb05b01ccf6044"
+    },
+    {
+      "unitId": "SRC068-U0011",
+      "docId": "domains/30",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/domains/30-AGENT-DEBT-WRITE-OFF.md",
+      "fileSha256": "9eed765cc5c21bb1e0770cf4bec8b4b734d04d5bbb65d9b00a7b03218651dbf9",
+      "startLine": 26,
+      "endLine": 26,
+      "text": "`debt_writeoffs.policy.manage` is dangerous and always dual-controlled; the maker/checker cannot approve their own request. Retired versions remain immutable and linked to executed cases. A policy changed or retired before execution invalidates a pending proposal's policy hash; staff must withdraw/reject it and make a new proposal against the effective version. No financial effect occurs on policy failure.",
+      "textSha256": "db2b7bcc536afa9dd689effcadeb798dbeb31a615285156203bf02b9af8874e0"
+    },
+    {
+      "unitId": "SRC068-U0012",
+      "docId": "domains/30",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/domains/30-AGENT-DEBT-WRITE-OFF.md",
+      "fileSha256": "9eed765cc5c21bb1e0770cf4bec8b4b734d04d5bbb65d9b00a7b03218651dbf9",
+      "startLine": 28,
+      "endLine": 28,
+      "text": "**Still open:** D-50.1.1's actual loss allocation and collection terms for each tenant; partial collection/write-off support. The document supplies the mechanism, not an invented agreement. `partial_collections_enabled` is false and constrained false in this release.",
+      "textSha256": "25d793e21eb2e7976d45c93d2f154f6f7f054f9a054dcbcb4fc5abbbf4e690d3"
+    },
+    {
+      "unitId": "SRC068-U0013",
+      "docId": "domains/30",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/domains/30-AGENT-DEBT-WRITE-OFF.md",
+      "fileSha256": "9eed765cc5c21bb1e0770cf4bec8b4b734d04d5bbb65d9b00a7b03218651dbf9",
+      "startLine": 30,
+      "endLine": 30,
+      "text": "## 3. Case model and lifecycle",
+      "textSha256": "347a275d3b5d029d81663aa68af030cf918eaa20708182c0f32fa3053e68b6e9"
+    },
+    {
+      "unitId": "SRC068-U0014",
+      "docId": "domains/30",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/domains/30-AGENT-DEBT-WRITE-OFF.md",
+      "fileSha256": "9eed765cc5c21bb1e0770cf4bec8b4b734d04d5bbb65d9b00a7b03218651dbf9",
+      "startLine": 32,
+      "endLine": 32,
+      "text": "`debt_write_off_cases` reference one PendingReversal, its account and original ledger entry, tenant, currency, and full amount. Case reference: permanent `DWO-` plus ULID. The amount equals the obligation's immutable amount; because partial recovery is not supported, this is also the full unresolved amount. Zero, partial, excessive, cross-tenant, wrong-currency, already-posted, or already-written-off proposals cannot execute.",
+      "textSha256": "4ad72119fe9a5f08594c4f02632768a1e6b6a0e321fcfc4213042d52c2adeebc"
+    },
+    {
+      "unitId": "SRC068-U0015",
+      "docId": "domains/30",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/domains/30-AGENT-DEBT-WRITE-OFF.md",
+      "fileSha256": "9eed765cc5c21bb1e0770cf4bec8b4b734d04d5bbb65d9b00a7b03218651dbf9",
+      "startLine": 34,
+      "endLine": 34,
+      "text": "| State | Meaning | Permitted next states |",
+      "textSha256": "eb01746afeb95ce86a96d4f88143b8f2d03ed1c5736e7323684b0a854d02c16d"
+    },
+    {
+      "unitId": "SRC068-U0016",
+      "docId": "domains/30",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/domains/30-AGENT-DEBT-WRITE-OFF.md",
+      "fileSha256": "9eed765cc5c21bb1e0770cf4bec8b4b734d04d5bbb65d9b00a7b03218651dbf9",
+      "startLine": 35,
+      "endLine": 35,
+      "text": "|---|---|---|",
+      "textSha256": "23cca02b74f386463efa24796c7a9011b0d2c93f0c38b4d15d5d276205b59b43"
+    },
+    {
+      "unitId": "SRC068-U0017",
+      "docId": "domains/30",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/domains/30-AGENT-DEBT-WRITE-OFF.md",
+      "fileSha256": "9eed765cc5c21bb1e0770cf4bec8b4b734d04d5bbb65d9b00a7b03218651dbf9",
+      "startLine": 36,
+      "endLine": 36,
+      "text": "| `OPEN` | Staff gathering evidence; no approval and no money effect | `APPROVAL_PENDING`, `WITHDRAWN`, `SUPERSEDED` |",
+      "textSha256": "e3e89aa0b5cf123524f1952cb6d21e2d07b8ca9c451457b4ed445c97b6891057"
+    },
+    {
+      "unitId": "SRC068-U0018",
+      "docId": "domains/30",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/domains/30-AGENT-DEBT-WRITE-OFF.md",
+      "fileSha256": "9eed765cc5c21bb1e0770cf4bec8b4b734d04d5bbb65d9b00a7b03218651dbf9",
+      "startLine": 37,
+      "endLine": 37,
+      "text": "| `APPROVAL_PENDING` | Exact payload sealed; maker has requested dual approval | `APPROVED`, `REJECTED`, `WITHDRAWN`, `SUPERSEDED` |",
+      "textSha256": "c43714b0a2e49e5c8aed35c2d12f6763814dac7f54ea85626556bf925f4e472e"
+    },
+    {
+      "unitId": "SRC068-U0019",
+      "docId": "domains/30",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/domains/30-AGENT-DEBT-WRITE-OFF.md",
+      "fileSha256": "9eed765cc5c21bb1e0770cf4bec8b4b734d04d5bbb65d9b00a7b03218651dbf9",
+      "startLine": 38,
+      "endLine": 38,
+      "text": "| `APPROVED` | Distinct checker approved exact payload; execution still rechecks all guards | `EXECUTED`, `REJECTED`, `WITHDRAWN`, `SUPERSEDED` |",
+      "textSha256": "bed3ae436b4f87a2433b456e8224f0d724b5cf0e269236ba3743afddb2b1b01d"
+    },
+    {
+      "unitId": "SRC068-U0020",
+      "docId": "domains/30",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/domains/30-AGENT-DEBT-WRITE-OFF.md",
+      "fileSha256": "9eed765cc5c21bb1e0770cf4bec8b4b734d04d5bbb65d9b00a7b03218651dbf9",
+      "startLine": 39,
+      "endLine": 39,
+      "text": "| `EXECUTED` | Obligation `WRITTEN_OFF`; permanent resolution | terminal |",
+      "textSha256": "bb4346994d702d159c582ed328c1a8ad956848a3faf7f0879f9ddfe0303e4c52"
+    },
+    {
+      "unitId": "SRC068-U0021",
+      "docId": "domains/30",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/domains/30-AGENT-DEBT-WRITE-OFF.md",
+      "fileSha256": "9eed765cc5c21bb1e0770cf4bec8b4b734d04d5bbb65d9b00a7b03218651dbf9",
+      "startLine": 40,
+      "endLine": 40,
+      "text": "| `REJECTED` | Staff refused; reason retained; obligation unchanged | terminal |",
+      "textSha256": "1812600c9c10f18dd8bb786b2a2c6e96b2bbb1fc6858e8618ea7a63329d91e2b"
+    },
+    {
+      "unitId": "SRC068-U0022",
+      "docId": "domains/30",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/domains/30-AGENT-DEBT-WRITE-OFF.md",
+      "fileSha256": "9eed765cc5c21bb1e0770cf4bec8b4b734d04d5bbb65d9b00a7b03218651dbf9",
+      "startLine": 41,
+      "endLine": 41,
+      "text": "| `WITHDRAWN` | Proposer withdrew before execution; obligation unchanged | terminal |",
+      "textSha256": "416d3520033a2ffc7f77709a327cb20a73384ab201e8aa2226cc3409902764d9"
+    },
+    {
+      "unitId": "SRC068-U0023",
+      "docId": "domains/30",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/domains/30-AGENT-DEBT-WRITE-OFF.md",
+      "fileSha256": "9eed765cc5c21bb1e0770cf4bec8b4b734d04d5bbb65d9b00a7b03218651dbf9",
+      "startLine": 42,
+      "endLine": 42,
+      "text": "| `SUPERSEDED` | Obligation already recovered/resolved or proposal no longer applicable | terminal |",
+      "textSha256": "21a411346af0aa5395d467aa89ea108f221ac1a266e3051165b09cf21a6d6053"
+    },
+    {
+      "unitId": "SRC068-U0024",
+      "docId": "domains/30",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/domains/30-AGENT-DEBT-WRITE-OFF.md",
+      "fileSha256": "9eed765cc5c21bb1e0770cf4bec8b4b734d04d5bbb65d9b00a7b03218651dbf9",
+      "startLine": 44,
+      "endLine": 44,
+      "text": "Only one active case (`OPEN`, `APPROVAL_PENDING`, `APPROVED`) may exist per obligation. Historical rejected/withdrawn/superseded cases remain visible; a new proposal may be created if the obligation remains eligible. One obligation admits at most one executed case for all time.",
+      "textSha256": "904e1619ca365a4d00d5506b861a0c9303c67cdd18287c131f7e36b3e203bb46"
+    },
+    {
+      "unitId": "SRC068-U0025",
+      "docId": "domains/30",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/domains/30-AGENT-DEBT-WRITE-OFF.md",
+      "fileSha256": "9eed765cc5c21bb1e0770cf4bec8b4b734d04d5bbb65d9b00a7b03218651dbf9",
+      "startLine": 46,
+      "endLine": 46,
+      "text": "Submitting seals amount, obligation/account/original-entry identifiers, currency, reason, evidence object hashes, policy version and loss allocation into `payload_hash`. No in-place edit of that payload after submission. New notes and recovery observations append to the audit timeline without changing the approved payload. A material change requires withdrawal/rejection and a new case. Expired approvals require a fresh dual-approval request over the unchanged eligible case; they never confer execution authority.",
+      "textSha256": "b9c50e1aea21c7e3c452b4f76c79b4c0b3355b8c609e5a0c498166405d4986be"
+    },
+    {
+      "unitId": "SRC068-U0026",
+      "docId": "domains/30",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/domains/30-AGENT-DEBT-WRITE-OFF.md",
+      "fileSha256": "9eed765cc5c21bb1e0770cf4bec8b4b734d04d5bbb65d9b00a7b03218651dbf9",
+      "startLine": 48,
+      "endLine": 48,
+      "text": "## 4. Permissions and approvals",
+      "textSha256": "3728924512c8494a720b4e8f5d41a8a3511f57d5e77322eb682960da7044897f"
+    },
+    {
+      "unitId": "SRC068-U0027",
+      "docId": "domains/30",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/domains/30-AGENT-DEBT-WRITE-OFF.md",
+      "fileSha256": "9eed765cc5c21bb1e0770cf4bec8b4b734d04d5bbb65d9b00a7b03218651dbf9",
+      "startLine": 50,
+      "endLine": 50,
+      "text": "- `debt_writeoffs.view`: tenant-scoped case and resolution history; sensitive evidence follows existing proof permissions.",
+      "textSha256": "553af0717e1f611ed72fe037c2c707854d0180c1c67da6e572bdd644989c2efe"
+    },
+    {
+      "unitId": "SRC068-U0028",
+      "docId": "domains/30",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/domains/30-AGENT-DEBT-WRITE-OFF.md",
+      "fileSha256": "9eed765cc5c21bb1e0770cf4bec8b4b734d04d5bbb65d9b00a7b03218651dbf9",
+      "startLine": 51,
+      "endLine": 51,
+      "text": "- `debt_writeoffs.propose`: create a case, append recovery-attempt evidence, and withdraw an unexecuted case within role scope.",
+      "textSha256": "d3b5c85d5e6b755e7ec6ebec6a291bf5c844497d1097bf989b0dc02bb2073d07"
+    },
+    {
+      "unitId": "SRC068-U0029",
+      "docId": "domains/30",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/domains/30-AGENT-DEBT-WRITE-OFF.md",
+      "fileSha256": "9eed765cc5c21bb1e0770cf4bec8b4b734d04d5bbb65d9b00a7b03218651dbf9",
+      "startLine": 52,
+      "endLine": 52,
+      "text": "- `debt_writeoffs.approve`: dangerous, MFA, mandatory dual control for every amount. Maker and checker both hold this permission; the proposer may be the maker. The two approvers must be different people. This does not require a third approver.",
+      "textSha256": "b5dfe30bfccc9ba27de56d89764de7d0c6fc8b7ae1b48829e65e02a4363f004b"
+    },
+    {
+      "unitId": "SRC068-U0030",
+      "docId": "domains/30",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/domains/30-AGENT-DEBT-WRITE-OFF.md",
+      "fileSha256": "9eed765cc5c21bb1e0770cf4bec8b4b734d04d5bbb65d9b00a7b03218651dbf9",
+      "startLine": 53,
+      "endLine": 53,
+      "text": "- `debt_writeoffs.policy.manage`: dangerous, dual control over policy versions.",
+      "textSha256": "e9db4aa98b1fc8423df46401cda80cfc2b81940264f194b30058b8057e8737e4"
+    },
+    {
+      "unitId": "SRC068-U0031",
+      "docId": "domains/30",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/domains/30-AGENT-DEBT-WRITE-OFF.md",
+      "fileSha256": "9eed765cc5c21bb1e0770cf4bec8b4b734d04d5bbb65d9b00a7b03218651dbf9",
+      "startLine": 54,
+      "endLine": 54,
+      "text": "- `debt_writeoffs.record_recovery`: dangerous, dual control over a later full external-recovery record (§7).",
+      "textSha256": "f2c18cf456068360c827cbdda83b3c930d4a1fe701567808a0f6e5185d762f95"
+    },
+    {
+      "unitId": "SRC068-U0032",
+      "docId": "domains/30",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/domains/30-AGENT-DEBT-WRITE-OFF.md",
+      "fileSha256": "9eed765cc5c21bb1e0770cf4bec8b4b734d04d5bbb65d9b00a7b03218651dbf9",
+      "startLine": 56,
+      "endLine": 56,
+      "text": "No agent-facing approval or mutation exists. The ordinary `agents.release_risk_freeze` permission remains separate. Approval never implies it. PostgreSQL-resolved permissions, tenant boundary, actor status, MFA and payload hash are revalidated at execution; a revoked permission makes an existing approval unusable.",
+      "textSha256": "3fe3aa186e68810abfd2bc7ffa16d7d4ceb3016928488e1940ef8fc30ae98e4c"
+    },
+    {
+      "unitId": "SRC068-U0033",
+      "docId": "domains/30",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/domains/30-AGENT-DEBT-WRITE-OFF.md",
+      "fileSha256": "9eed765cc5c21bb1e0770cf4bec8b4b734d04d5bbb65d9b00a7b03218651dbf9",
+      "startLine": 58,
+      "endLine": 58,
+      "text": "## 5. Atomic execution and recovery race",
+      "textSha256": "47ec8fd799783e5bae866566a4ab66885a69a2080cb772ce63b8e65e78a46c25"
+    },
+    {
+      "unitId": "SRC068-U0034",
+      "docId": "domains/30",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/domains/30-AGENT-DEBT-WRITE-OFF.md",
+      "fileSha256": "9eed765cc5c21bb1e0770cf4bec8b4b734d04d5bbb65d9b00a7b03218651dbf9",
+      "startLine": 60,
+      "endLine": 60,
+      "text": "Every case execution runs under the shared tenant report-admission gate and account serialization of `backend/04 §5`. Lock the account first, then the target obligation, the case, and its approval row; never lock a case/approval and wait for its account. Case-only edits may lock only their case but may not acquire financial locks afterward. Case creation and eligibility changes also use account → obligation → case ordering.",
+      "textSha256": "a27c92570bc3235b2df1b41e453cacdfc5a7996ce06c3ee836afa341dd875248"
+    },
+    {
+      "unitId": "SRC068-U0035",
+      "docId": "domains/30",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/domains/30-AGENT-DEBT-WRITE-OFF.md",
+      "fileSha256": "9eed765cc5c21bb1e0770cf4bec8b4b734d04d5bbb65d9b00a7b03218651dbf9",
+      "startLine": 62,
+      "endLine": 62,
+      "text": "In one pure-DB commit:",
+      "textSha256": "ead3639891945111c592f7949d291d7a1678b0d4a177b9814406ced68b5675d8"
+    },
+    {
+      "unitId": "SRC068-U0036",
+      "docId": "domains/30",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/domains/30-AGENT-DEBT-WRITE-OFF.md",
+      "fileSha256": "9eed765cc5c21bb1e0770cf4bec8b4b734d04d5bbb65d9b00a7b03218651dbf9",
+      "startLine": 64,
+      "endLine": 64,
+      "text": "1. Validate `APPROVED`, matching sealed payload, effective approved loss policy, two valid distinct approvers, and unexpired authority.",
+      "textSha256": "953ef7099bda127cec72661275dd9db5d596b4e39f3fe8a5493020a5c1ace28d"
+    },
+    {
+      "unitId": "SRC068-U0037",
+      "docId": "domains/30",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/domains/30-AGENT-DEBT-WRITE-OFF.md",
+      "fileSha256": "9eed765cc5c21bb1e0770cf4bec8b4b734d04d5bbb65d9b00a7b03218651dbf9",
+      "startLine": 65,
+      "endLine": 65,
+      "text": "2. Validate obligation `OUTSTANDING`, full amount/currency/original linkage, no posted reversal and no executed write-off.",
+      "textSha256": "6cc0888ba7d9bd6f333a61abd8062c287f2a91bec9466c9dd4bd2ad781a56b97"
+    },
+    {
+      "unitId": "SRC068-U0038",
+      "docId": "domains/30",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/domains/30-AGENT-DEBT-WRITE-OFF.md",
+      "fileSha256": "9eed765cc5c21bb1e0770cf4bec8b4b734d04d5bbb65d9b00a7b03218651dbf9",
+      "startLine": 66,
+      "endLine": 66,
+      "text": "3. If AVAILABLE now suffices for full recovery, refuse write-off with `INVALID_STATE_TRANSITION` and leave it actionable for explicit staff recovery evaluation (`POST /backoffice/v1/pending-reversals/evaluate`, `ledger.reverse` + MFA, Flow 23). The command processes existing AVAILABLE oldest-first without a new credit; do not forgive presently recoverable debt or fabricate a top-up.",
+      "textSha256": "41538a526eb6e2b02ac7b72f27cb21068fb1bd04457f87ad0c2b6516526e0f41"
+    },
+    {
+      "unitId": "SRC068-U0039",
+      "docId": "domains/30",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/domains/30-AGENT-DEBT-WRITE-OFF.md",
+      "fileSha256": "9eed765cc5c21bb1e0770cf4bec8b4b734d04d5bbb65d9b00a7b03218651dbf9",
+      "startLine": 67,
+      "endLine": 67,
+      "text": "4. Set obligation `WRITTEN_OFF`, `written_off_case_id`, `written_off_at`; leave `posted_reversal_entry_id` and `posted_at` null.",
+      "textSha256": "1f49fb6ef3b661ed70eebce41cf40f11303723cd94a93ebe43f75c99a27876df"
+    },
+    {
+      "unitId": "SRC068-U0040",
+      "docId": "domains/30",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/domains/30-AGENT-DEBT-WRITE-OFF.md",
+      "fileSha256": "9eed765cc5c21bb1e0770cf4bec8b4b734d04d5bbb65d9b00a7b03218651dbf9",
+      "startLine": 68,
+      "endLine": 68,
+      "text": "5. Set case `EXECUTED`, execution time, and approval `EXECUTED`; append audit/state evidence and outbox `debt_write_off.case_changed` (transition EXECUTE) plus `pending_reversal.written_off`.",
+      "textSha256": "de36928a323f43a9fe4d78d70a6017136711b60c4edb215002b3756320ac115e"
+    },
+    {
+      "unitId": "SRC068-U0041",
+      "docId": "domains/30",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/domains/30-AGENT-DEBT-WRITE-OFF.md",
+      "fileSha256": "9eed765cc5c21bb1e0770cf4bec8b4b734d04d5bbb65d9b00a7b03218651dbf9",
+      "startLine": 70,
+      "endLine": 70,
+      "text": "The write-off's report time follows the admitted financial-event timestamp in `backend/04 §4`, not the time the proposal was created. No ledger append, balance projection update, provider operation, tenant-loss ledger, or transfer occurs.",
+      "textSha256": "9c64500df777550df84cda168b586a8d5b1b6399749a265365baa42a2c7edd89"
+    },
+    {
+      "unitId": "SRC068-U0042",
+      "docId": "domains/30",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/domains/30-AGENT-DEBT-WRITE-OFF.md",
+      "fileSha256": "9eed765cc5c21bb1e0770cf4bec8b4b734d04d5bbb65d9b00a7b03218651dbf9",
+      "startLine": 72,
+      "endLine": 72,
+      "text": "**Race outcomes:**",
+      "textSha256": "9effbe74ca42982dde48b6a297f96ae432b2515a99bec8137450e011415f0a0b"
+    },
+    {
+      "unitId": "SRC068-U0043",
+      "docId": "domains/30",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/domains/30-AGENT-DEBT-WRITE-OFF.md",
+      "fileSha256": "9eed765cc5c21bb1e0770cf4bec8b4b734d04d5bbb65d9b00a7b03218651dbf9",
+      "startLine": 74,
+      "endLine": 74,
+      "text": "- A credit and Flow 23 win first: obligation becomes `POSTED`; write-off execution does nothing financially, marks the active case `SUPERSEDED`, records the winner, and invalidates its unused approval.",
+      "textSha256": "e8d42ba12814a52a51e5298be374f0fdce55db724fbedcc0b7253518a010118b"
+    },
+    {
+      "unitId": "SRC068-U0044",
+      "docId": "domains/30",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/domains/30-AGENT-DEBT-WRITE-OFF.md",
+      "fileSha256": "9eed765cc5c21bb1e0770cf4bec8b4b734d04d5bbb65d9b00a7b03218651dbf9",
+      "startLine": 75,
+      "endLine": 75,
+      "text": "- Write-off wins first: subsequent Flow 23 selects only `OUTSTANDING`; it does not recover this debt again. Independently due credits still post normally and other obligations remain eligible.",
+      "textSha256": "2aaaaf1a1a630d952d827e535f44da47654611ec0995d0798c25fda5e7f202d8"
+    },
+    {
+      "unitId": "SRC068-U0045",
+      "docId": "domains/30",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/domains/30-AGENT-DEBT-WRITE-OFF.md",
+      "fileSha256": "9eed765cc5c21bb1e0770cf4bec8b4b734d04d5bbb65d9b00a7b03218651dbf9",
+      "startLine": 76,
+      "endLine": 76,
+      "text": "- Duplicate execution/approval: immutable case reference, one-executed-case constraint, obligation CAS and approval CAS return the existing outcome without a second resolution.",
+      "textSha256": "a96ab0289e29461b97a518c889eb45722647def3ed5e19801d90b493b4a410a3"
+    },
+    {
+      "unitId": "SRC068-U0046",
+      "docId": "domains/30",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/domains/30-AGENT-DEBT-WRITE-OFF.md",
+      "fileSha256": "9eed765cc5c21bb1e0770cf4bec8b4b734d04d5bbb65d9b00a7b03218651dbf9",
+      "startLine": 77,
+      "endLine": 77,
+      "text": "- Crash or timeout: resolution, case outcome, approval consumption, and audit/outbox commit together or all roll back. Retry reacquires gates/locks and reads the committed state.",
+      "textSha256": "95e6ae5a533c2be25912557951494254050ed1a2a3d1660732061bc22a9f4d4b"
+    },
+    {
+      "unitId": "SRC068-U0047",
+      "docId": "domains/30",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/domains/30-AGENT-DEBT-WRITE-OFF.md",
+      "fileSha256": "9eed765cc5c21bb1e0770cf4bec8b4b734d04d5bbb65d9b00a7b03218651dbf9",
+      "startLine": 78,
+      "endLine": 78,
+      "text": "- No credit arrives: no background worker posts a reversal. Cases may remain open with ageing alerts; staff may execute write-off only after satisfying this document's policy and approval gates.",
+      "textSha256": "853d16b40c112aad0b93d1969d03d6d1f26dbb085ef6b8fb2f2afc757d810cb4"
+    },
+    {
+      "unitId": "SRC068-U0048",
+      "docId": "domains/30",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/domains/30-AGENT-DEBT-WRITE-OFF.md",
+      "fileSha256": "9eed765cc5c21bb1e0770cf4bec8b4b734d04d5bbb65d9b00a7b03218651dbf9",
+      "startLine": 80,
+      "endLine": 80,
+      "text": "When one oldest obligation is written off, later credit evaluation continues oldest-first over the remaining `OUTSTANDING` set. It does not reinterpret a written-off obligation as a posted prefix member.",
+      "textSha256": "cfd111dede2926bb36d1416bea52647dd5a8bf2aa53379ae83b328cfe27d7123"
+    },
+    {
+      "unitId": "SRC068-U0049",
+      "docId": "domains/30",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/domains/30-AGENT-DEBT-WRITE-OFF.md",
+      "fileSha256": "9eed765cc5c21bb1e0770cf4bec8b4b734d04d5bbb65d9b00a7b03218651dbf9",
+      "startLine": 82,
+      "endLine": 82,
+      "text": "## 6. Restrictions and reporting",
+      "textSha256": "4b685a8a12b46a19dbf7431a396fe63a04e64466345142224f8ac9e915b8a613"
+    },
+    {
+      "unitId": "SRC068-U0050",
+      "docId": "domains/30",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/domains/30-AGENT-DEBT-WRITE-OFF.md",
+      "fileSha256": "9eed765cc5c21bb1e0770cf4bec8b4b734d04d5bbb65d9b00a7b03218651dbf9",
+      "startLine": 84,
+      "endLine": 84,
+      "text": "Write-off does not activate/unblock/release the agent, revoke unrelated risk restrictions, or alter in-flight provider work. Zero outstanding obligations permits staff to consider a separate risk-release decision, subject to the agent lifecycle and any other blocking reason. A write-off is not proof that the agent is safe to reactivate.",
+      "textSha256": "b008d98c2bd60ba332b6d7e3acc49b1ee9e5d50391bd32212cfde865d613c4c8"
+    },
+    {
+      "unitId": "SRC068-U0051",
+      "docId": "domains/30",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/domains/30-AGENT-DEBT-WRITE-OFF.md",
+      "fileSha256": "9eed765cc5c21bb1e0770cf4bec8b4b734d04d5bbb65d9b00a7b03218651dbf9",
+      "startLine": 86,
+      "endLine": 86,
+      "text": "Reports must show distinct values: outstanding debt, debt recovered by posted reversals, gross written-off amount, later externally recovered written-off amount, and net unrecovered write-off. Do not mix these with funding, spendable float, transaction volume, LalaPay revenue, or cash received. Write-off changes the obligation memo section but leaves tenant float-control liability unchanged. Written-off history remains accessible through the obligation, case, agent detail, original entry, and audit screens. Final daily artifacts follow `domains/20` revision rules; a subsequent write-off appears on its admitted event day, without rewriting the original entry or a published statement.",
+      "textSha256": "f02224fb98d74fde402984702fde23e6bf4d69b0d66cbd0f60214bf9d6755f28"
+    },
+    {
+      "unitId": "SRC068-U0052",
+      "docId": "domains/30",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/domains/30-AGENT-DEBT-WRITE-OFF.md",
+      "fileSha256": "9eed765cc5c21bb1e0770cf4bec8b4b734d04d5bbb65d9b00a7b03218651dbf9",
+      "startLine": 88,
+      "endLine": 88,
+      "text": "## 7. Money arrives after write-off",
+      "textSha256": "731ccb3d2b2e3b2918bee200e126948f64119ab254a68f2ac0765b7b535cfdbd"
+    },
+    {
+      "unitId": "SRC068-U0053",
+      "docId": "domains/30",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/domains/30-AGENT-DEBT-WRITE-OFF.md",
+      "fileSha256": "9eed765cc5c21bb1e0770cf4bec8b4b734d04d5bbb65d9b00a7b03218651dbf9",
+      "startLine": 90,
+      "endLine": 90,
+      "text": "A later agent float credit is **not** external recovery of written-off debt; it remains the agent's float and only currently `OUTSTANDING` obligations may consume it through Flow 23. Do not reopen the old obligation or run Flow 21 against its original entry: the preserved obligation prevents a second reversal path even in `WRITTEN_OFF`.",
+      "textSha256": "547723e8cdd41995dc9a9c92ab8dbe0670a6ad4b9939643d1ba6b938a06a6adb"
+    },
+    {
+      "unitId": "SRC068-U0054",
+      "docId": "domains/30",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/domains/30-AGENT-DEBT-WRITE-OFF.md",
+      "fileSha256": "9eed765cc5c21bb1e0770cf4bec8b4b734d04d5bbb65d9b00a7b03218651dbf9",
+      "startLine": 92,
+      "endLine": 92,
+      "text": "If the agent later pays the designated loss-bearing party outside LalaPay, staff may record the fact only when the effective approved policy explicitly permits **full external recovery**. Otherwise append the observation/evidence to the case, raise a finance action, and leave recovery recording disabled until policy approval. Receipt of money must not be fabricated from a promise or an unverified bank slip.",
+      "textSha256": "b88e206be8cf13d88216f5551ff71c457563c24d69140814bb2e2803103d9e03"
+    },
+    {
+      "unitId": "SRC068-U0055",
+      "docId": "domains/30",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/domains/30-AGENT-DEBT-WRITE-OFF.md",
+      "fileSha256": "9eed765cc5c21bb1e0770cf4bec8b4b734d04d5bbb65d9b00a7b03218651dbf9",
+      "startLine": 94,
+      "endLine": 94,
+      "text": "`debt_write_off_recoveries` use permanent `DWR-` references and `OPEN → APPROVAL_PENDING → APPROVED → RECORDED`, with pre-record `REJECTED`/`WITHDRAWN` exits. Submission seals written-off case, full amount/currency, policy version, actual receipt date, `recipient_party_type`/`recipient_party_reference`, normalized external reference token/scope, reason and clean evidence hashes. `debt_writeoffs.record_recovery` requires two distinct approvers and MFA. Under report admission then account → obligation → case → recovery → approval locks, verify the original case remains EXECUTED, no other RECORDED recovery exists, received amount equals the full write-off amount, and evidence proves payment to the authorized recipient. Record the receipt and `debt_write_off.recovery_recorded` atomically. This is an evidence record of an external receipt: **no agent ledger entry, no float credit/debit, no reversal, no obligation reopening**.",
+      "textSha256": "582d1cb428b1e54884da944feff44ea66020824926486c25a63abae835093f57"
+    },
+    {
+      "unitId": "SRC068-U0056",
+      "docId": "domains/30",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/domains/30-AGENT-DEBT-WRITE-OFF.md",
+      "fileSha256": "9eed765cc5c21bb1e0770cf4bec8b4b734d04d5bbb65d9b00a7b03218651dbf9",
+      "startLine": 96,
+      "endLine": 96,
+      "text": "One RECORDED recovery per write-off and permanent `(tenant_id, external_scope, external_reference_token)` dedup prevent duplicate recognition. A 10,000-birr write-off followed by verified 10,000-birr external payment shows gross write-off 10,000, recovery after write-off 10,000, net unrecovered 0; the obligation remains historically `WRITTEN_OFF`. A later 3,000-birr payment is a partial collection: record an observation and escalate, but the structured recovery operation is disabled in this release. Do not mislabel it as full recovery or grant float.",
+      "textSha256": "dae9c4498945b4e57a3273f46f476f7f3070420413db89191a8abd5d3dd1c72f"
+    },
+    {
+      "unitId": "SRC068-U0057",
+      "docId": "domains/30",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/domains/30-AGENT-DEBT-WRITE-OFF.md",
+      "fileSha256": "9eed765cc5c21bb1e0770cf4bec8b4b734d04d5bbb65d9b00a7b03218651dbf9",
+      "startLine": 98,
+      "endLine": 98,
+      "text": "A disputed or mistaken RECORDED receipt cannot be edited/deleted or silently offset. Staff with `debt_writeoffs.record_recovery`, fresh MFA and the current version may call `POST /backoffice/v1/debt-recoveries/{ref}/disputes` with reason/evidence and Idempotency-Key. `RecordDebtRecoveryDispute` locks the existing receipt under report admission and the normal account/obligation/case order, verifies RECORDED, and appends immutable audit evidence plus `debt_write_off.recovery_disputed` in one commit. Its live verification projection becomes DISPUTED while the original receipt remains RECORDED; it no longer contributes to verified-recovery totals. Duplicate retries do not create another dispute outcome or recovery. The append-only recovery-entity audit event stores prior/current projection version and canonical payload hash; version CAS and existing dispute fact are the durable replay backstop.",
+      "textSha256": "78f4b2e443b194c8c3b32e9bba47d9a6d8cfeca74f8eacc0fdee75b5a917afa5"
+    },
+    {
+      "unitId": "SRC068-U0058",
+      "docId": "domains/30",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/domains/30-AGENT-DEBT-WRITE-OFF.md",
+      "fileSha256": "9eed765cc5c21bb1e0770cf4bec8b4b734d04d5bbb65d9b00a7b03218651dbf9",
+      "startLine": 100,
+      "endLine": 100,
+      "text": "Preserve original receipt, review notes and published artifacts; an incorrect published report uses the separately authorized statement-revision workflow. Dispute resolution that would replace a receipt or restore verified status is disabled pending an explicit policy decision; staff may append review notes/evidence only. No amount, external reference, beneficiary or original receipt edits, second recovery record, ledger entry or float change are permitted. Actual return/refund of external cash remains the authorized recipient's documented off-platform process; this workflow cannot move it.",
+      "textSha256": "0444bbace798cfeefa01352214bda9c455a2ef74f645767420110988941a5585"
+    },
+    {
+      "unitId": "SRC068-U0059",
+      "docId": "domains/30",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/domains/30-AGENT-DEBT-WRITE-OFF.md",
+      "fileSha256": "9eed765cc5c21bb1e0770cf4bec8b4b734d04d5bbb65d9b00a7b03218651dbf9",
+      "startLine": 102,
+      "endLine": 102,
+      "text": "## 8. API, audit, errors, and acceptance",
+      "textSha256": "f662d4d392001fe729021b8c110dd78aa739e00b127419ecad4ac29e601812ce"
+    },
+    {
+      "unitId": "SRC068-U0060",
+      "docId": "domains/30",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/domains/30-AGENT-DEBT-WRITE-OFF.md",
+      "fileSha256": "9eed765cc5c21bb1e0770cf4bec8b4b734d04d5bbb65d9b00a7b03218651dbf9",
+      "startLine": 104,
+      "endLine": 104,
+      "text": "API contracts live in `api/05`; each mutation requires Kind-1 idempotency plus permanent case/obligation/receipt identity (`api/08`). Tenant ownership is checked before exposing whether a case exists. Use exactly `domains/17 §12` event names: `debt_write_off.case_changed` for case lifecycle actions, `pending_reversal.written_off` for obligation resolution, `debt_write_off.recovery_recorded` and `debt_write_off.recovery_disputed` for receipt facts, and `debt_policy.changed` for policy actions. `case_changed` carries typed transition (`CREATE`, `SUBMIT`, `APPROVE`, `REJECT`, `WITHDRAW`, `SUPERSEDE`, `EXECUTE`), prior/current state and resource version; policy change likewise carries its typed action. Audit carries actor IDs, immutable payload/policy/evidence hashes, old/new states, reason, correlation ID, and event time. Notifications contain references and permitted summaries, never raw payment evidence. Generic case events never imply that a balance changed.",
+      "textSha256": "2ad5afabd7a0097a24e15e5e3915eb4f5e26af345355f94812c410831356fd4b"
+    },
+    {
+      "unitId": "SRC068-U0061",
+      "docId": "domains/30",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/domains/30-AGENT-DEBT-WRITE-OFF.md",
+      "fileSha256": "9eed765cc5c21bb1e0770cf4bec8b4b734d04d5bbb65d9b00a7b03218651dbf9",
+      "startLine": 106,
+      "endLine": 106,
+      "text": "Errors use existing codes: `FORBIDDEN`, `MFA_REAUTH_REQUIRED`, `DUAL_APPROVAL_REQUIRED`, `INVALID_STATE_TRANSITION`, `STALE_RESOURCE_VERSION`, `IDEMPOTENCY_PAYLOAD_MISMATCH`, `VALIDATION_FAILED` with a safe policy/evidence explanation. Ageing follows `operations/10`: write-off review is not a reason to suppress outstanding-debt alerts.",
+      "textSha256": "84179a1defc279ff44bcd34dd851236782d53786e985b99d8280852c10315261"
+    },
+    {
+      "unitId": "SRC068-U0062",
+      "docId": "domains/30",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/domains/30-AGENT-DEBT-WRITE-OFF.md",
+      "fileSha256": "9eed765cc5c21bb1e0770cf4bec8b4b734d04d5bbb65d9b00a7b03218651dbf9",
+      "startLine": 108,
+      "endLine": 108,
+      "text": "Binding scenarios for `qa/04–06/09`: 10,000 full write-off leaves every float number unchanged; missing/retired/unconsented loss policy blocks; same-user checker denied; partial/excess rejected; recovery vs write-off in both orders; duplicate approval after cache expiry; crash at each state change; written-off debt excluded from Flow 23 and direct reversal; smaller newer obligation recoverable after older write-off; agent remains frozen; no unrelated block removed; later full external receipt recorded once; partial receipt observation produces no false recovery; duplicate receipt/evidence mismatch/dispute remain auditable. These are required tests, not evidence of software execution in this documentation release.",
+      "textSha256": "6ba9a813826a48172cb4d2fdbf7c90c1eee0443ee054c4aba0be39ba32d26107"
+    },
+    {
+      "unitId": "SRC072-U0052",
+      "docId": "frontend/03",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/frontend/03-TENANT-BACKOFFICE-UX.md",
+      "fileSha256": "ce28d3ade44f8b56a9caf0c86117e2d9d78b2ce8f10a334f1817b192d12d9285",
+      "startLine": 108,
+      "endLine": 108,
+      "text": "Owner `domains/30`; routes `/debt-writeoffs` and `/debt-writeoffs/{ref}`. Read permission `debt_writeoffs.view`; proposal/notes `debt_writeoffs.propose`; submission as first approver additionally `debt_writeoffs.approve`; independent checker `debt_writeoffs.approve`; policy configuration `debt_writeoffs.policy.manage` with two distinct authorized holders. Policies remain disabled until the loss-bearing party and authority are explicitly approved. The page may show existing cases while creation/execution are disabled and explains the missing policy.",
+      "textSha256": "5657087aa7fbdf589dd7014fd69d8321e95f340df8a1ae47c2b91e97f5c5a83e"
+    },
+    {
+      "unitId": "SRC072-U0053",
+      "docId": "frontend/03",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/frontend/03-TENANT-BACKOFFICE-UX.md",
+      "fileSha256": "ce28d3ade44f8b56a9caf0c86117e2d9d78b2ce8f10a334f1817b192d12d9285",
+      "startLine": 110,
+      "endLine": 110,
+      "text": "Show original obligation/entry, agent, original amount, full remaining amount, age, recovery efforts and immutable evidence links, policy version/loss bearer, maker/checker identities and timeline. State/action map follows `domains/30`: OPEN editing; APPROVAL_PENDING submitted evidence; APPROVED awaiting or retrying execution; EXECUTED terminal; REJECTED/WITHDRAWN/SUPERSEDED with reasons. No partial amount input in this release. For a mistaken RECORDED recovery receipt, show **Mark receipt disputed** only with `debt_writeoffs.record_recovery`, fresh MFA and the current version. It calls `POST /backoffice/v1/debt-recoveries/{ref}/disputes` with reason/evidence and Idempotency-Key. The original receipt remains RECORDED; its live verification badge becomes DISPUTED and its amount leaves verified-recovery totals. Preserve the receipt and linked immutable dispute evidence. Receipt replacement, restoring verified status and dispute-resolution actions remain disabled pending explicit policy; there is no resolve button or second recovery amount. Independent approval rechecks the exact payload and current obligation version; recovery that already satisfied the obligation makes an old proposal inapplicable, not a write-off success.",
+      "textSha256": "f70fe3e4963c4aac30ce41ac55f90eeb747e2e2097ebbc7de499886c938ac275"
+    },
+    {
+      "unitId": "SRC072-U0054",
+      "docId": "frontend/03",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/frontend/03-TENANT-BACKOFFICE-UX.md",
+      "fileSha256": "ce28d3ade44f8b56a9caf0c86117e2d9d78b2ce8f10a334f1817b192d12d9285",
+      "startLine": 112,
+      "endLine": 112,
+      "text": "Consequence-first confirmation: “Record {amount} as written off under {policy}. This does not pay the debt, add float, or restore the agent's access.” Written-off and recovered badges/amounts are distinct. If AVAILABLE now covers the debt, write-off is refused; staff holding `ledger.reverse` with MFA may request **Evaluate outstanding obligations** (the existing Flow-23 evaluator, full oldest-first recovery without a fabricated top-up), then refresh the case. The existing release-risk-freeze action remains separate and checks all obligations and facts. A later external recovery uses `debt_writeoffs.record_recovery` only with a separately approved recovery policy, full amount, evidence and dual approval; otherwise show escalation guidance and keep the financial action disabled. Do not present it as a top-up or a reopening of the old obligation.",
+      "textSha256": "7c54055b5f695c684a8387a8f9e7537d33247d6376bf6844d65fe5d10dc3a7e2"
+    },
+    {
+      "unitId": "SRC072-U0059",
+      "docId": "frontend/03",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/frontend/03-TENANT-BACKOFFICE-UX.md",
+      "fileSha256": "ce28d3ade44f8b56a9caf0c86117e2d9d78b2ce8f10a334f1817b192d12d9285",
+      "startLine": 122,
+      "endLine": 122,
+      "text": "Acceptance additions: write-off policy absent, self-approval denial, full recovery vs write-off race, retry/withdraw/reject, later recovery policy gate, no auto-unblock; transfer full correction, insufficient recipient, duplicate checker, permissions and invariant/statement links; corrections retain old statement revisions. These are required validation scenarios, not executed test results.",
+      "textSha256": "10a541173a3235a4eb92f5f26a358b8340169d4a79655f7aae49a5831dd3151f"
+    },
+    {
+      "unitId": "SRC125-U0041",
+      "docId": "security/03",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/security/03-IAM-RBAC-SECURITY.md",
+      "fileSha256": "7d5ee238b500964945ea5479f544eb1628cfb931b2b66371f772dabe318ad6c4",
+      "startLine": 78,
+      "endLine": 78,
+      "text": "Mechanism: `dual_approval_requests` (`database/02 §5.13`) — initiator creates PENDING with exact `payload_hash`; a *different* holder of the same permission approves; the executing transaction validates APPROVED + hash match and marks EXECUTED in-commit (one approval = one execution). Expiry on PENDING (config, default 24h). Mandatory-dual core: FROZEN_FOR_REVIEW exits (Flows 14–16), confirm-type resolve-on-behalf and post-payout exception verdicts. Release 2.0 extensions are fully catalogued in §14/§14.1 and `security/13 §12`: debt policy/write-off/external-recovery, transfer correction, manual statement replacement and conditional risk-recipient policy approval. Config-optional dual: large top-up/deduction/adjustment/reversal above the ODR §50.9 threshold; PendingReversal creation if the owner opts in (`domains/06 §9`). Both approvers' identities, evidence refs, and reason are immutable audit facts.",
+      "textSha256": "8aac0ba9689837e0a747e958d8eb4f1f61e4cb709a0e551e29b77e4209278a30"
+    },
+    {
+      "unitId": "SRC125-U0059",
+      "docId": "security/03",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/security/03-IAM-RBAC-SECURITY.md",
+      "fileSha256": "7d5ee238b500964945ea5479f544eb1628cfb931b2b66371f772dabe318ad6c4",
+      "startLine": 112,
+      "endLine": 112,
+      "text": "| `debt_writeoffs.view` | tenant staff | read, masked | tenant cases/policy metadata/recovery evidence subject to file permission |",
+      "textSha256": "f2be93a27bc06fa99772ae8becd792a3675225f4834609cb364ff9103f96ea49"
+    },
+    {
+      "unitId": "SRC125-U0060",
+      "docId": "security/03",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/security/03-IAM-RBAC-SECURITY.md",
+      "fileSha256": "7d5ee238b500964945ea5479f544eb1628cfb931b2b66371f772dabe318ad6c4",
+      "startLine": 113,
+      "endLine": 113,
+      "text": "| `debt_writeoffs.propose` | tenant staff | MFA | create/evidence/submit or withdraw own proposal; submit also requires approval permission when acting as first approver |",
+      "textSha256": "1bef667a4e8abd36a7bbd2125f9f7f136bfc162ba7566b053bd1a3cfda273a64"
+    },
+    {
+      "unitId": "SRC125-U0061",
+      "docId": "security/03",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/security/03-IAM-RBAC-SECURITY.md",
+      "fileSha256": "7d5ee238b500964945ea5479f544eb1628cfb931b2b66371f772dabe318ad6c4",
+      "startLine": 114,
+      "endLine": 114,
+      "text": "| `debt_writeoffs.approve` | tenant staff | MFA + mandatory distinct second approver | write-off execution; no balance or lifecycle permission implied |",
+      "textSha256": "4c795377b7e42cd4d7a45b1eb9b3d85b596d997a4dd0ee3ad18f686cae7116ca"
+    },
+    {
+      "unitId": "SRC125-U0062",
+      "docId": "security/03",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/security/03-IAM-RBAC-SECURITY.md",
+      "fileSha256": "7d5ee238b500964945ea5479f544eb1628cfb931b2b66371f772dabe318ad6c4",
+      "startLine": 115,
+      "endLine": 115,
+      "text": "| `debt_writeoffs.policy.manage` | tenant staff | MFA + mandatory distinct second approver | versioned policy approval/retirement; cannot establish another entity's contractual liability without its recorded approval evidence |",
+      "textSha256": "d83b78c6ef6cdbd996a339fbbe681457af924b5dad1b2ce441c9302b3523ea35"
+    },
+    {
+      "unitId": "SRC125-U0063",
+      "docId": "security/03",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/security/03-IAM-RBAC-SECURITY.md",
+      "fileSha256": "7d5ee238b500964945ea5479f544eb1628cfb931b2b66371f772dabe318ad6c4",
+      "startLine": 116,
+      "endLine": 116,
+      "text": "| `debt_writeoffs.record_recovery` | tenant staff | MFA + mandatory distinct second approver | evidence-backed full external receipt after write-off under approved recovery policy; no float effect |",
+      "textSha256": "d4a12217ba7cae22392ae31183a50347ff6246a1a703144d825371aa29347490"
+    },
+    {
+      "unitId": "SRC011-U0031",
+      "docId": "api/05",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/api/05-BACKOFFICE-API.md",
+      "fileSha256": "d98c8b1a5abd838e28de1637f0c2164e4ab54d618104fca069489d729a511196",
+      "startLine": 50,
+      "endLine": 50,
+      "text": "Initiating a dual-classed mutation returns `202 {approval: {id, action_type, resource_ref, payload_summary, payload_hash, status: PENDING, expires_at}}` — nothing executed. A different permission-holder calls `POST /approvals/{id}/approve` (MFA step-up): server validates approver ≠ initiator (CHECK), permission, hash; then **executes the bound command in the same transaction** that marks EXECUTED (`security/03 §6`) and returns the executed resource. Reject/expiry paths return the closed approval. Re-initiation after payload change ⇒ new approval (hash-keyed). `frontend/03 §4` renders exactly this shape.",
+      "textSha256": "9e8b3c6cc19d6e4135d0b1cb687b74df433ffd690c0627ffc050d7ae2ac2380a"
+    },
+    {
+      "unitId": "SRC011-U0035",
+      "docId": "api/05",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/api/05-BACKOFFICE-API.md",
+      "fileSha256": "d98c8b1a5abd838e28de1637f0c2164e4ab54d618104fca069489d729a511196",
+      "startLine": 58,
+      "endLine": 58,
+      "text": "Sensitive-read auditing on every `view_sensitive` access; all staff mutations return fresh resources; report exports produce tenant-prefixed artifacts with download re-auth (`security/04 §3.5`); no SaaS-scope route exists here (exclusivity audit's other half, `api/03 §2`).",
+      "textSha256": "ca60807c7b1be8778e55371ef8eb044d2126e39e4ccb34c477ca945951995496"
+    },
+    {
+      "unitId": "SRC011-U0043",
+      "docId": "api/05",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/api/05-BACKOFFICE-API.md",
+      "fileSha256": "d98c8b1a5abd838e28de1637f0c2164e4ab54d618104fca069489d729a511196",
+      "startLine": 74,
+      "endLine": 74,
+      "text": "`policy_id`, approval `id` and policy/approval route `{id}` values are opaque `public_ref` UUID tokens (`api/01`); never expose their internal BIGINT keys. Server resolves them within the authenticated tenant. Case references remain `DWO-…`, external-recovery references `DWR-…` and transfer references `FT-…`. Versions are separate numeric optimistic-concurrency tokens, not entity identifiers.",
+      "textSha256": "2f5e5e439f207255825eab4d79857b1088af22962b3cb548743235621bd4b2cb"
+    },
+    {
+      "unitId": "SRC011-U0046",
+      "docId": "api/05",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/api/05-BACKOFFICE-API.md",
+      "fileSha256": "d98c8b1a5abd838e28de1637f0c2164e4ab54d618104fca069489d729a511196",
+      "startLine": 78,
+      "endLine": 78,
+      "text": "| `POST /pending-reversals/evaluate` | `{agent_ref,operation_reference,reason}` →200 permanent receipt for EvaluateOutstandingObligations; full FIFO recovery from existing AVAILABLE, no synthetic credit; fresh staff intent requires fresh operation_reference | ledger.reverse + MFA |",
+      "textSha256": "05f8926d7fbc9f53038648e8e81e140ca5d2afd5161596214bcf2cc487d67db9"
+    },
+    {
+      "unitId": "SRC011-U0047",
+      "docId": "api/05",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/api/05-BACKOFFICE-API.md",
+      "fileSha256": "d98c8b1a5abd838e28de1637f0c2164e4ab54d618104fca069489d729a511196",
+      "startLine": 79,
+      "endLine": 79,
+      "text": "| `GET /debt-writeoffs[/{ref}]` | case, original obligation, immutable notes, approval/recovery links; masked evidence links authorized separately | debt_writeoffs.view |",
+      "textSha256": "00eb11789eb174c88d88396c7597789b6745ab73c9096d00338211cd81367947"
+    },
+    {
+      "unitId": "SRC011-U0048",
+      "docId": "api/05",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/api/05-BACKOFFICE-API.md",
+      "fileSha256": "d98c8b1a5abd838e28de1637f0c2164e4ab54d618104fca069489d729a511196",
+      "startLine": 80,
+      "endLine": 80,
+      "text": "| `POST /pending-reversals/{ref}/writeoff` | `{policy_id,reason,evidence_refs}` → 201 OPEN case; amount/currency/original derived from obligation, never client overwritten | debt_writeoffs.propose |",
+      "textSha256": "e79928da3afb9bf5712f464b82d754f657b503cf9d6e1db13617d7f4c8047246"
+    },
+    {
+      "unitId": "SRC011-U0049",
+      "docId": "api/05",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/api/05-BACKOFFICE-API.md",
+      "fileSha256": "d98c8b1a5abd838e28de1637f0c2164e4ab54d618104fca069489d729a511196",
+      "startLine": 81,
+      "endLine": 81,
+      "text": "| `POST /debt-writeoffs/{ref}/submit` | seal exact policy+evidence+full obligation payload →202 existing §4 approval shape | debt_writeoffs.propose + debt_writeoffs.approve as first approver |",
+      "textSha256": "c82a51a789c279c463e230db2940ce7e017cf8f635535da0b29b081e4186d23b"
+    },
+    {
+      "unitId": "SRC011-U0050",
+      "docId": "api/05",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/api/05-BACKOFFICE-API.md",
+      "fileSha256": "d98c8b1a5abd838e28de1637f0c2164e4ab54d618104fca069489d729a511196",
+      "startLine": 82,
+      "endLine": 82,
+      "text": "| `POST /debt-writeoffs/{ref}/withdraw` | permitted unexecuted case →WITHDRAWN; settle approval in same commit | own proposer or debt_writeoffs.approve |",
+      "textSha256": "4151a3d7d63fd10fba88ae43f78d755fc534b8adb8075cd19acfebfa7724439b"
+    },
+    {
+      "unitId": "SRC011-U0051",
+      "docId": "api/05",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/api/05-BACKOFFICE-API.md",
+      "fileSha256": "d98c8b1a5abd838e28de1637f0c2164e4ab54d618104fca069489d729a511196",
+      "startLine": 83,
+      "endLine": 83,
+      "text": "| `POST /debt-writeoffs/{ref}/notes` | append note/evidence; post-seal notes never mutate approved payload | debt_writeoffs.propose |",
+      "textSha256": "c0ce87c1936b2a8311ddb4a1b946b145d24b7cd01dfc8cb3a2e7efd58546e923"
+    },
+    {
+      "unitId": "SRC011-U0052",
+      "docId": "api/05",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/api/05-BACKOFFICE-API.md",
+      "fileSha256": "d98c8b1a5abd838e28de1637f0c2164e4ab54d618104fca069489d729a511196",
+      "startLine": 84,
+      "endLine": 84,
+      "text": "| `GET/POST /debt-resolution-policies` · `POST /debt-resolution-policies/{id}/submit` | create immutable versioned proposal; independent checker via `/approvals/{id}/approve`; incomplete loss evidence cannot enable | debt_writeoffs.policy.manage, always dual on policy activation/retirement |",
+      "textSha256": "bf7726516eb6b2b5be5e7c383b0ec402f71e247a267ce1eccbbc6f578c8eef72"
+    },
+    {
+      "unitId": "SRC011-U0053",
+      "docId": "api/05",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/api/05-BACKOFFICE-API.md",
+      "fileSha256": "d98c8b1a5abd838e28de1637f0c2164e4ab54d618104fca069489d729a511196",
+      "startLine": 85,
+      "endLine": 85,
+      "text": "| `POST /debt-resolution-policies/{id}/retire` | proposal to retire exact version →202 approval; no history deletion | debt_writeoffs.policy.manage |",
+      "textSha256": "baa18dc635a5edb36be0bf66ae7db252afe33b3190daf98bb5a59190fa416a7a"
+    },
+    {
+      "unitId": "SRC011-U0054",
+      "docId": "api/05",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/api/05-BACKOFFICE-API.md",
+      "fileSha256": "d98c8b1a5abd838e28de1637f0c2164e4ab54d618104fca069489d729a511196",
+      "startLine": 86,
+      "endLine": 86,
+      "text": "| `POST /debt-writeoffs/{ref}/recoveries` · `POST /debt-recoveries/{ref}/submit` | full external receipt evidence proposal then dual approval; only explicit approved recovery policy; no float ledger write | debt_writeoffs.record_recovery |",
+      "textSha256": "3fd56d90fe5fea001b2d7bf1a2e1c23fc0c468a250e2d95ae5ba46c54e9e866d"
+    },
+    {
+      "unitId": "SRC011-U0055",
+      "docId": "api/05",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/api/05-BACKOFFICE-API.md",
+      "fileSha256": "d98c8b1a5abd838e28de1637f0c2164e4ab54d618104fca069489d729a511196",
+      "startLine": 87,
+      "endLine": 87,
+      "text": "| `POST /debt-recoveries/{ref}/withdraw` | settle unrecorded proposal + approval | own proposer or debt_writeoffs.record_recovery |",
+      "textSha256": "a33bf02409706b5dbc05b72a287280bbe0d2a14256225a11fcb96b356e9b38dd"
+    },
+    {
+      "unitId": "SRC011-U0056",
+      "docId": "api/05",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/api/05-BACKOFFICE-API.md",
+      "fileSha256": "d98c8b1a5abd838e28de1637f0c2164e4ab54d618104fca069489d729a511196",
+      "startLine": 88,
+      "endLine": 88,
+      "text": "| `POST /debt-recoveries/{ref}/disputes` | `{version,reason,evidence_refs}` →200 immutable dispute annotation; RecordDebtRecoveryDispute; receipt remains RECORDED, live verification becomes DISPUTED, no ledger/receipt-field changes | debt_writeoffs.record_recovery + fresh MFA |",
+      "textSha256": "9335c3c50703f5a7611923b128c69069799f4bc1bc4995457c4fb47caad41369"
+    },
+    {
+      "unitId": "SRC011-U0061",
+      "docId": "api/05",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/api/05-BACKOFFICE-API.md",
+      "fileSha256": "d98c8b1a5abd838e28de1637f0c2164e4ab54d618104fca069489d729a511196",
+      "startLine": 94,
+      "endLine": 94,
+      "text": "Execution uses existing `/approvals/{id}/approve`; rejection uses `/approvals/{id}/reject` and atomically settles the subject per its owner. Retryable APPROVED subjects use `POST /debt-writeoffs/{ref}/execute`, `/debt-recoveries/{ref}/execute`, `/float/transfers/{ref}/execute` with the same dangerous execution permission, fresh MFA and existing exact approved hash; no new authorization can be inferred from an old response. Execution-time policy, roles and limits are rechecked. Stale/expired approval cannot execute.",
+      "textSha256": "a4e7dd63cc722fdb7b56f5c4f2afa2618eb3532b13f398c0a3e5c90bdc172898"
+    },
+    {
+      "unitId": "SRC011-U0062",
+      "docId": "api/05",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/api/05-BACKOFFICE-API.md",
+      "fileSha256": "d98c8b1a5abd838e28de1637f0c2164e4ab54d618104fca069489d729a511196",
+      "startLine": 96,
+      "endLine": 96,
+      "text": "The staff evaluation response contains `{operation_reference,agent_ref,outcome,posted_items,stopped_at_obligation_ref,available_before,available_after,currency,executed_at}`. `outcome` is POSTED or NO_OP; ordered posted_items contain only authorized public obligation/ledger references and decimal-string full amounts. Stopped reference is null if no unpaid obligation remains. Persistent `obligation_evaluation_runs` binds the actor/account/canonical payload; a cached or cache-expired retry returns the same receipt, including a prior NO_OP. An operation_reference reused for changed input is rejected using the standard idempotency mismatch error. No obligation selector or arbitrary amount is accepted, and this command does not unfreeze the agent.",
+      "textSha256": "112dfc54469ad89be8d36b40828e6ef93bc4c58c2061bd7f5ab2f0da360e7a61"
+    },
+    {
+      "unitId": "SRC011-U0063",
+      "docId": "api/05",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/api/05-BACKOFFICE-API.md",
+      "fileSha256": "d98c8b1a5abd838e28de1637f0c2164e4ab54d618104fca069489d729a511196",
+      "startLine": 98,
+      "endLine": 98,
+      "text": "Debt fields/lifecycles: `domains/30`; transfer fields/lifecycles: `domains/31`. Reuse errors `api/09`; missing/incomplete policy and partial requests return VALIDATION_FAILED, not a queued financial action. Exactly one full recovery receipt per write-off; separate externally sourced evidence never substitutes for a bank API success. No platform bank-payment automation or cash-out settlement screen is added.",
+      "textSha256": "9da9b7a85073f671509c77158a99b733a271e6c11555675d55b167fb489b3547"
+    },
+    {
+      "unitId": "SRC011-U0064",
+      "docId": "api/05",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/api/05-BACKOFFICE-API.md",
+      "fileSha256": "d98c8b1a5abd838e28de1637f0c2164e4ab54d618104fca069489d729a511196",
+      "startLine": 100,
+      "endLine": 100,
+      "text": "Recovery-dispute annotation uses Idempotency-Key plus receipt/projection version CAS and its permanent audit fact; cache-expired retries cannot create a second outcome. It requires no new dual approval to flag evidence as disputed. Changing a RECORDED receipt, replacing it, or restoring verified status through a dispute-resolution endpoint is disabled pending an explicit policy decision. Review notes/evidence may be appended to the linked case without modifying receipt amount, reference, recipient or recorded status.",
+      "textSha256": "5adc1c86418ae90e6484c86d4ce4b76a819da6e68ddbdd30bb394f883760fbbc"
+    },
+    {
+      "unitId": "SRC044-U0011",
+      "docId": "domains/06",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/domains/06-PENDING-REVERSALS.md",
+      "fileSha256": "95b4d92331ecb0a07f552d9089ae689c946f5574715fb5d71757242d6294cd97",
+      "startLine": 29,
+      "endLine": 29,
+      "text": "- **Obligation**: one `pending_reversals` row: exactly one per original ledger entry (`ux_pending_per_original`), full original-relevant amount, `OUTSTANDING → POSTED` for full ledger recovery, or `OUTSTANDING → WRITTEN_OFF` through `domains/30`. WRITTEN_OFF has no REVERSAL entry and must never be reported as recovered.",
+      "textSha256": "e8e22539f8c19d8f085d7a355e5c4fe45d2b037ee11a3f28b4358f4f6b626b7c"
+    }
+  ],
+  "scope": "Full domains30 plus selected exact frontend/API/security/obligation owner contexts; source-only journey supplement"
+}

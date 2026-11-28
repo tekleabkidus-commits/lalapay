@@ -1,0 +1,27 @@
+/** Existing English presentation copy; callers provide reviewed overrides. */
+export const appCopy={
+ documentTitle:"LalaPay · Checkout",
+  "skipToContent": "Skip to content",
+  "l": "L",
+  "lalapay": "LalaPay",
+  "checkoutPreview": "Checkout preview",
+  "checkoutFoundationReview": "Checkout foundation review",
+  "yourPaymentClearlyExplained": "Your payment, clearly explained",
+  "thisIsolatedShellWaitsForAValid": "This isolated shell waits for a valid checkout session before displaying payment details.",
+  "contractOnlyReview": "Contract-only review",
+  "noCheckoutCredentialPaymentOrParentPage": "No checkout credential, payment or parent-page connection is active.",
+  "reviewSessionState": "Review session state",
+  "loadingSession": "Loading session",
+  "sessionEnded": "Session ended",
+  "connectionUnavailable": "Connection unavailable",
+  "recordUnavailable": "Record unavailable",
+  "loadingCheckoutSession": "Loading checkout session…",
+  "thisCheckoutSessionHasEnded": "This checkout session has ended",
+  "returnToTheSiteToStartA": "Return to the site to start a fresh authorized session. A payment already submitted can continue to be processed.",
+  "reconnectToCheckTheLatestStatusNo": "Reconnect to check the latest status. No payment action has been queued.",
+  "thisRecordIsUnavailable": "This record is unavailable",
+  "returnToTheSiteForHelpWith": "Return to the site for help with this checkout.",
+  "continue": "Continue",
+  "paymentDetailsAndAllowedActionsComeFrom": "Payment details and allowed actions come from the checkout session.",
+  "u0IsolatedCheckoutArtifact": "U0 · Isolated checkout artifact"
+};

@@ -1,0 +1,234 @@
+{
+  "targeted": [
+    {
+      "run": "prototype-20260909T190251Z",
+      "inputs": 134,
+      "passes": 1,
+      "failures": 11,
+      "primitiveSha256": "b0202fb79bc8621bb10cf3bc21a7015882e01a338ce74c9f0af9beea620f9c49",
+      "cases": [
+        {
+          "title": "removing the selected focused tab selects first surviving tab and restores keyboard entry",
+          "status": "failed",
+          "firstError": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveAttribute\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator:  getByRole('tab', { name: 'Section A', exact: true })\nExpected: \u001b[32m\"\u001b[7mtru\u001b[27me\"\u001b[39m\nReceived: \u001b[31m\"\u001b[7mfals\u001b[27me\"\u001b[39m\nTimeout:  3000ms\n\nCall log:\n\u001b[2m  - Expect \"toHaveAttribute\" getByRole('tab', { name: 'Section A', exact: true }) with timeout 3000ms\u001b[22m\n\u001b[2m  - waiting for getByRole('tab', { name: 'Section A', exact: true })\u001b[22m\n\u001b[2m    10 × locator resolved to <button role=\"tab\" class=\"tab\" id=\"_r_0_-a\" tabindex=\"-1\" aria-selected=\"false\" aria-controls=\"_r_0_-a-panel\">Section A</button>\u001b[22m\n\u001b[2m       - unexpected value \"false\"\u001b[22m\n"
+        },
+        {
+          "title": "removing a focused selected-panel descendant returns focus to surviving tab",
+          "status": "failed",
+          "firstError": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeFocused\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator:  getByRole('tab', { name: 'Section C', exact: true })\nExpected: focused\nReceived: inactive\nTimeout:  3000ms\n\nCall log:\n\u001b[2m  - Expect \"toBeFocused\" getByRole('tab', { name: 'Section C', exact: true }) with timeout 3000ms\u001b[22m\n\u001b[2m  - waiting for getByRole('tab', { name: 'Section C', exact: true })\u001b[22m\n\u001b[2m    10 × locator resolved to <button role=\"tab\" class=\"tab\" id=\"_r_0_-c\" tabindex=\"-1\" aria-selected=\"false\" aria-controls=\"_r_0_-c-panel\">Section C</button>\u001b[22m\n\u001b[2m       - unexpected value \"inactive\"\u001b[22m\n"
+        },
+        {
+          "title": "restoring a removed old tab does not resurrect selection or its old draft",
+          "status": "failed",
+          "firstError": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveAttribute\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator:  getByRole('tab', { name: 'Section A', exact: true })\nExpected: \u001b[32m\"\u001b[7mtru\u001b[27me\"\u001b[39m\nReceived: \u001b[31m\"\u001b[7mfals\u001b[27me\"\u001b[39m\nTimeout:  3000ms\n\nCall log:\n\u001b[2m  - Expect \"toHaveAttribute\" getByRole('tab', { name: 'Section A', exact: true }) with timeout 3000ms\u001b[22m\n\u001b[2m  - waiting for getByRole('tab', { name: 'Section A', exact: true })\u001b[22m\n\u001b[2m    10 × locator resolved to <button role=\"tab\" class=\"tab\" id=\"_r_0_-a\" tabindex=\"-1\" aria-selected=\"false\" aria-controls=\"_r_0_-a-panel\">Section A</button>\u001b[22m\n\u001b[2m       - unexpected value \"false\"\u001b[22m\n"
+        },
+        {
+          "title": "initially empty items gain a selected keyboard entry when populated without stealing outside focus",
+          "status": "failed",
+          "firstError": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveAttribute\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator:  getByRole('tab', { name: 'Section C', exact: true })\nExpected: \u001b[32m\"\u001b[7mtru\u001b[27me\"\u001b[39m\nReceived: \u001b[31m\"\u001b[7mfals\u001b[27me\"\u001b[39m\nTimeout:  3000ms\n\nCall log:\n\u001b[2m  - Expect \"toHaveAttribute\" getByRole('tab', { name: 'Section C', exact: true }) with timeout 3000ms\u001b[22m\n\u001b[2m  - waiting for getByRole('tab', { name: 'Section C', exact: true })\u001b[22m\n\u001b[2m    10 × locator resolved to <button role=\"tab\" class=\"tab\" id=\"_r_0_-c\" tabindex=\"-1\" aria-selected=\"false\" aria-controls=\"_r_0_-c-panel\">Section C</button>\u001b[22m\n\u001b[2m       - unexpected value \"false\"\u001b[22m\n"
+        },
+        {
+          "title": "removing every tab gives honest empty copy and focused recovery before sections return",
+          "status": "failed",
+          "firstError": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveCount\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator:  locator('#tabs-example').getByRole('tablist')\nExpected: \u001b[32m0\u001b[39m\nReceived: \u001b[31m1\u001b[39m\nTimeout:  3000ms\n\nCall log:\n\u001b[2m  - Expect \"toHaveCount\" locator('#tabs-example').getByRole('tablist') with timeout 3000ms\u001b[22m\n\u001b[2m  - waiting for locator('#tabs-example').getByRole('tablist')\u001b[22m\n\u001b[2m    10 × locator resolved to 1 element\u001b[22m\n\u001b[2m       - unexpected value \"1\"\u001b[22m\n"
+        },
+        {
+          "title": "empty copy updates and default restoration retain the empty fallback focus",
+          "status": "failed",
+          "firstError": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: locator('#tabs-example').getByRole('status')\nExpected: \u001b[32m\"Current empty section guidance\"\u001b[39m\nTimeout: 3000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toHaveText\" locator('#tabs-example').getByRole('status') with timeout 3000ms\u001b[22m\n\u001b[2m  - waiting for locator('#tabs-example').getByRole('status')\u001b[22m\n"
+        },
+        {
+          "title": "outside focus is retained when selected tab or all tabs disappear",
+          "status": "failed",
+          "firstError": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveAttribute\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator:  getByRole('tab', { name: 'Section C', exact: true })\nExpected: \u001b[32m\"\u001b[7mtru\u001b[27me\"\u001b[39m\nReceived: \u001b[31m\"\u001b[7mfals\u001b[27me\"\u001b[39m\nTimeout:  3000ms\n\nCall log:\n\u001b[2m  - Expect \"toHaveAttribute\" getByRole('tab', { name: 'Section C', exact: true }) with timeout 3000ms\u001b[22m\n\u001b[2m  - waiting for getByRole('tab', { name: 'Section C', exact: true })\u001b[22m\n\u001b[2m    10 × locator resolved to <button role=\"tab\" class=\"tab\" id=\"_r_0_-c\" tabindex=\"-1\" aria-selected=\"false\" aria-controls=\"_r_0_-c-panel\">Section C</button>\u001b[22m\n\u001b[2m       - unexpected value \"false\"\u001b[22m\n"
+        },
+        {
+          "title": "reorder and equal parent renders retain selection draft and focused node with correct arrow order",
+          "status": "passed",
+          "firstError": null
+        },
+        {
+          "title": "modified navigation keys leave selection and focus for browser or assistive technology",
+          "status": "failed",
+          "firstError": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeFocused\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator:  getByRole('tab', { name: 'Section B', exact: true })\nExpected: focused\nReceived: inactive\nTimeout:  3000ms\n\nCall log:\n\u001b[2m  - Expect \"toBeFocused\" getByRole('tab', { name: 'Section B', exact: true }) with timeout 3000ms\u001b[22m\n\u001b[2m  - waiting for getByRole('tab', { name: 'Section B', exact: true })\u001b[22m\n\u001b[2m    10 × locator resolved to <button role=\"tab\" class=\"tab\" id=\"_r_0_-b\" tabindex=\"-1\" aria-selected=\"false\" aria-controls=\"_r_0_-b-panel\">Section B</button>\u001b[22m\n\u001b[2m       - unexpected value \"inactive\"\u001b[22m\n"
+        },
+        {
+          "title": "dynamic and empty tabs at 390 preserve expanded labels keyboard targets and accessible semantics",
+          "status": "failed",
+          "firstError": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeFocused\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator:  getByRole('tab', { name: 'Section A Section A', exact: true })\nExpected: focused\nReceived: inactive\nTimeout:  3000ms\n\nCall log:\n\u001b[2m  - Expect \"toBeFocused\" getByRole('tab', { name: 'Section A Section A', exact: true }) with timeout 3000ms\u001b[22m\n\u001b[2m  - waiting for getByRole('tab', { name: 'Section A Section A', exact: true })\u001b[22m\n\u001b[2m    10 × locator resolved to <button role=\"tab\" class=\"tab\" id=\"_r_0_-a\" tabindex=\"-1\" aria-selected=\"false\" aria-controls=\"_r_0_-a-panel\">Section A Section A</button>\u001b[22m\n\u001b[2m       - unexpected value \"inactive\"\u001b[22m\n"
+        },
+        {
+          "title": "dynamic and empty tabs at 800 preserve expanded labels keyboard targets and accessible semantics",
+          "status": "failed",
+          "firstError": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeFocused\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator:  getByRole('tab', { name: 'Section A Section A', exact: true })\nExpected: focused\nReceived: inactive\nTimeout:  3000ms\n\nCall log:\n\u001b[2m  - Expect \"toBeFocused\" getByRole('tab', { name: 'Section A Section A', exact: true }) with timeout 3000ms\u001b[22m\n\u001b[2m  - waiting for getByRole('tab', { name: 'Section A Section A', exact: true })\u001b[22m\n\u001b[2m    10 × locator resolved to <button role=\"tab\" class=\"tab\" id=\"_r_0_-a\" tabindex=\"-1\" aria-selected=\"false\" aria-controls=\"_r_0_-a-panel\">Section A Section A</button>\u001b[22m\n\u001b[2m       - unexpected value \"inactive\"\u001b[22m\n"
+        },
+        {
+          "title": "dynamic and empty tabs at 1280 preserve expanded labels keyboard targets and accessible semantics",
+          "status": "failed",
+          "firstError": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeFocused\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator:  getByRole('tab', { name: 'Section A Section A', exact: true })\nExpected: focused\nReceived: inactive\nTimeout:  3000ms\n\nCall log:\n\u001b[2m  - Expect \"toBeFocused\" getByRole('tab', { name: 'Section A Section A', exact: true }) with timeout 3000ms\u001b[22m\n\u001b[2m  - waiting for getByRole('tab', { name: 'Section A Section A', exact: true })\u001b[22m\n\u001b[2m    10 × locator resolved to <button role=\"tab\" class=\"tab\" id=\"_r_0_-a\" tabindex=\"-1\" aria-selected=\"false\" aria-controls=\"_r_0_-a-panel\">Section A Section A</button>\u001b[22m\n\u001b[2m       - unexpected value \"inactive\"\u001b[22m\n"
+        }
+      ]
+    },
+    {
+      "run": "prototype-20260909T190504Z",
+      "inputs": 134,
+      "passes": 11,
+      "failures": 1,
+      "primitiveSha256": "9b0c6b7d5c421e9a641cc2a8589d2c3fa8292701487112d26a7148f89bdc25c5",
+      "cases": [
+        {
+          "title": "removing the selected focused tab selects first surviving tab and restores keyboard entry",
+          "status": "passed",
+          "firstError": null
+        },
+        {
+          "title": "removing a focused selected-panel descendant returns focus to surviving tab",
+          "status": "passed",
+          "firstError": null
+        },
+        {
+          "title": "restoring a removed old tab does not resurrect selection or its old draft",
+          "status": "passed",
+          "firstError": null
+        },
+        {
+          "title": "initially empty items gain a selected keyboard entry when populated without stealing outside focus",
+          "status": "passed",
+          "firstError": null
+        },
+        {
+          "title": "removing every tab gives honest empty copy and focused recovery before sections return",
+          "status": "failed",
+          "firstError": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeFocused\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator:  getByRole('tab', { name: 'Section C', exact: true })\nExpected: focused\nReceived: inactive\nTimeout:  3000ms\n\nCall log:\n\u001b[2m  - Expect \"toBeFocused\" getByRole('tab', { name: 'Section C', exact: true }) with timeout 3000ms\u001b[22m\n\u001b[2m  - waiting for getByRole('tab', { name: 'Section C', exact: true })\u001b[22m\n\u001b[2m    10 × locator resolved to <button role=\"tab\" class=\"tab\" id=\"_r_0_-c\" tabindex=\"0\" aria-selected=\"true\" aria-controls=\"_r_0_-c-panel\">Section C</button>\u001b[22m\n\u001b[2m       - unexpected value \"inactive\"\u001b[22m\n"
+        },
+        {
+          "title": "empty copy updates and default restoration retain the empty fallback focus",
+          "status": "passed",
+          "firstError": null
+        },
+        {
+          "title": "outside focus is retained when selected tab or all tabs disappear",
+          "status": "passed",
+          "firstError": null
+        },
+        {
+          "title": "reorder and equal parent renders retain selection draft and focused node with correct arrow order",
+          "status": "passed",
+          "firstError": null
+        },
+        {
+          "title": "modified navigation keys leave selection and focus for browser or assistive technology",
+          "status": "passed",
+          "firstError": null
+        },
+        {
+          "title": "dynamic and empty tabs at 390 preserve expanded labels keyboard targets and accessible semantics",
+          "status": "passed",
+          "firstError": null
+        },
+        {
+          "title": "dynamic and empty tabs at 800 preserve expanded labels keyboard targets and accessible semantics",
+          "status": "passed",
+          "firstError": null
+        },
+        {
+          "title": "dynamic and empty tabs at 1280 preserve expanded labels keyboard targets and accessible semantics",
+          "status": "passed",
+          "firstError": null
+        }
+      ]
+    },
+    {
+      "run": "prototype-20260909T190600Z",
+      "inputs": 134,
+      "passes": 12,
+      "failures": 0,
+      "primitiveSha256": "1efe5201959eea7b9d35f5d9511cd6c78615f99f9907b4a50ecfef21f49cf365",
+      "cases": [
+        {
+          "title": "removing the selected focused tab selects first surviving tab and restores keyboard entry",
+          "status": "passed",
+          "firstError": null
+        },
+        {
+          "title": "removing a focused selected-panel descendant returns focus to surviving tab",
+          "status": "passed",
+          "firstError": null
+        },
+        {
+          "title": "restoring a removed old tab does not resurrect selection or its old draft",
+          "status": "passed",
+          "firstError": null
+        },
+        {
+          "title": "initially empty items gain a selected keyboard entry when populated without stealing outside focus",
+          "status": "passed",
+          "firstError": null
+        },
+        {
+          "title": "removing every tab gives honest empty copy and focused recovery before sections return",
+          "status": "passed",
+          "firstError": null
+        },
+        {
+          "title": "empty copy updates and default restoration retain the empty fallback focus",
+          "status": "passed",
+          "firstError": null
+        },
+        {
+          "title": "outside focus is retained when selected tab or all tabs disappear",
+          "status": "passed",
+          "firstError": null
+        },
+        {
+          "title": "reorder and equal parent renders retain selection draft and focused node with correct arrow order",
+          "status": "passed",
+          "firstError": null
+        },
+        {
+          "title": "modified navigation keys leave selection and focus for browser or assistive technology",
+          "status": "passed",
+          "firstError": null
+        },
+        {
+          "title": "dynamic and empty tabs at 390 preserve expanded labels keyboard targets and accessible semantics",
+          "status": "passed",
+          "firstError": null
+        },
+        {
+          "title": "dynamic and empty tabs at 800 preserve expanded labels keyboard targets and accessible semantics",
+          "status": "passed",
+          "firstError": null
+        },
+        {
+          "title": "dynamic and empty tabs at 1280 preserve expanded labels keyboard targets and accessible semantics",
+          "status": "passed",
+          "firstError": null
+        }
+      ]
+    }
+  ],
+  "inputChanges": [
+    {
+      "from": "prototype-20260909T190251Z",
+      "to": "prototype-20260909T190504Z",
+      "changedInputs": [
+        "packages/design-system/src/component-copy.tsx",
+        "packages/design-system/src/primitives.tsx"
+      ]
+    },
+    {
+      "from": "prototype-20260909T190504Z",
+      "to": "prototype-20260909T190600Z",
+      "changedInputs": [
+        "packages/design-system/src/primitives.tsx"
+      ]
+    }
+  ],
+  "canonicalEnd": "2026-09-09T19:15:45.823810+00:00",
+  "canonicalPasses": {
+    "units": 66,
+    "browser": 228
+  },
+  "literalTransformations": "Initial Tabs replacement/import/copy, harness import/branch and five runner replacements verified; final fallback line also changes CRLF to LF on that line."
+}

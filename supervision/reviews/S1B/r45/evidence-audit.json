@@ -1,0 +1,501 @@
+{
+  "at_utc": "2026-09-09T19:58:38.940775+00:00",
+  "author_commands": [
+    {
+      "metadata": "evidence/e0/resumed/commands/20260909T192724-application-errors-initial-140405.json",
+      "raw_log_sha256": "b1eb43f823fa9f08f7c8b2420f557a1c7a4eb9d4d797d7782e916eb3f0d58286",
+      "snapshot": "initial",
+      "snapshot_members": 118,
+      "supplement_joins": 651,
+      "unreconstructed_recorded_inputs": [
+        ".phpstan-cache/resultCache.php",
+        ".phpunit.cache/test-results"
+      ],
+      "exit_code": 2,
+      "log_tail": "r\\Container.php:1140\nC:\\Users\\Kidus\\Documents\\ChatGPT\\Lapay\\application\\vendor\\laravel\\framework\\src\\Illuminate\\Container\\Container.php:939\nC:\\Users\\Kidus\\Documents\\ChatGPT\\Lapay\\application\\vendor\\laravel\\framework\\src\\Illuminate\\Foundation\\Application.php:1085\nC:\\Users\\Kidus\\Documents\\ChatGPT\\Lapay\\application\\vendor\\laravel\\framework\\src\\Illuminate\\Container\\Container.php:867\nC:\\Users\\Kidus\\Documents\\ChatGPT\\Lapay\\application\\vendor\\laravel\\framework\\src\\Illuminate\\Foundation\\Application.php:1065\nC:\\Users\\Kidus\\Documents\\ChatGPT\\Lapay\\application\\tests\\Feature\\ErrorBoundaryTest.php:40\n\n\u001b[37;41mERRORS!\u001b[0m\n\u001b[37;41mTests: 5\u001b[0m\u001b[37;41m, Assertions: 0\u001b[0m\u001b[37;41m, Errors: 6\u001b[0m\u001b[37;41m.\u001b[0m\n"
+    },
+    {
+      "metadata": "evidence/e0/resumed/commands/20260909T192759-application-errors-binding-fix-6c429f.json",
+      "raw_log_sha256": "8e15b639c4f3a1cd5e3a3e2d4e280977d0d63cc11fdec8ddd0aa1a5d0f5ccb27",
+      "snapshot": "binding-fix",
+      "snapshot_members": 118,
+      "supplement_joins": 651,
+      "unreconstructed_recorded_inputs": [
+        ".phpstan-cache/resultCache.php",
+        ".phpunit.cache/test-results"
+      ],
+      "exit_code": 1,
+      "log_tail": "or\\laravel\\framework\\src\\Illuminate\\Testing\\Concerns\\AssertsStatusCodes.php:16\nC:\\Users\\Kidus\\Documents\\ChatGPT\\Lapay\\application\\tests\\Feature\\ErrorBoundaryTest.php:119\n\n5) Tests\\Feature\\ErrorBoundaryTest::test_exception_hooks_and_console_cannot_expose_custom_payload\nFailed asserting that two strings are identical.\n--- Expected\n+++ Actual\n@@ @@\n #Warning: Strings contain different line endings!\n-'INTERNAL_ERROR: diagnostic details redacted.\n+'INTERNAL_ERROR: diagnostic details redacted.\n '\n\nC:\\Users\\Kidus\\Documents\\ChatGPT\\Lapay\\application\\tests\\Feature\\ErrorBoundaryTest.php:177\n\n\u001b[37;41mFAILURES!\u001b[0m\n\u001b[37;41mTests: 23\u001b[0m\u001b[37;41m, Assertions: 380\u001b[0m\u001b[37;41m, Failures: 5\u001b[0m\u001b[37;41m.\u001b[0m\n"
+    },
+    {
+      "metadata": "evidence/e0/resumed/commands/20260909T192918-application-errors-response-boundary-513cff.json",
+      "raw_log_sha256": "175acf07692d79df6b91009b60a5b855c77af7ebc8c8ad05c333bd8676987e60",
+      "snapshot": "response-boundary",
+      "snapshot_members": 121,
+      "supplement_joins": 651,
+      "unreconstructed_recorded_inputs": [
+        ".phpstan-cache/resultCache.php",
+        ".phpunit.cache/test-results"
+      ],
+      "exit_code": 0,
+      "log_tail": "PHPUnit 12.5.34 by Sebastian Bergmann and contributors.\n\nRuntime:       PHP 8.3.30\nConfiguration: C:\\Users\\Kidus\\Documents\\ChatGPT\\Lapay\\application\\phpunit.xml\n\n.......................                                           23 / 23 (100%)\n\nTime: 00:00.817, Memory: 40.00 MB\n\n\u001b[30;42mOK (23 tests, 422 assertions)\u001b[0m\n"
+    },
+    {
+      "metadata": "evidence/e0/resumed/commands/20260909T192956-application-errors-architecture-3daf69.json",
+      "raw_log_sha256": "c17fe7a2115cbfab83bbe506fb625751b00ca69b1fdec6cc38d7d7e497cb66a3",
+      "snapshot": "response-boundary",
+      "snapshot_members": 121,
+      "supplement_joins": 651,
+      "unreconstructed_recorded_inputs": [
+        ".phpstan-cache/resultCache.php",
+        ".phpunit.cache/test-results"
+      ],
+      "exit_code": 0,
+      "log_tail": "{\n    \"tool\": \"lalapay-architecture\",\n    \"policy\": \"proposed-e0.02-1.0.1\",\n    \"root\": \"C:\\\\Users\\\\Kidus\\\\Documents\\\\ChatGPT\\\\Lapay\\\\application\",\n    \"violations\": []\n}\n"
+    },
+    {
+      "metadata": "evidence/e0/resumed/commands/20260909T192956-application-errors-static-759928.json",
+      "raw_log_sha256": "9057483dadf18f59ae498dec5ff7480b9f3bec92a11e8d1a5579a5472a83c354",
+      "snapshot": "response-boundary",
+      "snapshot_members": 121,
+      "supplement_joins": 651,
+      "unreconstructed_recorded_inputs": [
+        ".phpstan-cache/resultCache.php",
+        ".phpunit.cache/test-results"
+      ],
+      "exit_code": 0,
+      "log_tail": "Note: Using configuration file C:\\Users\\Kidus\\Documents\\ChatGPT\\Lapay\\application\\phpstan.neon.\n\n [OK] No errors                                                                                                        \n\n"
+    },
+    {
+      "metadata": "evidence/e0/resumed/commands/20260909T193058-application-errors-expanded-f2b928.json",
+      "raw_log_sha256": "a58872c8aa57c404b40ce6e7805bc7d6b9c3e1157c1ad37ff0113b8f8ea2ef74",
+      "snapshot": "expanded",
+      "snapshot_members": 121,
+      "supplement_joins": 651,
+      "unreconstructed_recorded_inputs": [
+        ".phpstan-cache/resultCache.php",
+        ".phpunit.cache/test-results"
+      ],
+      "exit_code": 0,
+      "log_tail": "PHPUnit 12.5.34 by Sebastian Bergmann and contributors.\n\nRuntime:       PHP 8.3.30\nConfiguration: C:\\Users\\Kidus\\Documents\\ChatGPT\\Lapay\\application\\phpunit.xml\n\n..........................                                        26 / 26 (100%)\n\nTime: 00:01.011, Memory: 40.00 MB\n\n\u001b[30;42mOK (26 tests, 456 assertions)\u001b[0m\n"
+    },
+    {
+      "metadata": "evidence/e0/resumed/commands/20260909T193154-application-errors-final-scoped-3885be.json",
+      "raw_log_sha256": "4d2b80cc6e8ff9dce32941d74945d6d1679e5c579b1ddff857c28a67e34e8a3f",
+      "snapshot": "final",
+      "snapshot_members": 121,
+      "supplement_joins": 651,
+      "unreconstructed_recorded_inputs": [
+        ".phpstan-cache/resultCache.php",
+        ".phpunit.cache/test-results"
+      ],
+      "exit_code": 0,
+      "log_tail": "PHPUnit 12.5.34 by Sebastian Bergmann and contributors.\n\nRuntime:       PHP 8.3.30\nConfiguration: C:\\Users\\Kidus\\Documents\\ChatGPT\\Lapay\\application\\phpunit.xml\n\n...........................                                       27 / 27 (100%)\n\nTime: 00:00.730, Memory: 40.00 MB\n\n\u001b[30;42mOK (27 tests, 458 assertions)\u001b[0m\n"
+    },
+    {
+      "metadata": "evidence/e0/resumed/commands/20260909T193209-application-errors-regression-2f7323.json",
+      "raw_log_sha256": "fc33440ad0c0d8581400e4465e42b791310fc7c32fabcc0d507383ddddc2c83a",
+      "snapshot": "final",
+      "snapshot_members": 121,
+      "supplement_joins": 651,
+      "unreconstructed_recorded_inputs": [
+        ".phpstan-cache/resultCache.php",
+        ".phpunit.cache/test-results"
+      ],
+      "exit_code": 1,
+      "log_tail": "k/previous-key,', 'APP_PREVIOUS_KEY_REFERENCES')\nFailed asserting that 'INTERNAL_ERROR: diagnostic details redacted.\\r\\n\n{\"timestamp\":\"2026-09-09T19:32:14+00:00\",\"level\":\"error\",\"tenant_id\":null,\"module\":\"Kernel\",\"correlation_id\":\"9ebaa6ce-2f96-4d6c-bcf0-5dd6887d7008\",\"event\":\"application.error\",\"context\":{\"code\":\"INTERNAL_ERROR\",\"base\":\"UnexpectedException\",\"unstructured_content\":\"REDACTED\",\"tenant_context\":\"UNAVAILABLE\"}}\\n\n' [ASCII](length: 353) contains \"Secret\" [ASCII](length: 6).\n\nC:\\Users\\Kidus\\Documents\\ChatGPT\\Lapay\\application\\tests\\Feature\\ConfigCacheSafetyTest.php:28\n\n\u001b[37;41mFAILURES!\u001b[0m\n\u001b[37;41mTests: 338\u001b[0m\u001b[37;41m, Assertions: 3202\u001b[0m\u001b[37;41m, Failures: 8\u001b[0m\u001b[37;41m.\u001b[0m\n"
+    },
+    {
+      "metadata": "evidence/e0/resumed/commands/20260909T193210-application-errors-final-static-90ed08.json",
+      "raw_log_sha256": "9057483dadf18f59ae498dec5ff7480b9f3bec92a11e8d1a5579a5472a83c354",
+      "snapshot": "final",
+      "snapshot_members": 121,
+      "supplement_joins": 651,
+      "unreconstructed_recorded_inputs": [
+        ".phpstan-cache/resultCache.php",
+        ".phpunit.cache/test-results"
+      ],
+      "exit_code": 0,
+      "log_tail": "Note: Using configuration file C:\\Users\\Kidus\\Documents\\ChatGPT\\Lapay\\application\\phpstan.neon.\n\n [OK] No errors                                                                                                        \n\n"
+    },
+    {
+      "metadata": "evidence/e0/resumed/commands/20260909T193210-application-errors-standards-6e3ed2.json",
+      "raw_log_sha256": "7edaa8ca113b9351dbc58d6f91e87b206d50385598fe167285952181314377a4",
+      "snapshot": "final",
+      "snapshot_members": 121,
+      "supplement_joins": 651,
+      "unreconstructed_recorded_inputs": [
+        ".phpstan-cache/resultCache.php",
+        ".phpunit.cache/test-results"
+      ],
+      "exit_code": 0,
+      "log_tail": "{\n    \"tool\": \"lalapay-source-standards\",\n    \"version\": \"e0.02-checkpoint-1\",\n    \"root\": \"C:\\\\Users\\\\Kidus\\\\Documents\\\\ChatGPT\\\\Lapay\\\\application\",\n    \"scope\": \"Production app/config/routes/bootstrap/public/artisan; generated bootstrap cache, vendor and tests excluded.\",\n    \"limitations\": [\n        \"AST/native types and local flow only; dynamic dispatch and interprocedural behavior require review.\",\n        \"Literal SQL syntax is enforced; this is not a whole-program or full SQL grammar/injection proof.\",\n        \"No financial callback module whitelist is introduced.\"\n    ],\n    \"violations\": []\n}\n"
+    },
+    {
+      "metadata": "evidence/e0/resumed/commands/20260909T193336-application-errors-secret-regression-fix-0f3835.json",
+      "raw_log_sha256": "66a0fbdee7e7a8dec2ff034a7f53085e488f5c7891ea58e62838c478e43a1131",
+      "snapshot": "secret-diagnostics-fix",
+      "snapshot_members": 122,
+      "supplement_joins": 651,
+      "unreconstructed_recorded_inputs": [
+        ".phpstan-cache/resultCache.php",
+        ".phpunit.cache/test-results"
+      ],
+      "exit_code": 0,
+      "log_tail": "PHPUnit 12.5.34 by Sebastian Bergmann and contributors.\n\nRuntime:       PHP 8.3.30\nConfiguration: C:\\Users\\Kidus\\Documents\\ChatGPT\\Lapay\\application\\phpunit.xml\n\n........................................                          40 / 40 (100%)\n\nTime: 00:06.690, Memory: 40.00 MB\n\n\u001b[30;42mOK (40 tests, 608 assertions)\u001b[0m\n"
+    },
+    {
+      "metadata": "evidence/e0/resumed/commands/20260909T193404-application-errors-repaired-architecture-ff149e.json",
+      "raw_log_sha256": "c17fe7a2115cbfab83bbe506fb625751b00ca69b1fdec6cc38d7d7e497cb66a3",
+      "snapshot": "secret-diagnostics-fix",
+      "snapshot_members": 122,
+      "supplement_joins": 651,
+      "unreconstructed_recorded_inputs": [
+        ".phpstan-cache/resultCache.php",
+        ".phpunit.cache/test-results"
+      ],
+      "exit_code": 0,
+      "log_tail": "{\n    \"tool\": \"lalapay-architecture\",\n    \"policy\": \"proposed-e0.02-1.0.1\",\n    \"root\": \"C:\\\\Users\\\\Kidus\\\\Documents\\\\ChatGPT\\\\Lapay\\\\application\",\n    \"violations\": []\n}\n"
+    },
+    {
+      "metadata": "evidence/e0/resumed/commands/20260909T193404-application-errors-repaired-regression-0bc096.json",
+      "raw_log_sha256": "c446d3c2c1f0bb15661a9d6cac5368b7ca130d1c1050072077105bb7111586f3",
+      "snapshot": "secret-diagnostics-fix",
+      "snapshot_members": 122,
+      "supplement_joins": 651,
+      "unreconstructed_recorded_inputs": [
+        ".phpstan-cache/resultCache.php",
+        ".phpunit.cache/test-results"
+      ],
+      "exit_code": 0,
+      "log_tail": "orrelation_id\":\"9292a979-10ea-4384-a72c-6e8c4f32c1e9\",\"event\":\"application.error\",\"context\":{\"code\":\"RESOURCE_NOT_FOUND\",\"base\":\"ResourceException\",\"cause\":\"UNCLASSIFIED\",\"unstructured_content\":\"REDACTED\",\"tenant_context\":\"UNAVAILABLE\"}}\n........................................ 126 / 341 ( 36%)\n............................................................... 189 / 341 ( 55%)\n............................................................... 252 / 341 ( 73%)\n............................................................... 315 / 341 ( 92%)\n..........................                                      341 / 341 (100%)\n\nTime: 00:09.612, Memory: 52.00 MB\n\n\u001b[30;42mOK (341 tests, 3283 assertions)\u001b[0m\n"
+    },
+    {
+      "metadata": "evidence/e0/resumed/commands/20260909T193404-application-errors-repaired-static-68a4f7.json",
+      "raw_log_sha256": "9057483dadf18f59ae498dec5ff7480b9f3bec92a11e8d1a5579a5472a83c354",
+      "snapshot": "secret-diagnostics-fix",
+      "snapshot_members": 122,
+      "supplement_joins": 651,
+      "unreconstructed_recorded_inputs": [
+        ".phpstan-cache/resultCache.php",
+        ".phpunit.cache/test-results"
+      ],
+      "exit_code": 0,
+      "log_tail": "Note: Using configuration file C:\\Users\\Kidus\\Documents\\ChatGPT\\Lapay\\application\\phpstan.neon.\n\n [OK] No errors                                                                                                        \n\n"
+    },
+    {
+      "metadata": "evidence/e0/resumed/commands/20260909T193405-application-errors-repaired-standards-bc4b08.json",
+      "raw_log_sha256": "7edaa8ca113b9351dbc58d6f91e87b206d50385598fe167285952181314377a4",
+      "snapshot": "secret-diagnostics-fix",
+      "snapshot_members": 122,
+      "supplement_joins": 651,
+      "unreconstructed_recorded_inputs": [
+        ".phpstan-cache/resultCache.php",
+        ".phpunit.cache/test-results"
+      ],
+      "exit_code": 0,
+      "log_tail": "{\n    \"tool\": \"lalapay-source-standards\",\n    \"version\": \"e0.02-checkpoint-1\",\n    \"root\": \"C:\\\\Users\\\\Kidus\\\\Documents\\\\ChatGPT\\\\Lapay\\\\application\",\n    \"scope\": \"Production app/config/routes/bootstrap/public/artisan; generated bootstrap cache, vendor and tests excluded.\",\n    \"limitations\": [\n        \"AST/native types and local flow only; dynamic dispatch and interprocedural behavior require review.\",\n        \"Literal SQL syntax is enforced; this is not a whole-program or full SQL grammar/injection proof.\",\n        \"No financial callback module whitelist is introduced.\"\n    ],\n    \"violations\": []\n}\n"
+    }
+  ],
+  "seven_snapshots_verified": {
+    "before": 106,
+    "binding-fix": 118,
+    "expanded": 121,
+    "final": 121,
+    "initial": 118,
+    "response-boundary": 121,
+    "secret-diagnostics-fix": 122
+  },
+  "reconstructed651_supplement_joins_verified": true,
+  "qualification": "Author command stdout was decoded/re-encoded as UTF8 with replacement/newline handling; hashes verify exact saved logs, not untouched subprocess bytes. .env-prefixed files were excluded from all contemporaneous maps. Any unlisted cache artifacts remain explicit above.",
+  "current24_changes": [
+    {
+      "path": "application/app/Kernel/Correlation/CorrelationId.php",
+      "diff_sha256": "af7139a3bb295636db5c12d14cb6a33c4eb2fe5da22d09a00420462350043de6"
+    },
+    {
+      "path": "application/app/Kernel/Correlation/CorrelationMiddleware.php",
+      "diff_sha256": "a96fed3e139c4eab1a096357f84181bb9daf1c20ebd5c29c0a519e40b8926917"
+    },
+    {
+      "path": "application/app/Kernel/Diagnostics/DiagnosticCause.php",
+      "diff_sha256": "a736c526054685f5577c7e7c2f40e5663c07e73e004444e9fa39931543cfc92f"
+    },
+    {
+      "path": "application/app/Kernel/Diagnostics/DiagnosticContext.php",
+      "diff_sha256": "ed9618bd065b9e96ab34f668734891f5fcfb80f369c22e941882fa8143885c66"
+    },
+    {
+      "path": "application/app/Kernel/Diagnostics/SafeJsonFormatter.php",
+      "diff_sha256": "c801e0e3edab2318abe61ae4f555a1802f4f9a588ef217929ebcaae70cfccd9f"
+    },
+    {
+      "path": "application/app/Kernel/Diagnostics/SafeLogManager.php",
+      "diff_sha256": "86074a7a48c61ea2c753d4852c02582fbcd6c6fb2ea87973e1278ea6231cdff4"
+    },
+    {
+      "path": "application/app/Kernel/Errors/ApplicationException.php",
+      "diff_sha256": "b23dd0deeb275e21f57df60af6322b6959b6e9729fd83a894714fc67dd626ac5"
+    },
+    {
+      "path": "application/app/Kernel/Errors/ErrorCode.php",
+      "diff_sha256": "d620c11ed5ca051ad3f5a51f9fc7504f2f13aa9c241ed98a2d24898adc131ee5"
+    },
+    {
+      "path": "application/app/Kernel/Errors/MissingTenantContextException.php",
+      "diff_sha256": "5c4e26720e0a57f7422ad0200e510dace530f7030a295da34e345706adf4d781"
+    },
+    {
+      "path": "application/app/Kernel/Errors/ProblemMapper.php",
+      "diff_sha256": "0ceb43067a2fb56fdb656e2481ae695492378626ad9e21ea087e6675f6b66a35"
+    },
+    {
+      "path": "application/app/Kernel/Errors/ProblemResponse.php",
+      "diff_sha256": "de6ad0d6de658b7f3ed0aa9a4284502dd1b88bb520c0acfd22caf84a37c7f55d"
+    },
+    {
+      "path": "application/app/Kernel/Errors/SafeExceptionHandler.php",
+      "diff_sha256": "4fb42b53ed5534f3c6779bcf53492edfa3154954c0aa7cfbc3de9e20e20efc71"
+    },
+    {
+      "path": "application/app/Kernel/Errors/StateConflictException.php",
+      "diff_sha256": "d957032448766058fa2c54d605735d5c4090855f24c55270d356399c27c2fb1c"
+    },
+    {
+      "path": "application/app/Kernel/Errors/TransientInfraException.php",
+      "diff_sha256": "fcc12bfba1ba2dfda718d934500b0f400598b2fe541efba79af9b9e11e8d2b9d"
+    },
+    {
+      "path": "application/app/Kernel/Http/ResponseData.php",
+      "diff_sha256": "f162d0c1550cf643d6b22f01c2ea5385c5374d1dcc030c14f96ad572245afab6"
+    },
+    {
+      "path": "application/app/Kernel/Http/SuccessResponse.php",
+      "diff_sha256": "0bfe66cbdaec17c81e9f8d8c95f6ef823174fbd14df5a329e3c124d92df93f9e"
+    },
+    {
+      "path": "application/app/Modules/SystemHealth/Application/DTOs/HealthSummary.php",
+      "diff_sha256": "573b7e77f20a3d2ffc7c4a4a1c4bad8ceb52d291e8637a7facddcb151046467d"
+    },
+    {
+      "path": "application/app/Modules/SystemHealth/Application/Handlers/HealthQueryHandler.php",
+      "diff_sha256": "526d20902cac14d3e948c171833c59f668cc99e6c2ce40276c4e520930e0305e"
+    },
+    {
+      "path": "application/app/Modules/SystemHealth/Application/Queries/HealthQuery.php",
+      "diff_sha256": "b284dffd390d63352f698ec4e0f28c0c764cb823ae4197d56e1fcb2ab249c735"
+    },
+    {
+      "path": "application/app/Modules/SystemHealth/Http/Controllers/HealthController.php",
+      "diff_sha256": "8faa7edd86f4b52176340b10fd238c475e21588dd906a33145086909cfbb6689"
+    },
+    {
+      "path": "application/bootstrap/app.php",
+      "diff_sha256": "99320faedf4fa3b831ba93ba1668ff839b5021c3959a6fb81367e0ee04e465ea"
+    },
+    {
+      "path": "application/config/logging.php",
+      "diff_sha256": "9307b671776887b066ac0e3263e90b0ff1df862b065fdf0ef68a469075923ea0"
+    },
+    {
+      "path": "application/tests/Feature/ErrorBoundaryTest.php",
+      "diff_sha256": "186e4ffae35ffec0c1f48d0d4c4f31de0372589f259fe3cd69a56c86d1a4061d"
+    },
+    {
+      "path": "application/tests/Feature/FoundationBootTest.php",
+      "diff_sha256": "7d4eb5d9586419db6b1ddad5fa30b3ba8ca5cf3a712f48c053332d0793e3d7eb"
+    }
+  ],
+  "old_config_cache_test_unchanged": true,
+  "nine_approved_source_joins": [
+    {
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/00-README-DOCUMENTATION-INDEX.md",
+      "bytes": 31142,
+      "sha256": "bf5702bedc80050efea8d5389b91cc3f76fa4bda9b0650ec0b5d974281d6d364"
+    },
+    {
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/api/01-API-ARCHITECTURE.md",
+      "bytes": 4726,
+      "sha256": "3a3d61ff76832a066904039ccbcf3e45f68c3c8f65f0f8d1655dfc71e1a342bb"
+    },
+    {
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/api/09-ERROR-CATALOG.md",
+      "bytes": 8032,
+      "sha256": "a42c1ce2b9e943f4794ec365a60476b689711afa9aa5fa0aae33ed67c5380557"
+    },
+    {
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/backend/03-DOMAIN-SERVICES-AND-COMMANDS.md",
+      "bytes": 12184,
+      "sha256": "d6dcff1334628f9a86d44073a7f60a39d147d3144debe6fa835280373c9ef628"
+    },
+    {
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/backend/10-ERROR-HANDLING.md",
+      "bytes": 11045,
+      "sha256": "903375040fcfd925bd776ff9596bc651f475b83a8bbed92244bb87de499ebaf2"
+    },
+    {
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/infrastructure/08-OBSERVABILITY.md",
+      "bytes": 8053,
+      "sha256": "bdb83f5503f35e89f5ad0e256d3f9472ab5ff1613e92cd89c62cbdc1894c9bea"
+    },
+    {
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/spec/ERRATA-V4.4.md",
+      "bytes": 10912,
+      "sha256": "91c22d6165415c17a5fae8c2a7af5b5536b0fb8fa19c7093e6b71a9186dbd078"
+    },
+    {
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/spec/agent_payment_platform_authoritative_v4_4_Final.md",
+      "bytes": 166882,
+      "sha256": "8e0fb04cf37f82dd162fec7af227d3d42d266353ed4eca4024839c40e36f9a54"
+    },
+    {
+      "path": "implementation-playbook-1.0.1/engineering/E00/E0.05/README.md",
+      "bytes": 10192,
+      "sha256": "abc9ec574fa3608a80243c03c17b0cb24f440d8537493c4449913baa8a56937d"
+    }
+  ],
+  "nine_actual_framework_joins": [
+    {
+      "path": "application/vendor/laravel/framework/src/Illuminate/Foundation/Exceptions/Handler.php",
+      "bytes": 35320,
+      "sha256": "cf00f71a0a212d0c998748375b530d7a31c7e036d48c817ef54d59334ca82b4e"
+    },
+    {
+      "path": "application/vendor/laravel/framework/src/Illuminate/Foundation/Configuration/ApplicationBuilder.php",
+      "bytes": 16158,
+      "sha256": "efa47f6eeb906833631fe643024036380e9b2c24b1c5ff4e7f3c4733da761830"
+    },
+    {
+      "path": "application/vendor/laravel/framework/src/Illuminate/Foundation/Configuration/Exceptions.php",
+      "bytes": 6224,
+      "sha256": "71d3a3ebce9ed7c6f948968f1a632f9ba6f19194fcd6d9a17d06dd93ebb9643f"
+    },
+    {
+      "path": "application/vendor/laravel/framework/src/Illuminate/Routing/Route.php",
+      "bytes": 39190,
+      "sha256": "109d8cb2ccf98edcea7ab6d2637b27d4b969c2cf4a957caf757d958c80f4e83e"
+    },
+    {
+      "path": "application/vendor/laravel/framework/src/Illuminate/Routing/Pipeline.php",
+      "bytes": 1523,
+      "sha256": "766de2c81e882c5403b2a7d1954600b91b99e3e60f84709bf37cb5145db53ee7"
+    },
+    {
+      "path": "application/vendor/laravel/framework/src/Illuminate/Log/LogManager.php",
+      "bytes": 22970,
+      "sha256": "6341261e256f1f5a6f28a398b6cc74e6c541841338e95968b2b51cfd4a04dc85"
+    },
+    {
+      "path": "application/vendor/laravel/framework/src/Illuminate/Log/Logger.php",
+      "bytes": 9401,
+      "sha256": "b7382fcab927960291e1c6b595cb0755b46e4fe6d7d94f91e7372a268a61fdd1"
+    },
+    {
+      "path": "application/vendor/monolog/monolog/src/Monolog/LogRecord.php",
+      "bytes": 3460,
+      "sha256": "033537f4768ed1791c4eea0ef9c6c03f8346b2ea24059e50e85392a6636790e8"
+    },
+    {
+      "path": "application/vendor/monolog/monolog/src/Monolog/Formatter/FormatterInterface.php",
+      "bytes": 870,
+      "sha256": "c3f44f06fa6ae27011f95728d04dcf9a73671aa752693d39f25a779a94d7c3b0"
+    }
+  ],
+  "installed_packages_match_lock_versions_and_refs": 102,
+  "all15_A56_prefixes_and_identical_A57": [
+    {
+      "path": "delivery/engineering/E00/EXECUTION.md",
+      "bytes": 274551,
+      "sha256": "edb6af91592d062d70b54954dbc6f5b2b437eaac13f364d3ec8ce1c9b4b3d392"
+    },
+    {
+      "path": "claude-codex-stage-kit-1.0.1/CONTINUITY-REGISTER.md",
+      "bytes": 302833,
+      "sha256": "ce59416af5fb7ef04f00f2ef50fa0ba3cbfa2a3dfe4ee9fdae6ef966c1771529"
+    },
+    {
+      "path": "claude-codex-stage-kit-1.0.1/engineering/E00/SESSION-HANDOFF.md",
+      "bytes": 279746,
+      "sha256": "abd5e8d8d20df4ac994272f3b174be1296dab4fa51c10ece4b685667940c1539"
+    },
+    {
+      "path": "delivery/engineering/E00/E0.01/EXECUTION.md",
+      "bytes": 249196,
+      "sha256": "17f7a840fea0debff187d891ff21dd51625d6dc17a70fbc53269cfda4c3ec762"
+    },
+    {
+      "path": "claude-codex-stage-kit-1.0.1/engineering/E00/E0.01/SESSION-HANDOFF.md",
+      "bytes": 260325,
+      "sha256": "c87ad77265c44ebd6728078e71977cbb5286724233c2e48381a0373e3f4b50b7"
+    },
+    {
+      "path": "delivery/engineering/E00/E0.02/EXECUTION.md",
+      "bytes": 250338,
+      "sha256": "a4e2d749b328b6a9b060442e2f841f8b89878edc68215411d4d7a4ed669ecec5"
+    },
+    {
+      "path": "claude-codex-stage-kit-1.0.1/engineering/E00/E0.02/SESSION-HANDOFF.md",
+      "bytes": 250195,
+      "sha256": "96d66a13042dac4c46f82da772fb138dbf472507e02def4743d99af7053ecadd"
+    },
+    {
+      "path": "delivery/engineering/E00/E0.03/EXECUTION.md",
+      "bytes": 256812,
+      "sha256": "875600fe67961fcc3a575b920dde811d5a76db54c18dc2e7be0fea30eca3cfa0"
+    },
+    {
+      "path": "claude-codex-stage-kit-1.0.1/engineering/E00/E0.03/SESSION-HANDOFF.md",
+      "bytes": 252723,
+      "sha256": "df69f5e02866b25385003fc2d2cdf0c1467fa86b5df5f068518f8948cadf35f2"
+    },
+    {
+      "path": "delivery/engineering/E00/E0.04/EXECUTION.md",
+      "bytes": 251043,
+      "sha256": "012048bc985a7eded416ae1c667a2eca91669758e87175f4e0dc6950414d656a"
+    },
+    {
+      "path": "claude-codex-stage-kit-1.0.1/engineering/E00/E0.04/SESSION-HANDOFF.md",
+      "bytes": 252241,
+      "sha256": "d708fa9752b477d809ec949f27c54ae844663a866dadda581baf6cc9fd05da16"
+    },
+    {
+      "path": "delivery/engineering/E00/E0.05/EXECUTION.md",
+      "bytes": 244410,
+      "sha256": "ef913cf1dca66add9c5e21f9066e3e7639d4cd86a6fad121b316eee7a41b7564"
+    },
+    {
+      "path": "claude-codex-stage-kit-1.0.1/engineering/E00/E0.05/SESSION-HANDOFF.md",
+      "bytes": 245594,
+      "sha256": "609980b1bf2d1b63f1b1d1590084f9e448848184a65c42c3793e2acee78e2669"
+    },
+    {
+      "path": "delivery/engineering/E00/E0.06/EXECUTION.md",
+      "bytes": 251700,
+      "sha256": "657252825db40c03116d7703003f3424fcba3e091ec04783a14f167a2927a50e"
+    },
+    {
+      "path": "claude-codex-stage-kit-1.0.1/engineering/E00/E0.06/SESSION-HANDOFF.md",
+      "bytes": 252796,
+      "sha256": "16bbadee23ed0f0776a2f7c9f4aeae22e2e9b95f4d23c85b74ab0f44dafeadc4"
+    }
+  ],
+  "r44_scoped_acceptance_verified_once": true,
+  "frozen044_preserved": 280,
+  "r44_sealed_evidence_preserved": 27,
+  "r44_current_and_B_code_source_preserved": 240,
+  "supplemental_postfreeze_inputs": [
+    {
+      "path": "evidence/e0/resumed/application-errors045-freeze-verification.json",
+      "copied": "application-errors045-freeze-verification.json",
+      "sha256": "71755d6c4a74b0c8be89dfe29bae72f4141c5d8270c971d08d6fad9d6324539e"
+    },
+    {
+      "path": "work/application-errors/verify_package.py",
+      "copied": "verify_package.py",
+      "sha256": "cc1e236e9613e29c5b93b20fbe199de3ca35d816d849fe33bc0aba2a92ea9db2"
+    }
+  ],
+  "new045_zip_all_members_byte_compared": 2377,
+  "new045_zip_sha256": "62fb87feb97136f74523ed308e47f100d14947da3b3ef69746eed932afc809c1",
+  "scope": "Source/provenance/preservation only; does not change observed log-event defect, omitted public example or open operational/source/stage gates."
+}

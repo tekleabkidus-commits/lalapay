@@ -1,0 +1,392 @@
+--- 2.1.0/CHANGELOG.md
++++ 3.0.0-candidate-r2/CHANGELOG.md
+@@ -1,15 +1,34 @@
+ ---
+ doc_id: CHANGELOG
+-doc_version: 2.1.0
++doc_version: 3.0.0
+ status: AUDIT
+-changed_on: 2026-09-06
+-change_ref: CHG-0008
+-supersedes: 2.0.0
++changed_on: 2026-09-09
++change_ref: CHG-0009
++supersedes: 2.1.0
+ ---
+ 
+ # CHANGELOG — Lala Pay Engineering Documentation Library
+ 
+ Format per `implementation/08`. Each release lists changed documents with the bump class; `CHG-nnnn` is the `change_ref` carried in front-matter. Dates are UTC.
++
++---
++
++## 3.0.0 — 2026-09-09 — CHG-0009 — Candidate DB credentials and fixture TLS custody
++
++**CANDIDATE / NOT ADOPTED / NO PROVISIONING AUTHORITY.** The highest change is MAJOR: security/09 changes a closed registry from prohibiting absent database/TLS classes to a precisely bounded proposed authorization after qualified gates. Preserve all eight existing rows; add PostgreSQL credentials (including mandatory derived SCRAM verifier custody), local/CI server/issuer TLS keys and an explicit broker-only root encryption-key class, a single audited broker/resolver, role/run namespaces, protected volatile leases, bootstrap/TLS sequencing and expiry/interruption/cleanup. The lease/authentication-catalog clarification in §1 is an explicit part of the MAJOR diff, not a hidden wording exception. Actual execution remains blocked.
++
++Annotated spec-conformant: security/09 implements Spec §29.7 separated environments and §37.3 scoped secret management/rotation. No business decision, payment semantics, public permission, feature key, API error, ledger/state string or wire contract changes. No errata/spec or98 modification is proposed; any identified deviation requires same-batch errata before adoption. The author assessment is not a qualified owner approval. Required quorum: at least two distinct qualified reviewers collectively including architecture owner and security engineer, affected DB-owner involvement, exact artifact identities and decision scope (implementation/08 §§4/7/11). All are PENDING. Agent reviews remain agent reviews. SUP-G004-A/B/C all OPEN; only A can authorize the exact bounded run producing B; C is separately hosted.
++
++| Exact doc_id / file | Prior → candidate version | Classification and reason |
++|---|---|---|
++| security/09 — docs-engineering/security/09-SECRETS-KEY-MANAGEMENT.md | 1.0.0 → 2.0.0 | MAJOR behavior/custody change and concrete fixture contract |
++| database/01 — docs-engineering/database/01-POSTGRESQL-ARCHITECTURE.md | 2.1.0 → 2.1.1 | PATCH owner cross-reference; TLS, platform-store/least-privilege controls retained |
++| 97 — docs-engineering/97-CONSISTENCY-MATRIX.md | 2.1.0 → 2.2.0 | MINOR additive technical traceability M42–44 |
++| 00-README — docs-engineering/00-README-DOCUMENTATION-INDEX.md | 2.1.0 → 2.1.1 | PATCH release header, candidate/activation boundary and unchanged tracker disposition |
++| 99 — docs-engineering/99-DOCUMENTATION-CONSISTENCY-AUDIT.md | 1.8.0 → 1.8.1 | PATCH append candidate verification scope, retain historical conclusions |
++| CHANGELOG — CHANGELOG.md | 2.1.0 → 3.0.0 | MAJOR library release record follows highest batch bump |
++
++All six bodies changed; there are no metadata-only bumps. All154 other live documents/fixtures and all historical archive bytes are unchanged from the actual supplied2.1.0 directory. Every source2.1.0 physical file stays unchanged in place. Changed package companions are candidate-specific; prior companions are preserved externally in the supplied source and identified by PREDECESSOR-SHA256.json. The unchanged verifier/regressions are reused with explicit root/baseline; no held1.0.1 or active execution record is replaced. OWNER-DIFF.patch contains the complete live-file diffs, SECTION-MAP-REVIEW.json their actual-heading mappings. Source2.1.0 still governs implementation until a separate adoption decision.
+ 
+ ---
+ 
+@@ -395,3 +414,13 @@
+ ## 1.0.0 — 2026-08-26 — Original library
+ 
+ 122 engineering + 18 external documents; `99` verdict PASS (consistency). Audited the same day: 6 P0-class findings (BLOCKER-001, P0-001…P0-005), 10 P1, 12 P2, 5 P3 — see `spec/LALAPAY-DOCUMENTATION-AUDIT-REPORT.md`.
++
++
++### CHG-0009 candidate revision r2 — S1B-SRC-011-F01
++
++The first immutable candidate remains retained as REQ-011 / ZIP d3d08de09f96996dbd72a709dff4afd078774e2e4dbb354b72e85d13b21f568d. Its connection-time SO_PEERCRED description could not satisfy its own transferred-descriptor denial requirement. security/09 §9 now specifies one bounded SOCK_SEQPACKET request, SO_PASSCRED/SCM_CREDENTIALS sender authentication on every recvmsg, ancillary/truncation rejection, launch-bound live identity/capability checks and separate FD-export/response-custody restrictions. FX02 and the contract/model faults match those obligations. This is an unadopted design repair, not an implemented bypass or a runtime PASS. S1B-SRC-011-F01 is FIXED_PENDING_AGENT_RETEST. Source/library candidate versions remain3.0.0/security2.0.0 within the same unreleased CHG-0009; comparison is still against actual2.1.0, with all six substantive changed bodies. No qualified approval, source adoption or material issuance follows.
++
++
++### Candidate r2 encrypted-store correction — SUP-010 / S1B-SRC-011-Q01
++
++No volatile-store exemption from Spec37.3 is inferred. security/09 now proposes authenticated encrypted child objects and a separately registered broker-only root encryption-key class, direct AES-256-GCM rather than an invented wrapping hierarchy. §§9.1–9.2 define bounded exact frame/AAD/reference/run/version/deadline binding, serialized non-reused nonce reservation, no-export root bootstrap/audit without recursion, limited plaintext use and verified object/root cleanup. FX13 and static metadata fault cases extend the pending qualification contract. This is additional proposed normative scope within the same unreleased MAJOR CHG-0009, not material issuance, KMS/host-compromise parity or qualified conformance. The first unencrypted candidate/REQ011 remains retained unchanged; its rationale is superseded for authoring. Current3.0.0 r2 and security09 2.0.0 remain NOT ADOPTED; all G004 phases and qualified decisions remain OPEN/PENDING.
+--- 2.1.0/docs-engineering/00-README-DOCUMENTATION-INDEX.md
++++ 3.0.0-candidate-r2/docs-engineering/00-README-DOCUMENTATION-INDEX.md
+@@ -1,18 +1,18 @@
+ ---
+ doc_id: 00-README
+-doc_version: 2.1.0
++doc_version: 2.1.1
+ status: NORMATIVE
+-changed_on: 2026-09-06
+-change_ref: CHG-0008
+-supersedes: 2.0.0
++changed_on: 2026-09-09
++change_ref: CHG-0009
++supersedes: 2.1.0
+ ---
+ 
+ # 00 — MASTER DOCUMENTATION INDEX
+ ## Multi-Tenant Betting Agent Payment Platform — Engineering Documentation Library
+ 
+-**Library release: 2.1.0** (CHG-0008, 2026-09-06; independent-review follow-up, current review `99 §13`; canonical root `CHANGELOG.md` and `docs-manifest.json`).
++**Library release: 3.0.0** (CHG-0009, 2026-09-09; candidate, NOT ADOPTED; exact source2.1.0 predecessor and owner diff in root RELEASE-REVIEW.md; root docs-manifest.json is this candidate inventory).
+ **Source of truth:** `agent_payment_platform_authoritative_v4_4_Final.md` (Authoritative V4.4 Specification, frozen prose baseline, 2026-08-19), as amended by `spec/ERRATA-V4.4.md`.
+-**Documentation status:** Updated library delivered for implementation and owner review. See §9 for coverage and `99 §12` for verification limits and enablement gates. Historical audit verdicts are not evidence of application testing.
++**Documentation status:** Candidate library delivered for agent/qualified owner review; no source adoption or operational credential/key issuance. See §9 for coverage and `99 §12` for verification limits and enablement gates. Historical audit verdicts are not evidence of application testing.
+ **Authority rule:** Where any engineering document here conflicts with the Authoritative V4.4 Specification, **the specification as amended by the errata wins** and the document must be corrected. Where two engineering documents conflict, the **normative owner** listed in §3 wins.
+ 
+ ---
+@@ -249,7 +249,7 @@
+ | 18 | Release 2.0.0: `domains/30–31`; updated owners and consumers in root CHANGELOG; three v2 statement JSON fixtures in `docs-external/integration/fixtures/`; review `99 §12` | ✅ authored and documentation-checked; runtime gates pending |
+ | 17 | Gap batch A/B + feature-toggle framework (release 1.5.0, CHG-0005): `security/13`, `domains/24–28`, `backend/11`, `infrastructure/12`, `implementation/08`, `domains/23` 1.2.0, root `CHANGELOG.md`; items 10/11 authored in the same release — `domains/29`, `api/02 §7–§8`; owner insertions per `archive/LIBRARY-ADDENDA-1.5.0.md`; `99 §10` | ✅ |
+ 
+-**Library inventory: 160 live files** (= root `docs-manifest.json` count): 138 engineering, 18 external documents, 3 external JSON contract fixtures and root CHANGELOG. Archive files are historical and excluded. New domains30/31 are integrated into the owners, permissions, schema, APIs, UI, runbooks and QA obligations. The frozen specification and prior audit reports are retained; current amendments live in the errata. Release 2.1.0 keeps the same 160 live-file inventory; `scripts/` and root packaging companions are excluded from that live count but covered by package hashes. It is a documentation deliverable, not a deployed application or a substitute for the human review and production evidence in `implementation/06–08`.
++**Library inventory: 160 live files** (= root `docs-manifest.json` count): 138 engineering, 18 external documents, 3 external JSON contract fixtures and root CHANGELOG. Archive files are historical and excluded. New domains30/31 are integrated into the owners, permissions, schema, APIs, UI, runbooks and QA obligations. The frozen specification and prior audit reports are retained; current amendments live in the errata. Candidate release 3.0.0 keeps the same 160 live-file inventory; `scripts/` and root packaging companions are excluded from that live count but covered by package hashes. It is a documentation deliverable, not a deployed application or a substitute for the human review and production evidence in `implementation/06–08`.
+ 
+ Current business decisions and their precise status are in `98-OPEN-DECISION-REGISTER.md`; debt loss allocation, partial recovery and commercial pricing/billing remain explicitly undecided or policy-dependent. No historical decision count is a current readiness claim.
+ 
+@@ -306,3 +306,13 @@
+ For the six selected changes read `domains/24` (cap basis), `domains/20 §2.9` and `api/02 §7–8` (statements and totals), `domains/30` (debt write-off), `domains/31` (transfers), and `domains/20 §8` plus `frontend/04` (SaaS metrics). Plain examples are repeated in the relevant agent/backoffice guides. The three JSON fixtures are exact public v2 response examples, with metadata and hashes in the manifest. Existing cash-out reports remain; no new settlement-tracking feature is introduced.
+ 
+ New entity glossary: DebtResolutionPolicy, DebtWriteOffCase, DebtWriteOffRecovery, FloatTransferPolicy, FloatTransfer, ObligationEvaluationRun, CapConsumption, StatementDayWindow, ReportCapture, StatementPublication, StatementArtifact and StatementRevisionNotice. Their lifecycle strings belong to `domains/30/31/20` and physical constraints to `database/02`; consumers must import those contracts rather than inventing another state list.
++
++
++### CHG-0009 candidate tracker disposition
++
++No new live document was added and no prior tracker row was reset. security/09 owns the three inventory additions and exact fixture contract (§§7–13); database/01 §12 consumes it, and 97 §9 traces it. Their versions and whole-file diffs are in CHANGELOG/OWNER-DIFF.patch. All other normative owners, business decisions, external projections, specification and errata remain unchanged. Qualified architecture/security review, affected DB-owner review and SUP-G004-A/B/C remain OPEN. Packaging companions and scripts are covered by package hashes, excluded from the160-live count. Active Playbook/Stage Kit1.0.1 and original source2.1.0 pointers remain unchanged.
++
++
++### Candidate r2 encrypted-store correction — SUP-010 / S1B-SRC-011-Q01
++
++No volatile-store exemption from Spec37.3 is inferred. security/09 now proposes authenticated encrypted child objects and a separately registered broker-only root encryption-key class, direct AES-256-GCM rather than an invented wrapping hierarchy. §§9.1–9.2 define bounded exact frame/AAD/reference/run/version/deadline binding, serialized non-reused nonce reservation, no-export root bootstrap/audit without recursion, limited plaintext use and verified object/root cleanup. FX13 and static metadata fault cases extend the pending qualification contract. This is additional proposed normative scope within the same unreleased MAJOR CHG-0009, not material issuance, KMS/host-compromise parity or qualified conformance. The first unencrypted candidate/REQ011 remains retained unchanged; its rationale is superseded for authoring. Current3.0.0 r2 and security09 2.0.0 remain NOT ADOPTED; all G004 phases and qualified decisions remain OPEN/PENDING.
+--- 2.1.0/docs-engineering/97-CONSISTENCY-MATRIX.md
++++ 3.0.0-candidate-r2/docs-engineering/97-CONSISTENCY-MATRIX.md
+@@ -1,10 +1,10 @@
+ ---
+ doc_id: 97
+-doc_version: 2.1.0
++doc_version: 2.2.0
+ status: NORMATIVE
+-changed_on: 2026-09-06
+-change_ref: CHG-0008
+-supersedes: 2.0.0
++changed_on: 2026-09-09
++change_ref: CHG-0009
++supersedes: 2.1.0
+ ---
+ 
+ # 97 — CONSISTENCY MATRIX
+@@ -106,3 +106,22 @@
+ | RW-003 honest metadata-only history | implementation/08 §4 | CHANGELOG CHG-0008 historical annotation | 2.0.0 prior-package body/version comparison; four 1.5.1 files separately reconstructed and matched to archived hashes; full original 1.5.1 tree comparison NOT_RUN |
+ | RW-004 repeatable schema/rows/totals/canonical digest | implementation/03 §9; implementation/08 §6 | scripts/verify_documentation.py; scripts/test_verify_documentation.py | positive fixture runs and independent negative regression cases |
+ | RW-005 canonical linked approval vocabulary | database/02 §5.13; database/07 | funding, write-off, transfer and reversal re-credit; implementation/03 | contextual naming check and future runtime approval settlement tests |
++
++
++## 9. Candidate credential and fixture TLS custody (CHG-0009)
++
++| Rule / spec disposition | Current owner | Consumers | Required verification / current state |
++|---|---|---|---|
++| M42 PostgreSQL credential inventory, exact role/run namespaces and narrow verifier custody; spec-conformant §29.7/§37.3 | security/09 §§1–2,7–9 | database/01 §§4/12; E0.03/04; E0.05/06 inherit dependency; no FE/API payload | FX01–05,07–12; source/contract static review only, actual runtime BLOCKED; SUP-G004-A/B/C OPEN |
++| M43 Local/CI server and separate fixture issuer private keys, audited private leases, verified TLS before credential connections | security/09 §§2,8–12 | database/01 §12; E0.03/04; E0.05/06; no hosted or client-key class | FX01–06,09–12; exact SAN/CA/expiry and interruption/cleanup, actual runtime BLOCKED |
++| M44 MAJOR source adoption/qualified authority precedes bounded qualification, which precedes distinct hosted acceptance | implementation/08 §§4/7/11; security/09 §12 | source release review; E0 handoffs; future fixture runner | Two distinct qualified architecture/security reviewers with exact artifact IDs, DB owner involvement; agent review labelled; all phases OPEN |
++
++These rows extend technical custody only. No business decision or existing payment/approval state, permission, feature key, error code, ledger type or wire schema moved. Candidate status is NOT ADOPTED; historical matrix rows remain historical/current to their unchanged owners. Root SECTION-MAP-REVIEW.json records actual cited headings and source hashes, rather than inferring contents from numbering.
++
++
++Candidate r2 M42/M43 clarification: security/09 §9 and FX02 own per-request kernel sender/framing and separate descriptor/response custody. The static contract models transferred-sender denial; actual socket/capability/ancillary evidence remains BLOCKED, not agent-proven runtime.
++
++
++| Additional r2 rule | Owner | Consumers | Verification / disposition |
++|---|---|---|---|
++| M45 Explicit local/CI root encryption-key registry and encrypted-store contract; no volatile exemption from Spec37.3 | security/09 §§2/8/9.1/9.2 | Broker internal store.crypto; E0.03/04, inherited E0.05/06; no external/hosted root namespace | FX13 plus FX01–05/09–12; static model only, actual GCM/nonce/root/audit/custody BLOCKED; SUP-010, qualified conformance PENDING |
+--- 2.1.0/docs-engineering/99-DOCUMENTATION-CONSISTENCY-AUDIT.md
++++ 3.0.0-candidate-r2/docs-engineering/99-DOCUMENTATION-CONSISTENCY-AUDIT.md
+@@ -1,10 +1,10 @@
+ ---
+ doc_id: 99
+-doc_version: 1.8.0
++doc_version: 1.8.1
+ status: AUDIT
+-changed_on: 2026-09-06
+-change_ref: CHG-0008
+-supersedes: 1.7.0
++changed_on: 2026-09-09
++change_ref: CHG-0009
++supersedes: 1.8.0
+ ---
+ 
+ # 99 — DOCUMENTATION CONSISTENCY AUDIT
+@@ -245,3 +245,18 @@
+ **Review and enablement.** Automated document review is recorded as such. Proposed infrastructure/12 §11 timing defaults and required per-tier sizing remain to be implemented, measured and signed off for a deployment. No human architecture/security/business approval, corrected application, enabled transfer/write-off policy or production release is asserted. Reconciliation keeps v2, checkout/callbacks keep v1, the 25 financial flows and 12 ledger types remain unchanged.
+ 
+ **Additional verifier finding.** Twenty-three pre-existing metadata/body classification mismatches were corrected to match the body authority already present. Twenty-one otherwise unchanged documents carry explained PATCH metadata updates; operations/03 and qa/11 include their corrections in this batch's substantive changes. The negative regression suite retains the unexplained-metadata-bump rejection.
++
++
++## 14. Candidate3.0.0 audit boundary (CHG-0009)
++
++NOT ADOPTED. This append retains all historical audit text and PASS entries without reusing them as current evidence. security/09 §§1–2/7–13 adds the exact DB-credential/TLS-key inventory and bounded custody contract; database/01 §12 consumes it; 97 §9 maps it. The root RELEASE-REVIEW.md, VERIFICATION-RESULTS.json and accompanying immutable verification report identify actual candidate checks against supplied2.1.0 bytes. Passing documentary checks is not qualified security approval or fixture execution. All FX01–12 runtime scenarios, qualified architecture/security/DB-owner decisions and SUP-G004-A/B/C are pending; no credentials/keys issued. No 2.0.0 or full historical1.5.1 comparison is claimed by this batch. This release's focused mechanical review checks the changed text and unchanged governing catalogs; it does not claim a new full natural-language audit of every old document.
++
++
++### CHG-0009 candidate revision r2 — S1B-SRC-011-F01
++
++The first immutable candidate remains retained as REQ-011 / ZIP d3d08de09f96996dbd72a709dff4afd078774e2e4dbb354b72e85d13b21f568d. Its connection-time SO_PEERCRED description could not satisfy its own transferred-descriptor denial requirement. security/09 §9 now specifies one bounded SOCK_SEQPACKET request, SO_PASSCRED/SCM_CREDENTIALS sender authentication on every recvmsg, ancillary/truncation rejection, launch-bound live identity/capability checks and separate FD-export/response-custody restrictions. FX02 and the contract/model faults match those obligations. This is an unadopted design repair, not an implemented bypass or a runtime PASS. S1B-SRC-011-F01 is FIXED_PENDING_AGENT_RETEST. Source/library candidate versions remain3.0.0/security2.0.0 within the same unreleased CHG-0009; comparison is still against actual2.1.0, with all six substantive changed bodies. No qualified approval, source adoption or material issuance follows.
++
++
++### Candidate r2 encrypted-store correction — SUP-010 / S1B-SRC-011-Q01
++
++No volatile-store exemption from Spec37.3 is inferred. security/09 now proposes authenticated encrypted child objects and a separately registered broker-only root encryption-key class, direct AES-256-GCM rather than an invented wrapping hierarchy. §§9.1–9.2 define bounded exact frame/AAD/reference/run/version/deadline binding, serialized non-reused nonce reservation, no-export root bootstrap/audit without recursion, limited plaintext use and verified object/root cleanup. FX13 and static metadata fault cases extend the pending qualification contract. This is additional proposed normative scope within the same unreleased MAJOR CHG-0009, not material issuance, KMS/host-compromise parity or qualified conformance. The first unencrypted candidate/REQ011 remains retained unchanged; its rationale is superseded for authoring. Current3.0.0 r2 and security09 2.0.0 remain NOT ADOPTED; all G004 phases and qualified decisions remain OPEN/PENDING.
+--- 2.1.0/docs-engineering/database/01-POSTGRESQL-ARCHITECTURE.md
++++ 3.0.0-candidate-r2/docs-engineering/database/01-POSTGRESQL-ARCHITECTURE.md
+@@ -1,10 +1,10 @@
+ ---
+ doc_id: database/01
+-doc_version: 2.1.0
++doc_version: 2.1.1
+ status: NORMATIVE
+-changed_on: 2026-09-06
+-change_ref: CHG-0008
+-supersedes: 2.0.0
++changed_on: 2026-09-09
++change_ref: CHG-0009
++supersedes: 2.1.0
+ ---
+ 
+ # DATABASE 01 — POSTGRESQL ARCHITECTURE
+@@ -107,7 +107,7 @@
+ 
+ ## 12. Security
+ 
+-Least-privilege roles (§4); TLS-only connections; no database superuser in application configuration; SQL injection posture per Spec §37A.5 is application-owned (parameterized queries, DS-B17) — the database contributes least privilege so a hypothetical injection in a read path cannot mutate financial tables. Secrets for DB credentials live in the platform secret store (`security/09`).
++Least-privilege roles (§4); TLS-only connections; no database superuser in application configuration; SQL injection posture per Spec §37A.5 is application-owned (parameterized queries, DS-B17) — the database contributes least privilege so a hypothetical injection in a read path cannot mutate financial tables. Secrets for DB credentials live in the platform secret store (`security/09`). The bounded local/CI fixture uses only the explicitly scoped candidate test-store/lease and authentication-verifier custody in security/09 §§7–12, subject to source adoption and qualified test-execution authority; it does not establish platform-store parity. Role separation and TLS are mandatory in that fixture, including bootstrap administration. Hosted issuance remains gated. The candidate itself is NOT ADOPTED and grants no credential or key issuance.
+ 
+ ## 13. Observability
+ 
+--- 2.1.0/docs-engineering/security/09-SECRETS-KEY-MANAGEMENT.md
++++ 3.0.0-candidate-r2/docs-engineering/security/09-SECRETS-KEY-MANAGEMENT.md
+@@ -1,9 +1,10 @@
+ ---
+ doc_id: security/09
+-doc_version: 1.0.0
++doc_version: 2.0.0
+ status: NORMATIVE
+-changed_on: 2026-08-26
+-change_ref: CHG-0000 (original library 1.0.0)
++changed_on: 2026-09-09
++change_ref: CHG-0009
++supersedes: 1.0.0
+ ---
+ 
+ # SECURITY 09 — SECRETS & KEY MANAGEMENT
+@@ -14,9 +15,11 @@
+ 
+ ---
+ 
++**Candidate release3.0.0: NOT ADOPTED. Qualified review and SUP-G004-A/B/C are OPEN. §§7–13 define the exact bounded fixture proposal; no provisioning authority is granted by delivery.**
++
+ ## 1. The refs-only axiom (normative)
+ 
+-No secret material in PostgreSQL, code, config files, logs, or client bundles — ever. Databases and configs hold **references** into the secret store/KMS; the application resolves at use time through one `SecretResolver` (single audited access path; direct store SDK calls elsewhere are lint-banned). DB-dump scans and repo secret-scans enforce continuously (`security/12`).
++Except for the narrowly defined fixture custody below, no secret material in PostgreSQL, code, config files, logs, or client bundles — ever. Databases and configs hold **references** into the secret store/KMS; the application resolves at use time through one `SecretResolver` (single audited access path; direct store SDK calls elsewhere are lint-banned). DB-dump scans and repo secret-scans enforce continuously (`security/12`). For the bounded fixture in §§7–12 only, protected volatile store leases may hold operational material, and PostgreSQL's isolated authentication catalog may hold the necessary salted SCRAM verifiers. These are sensitive store/authentication custody, not application tables, general configuration or publishable dumps. All other parts of the axiom remain binding; the explicit custody addition is subject to the same MAJOR qualified review.
+ 
+ ## 2. Secret inventory (normative registry)
+ 
+@@ -30,8 +33,11 @@
+ | App keys (session/encryption) | framework | platform-standard rotation with session-impact runbook |
+ | Internal ops tokens (V8 fallback) | `infrastructure/03 §5` | short-lived by construction |
+ | Observability/export credentials | V10 path | provider-standard |
++| PostgreSQL connection credentials, separated by infrastructure plane and database role; including derived SCRAM authentication verifiers | Audited use-time app_rw/app_migrate/app_ro connectors; separately isolated initdb/provisioning administration; exact fixture bindings §8 | Local/CI: new per bounded synthetic run, no reuse, revoked/destroyed with teardown (§§7–12). Hosted issuance disabled until qualified store/namespace/rotation/session-impact contracts and evidence; no numeric hosted cadence presumed. |
++| Ephemeral local/CI PostgreSQL-fixture TLS private keys: separate server and per-run test-issuer keys | Isolated server and certificate issuer through the single audited resolver/broker, exact §8 bindings | New keys and trust root each run, bounded validity and verified interruption/teardown (§§7–12). No staging/production TLS provisioning authority. |
++| Ephemeral local/CI fixture-store root encryption key | Broker-only in-process store.crypto root custodian through the single audited internal resolver path (§9.2); never a client or lease consumer | One fresh root per bounded run, direct AES-256-GCM object encryption (§9.1), no export/reuse/persistence; destruction with verified teardown. No hosted authority or KMS equivalence. |
+ 
+-Registry rule: a secret class not in this table cannot be provisioned (the store's namespace policy mirrors the table).
++Registry rule: a secret class not in this table cannot be provisioned (the store's namespace policy mirrors the table). The three new rows implement database/01 §§4/12 and Spec §37.3 only through the exact fixture contract below; they do not create a synthetic-secret exemption, privileged application connection or hosted-store parity claim. Configuration/cache remain reference-only. Every actual subtype, bootstrap consumer and lease uses the single audited resolver with exact plane/run/role authorization; audit failure denies release. Source, application config/cache, arguments, logs, client assets and evidence contain no material. Failed cleanup retains a secret-free pending record and leaves the fixture disabled. Hosted provisioning requires its separate qualified contracts and evidence.
+ 
+ ## 3. Access model
+ 
+@@ -48,3 +54,142 @@
+ ## 6. Dependencies
+ 
+ `infrastructure/01/02/09`, `api/07/08`, `security/08/12`, `domains/16/19`, `operations/11`.
++
++## 7. Bounded local/CI PostgreSQL fixture contract (CHG-0009)
++
++This section and §§8–12 are the normative owner of the proposed fixture. In the delivered candidate they are **NOT ADOPTED**. They are technical choices for qualified review, not observations of implemented controls. No credential, key, certificate, authenticated service or hosted identity has been provisioned by this package. A test-store adapter does not establish platform-store parity. Spec §29.7 and §37.3 separation, secret-management and rotation controls remain applicable; no production credential or real tenant/provider data enters this fixture.
++
++The proposed target is one isolated Linux runner with PostgreSQL 17, a PostgreSQL-17-compatible libpq client, OpenSSL 3, and a single local broker implementing `SecretResolver`. Every executable/library, runner image digest, kernel, effective UID map and invocation must be pinned in the future qualification request. These are supported-family design targets, not an installed-image or compatibility claim. Native Windows is not a qualified execution target for this design; a Linux runner on Windows requires the same verified isolation controls. Unsupported controls block phase A's test-execution approval, rather than silently falling back to another mechanism.
++
++Use a new 32-character lowercase hexadecimal `run_id` for each run. Proposed maximum run lifetime is 1,800 seconds, measured from the supervisor's monotonic clock before the first material generation. No renewal or cross-run reuse is allowed. This is a candidate test bound, not an existing hosting limit or production rotation cadence. A new run requires new identities, data directory, trust root and material. All state belongs to that run; no external DB, object store, provider, cache or application environment is used. Disable host port publication, external egress, Docker socket access, core dumps, swap/hibernation of secret-bearing memory and process tracing across consumers. Use a dedicated network/mount/PID namespace and a private tmpfs for PGDATA and leases. Verify these controls before generation; an unavailable host guarantee is a blocking prerequisite, not a security claim based on a pathname.
++
++The trusted fixture supervisor/broker controls bootstrap and teardown but never serves application queries. A proposed dedicated UID plan is broker/supervisor 1100, certificate issuer 1101, initdb/server 1102, provisioning client 1103, migration client 1104, runtime client 1105, read-only client 1106. These are fixture-local proposed identities, not actual people or cloud principals. The launcher must establish and verify the mapping; application consumers cannot select another UID or acquire supervisor capabilities. Privileged host administrators remain within the reviewed fixture trust boundary; this contract is not hostile-host protection.
++
++## 8. Exact inventory-to-consumer bindings
++
++Canonical references have the exact form `secret://<plane>/<namespace>/<run_id>/<item>`; plane is `local` or `ci` for the fixture. No percent encoding, userinfo, port, query, fragment, empty component, dot segment, case folding or wildcard is accepted. The run ID must equal the current supervisor run. The following table is closed; no staging/production namespace is introduced. Consumers are fixed launcher identities and phases, not strings supplied as authorization by a caller.
++
++| Class/subtype | Namespace / item | Exact consumer and permitted purpose |
++|---|---|---|
++| PostgreSQL connection credential: runtime password | `database-app-rw` / `password` | `db.runtime` UID1105: connection/reconnect as this run's `app_rw` only |
++| PostgreSQL connection credential: migration password | `database-app-migrate` / `password` | `db.migrate` UID1104: migration connection as this run's `app_migrate` only |
++| PostgreSQL connection credential: read-only password | `database-app-ro` / `password` | `db.readonly` UID1106: read-only connection as this run's `app_ro` only |
++| PostgreSQL connection credential: isolated administration password | `database-bootstrap` / `password` | `db.initdb` UID1102 in INITDB only, then `db.provision` UID1103 in PROVISION/TEARDOWN only; never application traffic |
++| PostgreSQL credential: derived role verifier | `database-role-verifier` / `app_rw`, `app_migrate`, or `app_ro` | `db.provision` UID1103 during PROVISION only; receives SCRAM authentication verifiers for role creation, never other consumers' plaintext passwords |
++| Fixture TLS server private key | `database-tls-server` / `private-key` | `tls.server` UID1102 in TLS_START only: one protected server key lease; PostgreSQL holds the key while the bounded server process runs |
++| Fixture TLS test-issuer private key | `database-tls-issuer` / `private-key` | `tls.issuer` UID1101 in CERTIFICATE_ISSUE only: sign this run's fixed server certificate; no other subject/CA/client certificate issuance |
++| Fixture-store root encryption key (internal only) | `fixture-store-root` / `encryption-key` | Broker UID1100 store.crypto internal generation/use/destruction only under §9.2; excluded from every external socket read/lease binding |
++
++The broker's internal generation operations are `store.generate.db`, `store.derive.scram` and `store.generate.tls`, each restricted to the exact class/run under the accepted contract and audited before generated material can be released. They are not a caller-accessible arbitrary store-write API. Passwords use at least 256 bits of CSPRNG entropy; broker-generated SCRAM verifiers are sensitive authentication material governed by the credential row, not a new general secret class. The isolated PostgreSQL authentication catalog must retain its necessary salted SCRAM verifier, including bootstrap's verifier; §1's exception below is narrowly limited to that protected catalog. The verifier, database cluster and WAL never enter dumps, artifacts or published evidence. No recoverable plaintext password is stored in application tables or general configuration.
++
++Only the broker accesses the store. All read/release operations, including bootstrap and TLS leases, go through its single audited `SecretResolver` implementation. Application-side connector facades use this resolver protocol; they do not create a second SDK path or independently populated credential cache. The existing application resolver implementation is not asserted to enforce this future interprocess contract. Direct SDK/file access, unknown classes and consumer-to-namespace mismatches are implementation lint and runtime-negative test obligations.
++
++## 9. Store, transport, audit and private lease custody
++
++The fixture store retains only authenticated encrypted child objects in volatile broker memory, with no persistent backing or plaintext fallback. The separately registered ultimate root has the explicit protected in-memory custody in §9.2. Spec §37.3 encryption is implemented as the proposed mechanism in §9.1, not postponed because the store is volatile. This candidate does not qualify a KMS or hosted store. No secret-bearing memory or lease may be swapped, dumped, snapshotted or hibernated. Process exit removes accessibility but is not forensic RAM-erasure proof; evidence must describe the actual guarantee.
++
++Proposed broker transport is a pathname-bound `AF_UNIX/SOCK_SEQPACKET` socket inside the private run namespace. Each connection handles exactly one request and response, then closes. Enable and verify `SO_PASSCRED` on every receiving socket before reading. Use `recvmsg` with a4,096-byte request buffer and sufficient ancillary space for the credential record. Require exactly one complete `SOL_SOCKET/SCM_CREDENTIALS` record; reject absent, malformed, duplicate or unexpected ancillary records, `SCM_RIGHTS`, `MSG_TRUNC` or `MSG_CTRUNC`, zero-length and oversized packets. Close any received descriptors on rejection. Parse one bounded UTF-8 JSON object with duplicate-key/unknown-field rejection: protocol version1, exact run_id, canonical reference, fixed operation and safe correlation ID. No stream concatenation, multiple requests, arbitrary length field or caller-supplied peer identity is accepted.
++
++Authenticate the **sender of each message**, not the original connector. Compare the kernel-delivered PID/UID/GID with the supervisor's registered live PID/start-time/UID/GID, accepted executable and lineage, using a launch-held pidfd to reject exit/PID reuse. Real/effective/saved IDs must all equal the fixed assigned IDs. Phase and run authorization are broker state checked again for every request before store access and audit. `SO_PEERCRED` is only connection-time information and is never sufficient authorization: a transferred descriptor may retain the original connector identity while the message sender differs. A matching reference or self-asserted consumer name grants nothing. A different recipient sending over a duplicated connection must be denied even while the original registered sender remains alive.
++
++Sender credentials can be forged by sufficiently privileged processes, so the launcher must drop all client capabilities, including CAP_SYS_ADMIN/CAP_SETUID/CAP_SETGID, clear saved privileged IDs and set no_new_privs before admission. All future identity/capability elevation and user-namespace entry/creation are denied. Socket directories have verified owner/inode and per-consumer permissions; no abstract socket or unregistered replacement is accepted. The actual launcher/kernel/runtime capability and pidfd behavior must be reviewed and tested; unsupported controls leave the broker disabled. No host-principal fact is presumed.
++
++Message authentication alone does not stop another holder reading an authorized response. Prevent client descriptor export/inheritance as a separate required control: admit only the one launcher-registered broker FD, close other inherited IPC FDs, and apply a tested syscall policy before secret use. Clients send with `send`/`write` (the kernel supplies credentials), while sendmsg/sendmmsg and descriptor passing are denied; the broker alone uses recvmsg. Deny fork/vfork/clone/clone3, exec after the admitted program starts, ptrace/process_vm access, pidfd_getfd, dup/dup2/dup3 and fcntl descriptor-duplication commands. Do not expose other consumers' /proc FD paths or allow new AF_UNIX sockets/socketpairs after admission. Required TCP database connections use the isolated fixed endpoint and network policy; no generic consumer-to-consumer IPC, external network or writable exchange directory is available. A consumer that cannot operate under this profile requires a revised, reviewed mechanism; do not weaken it silently. These controls limit unauthorized holders, not intentional misuse inside an already authorized trusted consumer, which can necessarily see its released value.
++
++FX02 must separately demonstrate per-request SCM_CREDENTIALS binding, forged/absent/truncated ancillary denial, original-PID-live descriptor-transfer rejection, wrong sender IDs/start-time, PID reuse, phase sealing, denied client descriptor export and unauthorized response-read/inheritance denial. The static model supplies only metadata fault cases; real Linux syscall/socket/capability/profile evidence remains BLOCKED/NOT_RUN until the exact qualification run is authorized. Local transport has no additional network credential/key and cannot be exported to another host. The normative mechanism is checked against [Linux unix(7)](https://man7.org/linux/man-pages/man7/unix.7.html); that primary reference supports the distinction between message credentials and connected-peer credentials, not a claim that this broker exists.
++
++Bootstrap audit does not depend on PostgreSQL. Before any generation/release, create a dedicated secret-free append-only JSONL audit sink outside volatile material storage. The broker is its only writer; clients have no write permission. Each allowed request records UTC/monotonic sequence, run, phase, peer identity, canonical reference/class, operation, outcome and correlation ID, never material or its digest. Flush and fsync the record before returning material or publishing a lease; fsync the containing directory on sink creation. Sink creation, write, flush, fsync, permission or sequence failures deny generation/release and stop the fixture. A crash after the pre-release record may leave an explicitly uncertain delivery; no fabricated success is appended. After a transfer, append completion metadata; failure then stops further access and invokes teardown. Audit failure is never repaired by using the DB being bootstrapped or silently dropping records. Adversarial modification by a trusted host administrator is outside this adapter's assurance; operational audit integrity remains separately unqualified.
++
++Keys are generated by the broker's fixed cryptographic operation and given to the issuer/server only through the resolver. The issuer returns only its public certificate and signed server certificate. Proposed RSA-3072 with SHA-256 signatures, one per-run CA and one server key, no client private keys, no intermediates and no public trust. Any different algorithm/profile requires a revised reviewed contract. Private runtime leases live only in the per-run tmpfs: directories0700, files0400 owned by the exact consumer, no group/world access or hardlinks. Create using exclusive/no-follow open, verify descriptor ownership/device/inode and reject symlinks; release only after audit fsync. Paths may appear in process arguments/config as opaque lease locations; contents never do. General application config/cache contains canonical references only. This narrowly scoped lease is part of the fixture store, not a permission to put secrets in general configuration files.
++
++The issuer lease is deleted and its process terminated immediately after the one fixed certificate is produced; the broker destroys its accessible issuer copy. The server lease remains protected only while PostgreSQL may read it and is removed after the server exits. No reload or server restart is allowed within a run; a failure requires teardown and a new run. Initdb's password lease is deleted before the first server start; its broker grant is sealed permanently when INITDB ends. Ordinary clients receive values through memory transport immediately before connection use, never a file or persistent environment variable. The libpq/PDO handle may retain necessary authentication state during the connection lifetime; it must not be serialized, dumped or logged and must be destroyed on close. Every reconnect asks the resolver again; no previous credential fallback or reconnect beyond deadline is permitted.
++
++### 9.1 Encrypted fixture objects and authenticated binding
++
++SUP-010 replaces the first candidate's unencrypted-store rationale. This fixture uses encrypted objects even with volatile backing; no local/CI or RAM-only exemption from Spec §37.3 is inferred. Use a supported OpenSSL3 EVP AES-256-GCM implementation, with the exact binary/library/provider configuration pinned and tested before phase A authorizes material-bearing qualification. This is a proposed encrypted secret-manager adapter, not a certified KMS, an implementation result or hosted parity. The root key and ciphertext share the trusted broker; compromise of that broker or privileged host remains outside its confidentiality claim.
++
++Each run has one new256-bit root **encryption key** directly encrypting its objects. There is no data-key wrapping hierarchy and no additional wrapping keys. The ultimate root lives only in the broker's protected root-custodian memory; it is never itself an exported/encrypted object, client response, lease, environment value or persisted key. This trust root must be named and reviewed rather than disguised as an infinite encryption chain. Existing OS no-swap/core/trace/hibernation and isolation requirements apply. Necessary transient plaintext in generator, library and authorized consumer memory is not a second plaintext store.
++
++Cipher parameters:96-bit nonce,128-bit authentication tag, AES256 key. One broker-owned96-bit unsigned counter starts at1 for the fresh root; reserve/increment it under a single serialized critical section **before** every encryption attempt. Encode the reserved counter as exactly12 big-endian bytes. Never roll back or reuse a counter after any error; any generation/encryption/store/audit failure disables the run and tears it down. At most32 encryption attempts are permitted per root; exhaustion fails closed. No object overwrite, root reload, process recovery or counter persistence/resumption is allowed. A new process/run gets a new run_id/root and starts fresh; retained secret-free run records prevent reuse of an earlier run identity. The fixed profile creates four passwords, three derived role verifiers and two TLS keys; extra objects/variants require an exact revised approved run profile, not wildcard generation. Failed attempts still consume capacity. Ciphertext tampering never causes retry with the same nonce.
++
++Exact class IDs are `postgresql-connection-credential` for all four password and three verifier objects; `postgresql-fixture-tls-server-key` for the server key; `postgresql-fixture-tls-issuer-key` for the issuer key; and `fixture-store-root-encryption-key` for the internal-only root. Namespace/item bindings in §8 disambiguate credential roles and raw/verifier subtypes; the root class can never appear as a child object.
++
++An object is one strictly parsed record with exactly these fields: format=`LPFXENC1`, reference, class, run_id, object_version=1, expires_at_unix_ms, contract_sha256, nonce_b64, ciphertext_b64, tag_b64. Reference/class come from the exact registry and run profile; expiry is the immutable run deadline, and contract_sha256 identifies the approved fixture contract. Reject duplicate/unknown fields, wrong types/version, noncanonical base64, invalid lengths, stale run/deadline or mismatched expected binding. Plaintext is at most8,192 bytes; an encoded record at most16,384 bytes, with at most32 live encrypted objects. Bounds are candidate implementation limits, not measured service capacities. Never log records, ciphertext, tags, plaintext hashes or material; safe identity/count/outcome metadata only.
++
++Associated data is unambiguous binary encoding: ASCII `LPFXENC1`, then reference and class as separate uint32-big-endian byte-length followed by their UTF-8 bytes, the exact32-byte ASCII run_id, uint64-big-endian object_version, uint64-big-endian expires_at_unix_ms and the32 decoded bytes of contract_sha256. Lengths and character grammars are bounded before allocation. Only fixed registered ASCII class names/references are admitted. On read, construct AAD from the sealed **expected** registry/run metadata, not unchecked fields from the supplied record; require the record metadata to match that expectation. Verify the complete GCM tag before any plaintext is made available to a consumer. Nonce must match the object's reserved counter identity, in addition to authentication; a different object/reference/version/deadline cannot be substituted by relabelling metadata. Replay after run expiry, phase denial, object deletion or teardown is denied even if a tag was once valid. A present tag alone is not an authorization check.
++
++The broker performs no new cryptographic primitive: use the library AEAD interface and validate against standard known-answer/tamper tests during qualified implementation. The [NIST GCM specification](https://csrc.nist.gov/pubs/sp/800/38/d/final) and [OpenSSL3 EVP interface](https://docs.openssl.org/3.0/man3/EVP_EncryptInit/) support mechanism review, not this implementation's certification. Algorithm/provider/nonce/record/zero-copy claims require actual evidence; static metadata models do not perform encryption or prove tag validation.
++
++### 9.2 Root bootstrap, audit and plaintext lifetime
++
++The new registry class is `fixture-store-root-encryption-key`, canonical reference `secret://<local|ci>/fixture-store-root/<run_id>/encryption-key`. Only broker UID1100's in-process `store.crypto` consumer may use it. It is deliberately absent from the client socket binding table: requests for this reference through any external consumer, including administration or certificate issuer, are denied before store access. No general SecretValue/get-key API returns the root. Code access to the root custodian is confined to the single SecretResolver internal crypto path and lint-reviewed; in-process root operations are auditable even though they use no socket.
++
++Bootstrap is PRECHECK → AUDIT_READY → ROOT_READY → CERTIFICATE_ISSUE → INITDB and the remaining §10 phases. The source/qualified run authority, sealed run/profile identity, fixed broker UID/executable and ready audit sink authorize root creation without first opening the encrypted store or DB. Append/fsync an allowed root-generation record before CSPRNG generation; generate once into an opaque custodian handle, then append/fsync completion before enabling object creation. Failure at either audit boundary or key generation denies all access and destroys the run; a pre-generation record without completion remains explicitly uncertain. No emergency unencrypted mode or seed from app/TLS/DB keys exists.
++
++Internal operations are closed: `generate_root` in ROOT_READY once; `encrypt_object` in CERTIFICATE_ISSUE for the two TLS objects and INITDB for the four credential/three verifier objects; `decrypt_object` only when an independently authorized §8 consumer request and its exact phase requires that object; `destroy_root` in TEARDOWN or failure cleanup. Each internal key-use operation passes SecretResolver authorization and metadata audit before crypto. Root creation/use audit is the independent bootstrap sink, with no encrypted-store lookup and no recursive requirement to decrypt its own logging credential. Audit records include operation/run/class/reference/nonce counter/outcome but no key, plaintext, ciphertext, tag or plaintext/key digest. Counted nonce identity is public metadata, not a root fingerprint.
++
++For each generated child object, authorize its fixed class/phase, reserve the nonce and fsync the attempt, generate plaintext in a bounded ephemeral buffer, encrypt via the root handle, publish the ciphertext atomically in the private in-memory object map, remove accessible transient plaintext, then fsync completion before any read is enabled. Failure at any step makes the object unavailable and triggers teardown; there is no partially readable or plaintext fallback object. A same-process error cannot reuse a reservation or claim a successful object. Derived SCRAM verifiers have their own encrypted objects; their necessary authenticated database copy remains covered by the narrow §1 catalog rule.
++
++For a read, validate request sender/binding/run/phase/deadline, authenticate/decrypt the exact encrypted object, and fsync the successful access record before releasing the value or publishing its authorized protected lease. An audit failure after decryption withholds the value, removes accessible transient plaintext and stops the fixture. Plaintext exists only during the bounded generation/crypto operation, resolver-to-consumer transfer, required initdb/issuer/server lease and authorized connection/server use described above. The private lease mechanism remains necessary for those executables and is not the broker's backing store. Maximum8,192-byte release uses one bounded response of at most16,384 bytes; request framing remains4,096 bytes. No plaintext buffer/value is retained for retry or later lookup. Clear supported mutable buffers and terminate the process/leases at the relevant phase/deadline; do not claim forensic RAM erasure or that library/string copies have been proved absent.
++
++On teardown or interrupted recovery, first deny new access, terminate consumers/server as §11 requires, remove all private leases and encrypted object maps, destroy the accessible root handle and terminate the broker/process namespace; verify tmpfs/network/FD/trust cleanup. No root or encrypted store is reattached after a restart. Failure leaves CLEANUP_PENDING and disables future runs until exact resource cleanup is verified. Ciphertext removal and root destruction are separately recorded without retaining material. This does not replace the actual process/host controls or the qualified compromise/break-glass contracts for hosted deployment.
++
++FX13 adds actual encrypted-store qualification after A: library known-answer/tag verification, exact AAD binding/tamper/truncation tests, wrong ref/class/run/version/expiry/contract, nonce reservation races/failure/exhaustion and root reset denial, missing root, root external-read denial, bootstrap/audit failure without recursion, no plaintext backing/response before audit, and full object/root/consumer cleanup. Present result: **BLOCKED / NOT_RUN**. Documentary models exercise metadata fault cases only, using no real key, password, certificate or encryption. Q01's source exemption is rejected for authoring; qualified conformance remains PENDING until the complete revised owner/implementation is reviewed under G004-A.
++
++
++## 10. Bootstrap, TLS and role separation
++
++Sequence: PRECHECK (phase-A authorization and exact identity checks) → AUDIT_READY → ROOT_READY → CERTIFICATE_ISSUE → INITDB → TLS_START → TLS_VERIFIED → PROVISION → TEST → TEARDOWN → DESTROYED. Any failure transitions to TEARDOWN or CLEANUP_PENDING and disables consumers. These are fixture lifecycle labels, not application payment/approval states or public error codes.
++
++Use initdb's explicit `--auth-host=scram-sha-256 --auth-local=reject`, `--username=<run-specific admin>` and `--pwfile=<protected lease path>`; no default trust or password in arguments/env/stdin logs. Initdb is a local cluster-creation utility, not an authenticated network session. UID1102 receives the bootstrap password only during that bounded phase. Configure the stopped cluster before its first server start: reject every local socket connection; reject hostnossl; allow only exact fixture client addresses, database and role tuples using hostssl/scram-sha-256; then reject all other hosts/users/databases. Disable replication entries and all unintended listeners. No peer/trust/anonymous connection is used to demonstrate role tests. The provisioning/admin client also uses verified TLS and its own audited credential.
++
++Certificate profile: one fresh fixture-only CA (critical CA:true, pathlen:0, keyCertSign/cRLSign) and one server certificate (critical CA:false, digitalSignature/keyEncipherment, serverAuth only). Bind SAN exactly to `pg-<run_id>.fixture.invalid`, no wildcard; immutable run mapping resolves it only to this service. `notBefore` is the checked wall clock minus at most60 seconds; `notAfter` is no later than the run's wall-clock start+1,800 seconds. A wall-clock discontinuity or issuer/profile/time validation failure aborts; monotonic lifetime is authoritative for process shutdown. Public CA/leaf fingerprints, SAN, validity and algorithm are evidence metadata, not secrets. Private keys and certificate-signing databases containing private data are never evidence.
++
++Clients must pin the exact per-run CA via an explicit trust file, set libpq `sslmode=verify-full` and `gssencmode=disable`, and connect using the fixed SAN hostname and recorded service address. Do not use system CA fallback, `require`, verify-ca-only, an IP-name bypass, or downgrade. PostgreSQL uses ssl=on and minimum TLS1.2; actual negotiated protocol/cipher and hostssl rules are verified. A credential-free PostgreSQL SSLRequest/TLS probe must verify the chain, time and hostname before the resolver enables PROVISION or TEST connection credentials. Each actual libpq connection independently repeats verify-full; the probe alone cannot authorize a differently configured connector or protect against later endpoint substitution. Untrusted/wrong-name/expired certificates and plaintext cannot cause credential release by the connection facade. No successful-handshake-only claim substitutes for authenticated TLS/role evidence.
++
++Role names bind exactly to one run (for example `lp_<run_id>_rw`, `_ro`, `_migrate`, `_admin`), all within PostgreSQL's identifier length limit. References remain role-specific. Create separate non-superuser/no-createrole/no-createdb/no-replication/no-bypassrls application roles and restrict database CONNECT/schema/table/default grants. `app_rw` has only selected DML and no DDL, `app_ro` SELECT only, `app_migrate` owns/applies fixture schema DDL and never handles runtime traffic; provisioning admin is isolated setup/teardown only. Explicitly revoke PUBLIC schema CREATE and unintended database/temp/function/default privileges. Append-only fixture tables have INSERT/SELECT without UPDATE/DELETE plus mutation-blocking triggers; negative tests verify both grants and backstop behavior without claiming the full financial schema is implemented.
++
++Provisioning writes derived SCRAM verifiers, not plaintext role passwords, through a fixed safely quoted role-creation path using verified TLS. Role identifiers must match the fixed run grammar; arbitrary SQL fragments are rejected. Statement/parameter/error logging for this isolated administration operation must be demonstrably disabled or redacted before execution, including client exceptions and server diagnostics; never collect pg_authid or a global-role dump. SQL text containing verification material is sensitive even if authentication uses SCRAM. An implementation that cannot prove safe custody remains disabled.
++
++Session qualification uses UTC, READ COMMITTED, financial fixture lock_timeout3s, statement_timeout10s, idle_in_transaction_session_timeout15s, batch statement_timeout60s, and max_prepared_transactions0, with actual effective settings queried without credentials. These are explicit proposed test settings, not measured E16 production tuning. PostgreSQL-version transaction_timeout and every connector's retry/session behavior must be inspected and tested; if a required setting is unsupported, no silent acceptance. The first fixture is a direct connection with no external pooler: it proves no hosted pool compatibility or reserved capacity. G001 worker/pool/capacity decisions remain open; this fixture does not enable workers, publishers or financial capabilities.
++
++## 11. Expiry, interruption and cleanup
++
++The supervisor records run start/deadline before generation and a host-side watchdog enforces them independently of broker/server health. Stop new releases/connections on any critical failure or at deadline; close test clients, terminate fixture process group/server and destroy the run's private network and tmpfs after verifying ownership. Role VALID UNTIL is bounded to the same deadline but does not terminate existing sessions; explicit shutdown is mandatory. Normal early teardown uses the audited administration path to disable logins and terminate sessions while its lease remains valid, then shuts down the server. Failure/expiry never prolongs a credential to finish SQL cleanup: verified server/process/network destruction revokes the entire isolated cluster. No reconnect/reuse is allowed. The lack of a persistent cluster is part of this revocation design, not proof from password expiry alone.
++
++If the supervisor, broker, audit sink, launcher or host is interrupted, the watchdog and next-start reconciler enumerate only previously registered exact run resource IDs. Never enumerate/delete generic containers or paths by name pattern. Match immutable resource ID, owner/run label and resolved absolute path under the approved fixture root; reject symlink/path traversal or identity mismatch. No recursive delete/move occurs outside that verified root. Stop and retain CLEANUP_PENDING if removal/identity/audit verification fails; the fixture remains disabled and future runs cannot bypass an outstanding unsafe residue. The retained record has run IDs, phases, intended resource IDs, hashes of public configs/code, outcomes and next recovery action, no secret bytes or verifier hashes. A partially failed teardown is not DESTROYED.
++
++Host restart recovery first reconciles old run records and rejects persisted secret-bearing mounts, cores, swap files or unexpected running resources. Mounts are never reattached to resume a run. After verified destruction, revoke the old CA trust mapping and remove public trust files from clients; early certificate revocation is accomplished by destruction of the isolated service and every trusted client context, not a claim that deleting a private key revokes a still-running peer. New runs use a new CA and new references. Retain original failures and append corrective evidence. There is no hosted rotation/break-glass approval in this lifecycle.
++
++## 12. Qualification phases and required evidence
++
++SUP-G004-A (source/test-execution authority), B (bounded fixture qualification) and C (hosted/operational qualification) are all OPEN in this candidate. A requires adoption of the exact owner amendment, at least two distinct qualified reviewers collectively covering architecture owner and security engineer, affected database-owner involvement, and review/authorization of the exact code, runner/runtime identities and bounded run. Record real reviewer identities, roles, artifact hashes, decisions, time and scope; no identity or approval is presumed. Agent reviews under implementation/08 §11 remain agent reviews. If contract or implementation changes after approval, obtain a review of that changed identity before issuance.
++
++After A closes, the explicitly authorized test run can issue per-run material to produce B evidence. Verify TLS before credential-bearing client connections. Do not require completed B evidence before authorizing the run that produces it. B acceptance requires independent assessment of actual results below; text, a static validator, synthetic unbound values or a generated certificate alone cannot pass B. C separately requires platform namespace/store/audit parity, operational identities, rotation/session-impact/break-glass, hosted runtime/pooler and deployment evidence; A/B do not grant hosted access. Source delivery may complete with all qualified/activation gates pending under implementation/08 §11.
++
++| Test ID | Actual required evidence after phase A | Present result |
++|---|---|---|
++| FX01 | Correct local and ci run/role bindings; wrong plane/run/namespace/subtype and malformed reference denied before store access | BLOCKED / NOT_RUN |
++| FX02 | Per-request kernel sender/framing checks; original-PID-live transferred descriptor denied; capability/FD-export/response-read restrictions and phase sealing verified under §9 | BLOCKED / NOT_RUN |
++| FX03 | Lazy use-time resolution and audited reconnect; no raw material in app config/cache, env, arguments, client assets or snapshots | BLOCKED / NOT_RUN |
++| FX04 | Missing store/key, generation failure, audit create/write/flush/fsync failure and crash around delivery stop release safely | BLOCKED / NOT_RUN |
++| FX05 | Actual broker/consumer/private lease ownership, no-follow/exclusive opens, tamper and forbidden file reads; swap/core/trace controls | BLOCKED / NOT_RUN |
++| FX06 | Valid TLS probe and authenticated verify-full connection; reject plaintext, wrong CA, wrong SAN, expired/not-yet-valid certificate and endpoint substitution without credential release | BLOCKED / NOT_RUN |
++| FX07 | Exact effective role/current_user/session_user; rw DDL denial, ro writes denial, migrate/runtime separation, PUBLIC/default grants and append-only denial/backstop | BLOCKED / NOT_RUN |
++| FX08 | Wrong credential, unavailable database, loss/reconnect, safe readiness failure and UTC/session/timeout/prepared-transaction settings | BLOCKED / NOT_RUN |
++| FX09 | Deadline blocks new releases; existing sessions/processes terminated; early teardown, SIGKILL/host restart/audit failure and failed cleanup preserve safe pending evidence | BLOCKED / NOT_RUN |
++| FX10 | New run cannot reuse old credentials/trust/data; cross-run network/namespace denial; no host/production or provider connection | BLOCKED / NOT_RUN |
++| FX11 | In-memory sentinel comparisons scan source, app/server/client logs, cache, argv capture, build assets and retained evidence; reports contain only pass/count/identities | BLOCKED / NOT_RUN |
++| FX12 | Complete role-verifier/initdb/server/issuer/root/object material destruction and trust removal; no pg_authid/global dumps, lingering processes or persistent private storage | BLOCKED / NOT_RUN |
++| FX13 | Actual encrypted-object/AAD/tag/nonce/root custody, bootstrap audit and plaintext-lifetime tests from §§9.1–9.2 | BLOCKED / NOT_RUN |
++
++FX11 scans use a detector which has authorized in-memory knowledge within the broker/consumer boundary; do not release every secret to a general test/log process to perform scanning. Only sanitized counts/outcomes leave the detector. Negative certificate profiles use separate fresh runs, each issuing one fixed server certificate; they cannot reopen a sealed issuer grant. The qualified test request must identify every intended variant, bound the run count and overall execution window, and authorize only those profiles. Deliberately invalid certificates can be used only in a variant that expects connection denial; they can never reach PROVISION/TEST credential release. All variants retain the same custody, lifetime and cleanup controls. No tests have generated such material during candidate authoring. Functional E0.04 migrations, E0.05 atomic audit/outbox and E0.06 CI consumers carry the unresolved dependency; passing this fixture alone does not accept those substages.
++
++## 13. Source and runtime reference disposition
++
++CHG-0009 is annotated **spec-conformant**: Spec §29.7 mandates separated databases/secrets and no production credential copying, and §37.3 requires secret management, scoped use and rotation. The candidate supplies the absent inventory and bounded technical path without changing money, tenant, permission, business feature or wire semantics. No business decision moved; `98` and the frozen spec/errata are unchanged. The explicit encrypted fixture store/root-key custody, protected volatile leases and PostgreSQL authentication-verifier custody are part of this MAJOR security-owner review and must not be concealed as wording-only edits. Any qualified review identifying a spec deviation requires the same-batch errata under implementation/08; the present annotation is an author assessment, not a qualified approval.
++
++Design references checked 2026-09-09: [PostgreSQL17 server TLS](https://www.postgresql.org/docs/17/ssl-tcp.html), [libpq certificate verification](https://www.postgresql.org/docs/17/libpq-ssl.html), [initdb authentication and password-file options](https://www.postgresql.org/docs/17/app-initdb.html), [SCRAM/password authentication](https://www.postgresql.org/docs/17/auth-password.html), [OpenSSL3 CA validity/profile options](https://docs.openssl.org/3.0/man1/openssl-ca/), [Linux Unix-socket peer credentials](https://man7.org/linux/man-pages/man7/unix.7.html). These support mechanism selection; they do not verify the proposed implementation, host controls or runtime compatibility. Only actual qualified runs can do that.
++
++
++Candidate r2 Q01 disposition: SUP-010 rejects the first candidate's inferred volatile-store exemption. §§2/8/9.1–9.2 now explicitly register and define the broker-only root encryption key and encrypted object store. The spec-conformant label is a proposed owner assessment of this revised mechanism; qualified conformance and G004-A remain PENDING, and no authority is supplied by the label. Any actual identified deviation still requires same-batch errata.

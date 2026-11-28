@@ -1,0 +1,38 @@
+{
+  "schema_version": 1,
+  "migration_id": "2026_09_09_000001_expand_example",
+  "phase": "EXPAND",
+  "sql_sha256": "8a54471faefa16b5832dcd4b164a7c2a1c3b078399ce2e52555c64dc5f52cfc8",
+  "logical_change": "Fixture only: new audit table validates literal SQL and wrapper; not the complete source schema",
+  "transactional": true,
+  "idempotency": {
+    "retry_safe": true,
+    "strategy": "PostgreSQL IF NOT EXISTS or named runner preflight"
+  },
+  "rollback": {
+    "strategy": "forward_only",
+    "previous_binary_compatibility": "Old binaries retain their existing columns and shapes"
+  },
+  "compatibility": {
+    "queue_payloads": "UNCHANGED",
+    "old_reader_behavior": "No existing writer or reader contracts are changed"
+  },
+  "tables": {
+    "agents": {
+      "size": "small",
+      "size_evidence": "fixture:100 rows"
+    },
+    "audit_events": {
+      "size": "new",
+      "size_evidence": "fixture:new table"
+    }
+  },
+  "contract": {
+    "enabled_release_sequence": 1,
+    "fully_deployed_release_sequence": 2,
+    "current_release_sequence": 3,
+    "zero_old_shape_reads_writes": true,
+    "telemetry_evidence": "fixture:full-release zero counters",
+    "fully_deployed_evidence": "fixture:all-web-and-workers-release2"
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "event": "E0_EXIT_HANDOFF_R2_SAVED_AND_SESSION_RECOVERY_OBSERVED",
+  "at_utc": "2026-09-11T20:30:02.7176981Z",
+  "source": "S1A delegation to supervisor",
+  "stage": "E0",
+  "checkpoint": "FOUNDATION-EXIT-ASSESSMENT-r2",
+  "assessment_path": "work/FOUNDATION-EXIT-ASSESSMENT-r2.md",
+  "assessment_sha256": "d26c739ab07427606d91f8715951e0acc8b860947e18577f17fe63347f95e96a",
+  "append": "A63",
+  "append_sha256": "f521c0a3567883429aeab9104244e1e38974ea4bdd84b666f39bbba62df94478",
+  "continuity": "EXIT-R2-CONTINUITY.json",
+  "continuity_result": "ALL15_PRESERVED_SINGLE_A63",
+  "review_routing": "S1A sent the changed assessment to S1B for bounded independent review.",
+  "session_observation": {
+    "S2A": {
+      "status": "active",
+      "cursor": "ab7d18f4-3240-4da8-9da7-eb1c913e1949:1",
+      "thread_id": "01a082f0-3a43-7b03-8cdd-bda7bacbb1ae"
+    },
+    "S1B": {
+      "status": "active",
+      "cursor": "66a6036a-5652-4b8c-83fe-615c4127e4f7:1",
+      "thread_id": "01a082e3-caf3-73c0-a346-faeba32c9d67"
+    },
+    "S1A": {
+      "status": "active",
+      "cursor": "9dc139b1-28e9-4cb4-9935-04adff508c99:1",
+      "thread_id": "01a082ae-1be9-7901-aa6c-8553fe198cb1"
+    },
+    "S2B": {
+      "status": "active",
+      "cursor": "44954b5f-cbf1-442f-89cc-86b8945d4061:1",
+      "thread_id": "01a082f0-efb7-7212-9b0f-e44153dc2e62"
+    }
+  },
+  "interpretation": "The sessions became available and resumed after the earlier notLoaded/usage-limit period. No duplicate task was created. S1B review and U0 work are still in progress; no stage acceptance inferred.",
+  "next_actions": [
+    "Allow S1B to complete bounded E0 r2 review.",
+    "Preserve S2A/S2B independent U0 work and record their next sealed outputs.",
+    "Resume the hourly failed-runs-only heartbeat for change detection."
+  ],
+  "acceptance": "NOT_GRANTED"
+}

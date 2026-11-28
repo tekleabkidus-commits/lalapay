@@ -1,0 +1,121 @@
+{
+  "scope_id": "E3.06",
+  "source_release": "2.1.0",
+  "playbook_version": "1.0.0",
+  "required_context": [
+    "../../../SESSION-CONTRACT.md",
+    "../../../REVIEW-AND-FIX-WORKFLOW.md",
+    "../../../LIVE-RECORDS-GUIDE.md",
+    "../../../CONTINUITY-REGISTER.md",
+    "../../../FINDINGS-REGISTER.md",
+    "../../../SUGGESTIONS-AND-DECISIONS.md",
+    "SESSION-HANDOFF.md",
+    "../../../playbook/engineering/E03/E3.06/README.md",
+    "../../../playbook/engineering/E03/E3.06/PROMPT.md",
+    "../SESSION-HANDOFF.md",
+    "../../../playbook/engineering/E03/README.md",
+    "../../../playbook/governance/SCOPE-AND-AUTHORITY.md",
+    "../../../playbook/governance/SOURCE-GAPS-AND-DECISIONS.md",
+    "../../../playbook/governance/DELIVERY-CONTRACT.md",
+    "../../../playbook/governance/FINANCIAL-CONTRACT.md",
+    "../../../playbook/governance/UI-CONTRACT.md",
+    "../../../playbook/governance/CONTRACT-REGISTER.md",
+    "../../../playbook/governance/EVIDENCE-AND-TESTING.md",
+    "../../E02/SESSION-HANDOFF.md",
+    "../E3.05/SESSION-HANDOFF.md"
+  ],
+  "sources": [
+    {
+      "doc_id": "00-README",
+      "path": "../../../playbook/reference/baseline-2.1.0/docs-engineering/00-README-DOCUMENTATION-INDEX.md",
+      "sha256": "bf5702bedc80050efea8d5389b91cc3f76fa4bda9b0650ec0b5d974281d6d364"
+    },
+    {
+      "doc_id": "spec/ERRATA-V4.4",
+      "path": "../../../playbook/reference/baseline-2.1.0/docs-engineering/spec/ERRATA-V4.4.md",
+      "sha256": "91c22d6165415c17a5fae8c2a7af5b5536b0fb8fa19c7093e6b71a9186dbd078"
+    },
+    {
+      "doc_id": "spec/agent_payment_platform_authoritative_v4_4_Final",
+      "path": "../../../playbook/reference/baseline-2.1.0/docs-engineering/spec/agent_payment_platform_authoritative_v4_4_Final.md",
+      "sha256": "8e0fb04cf37f82dd162fec7af227d3d42d266353ed4eca4024839c40e36f9a54"
+    },
+    {
+      "doc_id": "backend/04",
+      "path": "../../../playbook/reference/baseline-2.1.0/docs-engineering/backend/04-FINANCIAL-TRANSACTION-PATTERNS.md",
+      "sha256": "4bae4a8805bbeec312345726326aff4b311871eee84b729003ed5c04b79becdb"
+    },
+    {
+      "doc_id": "backend/11",
+      "path": "../../../playbook/reference/baseline-2.1.0/docs-engineering/backend/11-MONEY-SCALE-AND-ROUNDING.md",
+      "sha256": "97ef70687ac5af1cad5d3bebb1ebcad1efdb35a23c4c1cad2c26e99ee954c3e9"
+    },
+    {
+      "doc_id": "database/01",
+      "path": "../../../playbook/reference/baseline-2.1.0/docs-engineering/database/01-POSTGRESQL-ARCHITECTURE.md",
+      "sha256": "f7eb608231b9956df77d083993faad2c77dbdccbe2dbd54683b16e5660cc684f"
+    },
+    {
+      "doc_id": "database/02",
+      "path": "../../../playbook/reference/baseline-2.1.0/docs-engineering/database/02-FULL-DATABASE-SCHEMA.md",
+      "sha256": "b97fedfad41385770098b8e80602b547bd4644b3872c133503ff1a1a07a6f35d"
+    },
+    {
+      "doc_id": "database/03",
+      "path": "../../../playbook/reference/baseline-2.1.0/docs-engineering/database/03-FINANCIAL-LEDGER-SCHEMA.md",
+      "sha256": "d02f5ee1ff1ed4f9cfecc435a4a5814ed61c4246d8660479d53d9f1138c40ea3"
+    },
+    {
+      "doc_id": "domains/05",
+      "path": "../../../playbook/reference/baseline-2.1.0/docs-engineering/domains/05-DIGITAL-FLOAT-LEDGER.md",
+      "sha256": "cfe425ee8491876975f4cc71b02f7e679197d74ec2b2930fd9a7891ff90019da"
+    },
+    {
+      "doc_id": "domains/06",
+      "path": "../../../playbook/reference/baseline-2.1.0/docs-engineering/domains/06-PENDING-REVERSALS.md",
+      "sha256": "95b4d92331ecb0a07f552d9089ae689c946f5574715fb5d71757242d6294cd97"
+    },
+    {
+      "doc_id": "domains/24",
+      "path": "../../../playbook/reference/baseline-2.1.0/docs-engineering/domains/24-LIMITS-CAPS-AND-TIME-WINDOWS.md",
+      "sha256": "32aeba72c8e4d7cd68e6279c5ec302dab71586a02d7ecc97e6f99e7ef8396a24"
+    },
+    {
+      "doc_id": "domains/26",
+      "path": "../../../playbook/reference/baseline-2.1.0/docs-engineering/domains/26-TENANT-FLOAT-CONTROL-TOTALS-AND-CLOSING.md",
+      "sha256": "af8292c2982d849560d096a7d5b43cd03327d7c846ed193ec1b1bcb3e93620e9"
+    },
+    {
+      "doc_id": "domains/30",
+      "path": "../../../playbook/reference/baseline-2.1.0/docs-engineering/domains/30-AGENT-DEBT-WRITE-OFF.md",
+      "sha256": "9eed765cc5c21bb1e0770cf4bec8b4b734d04d5bbb65d9b00a7b03218651dbf9"
+    },
+    {
+      "doc_id": "domains/31",
+      "path": "../../../playbook/reference/baseline-2.1.0/docs-engineering/domains/31-PARENT-SUBAGENT-TRANSFERS.md",
+      "sha256": "49df2e17d64a1c0737628b25e7021d288f10c67a30fd6dbf9f9ef2130dcb5eda"
+    },
+    {
+      "doc_id": "qa/05",
+      "path": "../../../playbook/reference/baseline-2.1.0/docs-engineering/qa/05-FINANCIAL-INVARIANT-TESTS.md",
+      "sha256": "ecea251f5eeec45a3ded7c266f4c26db2918c733336ee138a0342af2cd62b325"
+    },
+    {
+      "doc_id": "qa/06",
+      "path": "../../../playbook/reference/baseline-2.1.0/docs-engineering/qa/06-CONCURRENCY-RACE-TESTS.md",
+      "sha256": "af1586b30fea6ddf1de203d56c6ae4e78acc20df63836f4909d9556f4ba760e6"
+    },
+    {
+      "doc_id": "domains/02",
+      "path": "../../../playbook/reference/baseline-2.1.0/docs-engineering/domains/02-AGENTS.md",
+      "sha256": "06ca7c76abeb69ee840f87dd0c6e64b4e082067e925f856baa3e9a785cab62f1"
+    },
+    {
+      "doc_id": "security/05",
+      "path": "../../../playbook/reference/baseline-2.1.0/docs-engineering/security/05-FINANCIAL-SECURITY.md",
+      "sha256": "e32a17105ebfca248a8ccec80e40111126e7a4dcffdb1332900dbf9672e6d9e9"
+    }
+  ],
+  "runtime_evidence_supplied": false,
+  "demo_inputs_used": false
+}

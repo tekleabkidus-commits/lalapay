@@ -1,0 +1,87 @@
+{
+  "sourceRelease": "2.1.0",
+  "planningRelease": "1.0.1",
+  "registerInputs": [
+    {
+      "path": "implementation-playbook-1.0.1/registers/SOURCE-UNITS.csv",
+      "sha256": "fc8487a03a9c4e16ef534fd8d5457fd2d4444fa5b0b9c88b84b1579b2e965117"
+    },
+    {
+      "path": "implementation-playbook-1.0.1/registers/SOURCE-DOCUMENTS.csv",
+      "sha256": "664bac2c58d793d984a80633a2990818ffe29e0a7c44ee8c24ad4f71e9058145"
+    }
+  ],
+  "unitAspects": [
+    {
+      "unitId": "SRC070-U0022",
+      "docId": "frontend/01",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/frontend/01-FRONTEND-ARCHITECTURE.md",
+      "fileSha256": "dc1fcec44f9d36a6fd2d7b7fb1b8625e9aa0d82af2203996edac001fef1b0489",
+      "startLine": 56,
+      "endLine": 56,
+      "text": "Design-system primitives (buttons, inputs, badges, dialogs incl. dangerous-action confirm pattern, drawers, toasts) → composite components (data tables with server pagination/filter/sort, entity cards, status badges bound to the state-machine constant maps, timeline, notification center, filter bars, empty/loading/error/skeleton states, permission-gated wrappers) → app pages. Tables virtualize beyond threshold; permission-gated wrappers hide-or-disable per UX policy with server as truth regardless.",
+      "textSha256": "c5d64d3d21421ff0021d0ecd3000835277c03e3cfc5e32ab6fbd4cab1335a389",
+      "boundedPreparationAspect": "Table virtualization as a shared presentation component.",
+      "remainingOwnedGap": "Real server pagination/filter/sort, status maps, permission projections and remaining composites are not implemented by this component.",
+      "wholeUnitAcceptance": "NOT_CLAIMED",
+      "semanticQueueMutation": "NONE"
+    },
+    {
+      "unitId": "SRC071-U0016",
+      "docId": "frontend/02",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/frontend/02-AGENT-PORTAL-UX.md",
+      "fileSha256": "b899d432d6aff05a828ec0f8136264832d5655e7d4296c9dda8279f9ceafb236",
+      "startLine": 34,
+      "endLine": 34,
+      "text": "| **Assigned Deposits** | `/deposits` | live list of active assignments (status badge, amount, method, countdown-to-expiry, SLA timer for submitted); filters status/method; virtualized; row → details |",
+      "textSha256": "b48403388ccbcfa8f36499770dbad50f71e66b88ebae0fb65cd573ebfb0ca37a",
+      "boundedPreparationAspect": "Reusable virtualized collection and row detail affordance preparation.",
+      "remainingOwnedGap": "Assigned-deposit route, fields, status/method filters, live assignments, countdown and SLA projections remain open.",
+      "wholeUnitAcceptance": "NOT_CLAIMED",
+      "semanticQueueMutation": "NONE"
+    },
+    {
+      "unitId": "SRC072-U0042",
+      "docId": "frontend/03",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/frontend/03-TENANT-BACKOFFICE-UX.md",
+      "fileSha256": "ce28d3ade44f8b56a9caf0c86117e2d9d78b2ce8f10a334f1817b192d12d9285",
+      "startLine": 88,
+      "endLine": 88,
+      "text": "Dangerous actions use the design-system dangerous-dialog (type-to-confirm on the most severe: block, reversal, emergency); every mutation shows the audit note (\"this action is recorded\"); all lists virtualize + server-filter; every money figure uses the shared decimal renderer; masked-by-default everywhere with audited reveal components.",
+      "textSha256": "b3f4b10a8f9f4f7480b4bac59e4b580f6366dbe7655ff8ac7590e21912a4d3cb",
+      "boundedPreparationAspect": "Virtualized staff-list presentation and local filter callback example only.",
+      "remainingOwnedGap": "Actual server filtering, dangerous staff mutations, audited reveal, money fields and all staff-list integrations remain open.",
+      "wholeUnitAcceptance": "NOT_CLAIMED",
+      "semanticQueueMutation": "NONE"
+    },
+    {
+      "unitId": "SRC077-U0028",
+      "docId": "frontend/08",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/frontend/08-FRONTEND-STATE-MANAGEMENT.md",
+      "fileSha256": "bd7b9d3ff37c8d349ca039c741aff17b532d92c564a57b3ad40c558e5d80f11a",
+      "startLine": 61,
+      "endLine": 61,
+      "text": "On logout/session-expiry: purge all caches, drafts, keys. On tenant-branding/user switch (SaaS impersonation): full cache namespace reset (tenant-keyed cache namespaces prevent bleed — mirror of `security/04 §3.6` client-side). Memory bounds: LRU caps per store; list virtualization pairs with windowed cache retention.",
+      "textSha256": "18620633100ddae247fa3194aa27e715d52c311beddc29660520b6e31028356e",
+      "boundedPreparationAspect": "Caller-retained row window and replaced-window measurement/element cleanup.",
+      "remainingOwnedGap": "Authenticated cache namespaces, store-wide LRU policy, logout/expiry/branding purge and all real store adapters remain open.",
+      "wholeUnitAcceptance": "NOT_CLAIMED",
+      "semanticQueueMutation": "NONE"
+    },
+    {
+      "unitId": "SRC079-U0017",
+      "docId": "frontend/10",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/frontend/10-FRONTEND-ACCESSIBILITY-RESPONSIVENESS.md",
+      "fileSha256": "69e0317322e786cf836d838fdd48f6d4a8a690c4f589a5300b4aae54b2d773af",
+      "startLine": 40,
+      "endLine": 40,
+      "text": "Touch targets ≥ 44×44px with spacing (token-enforced on interactive primitives); destructive actions never edge-adjacent to primary ones on mobile layouts; swipe gestures always have button equivalents; long lists: virtualized with correct AT row semantics; pull-to-refresh mirrors the Refresh button (same reconciliation, `frontend/06 §4`).",
+      "textSha256": "98f66614d4a60c3d237e32685fb39ddb6cc7ac82bdf720b3e311ff874f820b7e",
+      "boundedPreparationAspect": "44px controls, virtualized table row count/index semantics and a keyboard-accessible paged alternative.",
+      "remainingOwnedGap": "Actual AT/device qualification, financial destructive layouts, gestures and live refresh reconciliation remain open.",
+      "wholeUnitAcceptance": "NOT_CLAIMED",
+      "semanticQueueMutation": "NONE"
+    }
+  ],
+  "otherRequirements": "Frontend10 §§2–4,7–8 keyboard, form errors, responsive parity and localization; no whole-unit/stage acceptance."
+}

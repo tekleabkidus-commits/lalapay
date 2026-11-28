@@ -1,0 +1,36 @@
+<?php
+
+declare(strict_types=1);
+
+namespace Tests\Support\Foundation;
+
+use App\Kernel\Diagnostics\DiagnosticContext;
+use App\Kernel\Tenancy\TenantContext;
+use Illuminate\Database\ConnectionInterface;
+use Psr\Log\LoggerInterface;
+
+/** Construct explicitly in a qualified disposable-test harness; never bound at normal boot. */
+final readonly class RecordFoundationProofHandler
+{
+    public function __construct(private ConnectionInterface $db, private TenantContext $context, private LoggerInterface $log) {}
+
+    public function handle(RecordFoundationProof $command): ProofResult
+    {
+        $this->context->current();
+        if ($this->db->transactionLevel() !== 0) { throw new \LogicException('Proof requires a top-level transaction.'); }
+        $records = new ProbeRepository($this->db, $this->context);
+        $result = $this->db->transaction(function () use ($command, $records): ProofResult {
+            $record = $records->insert($command);
+            (new ProofAuditWriter($this->db, $records))->record($record);
+            (new ProofOutboxWriter($this->db, $records))->record($record, $command->eventId);
+            return new ProofResult($record, $command->eventId);
+        }, 1);
+        try {
+            $this->log->info('foundation.proof.recorded', ['diagnostic' => DiagnosticContext::foundationProof(
+                $result->record->correlationId, $result->record->tenantId)]);
+        } catch (\Throwable) {
+            throw new ProofCommittedButDiagnosticFailed($result);
+        }
+        return $result;
+    }
+}

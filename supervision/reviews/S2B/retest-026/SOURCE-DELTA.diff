@@ -1,0 +1,61 @@
+--- REQ025/frontend/apps/backoffice/src/OnBehalfExamples.tsx
++++ REQ026/frontend/apps/backoffice/src/OnBehalfExamples.tsx
+@@ -25,7 +25,8 @@
+  const consequence=selection==='reject'?t('rejectConsequence'):kind==='pnf'?t('pnfConsequence'):review?t(`${review.direction}Consequence`,{confirmed:money(review.amount),delta:money(review.delta)}):t('pendingConsequence');
+  const affirmation=t(checker?'checkerAffirmation':kind==='pnf'?'pnfAffirmation':'confirmAffirmation');
+  const material=(['reference','requested','agent','method','bankTransfer','evidence','evidenceHint','notes','notesHint','reason','reasonHint','amount','amountHint','currentConfirmed','delta','availableFloat','capMaximum','capRemaining','resetWindow','capTiming','cashTruth','sealed','sealedNotes','sealedReason','approvalExpires','initiator','viewer','decision','decisionHint','exactConsequence','downwardConsequence','upwardConsequence','pendingConsequence','pnfConsequence','rejectConsequence','confirmAffirmation','pnfAffirmation','checkerAffirmation','dualBody','singleBody'] as const).map(key=>t(key));
+- const ownerContext=JSON.stringify([record,selection,t(kind),problemCopy,...material]);
++ const dialogTitle=t(selection==='approve'?'approveTitle':selection==='reject'?'rejectTitle':`${kind}Title`),workflowTitle=t(kind==='pnf'?'singleTitle':'dualTitle'),confirmLabel=t('complete'),auditNotice=t('audit');
++ const ownerContext=JSON.stringify([record,selection,t(kind),problemCopy,dialogTitle,workflowTitle,confirmLabel,auditNotice,...material]);
+  const problem=kind!=='pnf'&&review?.problem?mapProblem({code:review.problem,correlation_id:'fixture-on-behalf-support'},[],problemCopy):null;
+  const error=(value:string,key:'requiredNotes'|'requiredReason'|'requiredDecision')=>value.length>0&&!value.trim()?t(key):undefined;
+  const errors=checker?[{id:`${id}-decision`,text:error(decision,'requiredDecision')}]:kind==='pnf'?[]:[{id:`${id}-notes`,text:error(notes,'requiredNotes')},{id:`${id}-reason`,text:error(reason,'requiredReason')},...(kind==='custom'&&!validAmount?[{id:`${id}-amount`,text:t('invalidAmount')}]:[])];
+@@ -44,8 +45,8 @@
+   {record.phase==='proposal'?<>{evidence}<div className="inline">{onBehalfKinds.filter(value=>value==='pnf'?record.permissions.pnf:record.permissions.confirm).map(value=><Button key={value} disabled={!record.fresh} onClick={()=>setSelection(value)}>{t(value)}</Button>)}</div></>:<><Notice title={t(closed?'closedTitle':'pendingTitle')}>{t(closed?'closedBody':'pendingBody')}</Notice>{approval&&<p>{t('approvalReference')}: {approval.reference}</p>}{sealed}{evidence}{self&&<Notice title={t('selfTitle')} tone="warning">{t('selfBody')}</Notice>}{!exact&&<Notice title={t('mismatchTitle')} tone="warning">{t('mismatchBody')}</Notice>}{record.phase==='checker'&&record.permissions.confirm&&payload&&<div className="inline"><Button disabled={!record.fresh||self||closed||!exact} onClick={()=>setSelection('approve')}>{t('approve')}</Button><Button disabled={!record.fresh||self||closed||!exact} onClick={()=>setSelection('reject')}>{t('reject')}</Button></div>}</>}
+   </>}<p role="status" aria-label={t('resultLabel')}>{result?t('result',{action:t(`${result.action}Kind`),reference:result.reference}):''}</p>
+  </>}
+- <DangerousDialog open={selection!==null&&allowed} reviewedContextId={ownerContext} editableContextId={JSON.stringify([amount,notes,reason,decision,consequence])} title={t(selection==='approve'?'approveTitle':selection==='reject'?'rejectTitle':`${kind}Title`)} consequence={consequence} affirmation={affirmation} auditNotice={t('audit')} cancelLabel={t('cancel')} confirmLabel={t('complete')} confirmDisabled={!canReview}
+-  context={scoped?<>{header}{checker?sealed:evidence}{gates}<Notice title={t(kind==='pnf'?'singleTitle':'dualTitle')}>{t(kind==='pnf'?'singleBody':'dualBody')}</Notice>{summaryErrors.length>0&&<ErrorSummary title={t('errors')} errors={summaryErrors}/>}
++ <DangerousDialog open={selection!==null&&allowed} reviewedContextId={ownerContext} editableContextId={JSON.stringify([amount,notes,reason,decision,consequence])} title={dialogTitle} consequence={consequence} affirmation={affirmation} auditNotice={auditNotice} cancelLabel={t('cancel')} confirmLabel={confirmLabel} confirmDisabled={!canReview}
++  context={scoped?<>{header}{checker?sealed:evidence}{gates}<Notice title={workflowTitle}>{t(kind==='pnf'?'singleBody':'dualBody')}</Notice>{summaryErrors.length>0&&<ErrorSummary title={t('errors')} errors={summaryErrors}/>}
+   {checker?<><Field id={`${id}-decision`} required label={t('decision')} hint={t('decisionHint')} value={decision} onChange={event=>setDecision(event.target.value)} error={error(decision,'requiredDecision')}/>{self&&<Notice title={t('selfTitle')} tone="warning">{t('selfBody')}</Notice>}{!exact&&<Notice title={t('mismatchTitle')} tone="warning">{t('mismatchBody')}</Notice>}{closed&&<Notice title={t('closedTitle')} tone="warning">{t('closedBody')}</Notice>}</>:<>{kind==='custom'&&<AmountField id={`${id}-amount`} required label={t('amount')} hint={t('amountHint',{amounts:record.reviews.map(item=>money(item.amount)).join('; ')})} value={amount} onChange={event=>setAmount(event.target.value)} error={!validAmount?t('invalidAmount'):undefined}/>}<Field id={`${id}-notes`} required={kind!=='pnf'} label={t('notes')} hint={t('notesHint')} value={notes} onChange={event=>setNotes(event.target.value)} error={kind!=='pnf'?error(notes,'requiredNotes'):undefined}/>{kind!=='pnf'&&<Field id={`${id}-reason`} required label={t('reason')} hint={t('reasonHint')} value={reason} onChange={event=>setReason(event.target.value)} error={error(reason,'requiredReason')}/>}</>}{preview}</>:null}
+   onClose={()=>setSelection(null)} onConfirm={()=>{if(canReview&&selection){setResult({action:selection==='approve'||selection==='reject'||selection==='pnf'?selection:'proposal',reference:record.reference});setSelection(null);}}}/>
+  </section>;
+
+--- REQ025/frontend/tests/browser/on-behalf-copy-repair.spec.ts
++++ REQ026/frontend/tests/browser/on-behalf-copy-repair.spec.ts
+@@ -0,0 +1,34 @@
++import {test as base,expect,type Page} from '@playwright/test';
++import {onBehalfCopy} from '../../apps/backoffice/src/on-behalf-copy';
++const url='http://127.0.0.1:4320';
++const test=base.extend<{clientErrors:void}>({clientErrors:[async({page},use)=>{const errors:string[]=[],writes:string[]=[];page.on('pageerror',error=>errors.push(error.message));page.on('console',message=>{if(message.type()==='error')errors.push(message.text());});page.on('request',request=>{if(!['GET','HEAD'].includes(request.method()))writes.push(request.method());});await page.route('**/favicon.ico',route=>route.fulfill({status:204}));await use();expect(errors).toEqual([]);expect(writes).toEqual([]);},{auto:true}]});
++async function update(page:Page,copy:Partial<Record<keyof typeof onBehalfCopy,string>>){await page.evaluate(value=>window.dispatchEvent(new CustomEvent('fixture-on-behalf-update',{detail:{copy:value}})),copy);}
++const cases=[
++ ['proposal','exact','exactTitle'],['upward','custom','customTitle'],['pnfEvidence','pnf','pnfTitle'],['checker','approve','approveTitle'],['checker','reject','rejectTitle'],
++ ['proposal','exact','dualTitle'],['pnfEvidence','pnf','singleTitle'],['proposal','exact','complete'],['proposal','exact','audit'],
++] as const;
++for(const [scenario,action,key] of cases)test(`on behalf current ${key} changes and reverts invalidate consent while equal unused and outside copy preserve drafts`,async({page})=>{
++ await page.goto(`${url}/?onbehalf=${scenario}`);await page.locator('#on-behalf-examples').getByRole('button',{name:onBehalfCopy[action],exact:true}).click();
++ const dialog=page.getByRole('dialog'),box=dialog.getByRole('checkbox'),cancel=dialog.getByRole('button',{name:onBehalfCopy.cancel,exact:true});
++ const checker=action==='approve'||action==='reject',editor=dialog.getByRole('textbox',{name:checker?onBehalfCopy.decision:onBehalfCopy.notes,exact:true});
++ const draft='Preserve this exact reviewed evidence and decision draft.';await editor.fill(draft);
++ if(!checker&&action!=='pnf')await dialog.getByRole('textbox',{name:onBehalfCopy.reason,exact:true}).fill('The assigned agent is unavailable.');
++ const originalFields=await dialog.getByRole('textbox').evaluateAll(elements=>elements.map(element=>(element as HTMLInputElement).value));
++ const changed=`Current reviewed wording: ${onBehalfCopy[key]}`;let currentComplete:string=onBehalfCopy.complete;
++ for(const copy of [{[key]:changed},{}]){
++  await box.check();await expect(dialog.getByRole('button',{name:currentComplete,exact:true})).toBeEnabled();
++  await editor.focus();await update(page,copy);
++  const expected=Object.keys(copy).length?changed:onBehalfCopy[key];
++  if(key.endsWith('Title')&&!['dualTitle','singleTitle'].includes(key))await expect(dialog).toHaveAccessibleName(expected);
++  else if(key==='complete')await expect(dialog.getByRole('button',{name:expected,exact:true})).toBeVisible();
++  else await expect(dialog.getByText(expected,{exact:true})).toBeVisible();
++  await expect(box).not.toBeChecked();await expect(cancel).toBeFocused();
++  currentComplete=key==='complete'?expected:onBehalfCopy.complete;await expect(dialog.getByRole('button',{name:currentComplete,exact:true})).toBeDisabled();
++  expect(await dialog.getByRole('textbox').evaluateAll(elements=>elements.map(element=>(element as HTMLInputElement).value))).toEqual(originalFields);
++  await box.check();await editor.focus();await update(page,copy);await expect(box).toBeChecked();await expect(editor).toBeFocused();
++ }
++ const unused=key==='pnfTitle'||action==='pnf'?'exactTitle':'pnfTitle';
++ await update(page,{heading:'A different outside section heading',[unused]:'Unused review title'});await expect(box).toBeChecked();await expect(editor).toBeFocused();await expect(editor).toHaveValue(draft);
++ await expect(dialog.getByRole('button',{name:onBehalfCopy.complete,exact:true})).toBeEnabled();await cancel.click();await expect(dialog).not.toBeVisible();
++ await expect(page.locator('#on-behalf-examples').getByRole('button',{name:onBehalfCopy[action],exact:true})).toBeFocused();
++});

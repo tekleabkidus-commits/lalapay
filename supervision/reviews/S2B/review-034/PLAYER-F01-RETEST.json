@@ -1,0 +1,16 @@
+{
+  "finding": "S2B-SRC-033-F01",
+  "status": "CLOSED_SCOPED_SOURCE_REPAIR",
+  "correctedStep": "After accepted submission, render Payment Submitted without the old expiry countdown, then authoritative exact/customized confirmation, PNF or safe processing error; accepted submission stops payment-window expiry. Before accepted submission, an expired window uses the separate expiry and late-paid support path. If submission loses the expiry race, render the fresh authoritative expired state without first asserting Payment Submitted. Support remains reachable with the public reference; session end-of-life is a separate authority condition.",
+  "unchangedJourneys": 11,
+  "otherPlayerFields": "EXACT",
+  "sourceUnits": [
+    "SRC074-U0018",
+    "SRC074-U0021",
+    "SRC056-U0009"
+  ],
+  "correctedAuthorSha256": "87d6a2011c884e99c15d20d3395df2e57711169ae7d29a78fead71afab3a01a8",
+  "correctedAuthoredSha256": "a663c084f69530c6291ac889e2a52a79dceeb0619c7c2b9a1dd658c6f7376068",
+  "correctedGeneratedSha256": "012e504d09653d106c07aafe5bf4521951fad420501df5c90515622c081ac50d",
+  "qualification": "Use corrected034 files with unchanged033 matrix/roster/gaps. No software behavior, new semantic facts or role/stage acceptance."
+}

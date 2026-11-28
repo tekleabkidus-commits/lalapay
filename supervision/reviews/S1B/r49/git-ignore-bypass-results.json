@@ -1,0 +1,47 @@
+{
+  "scope": "Real pinned Git history and stdin-diff scans of a new isolated unsigned synthetic repository; no application Git mutation.",
+  "source_sha256": "b0200fca094c8e4feb3c0c447d3d37bf877aebb8bf50877436a6b9cdd4d19ed5",
+  "ignore_sha256": "65f593f10cb673194359885ef0ee87dc5eddda930c767b128e36c71b1fc17de3",
+  "before": [
+    {
+      "name": "repository-history",
+      "head": "e55ca61634302ff1fff58a5dfcda456df80cf54f",
+      "status": "FAIL",
+      "finding_count": 1,
+      "findings": [
+        {
+          "rule_id": "github-pat",
+          "file": "synthetic.txt",
+          "line": 1,
+          "location_fingerprint": "42a5fabace11b0a575021ca737cfe8f313078838b78877377bc8dd097d9692d3"
+        }
+      ]
+    },
+    {
+      "name": "diff",
+      "status": "FAIL",
+      "reason": "Invalid/incomplete diff scanner result",
+      "base": "b37bd77f093dc746ed2747d3fdc4ae989fa6816c",
+      "head": "e55ca61634302ff1fff58a5dfcda456df80cf54f",
+      "location_basis": "stdin/stream line in exact hashed Git diff, not asserted original source-file line"
+    }
+  ],
+  "after": [
+    {
+      "name": "repository-history",
+      "head": "e55ca61634302ff1fff58a5dfcda456df80cf54f",
+      "status": "COMMAND_PASSED",
+      "finding_count": 0,
+      "findings": []
+    },
+    {
+      "name": "diff",
+      "status": "COMMAND_PASSED",
+      "finding_count": 0,
+      "findings": [],
+      "base": "b37bd77f093dc746ed2747d3fdc4ae989fa6816c",
+      "head": "e55ca61634302ff1fff58a5dfcda456df80cf54f",
+      "location_basis": "stdin/stream line in exact hashed Git diff, not asserted original source-file line"
+    }
+  ]
+}

@@ -1,0 +1,43 @@
+{
+  "schema_version": 1,
+  "event": "USER_STATUS_ALL_FOUR_TASKS_CHECKED",
+  "at_utc": "2026-09-12T10:25:05.964752Z",
+  "method": "Four independent single-target compact snapshots; no assumption that a first-waking multi-target response covers all tasks.",
+  "tasks": {
+    "S1A": {
+      "cursor": "9dc139b1-28e9-4cb4-9935-04adff508c99:6",
+      "observed_status": "idle"
+    },
+    "S1B": {
+      "cursor": "66a6036a-5652-4b8c-83fe-615c4127e4f7:3",
+      "observed_status": "not_loaded"
+    },
+    "S2A": {
+      "cursor": "ab7d18f4-3240-4da8-9da7-eb1c913e1949:8",
+      "observed_status": "idle"
+    },
+    "S2B": {
+      "cursor": "44954b5f-cbf1-442f-89cc-86b8945d4061:11",
+      "observed_status": "idle"
+    }
+  },
+  "latest_request_files": {
+    "S1A": "S1A-REQ-050.md",
+    "S2A": "S2A-REQ-048.md"
+  },
+  "latest_review_identities": [
+    {
+      "path": "supervision/reviews/S1B/r51/S1B-REV-051.md",
+      "sha256": "353fdf18274cbd818ce08905c49740e6b46d04e92f738fb98ce06a4f5d7c713b"
+    },
+    {
+      "path": "supervision/reviews/S2B/review-048/S2B-U0-048.md",
+      "sha256": "4476165716919711a53a12fe0fb71a73ac1672aa570b31319f0a402e801f6f0d"
+    }
+  ],
+  "result": "No newer implementation or stage completion confirmed. All four tasks are idle or not loaded.",
+  "open_input": "FEX-02: development PostgreSQL/hosting availability and responsible setup owner remain unanswered in CONTROL.json.",
+  "correction": "An earlier empty activeFlags list did not itself prove process absence. Current S2A idle status is now directly observed; historical records retained.",
+  "scope": "Status observation only; no build/test, stage acceptance, or task restart.",
+  "control_before_sha256": "62b40c4e11599ef90211442db8f77812a5117ce4bdf4763d059e566aa5ae820b"
+}

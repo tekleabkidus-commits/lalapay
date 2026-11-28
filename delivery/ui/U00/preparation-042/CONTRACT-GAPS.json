@@ -1,0 +1,82 @@
+{
+  "status": "OPEN_OWNER_CONTRACT_REQUIRED",
+  "originalInventoryCountsUnchanged": "172 screens / 941 fields / 329 actions / 124 gaps; original files byte-preserved",
+  "coveredIdentityScope": [
+    {
+      "screenId": "UIINV-CO-001",
+      "title": "Session loading",
+      "fields": 6,
+      "actions": 1
+    },
+    {
+      "screenId": "UIINV-CO-002",
+      "title": "Invalid/expired/revoked session terminal error",
+      "fields": 1,
+      "actions": 1
+    },
+    {
+      "screenId": "UIINV-CO-027",
+      "title": "Checkout support from every state",
+      "fields": 2,
+      "actions": 2
+    },
+    {
+      "screenId": "UIINV-CO-028",
+      "title": "Resume/current-state status-view interstitial",
+      "fields": 3,
+      "actions": 2
+    },
+    {
+      "screenId": "UIINV-CO-029",
+      "title": "Allowed-origin failure / direct-open interstitial",
+      "fields": 2,
+      "actions": 0
+    },
+    {
+      "screenId": "UIINV-CO-030",
+      "title": "Narrow embed resize/focus interaction",
+      "fields": 4,
+      "actions": 1
+    }
+  ],
+  "authorityQualifications": [
+    {
+      "id": "SESSION_EOL_CONTROLLING_OWNER",
+      "sourceUnits": [
+        "SRC074-U0033",
+        "SRC056-U0009",
+        "SRC056-U0018"
+      ],
+      "meaning": "Raw frontend05U33 says expired session with live transaction can use status-view/public-ref lookup within origin rules. Controlling trust owner domains18U9 explicitly limits post-consumption status-view to session end-of-life and thereafter requires fresh session or tenant UI. No ref-only publicly pollable transaction or origin-as-auth inference."
+    },
+    {
+      "id": "PAYMENT_WINDOW_IS_NOT_SESSION_EOL",
+      "sourceUnits": [
+        "SRC074-U0018",
+        "SRC074-U0021",
+        "SRC056-U0009"
+      ],
+      "meaning": "Accepted submission stops payment-window expiry/countdown. Preacceptance/lost-race expiry/late-paid support and session end-of-life are separate. Current corrected034 PLAYER sequence remains unchanged."
+    },
+    {
+      "id": "SUPPORT_REACHABILITY_IS_NOT_NEW_AUTHORITY",
+      "sourceUnits": [
+        "SRC074-U0009",
+        "SRC012-U0007",
+        "SRC012-U0019",
+        "SRC056-U0009"
+      ],
+      "meaning": "Support should be reachable from each source-defined state, but its API is still session authenticated. Safe help/return context does not authorize new status/support/evidence reads after end-of-life; exact permitted fallback targets remain owner contracts."
+    }
+  ],
+  "openContractDetails": [
+    "Exact generated session/transaction/support DTO members/types/nullability, expiry/time/poll hints and allowed-state enums remain unratified.",
+    "Token lifecycle/header/bootstrap handling, session-derived TenantContext and player-safe projection allowlists need actual owner enforcement, not Origin/public-ref checks.",
+    "Local return/support target and matched-origin availability on failed bootstrap require permitted real contracts; no wildcard/guessed redirects/URLs.",
+    "Ready protocol version/schema/height validation/close reasons and optional focus behavior require actual reviewed implementation, no inbound financial command.",
+    "Tenant allowed-origin/CSP/direct-open policy, current public error/health access and WebView/AT/device/locale checks remain open. Existing scaffold deny framing is not changed.",
+    "No source unit, full checkout journey, backend/source/financial/Files/provider/telemetry/runtime/U0 acceptance. Original inventory/current037–040/source041 software retained."
+  ],
+  "semanticLedger": "828 facts / 147 named of 208 units / 61 structural unchanged, all OPEN; no whole roles or units accepted",
+  "stageAcceptance": "NOT_GRANTED"
+}

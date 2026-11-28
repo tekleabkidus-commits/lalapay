@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "migration_id": "2026_09_09_203701_expand_catalog_and_tenants",
+  "phase": "EXPAND",
+  "sql_sha256": "fbf181803cb4e61f4e3d8089967c3d9136944f6aa0cc4caeed5a1305f1448a24",
+  "logical_change": "catalog_and_tenants",
+  "transactional": true,
+  "idempotency": {
+    "retry_safe": true,
+    "strategy": "One PostgreSQL transaction; failure rolls back DDL. Before initial/retry run, qualified executor verifies absent objects or exact schema plus migration-recorder state. IF NOT EXISTS is not shape verification. Ambiguous committed DDL/recorder split requires inspected reconciliation; do not blindly replay triggers/functions."
+  },
+  "rollback": {
+    "strategy": "forward_only",
+    "previous_binary_compatibility": "Additive unused tables; previous binary and locks still require selection and an actual database compatibility run. Do not down-migrate."
+  },
+  "compatibility": {
+    "queue_payloads": "UNCHANGED",
+    "old_reader_behavior": "No existing columns/routes/jobs changed; N-1 artifact and meaningful database path NOT_RUN."
+  },
+  "tables": {
+    "public.currencies": {
+      "size": "new",
+      "size_evidence": "Authoring: no prior application migration creates this table; actual target absence must be verified before execution."
+    },
+    "public.tenants": {
+      "size": "new",
+      "size_evidence": "Authoring: no prior application migration creates this table; actual target absence must be verified before execution."
+    }
+  },
+  "indexes": {}
+}

@@ -1,0 +1,96 @@
+{
+  "kit_version": "1.0.1",
+  "checked_at_utc": "2026-09-08T21:07:13.327331+00:00",
+  "result": "PASS",
+  "checks": [
+    {
+      "check": "complete_38_stage_227_substage_inventory",
+      "status": "PASS",
+      "errors": [],
+      "details": {
+        "scopes": 265
+      }
+    },
+    {
+      "check": "stage_specific_review_lenses",
+      "status": "PASS",
+      "errors": [],
+      "details": {
+        "stages": 38
+      }
+    },
+    {
+      "check": "dedicated_prompts_detailed_handoffs_and_exact_task_content",
+      "status": "PASS",
+      "errors": [],
+      "details": {
+        "prompts_per_agent": 265,
+        "handoffs": 265,
+        "acceptance_scenarios": 1244,
+        "screen_contracts": 318
+      }
+    },
+    {
+      "check": "all_context_manifests_and_source_hashes",
+      "status": "PASS",
+      "errors": [],
+      "details": {
+        "contexts": 265,
+        "source_documents": 160
+      }
+    },
+    {
+      "check": "pinned_playbook_and_160_original_sources_preserved",
+      "status": "PASS",
+      "errors": [],
+      "details": {
+        "playbook_manifest_files_excluding_self": 985,
+        "live_source_documents": 160
+      }
+    },
+    {
+      "check": "authored_markdown_links_and_encoding",
+      "status": "PASS",
+      "errors": [],
+      "details": {
+        "authored_markdown_files": 1109,
+        "local_links_checked": 27614
+      }
+    },
+    {
+      "check": "continuity_inventory_and_live_record_preservation_evidence",
+      "status": "PASS",
+      "errors": [],
+      "details": {
+        "runtime_claims_audited": false,
+        "application_tests_run_by_validator": false
+      }
+    }
+  ],
+  "counts": {
+    "shared_scope_templates": 265,
+    "paired_role_variants": 2,
+    "acceptance_unique_texts": 1042,
+    "repeated_scenario_templates": 2,
+    "repeated_template_instances": 204,
+    "engineering_stages": 19,
+    "ui_stages": 19,
+    "engineering_substages": 125,
+    "ui_substages": 102,
+    "scopes": 265,
+    "claude_prompts": 265,
+    "codex_prompts": 265,
+    "live_handoffs": 265,
+    "context_checklists": 265,
+    "acceptance_scenarios": 1244,
+    "screen_contracts": 318
+  },
+  "limitations": [
+    "Structural, context, content-retention and byte-integrity checks only.",
+    "No application code, runtime behavior, provider integration or actual stage completion was audited.",
+    "This validator runs no application tests; retained live records carry their own execution evidence and limits.",
+    "Prompts and multi-model agreement cannot prove semantic completeness or software correctness.",
+    "Existing playbook internal links and prose are preserved source material; authored kit links are checked separately.",
+    "Live status truth and evidence freshness require review at the actual application revision."
+  ]
+}

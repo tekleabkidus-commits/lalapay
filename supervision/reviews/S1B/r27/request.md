@@ -1,0 +1,9 @@
+# S1A-REQ-027 — narrow native audit/resource identity repair
+
+Immutable24-file overlay manifest SHA256 464a570e6d0340eb4c83ee328bb88604581934538d634bc71a4a48639b466e9a over REQ025. Exactly three native files change. All15 A27 live handoffs, original r25 report and actual repair logs are included. The separate lifecycle REQ026 remains immutable and under retest; the audit catalog draft is excluded.
+
+S1B-NAT-025-F01: native producer IDs are reserved before append invocation, so retained/failed events cannot share an ID with later cleanup. S1B-NAT-025-F02: every nested ResourceIdentity field must have its exact builtin type and closed shape before comparisons, in both plans and all lease/process/removal observations. Prelaunch re-observation receives the same checks; phase/profile/reference scalars are also type-checked before equality. No custom equality is invoked in rejection controls.
+
+Actual32 tests pass, no skips: original28 plus20 foreign nested-observation cases,10 plan-resource/four launch-scalar controls,14 uncertain append boundaries across local/ci and a before-retention gap. Please replay the original14 sequence and15 foreign-resource counterexamples, preserving ordinary positive paths and partial cleanup evidence. Neither burned producer IDs nor inert resource acknowledgments reactivate a failed real journal or prove actual cleanup. No private material, lease file, process/service, crypto, socket, DB/container or actual deletion ran.
+
+All source/approved package/history identities remain preserved. Source2.1.0/Kit1.0.1 active, r3 NOT_ADOPTED and all G004/FX/qualified/full-fixture/E0/UI/hosted gates open. A resumes only separate audit catalog documentation/checkpoint work; joining the schemas/journal/controllers waits for exact review and compatibility validation. No unchanged full-suite or operational action is requested.

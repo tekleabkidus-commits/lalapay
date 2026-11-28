@@ -1,0 +1,208 @@
+--- REQ016/frontend/apps/agent-portal/src/App.tsx
++++ REQ017/frontend/apps/agent-portal/src/App.tsx
+@@ -9,13 +9,16 @@
+ import {foundationCopy} from './foundation-copy';
+ import {collectionCopy} from './collection-copy';
+ import {FoundationInputs} from './FoundationInputs';
++import {WithdrawalExamples} from './WithdrawalExamples';
++import {withdrawalCopy} from './withdrawal-copy';
++import type {WithdrawalReviewFixture} from './withdrawal-fixtures';
+ import {DepositExamples} from './DepositExamples';
+ import {depositCopy} from './deposit-copy';
+ import type {DepositReviewFixture} from './deposit-fixtures';
+ import {CollectionExample} from './CollectionExample';
+ 
+ 
+-export function App({copyPack={},interactionCopyPack={},problemCopy={},stateCopy={},foundationCopyPack,collectionCopyPack,depositCopyPack,depositFixture}:{copyPack?:Partial<Record<keyof typeof appCopy,string>>;interactionCopyPack?:Partial<Record<keyof typeof interactionCopy,string>>;problemCopy?:ProblemCopyPack;stateCopy?:StateCopyPack;foundationCopyPack?:Partial<Record<keyof typeof foundationCopy,string>>;collectionCopyPack?:Partial<Record<keyof typeof collectionCopy,string>>;depositCopyPack?:Partial<Record<keyof typeof depositCopy,string>>;depositFixture?:DepositReviewFixture}){const t=createTranslator(appCopy,copyPack);
++export function App({copyPack={},interactionCopyPack={},problemCopy={},stateCopy={},foundationCopyPack,collectionCopyPack,depositCopyPack,depositFixture,withdrawalCopyPack,withdrawalFixture}:{copyPack?:Partial<Record<keyof typeof appCopy,string>>;interactionCopyPack?:Partial<Record<keyof typeof interactionCopy,string>>;problemCopy?:ProblemCopyPack;stateCopy?:StateCopyPack;foundationCopyPack?:Partial<Record<keyof typeof foundationCopy,string>>;collectionCopyPack?:Partial<Record<keyof typeof collectionCopy,string>>;depositCopyPack?:Partial<Record<keyof typeof depositCopy,string>>;depositFixture?:DepositReviewFixture;withdrawalCopyPack?:Partial<Record<keyof typeof withdrawalCopy,string>>;withdrawalFixture?:WithdrawalReviewFixture}){const t=createTranslator(appCopy,copyPack);
+  const [dialog,setDialog]=useState(false),[drawer,setDrawer]=useState(false),[notice,setNotice]=useState<'updated'|'confirmationInteractionReviewedNoPaymentWasSubmitted'|null>(null),[state,setState]=useState('ready'),[amount,setAmount]=useState('1000.00'),[error,setError]=useState(false),[revision,setRevision]=useState('1');
+  const stateLabels={ready:t('stateReady'),loading:t('stateLoading'),empty:t('stateEmpty'),stale:t('stateStale'),notfound:t('stateNotfound'),denied:t('stateDenied')};
+  const recordRows=[{key:'fixture-1',cells:[<strong>DP-FIXTURE-01</strong>,formatMoney('1000.00','ETB'),<StatusBadge label={t('paymentSubmitted')} tone="warning"/>,<Button onClick={()=>setDialog(true)}>{t('reviewExactAmount')}</Button>]}];
+@@ -33,5 +36,5 @@
+     <Button disabled>{t('financialActionUnavailable')}</Button></div></section>
+   <DangerousDialog reviewedContextId={JSON.stringify(['fixture-deposit-01-preview-1',t('confirmOnlyAfterVerifyingThatThisExact'),t('playerMethod',{player:'•••• 4321',method:t('bankTransfer')}),t('iVerifiedThisExactAmountArrivedIn')])} open={dialog} title={t('confirmTheExactAmount')} consequence={t('confirmOnlyAfterVerifyingThatThisExact')} context={<><p><strong>{formatMoney('1000.00','ETB')}</strong></p><p>{t('playerMethod',{player:'•••• 4321',method:t('bankTransfer')})}</p></>} affirmation={t('iVerifiedThisExactAmountArrivedIn')} auditNotice={t('aLiveConfirmationMustBeAuthorizedAnd')} cancelLabel={t('cancel')} confirmLabel={t('reviewConfirmation')} onClose={()=>setDialog(false)} onConfirm={()=>{setDialog(false);setNotice('confirmationInteractionReviewedNoPaymentWasSubmitted');}}/>
+   <Drawer open={drawer} title={t('notifications')} description={t('contractOnlyNotificationCenterNoRealtimeConnection')} onClose={()=>setDrawer(false)}><Notice title={t('noNewNotifications')}>{t('newAssignmentsAndUpdatesAppearHere')}</Notice></Drawer>
+- <InteractionGallery copyPack={interactionCopyPack} problemCopy={problemCopy} stateCopy={stateCopy}/><FoundationInputs copyPack={foundationCopyPack}/><CollectionExample copyPack={collectionCopyPack}/><DepositExamples copyPack={depositCopyPack} fixture={depositFixture} problemCopy={problemCopy}/></AppFrame>;
++ <InteractionGallery copyPack={interactionCopyPack} problemCopy={problemCopy} stateCopy={stateCopy}/><FoundationInputs copyPack={foundationCopyPack}/><CollectionExample copyPack={collectionCopyPack}/><DepositExamples copyPack={depositCopyPack} fixture={depositFixture} problemCopy={problemCopy}/><WithdrawalExamples copyPack={withdrawalCopyPack} fixture={withdrawalFixture} problemCopy={problemCopy}/></AppFrame>;
+ }
+
+--- REQ016/frontend/apps/agent-portal/src/withdrawal-copy.ts
++++ REQ017/frontend/apps/agent-portal/src/withdrawal-copy.ts
+@@ -0,0 +1,16 @@
++/** Local gallery text only; no approved tenant reason translations or payment policy. */
++export const withdrawalCopy={
++ heading:'Withdrawal dialog states',intro:'These supplied local examples review withdrawal instructions. They send no state, payout, cancellation or redirect command.',scenario:'Supplied withdrawal example',
++ assigned:'Assigned example',processing:'Processing example',duplicate:'Duplicate reference example',changed:'Changed reasons example',claimed:'Payout claimed example',frozen:'Frozen example',
++ assignedState:'Assigned',processingState:'Processing',claimedState:'Being finalized',frozenState:'Locked for review',reference:'Withdrawal reference',amount:'Withdrawal amount',method:'Payment method',bank:'Bank transfer',destination:'Payout destination',reveal:'Reveal authorized destination',revealGate:'An unmasked destination needs the current-assignee projection and server-audited reveal.',
++ startAction:'Review start processing',issueAction:'Review report issue',claimAction:'Review payout reference',issueTitle:'Review the configured outcome',claimTitle:'Enter payout transaction reference',
++ reasonLabel:'Reason for reporting an issue',playerCategory:'Player details',agentCategory:'Agent',systemCategory:'System',invalidAccount:'Invalid account number',agentUnable:'Agent unable to process',excludedReason:'Non-agent reason',
++ cancelOutcome:'Cancel withdrawal',redirectOutcome:'Redirect withdrawal',selectReason:'Select an active reason to review its configured outcome.',missingReason:'The previously selected reason is unavailable. Choose a current reason and review its outcome.',
++ cancelConsequence:'This configured reason cancels the withdrawal; player funds return only after provider release is proven.',redirectConsequence:'This configured reason redirects the withdrawal to a new eligible agent, excluding prior assignees. If permitted handovers are exhausted or no eligible replacement is available, it proceeds to cancellation.',
++ unpaidWarning:'Have you already sent money for this withdrawal? If yes, do not cancel or redirect. Enter the payout transaction reference instead.',unpaidAffirmation:'I have NOT sent money.',issueAffirmation:'I reviewed the configured outcome for this reason.',instead:'Enter payout reference instead',
++ referenceLabel:'Payout transaction reference',referenceHint:'Use the transaction ID shown by the payment method, including any letters or separators.',referenceRequired:'Enter the real payout transaction reference.',referenceErrorTitle:'Check the payout reference',realReference:'The reference must be the real transaction ID. Duplicates are rejected.',claimConsequence:'A payout claim records the real external transaction reference for provider finalization. It does not credit float before finality.',claimAffirmation:'I entered the real transaction reference for the payout I sent.',
++ proofOptional:'Proof is optional in this supplied example. No upload or preview is connected.',proofRequired:'The supplied withdrawal requires proof. Review is unavailable because no accepted proof attachment is available.',
++ note:'Optional review note',noteHint:'Keep this note with the reason being reviewed.',audit:'This local review sends no command or audit event. Live actions require current assignment, versions and an audit record.',cancel:'Cancel',confirm:'Complete local withdrawal review',
++ staleTitle:'Current withdrawal information required',staleBody:'Last received details remain visible. Review is unavailable until a current projection is supplied.',removedTitle:'The record is unavailable',removedBody:'Previously accessible withdrawal details have been removed.',lockedBody:'This withdrawal is read-only on the agent surface.',supportDetails:'Support details',
++ result:'The {kind} interaction for {reference} was reviewed locally. No withdrawal command or financial action was submitted.',startKind:'start-processing',issueKind:'report-issue',claimKind:'payout-reference',resultLabel:'Withdrawal review result'
++} as const;
+
+--- REQ016/frontend/apps/agent-portal/src/withdrawal-fixtures.ts
++++ REQ017/frontend/apps/agent-portal/src/withdrawal-fixtures.ts
+@@ -0,0 +1,24 @@
++import type {withdrawalCopy} from './withdrawal-copy';
++export type WithdrawalReasonFixture=Readonly<{id:string;code:string;version:string;labelKey:keyof typeof withdrawalCopy;label?:string;categoryKey:'playerCategory'|'agentCategory'|'systemCategory';action:'CANCEL'|'REDIRECT';active:boolean}>;
++/** App-local preparation data, never a generated API DTO or authority assertion. */
++export type WithdrawalReviewFixture=Readonly<{id:string;reference:string;resourceVersion:string;assignmentVersion:string;status:'AGENT_ASSIGNED'|'PROCESSING'|'PAYOUT_CLAIMED'|'FROZEN_FOR_REVIEW';fresh:boolean;scope:'available'|'removed';amount:string;currency:string;maskedDestination:string;proofRequired:boolean;reasons:readonly WithdrawalReasonFixture[];problem?:'EXTERNAL_REFERENCE_ALREADY_USED'|'REASON_CONFIGURATION_CHANGED'}>;
++export type WithdrawalReviewKind='start'|'issue'|'claim';
++export const withdrawalReviewActions:Readonly<Record<WithdrawalReviewFixture['status'],readonly WithdrawalReviewKind[]>>=Object.freeze({AGENT_ASSIGNED:Object.freeze(['start','issue'] as const),PROCESSING:Object.freeze(['claim','issue'] as const),PAYOUT_CLAIMED:Object.freeze([]),FROZEN_FOR_REVIEW:Object.freeze([])});
++/** Protected set including addenda: these five are not agent-selectable. */
++export const nonAgentReasonCodes=Object.freeze(['ROUTING_EXHAUSTED','AGENT_UNAVAILABLE_SYSTEM','HOLD_HORIZON_SYSTEM','PLAYER_CANCELLED_SYSTEM','PROVIDER_HOLD_REVOKED_SYSTEM']);
++const protectedCancel=Object.freeze(['ACCOUNT_NAME_MISMATCH_WITH_DEPOSIT','INVALID_ACCOUNT_NUMBER','ACCOUNT_NOT_FOUND']);
++export function selectableReason(reason:WithdrawalReasonFixture){return reason.active&&!nonAgentReasonCodes.includes(reason.code)&&(!protectedCancel.includes(reason.code)||reason.action==='CANCEL');}
++const reasons:readonly WithdrawalReasonFixture[]=Object.freeze([
++ Object.freeze({id:'reason-local-invalid',code:'INVALID_ACCOUNT_NUMBER',version:'1',labelKey:'invalidAccount',categoryKey:'playerCategory',action:'CANCEL',active:true} as const),
++ Object.freeze({id:'reason-local-unable',code:'AGENT_UNABLE_TO_PROCESS',version:'1',labelKey:'agentUnable',categoryKey:'agentCategory',action:'REDIRECT',active:true} as const),
++ ...nonAgentReasonCodes.map(code=>Object.freeze({id:`reason-local-${code}`,code,version:'1',labelKey:'excludedReason',categoryKey:code==='PLAYER_CANCELLED_SYSTEM'?'playerCategory':'systemCategory',action:code==='AGENT_UNAVAILABLE_SYSTEM'?'REDIRECT':'CANCEL',active:true} as const))
++]);
++const base={resourceVersion:'1',assignmentVersion:'1',fresh:true,scope:'available',amount:'2500.00',currency:'ETB',maskedDestination:'•••• 1234',proofRequired:false,reasons} as const;
++export const withdrawalFixtures=Object.freeze({
++ assigned:Object.freeze({...base,id:'assigned',reference:'WD-LOCAL-ASSIGNED',status:'AGENT_ASSIGNED'} as const),
++ processing:Object.freeze({...base,id:'processing',reference:'WD-LOCAL-PROCESSING',status:'PROCESSING'} as const),
++ duplicate:Object.freeze({...base,id:'duplicate',reference:'WD-LOCAL-DUPLICATE',status:'PROCESSING',problem:'EXTERNAL_REFERENCE_ALREADY_USED'} as const),
++ changed:Object.freeze({...base,id:'changed',reference:'WD-LOCAL-CHANGED',status:'PROCESSING',problem:'REASON_CONFIGURATION_CHANGED'} as const),
++ claimed:Object.freeze({...base,id:'claimed',reference:'WD-LOCAL-CLAIMED',status:'PAYOUT_CLAIMED'} as const),
++ frozen:Object.freeze({...base,id:'frozen',reference:'WD-LOCAL-FROZEN',status:'FROZEN_FOR_REVIEW'} as const)
++} satisfies Record<string,WithdrawalReviewFixture>);
+
+--- REQ016/frontend/apps/agent-portal/src/WithdrawalExamples.tsx
++++ REQ017/frontend/apps/agent-portal/src/WithdrawalExamples.tsx
+@@ -0,0 +1,41 @@
++import {useEffect,useId,useRef,useState} from 'react';
++import {Button,ChoiceField,DangerousDialog,ErrorSummary,Field,MaskedValue,Notice,StatusBadge} from '@lalapay/design-system';
++import {mapProblem,type ProblemCopyPack} from '@lalapay/api-client';
++import {createTranslator,formatMoney} from '@lalapay/shared-utils';
++import {withdrawalCopy} from './withdrawal-copy';
++import {selectableReason,withdrawalFixtures,withdrawalReviewActions,type WithdrawalReviewFixture,type WithdrawalReviewKind} from './withdrawal-fixtures';
++type DialogKind='issue'|'claim';
++export function WithdrawalExamples({copyPack,fixture,problemCopy}:{copyPack?:Partial<Record<keyof typeof withdrawalCopy,string>>;fixture?:WithdrawalReviewFixture;problemCopy?:ProblemCopyPack}){
++ const t=createTranslator(withdrawalCopy,copyPack),[choice,setChoice]=useState<keyof typeof withdrawalFixtures>('processing');const record:WithdrawalReviewFixture=fixture??withdrawalFixtures[choice];
++ const [kind,setKind]=useState<DialogKind|null>(null),[selected,setSelected]=useState<string|null>(null),[reference,setReference]=useState(''),[note,setNote]=useState(''),[result,setResult]=useState<{kind:WithdrawalReviewKind;reference:string}|null>(null);const heading=useRef<HTMLHeadingElement>(null),fieldId=useId(),reasonName=useId();
++ const scoped=record.scope==='available',actions=withdrawalReviewActions[record.status],actionable=scoped&&actions.length>0;
++ useEffect(()=>{setSelected(null);setReference('');setNote('');setResult(null);},[record.reference]);
++ useEffect(()=>{if(kind&&(!actionable||!actions.includes(kind))){setKind(null);queueMicrotask(()=>heading.current?.focus());}if(!scoped){setResult(null);setSelected(null);setReference('');setNote('');}},[kind,actionable,actions,scoped]);
++ const reasons=record.reasons.filter(selectableReason),reason=reasons.find(value=>value.id===selected),processing=record.status==='PROCESSING';
++ const categories=[...new Set(reasons.map(value=>value.categoryKey))];
++ const outcome=reason?t(reason.action==='CANCEL'?'cancelConsequence':'redirectConsequence'):t('selectReason');
++ const consequence=kind==='claim'?t('claimConsequence'):processing?`${t('unpaidWarning')} ${outcome}`:outcome;
++ const affirmation=t(kind==='claim'?'claimAffirmation':processing?'unpaidAffirmation':'issueAffirmation');
++ const problem=record.problem?mapProblem({code:record.problem,correlation_id:'fixture-withdrawal-support'},[],problemCopy):null;
++ const blockedReason=record.problem==='REASON_CONFIGURATION_CHANGED',blockedClaim=record.problem==='EXTERNAL_REFERENCE_ALREADY_USED'||blockedReason||record.proofRequired;
++ const canReview=actionable&&kind!==null&&actions.includes(kind)&&record.fresh&&(kind==='issue'?!!reason&&!blockedReason:kind==='claim'?reference.trim().length>0&&!blockedClaim:false);
++ const stateLabel=t(record.status==='AGENT_ASSIGNED'?'assignedState':record.status==='PROCESSING'?'processingState':record.status==='PAYOUT_CLAIMED'?'claimedState':'frozenState');
++ const complete=(action:WithdrawalReviewKind)=>{setResult({kind:action,reference:record.reference});setKind(null);};
++ const ownerContext=JSON.stringify([record,kind,t('cancelConsequence'),t('redirectConsequence'),t('selectReason'),t('unpaidWarning'),t('claimConsequence'),affirmation,...record.reasons.map(value=>[value.id,value.label??t(value.labelKey),t(value.categoryKey)])]);
++ return <section id="withdrawal-dialog-examples" className="panel spaced-panel"><h2 ref={heading} tabIndex={-1}>{t('heading')}</h2>
++  {!scoped?<Notice title={t('removedTitle')}>{t('removedBody')}</Notice>:<><p>{t('intro')}</p>{!fixture&&<ChoiceField label={t('scenario')} value={choice} onChange={value=>setChoice(value as keyof typeof withdrawalFixtures)} options={(Object.keys(withdrawalFixtures) as (keyof typeof withdrawalFixtures)[]).map(value=>({value,label:t(value)}))}/>}
++   <StatusBadge label={stateLabel}/><dl><dt>{t('reference')}</dt><dd>{record.reference}</dd><dt>{t('amount')}</dt><dd>{formatMoney(record.amount,record.currency)}</dd><dt>{t('method')}</dt><dd>{t('bank')}</dd></dl>
++   {actions.length>0&&<><p>{t('destination')}</p><MaskedValue masked={record.maskedDestination} label={t('reveal')}/><p className="hint">{t('revealGate')}</p></>}
++   {!record.fresh&&<Notice title={t('staleTitle')} tone="warning">{t('staleBody')}</Notice>}
++   {actions.length>0?<div className="inline">{actions.map(action=><Button key={action} disabled={!record.fresh} onClick={()=>{if(action==='start'){if(scoped&&record.fresh&&actions.includes('start'))complete('start');}else setKind(action);}}>{t(`${action}Action`)}</Button>)}</div>:<Notice title={stateLabel}>{t('lockedBody')}</Notice>}
++   <p role="status" aria-label={t('resultLabel')}>{result?t('result',{kind:t(`${result.kind}Kind`),reference:result.reference}):''}</p>
++  </>}
++  <DangerousDialog open={kind!==null&&actionable&&actions.includes(kind)} reviewedContextId={ownerContext} editableContextId={JSON.stringify([selected,reference,note,consequence])} title={t(kind==='claim'?'claimTitle':'issueTitle')} consequence={consequence} affirmation={affirmation} auditNotice={t('audit')} cancelLabel={t('cancel')} confirmLabel={t('confirm')} confirmDisabled={!canReview}
++   context={scoped?<><p><strong>{record.reference} · {formatMoney(record.amount,record.currency)}</strong></p><p>{record.maskedDestination} · {t('bank')}</p>
++    {kind==='issue'?<>{processing&&<Button onClick={()=>setKind('claim')}>{t('instead')}</Button>}<fieldset style={{minInlineSize:0}}><legend>{t('reasonLabel')}</legend>{categories.map(category=><fieldset key={category} style={{minInlineSize:0}}><legend>{t(category)}</legend>{reasons.filter(value=>value.categoryKey===category).map(value=><label className="check-label" key={value.id}><input type="radio" name={reasonName} value={value.id} checked={selected===value.id} onChange={()=>setSelected(value.id)}/><span>{value.label??t(value.labelKey)} <StatusBadge label={t(value.action==='CANCEL'?'cancelOutcome':'redirectOutcome')}/></span></label>)}</fieldset>)}</fieldset>{selected&&!reason&&<Notice title={t('missingReason')} tone="warning"/>}<Field label={t('note')} hint={t('noteHint')} value={note} onChange={event=>setNote(event.target.value)}/></>:<>{reference.length>0&&!reference.trim()&&<ErrorSummary title={t('referenceErrorTitle')} errors={[{id:fieldId,text:t('referenceRequired')}]}/>}<Field id={fieldId} label={t('referenceLabel')} hint={t('referenceHint')} required value={reference} onChange={event=>setReference(event.target.value)} error={reference.length>0&&!reference.trim()?t('referenceRequired'):record.problem==='EXTERNAL_REFERENCE_ALREADY_USED'?problem?.title:undefined}/><p>{t('realReference')}</p><p>{t(record.proofRequired?'proofRequired':'proofOptional')}</p></>}
++    {problem&&(kind==='claim'||blockedReason)&&<Notice title={problem.title} tone="warning"><p>{problem.guidance}</p><details><summary>{t('supportDetails')}</summary><p>{problem.supportCorrelationId}</p></details></Notice>}
++    {!record.fresh&&<Notice title={t('staleTitle')} tone="warning">{t('staleBody')}</Notice>}
++   </>:null}
++   onClose={()=>setKind(null)} onConfirm={()=>{if(canReview&&kind)complete(kind);}}/>
++ </section>;
++}
+
+--- REQ016/frontend/tests/browser/withdrawal-dialogs.spec.ts
++++ REQ017/frontend/tests/browser/withdrawal-dialogs.spec.ts
+@@ -0,0 +1,54 @@
++import {test as base,expect} from '@playwright/test';
++import AxeBuilder from '@axe-core/playwright';
++import {undersizedTargets} from './target-audit';
++const url='http://127.0.0.1:4320',twice=(text:string)=>`${text} ${text}`;
++const test=base.extend<{clientErrors:void}>({clientErrors:[async({page},use)=>{const errors:string[]=[];page.on('pageerror',error=>errors.push(error.message));page.on('console',message=>{if(message.type()==='error')errors.push(message.text());});await page.route('**/favicon.ico',route=>route.fulfill({status:204}));await use();expect(errors).toEqual([]);},{auto:true}]});
++
++test('assigned actions remain local and reason rows show configured outcomes without non-agent choices',async({page})=>{
++ await page.goto(`${url}/?withdrawal=assigned`);const section=page.locator('#withdrawal-dialog-examples');await expect(section.getByRole('button',{name:'Review payout reference',exact:true})).toHaveCount(0);await section.getByRole('button',{name:'Review start processing',exact:true}).click();await expect(section.getByText('Assigned',{exact:true})).toBeVisible();await expect(section.getByRole('status')).toContainText('No withdrawal command or financial action was submitted.');
++ await page.evaluate(()=>window.dispatchEvent(new CustomEvent('fixture-withdrawal-update',{detail:{copy:{result:'Current {kind} review for {reference}',startKind:'start'}}})));await expect(section.getByRole('status')).toHaveText('Current start review for WD-LOCAL-ASSIGNED');
++ await section.getByRole('button',{name:'Review report issue',exact:true}).click();const dialog=page.getByRole('dialog');await expect(dialog.getByRole('radio')).toHaveCount(2);await expect(dialog.getByRole('group',{name:'Player details',exact:true})).toBeVisible();await expect(dialog.getByRole('group',{name:'Agent',exact:true})).toBeVisible();
++ for(const code of ['ROUTING_EXHAUSTED','AGENT_UNAVAILABLE_SYSTEM','HOLD_HORIZON_SYSTEM','PLAYER_CANCELLED_SYSTEM','PROVIDER_HOLD_REVOKED_SYSTEM'])expect(await dialog.locator(`input[value="reason-local-${code}"]`).count()).toBe(0);
++ await dialog.getByRole('radio',{name:'Invalid account number Cancel withdrawal',exact:true}).check();await expect(dialog).toHaveAccessibleDescription(/cancels the withdrawal/);await expect(dialog.getByText(/Have you already sent money/)).toHaveCount(0);await dialog.getByRole('checkbox',{name:'I reviewed the configured outcome for this reason.',exact:true}).check();await expect(dialog.getByRole('button',{name:'Complete local withdrawal review',exact:true})).toBeEnabled();
++});
++
++test('processing warning and unpaid affirmation survive reason changes without stale consent or radio focus loss',async({page})=>{
++ await page.goto(`${url}/?withdrawal=processing`);await page.locator('#withdrawal-dialog-examples').getByRole('button',{name:'Review report issue',exact:true}).click();const dialog=page.getByRole('dialog'),confirm=dialog.getByRole('button',{name:'Complete local withdrawal review',exact:true});
++ await expect(dialog).toHaveAccessibleDescription(/Have you already sent money for this withdrawal\? If yes, do not cancel or redirect. Enter the payout transaction reference instead./);const invalid=dialog.getByRole('radio',{name:'Invalid account number Cancel withdrawal',exact:true}),unable=dialog.getByRole('radio',{name:'Agent unable to process Redirect withdrawal',exact:true});await invalid.check();await expect(confirm).toBeDisabled();await dialog.getByRole('checkbox',{name:'I have NOT sent money.',exact:true}).check();await expect(confirm).toBeEnabled();
++ await unable.check();await expect(unable).toBeFocused();await expect(dialog.getByRole('checkbox')).not.toBeChecked();await expect(confirm).toBeDisabled();await expect(dialog).toHaveAccessibleDescription(/redirects the withdrawal/);await page.keyboard.press('ArrowUp');await expect(invalid).toBeChecked();await expect(invalid).toBeFocused();await expect(dialog.getByRole('checkbox')).not.toBeChecked();
++ await dialog.getByRole('checkbox').check();const note=dialog.getByRole('textbox',{name:'Optional review note',exact:true});await note.fill('Verified local context');await expect(note).toBeFocused();await expect(dialog.getByRole('checkbox')).not.toBeChecked();await expect(confirm).toBeDisabled();
++});
++
++test('already-paid path opens mandatory payout reference and completes only a local review',async({page})=>{
++ await page.goto(`${url}/?withdrawal=processing`);const section=page.locator('#withdrawal-dialog-examples'),opener=section.getByRole('button',{name:'Review report issue',exact:true});await opener.click();await page.getByRole('dialog').getByRole('button',{name:'Enter payout reference instead',exact:true}).click();const dialog=page.getByRole('dialog'),input=dialog.getByRole('textbox',{name:'Payout transaction reference',exact:true}),confirm=dialog.getByRole('button',{name:'Complete local withdrawal review',exact:true});await expect(dialog.getByRole('button',{name:'Cancel',exact:true})).toBeFocused();await expect(confirm).toBeDisabled();await expect(input).toHaveAccessibleDescription(/including any letters or separators/);await expect(dialog.getByText('The reference must be the real transaction ID. Duplicates are rejected.',{exact:true})).toBeVisible();
++ await input.fill('   ');await expect(input).toHaveAttribute('aria-invalid','true');await dialog.getByRole('link',{name:'Enter the real payout transaction reference.',exact:true}).click();await expect(input).toBeFocused();await input.fill('TX-LOCAL-717');await expect(confirm).toBeDisabled();await dialog.getByRole('checkbox').check();await confirm.click();await expect(dialog).not.toBeVisible();await expect(opener).toBeFocused();await expect(section.getByText('Processing',{exact:true})).toBeVisible();await expect(section.getByRole('status')).toContainText('payout-reference');
++});
++
++test('duplicate payout reference is a hard error and required proof keeps review blocked',async({page})=>{
++ await page.goto(`${url}/?withdrawal=duplicate`);const section=page.locator('#withdrawal-dialog-examples');await section.getByRole('button',{name:'Review payout reference',exact:true}).click();const dialog=page.getByRole('dialog'),input=dialog.getByRole('textbox',{name:'Payout transaction reference',exact:true}),confirm=dialog.getByRole('button',{name:'Complete local withdrawal review',exact:true});await input.fill('TX-LOCAL-RECEIPT');await dialog.getByRole('checkbox').check();await expect(input).toHaveAttribute('aria-invalid','true');await expect(confirm).toBeDisabled();await confirm.dispatchEvent('click');await expect(dialog).toBeVisible();await dialog.getByText('Support details',{exact:true}).click();await expect(dialog.getByText('fixture-withdrawal-support',{exact:true})).toBeVisible();
++ await page.evaluate(()=>window.dispatchEvent(new CustomEvent('fixture-withdrawal-update',{detail:{patch:{problem:undefined,resourceVersion:'2',proofRequired:true}}})));await expect(input).toHaveValue('TX-LOCAL-RECEIPT');await expect(dialog.getByRole('checkbox')).not.toBeChecked();await dialog.getByRole('checkbox').check();await expect(confirm).toBeDisabled();await expect(dialog.getByText(/requires proof/)).toBeVisible();
++ await page.evaluate(()=>window.dispatchEvent(new CustomEvent('fixture-withdrawal-update',{detail:{patch:{resourceVersion:'3',proofRequired:false}}})));await expect(dialog.getByRole('checkbox')).not.toBeChecked();await dialog.getByRole('checkbox').check();await expect(confirm).toBeEnabled();
++});
++
++test('reason-version refresh shows changed outcome and never reuses confirmation or selects an inactive reason',async({page})=>{
++ await page.goto(`${url}/?withdrawal=changed`);await page.locator('#withdrawal-dialog-examples').getByRole('button',{name:'Review report issue',exact:true}).click();const dialog=page.getByRole('dialog'),confirm=dialog.getByRole('button',{name:'Complete local withdrawal review',exact:true});await dialog.getByRole('radio',{name:'Agent unable to process Redirect withdrawal',exact:true}).check();await dialog.getByRole('checkbox').check();await expect(confirm).toBeDisabled();await expect(dialog.getByText('The available reasons changed',{exact:true})).toBeVisible();
++ await page.evaluate(()=>window.dispatchEvent(new CustomEvent('fixture-withdrawal-update',{detail:{patch:{problem:undefined,reasons:[{id:'reason-local-unable',code:'AGENT_UNABLE_TO_PROCESS',version:'2',labelKey:'agentUnable',categoryKey:'agentCategory',action:'CANCEL',active:true}]}}})));await expect(dialog.getByRole('button',{name:'Cancel',exact:true})).toBeFocused();await expect(dialog.getByRole('radio',{name:'Agent unable to process Cancel withdrawal',exact:true})).toBeChecked();await expect(dialog.getByRole('checkbox')).not.toBeChecked();await expect(confirm).toBeDisabled();await dialog.getByRole('checkbox').check();await expect(confirm).toBeEnabled();
++ await page.evaluate(()=>window.dispatchEvent(new CustomEvent('fixture-withdrawal-update',{detail:{patch:{reasons:[{id:'reason-local-unable',code:'AGENT_UNABLE_TO_PROCESS',version:'3',labelKey:'agentUnable',categoryKey:'agentCategory',action:'CANCEL',active:false},{id:'reason-local-invalid',code:'INVALID_ACCOUNT_NUMBER',version:'2',labelKey:'invalidAccount',categoryKey:'playerCategory',action:'REDIRECT',active:true}]}}})));await expect(dialog.getByRole('radio')).toHaveCount(0);await expect(confirm).toBeDisabled();await expect(dialog.getByText(/previously selected reason is unavailable/)).toBeVisible();
++});
++
++test('record switching invalidates unsupported review and removed scope purges fields and draft',async({page})=>{
++ await page.goto(`${url}/?withdrawal=processing`);const section=page.locator('#withdrawal-dialog-examples');await section.getByRole('button',{name:'Review payout reference',exact:true}).click();await page.getByRole('dialog').getByRole('textbox').fill('TX-LOCAL-PRIVATE');await page.getByRole('dialog').getByRole('checkbox').check();
++ await page.evaluate(()=>window.dispatchEvent(new CustomEvent('fixture-withdrawal-update',{detail:{case:'assigned'}})));await expect(page.getByRole('dialog')).not.toBeVisible();await expect(section.getByRole('heading',{name:'Withdrawal dialog states',exact:true})).toBeFocused();await expect(section.getByRole('button',{name:'Review payout reference',exact:true})).toHaveCount(0);
++ await page.evaluate(()=>window.dispatchEvent(new CustomEvent('fixture-withdrawal-update',{detail:{case:'processing'}})));await section.getByRole('button',{name:'Review payout reference',exact:true}).click();await page.getByRole('dialog').getByRole('textbox').fill('TX-LOCAL-PRIVATE');await page.evaluate(()=>window.dispatchEvent(new CustomEvent('fixture-withdrawal-update',{detail:{patch:{scope:'removed',resourceVersion:'2'}}})));await expect(page.getByRole('dialog')).not.toBeVisible();await expect(section.getByRole('heading',{name:'Withdrawal dialog states',exact:true})).toBeFocused();expect(await section.textContent()).not.toContain('WD-LOCAL-PROCESSING');expect(await section.textContent()).not.toContain('1234');await expect(section.getByRole('textbox')).toHaveCount(0);
++ await page.evaluate(()=>window.dispatchEvent(new CustomEvent('fixture-withdrawal-update',{detail:{patch:{scope:'available',resourceVersion:'3'}}})));await section.getByRole('button',{name:'Review payout reference',exact:true}).click();await expect(page.getByRole('dialog').getByRole('textbox')).toHaveValue('');await expect(page.getByRole('dialog').getByRole('checkbox')).not.toBeChecked();
++});
++
++test('claimed and frozen agent cards have no actions, destination reveal or investigation controls',async({page})=>{
++ await page.goto(`${url}/?withdrawal=claimed`);const section=page.locator('#withdrawal-dialog-examples');for(const value of ['claimed','frozen']){await page.evaluate(kind=>window.dispatchEvent(new CustomEvent('fixture-withdrawal-update',{detail:{case:kind}})),value);await expect(section.getByRole('button')).toHaveCount(0);await expect(section.getByText('This withdrawal is read-only on the agent surface.',{exact:true})).toBeVisible();await expect(section.getByText('Payout destination',{exact:true})).toHaveCount(0);await expect(section.getByRole('radio')).toHaveCount(0);expect(await section.textContent()).not.toContain('Verified PAID');}
++});
++
++for(const width of [390,800,1280])test(`withdrawal dialogs ${width}px preserve expanded consequences, keyboard targets and focus`,async({page},info)=>{
++ await page.setViewportSize({width,height:900});await page.emulateMedia({reducedMotion:'reduce'});await page.goto(`${url}/?withdrawal=processing&expanded`);const section=page.locator('#withdrawal-dialog-examples');
++ for(const [kind,label] of [['issue','Review report issue'],['claim','Review payout reference']]){const opener=section.getByRole('button',{name:twice(label),exact:true});await opener.click();const dialog=page.getByRole('dialog');await expect(dialog.getByRole('button',{name:twice('Cancel'),exact:true})).toBeFocused();if(kind==='issue'){await dialog.getByRole('radio',{name:`${twice('Invalid account number')} ${twice('Cancel withdrawal')}`,exact:true}).check();await dialog.getByRole('textbox',{name:twice('Optional review note'),exact:true}).fill('Local review');}else await dialog.getByRole('textbox',{name:twice('Payout transaction reference'),exact:true}).fill('TX-LOCAL-717');
++  expect(await undersizedTargets(page)).toEqual([]);expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);const audit=await new AxeBuilder({page}).withTags(['wcag2a','wcag2aa','wcag21aa']).analyze();expect(audit.violations.filter(v=>v.impact==='serious'||v.impact==='critical')).toEqual([]);await page.keyboard.press('Tab');await page.keyboard.press('Tab');const cancel=dialog.getByRole('button',{name:twice('Cancel'),exact:true});await expect(cancel).toBeFocused();const box=await cancel.boundingBox();expect(box?.y).toBeGreaterThanOrEqual(0);expect((box?.y??0)+(box?.height??0)).toBeLessThanOrEqual(901);await dialog.screenshot({path:info.outputPath(`withdrawal-${kind}-${width}.png`)});await page.keyboard.press('Escape');await expect(dialog).not.toBeVisible();await expect(opener).toBeFocused();}
++});
+
+--- REQ016/frontend/tests/harness/dialog/main.tsx
++++ REQ017/frontend/tests/harness/dialog/main.tsx
+@@ -1,3 +1,4 @@
++import {WithdrawalHarness} from './WithdrawalHarness';
+ import {DepositHarness} from './DepositHarness';
+ import {ChildCopyHarness} from './ChildCopyHarness';
+ import {AppCopyHarness} from './AppCopyHarness';
+@@ -19,4 +20,4 @@
+    affirmation="I reviewed this exact context" auditNotice="Synthetic component test; no request is sent." cancelLabel="Cancel" confirmLabel="Confirm current preview" onClose={()=>setOpen(false)} onConfirm={()=>{setConfirmations(n=>n+1);setOpen(false);}}/>
+  </main>;
+ }
+-createRoot(document.getElementById('root')!).render(new URLSearchParams(location.search).has('deposit')?<React.StrictMode><DepositHarness/></React.StrictMode>:new URLSearchParams(location.search).has('childcopy')?<React.StrictMode><ChildCopyHarness/></React.StrictMode>:new URLSearchParams(location.search).has('appcopy')?<AppCopyHarness/>:new URLSearchParams(location.search).has('typed')?<TypedHarness/>:new URLSearchParams(location.search).has('collection')?<CollectionRepairHarness/>:<React.StrictMode>{new URLSearchParams(location.search).has('combobox')?<ComboboxHarness/>:<Harness/>}</React.StrictMode>);
++createRoot(document.getElementById('root')!).render(new URLSearchParams(location.search).has('withdrawal')?<React.StrictMode><WithdrawalHarness/></React.StrictMode>:new URLSearchParams(location.search).has('deposit')?<React.StrictMode><DepositHarness/></React.StrictMode>:new URLSearchParams(location.search).has('childcopy')?<React.StrictMode><ChildCopyHarness/></React.StrictMode>:new URLSearchParams(location.search).has('appcopy')?<AppCopyHarness/>:new URLSearchParams(location.search).has('typed')?<TypedHarness/>:new URLSearchParams(location.search).has('collection')?<CollectionRepairHarness/>:<React.StrictMode>{new URLSearchParams(location.search).has('combobox')?<ComboboxHarness/>:<Harness/>}</React.StrictMode>);
+
+--- REQ016/frontend/tests/harness/dialog/WithdrawalHarness.tsx
++++ REQ017/frontend/tests/harness/dialog/WithdrawalHarness.tsx
+@@ -0,0 +1,12 @@
++import {useEffect,useState} from 'react';
++import {App} from '../../../apps/agent-portal/src/App';
++import {withdrawalCopy} from '../../../apps/agent-portal/src/withdrawal-copy';
++import {withdrawalFixtures,type WithdrawalReviewFixture} from '../../../apps/agent-portal/src/withdrawal-fixtures';
++type Update={case?:keyof typeof withdrawalFixtures;patch?:Partial<WithdrawalReviewFixture>;copy?:Partial<Record<keyof typeof withdrawalCopy,string>>};
++/** Test-only replacement of local owner-view fixtures and copy; no external service. */
++export function WithdrawalHarness(){
++ const params=new URLSearchParams(location.search),initial=params.get('withdrawal') as keyof typeof withdrawalFixtures;
++ const [fixture,setFixture]=useState<WithdrawalReviewFixture>(withdrawalFixtures[initial]??withdrawalFixtures.processing),[copy,setCopy]=useState<Partial<Record<keyof typeof withdrawalCopy,string>>>(params.has('expanded')?Object.fromEntries(Object.entries(withdrawalCopy).map(([key,value])=>[key,`${value} ${value}`])):{});
++ useEffect(()=>{const update=(event:Event)=>{const data=(event as CustomEvent<Update>).detail;if(data.case)setFixture(withdrawalFixtures[data.case]);if(data.patch)setFixture(value=>({...value,...data.patch}));if(data.copy)setCopy(data.copy);};window.addEventListener('fixture-withdrawal-update',update);return()=>window.removeEventListener('fixture-withdrawal-update',update);},[]);
++ return <App withdrawalFixture={fixture} withdrawalCopyPack={copy}/>;
++}

@@ -1,0 +1,2139 @@
+[
+  {
+    "id": "E1.03",
+    "title": "Implement typed settings, effective history and historical day windows",
+    "summary": "Persist financial configuration changes and validated effective UTC windows so caps and statements never depend on mutable current settings.",
+    "dependencies": [
+      "E1.02"
+    ],
+    "sources": [
+      "domains/01",
+      "domains/24",
+      "domains/20",
+      "database/01",
+      "database/02",
+      "api/03"
+    ],
+    "deliverables": [
+      "Typed settings validators, optimistic versions and append-only settings history.",
+      "Effective-setting resolver returning source version and binding time.",
+      "Stored reporting/cap day windows with timezone, local label and UTC bounds.",
+      "Timezone-change preview/validation contract with transition protection and audit."
+    ],
+    "steps": [
+      "Inventory every financially relevant setting and its consuming flow's snapshot moment from owner documents.",
+      "Persist each accepted edit with before/after, actor, version and effective time rather than updating history.",
+      "Resolve historical settings using the event/binding time supplied by the owning operation.",
+      "Schedule timezone changes no earlier than the next old-zone midnight and validate contiguous UTC windows.",
+      "Reject overlapping windows, omitted intervals, ambiguous duplicate labels and repeated edits during transition protection.",
+      "Expose the stricter inherited/new-window headroom inputs for the Limits module; do not move or rewrite prior consumption."
+    ],
+    "tests": [
+      "Changing expiry or reassignment settings leaves an already bound transaction fixture's snapshot unchanged.",
+      "A 23-hour and 25-hour local day each produces exactly one stored window.",
+      "Eastward and westward timezone changes cannot replenish current daily headroom.",
+      "An overlapping/duplicate-label transition is rejected with actionable validation detail.",
+      "Concurrent settings edits using one version allow one update and return stale-version feedback for the other."
+    ],
+    "ui_handoff": [
+      "Show current value, effective date, pending timezone change and historical version where relevant.",
+      "Timezone preview must display stored UTC boundaries and explain why a transition is refused; do not calculate historical membership in the browser."
+    ],
+    "boundary": "E1 stores and validates history; E3 Limits and E14 capture consumers perform their own serialized decisions against that history.",
+    "mapped_source_ids": [
+      "database/02",
+      "implementation/01",
+      "spec/agent_payment_platform_authoritative_v4_4_Final"
+    ]
+  },
+  {
+    "id": "E14.02",
+    "title": "Complete capture admission and historical scopes",
+    "summary": "Implement the 2.1 bounded complete-scope protocol against the actual primary database and pooler.",
+    "sources": [
+      "domains/20",
+      "database/01",
+      "database/02",
+      "backend/04",
+      "infrastructure/12",
+      "qa/06"
+    ],
+    "dependencies": [
+      "E14.01",
+      "E3"
+    ],
+    "deliverables": [
+      "PROVIDER_LINEAGE, FLOAT_CONTROL and FEED normalized scope resolvers.",
+      "Shared-writer/exclusive-capture admission and drain integration.",
+      "Immutable capture rows/control inputs, coverage evidence and atomic checkpoints.",
+      "Versioned row/byte policy, coalescing, cooldown, watchdog and uncertain-commit recovery."
+    ],
+    "steps": [
+      "Inventory all report-affecting writers from E3/E6/E7/E8/E13 and reject any bypass path before capture is enabled.",
+      "Resolve authenticated scope, full query range and historical day basis before admission; tenant safe_through cannot raise a query lower bound.",
+      "Plan indexed capture work and check advisory estimates without treating estimates as proof of completeness.",
+      "Acquire bounded exclusive transaction admission after prior writers drain; establish a fresh primary snapshot and strict-before-H cutoff.",
+      "Copy every included canonical row/control input and verify ordinal/count/byte completeness inside the gate.",
+      "Commit capture and checkpoint atomically; perform serialization, RFC8785 canonicalization and hashing after gate release.",
+      "Enforce actual ceilings, one attempt per tenant, coalescing, fair retry/cooldown and independent cancellation across multistatement/commit time.",
+      "Resolve uncertain outcome by stable capture ID on the primary; suspend affected capture attempts when release cannot be proven."
+    ],
+    "tests": [
+      "Old-day source finality corrections remain present after another scope advanced H.",
+      "Different credentials, filters and historical intervals require their own complete coverage.",
+      "An event exactly at old safe_through is included in the next applicable scan; an event at H belongs later.",
+      "Oversize aborts leave no partial capture/checkpoint and daily state remains CLOSING.",
+      "Concurrent request floods respect cooldown and do not starve financial writers.",
+      "Client crash or cancellation uncertainty cannot be reported as a proven rollback without primary evidence."
+    ],
+    "ui_handoff": [
+      "Expose capture pending, unavailable, too-large, retry-after and prior-FINAL availability to U14/U15.",
+      "Give safe range-narrowing guidance for feeds, never a silently truncated daily statement."
+    ],
+    "boundary": "No timestamp-only delta, outside-gate live backfill, partial FINAL day or elapsed-G completeness shortcut.",
+    "mapped_source_ids": [
+      "backend/04",
+      "database/02",
+      "database/05",
+      "implementation/01",
+      "spec/agent_payment_platform_authoritative_v4_4_Final"
+    ]
+  },
+  {
+    "id": "E14.03",
+    "title": "Daily revisions, canonical totals and correction notices",
+    "summary": "Publish and retain immutable complete daily statement revisions with durable discovery of corrections.",
+    "sources": [
+      "domains/20",
+      "api/02",
+      "api/05",
+      "security/03",
+      "docs-external/integration/01",
+      "docs-external/integration/fixtures/customization-exception-final-v2",
+      "docs-external/integration/fixtures/five-withdrawals-final-v2",
+      "docs-external/integration/fixtures/zero-activity-final-v2"
+    ],
+    "dependencies": [
+      "E14.02"
+    ],
+    "deliverables": [
+      "OPEN/CLOSING/FINAL publication state machinery and revision storage.",
+      "Independent exact-decimal totals and canonical allowlist/digest validation.",
+      "Correction-request version coverage and retained replacement notices.",
+      "Duplicate publication convergence and evidence-retention references.",
+      "Manual source-backed correction request with reports.statements.correct, current MFA and independent dual approval."
+    ],
+    "steps": [
+      "Store immutable historical window bounds and require H at or beyond the window end before FINAL.",
+      "Represent unavailable preview as unavailable with null totals/digest rather than a false zero day.",
+      "Independently derive row_count and all status/finality totals from captured rows before hashing.",
+      "Use the canonical allowlist and RFC8785 then SHA-256 exactly; exclude live risk/staff/PII/reversal projection fields.",
+      "Publish the first FINAL as revision 1; later complete replacements carry supersedes_revision and immutable notices.",
+      "Implement api/05 §9.1 POST /backoffice/v1/statements/{publication_id}/corrections with revision, source_type, source_ref, source_version, reason and evidence_refs, Idempotency-Key, current permission/MFA and independent checker. Seal approved source-backed recapture intent; never accept arbitrary replacement canonical rows.",
+      "At manual correction execution recheck actor authority, lineage/scope, publication revision, source version and any applicable current correction policy/evidence. Stale or changed facts require owner-governed refusal/reproposal; approval is not an editing bypass.",
+      "Clear only correction requests whose approved source versions are demonstrably included in the capture.",
+      "Preserve previous revisions and their referenced captures; new source changes after capture remain pending.",
+      "Make public consumers replace the previous day's contribution atomically rather than add both revisions."
+    ],
+    "tests": [
+      "All three release fixtures match schema, independent totals and digest.",
+      "Changing a row with stale totals fails even after recalculating a digest.",
+      "A proven zero day has real zero totals and digest; absent coverage does not.",
+      "Correction arriving between capture and publication survives for the next revision.",
+      "Old revisions remain byte-identical after live finality changes.",
+      "Duplicate publication/notices never trigger player credit or debit.",
+      "Manual replacement fails with missing permission/MFA, self-checker, changed source/revision/scope or changed applicable policy/evidence; no arbitrary row or financial mutation occurs."
+    ],
+    "ui_handoff": [
+      "U14 distinguishes open/closing/final, preview availability, active revision and pending replacement.",
+      "Show exact download revision and immutable correction reasons with notice discovery."
+    ],
+    "boundary": "Statement replacement is evidence publication, never a second financial posting.",
+    "mapped_source_ids": [
+      "api/05",
+      "database/02",
+      "database/05",
+      "implementation/01",
+      "spec/agent_payment_platform_authoritative_v4_4_Final"
+    ]
+  },
+  {
+    "id": "E14.04",
+    "title": "Reconciliation feeds and revision-bound pagination",
+    "summary": "Serve authenticated tenant/lineage feed queries and statement notices from retained snapshots.",
+    "sources": [
+      "api/02",
+      "api/08",
+      "api/10",
+      "docs-external/integration/01",
+      "docs-external/integration/02",
+      "docs-external/integration/14"
+    ],
+    "dependencies": [
+      "E14.03",
+      "E5"
+    ],
+    "deliverables": [
+      "v2 feed/statement/notice endpoints matching packaged OpenAPI.",
+      "Opaque query/scope/revision-bound keyset cursors.",
+      "Credential lineage isolation and immutable traversal semantics.",
+      "Expiry, retention, safe error and rate-limit behavior."
+    ],
+    "steps": [
+      "Implement exact endpoint/query/response contracts from api/02 and external OpenAPI; preserve v1 checkout/callback compatibility.",
+      "Bind scope and credential lineage from verified credentials rather than client-supplied tenant identity.",
+      "Normalize filter/range once and bind every page to its capture or explicit statement revision.",
+      "Validate cursor tampering, expiry, query mismatch and scope mismatch with the source error catalog.",
+      "Apply documented range/page limits separately from full-capture capacity ceilings.",
+      "Retain public publication evidence longer than feed-only snapshots where artifacts still reference it.",
+      "Implement durable notice polling with resumable cursor and duplicate-safe consumption examples."
+    ],
+    "tests": [
+      "Pagination during new finality or correction events contains one consistent snapshot/revision.",
+      "A cursor cannot move to another tenant, lineage, direction, range or revision.",
+      "Expired feed-only data does not delete evidence referenced by published statements.",
+      "Replaying notice pages allows a client to converge without double counting.",
+      "Known oversized scope and transient contention return different documented retry guidance."
+    ],
+    "ui_handoff": [
+      "U5/U14 expose credential capability, selected revision, retention and safe download failures.",
+      "Integration documentation includes full traversal and replace-on-notice examples."
+    ],
+    "boundary": "A response page-size limit is not a full capture size budget or completeness guarantee.",
+    "mapped_source_ids": [
+      "database/02",
+      "implementation/01",
+      "spec/agent_payment_platform_authoritative_v4_4_Final"
+    ]
+  },
+  {
+    "id": "E14.05",
+    "title": "Tenant float control and period closing",
+    "summary": "Reconstruct historical opening, movements, closing and memo facts from complete daily evidence.",
+    "sources": [
+      "domains/26",
+      "domains/20",
+      "domains/05",
+      "domains/06",
+      "domains/30",
+      "domains/31",
+      "database/03"
+    ],
+    "dependencies": [
+      "E14.03"
+    ],
+    "deliverables": [
+      "Tenant control projection and historical cutoff evidence contracts.",
+      "Daily closing artifact with exact control identity and memo lines.",
+      "Period assembly from pinned complete daily artifacts.",
+      "Rebuild, drift detector and statement correction integration."
+    ],
+    "steps": [
+      "Implement the exact control identity from domains/26, distinguishing external funding from internal transfers.",
+      "Prove opening and cutoff balances from retained history; current mutable account state is insufficient.",
+      "Capture outstanding/posting/write-off/recovery memo facts on their own documented event bases.",
+      "Keep transfer legs net zero at tenant level while separately showing recipient PendingReversal recovery.",
+      "Assemble monthly/period results outside the gate from a complete contiguous retained daily manifest including proven zero days, with explicit incomplete-day handling.",
+      "Sum movement columns only; take opening from the first boundary and closing liability and stock memo values from the final boundary. Never sum daily balances or outstanding-debt stocks as period movement.",
+      "Persist the month's immutable constituent capture/revision IDs and digests, output revision and replacement link in governed report/export metadata. Do not fabricate a monthly statement_day_windows day or reuse daily publication schema as a month.",
+      "Make projector rebuild idempotent and reconcile it to full ledger replay and obligation evidence.",
+      "Route valid later source changes into explicit replacement artifacts rather than overwriting closed history."
+    ],
+    "tests": [
+      "Opening plus classified movements equals closing to exact currency scale.",
+      "A transfer has zero tenant net movement while recipient recovery is shown separately.",
+      "Write-off alters obligation memo totals without altering float liability.",
+      "Missing opening basis or an incomplete daily artifact prevents a complete period claim.",
+      "Later mutation of present balances cannot change a downloaded historical close.",
+      "Two days with closing balance 100 then 150 yield final stock 150, not 250; movement is derived separately and zero days remain in the contiguous manifest.",
+      "A replaced daily constituent creates a traced new period artifact without changing earlier issued contents; unretained constituents prevent issuance."
+    ],
+    "ui_handoff": [
+      "U14 shows opening/movement/closing identity, independent memo lines and incomplete source days.",
+      "Period export identifies the exact revisions of contributing daily statements."
+    ],
+    "boundary": "FloatControl is a read-side projection, not a second ledger or an inferred current-balance snapshot.",
+    "mapped_source_ids": [
+      "database/02",
+      "implementation/01",
+      "spec/agent_payment_platform_authoritative_v4_4_Final"
+    ]
+  },
+  {
+    "id": "E16.03",
+    "title": "Concurrency and crash-window proof",
+    "summary": "Exercise named races with actual concurrent transactions and process interruptions.",
+    "sources": [
+      "qa/05",
+      "qa/06",
+      "backend/04",
+      "database/01",
+      "domains/30",
+      "domains/31",
+      "domains/20"
+    ],
+    "dependencies": [
+      "E16.01"
+    ],
+    "deliverables": [
+      "Deterministic multiprocess race harness and barrier schedules.",
+      "Complete named-race results including release 2.0 and R54–R58.",
+      "Crash injection around provider phases, approval consumption and capture/publication.",
+      "Post-run full ledger replay, obligation and artifact consistency evidence."
+    ],
+    "steps": [
+      "Implement every named race in qa/06 using independent database sessions and controlled barriers.",
+      "Run both winner orders for confirmation/expiry, redirect/claim, credit/reversal, write-off/recovery and transfer/correction races.",
+      "Exercise canonical two-account ordering with concurrent hierarchy changes and recipient debt evaluation.",
+      "Inject crashes before/after financial commit, provider success, outbox publish, capture commit and notice publication.",
+      "Prove one-effect identity survives request-cache expiry, retry and duplicate job/callback delivery.",
+      "Include historical corrections, new lineage/filter requests and exact cutoff equality from R54–R58.",
+      "After each schedule replay ledgers, validate state/coupling/approvals and inspect complete capture/checkpoint outcomes."
+    ],
+    "tests": [
+      "100-way routing cannot reserve more than AVAILABLE.",
+      "Redirect versus payout claim cannot produce two valid payers.",
+      "Transfer and full correction always have equal opposite atomic legs.",
+      "Write-off and Flow-23 recovery never both resolve one obligation.",
+      "Interrupted capture cannot advance a partial checkpoint or publish partial FINAL.",
+      "Passing a race requires expected end state plus zero invariant drift, not absence of exceptions."
+    ],
+    "ui_handoff": [
+      "U16 receives retry/conflict/recovery-state scenarios driven by actual backend race outcomes.",
+      "Browser confirmation never substitutes for database one-effect proof."
+    ],
+    "boundary": "Do not replace concurrency tests with sequential mocks or loosen locks to make test timing pass.",
+    "mapped_source_ids": [
+      "backend/04",
+      "database/05",
+      "implementation/01",
+      "spec/agent_payment_platform_authoritative_v4_4_Final"
+    ]
+  },
+  {
+    "id": "E6.04",
+    "title": "Exact confirmation, provider finality and recovery",
+    "summary": "Implement Flow 2 and Flow 6 around the committed hold boundary and one shared finality closure.",
+    "dependencies": [
+      "E6.03"
+    ],
+    "sources": [
+      "domains/07",
+      "domains/19",
+      "backend/04",
+      "api/08",
+      "database/03",
+      "qa/05",
+      "qa/08",
+      "qa/12"
+    ],
+    "deliverables": [
+      "Exact-confirm command swapping ACTIVE exposure to a full hard hold.",
+      "Persisted provider credit intent with stable operation idempotency.",
+      "Shared callback/request/recovery finality closure and definitive-failure support case.",
+      "PNF command releasing exposure without ledger or provider credit."
+    ],
+    "steps": [
+      "Under admission and canonical locks revalidate assignee/lifecycle and CAS PAYMENT_SUBMITTED.",
+      "Convert the full exposure to the same-amount hold and persist provider operation before any network request.",
+      "Commit Phase A, execute FakeProvider credit outside all financial closures, then reacquire admission/locks for Phase C.",
+      "On success append exactly one DEPOSIT_DEBIT, consume hold and publish CONFIRMED atomically.",
+      "On ambiguity keep the hold, use RECOVERY_PENDING and the E5 stronger-artifact/status-lookup recovery contract.",
+      "Reach FAILED_PROVIDER only on permitted definitive evidence; release its hold, mark registry TERMINAL_FAILED and open mandatory support case/alert.",
+      "Implement PNF as an explicit verified outcome with exposure release and no financial posting; never use it to dispose of received cash."
+    ],
+    "tests": [
+      "Crash after intent commit but before network resumes the same persisted operation.",
+      "Crash after provider success before Phase C recovers one debit only.",
+      "Callback versus recovery versus HTTP finality races produce one CONFIRMED effect.",
+      "Ambiguous and uncorroborated COMPLETED_ONLY outcomes retain hold and never become FAILED_PROVIDER.",
+      "PNF leaves ledger and provider credit count unchanged.",
+      "A later success artifact after true FAILED_PROVIDER opens contradiction review and cannot auto-post after hold release."
+    ],
+    "ui_handoff": [
+      "Expose exact confirmation review with amount/account context and server action eligibility.",
+      "Map provider credit/recovery pending to player-safe confirmation progress while staff sees the evidence/recovery timeline."
+    ],
+    "boundary": "No external calls inside financial DB closures; provider receipt ACK semantics cannot be mistaken for financial finality.",
+    "mapped_source_ids": [
+      "backend/04",
+      "implementation/01",
+      "spec/agent_payment_platform_authoritative_v4_4_Final"
+    ]
+  },
+  {
+    "id": "E6.07",
+    "title": "PSP callback mode and provider reversal cases",
+    "summary": "Support capability-gated deposit callbacks and typed provider reversal evidence without reopening deposit finality.",
+    "dependencies": [
+      "E6.06"
+    ],
+    "sources": [
+      "domains/07",
+      "domains/25",
+      "domains/19",
+      "backend/04",
+      "api/07",
+      "api/05",
+      "qa/08"
+    ],
+    "deliverables": [
+      "Effective PSP-mode capability/feature gate for new deposits.",
+      "Reversal event validator and REPORTED case linkage for confirmed deposits.",
+      "Dual-controlled full Flow 21 re-credit and evidence-based NO_RECREDIT outcome.",
+      "Staff reversal notification/report dimensions and source-version correction request."
+    ],
+    "steps": [
+      "Enable new PSP deposits only when declared ACK/status lookup semantics prove financial finality; OFF leaves in-flight completion intact.",
+      "Reuse the finality closure for authenticated inbox-deduplicated callback results.",
+      "Validate reversal original reference, tenant lineage, amount/currency, event reference and timestamp before case application.",
+      "CAS NONE to REPORTED and open durable case/evidence record without ledger writes or immediate agent notification.",
+      "Treat reversal before deposit finality or content mismatch as contradiction evidence, never automatic financial repair.",
+      "For agent re-credit require two distinct approvals, MFA and evidence, lock deposit before account, apply full Flow 21 reversal of original DEPOSIT_DEBIT and run Flow 23 for a frozen recipient.",
+      "Keep deposit CONFIRMED and publish only permitted reversal-status transitions, reporting correction request and resolution notification."
+    ],
+    "tests": [
+      "RECEIVED_ONLY without a finality lookup mechanism cannot enable PSP deposits.",
+      "Duplicate valid reversal events create one case; another event for the same original is superseded.",
+      "Wrong amount/currency/tenant stays MISMATCH with no ledger or state application.",
+      "Reversal intake makes zero ledger writes and leaves CONFIRMED unchanged.",
+      "Re-credit racing direct reversal of the same debit yields one full reversal only.",
+      "Re-credit into RISK_FROZEN runs obligation recovery in the same commit; NO_RECREDIT posts nothing."
+    ],
+    "ui_handoff": [
+      "Provide staff case timeline, immutable provider evidence, separate verdicts and approval status.",
+      "Agent receives a balance/status projection only after the authorized resolution; player terminal status remains truthful."
+    ],
+    "boundary": "Deposit reversals use Flow 21, never withdrawal Flow 24. E13 later expands the minimal durable case contract into the full Fraud Center; real provider semantics remain E17-gated.",
+    "mapped_source_ids": [
+      "backend/04",
+      "database/02",
+      "implementation/01",
+      "spec/agent_payment_platform_authoritative_v4_4_Final"
+    ]
+  },
+  {
+    "id": "E7.10",
+    "title": "Hold horizon, renewal, revocation and release evidence",
+    "summary": "Complete the hold-lifetime regime and the state-by-state authenticated provider revocation behavior.",
+    "dependencies": [
+      "E7.09"
+    ],
+    "sources": [
+      "domains/10",
+      "domains/25",
+      "domains/19",
+      "backend/06",
+      "api/07",
+      "qa/04",
+      "qa/06",
+      "qa/08"
+    ],
+    "deliverables": [
+      "Continuous hold-horizon worker with capability-supported renewal.",
+      "State-by-revocation dispatcher and content-validation contradiction path.",
+      "Initial/redirect minimum-headroom gate fixtures shared with E10.",
+      "Complete withdrawal release/credit conservation and operational handoff evidence."
+    ],
+    "steps": [
+      "Snapshot hold_expires_at and reject routing candidates below tenant_min_hold_headroom in both stages.",
+      "Cancel held/assigned rows approaching horizon while hold is provably live; freeze PROCESSING; preserve post-payout protection.",
+      "Attempt renewal only where capability explicitly supports it, outside financial locks with persisted operation recovery.",
+      "Authenticate/deduplicate revocation and verify tenant/reference/amount/currency before applying any disposition.",
+      "HOLD_PENDING becomes HOLD_FAILED; held/assigned cancellation uses the event itself as finality and sends no release call.",
+      "PROCESSING freezes with PROVIDER_HOLD_REVOKED; claimed/confirm/recovery routes to Flow 24 with lapsed disposition.",
+      "Already frozen, exception, cancellation or terminal states retain revocation as case evidence without unauthorized transition.",
+      "Verify every actor/state/revocation path, concurrency race, finality-kind and writer-admission correction hook; deliver E10/E11/E14 consumer fixtures."
+    ],
+    "tests": [
+      "Every domains/25 state row has a revocation fixture with exactly the expected transition/no-op.",
+      "Revocation versus claim chooses freeze or later exception and never releases after payout.",
+      "Revocation cancellation records one release-grade event and makes zero provider release calls.",
+      "Insufficient hold horizon rejects initial and redirected candidates.",
+      "Horizon cancellation versus player cancel yields one cause and one release.",
+      "Revocation with wrong amount/currency is MISMATCH, P1 and no financial effect.",
+      "All terminal normal/exception credit states conserve exactly one credit across both types; cancelled paths have exactly one release-grade artifact."
+    ],
+    "ui_handoff": [
+      "Supply safe provider_cancelled/player_cancelled projections, staff horizon/renewal evidence and stale-action fixtures.",
+      "Mark live routing and delivery verification as downstream E10/E11 work while making all protection contracts executable now."
+    ],
+    "boundary": "No hold-horizon, emergency or revocation worker may auto-cancel frozen/claimed/exception states or treat provider occurrence time as admitted ledger/finality time.",
+    "mapped_source_ids": [
+      "backend/04",
+      "database/02",
+      "database/05",
+      "implementation/01",
+      "spec/agent_payment_platform_authoritative_v4_4_Final"
+    ]
+  },
+  {
+    "id": "E8.02",
+    "title": "Manual credit finality, supersede and provider reversals",
+    "summary": "Implement Flow 5 using the common financial phase pattern while retaining the separate manual-credit domain.",
+    "dependencies": [
+      "E8.01"
+    ],
+    "sources": [
+      "domains/09",
+      "domains/25",
+      "domains/24",
+      "backend/04",
+      "database/03",
+      "qa/05",
+      "qa/06"
+    ],
+    "deliverables": [
+      "Phase A manual hold, execution-day cap and permanent registry binding.",
+      "Provider credit/finality/recovery implementation for MANUAL_DEPOSIT_DEBIT.",
+      "Policy-controlled terminal-failed reference supersede with lineage and fraud signal.",
+      "Manual provider-reversal case/resolution extension and separate metric source."
+    ],
+    "steps": [
+      "At submission require MFA and recheck all allowances, lifecycle, policy and limit values under admission/account serialization.",
+      "Atomically validate AVAILABLE, consume execution-day manual amount/count, insert registry usage and commit full hold/provider intent.",
+      "Execute credit outside closures and finalize exactly one MANUAL_DEPOSIT_DEBIT for the verified amount.",
+      "Retain hold and accepted cap amounts under ambiguity; definitive provider failure releases amount on original cap day while retaining count.",
+      "Apply explicit same-payment supersede only through registry policy with immutable prior usage linkage and signal; never delete old usage.",
+      "Extend E6 provider reversal case handling to manual confirmed rows and original MANUAL_DEPOSIT_DEBIT full Flow 21 re-credit.",
+      "Keep original routed terminal state unchanged and keep all manual records out of routed KPI/ranking query sources."
+    ],
+    "tests": [
+      "Manual credit racing routing exposure cannot overspend AVAILABLE.",
+      "Routed submission versus manual credit with the same reference cannot produce two player credits.",
+      "Supersede policy OFF rejects; permitted supersede preserves old usage and produces one recovery credit.",
+      "Crash after provider success recovers one manual debit.",
+      "Failure releases daily amount but retains manual daily count.",
+      "Adding any number of manual rows leaves routed KPI/ranking fixture results identical.",
+      "Manual reversal intake writes no ledger; dual re-credit posts one full original reversal."
+    ],
+    "ui_handoff": [
+      "Provide pending/recovery/confirmed/failed manual status timeline and linked routed receipt.",
+      "Surface separate manual reversal/correction label without reclassifying it as routed work."
+    ],
+    "boundary": "No customization, PNF or expiry is added after manual Phase A; recovery owns every committed provider intent.",
+    "mapped_source_ids": [
+      "backend/04",
+      "database/02",
+      "implementation/01",
+      "spec/agent_payment_platform_authoritative_v4_4_Final"
+    ]
+  },
+  {
+    "id": "E8.04",
+    "title": "Funding review, rejection, withdrawal and approval lifecycle",
+    "summary": "Build the finance queue and all exits from APPROVED so unexecuted requests never become stranded or replayable.",
+    "dependencies": [
+      "E8.03"
+    ],
+    "sources": [
+      "domains/29",
+      "database/07",
+      "api/05",
+      "security/13",
+      "backend/05",
+      "qa/06"
+    ],
+    "deliverables": [
+      "Claim-for-review queue ordered by snapshotted review_sla_at.",
+      "Proof-AVAILABLE review guard and quarantine auto-rejection.",
+      "Atomic request/dual-approval settlement for reject, withdraw and expiry return.",
+      "Resubmission permission/blocklist logic and proof-match reviewer history."
+    ],
+    "steps": [
+      "Claim SUBMITTED via CAS to UNDER_REVIEW and persist reviewer identity.",
+      "Permit review only with AVAILABLE supplied proof or permitted proofless request.",
+      "Auto-reject quarantined proof as non-resubmittable with the digest blocklist and security signal.",
+      "Require decision reason and explicit rejection_resubmittable flag; enforce false with blocklist rather than display text.",
+      "Allow own withdraw and staff reject from SUBMITTED/UNDER_REVIEW/APPROVED; settle linked approval in the same commit.",
+      "On approval expiry settle EXPIRED and return APPROVED to UNDER_REVIEW while preserving original SLA.",
+      "Create APPROVED only for a dual-pending request; single-approver execution transitions through UNDER_REVIEW directly to EXECUTED.",
+      "Display every prior digest match/outcome, including cross-agent reuse of resubmittable rejected proof, without copying unrelated PII."
+    ],
+    "tests": [
+      "R43 late second approval after withdraw/reject/expiry cannot execute.",
+      "Quarantine rejects and blocklists exactly once even if scan callback repeats.",
+      "Timing rejection with resubmittable=true permits later submission while executed-proof reuse never does.",
+      "Queue SLA breach alerts but changes no request state.",
+      "Cash-out reviewer cannot become its approver.",
+      "Competing claim-review commands choose one reviewer and preserve audit attribution."
+    ],
+    "ui_handoff": [
+      "Provide finance queue, evidence viewer, scan blocked state, reviewer identity and distinct approve/reject/withdraw consequences.",
+      "Show APPROVED as awaiting final control/execution, never as already funded."
+    ],
+    "boundary": "Feature OFF blocks new agent entry but existing requests remain finance-reviewable, approvable or rejectable under their own permissions.",
+    "mapped_source_ids": [
+      "api/04",
+      "database/02",
+      "implementation/01"
+    ]
+  },
+  {
+    "id": "E8.05",
+    "title": "Funding approval-to-ledger atomic execution",
+    "summary": "Couple approved funding requests to existing Flow 17/18 entries with permanent FFR operation identity.",
+    "dependencies": [
+      "E8.04"
+    ],
+    "sources": [
+      "domains/29",
+      "backend/04",
+      "domains/06",
+      "api/05",
+      "database/03",
+      "qa/05",
+      "qa/06"
+    ],
+    "deliverables": [
+      "TOPUP execution adapter to Flow 17 with FFR reference and request linkage.",
+      "CASHOUT execution adapter to Flow 18 with all actor-path guards.",
+      "Permanent executed_ledger_entry_id and approval settlement constraints.",
+      "Full-cashout policy and retryable guard-failure contract."
+    ],
+    "steps": [
+      "Follow canonical backend/04 report gate → request → account order; document the conflicting legacy domains/29 sentence before implementation review.",
+      "Re-read request, approval status/hash, proof, effective permission and current MFA under execution guards.",
+      "Enforce top-up configured dual threshold and cash-out default dual threshold zero; requesting agent never counts as an approver.",
+      "For cash-out reject BLOCKED/RISK_FROZEN, any OUTSTANDING obligation, insufficient AVAILABLE and full-cashout-only mismatch.",
+      "Under full-cashout-only require no ACTIVE exposure/hold and amount exactly ledger balance.",
+      "Append ADMIN_TOPUP/ADMIN_DEDUCTION with permanent operation_reference FFR-<reference>, bank reference and evidence.",
+      "Atomically mark request EXECUTED, link unique ledger entry and settle dual approval in the same financial commit; top-up credit runs Flow 23 when applicable to staff-keyed path.",
+      "On any execution guard failure preserve UNDER_REVIEW/APPROVED for retry/reject without partial posting."
+    ],
+    "tests": [
+      "Concurrent approvers and replay after idempotency cache expiry create exactly one FFR ledger entry.",
+      "Cash-out versus deposit/manual confirmation or transfer serializes and cannot overdraw.",
+      "Full-cashout-only with an active exposure or amount less than full balance fails atomically.",
+      "Cash-out with outstanding obligation is rejected even if visible ledger balance is sufficient.",
+      "Execution failure leaves request actionable and approval cannot falsely show EXECUTED.",
+      "Crash between ledger append and request closure rolls back both; posted entry and executed request always pair."
+    ],
+    "ui_handoff": [
+      "Provide execution receipt with actual before/after own balance, FFR reference and verified bank reference.",
+      "Show cash-out execution as ledger deduction with external tenant settlement responsibility; no invented bank-payment confirmation."
+    ],
+    "boundary": "Staff-keyed top-up remains available under existing rules for RISK_FROZEN recovery; the agent funding-request path does not expand lifecycle eligibility.",
+    "mapped_source_ids": [
+      "backend/04",
+      "database/02",
+      "implementation/01",
+      "spec/agent_payment_platform_authoritative_v4_4_Final"
+    ]
+  },
+  {
+    "id": "E8.06",
+    "title": "Transfer policy, ledger extension and private advisory preview",
+    "summary": "Introduce the later-dependent parent-to-direct-child feature only after all ledger consumers tolerate its paired types and policy exists.",
+    "dependencies": [
+      "E8.05"
+    ],
+    "sources": [
+      "domains/31",
+      "domains/28",
+      "domains/24",
+      "domains/05",
+      "database/03",
+      "api/04",
+      "api/05",
+      "security/13"
+    ],
+    "deliverables": [
+      "Versioned float_transfer_policies and explicit feature/allowance bindings.",
+      "FT intent schema, permanent creator-bound client intent identity and paired-entry constraints.",
+      "Minimal recipient-list and safe parent preview contract.",
+      "Signed opaque preview hash/version binding and explicit recovery warning consent."
+    ],
+    "steps": [
+      "Verify E4 hierarchy, E1 FeatureGate and E3 Money/Limits/ledger writer prerequisites; treat this as an E3 extension now enabled by earlier dependencies.",
+      "Expand ledger consumers to tolerate the full twelve-type catalog including TRANSFER_IN/OUT before producer enablement.",
+      "Require explicitly configured positive min/max/daily amount/count policy satisfying min≤max≤daily cap; default feature OFF.",
+      "Require parent ACTIVE/no outstanding obligations, direct current child, same tenant/currency, permission and explicit allowance.",
+      "Keep recipient ACTIVE normally and risk-frozen recipient policy false unless mandatory TRANSFER_POLICY_APPROVE dual approval permits it.",
+      "Return minimal recipient identity and parent own AVAILABLE/gross child credit, with safe warning that child obligations may absorb funds.",
+      "Bind actor/amount/recipient, account/obligation/relationship/policy versions and acknowledgement in server-private opaque preview.",
+      "Re-read live policy/hierarchy/permission/emergency restrictions on confirmation; stale recipient impact requires fresh preview with no private debt details."
+    ],
+    "tests": [
+      "Missing limits or invalid min/max/cap relationship prevents enablement.",
+      "Parent hierarchy alone never grants transfer permission.",
+      "Sibling, unrelated, child-initiated, cross-tenant and FX transfers are rejected.",
+      "Parent preview/history/error reveals no child debt, recovery amount or resulting balance.",
+      "Risk-frozen recipient exception needs distinct dual policy approval and cannot auto-release restrictions.",
+      "Changed account/obligation/policy/hierarchy version invalidates preview and moves no float."
+    ],
+    "ui_handoff": [
+      "Provide minimal child selector, own AVAILABLE before/after, gross amount, warning checkbox and stale-preview refresh.",
+      "Staff policy interface shows absent configuration explicitly and distinguishes ordinary policy MFA from risk-recipient dual approval."
+    ],
+    "boundary": "Draft/preview reserves nothing. No parent guarantee, shared debt liability, outbound child authority or invented monetary default is introduced.",
+    "mapped_source_ids": [
+      "api/04",
+      "api/05",
+      "backend/04",
+      "database/02",
+      "implementation/01",
+      "spec/agent_payment_platform_authoritative_v4_4_Final"
+    ]
+  },
+  {
+    "id": "E8.07",
+    "title": "Atomic transfer posting and recipient recovery",
+    "summary": "Implement Flow 25 normal posting as one paired pure-DB transaction, with complete obligations/version revalidation.",
+    "dependencies": [
+      "E8.06"
+    ],
+    "sources": [
+      "domains/31",
+      "backend/04",
+      "domains/06",
+      "domains/24",
+      "database/03",
+      "api/08",
+      "qa/05",
+      "qa/06"
+    ],
+    "deliverables": [
+      "Flow 25 normal-confirm service with hierarchy and two-account lock ordering.",
+      "Paired FT-OUT/FT-IN ledger postings and POSTED coherence guard.",
+      "Immutable execution-day transfer cap records and actor-owned replay receipt.",
+      "Recipient Flow 23 recovery plus audience-specific committed result/events."
+    ],
+    "steps": [
+      "Acquire report admission, shared registered hierarchy gate, required transfer rows then all accounts ascending before any append.",
+      "Revalidate creator-bound intent hash, MFA, relationship version, lifecycle, feature, policy, preview versions and applicable emergency scopes.",
+      "Check source AVAILABLE, no source OUTSTANDING debt and atomic transfer daily amount/count headroom.",
+      "Sample admitted confirmed_at and persist cap_day/settings/window; failed/draft/retry attempts consume none.",
+      "Append opposite TRANSFER_OUT and TRANSFER_IN legs with permanent <FT>-OUT/<FT>-IN operation refs and null provider/finality/reversal links.",
+      "Evaluate destination outstanding obligations full-or-stop through Flow 23 where the approved risk policy applies; do not consume written-off obligations when E13 later exists.",
+      "Commit both legs, recovery entries, account projections, POSTED and audit/outbox together.",
+      "Return original posted receipt for permanent-intent replay without reevaluating normal creation gates or rescanning new obligations."
+    ],
+    "tests": [
+      "30,000/2,000 balances and transfer 5,000 yield 25,000/7,000 and unchanged combined 32,000.",
+      "Balance 30,000 minus exposures 23,000 and holds 3,000 rejects a 5,000 transfer.",
+      "Opposite account-ID directions and reparent-versus-confirm cannot deadlock or use stale hierarchy.",
+      "Crash between either append rolls back both account projections and transfer state.",
+      "Duplicate after credential rotation/cache expiry returns one original posted transfer.",
+      "Approved frozen child example 500+5,000−4,000 yields 1,500 and keeps RISK_FROZEN.",
+      "Two transfers competing for last funds/daily headroom cannot over-consume either resource."
+    ],
+    "ui_handoff": [
+      "Provide clear FT receipt and gross transfer amount; parent sees only own committed balance.",
+      "Recipient/staff can see separate recovery lines and true spendable result, never misleading gross balance credit."
+    ],
+    "boundary": "No provider network operation, funding/revenue classification, independent leg reversal or public DP/WD/MD feed widening occurs.",
+    "mapped_source_ids": [
+      "api/04",
+      "backend/04",
+      "database/02",
+      "implementation/01",
+      "spec/agent_payment_platform_authoritative_v4_4_Final"
+    ]
+  },
+  {
+    "id": "E8.08",
+    "title": "Full staff transfer correction and approval renewal",
+    "summary": "Repair a mistaken posted parent transfer through one fully approved countertransfer without modifying its history.",
+    "dependencies": [
+      "E8.07"
+    ],
+    "sources": [
+      "domains/31",
+      "backend/04",
+      "api/05",
+      "database/07",
+      "security/13",
+      "qa/05",
+      "qa/06"
+    ],
+    "deliverables": [
+      "CORRECTION draft derived from original posted parent transfer with swapped accounts.",
+      "Mandatory maker/checker/MFA/evidence approval lifecycle and stale-impact renewal.",
+      "Full Flow 25 correction execution and unique posted correction link.",
+      "Retryable APPROVED insufficient-funds/debt/emergency failure and immutable receipt."
+    ],
+    "steps": [
+      "Require float_transfers.correct and derive same amount/currency/opposite declared accounts server-side from the original.",
+      "Reject partial correction, correction-of-correction, generic leg reversal and arbitrary child/sibling movement.",
+      "Seal evidence, reason, original relationship and recipient recovery preview into approval; changed account/obligation versions require fresh approval.",
+      "Acquire report admission and registered operation gates, original/correction resources ascending, then both accounts ascending.",
+      "Revalidate exact approved hash, current authority, original POSTED/no posted correction, source AVAILABLE and zero source OUTSTANDING debt.",
+      "Apply relevant platform/tenant/either-agent emergency stops; feature OFF alone does not disable authorized correction.",
+      "Post paired full countertransfer with its own FT reference, run Flow 23 for an original-parent recipient now risk-frozen and settle approval atomically.",
+      "Leave blocked execution APPROVED/retryable, with withdraw/reject/supersede settling linked approval; never create pending debit debt or restore normal transfer cap."
+    ],
+    "tests": [
+      "5,000 original with source child AVAILABLE 5,000 corrects fully once; AVAILABLE 2,000 moves nothing.",
+      "Competing correction approvals permit one posted correction only.",
+      "Corrected original remains POSTED and immutable with read-side correction linkage.",
+      "Source outstanding debt blocks correction even if account lifecycle would otherwise allow it.",
+      "Feature OFF retains authorized correction/history; applicable emergency stop blocks execution.",
+      "Recipient changed obligations require fresh approval, never hidden new recovery.",
+      "Correction neither refunds nor consumes normal outbound daily allowance."
+    ],
+    "ui_handoff": [
+      "Staff workbench shows full amount, both own-authorized account impacts, evidence, maker/checker, exact block reason and retry path.",
+      "Agent history shows linked correction receipt without offering self-service clawback."
+    ],
+    "boundary": "Lifecycle restriction alone may not block an authorized correction, but debt, funds, emergency and financial-write restrictions still bind; no partial or automatic overdraft fallback.",
+    "mapped_source_ids": [
+      "api/05",
+      "backend/04",
+      "database/02",
+      "implementation/01",
+      "spec/agent_payment_platform_authoritative_v4_4_Final"
+    ]
+  },
+  {
+    "id": "U1.03",
+    "title": "Limits and historical time-window editors",
+    "summary": "Make the event and day each limit consumes understandable to operators.",
+    "dependencies": [
+      "E1",
+      "E2",
+      "U0"
+    ],
+    "sources": [
+      "frontend/02",
+      "frontend/03",
+      "frontend/04",
+      "domains/01",
+      "domains/24",
+      "domains/28",
+      "security/04",
+      "api/09"
+    ],
+    "deliverables": [
+      "Annotated field-level screen specifications for Tenant limit settings, Historical timezone change review, Agent override comparison including copy, navigation and role visibility.",
+      "Complete state/action/error matrix for Limits and historical time-window editors, traced to the cited domain owners.",
+      "Contract fixture set for the listed limits and historical time-window editors success, refusal, stale and recovery cases; label mock-only versus backend-verified fixtures.",
+      "Reviewable implementation handoff for Limits and historical time-window editors: API/schema gaps, component breakdown, telemetry redaction and execution evidence checklist."
+    ],
+    "steps": [
+      "Create an explicit field-to-projection, action-to-command and permission mapping for Tenant limit settings, Historical timezone change review, Agent override comparison. Resolve missing DTO, route, permission, upload or pagination details with the cited API owner before live integration; mock contracts remain visibly provisional.",
+      "Render the complete domains/24 key catalog including assignment, customization delta, player, manual and on-behalf bases.",
+      "Distinguish amount bounds/live counts/rolling windows/daily windows; display server reset instants and consumed-event explanation.",
+      "Design timezone change review with contiguous historical window preview, next-old-midnight scheduling, overlap protection and refusal reasons.",
+      "Show lowered-cap-over-limit state without suggesting a reset, cap refund or rewritten historical consumption.",
+      "Implement in the owning separate React+TypeScript application through shared packages; attach latest server versions at submit, retain the same key for an uncertain unchanged intent or MFA continuation, refetch on conflict, require fresh confirmation after changed facts, and never show optimistic financial success."
+    ],
+    "tests": [
+      "23:58 assignment/00:03 confirmation displays original day and positive-delta day separately.",
+      "Eastward/westward timezone edits cannot imply fresh headroom or change stored past windows.",
+      "Limit rejection displays limit_key, bound and server window end without client calculation.",
+      "Exercise initial loading, true empty, field error, safe not-found, permission removal, API loss and stale recovery on every named screen; assert no sensitive persistence or financial command replay.",
+      "Walk all actions with keyboard and a screen reader at mobile <640, tablet <1024 and desktop widths; retain content/action parity, visible focus, 44×44 touch targets, labeled errors and 2× copy expansion."
+    ],
+    "ui_handoff": [
+      "Assign Tenant limit settings, Historical timezone change review, Agent override comparison to Authorized tenant staff; publish annotated desktop, tablet and mobile layouts plus state variants.",
+      "Use the shared design-system, api-client, realtime-client and shared-utils packages; each application retains its own build, auth, cache and deployment boundary.",
+      "Capture field provenance for: limit key|effective source agent/tenant/SaaS|method specificity|amount/count/window kind|bound and remaining headroom from server|stored timezone and UTC boundaries|planned activation|settings version. Public references are navigation identifiers; internal IDs, lock names, preview tokens and policy hashes are never product copy.",
+      "Bind allowed actions to server projections and permission catalogs; prove the listed scenarios against the backend before marking integration complete. This document is planned work and contains no claim of software tests passed.",
+      "The screen-specific actor, action and permission contract below overrides the work-package audience summary. Mixed-audience work packages never authorize shared mutations. Concurrency/intent/preview tokens stay private in api-client DTOs; public configuration and statement revisions remain visible only as required by their owners."
+    ],
+    "boundary": "Design and contract-mock work may proceed after source review. Production behavior requires the owning engineering gate, ratified contracts, permission/MFA checks and applicable feature/policy approvals. No client financial authority, offline financial queue, invented route or permission, or bypass action. Early source review, layout design and labeled contract mocks may proceed before E2. Live authenticated reads/mutations require E2 backend-ready authority; any upload, proof/asset preview or download also requires E2 Files digest, scan/quarantine, authorization and retention behavior.",
+    "screens": [
+      {
+        "name": "Tenant limit settings",
+        "actors": "Authorized tenant staff",
+        "fields": [
+          "limit key",
+          "effective source agent/tenant/SaaS",
+          "method specificity",
+          "amount/count/window kind",
+          "bound and remaining headroom from server",
+          "stored timezone and UTC boundaries",
+          "planned activation",
+          "settings version"
+        ],
+        "actions": [
+          "Review effective limit",
+          "Propose versioned edit",
+          "Review timezone transition",
+          "Cancel edit"
+        ],
+        "states": [
+          "Initial authority fetch: labeled skeleton; financial actions disabled until authenticated projection arrives.",
+          "Empty: explain why no matching records exist and preserve filters; no missing number is coerced to zero.",
+          "Error: map catalog code to plain-language guidance, retain safe inputs and expose correlation ID only in support detail.",
+          "Stale or offline: retain last good in-memory projection with its timestamp; disable mutations when the API is unreachable.",
+          "Permission denied, revoked session, foreign reference or unavailable feature: use the owner-defined safe response and clear unauthorized cached detail."
+        ],
+        "validation": [
+          "23:58 assignment/00:03 confirmation displays original day and positive-delta day separately.",
+          "Eastward/westward timezone edits cannot imply fresh headroom or change stored past windows.",
+          "Limit rejection displays limit_key, bound and server window end without client calculation."
+        ],
+        "permissions": "settings.limits.edit and agents.limits.override under security/03/13, with MFA and server authorization.",
+        "api": "Use the matching api/03 SaaS, api/04 agent, api/05 backoffice or api/06 checkout owner section. Compact catalog groups require exact route/DTO/error/pagination ratification before integration; do not infer URLs from a screen name.",
+        "responsive": "Within this one application and the same authorized role, preserve permitted content/actions at mobile <640, tablet <1024 and desktop. Responsive parity never grants another surface or role's rights. Tables become labeled cards; dialogs become full-screen sheets with amount/context and keyboard-safe actions visible.",
+        "accessibility": "Visible field labels and associated hints/errors; semantic landmarks; keyboard-operable controls; dialog focus trap and return with cancel focused on severe actions; text status labels; polite debounced updates; reduced motion; 44×44 touch targets; AA contrast; readable 2× text/copy expansion."
+      },
+      {
+        "name": "Historical timezone change review",
+        "actors": "Authorized tenant staff",
+        "fields": [
+          "limit key",
+          "effective source agent/tenant/SaaS",
+          "method specificity",
+          "amount/count/window kind",
+          "bound and remaining headroom from server",
+          "stored timezone and UTC boundaries",
+          "planned activation",
+          "settings version"
+        ],
+        "actions": [
+          "Review effective limit",
+          "Propose versioned edit",
+          "Review timezone transition",
+          "Cancel edit"
+        ],
+        "states": [
+          "Initial authority fetch: labeled skeleton; financial actions disabled until authenticated projection arrives.",
+          "Empty: explain why no matching records exist and preserve filters; no missing number is coerced to zero.",
+          "Error: map catalog code to plain-language guidance, retain safe inputs and expose correlation ID only in support detail.",
+          "Stale or offline: retain last good in-memory projection with its timestamp; disable mutations when the API is unreachable.",
+          "Permission denied, revoked session, foreign reference or unavailable feature: use the owner-defined safe response and clear unauthorized cached detail."
+        ],
+        "validation": [
+          "23:58 assignment/00:03 confirmation displays original day and positive-delta day separately.",
+          "Eastward/westward timezone edits cannot imply fresh headroom or change stored past windows.",
+          "Limit rejection displays limit_key, bound and server window end without client calculation."
+        ],
+        "permissions": "settings.limits.edit and agents.limits.override under security/03/13, with MFA and server authorization.",
+        "api": "Use the matching api/03 SaaS, api/04 agent, api/05 backoffice or api/06 checkout owner section. Compact catalog groups require exact route/DTO/error/pagination ratification before integration; do not infer URLs from a screen name.",
+        "responsive": "Within this one application and the same authorized role, preserve permitted content/actions at mobile <640, tablet <1024 and desktop. Responsive parity never grants another surface or role's rights. Tables become labeled cards; dialogs become full-screen sheets with amount/context and keyboard-safe actions visible.",
+        "accessibility": "Visible field labels and associated hints/errors; semantic landmarks; keyboard-operable controls; dialog focus trap and return with cancel focused on severe actions; text status labels; polite debounced updates; reduced motion; 44×44 touch targets; AA contrast; readable 2× text/copy expansion."
+      },
+      {
+        "name": "Agent override comparison",
+        "actors": "Authorized tenant staff",
+        "fields": [
+          "limit key",
+          "effective source agent/tenant/SaaS",
+          "method specificity",
+          "amount/count/window kind",
+          "bound and remaining headroom from server",
+          "stored timezone and UTC boundaries",
+          "planned activation",
+          "settings version"
+        ],
+        "actions": [
+          "Review effective limit",
+          "Propose versioned edit",
+          "Review timezone transition",
+          "Cancel edit"
+        ],
+        "states": [
+          "Initial authority fetch: labeled skeleton; financial actions disabled until authenticated projection arrives.",
+          "Empty: explain why no matching records exist and preserve filters; no missing number is coerced to zero.",
+          "Error: map catalog code to plain-language guidance, retain safe inputs and expose correlation ID only in support detail.",
+          "Stale or offline: retain last good in-memory projection with its timestamp; disable mutations when the API is unreachable.",
+          "Permission denied, revoked session, foreign reference or unavailable feature: use the owner-defined safe response and clear unauthorized cached detail."
+        ],
+        "validation": [
+          "23:58 assignment/00:03 confirmation displays original day and positive-delta day separately.",
+          "Eastward/westward timezone edits cannot imply fresh headroom or change stored past windows.",
+          "Limit rejection displays limit_key, bound and server window end without client calculation."
+        ],
+        "permissions": "settings.limits.edit and agents.limits.override under security/03/13, with MFA and server authorization.",
+        "api": "Use the matching api/03 SaaS, api/04 agent, api/05 backoffice or api/06 checkout owner section. Compact catalog groups require exact route/DTO/error/pagination ratification before integration; do not infer URLs from a screen name.",
+        "responsive": "Within this one application and the same authorized role, preserve permitted content/actions at mobile <640, tablet <1024 and desktop. Responsive parity never grants another surface or role's rights. Tables become labeled cards; dialogs become full-screen sheets with amount/context and keyboard-safe actions visible.",
+        "accessibility": "Visible field labels and associated hints/errors; semantic landmarks; keyboard-operable controls; dialog focus trap and return with cancel focused on severe actions; text status labels; polite debounced updates; reduced motion; 44×44 touch targets; AA contrast; readable 2× text/copy expansion."
+      }
+    ],
+    "mapped_source_ids": [
+      "frontend/02",
+      "frontend/03",
+      "spec/agent_payment_platform_authoritative_v4_4_Final"
+    ]
+  },
+  {
+    "id": "U13.06",
+    "title": "Later external recovery, observations and disputes",
+    "summary": "Record verified external facts without reopening debt or moving float.",
+    "dependencies": [
+      "E13",
+      "U0"
+    ],
+    "sources": [
+      "frontend/03",
+      "frontend/04",
+      "domains/15",
+      "domains/25",
+      "domains/30",
+      "security/03",
+      "security/13",
+      "api/05",
+      "domains/20"
+    ],
+    "deliverables": [
+      "Annotated field-level screen specifications for External recovery proposal/review, Partial receipt observation, Recovery receipt and dispute including copy, navigation and role visibility.",
+      "Complete state/action/error matrix for Later external recovery, observations and disputes, traced to the cited domain owners.",
+      "Contract fixture set for the listed later external recovery, observations and disputes success, refusal, stale and recovery cases; label mock-only versus backend-verified fixtures.",
+      "Reviewable implementation handoff for Later external recovery, observations and disputes: API/schema gaps, component breakdown, telemetry redaction and execution evidence checklist."
+    ],
+    "steps": [
+      "Create an explicit field-to-projection, action-to-command and permission mapping for External recovery proposal/review, Partial receipt observation, Recovery receipt and dispute. Resolve missing DTO, route, permission, upload or pagination details with the cited API owner before live integration; mock contracts remain visibly provisional.",
+      "Enable full external receipt only under separately approved policy and evidence of actual payment to designated party.",
+      "Partial payment is append-only observation/escalation, never full recovered amount or top-up.",
+      "One full RECORDED receipt remains immutable and unique; dispute with reason/evidence/current version/MFA changes live verification to DISPUTED only.",
+      "No receipt replacement/edit/delete, verified-status restore, second recovery or dispute-resolution financial action exists until explicit future policy.",
+      "Implement in the owning separate React+TypeScript application through shared packages; attach latest server versions at submit, retain the same key for an uncertain unchanged intent or MFA continuation, refetch on conflict, require fresh confirmation after changed facts, and never show optimistic financial success."
+    ],
+    "tests": [
+      "10,000 verified full receipt shows recovery 10,000/net unrecovered 0 without ledger effect.",
+      "3,000 partial observation cannot become RECORDED full recovery.",
+      "Dispute preserves original RECORDED receipt but excludes amount from verified totals; replay creates no duplicate outcome.",
+      "Exercise initial loading, true empty, field error, safe not-found, permission removal, API loss and stale recovery on every named screen; assert no sensitive persistence or financial command replay.",
+      "Walk all actions with keyboard and a screen reader at mobile <640, tablet <1024 and desktop widths; retain content/action parity, visible focus, 44×44 touch targets, labeled errors and 2× copy expansion."
+    ],
+    "ui_handoff": [
+      "Assign External recovery proposal/review, Partial receipt observation, Recovery receipt and dispute to Authorized debt-recovery staff and distinct checkers; publish annotated desktop, tablet and mobile layouts plus state variants.",
+      "Use the shared design-system, api-client, realtime-client and shared-utils packages; each application retains its own build, auth, cache and deployment boundary.",
+      "Capture field provenance for: DWR reference|full written-off amount/currency|actual receipt date|authorized recipient|external reference scope/token|clean evidence|policy|RECORDED status|verification DISPUTED badge. Public references are navigation identifiers; internal IDs, lock names, preview tokens and policy hashes are never product copy.",
+      "Bind allowed actions to server projections and permission catalogs; prove the listed scenarios against the backend before marking integration complete. This document is planned work and contains no claim of software tests passed.",
+      "The screen-specific actor, action and permission contract below overrides the work-package audience summary. Mixed-audience work packages never authorize shared mutations. Concurrency/intent/preview tokens stay private in api-client DTOs; public configuration and statement revisions remain visible only as required by their owners."
+    ],
+    "boundary": "Design and contract-mock work may proceed after source review. Production behavior requires the owning engineering gate, ratified contracts, permission/MFA checks and applicable feature/policy approvals. No client financial authority, offline financial queue, invented route or permission, or bypass action.",
+    "screens": [
+      {
+        "name": "External recovery proposal/review",
+        "actors": "backoffice: authorized external-recovery maker/distinct checker",
+        "fields": [
+          "DWR/DWO refs",
+          "full amount/currency",
+          "actual receipt date",
+          "authorized recipient",
+          "external reference",
+          "clean evidence",
+          "policy",
+          "maker/checker",
+          "owner receipt state"
+        ],
+        "actions": [
+          "Propose full actual receipt",
+          "Seal/submit",
+          "Approve/reject as distinct eligible checker",
+          "Withdraw legal unrecorded proposal",
+          "Execute/retry valid APPROVED receipt"
+        ],
+        "states": [
+          "Initial authority fetch: labeled skeleton; financial actions disabled until authenticated projection arrives.",
+          "Empty: explain why no matching records exist and preserve filters; no missing number is coerced to zero.",
+          "Error: map catalog code to plain-language guidance, retain safe inputs and expose correlation ID only in support detail.",
+          "Stale or offline: retain last good in-memory projection with its timestamp; disable mutations when the API is unreachable.",
+          "Permission denied, revoked session, foreign reference or unavailable feature: use the owner-defined safe response and clear unauthorized cached detail.",
+          "Scope check: render only this screen's declared application/actor action set; another realm's actions are absent, and direct requests remain server-denied."
+        ],
+        "validation": [
+          "10,000 verified full receipt shows recovery 10,000/net unrecovered 0 without ledger effect.",
+          "3,000 partial observation cannot become RECORDED full recovery.",
+          "Dispute preserves original RECORDED receipt but excludes amount from verified totals; replay creates no duplicate outcome."
+        ],
+        "permissions": "debt_writeoffs.record_recovery+MFA+mandatory two people; separately effective full-recovery policy and actual authorized-recipient evidence.",
+        "api": "Use the matching api/03 SaaS, api/04 agent, api/05 backoffice or api/06 checkout owner section. Compact catalog groups require exact route/DTO/error/pagination ratification before integration; do not infer URLs from a screen name.",
+        "responsive": "Within this one application and the same authorized role, preserve permitted content/actions at mobile <640, tablet <1024 and desktop. Responsive parity never grants another surface or role's rights. Tables become labeled cards; dialogs become full-screen sheets with amount/context and keyboard-safe actions visible.",
+        "accessibility": "Visible field labels and associated hints/errors; semantic landmarks; keyboard-operable controls; dialog focus trap and return with cancel focused on severe actions; text status labels; polite debounced updates; reduced motion; 44×44 touch targets; AA contrast; readable 2× text/copy expansion."
+      },
+      {
+        "name": "Partial receipt observation",
+        "actors": "backoffice: staff permitted to append debt-case evidence",
+        "fields": [
+          "case ref",
+          "observed partial receipt facts",
+          "actual evidence",
+          "review note",
+          "partial-recording-disabled guidance"
+        ],
+        "actions": [
+          "Append observation/evidence",
+          "Escalate finance review"
+        ],
+        "states": [
+          "Initial authority fetch: labeled skeleton; financial actions disabled until authenticated projection arrives.",
+          "Empty: explain why no matching records exist and preserve filters; no missing number is coerced to zero.",
+          "Error: map catalog code to plain-language guidance, retain safe inputs and expose correlation ID only in support detail.",
+          "Stale or offline: retain last good in-memory projection with its timestamp; disable mutations when the API is unreachable.",
+          "Permission denied, revoked session, foreign reference or unavailable feature: use the owner-defined safe response and clear unauthorized cached detail.",
+          "Scope check: render only this screen's declared application/actor action set; another realm's actions are absent, and direct requests remain server-denied."
+        ],
+        "validation": [
+          "10,000 verified full receipt shows recovery 10,000/net unrecovered 0 without ledger effect.",
+          "3,000 partial observation cannot become RECORDED full recovery.",
+          "Dispute preserves original RECORDED receipt but excludes amount from verified totals; replay creates no duplicate outcome."
+        ],
+        "permissions": "debt_writeoffs.propose for notes/evidence per api/05; no structured partial recovery/posting permission.",
+        "api": "Use the matching api/03 SaaS, api/04 agent, api/05 backoffice or api/06 checkout owner section. Compact catalog groups require exact route/DTO/error/pagination ratification before integration; do not infer URLs from a screen name.",
+        "responsive": "Within this one application and the same authorized role, preserve permitted content/actions at mobile <640, tablet <1024 and desktop. Responsive parity never grants another surface or role's rights. Tables become labeled cards; dialogs become full-screen sheets with amount/context and keyboard-safe actions visible.",
+        "accessibility": "Visible field labels and associated hints/errors; semantic landmarks; keyboard-operable controls; dialog focus trap and return with cancel focused on severe actions; text status labels; polite debounced updates; reduced motion; 44×44 touch targets; AA contrast; readable 2× text/copy expansion."
+      },
+      {
+        "name": "Recovery receipt and dispute",
+        "actors": "backoffice: permitted recovery viewer; dispute actor separately holds record_recovery",
+        "fields": [
+          "DWR/DWO refs",
+          "recorded full amount/date/recipient",
+          "immutable evidence",
+          "RECORDED historical status",
+          "current verification label as supplied by owner, including DISPUTED",
+          "dispute evidence/time"
+        ],
+        "actions": [
+          "Inspect immutable RECORDED receipt",
+          "Append dispute reason/evidence only with permission",
+          "Open linked case notes",
+          "Refresh verification"
+        ],
+        "states": [
+          "Initial authority fetch: labeled skeleton; financial actions disabled until authenticated projection arrives.",
+          "Empty: explain why no matching records exist and preserve filters; no missing number is coerced to zero.",
+          "Error: map catalog code to plain-language guidance, retain safe inputs and expose correlation ID only in support detail.",
+          "Stale or offline: retain last good in-memory projection with its timestamp; disable mutations when the API is unreachable.",
+          "Permission denied, revoked session, foreign reference or unavailable feature: use the owner-defined safe response and clear unauthorized cached detail.",
+          "Scope check: render only this screen's declared application/actor action set; another realm's actions are absent, and direct requests remain server-denied."
+        ],
+        "validation": [
+          "10,000 verified full receipt shows recovery 10,000/net unrecovered 0 without ledger effect.",
+          "3,000 partial observation cannot become RECORDED full recovery.",
+          "Dispute preserves original RECORDED receipt but excludes amount from verified totals; replay creates no duplicate outcome."
+        ],
+        "permissions": "Receipt read entitlement plus independent evidence permission; dispute requires debt_writeoffs.record_recovery+fresh MFA/current version; no second dual approval for annotation and no restore/edit/delete endpoint.",
+        "api": "Use the matching api/03 SaaS, api/04 agent, api/05 backoffice or api/06 checkout owner section. Compact catalog groups require exact route/DTO/error/pagination ratification before integration; do not infer URLs from a screen name.",
+        "responsive": "Within this one application and the same authorized role, preserve permitted content/actions at mobile <640, tablet <1024 and desktop. Responsive parity never grants another surface or role's rights. Tables become labeled cards; dialogs become full-screen sheets with amount/context and keyboard-safe actions visible.",
+        "accessibility": "Visible field labels and associated hints/errors; semantic landmarks; keyboard-operable controls; dialog focus trap and return with cancel focused on severe actions; text status labels; polite debounced updates; reduced motion; 44×44 touch targets; AA contrast; readable 2× text/copy expansion."
+      }
+    ],
+    "mapped_source_ids": [
+      "api/05",
+      "frontend/03"
+    ]
+  },
+  {
+    "id": "U14.06",
+    "title": "Statement notices and evidence-backed replacement",
+    "summary": "Keep prior statements available and make correction discovery durable.",
+    "dependencies": [
+      "E14",
+      "U0"
+    ],
+    "sources": [
+      "frontend/02",
+      "frontend/03",
+      "frontend/04",
+      "domains/20",
+      "domains/26",
+      "domains/22",
+      "api/02",
+      "api/03",
+      "api/05",
+      "security/03"
+    ],
+    "deliverables": [
+      "Annotated field-level screen specifications for Statement notice history, Correction comparison, Manual replacement proposal including copy, navigation and role visibility.",
+      "Complete state/action/error matrix for Statement notices and evidence-backed replacement, traced to the cited domain owners.",
+      "Contract fixture set for the listed statement notices and evidence-backed replacement success, refusal, stale and recovery cases; label mock-only versus backend-verified fixtures.",
+      "Reviewable implementation handoff for Statement notices and evidence-backed replacement: API/schema gaps, component breakdown, telemetry redaction and execution evidence checklist."
+    ],
+    "steps": [
+      "Create an explicit field-to-projection, action-to-command and permission mapping for Statement notice history, Correction comparison, Manual replacement proposal. Resolve missing DTO, route, permission, upload or pagination details with the cited API owner before live integration; mock contracts remain visibly provisional.",
+      "Show durable new-revision notice while current pinned revision stays stable; notifications only accelerate discovery.",
+      "Manual correction proposes recapture from corrected authoritative source with revision/reason/evidence, never arbitrary replacement rows.",
+      "Require reports.statements.correct, MFA and independent approval; automatic proven source corrections remain service-owned.",
+      "Explain replacement changes reporting and does not credit/debit wallet again; preserve original download during pending correction.",
+      "Implement in the owning separate React+TypeScript application through shared packages; attach latest server versions at submit, retain the same key for an uncertain unchanged intent or MFA continuation, refetch on conflict, require fresh confirmation after changed facts, and never show optimistic financial success."
+    ],
+    "tests": [
+      "Missed realtime notification still appears from durable notice history.",
+      "Approval source/revision drift refuses replacement while old FINAL stays usable.",
+      "Replacement report does not trigger any payment/ledger mutation from browser.",
+      "Exercise initial loading, true empty, field error, safe not-found, permission removal, API loss and stale recovery on every named screen; assert no sensitive persistence or financial command replay.",
+      "Walk all actions with keyboard and a screen reader at mobile <640, tablet <1024 and desktop widths; retain content/action parity, visible focus, 44×44 touch targets, labeled errors and 2× copy expansion."
+    ],
+    "ui_handoff": [
+      "Assign Statement notice history, Correction comparison, Manual replacement proposal to Authorized readers; distinct authorized correction makers/checkers; publish annotated desktop, tablet and mobile layouts plus state variants.",
+      "Use the shared design-system, api-client, realtime-client and shared-utils packages; each application retains its own build, auth, cache and deployment boundary.",
+      "Capture field provenance for: publication ID/revision|superseded/new revision|source type/ref/version|reason/evidence|notice timestamp|approval state|digest/source coverage. Public references are navigation identifiers; internal IDs, lock names, preview tokens and policy hashes are never product copy.",
+      "Bind allowed actions to server projections and permission catalogs; prove the listed scenarios against the backend before marking integration complete. This document is planned work and contains no claim of software tests passed.",
+      "The screen-specific actor, action and permission contract below overrides the work-package audience summary. Mixed-audience work packages never authorize shared mutations. Concurrency/intent/preview tokens stay private in api-client DTOs; public configuration and statement revisions remain visible only as required by their owners."
+    ],
+    "boundary": "Design and contract-mock work may proceed after source review. Production behavior requires the owning engineering gate, ratified contracts, permission/MFA checks and applicable feature/policy approvals. No client financial authority, offline financial queue, invented route or permission, or bypass action.",
+    "screens": [
+      {
+        "name": "Statement notice history",
+        "actors": "backoffice: staff with relevant scoped statement view",
+        "fields": [
+          "scope/day",
+          "notice ref",
+          "old/new revision",
+          "reason",
+          "publication timestamp",
+          "retained version links"
+        ],
+        "actions": [
+          "Fetch durable notice pages",
+          "Open either permitted saved revision",
+          "Download only with export right"
+        ],
+        "states": [
+          "Initial authority fetch: labeled skeleton; financial actions disabled until authenticated projection arrives.",
+          "Empty: explain why no matching records exist and preserve filters; no missing number is coerced to zero.",
+          "Error: map catalog code to plain-language guidance, retain safe inputs and expose correlation ID only in support detail.",
+          "Stale or offline: retain last good in-memory projection with its timestamp; disable mutations when the API is unreachable.",
+          "Permission denied, revoked session, foreign reference or unavailable feature: use the owner-defined safe response and clear unauthorized cached detail.",
+          "Scope check: render only this screen's declared application/actor action set; another realm's actions are absent, and direct requests remain server-denied."
+        ],
+        "validation": [
+          "Missed realtime notification still appears from durable notice history.",
+          "Approval source/revision drift refuses replacement while old FINAL stays usable.",
+          "Replacement report does not trigger any payment/ledger mutation from browser."
+        ],
+        "permissions": "Specific report/statement read permission; notices do not grant reports.statements.correct.",
+        "api": "api/05 §9.1 manual statement correction; api/02 §8 durable revision/notice semantics.",
+        "responsive": "Within this one application and the same authorized role, preserve permitted content/actions at mobile <640, tablet <1024 and desktop. Responsive parity never grants another surface or role's rights. Tables become labeled cards; dialogs become full-screen sheets with amount/context and keyboard-safe actions visible.",
+        "accessibility": "Visible field labels and associated hints/errors; semantic landmarks; keyboard-operable controls; dialog focus trap and return with cancel focused on severe actions; text status labels; polite debounced updates; reduced motion; 44×44 touch targets; AA contrast; readable 2× text/copy expansion."
+      },
+      {
+        "name": "Correction comparison",
+        "actors": "backoffice: authorized scoped statement reader",
+        "fields": [
+          "permitted scope/day",
+          "old/new revision",
+          "immutable reason/supersedes link",
+          "exact saved rows/totals",
+          "basis/currency"
+        ],
+        "actions": [
+          "Compare saved old/new rows and totals",
+          "Open notice",
+          "Download specifically authorized revision"
+        ],
+        "states": [
+          "Initial authority fetch: labeled skeleton; financial actions disabled until authenticated projection arrives.",
+          "Empty: explain why no matching records exist and preserve filters; no missing number is coerced to zero.",
+          "Error: map catalog code to plain-language guidance, retain safe inputs and expose correlation ID only in support detail.",
+          "Stale or offline: retain last good in-memory projection with its timestamp; disable mutations when the API is unreachable.",
+          "Permission denied, revoked session, foreign reference or unavailable feature: use the owner-defined safe response and clear unauthorized cached detail.",
+          "Scope check: render only this screen's declared application/actor action set; another realm's actions are absent, and direct requests remain server-denied."
+        ],
+        "validation": [
+          "Missed realtime notification still appears from durable notice history.",
+          "Approval source/revision drift refuses replacement while old FINAL stays usable.",
+          "Replacement report does not trigger any payment/ledger mutation from browser."
+        ],
+        "permissions": "Relevant statement read; no manual correction or wallet command implied.",
+        "api": "api/05 §9.1 manual statement correction; api/02 §8 durable revision/notice semantics.",
+        "responsive": "Within this one application and the same authorized role, preserve permitted content/actions at mobile <640, tablet <1024 and desktop. Responsive parity never grants another surface or role's rights. Tables become labeled cards; dialogs become full-screen sheets with amount/context and keyboard-safe actions visible.",
+        "accessibility": "Visible field labels and associated hints/errors; semantic landmarks; keyboard-operable controls; dialog focus trap and return with cancel focused on severe actions; text status labels; polite debounced updates; reduced motion; 44×44 touch targets; AA contrast; readable 2× text/copy expansion."
+      },
+      {
+        "name": "Manual replacement proposal",
+        "actors": "backoffice: authorized manual correction maker/distinct checker",
+        "fields": [
+          "publication/revision",
+          "source public reference/type",
+          "correction reason/evidence",
+          "safe recapture consequence",
+          "approval state"
+        ],
+        "actions": [
+          "Select eligible source/publication",
+          "Attach evidence/reason",
+          "Submit proposal",
+          "Approve/reject as distinct eligible holder"
+        ],
+        "states": [
+          "Initial authority fetch: labeled skeleton; financial actions disabled until authenticated projection arrives.",
+          "Empty: explain why no matching records exist and preserve filters; no missing number is coerced to zero.",
+          "Error: map catalog code to plain-language guidance, retain safe inputs and expose correlation ID only in support detail.",
+          "Stale or offline: retain last good in-memory projection with its timestamp; disable mutations when the API is unreachable.",
+          "Permission denied, revoked session, foreign reference or unavailable feature: use the owner-defined safe response and clear unauthorized cached detail.",
+          "Scope check: render only this screen's declared application/actor action set; another realm's actions are absent, and direct requests remain server-denied."
+        ],
+        "validation": [
+          "Missed realtime notification still appears from durable notice history.",
+          "Approval source/revision drift refuses replacement while old FINAL stays usable.",
+          "Replacement report does not trigger any payment/ledger mutation from browser."
+        ],
+        "permissions": "reports.statements.correct+MFA+mandatory dual; only corrected source-backed recapture.",
+        "api": "api/05 §9.1 manual statement correction; api/02 §8 durable revision/notice semantics.",
+        "responsive": "Within this one application and the same authorized role, preserve permitted content/actions at mobile <640, tablet <1024 and desktop. Responsive parity never grants another surface or role's rights. Tables become labeled cards; dialogs become full-screen sheets with amount/context and keyboard-safe actions visible.",
+        "accessibility": "Visible field labels and associated hints/errors; semantic landmarks; keyboard-operable controls; dialog focus trap and return with cancel focused on severe actions; text status labels; polite debounced updates; reduced motion; 44×44 touch targets; AA contrast; readable 2× text/copy expansion."
+      }
+    ],
+    "mapped_source_ids": [
+      "api/05",
+      "frontend/02",
+      "frontend/03"
+    ]
+  },
+  {
+    "id": "U4.04",
+    "title": "Agent payment account management",
+    "summary": "Allow versioned account changes while preserving live deposit snapshots.",
+    "dependencies": [
+      "E4",
+      "U0"
+    ],
+    "sources": [
+      "frontend/02",
+      "frontend/03",
+      "domains/02",
+      "domains/03",
+      "domains/04",
+      "api/04",
+      "api/05",
+      "backend/09"
+    ],
+    "deliverables": [
+      "Annotated field-level screen specifications for Own payment accounts, Add account, Create new account version including copy, navigation and role visibility.",
+      "Complete state/action/error matrix for Agent payment account management, traced to the cited domain owners.",
+      "Contract fixture set for the listed agent payment account management success, refusal, stale and recovery cases; label mock-only versus backend-verified fixtures.",
+      "Reviewable implementation handoff for Agent payment account management: API/schema gaps, component breakdown, telemetry redaction and execution evidence checklist."
+    ],
+    "steps": [
+      "Create an explicit field-to-projection, action-to-command and permission mapping for Own payment accounts, Add account, Create new account version. Resolve missing DTO, route, permission, upload or pagination details with the cited API owner before live integration; mock contracts remain visibly provisional.",
+      "Group accounts by method and show one-active and ceiling constraints from server.",
+      "Capture method-specific identifier/holder validation without persisting sensitive form values.",
+      "Editing creates a new immutable version and states that live deposits keep old assigned details.",
+      "Model pending approval, declined, active/inactive and ceiling-rejection states with no optimistic activation.",
+      "Implement in the owning separate React+TypeScript application through shared packages; attach latest server versions at submit, retain the same key for an uncertain unchanged intent or MFA continuation, refetch on conflict, require fresh confirmation after changed facts, and never show optimistic financial success."
+    ],
+    "tests": [
+      "Activation race preserves the server one-active-per-method result.",
+      "Edited identifier does not change a previously assigned payment card.",
+      "Unapproved/ceiling-exceeded account cannot be shown as active.",
+      "Exercise initial loading, true empty, field error, safe not-found, permission removal, API loss and stale recovery on every named screen; assert no sensitive persistence or financial command replay.",
+      "Walk all actions with keyboard and a screen reader at mobile <640, tablet <1024 and desktop widths; retain content/action parity, visible focus, 44×44 touch targets, labeled errors and 2× copy expansion."
+    ],
+    "ui_handoff": [
+      "Assign Own payment accounts, Add account, Create new account version to Own agents within lifecycle and account controls; publish annotated desktop, tablet and mobile layouts plus state variants.",
+      "Use the shared design-system, api-client, realtime-client and shared-utils packages; each application retains its own build, auth, cache and deployment boundary.",
+      "Capture field provenance for: payment method|masked identifier|holder|status|version|ceiling meter|approval state|live-payment snapshot notice. Public references are navigation identifiers; internal IDs, lock names, preview tokens and policy hashes are never product copy.",
+      "Bind allowed actions to server projections and permission catalogs; prove the listed scenarios against the backend before marking integration complete. This document is planned work and contains no claim of software tests passed.",
+      "The screen-specific actor, action and permission contract below overrides the work-package audience summary. Mixed-audience work packages never authorize shared mutations. Concurrency/intent/preview tokens stay private in api-client DTOs; public configuration and statement revisions remain visible only as required by their owners."
+    ],
+    "boundary": "Design and contract-mock work may proceed after source review. Production behavior requires the owning engineering gate, ratified contracts, permission/MFA checks and applicable feature/policy approvals. No client financial authority, offline financial queue, invented route or permission, or bypass action.",
+    "screens": [
+      {
+        "name": "Own payment accounts",
+        "actors": "Own agents within lifecycle and account controls",
+        "fields": [
+          "payment method",
+          "masked identifier",
+          "holder",
+          "status",
+          "version",
+          "ceiling meter",
+          "approval state",
+          "live-payment snapshot notice"
+        ],
+        "actions": [
+          "Add for approval",
+          "Activate/deactivate permitted account",
+          "Create replacement version",
+          "Inspect own account history"
+        ],
+        "states": [
+          "Initial authority fetch: labeled skeleton; financial actions disabled until authenticated projection arrives.",
+          "Empty: explain why no matching records exist and preserve filters; no missing number is coerced to zero.",
+          "Error: map catalog code to plain-language guidance, retain safe inputs and expose correlation ID only in support detail.",
+          "Stale or offline: retain last good in-memory projection with its timestamp; disable mutations when the API is unreachable.",
+          "Permission denied, revoked session, foreign reference or unavailable feature: use the owner-defined safe response and clear unauthorized cached detail."
+        ],
+        "validation": [
+          "Activation race preserves the server one-active-per-method result.",
+          "Edited identifier does not change a previously assigned payment card.",
+          "Unapproved/ceiling-exceeded account cannot be shown as active."
+        ],
+        "permissions": "Use canonical security/03 and security/13 permissions for the owning surface; derive agent actions from lifecycle, current assignment and explicit allowances. A missing per-action mapping is a contract gate, never a new inferred permission.",
+        "api": "Use the matching api/03 SaaS, api/04 agent, api/05 backoffice or api/06 checkout owner section. Compact catalog groups require exact route/DTO/error/pagination ratification before integration; do not infer URLs from a screen name.",
+        "responsive": "Within this one application and the same authorized role, preserve permitted content/actions at mobile <640, tablet <1024 and desktop. Responsive parity never grants another surface or role's rights. Tables become labeled cards; dialogs become full-screen sheets with amount/context and keyboard-safe actions visible.",
+        "accessibility": "Visible field labels and associated hints/errors; semantic landmarks; keyboard-operable controls; dialog focus trap and return with cancel focused on severe actions; text status labels; polite debounced updates; reduced motion; 44×44 touch targets; AA contrast; readable 2× text/copy expansion."
+      },
+      {
+        "name": "Add account",
+        "actors": "Own agents within lifecycle and account controls",
+        "fields": [
+          "payment method",
+          "masked identifier",
+          "holder",
+          "status",
+          "version",
+          "ceiling meter",
+          "approval state",
+          "live-payment snapshot notice"
+        ],
+        "actions": [
+          "Add for approval",
+          "Activate/deactivate permitted account",
+          "Create replacement version",
+          "Inspect own account history"
+        ],
+        "states": [
+          "Initial authority fetch: labeled skeleton; financial actions disabled until authenticated projection arrives.",
+          "Empty: explain why no matching records exist and preserve filters; no missing number is coerced to zero.",
+          "Error: map catalog code to plain-language guidance, retain safe inputs and expose correlation ID only in support detail.",
+          "Stale or offline: retain last good in-memory projection with its timestamp; disable mutations when the API is unreachable.",
+          "Permission denied, revoked session, foreign reference or unavailable feature: use the owner-defined safe response and clear unauthorized cached detail."
+        ],
+        "validation": [
+          "Activation race preserves the server one-active-per-method result.",
+          "Edited identifier does not change a previously assigned payment card.",
+          "Unapproved/ceiling-exceeded account cannot be shown as active."
+        ],
+        "permissions": "Use canonical security/03 and security/13 permissions for the owning surface; derive agent actions from lifecycle, current assignment and explicit allowances. A missing per-action mapping is a contract gate, never a new inferred permission.",
+        "api": "Use the matching api/03 SaaS, api/04 agent, api/05 backoffice or api/06 checkout owner section. Compact catalog groups require exact route/DTO/error/pagination ratification before integration; do not infer URLs from a screen name.",
+        "responsive": "Within this one application and the same authorized role, preserve permitted content/actions at mobile <640, tablet <1024 and desktop. Responsive parity never grants another surface or role's rights. Tables become labeled cards; dialogs become full-screen sheets with amount/context and keyboard-safe actions visible.",
+        "accessibility": "Visible field labels and associated hints/errors; semantic landmarks; keyboard-operable controls; dialog focus trap and return with cancel focused on severe actions; text status labels; polite debounced updates; reduced motion; 44×44 touch targets; AA contrast; readable 2× text/copy expansion."
+      },
+      {
+        "name": "Create new account version",
+        "actors": "Own agents within lifecycle and account controls",
+        "fields": [
+          "payment method",
+          "masked identifier",
+          "holder",
+          "status",
+          "version",
+          "ceiling meter",
+          "approval state",
+          "live-payment snapshot notice"
+        ],
+        "actions": [
+          "Add for approval",
+          "Activate/deactivate permitted account",
+          "Create replacement version",
+          "Inspect own account history"
+        ],
+        "states": [
+          "Initial authority fetch: labeled skeleton; financial actions disabled until authenticated projection arrives.",
+          "Empty: explain why no matching records exist and preserve filters; no missing number is coerced to zero.",
+          "Error: map catalog code to plain-language guidance, retain safe inputs and expose correlation ID only in support detail.",
+          "Stale or offline: retain last good in-memory projection with its timestamp; disable mutations when the API is unreachable.",
+          "Permission denied, revoked session, foreign reference or unavailable feature: use the owner-defined safe response and clear unauthorized cached detail."
+        ],
+        "validation": [
+          "Activation race preserves the server one-active-per-method result.",
+          "Edited identifier does not change a previously assigned payment card.",
+          "Unapproved/ceiling-exceeded account cannot be shown as active."
+        ],
+        "permissions": "Use canonical security/03 and security/13 permissions for the owning surface; derive agent actions from lifecycle, current assignment and explicit allowances. A missing per-action mapping is a contract gate, never a new inferred permission.",
+        "api": "Use the matching api/03 SaaS, api/04 agent, api/05 backoffice or api/06 checkout owner section. Compact catalog groups require exact route/DTO/error/pagination ratification before integration; do not infer URLs from a screen name.",
+        "responsive": "Within this one application and the same authorized role, preserve permitted content/actions at mobile <640, tablet <1024 and desktop. Responsive parity never grants another surface or role's rights. Tables become labeled cards; dialogs become full-screen sheets with amount/context and keyboard-safe actions visible.",
+        "accessibility": "Visible field labels and associated hints/errors; semantic landmarks; keyboard-operable controls; dialog focus trap and return with cancel focused on severe actions; text status labels; polite debounced updates; reduced motion; 44×44 touch targets; AA contrast; readable 2× text/copy expansion."
+      }
+    ],
+    "mapped_source_ids": [
+      "frontend/02",
+      "spec/agent_payment_platform_authoritative_v4_4_Final"
+    ]
+  },
+  {
+    "id": "U7.01",
+    "title": "Withdrawal queues, assignment and destination",
+    "summary": "Show exactly the current assignment and safe destination access.",
+    "dependencies": [
+      "E7",
+      "U0"
+    ],
+    "sources": [
+      "frontend/02",
+      "frontend/03",
+      "domains/10",
+      "domains/11",
+      "domains/27",
+      "api/04",
+      "api/05",
+      "security/08"
+    ],
+    "deliverables": [
+      "Annotated field-level screen specifications for Assigned withdrawals, Tenant withdrawals, Withdrawal detail including copy, navigation and role visibility.",
+      "Complete state/action/error matrix for Withdrawal queues, assignment and destination, traced to the cited domain owners.",
+      "Contract fixture set for the listed withdrawal queues, assignment and destination success, refusal, stale and recovery cases; label mock-only versus backend-verified fixtures.",
+      "Reviewable implementation handoff for Withdrawal queues, assignment and destination: API/schema gaps, component breakdown, telemetry redaction and execution evidence checklist."
+    ],
+    "steps": [
+      "Create an explicit field-to-projection, action-to-command and permission mapping for Assigned withdrawals, Tenant withdrawals, Withdrawal detail. Resolve missing DTO, route, permission, upload or pagination details with the cited API owner before live integration; mock contracts remain visibly provisional.",
+      "Render only current-assignee destination access and revoke it when assignment changes.",
+      "Display assignment version internally and historical handover/reason snapshots as read-only context.",
+      "Keep Start processing legal only under owner state/action map.",
+      "Provide generic locked frozen/finalizing cards to agents while staff receives separately permissioned investigation context.",
+      "Implement in the owning separate React+TypeScript application through shared packages; attach latest server versions at submit, retain the same key for an uncertain unchanged intent or MFA continuation, refetch on conflict, require fresh confirmation after changed facts, and never show optimistic financial success."
+    ],
+    "tests": [
+      "Former assignee loses destination reveal and cannot start processing.",
+      "Stale assignment returns refetched current record without payout action.",
+      "Player cancellation removes assignment without a performance penalty badge.",
+      "Exercise initial loading, true empty, field error, safe not-found, permission removal, API loss and stale recovery on every named screen; assert no sensitive persistence or financial command replay.",
+      "Walk all actions with keyboard and a screen reader at mobile <640, tablet <1024 and desktop widths; retain content/action parity, visible focus, 44×44 touch targets, labeled errors and 2× copy expansion."
+    ],
+    "ui_handoff": [
+      "Assign Assigned withdrawals, Tenant withdrawals, Withdrawal detail to Current assigned agent; permissioned tenant staff; publish annotated desktop, tablet and mobile layouts plus state variants.",
+      "Use the shared design-system, api-client, realtime-client and shared-utils packages; each application retains its own build, auth, cache and deployment boundary.",
+      "Capture field provenance for: WD ref|amount/method|status timeline|assignment age/version|redirect count|masked destination|holder-match guidance|reason snapshot|claim block. Public references are navigation identifiers; internal IDs, lock names, preview tokens and policy hashes are never product copy.",
+      "Bind allowed actions to server projections and permission catalogs; prove the listed scenarios against the backend before marking integration complete. This document is planned work and contains no claim of software tests passed.",
+      "The screen-specific actor, action and permission contract below overrides the work-package audience summary. Mixed-audience work packages never authorize shared mutations. Concurrency/intent/preview tokens stay private in api-client DTOs; public configuration and statement revisions remain visible only as required by their owners."
+    ],
+    "boundary": "Design and contract-mock work may proceed after source review. Production behavior requires the owning engineering gate, ratified contracts, permission/MFA checks and applicable feature/policy approvals. No client financial authority, offline financial queue, invented route or permission, or bypass action.",
+    "screens": [
+      {
+        "name": "Assigned withdrawals",
+        "actors": "agent-portal: own currently assigned agent",
+        "fields": [
+          "WD reference",
+          "amount/method",
+          "own current assignment/status",
+          "assignment age",
+          "redirect-count context",
+          "masked destination until current-assignee authorized reveal",
+          "holder-match guidance",
+          "reason labels-at-time",
+          "claim/outcome"
+        ],
+        "actions": [
+          "Filter own assignments",
+          "Open own withdrawal detail",
+          "Refresh"
+        ],
+        "states": [
+          "Initial authority fetch: labeled skeleton; financial actions disabled until authenticated projection arrives.",
+          "Empty: explain why no matching records exist and preserve filters; no missing number is coerced to zero.",
+          "Error: map catalog code to plain-language guidance, retain safe inputs and expose correlation ID only in support detail.",
+          "Stale or offline: retain last good in-memory projection with its timestamp; disable mutations when the API is unreachable.",
+          "Permission denied, revoked session, foreign reference or unavailable feature: use the owner-defined safe response and clear unauthorized cached detail.",
+          "Scope check: render only this screen's declared application/actor action set; another realm's actions are absent, and direct requests remain server-denied."
+        ],
+        "validation": [
+          "Former assignee loses destination reveal and cannot start processing.",
+          "Stale assignment returns refetched current record without payout action.",
+          "Player cancellation removes assignment without a performance penalty badge."
+        ],
+        "permissions": "Own-assignment read; list does not itself issue start/claim commands.",
+        "api": "Use the matching api/03 SaaS, api/04 agent, api/05 backoffice or api/06 checkout owner section. Compact catalog groups require exact route/DTO/error/pagination ratification before integration; do not infer URLs from a screen name.",
+        "responsive": "Within this one application and the same authorized role, preserve permitted content/actions at mobile <640, tablet <1024 and desktop. Responsive parity never grants another surface or role's rights. Tables become labeled cards; dialogs become full-screen sheets with amount/context and keyboard-safe actions visible.",
+        "accessibility": "Visible field labels and associated hints/errors; semantic landmarks; keyboard-operable controls; dialog focus trap and return with cancel focused on severe actions; text status labels; polite debounced updates; reduced motion; 44×44 touch targets; AA contrast; readable 2× text/copy expansion."
+      },
+      {
+        "name": "Tenant withdrawals",
+        "actors": "backoffice: tenant staff with withdrawals.view",
+        "fields": [
+          "WD reference",
+          "amount/method",
+          "status",
+          "assigned agent",
+          "assignment age and redirect history",
+          "age",
+          "masked destination",
+          "evidence/claim availability",
+          "staff-safe case status"
+        ],
+        "actions": [
+          "Filter tenant withdrawals",
+          "Open staff withdrawal detail",
+          "Refresh"
+        ],
+        "states": [
+          "Initial authority fetch: labeled skeleton; financial actions disabled until authenticated projection arrives.",
+          "Empty: explain why no matching records exist and preserve filters; no missing number is coerced to zero.",
+          "Error: map catalog code to plain-language guidance, retain safe inputs and expose correlation ID only in support detail.",
+          "Stale or offline: retain last good in-memory projection with its timestamp; disable mutations when the API is unreachable.",
+          "Permission denied, revoked session, foreign reference or unavailable feature: use the owner-defined safe response and clear unauthorized cached detail.",
+          "Scope check: render only this screen's declared application/actor action set; another realm's actions are absent, and direct requests remain server-denied."
+        ],
+        "validation": [
+          "Former assignee loses destination reveal and cannot start processing.",
+          "Stale assignment returns refetched current record without payout action.",
+          "Player cancellation removes assignment without a performance penalty badge."
+        ],
+        "permissions": "withdrawals.view; no Start processing or Claim payout capability; staff commands are separate permissions/forms.",
+        "api": "Use the matching api/03 SaaS, api/04 agent, api/05 backoffice or api/06 checkout owner section. Compact catalog groups require exact route/DTO/error/pagination ratification before integration; do not infer URLs from a screen name.",
+        "responsive": "Within this one application and the same authorized role, preserve permitted content/actions at mobile <640, tablet <1024 and desktop. Responsive parity never grants another surface or role's rights. Tables become labeled cards; dialogs become full-screen sheets with amount/context and keyboard-safe actions visible.",
+        "accessibility": "Visible field labels and associated hints/errors; semantic landmarks; keyboard-operable controls; dialog focus trap and return with cancel focused on severe actions; text status labels; polite debounced updates; reduced motion; 44×44 touch targets; AA contrast; readable 2× text/copy expansion."
+      },
+      {
+        "name": "Agent withdrawal detail",
+        "actors": "agent-portal: current assignee allowed by lifecycle/status",
+        "fields": [
+          "WD reference",
+          "amount/method",
+          "own current assignment/status",
+          "assignment age",
+          "redirect-count context",
+          "masked destination until current-assignee authorized reveal",
+          "holder-match guidance",
+          "reason labels-at-time",
+          "claim/outcome"
+        ],
+        "actions": [
+          "Reveal/copy current-assignee destination with audit",
+          "Start processing when server allows",
+          "Open claim or issue dialog when allowed",
+          "Refresh"
+        ],
+        "states": [
+          "Initial authority fetch: labeled skeleton; financial actions disabled until authenticated projection arrives.",
+          "Empty: explain why no matching records exist and preserve filters; no missing number is coerced to zero.",
+          "Error: map catalog code to plain-language guidance, retain safe inputs and expose correlation ID only in support detail.",
+          "Stale or offline: retain last good in-memory projection with its timestamp; disable mutations when the API is unreachable.",
+          "Permission denied, revoked session, foreign reference or unavailable feature: use the owner-defined safe response and clear unauthorized cached detail.",
+          "Scope check: render only this screen's declared application/actor action set; another realm's actions are absent, and direct requests remain server-denied."
+        ],
+        "validation": [
+          "Former assignee loses destination reveal and cannot start processing.",
+          "Stale assignment returns refetched current record without payout action.",
+          "Player cancellation removes assignment without a performance penalty badge."
+        ],
+        "permissions": "api/04 current-assignee gate; start at AGENT_ASSIGNED, claim/issue only source-legal state; audited assignee destination access.",
+        "api": "Use the matching api/03 SaaS, api/04 agent, api/05 backoffice or api/06 checkout owner section. Compact catalog groups require exact route/DTO/error/pagination ratification before integration; do not infer URLs from a screen name.",
+        "responsive": "Within this one application and the same authorized role, preserve permitted content/actions at mobile <640, tablet <1024 and desktop. Responsive parity never grants another surface or role's rights. Tables become labeled cards; dialogs become full-screen sheets with amount/context and keyboard-safe actions visible.",
+        "accessibility": "Visible field labels and associated hints/errors; semantic landmarks; keyboard-operable controls; dialog focus trap and return with cancel focused on severe actions; text status labels; polite debounced updates; reduced motion; 44×44 touch targets; AA contrast; readable 2× text/copy expansion."
+      },
+      {
+        "name": "Staff withdrawal detail",
+        "actors": "backoffice: tenant staff with withdrawals.view",
+        "fields": [
+          "WD reference",
+          "amount/method",
+          "status",
+          "assigned agent",
+          "assignment age and redirect history",
+          "age",
+          "masked destination",
+          "evidence/claim availability",
+          "staff-safe case status"
+        ],
+        "actions": [
+          "Inspect tenant timeline",
+          "Audited sensitive reveal if granted",
+          "Open authorized staff cancel/freeze/review/exception flow",
+          "Refresh"
+        ],
+        "states": [
+          "Initial authority fetch: labeled skeleton; financial actions disabled until authenticated projection arrives.",
+          "Empty: explain why no matching records exist and preserve filters; no missing number is coerced to zero.",
+          "Error: map catalog code to plain-language guidance, retain safe inputs and expose correlation ID only in support detail.",
+          "Stale or offline: retain last good in-memory projection with its timestamp; disable mutations when the API is unreachable.",
+          "Permission denied, revoked session, foreign reference or unavailable feature: use the owner-defined safe response and clear unauthorized cached detail.",
+          "Scope check: render only this screen's declared application/actor action set; another realm's actions are absent, and direct requests remain server-denied."
+        ],
+        "validation": [
+          "Former assignee loses destination reveal and cannot start processing.",
+          "Stale assignment returns refetched current record without payout action.",
+          "Player cancellation removes assignment without a performance penalty badge."
+        ],
+        "permissions": "withdrawals.view; withdrawals.view_sensitive reveal; cancel/freeze/frozen/exception each independent dangerous permission; no agent start or claim endpoint.",
+        "api": "Use the matching api/03 SaaS, api/04 agent, api/05 backoffice or api/06 checkout owner section. Compact catalog groups require exact route/DTO/error/pagination ratification before integration; do not infer URLs from a screen name.",
+        "responsive": "Within this one application and the same authorized role, preserve permitted content/actions at mobile <640, tablet <1024 and desktop. Responsive parity never grants another surface or role's rights. Tables become labeled cards; dialogs become full-screen sheets with amount/context and keyboard-safe actions visible.",
+        "accessibility": "Visible field labels and associated hints/errors; semantic landmarks; keyboard-operable controls; dialog focus trap and return with cancel focused on severe actions; text status labels; polite debounced updates; reduced motion; 44×44 touch targets; AA contrast; readable 2× text/copy expansion."
+      }
+    ],
+    "mapped_source_ids": [
+      "frontend/02",
+      "spec/agent_payment_platform_authoritative_v4_4_Final"
+    ]
+  },
+  {
+    "id": "U7.02",
+    "title": "Payout claim and issue safety attestation",
+    "summary": "Prevent destructive action after money may have been sent.",
+    "dependencies": [
+      "E7",
+      "U0"
+    ],
+    "sources": [
+      "frontend/02",
+      "frontend/03",
+      "domains/10",
+      "domains/11",
+      "domains/27",
+      "api/04",
+      "api/05",
+      "api/09"
+    ],
+    "deliverables": [
+      "Annotated field-level screen specifications for Payout reference claim dialog, Issue reason picker, PROCESSING unpaid attestation including copy, navigation and role visibility.",
+      "Complete state/action/error matrix for Payout claim and issue safety attestation, traced to the cited domain owners.",
+      "Contract fixture set for the listed payout claim and issue safety attestation success, refusal, stale and recovery cases; label mock-only versus backend-verified fixtures.",
+      "Reviewable implementation handoff for Payout claim and issue safety attestation: API/schema gaps, component breakdown, telemetry redaction and execution evidence checklist."
+    ],
+    "steps": [
+      "Create an explicit field-to-projection, action-to-command and permission mapping for Payout reference claim dialog, Issue reason picker, PROCESSING unpaid attestation. Resolve missing DTO, route, permission, upload or pagination details with the cited API owner before live integration; mock contracts remain visibly provisional.",
+      "Require real transaction reference and show duplicate rejection as hard inline support-guided error.",
+      "Reason picker displays resulting action before submission and carries current reason/assignment versions.",
+      "From PROCESSING interpose Have you already sent money; if yes enter payout reference; require explicit I have NOT sent money for cancel/redirect.",
+      "On REASON_CONFIGURATION_CHANGED refetch and require fresh explicit choice/confirmation; never auto-resubmit.",
+      "Implement in the owning separate React+TypeScript application through shared packages; attach latest server versions at submit, retain the same key for an uncertain unchanged intent or MFA continuation, refetch on conflict, require fresh confirmation after changed facts, and never show optimistic financial success."
+    ],
+    "tests": [
+      "Duplicate payout reference cannot produce a claim success.",
+      "PROCESSING destructive command without unpaid attestation never submits.",
+      "Reason action changed while dialog open requires new acknowledgment.",
+      "Exercise initial loading, true empty, field error, safe not-found, permission removal, API loss and stale recovery on every named screen; assert no sensitive persistence or financial command replay.",
+      "Walk all actions with keyboard and a screen reader at mobile <640, tablet <1024 and desktop widths; retain content/action parity, visible focus, 44×44 touch targets, labeled errors and 2× copy expansion."
+    ],
+    "ui_handoff": [
+      "Assign Payout reference claim dialog, Issue reason picker, PROCESSING unpaid attestation to Eligible current assignee; publish annotated desktop, tablet and mobile layouts plus state variants.",
+      "Use the shared design-system, api-client, realtime-client and shared-utils packages; each application retains its own build, auth, cache and deployment boundary.",
+      "Capture field provenance for: real payout reference|method-format hint|optional/required proof state|reason code/version/category|resulting CANCEL or REDIRECT|explicit unpaid affirmation. Public references are navigation identifiers; internal IDs, lock names, preview tokens and policy hashes are never product copy.",
+      "Bind allowed actions to server projections and permission catalogs; prove the listed scenarios against the backend before marking integration complete. This document is planned work and contains no claim of software tests passed.",
+      "The screen-specific actor, action and permission contract below overrides the work-package audience summary. Mixed-audience work packages never authorize shared mutations. Concurrency/intent/preview tokens stay private in api-client DTOs; public configuration and statement revisions remain visible only as required by their owners."
+    ],
+    "boundary": "Design and contract-mock work may proceed after source review. Production behavior requires the owning engineering gate, ratified contracts, permission/MFA checks and applicable feature/policy approvals. No client financial authority, offline financial queue, invented route or permission, or bypass action.",
+    "screens": [
+      {
+        "name": "Payout reference claim dialog",
+        "actors": "agent-portal: current assignee with legal payout-claim state",
+        "fields": [
+          "WD ref",
+          "amount/method",
+          "real payout reference",
+          "format/duplicate warning",
+          "proof required/available/upload status",
+          "claim result"
+        ],
+        "actions": [
+          "Enter real payout transaction reference",
+          "Attach proof as snapshotted policy requires",
+          "Submit claim",
+          "Cancel dialog"
+        ],
+        "states": [
+          "Initial authority fetch: labeled skeleton; financial actions disabled until authenticated projection arrives.",
+          "Empty: explain why no matching records exist and preserve filters; no missing number is coerced to zero.",
+          "Error: map catalog code to plain-language guidance, retain safe inputs and expose correlation ID only in support detail.",
+          "Stale or offline: retain last good in-memory projection with its timestamp; disable mutations when the API is unreachable.",
+          "Permission denied, revoked session, foreign reference or unavailable feature: use the owner-defined safe response and clear unauthorized cached detail.",
+          "Scope check: render only this screen's declared application/actor action set; another realm's actions are absent, and direct requests remain server-denied."
+        ],
+        "validation": [
+          "Duplicate payout reference cannot produce a claim success.",
+          "PROCESSING destructive command without unpaid attestation never submits.",
+          "Reason action changed while dialog open requires new acknowledgment."
+        ],
+        "permissions": "api/04 claim-payout under owner status/assignment/lifecycle; payout ref mandatory; no report-issue mutation in this dialog.",
+        "api": "Use the matching api/03 SaaS, api/04 agent, api/05 backoffice or api/06 checkout owner section. Compact catalog groups require exact route/DTO/error/pagination ratification before integration; do not infer URLs from a screen name.",
+        "responsive": "Within this one application and the same authorized role, preserve permitted content/actions at mobile <640, tablet <1024 and desktop. Responsive parity never grants another surface or role's rights. Tables become labeled cards; dialogs become full-screen sheets with amount/context and keyboard-safe actions visible.",
+        "accessibility": "Visible field labels and associated hints/errors; semantic landmarks; keyboard-operable controls; dialog focus trap and return with cancel focused on severe actions; text status labels; polite debounced updates; reduced motion; 44×44 touch targets; AA contrast; readable 2× text/copy expansion."
+      },
+      {
+        "name": "Issue reason picker",
+        "actors": "agent-portal: current withdrawal assignee in owner-legal issue state",
+        "fields": [
+          "WD ref",
+          "reason code/label/category",
+          "resulting action",
+          "protected/system rows excluded from choices",
+          "configuration-changed notice"
+        ],
+        "actions": [
+          "Choose eligible reason",
+          "Review resulting CANCEL/REDIRECT",
+          "Continue to unpaid confirmation when required",
+          "Cancel choice"
+        ],
+        "states": [
+          "Initial authority fetch: labeled skeleton; financial actions disabled until authenticated projection arrives.",
+          "Empty: explain why no matching records exist and preserve filters; no missing number is coerced to zero.",
+          "Error: map catalog code to plain-language guidance, retain safe inputs and expose correlation ID only in support detail.",
+          "Stale or offline: retain last good in-memory projection with its timestamp; disable mutations when the API is unreachable.",
+          "Permission denied, revoked session, foreign reference or unavailable feature: use the owner-defined safe response and clear unauthorized cached detail.",
+          "Scope check: render only this screen's declared application/actor action set; another realm's actions are absent, and direct requests remain server-denied."
+        ],
+        "validation": [
+          "Duplicate payout reference cannot produce a claim success.",
+          "PROCESSING destructive command without unpaid attestation never submits.",
+          "Reason action changed while dialog open requires new acknowledgment."
+        ],
+        "permissions": "Agent reason usage is assignment-based; only agent-selectable live reasons; reason token private; PROCESSING destructive choice requires unpaid interposition.",
+        "api": "Use the matching api/03 SaaS, api/04 agent, api/05 backoffice or api/06 checkout owner section. Compact catalog groups require exact route/DTO/error/pagination ratification before integration; do not infer URLs from a screen name.",
+        "responsive": "Within this one application and the same authorized role, preserve permitted content/actions at mobile <640, tablet <1024 and desktop. Responsive parity never grants another surface or role's rights. Tables become labeled cards; dialogs become full-screen sheets with amount/context and keyboard-safe actions visible.",
+        "accessibility": "Visible field labels and associated hints/errors; semantic landmarks; keyboard-operable controls; dialog focus trap and return with cancel focused on severe actions; text status labels; polite debounced updates; reduced motion; 44×44 touch targets; AA contrast; readable 2× text/copy expansion."
+      },
+      {
+        "name": "PROCESSING unpaid attestation",
+        "actors": "agent-portal: current assignee considering destructive issue from PROCESSING",
+        "fields": [
+          "WD ref",
+          "amount",
+          "selected reason/action consequence",
+          "Have you already sent money warning",
+          "explicit I have NOT sent money affirmation"
+        ],
+        "actions": [
+          "Affirm no money sent and continue exact reviewed issue",
+          "Cancel destructive action",
+          "Open real payout-reference claim if already paid"
+        ],
+        "states": [
+          "Initial authority fetch: labeled skeleton; financial actions disabled until authenticated projection arrives.",
+          "Empty: explain why no matching records exist and preserve filters; no missing number is coerced to zero.",
+          "Error: map catalog code to plain-language guidance, retain safe inputs and expose correlation ID only in support detail.",
+          "Stale or offline: retain last good in-memory projection with its timestamp; disable mutations when the API is unreachable.",
+          "Permission denied, revoked session, foreign reference or unavailable feature: use the owner-defined safe response and clear unauthorized cached detail.",
+          "Scope check: render only this screen's declared application/actor action set; another realm's actions are absent, and direct requests remain server-denied."
+        ],
+        "validation": [
+          "Duplicate payout reference cannot produce a claim success.",
+          "PROCESSING destructive command without unpaid attestation never submits.",
+          "Reason action changed while dialog open requires new acknowledgment."
+        ],
+        "permissions": "api/04 report-issue requires explicit agent_confirmed_unpaid; never claim the user is unpaid automatically.",
+        "api": "Use the matching api/03 SaaS, api/04 agent, api/05 backoffice or api/06 checkout owner section. Compact catalog groups require exact route/DTO/error/pagination ratification before integration; do not infer URLs from a screen name.",
+        "responsive": "Within this one application and the same authorized role, preserve permitted content/actions at mobile <640, tablet <1024 and desktop. Responsive parity never grants another surface or role's rights. Tables become labeled cards; dialogs become full-screen sheets with amount/context and keyboard-safe actions visible.",
+        "accessibility": "Visible field labels and associated hints/errors; semantic landmarks; keyboard-operable controls; dialog focus trap and return with cancel focused on severe actions; text status labels; polite debounced updates; reduced motion; 44×44 touch targets; AA contrast; readable 2× text/copy expansion."
+      }
+    ],
+    "mapped_source_ids": [
+      "api/04",
+      "frontend/02",
+      "spec/agent_payment_platform_authoritative_v4_4_Final"
+    ]
+  },
+  {
+    "id": "U7.03",
+    "title": "Withdrawal reason administration and protected set",
+    "summary": "Keep action, impact and historic snapshots separate.",
+    "dependencies": [
+      "E7",
+      "U0"
+    ],
+    "sources": [
+      "frontend/02",
+      "frontend/03",
+      "domains/10",
+      "domains/11",
+      "domains/27",
+      "api/04",
+      "api/05",
+      "frontend/04",
+      "api/03"
+    ],
+    "deliverables": [
+      "Annotated field-level screen specifications for Withdrawal reason table, Create/edit reason, Reorder reasons, SaaS protected reason templates including copy, navigation and role visibility.",
+      "Complete state/action/error matrix for Withdrawal reason administration and protected set, traced to the cited domain owners.",
+      "Contract fixture set for the listed withdrawal reason administration and protected set success, refusal, stale and recovery cases; label mock-only versus backend-verified fixtures.",
+      "Reviewable implementation handoff for Withdrawal reason administration and protected set: API/schema gaps, component breakdown, telemetry redaction and execution evidence checklist."
+    ],
+    "steps": [
+      "Create an explicit field-to-projection, action-to-command and permission mapping for Withdrawal reason table, Create/edit reason, Reorder reasons, SaaS protected reason templates. Resolve missing DTO, route, permission, upload or pagination details with the cited API owner before live integration; mock contracts remain visibly provisional.",
+      "Render all eight protected reasons: five in domains/11 §7 plus HOLD_HORIZON_SYSTEM, PLAYER_CANCELLED_SYSTEM and PROVIDER_HOLD_REVOKED_SYSTEM addenda. Apply each exact actor-selection rule and locked action; player-only cancel is not agent/staff selectable.",
+      "Version action/impact changes and explain that old assignments retain reason snapshots.",
+      "Keep text-only protected template mutation in SaaS ownership and tenant text customization within owner rules.",
+      "Reorder changes sort only and cannot modify action, impact or historical classification.",
+      "Implement in the owning separate React+TypeScript application through shared packages; attach latest server versions at submit, retain the same key for an uncertain unchanged intent or MFA continuation, refetch on conflict, require fresh confirmation after changed facts, and never show optimistic financial success."
+    ],
+    "tests": [
+      "Protected action cannot be edited through form, keyboard or client payload.",
+      "System player/provider cancel reasons never appear as agent-selectable issue options.",
+      "Reorder preserves action/impact versions and historical reason labels.",
+      "Exercise initial loading, true empty, field error, safe not-found, permission removal, API loss and stale recovery on every named screen; assert no sensitive persistence or financial command replay.",
+      "Walk all actions with keyboard and a screen reader at mobile <640, tablet <1024 and desktop widths; retain content/action parity, visible focus, 44×44 touch targets, labeled errors and 2× copy expansion."
+    ],
+    "ui_handoff": [
+      "Assign Withdrawal reason table, Create/edit reason, Reorder reasons, SaaS protected reason templates to Authorized tenant reason editors and SaaS protected-reason managers; publish annotated desktop, tablet and mobile layouts plus state variants.",
+      "Use the shared design-system, api-client, realtime-client and shared-utils packages; each application retains its own build, auth, cache and deployment boundary.",
+      "Capture field provenance for: code/label/category|CANCEL/REDIRECT action|performance impact|active|version|sort order|protected lock|seed verification. Public references are navigation identifiers; internal IDs, lock names, preview tokens and policy hashes are never product copy.",
+      "Bind allowed actions to server projections and permission catalogs; prove the listed scenarios against the backend before marking integration complete. This document is planned work and contains no claim of software tests passed.",
+      "The screen-specific actor, action and permission contract below overrides the work-package audience summary. Mixed-audience work packages never authorize shared mutations. Concurrency/intent/preview tokens stay private in api-client DTOs; public configuration and statement revisions remain visible only as required by their owners."
+    ],
+    "boundary": "Design and contract-mock work may proceed after source review. Production behavior requires the owning engineering gate, ratified contracts, permission/MFA checks and applicable feature/policy approvals. No client financial authority, offline financial queue, invented route or permission, or bypass action.",
+    "screens": [
+      {
+        "name": "Withdrawal reason table",
+        "actors": "backoffice: staff holding withdrawal_reasons.view",
+        "fields": [
+          "code/label/category",
+          "action",
+          "impact",
+          "active",
+          "public configuration version",
+          "sort order",
+          "protected lock"
+        ],
+        "actions": [
+          "Inspect all eight protected and tenant reasons",
+          "Open separately permitted editor",
+          "Open permitted reorder"
+        ],
+        "states": [
+          "Initial authority fetch: labeled skeleton; financial actions disabled until authenticated projection arrives.",
+          "Empty: explain why no matching records exist and preserve filters; no missing number is coerced to zero.",
+          "Error: map catalog code to plain-language guidance, retain safe inputs and expose correlation ID only in support detail.",
+          "Stale or offline: retain last good in-memory projection with its timestamp; disable mutations when the API is unreachable.",
+          "Permission denied, revoked session, foreign reference or unavailable feature: use the owner-defined safe response and clear unauthorized cached detail.",
+          "Scope check: render only this screen's declared application/actor action set; another realm's actions are absent, and direct requests remain server-denied."
+        ],
+        "validation": [
+          "Protected action cannot be edited through form, keyboard or client payload.",
+          "System player/provider cancel reasons never appear as agent-selectable issue options.",
+          "Reorder preserves action/impact versions and historical reason labels."
+        ],
+        "permissions": "withdrawal_reasons.view; each edit/reorder/activate action needs its own canonical permission.",
+        "api": "Use the matching api/03 SaaS, api/04 agent, api/05 backoffice or api/06 checkout owner section. Compact catalog groups require exact route/DTO/error/pagination ratification before integration; do not infer URLs from a screen name.",
+        "responsive": "Within this one application and the same authorized role, preserve permitted content/actions at mobile <640, tablet <1024 and desktop. Responsive parity never grants another surface or role's rights. Tables become labeled cards; dialogs become full-screen sheets with amount/context and keyboard-safe actions visible.",
+        "accessibility": "Visible field labels and associated hints/errors; semantic landmarks; keyboard-operable controls; dialog focus trap and return with cancel focused on severe actions; text status labels; polite debounced updates; reduced motion; 44×44 touch targets; AA contrast; readable 2× text/copy expansion."
+      },
+      {
+        "name": "Create/edit reason",
+        "actors": "backoffice: authorized tenant reason editor",
+        "fields": [
+          "code",
+          "label/translation",
+          "category/action/impact with protected locks",
+          "active",
+          "configuration version",
+          "change effect on future uses"
+        ],
+        "actions": [
+          "Edit permitted text or nonprotected policy field",
+          "Review future-use impact",
+          "Submit versioned edit"
+        ],
+        "states": [
+          "Initial authority fetch: labeled skeleton; financial actions disabled until authenticated projection arrives.",
+          "Empty: explain why no matching records exist and preserve filters; no missing number is coerced to zero.",
+          "Error: map catalog code to plain-language guidance, retain safe inputs and expose correlation ID only in support detail.",
+          "Stale or offline: retain last good in-memory projection with its timestamp; disable mutations when the API is unreachable.",
+          "Permission denied, revoked session, foreign reference or unavailable feature: use the owner-defined safe response and clear unauthorized cached detail.",
+          "Scope check: render only this screen's declared application/actor action set; another realm's actions are absent, and direct requests remain server-denied."
+        ],
+        "validation": [
+          "Protected action cannot be edited through form, keyboard or client payload.",
+          "System player/provider cancel reasons never appear as agent-selectable issue options.",
+          "Reorder preserves action/impact versions and historical reason labels."
+        ],
+        "permissions": "withdrawal_reasons.create/edit; action/performance edits additionally configure_action/configure_performance_impact+MFA. Protected action undeletable/locked; exact owner limits apply.",
+        "api": "Use the matching api/03 SaaS, api/04 agent, api/05 backoffice or api/06 checkout owner section. Compact catalog groups require exact route/DTO/error/pagination ratification before integration; do not infer URLs from a screen name.",
+        "responsive": "Within this one application and the same authorized role, preserve permitted content/actions at mobile <640, tablet <1024 and desktop. Responsive parity never grants another surface or role's rights. Tables become labeled cards; dialogs become full-screen sheets with amount/context and keyboard-safe actions visible.",
+        "accessibility": "Visible field labels and associated hints/errors; semantic landmarks; keyboard-operable controls; dialog focus trap and return with cancel focused on severe actions; text status labels; polite debounced updates; reduced motion; 44×44 touch targets; AA contrast; readable 2× text/copy expansion."
+      },
+      {
+        "name": "Reorder reasons",
+        "actors": "backoffice: staff holding withdrawal_reasons.reorder",
+        "fields": [
+          "code/label",
+          "sort order",
+          "protected marker",
+          "sort-only notice"
+        ],
+        "actions": [
+          "Reorder display list with keyboard or drag equivalent",
+          "Save sort-only change"
+        ],
+        "states": [
+          "Initial authority fetch: labeled skeleton; financial actions disabled until authenticated projection arrives.",
+          "Empty: explain why no matching records exist and preserve filters; no missing number is coerced to zero.",
+          "Error: map catalog code to plain-language guidance, retain safe inputs and expose correlation ID only in support detail.",
+          "Stale or offline: retain last good in-memory projection with its timestamp; disable mutations when the API is unreachable.",
+          "Permission denied, revoked session, foreign reference or unavailable feature: use the owner-defined safe response and clear unauthorized cached detail.",
+          "Scope check: render only this screen's declared application/actor action set; another realm's actions are absent, and direct requests remain server-denied."
+        ],
+        "validation": [
+          "Protected action cannot be edited through form, keyboard or client payload.",
+          "System player/provider cancel reasons never appear as agent-selectable issue options.",
+          "Reorder preserves action/impact versions and historical reason labels."
+        ],
+        "permissions": "withdrawal_reasons.reorder; no action/impact mutation.",
+        "api": "Use the matching api/03 SaaS, api/04 agent, api/05 backoffice or api/06 checkout owner section. Compact catalog groups require exact route/DTO/error/pagination ratification before integration; do not infer URLs from a screen name.",
+        "responsive": "Within this one application and the same authorized role, preserve permitted content/actions at mobile <640, tablet <1024 and desktop. Responsive parity never grants another surface or role's rights. Tables become labeled cards; dialogs become full-screen sheets with amount/context and keyboard-safe actions visible.",
+        "accessibility": "Visible field labels and associated hints/errors; semantic landmarks; keyboard-operable controls; dialog focus trap and return with cancel focused on severe actions; text status labels; polite debounced updates; reduced motion; 44×44 touch targets; AA contrast; readable 2× text/copy expansion."
+      },
+      {
+        "name": "SaaS protected reason templates",
+        "actors": "saas-admin: SaaS protected-reason manager",
+        "fields": [
+          "all eight protected codes including all domains/11 addenda",
+          "locked action/category/impact as owned",
+          "editable text defaults",
+          "per-tenant seed status"
+        ],
+        "actions": [
+          "Edit permitted template text only",
+          "Inspect per-tenant seeding verification"
+        ],
+        "states": [
+          "Initial authority fetch: labeled skeleton; financial actions disabled until authenticated projection arrives.",
+          "Empty: explain why no matching records exist and preserve filters; no missing number is coerced to zero.",
+          "Error: map catalog code to plain-language guidance, retain safe inputs and expose correlation ID only in support detail.",
+          "Stale or offline: retain last good in-memory projection with its timestamp; disable mutations when the API is unreachable.",
+          "Permission denied, revoked session, foreign reference or unavailable feature: use the owner-defined safe response and clear unauthorized cached detail.",
+          "Scope check: render only this screen's declared application/actor action set; another realm's actions are absent, and direct requests remain server-denied."
+        ],
+        "validation": [
+          "Protected action cannot be edited through form, keyboard or client payload.",
+          "System player/provider cancel reasons never appear as agent-selectable issue options.",
+          "Reorder preserves action/impact versions and historical reason labels."
+        ],
+        "permissions": "saas.protected_reasons.manage; action fields absent from writable schema.",
+        "api": "Use the matching api/03 SaaS, api/04 agent, api/05 backoffice or api/06 checkout owner section. Compact catalog groups require exact route/DTO/error/pagination ratification before integration; do not infer URLs from a screen name.",
+        "responsive": "Within this one application and the same authorized role, preserve permitted content/actions at mobile <640, tablet <1024 and desktop. Responsive parity never grants another surface or role's rights. Tables become labeled cards; dialogs become full-screen sheets with amount/context and keyboard-safe actions visible.",
+        "accessibility": "Visible field labels and associated hints/errors; semantic landmarks; keyboard-operable controls; dialog focus trap and return with cancel focused on severe actions; text status labels; polite debounced updates; reduced motion; 44×44 touch targets; AA contrast; readable 2× text/copy expansion."
+      }
+    ],
+    "mapped_source_ids": [
+      "spec/agent_payment_platform_authoritative_v4_4_Final"
+    ]
+  },
+  {
+    "id": "U8.07",
+    "title": "Transfer policy and full correction workbench",
+    "summary": "Specify policy governance and exact full countertransfer approval.",
+    "dependencies": [
+      "E8",
+      "U0"
+    ],
+    "sources": [
+      "frontend/02",
+      "frontend/03",
+      "domains/09",
+      "domains/29",
+      "domains/31",
+      "domains/28",
+      "api/04",
+      "api/05",
+      "security/03",
+      "domains/23"
+    ],
+    "deliverables": [
+      "Annotated field-level screen specifications for Transfer policies, Risk-recipient exception approval, Staff correction draft/review including copy, navigation and role visibility.",
+      "Complete state/action/error matrix for Transfer policy and full correction workbench, traced to the cited domain owners.",
+      "Contract fixture set for the listed transfer policy and full correction workbench success, refusal, stale and recovery cases; label mock-only versus backend-verified fixtures.",
+      "Reviewable implementation handoff for Transfer policy and full correction workbench: API/schema gaps, component breakdown, telemetry redaction and execution evidence checklist."
+    ],
+    "steps": [
+      "Create an explicit field-to-projection, action-to-command and permission mapping for Transfer policies, Risk-recipient exception approval, Staff correction draft/review. Resolve missing DTO, route, permission, upload or pagination details with the cited API owner before live integration; mock contracts remain visibly provisional.",
+      "Require explicit limits with min≤max≤daily cap; risk-recipient opt-in requires distinct checker also holding agents.risk_freeze.",
+      "Correction derives full amount and original reverse direction; no partial, sibling/arbitrary reverse, generic leg reversal or correction-of-correction.",
+      "Show insufficient source AVAILABLE or OUTSTANDING debt as refusal leaving APPROVED reviewable with no partial clawback.",
+      "Recheck tenant/platform/either-party stop and changed receiving-parent recovery impact; feature OFF alone does not remove authorized correction.",
+      "Implement in the owning separate React+TypeScript application through shared packages; attach latest server versions at submit, retain the same key for an uncertain unchanged intent or MFA continuation, refetch on conflict, require fresh confirmation after changed facts, and never show optimistic financial success."
+    ],
+    "tests": [
+      "Wrong-child 5,000 correction with only 2,000 AVAILABLE moves nothing.",
+      "Emergency stop on either party blocks correction and retains retryable case.",
+      "Duplicate checker yields one full correction, and original outbound cap is not refunded.",
+      "Exercise initial loading, true empty, field error, safe not-found, permission removal, API loss and stale recovery on every named screen; assert no sensitive persistence or financial command replay.",
+      "Walk all actions with keyboard and a screen reader at mobile <640, tablet <1024 and desktop widths; retain content/action parity, visible focus, 44×44 touch targets, labeled errors and 2× copy expansion."
+    ],
+    "ui_handoff": [
+      "Assign Transfer policies, Risk-recipient exception approval, Staff correction draft/review to Authorized tenant policy, risk and correction makers/checkers; publish annotated desktop, tablet and mobile layouts plus state variants.",
+      "Use the shared design-system, api-client, realtime-client and shared-utils packages; each application retains its own build, auth, cache and deployment boundary.",
+      "Capture field provenance for: explicit min/max/daily amount/count limits|policy version|risk-recipient default false|original FT|full original amount|swapped parties from server|evidence/reason|availability/recovery preview|approval status. Public references are navigation identifiers; internal IDs, lock names, preview tokens and policy hashes are never product copy.",
+      "Bind allowed actions to server projections and permission catalogs; prove the listed scenarios against the backend before marking integration complete. This document is planned work and contains no claim of software tests passed.",
+      "The screen-specific actor, action and permission contract below overrides the work-package audience summary. Mixed-audience work packages never authorize shared mutations. Concurrency/intent/preview tokens stay private in api-client DTOs; public configuration and statement revisions remain visible only as required by their owners."
+    ],
+    "boundary": "Design and contract-mock work may proceed after source review. Production behavior requires the owning engineering gate, ratified contracts, permission/MFA checks and applicable feature/policy approvals. No client financial authority, offline financial queue, invented route or permission, or bypass action.",
+    "screens": [
+      {
+        "name": "Transfer policies",
+        "actors": "backoffice: authorized tenant feature/policy staff",
+        "fields": [
+          "min/max/daily amount/daily count",
+          "tenant currency",
+          "risk-recipient default false",
+          "configuration version",
+          "effective state"
+        ],
+        "actions": [
+          "Review explicit limits",
+          "Propose immutable policy version",
+          "Submit/retire as owner allows",
+          "Open risk exception approval"
+        ],
+        "states": [
+          "Initial authority fetch: labeled skeleton; financial actions disabled until authenticated projection arrives.",
+          "Empty: explain why no matching records exist and preserve filters; no missing number is coerced to zero.",
+          "Error: map catalog code to plain-language guidance, retain safe inputs and expose correlation ID only in support detail.",
+          "Stale or offline: retain last good in-memory projection with its timestamp; disable mutations when the API is unreachable.",
+          "Permission denied, revoked session, foreign reference or unavailable feature: use the owner-defined safe response and clear unauthorized cached detail.",
+          "Scope check: render only this screen's declared application/actor action set; another realm's actions are absent, and direct requests remain server-denied."
+        ],
+        "validation": [
+          "Wrong-child 5,000 correction with only 2,000 AVAILABLE moves nothing.",
+          "Emergency stop on either party blocks correction and retains retryable case.",
+          "Duplicate checker yields one full correction, and original outbound cap is not refunded."
+        ],
+        "permissions": "settings.features.edit+MFA; risk-recipient exception needs additional distinct risk checker.",
+        "api": "Use the matching api/03 SaaS, api/04 agent, api/05 backoffice or api/06 checkout owner section. Compact catalog groups require exact route/DTO/error/pagination ratification before integration; do not infer URLs from a screen name.",
+        "responsive": "Within this one application and the same authorized role, preserve permitted content/actions at mobile <640, tablet <1024 and desktop. Responsive parity never grants another surface or role's rights. Tables become labeled cards; dialogs become full-screen sheets with amount/context and keyboard-safe actions visible.",
+        "accessibility": "Visible field labels and associated hints/errors; semantic landmarks; keyboard-operable controls; dialog focus trap and return with cancel focused on severe actions; text status labels; polite debounced updates; reduced motion; 44×44 touch targets; AA contrast; readable 2× text/copy expansion."
+      },
+      {
+        "name": "Risk-recipient exception approval",
+        "actors": "backoffice: maker and distinct risk-authorized checker",
+        "fields": [
+          "policy version",
+          "explicit limits",
+          "risk-recipient exception consequence",
+          "maker/checker",
+          "evidence",
+          "approval state"
+        ],
+        "actions": [
+          "Review exception policy/evidence",
+          "Approve/reject as distinct eligible checker"
+        ],
+        "states": [
+          "Initial authority fetch: labeled skeleton; financial actions disabled until authenticated projection arrives.",
+          "Empty: explain why no matching records exist and preserve filters; no missing number is coerced to zero.",
+          "Error: map catalog code to plain-language guidance, retain safe inputs and expose correlation ID only in support detail.",
+          "Stale or offline: retain last good in-memory projection with its timestamp; disable mutations when the API is unreachable.",
+          "Permission denied, revoked session, foreign reference or unavailable feature: use the owner-defined safe response and clear unauthorized cached detail.",
+          "Scope check: render only this screen's declared application/actor action set; another realm's actions are absent, and direct requests remain server-denied."
+        ],
+        "validation": [
+          "Wrong-child 5,000 correction with only 2,000 AVAILABLE moves nothing.",
+          "Emergency stop on either party blocks correction and retains retryable case.",
+          "Duplicate checker yields one full correction, and original outbound cap is not refunded."
+        ],
+        "permissions": "settings.features.edit+MFA; TRANSFER_POLICY_APPROVE checker additionally agents.risk_freeze; no normal transfer permission implied.",
+        "api": "Use the matching api/03 SaaS, api/04 agent, api/05 backoffice or api/06 checkout owner section. Compact catalog groups require exact route/DTO/error/pagination ratification before integration; do not infer URLs from a screen name.",
+        "responsive": "Within this one application and the same authorized role, preserve permitted content/actions at mobile <640, tablet <1024 and desktop. Responsive parity never grants another surface or role's rights. Tables become labeled cards; dialogs become full-screen sheets with amount/context and keyboard-safe actions visible.",
+        "accessibility": "Visible field labels and associated hints/errors; semantic landmarks; keyboard-operable controls; dialog focus trap and return with cancel focused on severe actions; text status labels; polite debounced updates; reduced motion; 44×44 touch targets; AA contrast; readable 2× text/copy expansion."
+      },
+      {
+        "name": "Staff correction draft/review",
+        "actors": "backoffice: tenant maker/distinct checker with float_transfers.correct",
+        "fields": [
+          "original FT",
+          "derived swapped parties/full amount",
+          "reason/evidence",
+          "source AVAILABLE/outstanding restriction",
+          "recipient recovery consequence",
+          "applicable stops",
+          "approval/correction state"
+        ],
+        "actions": [
+          "Propose full linked countertransfer",
+          "Submit exact approval",
+          "Approve/reject as distinct checker",
+          "Retry/withdraw eligible approved correction"
+        ],
+        "states": [
+          "Initial authority fetch: labeled skeleton; financial actions disabled until authenticated projection arrives.",
+          "Empty: explain why no matching records exist and preserve filters; no missing number is coerced to zero.",
+          "Error: map catalog code to plain-language guidance, retain safe inputs and expose correlation ID only in support detail.",
+          "Stale or offline: retain last good in-memory projection with its timestamp; disable mutations when the API is unreachable.",
+          "Permission denied, revoked session, foreign reference or unavailable feature: use the owner-defined safe response and clear unauthorized cached detail.",
+          "Scope check: render only this screen's declared application/actor action set; another realm's actions are absent, and direct requests remain server-denied."
+        ],
+        "validation": [
+          "Wrong-child 5,000 correction with only 2,000 AVAILABLE moves nothing.",
+          "Emergency stop on either party blocks correction and retains retryable case.",
+          "Duplicate checker yields one full correction, and original outbound cap is not refunded."
+        ],
+        "permissions": "float_transfers.correct+MFA+mandatory dual; whole original transfer only; no arbitrary normal parent transfer.",
+        "api": "Use the matching api/03 SaaS, api/04 agent, api/05 backoffice or api/06 checkout owner section. Compact catalog groups require exact route/DTO/error/pagination ratification before integration; do not infer URLs from a screen name.",
+        "responsive": "Within this one application and the same authorized role, preserve permitted content/actions at mobile <640, tablet <1024 and desktop. Responsive parity never grants another surface or role's rights. Tables become labeled cards; dialogs become full-screen sheets with amount/context and keyboard-safe actions visible.",
+        "accessibility": "Visible field labels and associated hints/errors; semantic landmarks; keyboard-operable controls; dialog focus trap and return with cancel focused on severe actions; text status labels; polite debounced updates; reduced motion; 44×44 touch targets; AA contrast; readable 2× text/copy expansion."
+      }
+    ],
+    "mapped_source_ids": [
+      "api/05",
+      "frontend/02",
+      "frontend/03"
+    ]
+  }
+]

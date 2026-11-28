@@ -1,0 +1,13 @@
+# Stale metric observation context
+
+Existing shared Metric remains a display-only amount/currency presenter. Its label, amount, currency, availability, basis and optional observation display text are supplied by the caller. It is not the full SaaS metrics DTO and does not represent count/timestamp/NO_ACTIVITY catalog variants, source completeness, current grants or audited SaaSContext.
+
+STALE renders its retained amount and stale badge only with a non-null amount and nonblank string asOf display context. Missing/undefined/null/blank/whitespace/non-string context renders localized Unavailable without a stale badge. A null stale amount is also unavailable. AVAILABLE zero remains zero; NOT_CONFIGURED and UNAVAILABLE suppress supplied numbers; unknown availability remains unavailable. Valid observation text is displayed without trimming or reformatting; trim is only a nonblank predicate. Other states may still display supplied valid observation context; no timestamp accuracy/freshness inference is made.
+
+The existing formatMoney syntax/currency contract is unchanged and invalid non-null monetary input is not newly swallowed. Presence of a string does not validate its date, time zone, freshness, completeness or authority. No date parsing, clock substitute, client financial arithmetic, new currency rule, DTO, permission or route is added. No new copy keys, style, dependency or primitive count change.
+
+Nine synthetic browser cases at390/800/1280 cover supplied/absent/malformed context, zero/null/state transitions, localized doubled copy, reduced motion, visible outside focus, targets, overflow, axe and no observed errors/writes. Original baseline fails at the first affected assertion in each case, so later baseline loops/assertions were not exercised. Fixed unchanged tests pass; adding literal undefined to the context loop yields another9PASS. This is local browser evidence, not actual AT/device, metric source/audit/API or financial acceptance.
+
+First full run exposed an existing TypedHarness stale fixture without observation context:253PASS/1FAIL at the copy test's now-ambiguous Unavailable selector. The fixture received one illustrative asOf attribute; original test assertions unchanged and affected narrow run1PASS. The first full failure remains preserved separately from the second canonical result; illustrative text is not an actual verified source timestamp.
+
+Exact two source rows and file hashes appear in SOURCE-CONTRACT.json; their local interpretation is explicitly bounded. Current040 source catalog's true-zero/production/history/commercial/NO_ACTIVITY and every real authority/source/DTO/Files/financial/runtime/U0 gate remain open.

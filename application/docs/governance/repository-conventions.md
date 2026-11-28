@@ -1,0 +1,11 @@
+# Repository and writable-field conventions
+
+Source 2.1.0 owners: backend/02 §§3–4,7; implementation/03 DS-B3, DS-B17, DS-B24; backend/11 §4. PHPStan level 8 is the selected current application gate. The architecture and standards scanners encode direct boundaries and conservative local SQL rules; neither is whole-program verification.
+
+Module SQL belongs in Infrastructure/Repositories, using the owning connection and table. Repositories accept validated immutable Application DTOs and return DTOs; no Eloquent instance crosses a financial Application boundary. Models use `protected $guarded = ['*'];` and explicitly assign each permitted property from the command. Do not enable a fillable shortcut or copy raw request arrays. Policies precede FormRequest validation and handlers; current business surfaces remain disabled pending their real authentication/tenant/policy work.
+
+Raw SQL uses a fixed string plus separate bindings. For example, a future PostgreSQL readiness repository can read `SELECT current_setting(?) AS timezone` with `['TimeZone']` as its binding array. Bind every external value, including quoted and Unicode values; do not concatenate, interpolate or escape values manually. Query-builder predicates bind values. SQL identifiers cannot be bound: map an accepted sort key and direction through a fixed allow-list and reject unknown entries. No dynamic SQL is required by the current health example.
+
+The negative/positive standards fixtures execute parser checks for literal SQL with bindings, concatenated/interpolated/unknown SQL, forbidden raw SQL locations, guarded models, raw request mass assignment and strict typing. These are executable conventions, not a claim a database-backed product repository exists. Actual database repository/permissions and injection integration checks belong to E0.03/E0.04 and the owning feature implementations. Dynamic dispatch, traits and nonlocal dataflow still require reviewer scrutiny.
+
+New code must extend relevant fixtures and source bindings. Code-owner review for financial, security, cross-tenant and migration changes follows ownership-and-open-contracts.md. SUP-006 retains SUP-G001/G002/G003; the code skeleton does not close these gates or supply production authentication.

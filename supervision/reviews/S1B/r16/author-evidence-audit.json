@@ -1,0 +1,468 @@
+[
+  {
+    "run": "20260909T030242-9fd0217d",
+    "run_json_sha256": "37e307b43eedd5ced9076c6adb20310fa41880b2b0009c33a9c7a0a7534c26f9",
+    "changes": [
+      ".phpunit.cache/test-results"
+    ],
+    "before_file_count": 760,
+    "after_file_count": 760,
+    "nested_doc": {
+      "scope": "E0.01 source identity and documentary acceptance only",
+      "started_at": "2026-09-09T03:02:43.362687+00:00",
+      "workspace": "C:\\Users\\Kidus\\Documents\\ChatGPT\\Lapay",
+      "evidence_directory": "C:\\Users\\Kidus\\Documents\\ChatGPT\\Lapay\\evidence\\e0\\E0.06\\20260909T030242-9fd0217d\\documentation\\20260909T030243Z-fd3780c0ccfe4392ab9fc6dcf7ceb4a7",
+      "baseline_pin": {
+        "release": "2.1.0",
+        "change_ref": "CHG-0008",
+        "documentation_root": "documentation",
+        "root_manifest": {
+          "path": "docs-manifest.json",
+          "sha256": "24c200a9b2e3f05d2399a2d8dee50669cf146b79ddc5e156150f5c68a5ff95b2"
+        },
+        "package_inventory": {
+          "path": "PACKAGE-CONTENTS-SHA256.csv",
+          "sha256": "9f555d980d596756ed221d79e4c59cf8e2138ec0a1498b683854fac66c246a90"
+        },
+        "live_document_count": 160,
+        "package_inventory_rows": 171,
+        "package_file_count_including_inventory": 172,
+        "source_archive": {
+          "path": "outputs/LalaPay-2.1.0-Updated-Documentation.zip",
+          "sha256": "5b7430e6c7599673643349d0431d8e63a09deaf36301935d10d16afe0fedf552",
+          "file_count": 172
+        },
+        "frozen_regression_test_count": 23,
+        "authority": "Authoritative V4.4 as amended by errata; normative owner per source index section3",
+        "scope": "Source identity only; application readiness and enablement not inferred"
+      },
+      "python": {
+        "version": "3.14.3 (tags/v3.14.3:323c59a, Feb  3 2026, 16:04:56) [MSC v.1944 64 bit (AMD64)]",
+        "executable": "C:\\Users\\Kidus\\Documents\\ChatGPT\\Lapay\\work\\.venv\\Scripts\\python.exe",
+        "platform": "Windows-11-10.0.26200-SP0"
+      },
+      "git": {
+        "branch": "main",
+        "branch_exit_code": 0,
+        "head": "UNAVAILABLE",
+        "head_exit_code": 128,
+        "dirty_status": "?? .github/\n?? application/",
+        "dirty_status_exit_code": 0,
+        "status": "PARTIAL"
+      },
+      "commands": [
+        {
+          "label": "frozen-verifier",
+          "argv": [
+            "C:\\Users\\Kidus\\Documents\\ChatGPT\\Lapay\\work\\.venv\\Scripts\\python.exe",
+            "-B",
+            "C:\\Users\\Kidus\\Documents\\ChatGPT\\Lapay\\documentation\\scripts\\verify_documentation.py",
+            "--root",
+            "C:\\Users\\Kidus\\Documents\\ChatGPT\\Lapay\\documentation",
+            "--json",
+            "C:\\Users\\Kidus\\Documents\\ChatGPT\\Lapay\\evidence\\e0\\E0.06\\20260909T030242-9fd0217d\\documentation\\20260909T030243Z-fd3780c0ccfe4392ab9fc6dcf7ceb4a7\\frozen-verifier.json"
+          ],
+          "cwd": "C:\\Users\\Kidus\\Documents\\ChatGPT\\Lapay\\documentation",
+          "started_at": "2026-09-09T03:02:44.250523+00:00",
+          "finished_at": "2026-09-09T03:02:46.078101+00:00",
+          "exit_code": 0,
+          "tests_run": null,
+          "status": "PASS"
+        },
+        {
+          "label": "frozen-regressions",
+          "argv": [
+            "C:\\Users\\Kidus\\Documents\\ChatGPT\\Lapay\\work\\.venv\\Scripts\\python.exe",
+            "-B",
+            "-m",
+            "unittest",
+            "discover",
+            "-s",
+            "C:\\Users\\Kidus\\Documents\\ChatGPT\\Lapay\\documentation\\scripts",
+            "-p",
+            "test_verify_documentation.py",
+            "-v"
+          ],
+          "cwd": "C:\\Users\\Kidus\\Documents\\ChatGPT\\Lapay\\documentation",
+          "started_at": "2026-09-09T03:02:46.078826+00:00",
+          "finished_at": "2026-09-09T03:02:47.205218+00:00",
+          "exit_code": 0,
+          "tests_run": 23,
+          "status": "PASS"
+        },
+        {
+          "label": "acceptance-01",
+          "argv": [
+            "C:\\Users\\Kidus\\Documents\\ChatGPT\\Lapay\\work\\.venv\\Scripts\\python.exe",
+            "-B",
+            "C:\\Users\\Kidus\\Documents\\ChatGPT\\Lapay\\application\\tooling\\baseline\\test_e001_literal_acceptance.py",
+            "-v"
+          ],
+          "cwd": "C:\\Users\\Kidus\\Documents\\ChatGPT\\Lapay",
+          "started_at": "2026-09-09T03:02:47.205644+00:00",
+          "finished_at": "2026-09-09T03:02:51.688686+00:00",
+          "exit_code": 0,
+          "tests_run": 3,
+          "status": "PASS",
+          "mandatory": true,
+          "expected_tests": 3,
+          "script_sha256": "4ca661d19bb0858e1449e972f42d37d684380cdce07add0df3e6c3e56a63c35f",
+          "evidence_directory": "C:\\Users\\Kidus\\Documents\\ChatGPT\\Lapay\\evidence\\e0\\E0.06\\20260909T030242-9fd0217d\\documentation\\20260909T030243Z-fd3780c0ccfe4392ab9fc6dcf7ceb4a7\\acceptance-01"
+        }
+      ],
+      "failures": [],
+      "historical_comparison": {
+        "status": "NOT_RUN",
+        "path": null,
+        "reason": "No actual previous-package directory supplied"
+      },
+      "not_performed": [
+        "Application/runtime verification",
+        "Financial/database/concurrency testing",
+        "Full docs-lint beyond existing verifier",
+        "Remote CI execution",
+        "Human acceptance",
+        "Provider certification",
+        "Deployment"
+      ],
+      "tool_hashes": {
+        "baseline-2.1.0.json": "afb1b533cb56fe5305ef1cbcd4b9535f8505e4c15c7ca348ba7693a66b5dfb8f",
+        "README.md": "5f0b666781aef7bc10db01d752f2ece8fc227a061ccf10c87ccce181ac3c63c6",
+        "requirements.lock.txt": "29a4eb329c8e1d5a1329843354227a4f5847b509c54d8d0cc18dfb5206d2dc3c",
+        "test_e001_literal_acceptance.py": "4ca661d19bb0858e1449e972f42d37d684380cdce07add0df3e6c3e56a63c35f",
+        "test_verify_baseline_orchestration.py": "151976c4bc6f5cb8ebc27d5d7d78587fb554d15565ef4b9b7de35ae2d313800a",
+        "verify_baseline.py": "dd4c22989ea8c4f5c647211fce3d151a5ee69c961ae437a235452f41a010ac59"
+      },
+      "application_manifest_hashes": {
+        "composer.json": "032660bc24b51272879e4d2fdd9a0424bdff2d575a73c343e3e5e5f1a5c4a182",
+        "composer.lock": "e7896e6c09a7a0122b74a9625615e96c73b07ee0498edc0d33400480fe13d834"
+      },
+      "application_hash_scope": "Present dependency manifests only; no claim of application code verification",
+      "temporary_fixture_root": "C:\\Users\\Kidus\\AppData\\Local\\Temp\\e0-4h66sr0r",
+      "selected_environment": {
+        "PYTHONDONTWRITEBYTECODE": "1",
+        "LALAPAY_DOCS_ROOT": "C:\\Users\\Kidus\\Documents\\ChatGPT\\Lapay\\documentation",
+        "LALAPAY_VERIFY_WORKDIR": "C:\\Users\\Kidus\\AppData\\Local\\Temp\\e0-4h66sr0r\\regressions"
+      },
+      "dependencies": {
+        "attrs": "26.1.0",
+        "jsonschema": "4.26.0",
+        "jsonschema-specifications": "2025.9.1",
+        "PyYAML": "6.0.3",
+        "referencing": "0.37.0",
+        "rfc8785": "0.1.4",
+        "rpds-py": "2026.6.3"
+      },
+      "pin_checks": {
+        "status": "PASS",
+        "live_documents": 160,
+        "package_inventory_rows": 171,
+        "package_files_including_inventory": 172,
+        "source_archive_files": 172,
+        "source_archive_sha256": "5b7430e6c7599673643349d0431d8e63a09deaf36301935d10d16afe0fedf552"
+      },
+      "frozen_verifier_result": "PASS_WITH_SKIPS",
+      "source_preservation": {
+        "status": "PASS",
+        "changed_files": [],
+        "files_before": 172,
+        "files_after": 172
+      },
+      "finished_at": "2026-09-09T03:02:51.755194+00:00",
+      "result": "PASS_WITH_SKIPS"
+    },
+    "unit_feature": {
+      "name": "C:\\Users\\Kidus\\Documents\\ChatGPT\\Lapay\\application\\phpunit.xml",
+      "tests": "311",
+      "assertions": "2744",
+      "errors": "0",
+      "failures": "0",
+      "skipped": "0",
+      "time": "11.990623"
+    },
+    "actual_command_and_blocked_statuses": [
+      {
+        "name": "documentation",
+        "status": "COMMAND_PASSED",
+        "exit_code": 0
+      },
+      {
+        "name": "unit_feature",
+        "status": "COMMAND_PASSED",
+        "exit_code": 0
+      },
+      {
+        "name": "architecture",
+        "status": "COMMAND_PASSED",
+        "exit_code": 0
+      },
+      {
+        "name": "static_analysis",
+        "status": "COMMAND_PASSED",
+        "exit_code": 0
+      },
+      {
+        "name": "migration_lint",
+        "status": "FAIL",
+        "exit_code": 1
+      },
+      {
+        "name": "postgresql_integration",
+        "status": "BLOCKED",
+        "exit_code": null
+      },
+      {
+        "name": "dependency_audit",
+        "status": "BLOCKED",
+        "exit_code": null
+      },
+      {
+        "name": "secret_scan",
+        "status": "BLOCKED",
+        "exit_code": null
+      },
+      {
+        "name": "security_tenant_tests",
+        "status": "BLOCKED",
+        "exit_code": null
+      },
+      {
+        "name": "nonproduction_rehearsal",
+        "status": "BLOCKED",
+        "exit_code": null
+      }
+    ]
+  },
+  {
+    "run": "20260909T030632-e3322050",
+    "run_json_sha256": "5010bdaf76d39cfc3483c34cbd11c28b95f19ea51d1486b89865636b250f5cc1",
+    "changes": [],
+    "before_file_count": 759,
+    "after_file_count": 759,
+    "nested_doc": {
+      "scope": "E0.01 source identity and documentary acceptance only",
+      "started_at": "2026-09-09T03:06:33.559756+00:00",
+      "workspace": "C:\\Users\\Kidus\\Documents\\ChatGPT\\Lapay",
+      "evidence_directory": "C:\\Users\\Kidus\\Documents\\ChatGPT\\Lapay\\evidence\\e0\\E0.06\\20260909T030632-e3322050\\documentation\\20260909T030633Z-8222edc9561c4b7983be132d10d04a58",
+      "baseline_pin": {
+        "release": "2.1.0",
+        "change_ref": "CHG-0008",
+        "documentation_root": "documentation",
+        "root_manifest": {
+          "path": "docs-manifest.json",
+          "sha256": "24c200a9b2e3f05d2399a2d8dee50669cf146b79ddc5e156150f5c68a5ff95b2"
+        },
+        "package_inventory": {
+          "path": "PACKAGE-CONTENTS-SHA256.csv",
+          "sha256": "9f555d980d596756ed221d79e4c59cf8e2138ec0a1498b683854fac66c246a90"
+        },
+        "live_document_count": 160,
+        "package_inventory_rows": 171,
+        "package_file_count_including_inventory": 172,
+        "source_archive": {
+          "path": "outputs/LalaPay-2.1.0-Updated-Documentation.zip",
+          "sha256": "5b7430e6c7599673643349d0431d8e63a09deaf36301935d10d16afe0fedf552",
+          "file_count": 172
+        },
+        "frozen_regression_test_count": 23,
+        "authority": "Authoritative V4.4 as amended by errata; normative owner per source index section3",
+        "scope": "Source identity only; application readiness and enablement not inferred"
+      },
+      "python": {
+        "version": "3.14.3 (tags/v3.14.3:323c59a, Feb  3 2026, 16:04:56) [MSC v.1944 64 bit (AMD64)]",
+        "executable": "C:\\Users\\Kidus\\Documents\\ChatGPT\\Lapay\\work\\.venv\\Scripts\\python.exe",
+        "platform": "Windows-11-10.0.26200-SP0"
+      },
+      "git": {
+        "branch": "main",
+        "branch_exit_code": 0,
+        "head": "UNAVAILABLE",
+        "head_exit_code": 128,
+        "dirty_status": "?? .github/\n?? application/",
+        "dirty_status_exit_code": 0,
+        "status": "PARTIAL"
+      },
+      "commands": [
+        {
+          "label": "frozen-verifier",
+          "argv": [
+            "C:\\Users\\Kidus\\Documents\\ChatGPT\\Lapay\\work\\.venv\\Scripts\\python.exe",
+            "-B",
+            "C:\\Users\\Kidus\\Documents\\ChatGPT\\Lapay\\documentation\\scripts\\verify_documentation.py",
+            "--root",
+            "C:\\Users\\Kidus\\Documents\\ChatGPT\\Lapay\\documentation",
+            "--json",
+            "C:\\Users\\Kidus\\Documents\\ChatGPT\\Lapay\\evidence\\e0\\E0.06\\20260909T030632-e3322050\\documentation\\20260909T030633Z-8222edc9561c4b7983be132d10d04a58\\frozen-verifier.json"
+          ],
+          "cwd": "C:\\Users\\Kidus\\Documents\\ChatGPT\\Lapay\\documentation",
+          "started_at": "2026-09-09T03:06:34.348896+00:00",
+          "finished_at": "2026-09-09T03:06:36.108134+00:00",
+          "exit_code": 0,
+          "tests_run": null,
+          "status": "PASS"
+        },
+        {
+          "label": "frozen-regressions",
+          "argv": [
+            "C:\\Users\\Kidus\\Documents\\ChatGPT\\Lapay\\work\\.venv\\Scripts\\python.exe",
+            "-B",
+            "-m",
+            "unittest",
+            "discover",
+            "-s",
+            "C:\\Users\\Kidus\\Documents\\ChatGPT\\Lapay\\documentation\\scripts",
+            "-p",
+            "test_verify_documentation.py",
+            "-v"
+          ],
+          "cwd": "C:\\Users\\Kidus\\Documents\\ChatGPT\\Lapay\\documentation",
+          "started_at": "2026-09-09T03:06:36.109132+00:00",
+          "finished_at": "2026-09-09T03:06:37.223207+00:00",
+          "exit_code": 0,
+          "tests_run": 23,
+          "status": "PASS"
+        },
+        {
+          "label": "acceptance-01",
+          "argv": [
+            "C:\\Users\\Kidus\\Documents\\ChatGPT\\Lapay\\work\\.venv\\Scripts\\python.exe",
+            "-B",
+            "C:\\Users\\Kidus\\Documents\\ChatGPT\\Lapay\\application\\tooling\\baseline\\test_e001_literal_acceptance.py",
+            "-v"
+          ],
+          "cwd": "C:\\Users\\Kidus\\Documents\\ChatGPT\\Lapay",
+          "started_at": "2026-09-09T03:06:37.223613+00:00",
+          "finished_at": "2026-09-09T03:06:41.741601+00:00",
+          "exit_code": 0,
+          "tests_run": 3,
+          "status": "PASS",
+          "mandatory": true,
+          "expected_tests": 3,
+          "script_sha256": "4ca661d19bb0858e1449e972f42d37d684380cdce07add0df3e6c3e56a63c35f",
+          "evidence_directory": "C:\\Users\\Kidus\\Documents\\ChatGPT\\Lapay\\evidence\\e0\\E0.06\\20260909T030632-e3322050\\documentation\\20260909T030633Z-8222edc9561c4b7983be132d10d04a58\\acceptance-01"
+        }
+      ],
+      "failures": [],
+      "historical_comparison": {
+        "status": "NOT_RUN",
+        "path": null,
+        "reason": "No actual previous-package directory supplied"
+      },
+      "not_performed": [
+        "Application/runtime verification",
+        "Financial/database/concurrency testing",
+        "Full docs-lint beyond existing verifier",
+        "Remote CI execution",
+        "Human acceptance",
+        "Provider certification",
+        "Deployment"
+      ],
+      "tool_hashes": {
+        "baseline-2.1.0.json": "afb1b533cb56fe5305ef1cbcd4b9535f8505e4c15c7ca348ba7693a66b5dfb8f",
+        "README.md": "5f0b666781aef7bc10db01d752f2ece8fc227a061ccf10c87ccce181ac3c63c6",
+        "requirements.lock.txt": "29a4eb329c8e1d5a1329843354227a4f5847b509c54d8d0cc18dfb5206d2dc3c",
+        "test_e001_literal_acceptance.py": "4ca661d19bb0858e1449e972f42d37d684380cdce07add0df3e6c3e56a63c35f",
+        "test_verify_baseline_orchestration.py": "151976c4bc6f5cb8ebc27d5d7d78587fb554d15565ef4b9b7de35ae2d313800a",
+        "verify_baseline.py": "dd4c22989ea8c4f5c647211fce3d151a5ee69c961ae437a235452f41a010ac59"
+      },
+      "application_manifest_hashes": {
+        "composer.json": "032660bc24b51272879e4d2fdd9a0424bdff2d575a73c343e3e5e5f1a5c4a182",
+        "composer.lock": "e7896e6c09a7a0122b74a9625615e96c73b07ee0498edc0d33400480fe13d834"
+      },
+      "application_hash_scope": "Present dependency manifests only; no claim of application code verification",
+      "temporary_fixture_root": "C:\\Users\\Kidus\\AppData\\Local\\Temp\\e0-dtazgg2o",
+      "selected_environment": {
+        "PYTHONDONTWRITEBYTECODE": "1",
+        "LALAPAY_DOCS_ROOT": "C:\\Users\\Kidus\\Documents\\ChatGPT\\Lapay\\documentation",
+        "LALAPAY_VERIFY_WORKDIR": "C:\\Users\\Kidus\\AppData\\Local\\Temp\\e0-dtazgg2o\\regressions"
+      },
+      "dependencies": {
+        "attrs": "26.1.0",
+        "jsonschema": "4.26.0",
+        "jsonschema-specifications": "2025.9.1",
+        "PyYAML": "6.0.3",
+        "referencing": "0.37.0",
+        "rfc8785": "0.1.4",
+        "rpds-py": "2026.6.3"
+      },
+      "pin_checks": {
+        "status": "PASS",
+        "live_documents": 160,
+        "package_inventory_rows": 171,
+        "package_files_including_inventory": 172,
+        "source_archive_files": 172,
+        "source_archive_sha256": "5b7430e6c7599673643349d0431d8e63a09deaf36301935d10d16afe0fedf552"
+      },
+      "frozen_verifier_result": "PASS_WITH_SKIPS",
+      "source_preservation": {
+        "status": "PASS",
+        "changed_files": [],
+        "files_before": 172,
+        "files_after": 172
+      },
+      "finished_at": "2026-09-09T03:06:41.785709+00:00",
+      "result": "PASS_WITH_SKIPS"
+    },
+    "unit_feature": {
+      "name": "C:\\Users\\Kidus\\Documents\\ChatGPT\\Lapay\\application\\phpunit.xml",
+      "tests": "311",
+      "assertions": "2744",
+      "errors": "0",
+      "failures": "0",
+      "skipped": "0",
+      "time": "11.486484"
+    },
+    "actual_command_and_blocked_statuses": [
+      {
+        "name": "documentation",
+        "status": "COMMAND_PASSED",
+        "exit_code": 0
+      },
+      {
+        "name": "unit_feature",
+        "status": "COMMAND_PASSED",
+        "exit_code": 0
+      },
+      {
+        "name": "architecture",
+        "status": "COMMAND_PASSED",
+        "exit_code": 0
+      },
+      {
+        "name": "static_analysis",
+        "status": "COMMAND_PASSED",
+        "exit_code": 0
+      },
+      {
+        "name": "migration_lint",
+        "status": "FAIL",
+        "exit_code": 1
+      },
+      {
+        "name": "postgresql_integration",
+        "status": "BLOCKED",
+        "exit_code": null
+      },
+      {
+        "name": "dependency_audit",
+        "status": "BLOCKED",
+        "exit_code": null
+      },
+      {
+        "name": "secret_scan",
+        "status": "BLOCKED",
+        "exit_code": null
+      },
+      {
+        "name": "security_tenant_tests",
+        "status": "BLOCKED",
+        "exit_code": null
+      },
+      {
+        "name": "nonproduction_rehearsal",
+        "status": "BLOCKED",
+        "exit_code": null
+      }
+    ]
+  }
+]

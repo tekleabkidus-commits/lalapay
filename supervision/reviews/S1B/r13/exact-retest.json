@@ -1,0 +1,109 @@
+{
+  "original_cases": [
+    {
+      "name": "identity_history",
+      "expected_exit_code": 1,
+      "actual_result": "FAIL",
+      "original_package_preserved": true,
+      "intentional_supported_scope_change": false
+    },
+    {
+      "name": "identity_large",
+      "expected_exit_code": 1,
+      "actual_result": "FAIL",
+      "original_package_preserved": true,
+      "intentional_supported_scope_change": false
+    },
+    {
+      "name": "serial_history",
+      "expected_exit_code": 1,
+      "actual_result": "FAIL",
+      "original_package_preserved": true,
+      "intentional_supported_scope_change": false
+    },
+    {
+      "name": "primary_key_large",
+      "expected_exit_code": 1,
+      "actual_result": "FAIL",
+      "original_package_preserved": true,
+      "intentional_supported_scope_change": false
+    },
+    {
+      "name": "inline_history_constraint",
+      "expected_exit_code": 1,
+      "actual_result": "FAIL",
+      "original_package_preserved": true,
+      "intentional_supported_scope_change": false
+    },
+    {
+      "name": "new_named_check_equality",
+      "expected_exit_code": 1,
+      "actual_result": "FAIL",
+      "original_package_preserved": true,
+      "intentional_supported_scope_change": false
+    },
+    {
+      "name": "new_named_check_or",
+      "expected_exit_code": 1,
+      "actual_result": "FAIL",
+      "original_package_preserved": true,
+      "intentional_supported_scope_change": false
+    },
+    {
+      "name": "new_named_check_in",
+      "expected_exit_code": 1,
+      "actual_result": "FAIL",
+      "original_package_preserved": true,
+      "intentional_supported_scope_change": false
+    },
+    {
+      "name": "plain_nullable_history",
+      "expected_exit_code": 0,
+      "actual_result": "PASS",
+      "original_package_preserved": true,
+      "intentional_supported_scope_change": false
+    },
+    {
+      "name": "plain_nullable_large",
+      "expected_exit_code": 0,
+      "actual_result": "PASS",
+      "original_package_preserved": true,
+      "intentional_supported_scope_change": false
+    },
+    {
+      "name": "literal_harmless",
+      "expected_exit_code": 0,
+      "actual_result": "PASS",
+      "original_package_preserved": true,
+      "intentional_supported_scope_change": false
+    },
+    {
+      "name": "named_nonstatus_check",
+      "expected_exit_code": 1,
+      "actual_result": "FAIL",
+      "original_package_preserved": true,
+      "intentional_supported_scope_change": true
+    }
+  ],
+  "extra_actual_actor_type_restriction": "REJECTED",
+  "new_supported_controls": [
+    {
+      "name": "staged-not-null-check",
+      "sql": "ALTER TABLE agents ADD CONSTRAINT ck_note CHECK (note IS NOT NULL) NOT VALID;",
+      "errors": []
+    },
+    {
+      "name": "nullable-numeric",
+      "sql": "ALTER TABLE agents ADD COLUMN IF NOT EXISTS safe_amount NUMERIC(18,2) NULL;",
+      "errors": []
+    },
+    {
+      "name": "negative-constant",
+      "sql": "ALTER TABLE agents ADD COLUMN IF NOT EXISTS safe_count BIGINT DEFAULT -1;",
+      "errors": []
+    }
+  ],
+  "missing_file_empty_root_json": "FAIL with matching stdout and nonzero status",
+  "inaccessible_path": "NOT_RUN; no host ACL mutation for this static review",
+  "scope": "All13 original SQL packages byte-preserved; original numeric CHECK control is deliberately unsupported,3 other old positives still pass; no PostgreSQL run"
+}

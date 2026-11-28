@@ -1,0 +1,38 @@
+--- prototype-child-copy
++++ canonical-child-copy
+@@ -4,7 +4,7 @@
+ const twice=(text:string)=>`${text} ${text}`;
+ 
+ test('collection existing result follows local expansion and restoration',async({page})=>{
+- await page.goto('http://127.0.0.1:4984/?appcopy=agent-portal');const section=page.locator('#large-collection');
++ await page.goto('http://127.0.0.1:4320/?appcopy=agent-portal');const section=page.locator('#large-collection');
+  await section.getByRole('radio',{name:'Paged view',exact:true}).check();await section.getByRole('button',{name:'Review EX-00001',exact:true}).click();
+  const opened='Opened local details for EX-00001. No server request was made.';await expect(section.getByRole('status',{name:'Collection review result'})).toHaveText(opened);
+  await section.getByRole('button',{name:'Expand example copy',exact:true}).click();await expect(section.getByRole('status',{name:twice('Collection review result'),exact:true})).toHaveText(twice(opened));
+@@ -14,7 +14,7 @@
+ });
+ 
+ for(const width of [390,800,1280])test(`agent child copy ${width}px preserves choices, result identity and paged window`,async({page},info)=>{
+- await page.setViewportSize({width,height:900});await page.emulateMedia({reducedMotion:'reduce'});await page.goto('http://127.0.0.1:4984/?childcopy=agent&expanded');
++ await page.setViewportSize({width,height:900});await page.emulateMedia({reducedMotion:'reduce'});await page.goto('http://127.0.0.1:4320/?childcopy=agent&expanded');
+  const foundation=page.locator('#searchable-choice'),section=page.locator('#large-collection');
+  await foundation.getByRole('button',{name:twice('Set selection to Statements'),exact:true}).click();await foundation.getByRole('button',{name:twice('Continue component review'),exact:true}).click();await foundation.getByRole('button',{name:twice('Show field error'),exact:true}).click();
+  await expect(foundation.getByRole('combobox')).toHaveValue(twice('Statements'));await expect(foundation.getByRole('combobox')).toHaveAccessibleDescription(new RegExp('Choose an available review topic'));
+@@ -33,7 +33,7 @@
+ });
+ 
+ for(const width of [390,800,1280])test(`typed child copy ${width}px wraps expanded context and translates completed identity`,async({page},info)=>{
+- await page.setViewportSize({width,height:900});await page.emulateMedia({reducedMotion:'reduce'});await page.goto('http://127.0.0.1:4984/?childcopy=backoffice&expanded');const section=page.locator('#typed-confirmations');
++ await page.setViewportSize({width,height:900});await page.emulateMedia({reducedMotion:'reduce'});await page.goto('http://127.0.0.1:4320/?childcopy=backoffice&expanded');const section=page.locator('#typed-confirmations');
+  await section.getByRole('button',{name:twice('Block example'),exact:true}).click();const dialog=page.getByRole('dialog');await expect(dialog.getByRole('button',{name:twice('Cancel'),exact:true})).toBeFocused();
+  await dialog.getByRole('textbox').fill('REVIEW REVIEW');await dialog.getByRole('checkbox').check();const confirm=dialog.getByRole('button',{name:twice('Complete local review'),exact:true});await expect(confirm).toBeEnabled();
+  expect(await undersizedTargets(page)).toEqual([]);expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);const audit=await new AxeBuilder({page}).withTags(['wcag2a','wcag2aa','wcag21aa']).analyze();expect(audit.violations.filter(v=>v.impact==='serious'||v.impact==='critical')).toEqual([]);
+@@ -43,7 +43,7 @@
+ });
+ 
+ test('typed child copy resets material consent and preserves unrelated or equal packs',async({page})=>{
+- await page.goto('http://127.0.0.1:4984/?childcopy=backoffice');const section=page.locator('#typed-confirmations');await expect(section.getByRole('status')).toHaveText('');await section.getByRole('button',{name:'Reversal example',exact:true}).click();const dialog=page.getByRole('dialog');
++ await page.goto('http://127.0.0.1:4320/?childcopy=backoffice');const section=page.locator('#typed-confirmations');await expect(section.getByRole('status')).toHaveText('');await section.getByRole('button',{name:'Reversal example',exact:true}).click();const dialog=page.getByRole('dialog');
+  const consent=async()=>{await dialog.getByRole('textbox').fill('REVIEW');await dialog.getByRole('checkbox').check();};await consent();
+  await page.evaluate(()=>window.dispatchEvent(new CustomEvent('fixture-child-copy',{detail:{confirmation:{heading:'Updated examples'}}})));await expect(dialog.getByRole('textbox')).toHaveValue('REVIEW');await expect(dialog.getByRole('checkbox')).toBeChecked();
+  await page.evaluate(()=>window.dispatchEvent(new CustomEvent('fixture-child-copy',{detail:{confirmation:{reversalConsequence:'Reviewing this local example does not reverse a payment or change a ledger.'}}})));await expect(dialog.getByRole('textbox')).toHaveValue('REVIEW');await expect(dialog.getByRole('checkbox')).toBeChecked();

@@ -1,0 +1,20 @@
+{
+  "at_utc": "2026-09-09T05:13:49.843910+00:00",
+  "type": "SCOPED_REVIEW_ACCEPTANCE_AND_SUCCESSOR_INTAKE",
+  "reviews": [
+    "S1B-REV-028",
+    "S2B-UI-013"
+  ],
+  "request": "S2A-REQ-014",
+  "identity_evidence": [
+    "supervision/monitoring/S1B-REV-028-identity.json",
+    "supervision/monitoring/S2B-UI-013-identity.json",
+    "supervision/monitoring/S2A-REQ-014-identity.json"
+  ],
+  "control_before_sha256": "97a27dfc9d4607a29594b7d3c89fb502687ccf4ce087dfc4d6a272aed44ee2a4",
+  "control_after_sha256": "2ff2d07d67da42d2168a66a52cf4eef08e95be1b03ff843ce855f35da65719ff",
+  "stage_acceptance": "NOT_GRANTED",
+  "source_release": "2.1.0",
+  "compatibility_direction": "Implement a separate strictly validated, lossless producer-family union and submit immutable evidence to B. No reviewed compatibility/integration or runtime authority granted.",
+  "pair_observations": "Engineering A active on new turn; B idle after completed r28 awaiting next checkpoint. UI A fresh014 message overrides stale interrupted status metadata; UI B active."
+}

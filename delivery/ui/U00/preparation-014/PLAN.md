@@ -1,0 +1,5 @@
+# Child copy preparation
+
+Build caller pack interfaces for the existing foundation choice, local collection and typed confirmation examples. Preserve structural selection, filter/window/view and local result identities. Reproduce the collection's already-translated result behavior before repairing it. For typed examples, bind displayed consequence/context/affirmation to review identity and preserve consent for equal or unrelated copy. Store result kind and render current copy. Existing defaults and local-only action semantics remain; no new language, policy, endpoint or money arithmetic.
+
+Exercise isolated baseline and changed draft with exact inputs/raw outputs, then integrate only checked bytes and run the complete suite. Append all ten owned records and freeze a successor for B. Verify B012's final manifest before recording its named closure;013 remains immutable with its truthful pending status at freeze. Continue exact-source financial dialogs/states and U0.01 reconciliation afterward.

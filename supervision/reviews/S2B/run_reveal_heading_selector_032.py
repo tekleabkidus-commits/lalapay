@@ -1,0 +1,10 @@
+from pathlib import Path
+from datetime import datetime,timezone
+import subprocess,json,hashlib
+own=Path(__file__).resolve().parent;out=own/'review-032';work=out/'frontend';logs=out/'independent-heading-selector';logs.mkdir();sha=lambda p:hashlib.sha256(p.read_bytes()).hexdigest()
+source=work/'reviewer-tests/reveal.spec.ts';before=source.read_text(encoding='utf-8');assert before.count("getByRole('heading')")==2
+target=work/'reviewer-tests/reveal-heading-selector.spec.ts';assert not target.exists();target.write_text(before.replace("getByRole('heading')","getByRole('heading',{name:'Masked destination examples',exact:true})"),encoding='utf-8')
+config=work/'reviewer.heading-selector.config.ts';config.write_text("import original from './reviewer.playwright.config';\nexport default {...original,testMatch:'reveal-heading-selector.spec.ts',grep:/read-condition switch/,outputDir:'../independent-heading-selector/test-results',reporter:[['list'],['json',{outputFile:'../independent-heading-selector/browser-results.json'}]]};\n",encoding='utf-8')
+(logs/'REPAIR.json').write_text(json.dumps({'classification':'Reviewer heading selector ambiguity: section contains h2 and h3. Original two cases fail at first focus assertion before their response and displayed-value checks. Original spec, raw streams and traces preserved. Two selectors narrowed to exact h2; only two affected cases rerun.','original_sha256':sha(source),'corrected_sha256':sha(target),'changedSelectors':2},indent=2)+'\n',encoding='utf-8')
+command=['node.exe','node_modules/@playwright/test/cli.js','test','--config='+config.name];start=datetime.now(timezone.utc).isoformat();r=subprocess.run(command,cwd=work,capture_output=True)
+(logs/'stdout.log').write_bytes(r.stdout);(logs/'stderr.log').write_bytes(r.stderr);result={'command':command,'cwd':str(work),'start_utc':start,'end_utc':datetime.now(timezone.utc).isoformat(),'exit_code':r.returncode,'stdout_sha256':sha(logs/'stdout.log'),'stderr_sha256':sha(logs/'stderr.log')};(logs/'COMMAND.json').write_text(json.dumps(result,indent=2)+'\n',encoding='utf-8');print(json.dumps(result),flush=True);raise SystemExit(r.returncode)

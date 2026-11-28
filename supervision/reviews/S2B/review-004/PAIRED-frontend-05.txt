@@ -1,0 +1,90 @@
+SRC074-U0016 frontend/05:38
+- **Payment Instructions:** the snapshot card — method, account holder, account identifier (full — the player must pay it), amount, **countdown timer** prominent, "details won't change for this payment" assurance (Spec §12.5), copy-buttons for identifier/amount, "I have paid" CTA → TX entry.
+UISEM-004-SRC074-U0016-F01 [field] The payment snapshot card shows the method.
+UISEM-004-SRC074-U0016-F02 [field] The card shows the account holder.
+UISEM-004-SRC074-U0016-F03 [privacy] Show the full account identifier from this deposit's authorized snapshot so the player can pay it.
+UISEM-004-SRC074-U0016-F04 [field] Show the authoritative amount.
+UISEM-004-SRC074-U0016-F05 [field] Keep the payment-window countdown prominent; it does not finalize a payment.
+UISEM-004-SRC074-U0016-F06 [state] Explain that these snapshot details stay fixed for this payment.
+UISEM-004-SRC074-U0016-F07 [action] Provide copy actions for the snapshot identifier and amount under the owning safety rules.
+UISEM-004-SRC074-U0016-F08 [action] This CTA proceeds to transaction-ID entry; it is not financial confirmation.
+
+SRC074-U0017 frontend/05:39
+- **TX ID Entry:** mandatory reference input (method format hints), optional proof upload (size/type client-checks; failures keep submission valid — proof optional, `domains/07 §13`); duplicate-reference rejection renders inline ("this transaction ID was already used — check the ID"; stays on entry until expiry).
+UISEM-004-SRC074-U0017-F01 [field] Require the external transaction reference.
+UISEM-004-SRC074-U0017-F02 [field] Show the method's reference format hints.
+UISEM-004-SRC074-U0017-F03 [field] Proof is optional for this player submission; this does not imply staff/funding proof rules are identical.
+UISEM-004-SRC074-U0017-F04 [validation] Client checks cover size/type while the server remains authoritative.
+UISEM-004-SRC074-U0017-F05 [error] An optional proof failure does not by itself invalidate payment-reference submission.
+UISEM-004-SRC074-U0017-F06 [error] Show duplicate reference guidance inline and stay on entry until expiry.
+
+SRC074-U0018 frontend/05:40
+- **Payment Submitted:** waiting state — "the agent is confirming your payment", elapsed indicator, no countdown (submission stops expiry, `domains/07 §5.3`); polling tight.
+UISEM-004-SRC074-U0018-F01 [state] Payment Submitted is a waiting state with this meaning.
+UISEM-004-SRC074-U0018-F02 [field] Show elapsed waiting time.
+UISEM-004-SRC074-U0018-F03 [state] After submission stops expiry, replace the expiry countdown with the elapsed waiting presentation.
+UISEM-004-SRC074-U0018-F04 [integration] Use the owning active-wait polling guidance; do not invent an interval here.
+
+SRC074-U0019 frontend/05:41
+- **Confirmed:** success + credited amount; customized case renders "requested {R} / credited {C}" with method note (`domains/08 §5`).
+UISEM-004-SRC074-U0019-F01 [field] Confirmed displays the credited amount from the terminal projection.
+UISEM-004-SRC074-U0019-F02 [field] Customized confirmation shows both requested and credited amounts.
+UISEM-004-SRC074-U0019-F03 [field] Include the method note associated with customization.
+
+SRC074-U0025 frontend/05:54
+- **Destination + Holder:** per-method destination input (format validation), holder name field (matching guidance where tenant enforces, `domains/10 §9.2`); source prefill per ODR §50.4 hook when provider supplies it.
+UISEM-004-SRC074-U0025-F01 [field] Collect a destination with method-specific format validation.
+UISEM-004-SRC074-U0025-F02 [field] Collect holder name.
+UISEM-004-SRC074-U0025-F03 [validation] Show matching guidance when enforced by tenant policy, without inventing a policy default.
+UISEM-004-SRC074-U0025-F04 [field] Only use provider-supplied prefill through the named owner hook; no fabricated provider data.
+
+SRC074-U0026 frontend/05:55
+- **Confirm Destination:** full review + **"details cannot be changed after this step — wrong details will cancel the withdrawal"** contract copy (Spec §16.2); explicit confirm.
+UISEM-004-SRC074-U0026-F01 [field] Restate the full destination before confirmation.
+UISEM-004-SRC074-U0026-F02 [consequence] Explain destination immutability and the consequence of wrong details.
+UISEM-004-SRC074-U0026-F03 [action] Require explicit destination confirmation before proceeding.
+
+SRC074-U0027 frontend/05:56
+- **Provider Hold:** spinner; `HOLD_FAILED` → dedicated error (balance/provider message class, retry-new-request).
+UISEM-004-SRC074-U0027-F01 [state] Provider Hold has a waiting presentation.
+UISEM-004-SRC074-U0027-F02 [error] A failed hold leads to a dedicated balance/provider message class.
+UISEM-004-SRC074-U0027-F03 [action] Retry is a new business request, governed by a new session under domains/18; it is not replay of the consumed session.
+
+SRC074-U0028 frontend/05:57
+- **Waiting Assignment / Processing:** single progressive screen family — status line ("finding an agent" → "your withdrawal is being processed"), elapsed time, calm-copy; **FROZEN_FOR_REVIEW and RECOVERY_PENDING render as the same generic Processing** (Spec §16.15 player-facing rule) — no investigation language ever.
+UISEM-004-SRC074-U0028-F01 [state] Waiting Assignment uses calm agent-finding language.
+UISEM-004-SRC074-U0028-F02 [state] Processing uses generic processing language.
+UISEM-004-SRC074-U0028-F03 [field] Show elapsed time in this progressive screen family.
+UISEM-004-SRC074-U0028-F04 [privacy] Both internal states must look like the same generic Processing state to the player.
+UISEM-004-SRC074-U0028-F05 [privacy] Do not expose investigation details through visible or accessible player copy.
+
+SRC074-U0029 frontend/05:58
+- **Confirmed:** paid confirmation + destination masked echo.
+UISEM-004-SRC074-U0029-F01 [state] Only the authoritative confirmed projection produces paid confirmation.
+UISEM-004-SRC074-U0029-F02 [privacy] The terminal destination echo is masked.
+
+SRC074-U0030 frontend/05:59
+- **Cancel button (CHG-0005, feature `player_withdrawal_cancel`, `domains/27 §7`):** `NORMATIVE:` rendered only while the projection carries `cancellable: true` (never inferred from status); a confirmation step states "your balance will be released back to your account"; on `INVALID_STATE_TRANSITION` the copy is "your withdrawal is being processed"; on `LIMIT_EXCEEDED` the copy names the reset time from `window_ends_at`; on `FEATURE_DISABLED` the button disappears and the projection is re-fetched. After cancel the pending → cancelled sequence renders with copy key `player_cancelled`; provider-initiated cancellation renders `provider_cancelled` (`domains/25 §5`).
+UISEM-004-SRC074-U0030-F01 [authority] Render Cancel only from the explicit cancellable projection, never inferred from status.
+UISEM-004-SRC074-U0030-F02 [consequence] The cancellation confirmation describes the intended balance release, not a completed release.
+UISEM-004-SRC074-U0030-F03 [error] If processing wins the race, show the processing explanation.
+UISEM-004-SRC074-U0030-F04 [error] A cancellation limit refusal shows the supplied reset time from window_ends_at.
+UISEM-004-SRC074-U0030-F05 [error] Remove Cancel and refetch the projection when its feature is disabled.
+UISEM-004-SRC074-U0030-F06 [state] Preserve the pending-to-cancelled sequence until authoritative completion.
+UISEM-004-SRC074-U0030-F07 [field] Use the player-cancellation copy key for player-initiated cancellation.
+UISEM-004-SRC074-U0030-F08 [field] Use the provider-cancellation copy key for provider-initiated cancellation.
+
+SRC074-U0031 frontend/05:60
+- **Cancelled:** reason *category-level* player-safe copy (destination-issue → "the payout details couldn't be used — start a new withdrawal with corrected details"; system/agent-side → neutral "couldn't be completed; funds returned"), funds-returned assurance post-release finality.
+UISEM-004-SRC074-U0031-F01 [privacy] Cancellation reason copy must be player-safe and category-level.
+UISEM-004-SRC074-U0031-F02 [consequence] A destination issue directs the player to a new withdrawal with corrected details.
+UISEM-004-SRC074-U0031-F03 [consequence] System/agent-side cancellation uses neutral could-not-complete language.
+UISEM-004-SRC074-U0031-F04 [state] Only after provider release finality may the UI assure that funds were returned.
+
+SRC074-U0033 frontend/05:64
+Reload, parent-page navigation return, or app-switch return → session lookup → render current state screen directly (no step replay); in-progress inputs (amount, destination form) restore from server-held draft where the API persists them or restart the step cleanly — never from client storage (`frontend/08 §2` draft rules; iframe stores nothing sensitive); back-button within iframe is state-safe (terminal states are one-way); expired *session* with a live *transaction* → status-view mode via transaction public-ref lookup within origin rules (`domains/18 §6`).
+UISEM-004-SRC074-U0033-F01 [state] Reload and navigation/app-switch return look up current session state and render it directly.
+UISEM-004-SRC074-U0033-F02 [field] Restore in-progress inputs only from an owner-persisted server draft; otherwise restart the step cleanly.
+UISEM-004-SRC074-U0033-F03 [privacy] Do not restore sensitive iframe inputs from persistent browser storage.
+UISEM-004-SRC074-U0033-F04 [state] The iframe back action must preserve terminal finality.
+UISEM-004-SRC074-U0033-F05 [authority] This paragraph's reference-lookup wording is overridden by its named trust owner domains/18: expired session status needs a fresh session or the tenant UI, never ref-only public polling.

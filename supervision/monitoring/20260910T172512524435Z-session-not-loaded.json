@@ -1,0 +1,22 @@
+{
+  "at_utc": "2026-09-10T17:25:12.5244354Z",
+  "type": "PAIR_SESSION_NOT_LOADED_OBSERVATION",
+  "stage_acceptance": "NOT_GRANTED",
+  "observations": {
+    "E0": {
+      "S1A": {"thread_id": "01a082ae-1be9-7901-aa6c-8553fe198cb1", "cursor": "67db2474-98ca-4ad9-88c6-81285f3b9954:17", "status": "notLoaded", "prior_blocker": "usage_limit"},
+      "S1B": {"thread_id": "01a082e3-caf3-73c0-a346-faeba32c9d67", "cursor": "b1043b5c-ab8d-4bd9-8a46-af3c62f393eb:22", "status": "notLoaded", "prior_state": "idle_waiting_for_current_E0_exit_assessment_r2"}
+    },
+    "U0": {
+      "S2A": {"thread_id": "01a082f0-3a43-7b03-8cdd-bda7bacbb1ae", "cursor": "80ef557a-ebe3-425b-a94d-4308e1a533c1:4", "status": "notLoaded", "prior_state": "system_error_with_saved_P1_package"},
+      "S2B": {"thread_id": "01a082f0-efb7-7212-9b0f-e44153dc2e62", "cursor": "9a6c93ca-6eb3-4ff9-ad78-26bd79bd0af1:16", "status": "notLoaded", "prior_blocker": "usage_limit"}
+    }
+  },
+  "interpretation": "All four recorded sessions are now notLoaded in wait_threads; this is a task availability state, not evidence of completion or acceptance. Saved evidence remains the source of truth.",
+  "actions": [
+    "Do not create duplicate pairs or retry unchanged sessions.",
+    "Do not consume usage-reset credits without explicit authorization.",
+    "Preserve E0/U0 as the current open foundation work."
+  ],
+  "source": "Codex wait_threads snapshots during supervision heartbeat"
+}

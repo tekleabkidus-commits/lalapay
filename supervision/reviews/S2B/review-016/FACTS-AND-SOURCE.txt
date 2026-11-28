@@ -1,0 +1,156 @@
+SRC071-U0009 | lines 24–24
+SOURCE: Header: tenant branding, connection indicator + `Updated Ns ago` + `[⟳ Refresh]` (`frontend/06 §2/§4`), notification bell (center drawer), presence/BUSY toggle, profile menu. Nav (responsive: sidebar → bottom tabs on mobile): Dashboard, Deposits, Withdrawals, Manual Deposit (grant-gated), Float (Ledger, Funding Requests, Transfers where enabled), Performance, More (Accounts, Telegram, Notifications, Profile/Security, Support). Lifecycle banner: SUSPENDED/PENDING states render a persistent explanatory banner; BLOCKED/RISK_FROZEN never render (sessions revoked, `backend/08 §4`).
+UISEM-016-SRC071-U0009-F01 | field | anchor=tenant branding | The agent header shows tenant branding from its owning configuration projection.
+UISEM-016-SRC071-U0009-F02 | state | anchor=connection indicator | The header communicates connection state.
+UISEM-016-SRC071-U0009-F03 | state | anchor=Updated Ns ago | Show freshness for the last received data under frontend06; do not present a synthetic timestamp as live truth.
+UISEM-016-SRC071-U0009-F04 | action | anchor=Refresh | Make manual refresh reachable from the header under the owning reconciliation contract.
+UISEM-016-SRC071-U0009-F05 | action | anchor=notification bell (center drawer) | The notification bell opens the notification center drawer.
+UISEM-016-SRC071-U0009-F06 | action | anchor=presence/BUSY toggle | The header offers the owner-gated presence/BUSY control.
+UISEM-016-SRC071-U0009-F07 | action | anchor=profile menu | Provide the profile menu on the agent surface.
+UISEM-016-SRC071-U0009-F08 | responsive | anchor=sidebar → bottom tabs on mobile | The agent navigation adapts from a sidebar to bottom tabs on mobile.
+UISEM-016-SRC071-U0009-F09 | navigation | anchor=Dashboard, Deposits, Withdrawals | Include the three named primary destinations.
+UISEM-016-SRC071-U0009-F10 | authority | anchor=Manual Deposit (grant-gated) | The Manual Deposit navigation is grant-gated.
+UISEM-016-SRC071-U0009-F11 | authority | anchor=Transfers where enabled | Show transfer navigation only under the applicable enabled capability.
+UISEM-016-SRC071-U0009-F12 | navigation | anchor=Performance, More | Provide Performance and the grouped More destinations specified by this row.
+UISEM-016-SRC071-U0009-F13 | state | anchor=SUSPENDED/PENDING | Render a persistent explanatory lifecycle banner for suspended or pending agent states.
+UISEM-016-SRC071-U0009-F14 | authority | anchor=BLOCKED/RISK_FROZEN never render | Blocked or risk-frozen agent sessions cannot render this shell; session revocation belongs to the backend owner.
+
+SRC071-U0011 | lines 28–28
+SOURCE: Format: route · purpose · key data · actions (all server-gated; UI mirrors `AgentCapabilityGate`) · notes.
+UISEM-016-SRC071-U0011-F01 | authority | anchor=all server-gated | Every inventory action requires its server gate; the page route is not permission.
+UISEM-016-SRC071-U0011-F02 | authority | anchor=AgentCapabilityGate | UI affordances mirror the owning AgentCapabilityGate rather than inventing role inheritance.
+
+SRC071-U0014 | lines 32–32
+SOURCE: | **Login / MFA** | `/login` | credentials → optional TOTP step; lockout messaging per `backend/08 §3`; no enumeration hints |
+UISEM-016-SRC071-U0014-F01 | route | anchor=`/login` | The Login/MFA page destination is /login, not an API binding.
+UISEM-016-SRC071-U0014-F02 | field | anchor=credentials | The login flow collects credentials using the owning authentication contract.
+UISEM-016-SRC071-U0014-F03 | action | anchor=optional TOTP step | The flow can require a TOTP step as determined by the authentication owner; optional here does not authorize bypassing a challenge.
+UISEM-016-SRC071-U0014-F04 | state | anchor=lockout messaging | Lockout messages follow backend08 section3.
+UISEM-016-SRC071-U0014-F05 | privacy | anchor=no enumeration hints | Login messages must not reveal account existence.
+
+SRC071-U0015 | lines 33–33
+SOURCE: | **Dashboard** | `/` | today counters (assigned/completed/pending action), AVAILABLE headline + three components compact (`domains/05 §3`), SLA-at-risk list, alerts feed; actions: jump-ins only |
+UISEM-016-SRC071-U0015-F01 | route | anchor=`/` | The agent dashboard page is the root destination.
+UISEM-016-SRC071-U0015-F02 | field | anchor=today counters (assigned/completed/pending action) | Show the three named counters for the applicable day from owner projections.
+UISEM-016-SRC071-U0015-F03 | field | anchor=AVAILABLE headline + three components compact | Prominently show AVAILABLE and compact owner-defined components; do not compute the balance in the browser.
+UISEM-016-SRC071-U0015-F04 | field | anchor=SLA-at-risk list | The dashboard includes the supplied list of assignments at risk of breaching SLA.
+UISEM-016-SRC071-U0015-F05 | field | anchor=alerts feed | The dashboard includes an alerts feed.
+UISEM-016-SRC071-U0015-F06 | action | anchor=jump-ins only | Dashboard actions navigate to the relevant work; this row does not authorize direct financial mutations.
+
+SRC071-U0016 | lines 34–34
+SOURCE: | **Assigned Deposits** | `/deposits` | live list of active assignments (status badge, amount, method, countdown-to-expiry, SLA timer for submitted); filters status/method; virtualized; row → details |
+UISEM-016-SRC071-U0016-F01 | route | anchor=`/deposits` | Assigned Deposits uses the /deposits page destination.
+UISEM-016-SRC071-U0016-F02 | scope | anchor=active assignments | The list shows active assignments in the authorized agent scope.
+UISEM-016-SRC071-U0016-F03 | realtime | anchor=live list | The list follows live update and manual-refresh behavior inherited from frontend06.
+UISEM-016-SRC071-U0016-F04 | field | anchor=status badge, amount, method | Each assignment presents its status, supplied decimal amount and payment method.
+UISEM-016-SRC071-U0016-F05 | state | anchor=countdown-to-expiry | Show the applicable waiting payment countdown; submitted deposits never auto-expire under domains07.
+UISEM-016-SRC071-U0016-F06 | state | anchor=SLA timer for submitted | Submitted deposits show the separate SLA timer.
+UISEM-016-SRC071-U0016-F07 | action | anchor=filters status/method | Users can filter by status and method through the eventual owner query contract.
+UISEM-016-SRC071-U0016-F08 | performance | anchor=virtualized | The assigned-deposit list virtualizes its supplied rows.
+UISEM-016-SRC071-U0016-F09 | navigation | anchor=row → details | A row opens the corresponding authorized detail page; the public reference grants no authority.
+
+SRC071-U0017 | lines 35–35
+SOURCE: | **Deposit Details** | `/deposits/{ref}` | §4 below — the primary financial screen |
+UISEM-016-SRC071-U0017-F01 | route | anchor=`/deposits/{ref}` | Deposit Details uses the page route with the public deposit reference.
+UISEM-016-SRC071-U0017-F02 | scope | anchor=§4 below | The page's data and action contracts come from frontend02 section4, including the previously qualified semantic004 facts; this row alone does not define new fields or actions.
+
+SRC071-U0018 | lines 36–36
+SOURCE: | **Assigned Withdrawals** | `/withdrawals` | live list (status, amount, method, assignment age); row → details |
+UISEM-016-SRC071-U0018-F01 | route | anchor=`/withdrawals` | Assigned Withdrawals uses the /withdrawals page destination.
+UISEM-016-SRC071-U0018-F02 | realtime | anchor=live list | Render the authorized assigned-withdrawal list with inherited live refresh behavior.
+UISEM-016-SRC071-U0018-F03 | field | anchor=status, amount, method, assignment age | Each row shows the supplied status, decimal amount, method and assignment age.
+UISEM-016-SRC071-U0018-F04 | navigation | anchor=row → details | A row opens its authorized withdrawal detail page without making the reference an authorization token.
+
+SRC071-U0019 | lines 37–37
+SOURCE: | **Withdrawal Details** | `/withdrawals/{ref}` | §5 below |
+UISEM-016-SRC071-U0019-F01 | route | anchor=`/withdrawals/{ref}` | Withdrawal Details uses the page route with the public withdrawal reference.
+UISEM-016-SRC071-U0019-F02 | scope | anchor=§5 below | Its data and action behavior comes from frontend02 section5 and the owning withdrawal state map, not from the route alone.
+
+SRC071-U0020 | lines 38–38
+SOURCE: | **Manual Deposit** | `/manual-deposit` | grant-gated wizard, §6 below; hidden entirely without `manual_deposits.create` |
+UISEM-016-SRC071-U0020-F01 | route | anchor=`/manual-deposit` | The Manual Deposit wizard uses the /manual-deposit page destination.
+UISEM-016-SRC071-U0020-F02 | authority | anchor=hidden entirely without `manual_deposits.create` | Hide the wizard without the named grant; authenticated server checks still decide command authority.
+UISEM-016-SRC071-U0020-F03 | scope | anchor=§6 below | The wizard follows frontend02 section6 and its cited manual-deposit owner rather than a generic payment form.
+
+SRC071-U0021 | lines 39–39
+SOURCE: | **Manual Deposit History** | `/manual-deposit/history` | own manual deposits list + statuses |
+UISEM-016-SRC071-U0021-F01 | route | anchor=`/manual-deposit/history` | Manual Deposit History has the named page destination.
+UISEM-016-SRC071-U0021-F02 | privacy | anchor=own manual deposits list | Show only the authorized agent's own manual deposit history.
+UISEM-016-SRC071-U0021-F03 | state | anchor=statuses | The history shows the owner-supplied manual-deposit statuses.
+
+SRC071-U0022 | lines 40–40
+SOURCE: | **Payment Accounts** | `/accounts` | accounts grouped by method: status, masked identifier, version note, ceiling meters; actions: add (→ approval), activate/deactivate within ceilings, edit-as-new-version with "live deposits keep old details" notice (`domains/04 §2`) |
+UISEM-016-SRC071-U0022-F01 | route | anchor=`/accounts` | Payment Accounts uses the /accounts page destination.
+UISEM-016-SRC071-U0022-F02 | field | anchor=accounts grouped by method | Group the authorized accounts by payment method.
+UISEM-016-SRC071-U0022-F03 | field | anchor=status, masked identifier, version note, ceiling meters | Show status, masked identifier, public version note and supplied ceiling meters; hidden raw identifiers are not presentation data.
+UISEM-016-SRC071-U0022-F04 | action | anchor=add (→ approval) | Adding an account enters the owner-defined approval process.
+UISEM-016-SRC071-U0022-F05 | action | anchor=activate/deactivate within ceilings | Activation and deactivation are subject to owner-defined ceilings and authorization.
+UISEM-016-SRC071-U0022-F06 | action | anchor=edit-as-new-version | Editing creates a new version under domains04 rather than changing assigned historical account details.
+UISEM-016-SRC071-U0022-F07 | state | anchor=live deposits keep old details | Explain that live deposits keep the account details captured for their assignments.
+
+SRC071-U0023 | lines 41–41
+SOURCE: | **Digital Float / Ledger** | `/float` | four numbers prominently (`domains/05 §3` labels), drill-down: active exposures (per deposit), active holds (per source), obligations banner if any; statement list (entry, signed amount, balance_after, counterpart ref) + date filter + export request |
+UISEM-016-SRC071-U0023-F01 | route | anchor=`/float` | Digital Float/Ledger uses the /float page destination.
+UISEM-016-SRC071-U0023-F02 | field | anchor=four numbers prominently | Show the four owner-defined float figures prominently using their domains05 labels and supplied values.
+UISEM-016-SRC071-U0023-F03 | field | anchor=active exposures (per deposit) | Provide an active-exposure drill-down grouped by deposit.
+UISEM-016-SRC071-U0023-F04 | field | anchor=active holds (per source) | Provide an active-hold drill-down grouped by source.
+UISEM-016-SRC071-U0023-F05 | state | anchor=obligations banner if any | Display an obligations banner when supplied obligations exist; this is not permission to show another agent's debt.
+UISEM-016-SRC071-U0023-F06 | field | anchor=entry, signed amount, balance_after, counterpart ref | Statement rows show the named supplied fields with clear amount/sign and balance basis.
+UISEM-016-SRC071-U0023-F07 | action | anchor=date filter | Provide a date filter under the statement owner's persisted-window contract.
+UISEM-016-SRC071-U0023-F08 | action | anchor=export request | An export request follows the owning authorized export/Files workflow; this inventory does not supply a download route.
+
+SRC071-U0024 | lines 42–42
+SOURCE: | **Float Transfers** | `/float/transfers` | own incoming/outgoing transfer history and receipt, both gross movement and any linked recovery; new parent-to-child transfer wizard under §6B |
+UISEM-016-SRC071-U0024-F01 | route | anchor=`/float/transfers` | Float Transfers uses the /float/transfers page destination.
+UISEM-016-SRC071-U0024-F02 | privacy | anchor=own incoming/outgoing transfer history and receipt | Show only the viewer's authorized incoming/outgoing history and receipt perspective.
+UISEM-016-SRC071-U0024-F03 | field | anchor=both gross movement and any linked recovery | Represent gross movement and linked recovery according to the viewer's permitted projection; the parent sees only the safe recovery indication, not exact child debt/net balance.
+UISEM-016-SRC071-U0024-F04 | scope | anchor=new parent-to-child transfer wizard under §6B | The new transfer entry follows the distinct section6B feature/grant/allowance/hierarchy/preview/MFA contract.
+
+SRC071-U0025 | lines 43–43
+SOURCE: | **Performance** | `/performance` | own KPIs per current config, published rank + confidence/probation badge (`domains/14 §5`), period selector; read-only |
+UISEM-016-SRC071-U0025-F01 | route | anchor=`/performance` | Performance uses the /performance page destination.
+UISEM-016-SRC071-U0025-F02 | privacy | anchor=own KPIs per current config | Render the agent's own KPIs from current owner-defined configuration and projections.
+UISEM-016-SRC071-U0025-F03 | field | anchor=published rank + confidence/probation badge | Show the published rank with its supplied confidence or probation badge; do not compute a rank client-side.
+UISEM-016-SRC071-U0025-F04 | action | anchor=period selector | Provide the owner-defined reporting period selector.
+UISEM-016-SRC071-U0025-F05 | authority | anchor=read-only | Performance is a read-only view and grants no ranking or financial mutation.
+
+SRC071-U0026 | lines 44–44
+SOURCE: | **Ranking** | `/ranking` | tenant leaderboard per tenant visibility policy; own position highlighted |
+UISEM-016-SRC071-U0026-F01 | route | anchor=`/ranking` | Ranking uses the /ranking page destination.
+UISEM-016-SRC071-U0026-F02 | privacy | anchor=per tenant visibility policy | Tenant visibility policy determines which leaderboard information the viewer may receive.
+UISEM-016-SRC071-U0026-F03 | state | anchor=own position highlighted | Highlight the viewer's own position in the permitted leaderboard projection.
+
+SRC071-U0027 | lines 45–45
+SOURCE: | **Activity / Presence** | `/activity` | own presence timeline (aggregates), BUSY schedule note; BUSY toggle mirrors header |
+UISEM-016-SRC071-U0027-F01 | route | anchor=`/activity` | Activity/Presence uses the /activity page destination.
+UISEM-016-SRC071-U0027-F02 | privacy | anchor=own presence timeline (aggregates) | Show the viewer's own aggregated presence timeline.
+UISEM-016-SRC071-U0027-F03 | field | anchor=BUSY schedule note | Display the supplied BUSY schedule note.
+UISEM-016-SRC071-U0027-F04 | action | anchor=BUSY toggle mirrors header | The page and header controls mirror the same owner-defined BUSY state and authority.
+
+SRC071-U0028 | lines 46–46
+SOURCE: | **Telegram** | `/telegram` | connection state per account (primary/secondary), connect flow (deep-link + live status via linking events), disconnect, re-link on stale (`domains/16 §4/§6`) |
+UISEM-016-SRC071-U0028-F01 | route | anchor=`/telegram` | Telegram connections use the /telegram page destination.
+UISEM-016-SRC071-U0028-F02 | field | anchor=connection state per account (primary/secondary) | Show connection state separately for each primary or secondary account.
+UISEM-016-SRC071-U0028-F03 | action | anchor=connect flow (deep-link + live status via linking events) | Connecting uses the owner's deep-link and linking-event flow, not a locally inferred connected state.
+UISEM-016-SRC071-U0028-F04 | action | anchor=disconnect | Provide the owner-authorized disconnect operation.
+UISEM-016-SRC071-U0028-F05 | action | anchor=re-link on stale | Offer the owner-defined re-link path when the connection is stale.
+
+SRC071-U0029 | lines 47–47
+SOURCE: | **Notifications** | `/notifications` | center full view + preferences (locked rows rendered locked, `frontend/06 §7`) |
+UISEM-016-SRC071-U0029-F01 | route | anchor=`/notifications` | Notifications uses the /notifications page destination.
+UISEM-016-SRC071-U0029-F02 | field | anchor=center full view + preferences | Provide both the full notification center and preferences.
+UISEM-016-SRC071-U0029-F03 | authority | anchor=locked rows rendered locked | Protected preference rows are visibly locked according to the owning notification hierarchy.
+
+SRC071-U0030 | lines 48–48
+SOURCE: | **Profile / Security** | `/profile` | display info, password change, MFA enrollment, sessions list + revoke-others (`backend/08 §4`) |
+UISEM-016-SRC071-U0030-F01 | route | anchor=`/profile` | Profile/Security uses the /profile page destination.
+UISEM-016-SRC071-U0030-F02 | field | anchor=display info | Show the viewer's supplied profile information.
+UISEM-016-SRC071-U0030-F03 | action | anchor=password change | Password changes follow the authentication owner's validation and reauthentication requirements.
+UISEM-016-SRC071-U0030-F04 | action | anchor=MFA enrollment | MFA enrollment follows the owner's enrollment flow and does not arise from a local toggle.
+UISEM-016-SRC071-U0030-F05 | field | anchor=sessions list | Show the authorized session list with the owner's safe display projection.
+UISEM-016-SRC071-U0030-F06 | action | anchor=revoke-others | Provide the owner-defined revoke-other-sessions operation under backend08 section4.
+
+SRC071-U0031 | lines 49–49
+SOURCE: | **Support** | `/support` | tenant support links/contacts (branding-config) |
+UISEM-016-SRC071-U0031-F01 | route | anchor=`/support` | Support uses the /support page destination.
+UISEM-016-SRC071-U0031-F02 | field | anchor=tenant support links/contacts (branding-config) | Render tenant-configured support contacts and safe links; do not invent recipients or contact them during preparation.

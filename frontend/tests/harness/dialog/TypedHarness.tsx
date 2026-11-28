@@ -1,0 +1,15 @@
+import {useState} from 'react';
+import {AppFrame,Button,DesignSystemCopyProvider,Drawer,Metric,RevisionNotice,TypedConfirmationDialog,UploadRow,componentCopy} from '@lalapay/design-system';
+const expandedPack=Object.fromEntries(Object.entries(componentCopy).map(([key,value])=>[key,`${value} ${value}`]));
+/** Test-only local interaction harness, excluded from the four application builds. */
+export function TypedHarness(){
+ const [open,setOpen]=useState(false),[drawer,setDrawer]=useState(false),[context,setContext]=useState('A'),[expected,setExpected]=useState('REVIEW'),[busy,setBusy]=useState(false),[blocked,setBlocked]=useState(false),[renders,setRenders]=useState(0),[confirmations,setConfirmations]=useState(0),[expanded,setExpanded]=useState(false);
+ return <DesignSystemCopyProvider pack={expanded?expandedPack:{}}><AppFrame appName="Copy and typed confirmation harness" environmentLabel="Synthetic tests" nav={<a href="#examples">Examples</a>}><h1>Typed confirmation harness</h1><Button onClick={()=>setOpen(true)}>Open typed confirmation</Button><Button onClick={()=>setExpanded(!expanded)}>Toggle expanded component copy</Button><Button onClick={()=>setDrawer(true)}>Open copy drawer</Button><p role="status">Confirmations: {confirmations}</p>
+  <div id="examples"><Metric label="Unconfigured example" amount={null} currency="ETB" state="NOT_CONFIGURED" basis="Supplied example basis"/><Metric label="Missing example" amount={null} currency="ETB" state="UNAVAILABLE" basis="Supplied example basis"/><Metric label="Stale example" amount="0.00" currency="ETB" state="STALE" basis="Supplied example basis" asOf="Illustrative saved observation: 09 September 2026, 20:00 UTC"/>
+   <UploadRow filename="example.txt" state="SCAN_PENDING"/><RevisionNotice current="1" newer="2" onViewCurrent={()=>{}} onViewNewer={()=>{}}/>
+  </div>
+  <Drawer open={drawer} title="Copy drawer" description="Review the translated close label." onClose={()=>setDrawer(false)}/>
+  <TypedConfirmationDialog reviewedContextId={`context-${context}`} open={open} title="Review typed context" consequence="This synthetic review sends no command." context={<><p>Context {context} · rerenders {renders}</p><div className="inline"><Button onClick={()=>setContext('B')}>Change reviewed context</Button><Button onClick={()=>setExpected('ARCHIVE')}>Change challenge</Button><Button onClick={()=>setRenders(value=>value+1)}>Rerender unchanged context</Button><Button onClick={()=>setBusy(!busy)}>Toggle busy</Button><Button onClick={()=>setBlocked(!blocked)}>Toggle confirmation restriction</Button></div></>}
+   challenge={{label:'Confirmation word',hint:`Type ${expected} exactly.`,expected,error:'Type the current word exactly.'}} affirmation="I reviewed this exact context" auditNotice="No permission or audit action is active." cancelLabel="Cancel" confirmLabel="Confirm local review" busy={busy} confirmDisabled={blocked} onClose={()=>setOpen(false)} onConfirm={()=>{setConfirmations(value=>value+1);setOpen(false);}}/>
+ </AppFrame></DesignSystemCopyProvider>;
+}

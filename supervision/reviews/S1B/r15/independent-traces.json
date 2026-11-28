@@ -1,0 +1,72 @@
+{
+  "scope": "Metadata model traces only; no processes, sockets, leases, crypto, credentials or certificates generated",
+  "provisioning_traces": [
+    {
+      "plane": "local",
+      "provisioning": [
+        {
+          "sequence": 1,
+          "reference": "secret://local/database-bootstrap/cccccccccccccccccccccccccccccccc/password",
+          "allowed": true
+        },
+        {
+          "sequence": 2,
+          "reference": "secret://local/database-role-verifier/cccccccccccccccccccccccccccccccc/app_rw",
+          "allowed": true
+        },
+        {
+          "sequence": 3,
+          "reference": "secret://local/database-role-verifier/cccccccccccccccccccccccccccccccc/app_migrate",
+          "allowed": true
+        },
+        {
+          "sequence": 4,
+          "reference": "secret://local/database-role-verifier/cccccccccccccccccccccccccccccccc/app_ro",
+          "allowed": true
+        }
+      ],
+      "teardown_bootstrap_read": true,
+      "sealed_verifier_denied_and_channel_remains_closed": true
+    },
+    {
+      "plane": "ci",
+      "provisioning": [
+        {
+          "sequence": 1,
+          "reference": "secret://ci/database-bootstrap/cccccccccccccccccccccccccccccccc/password",
+          "allowed": true
+        },
+        {
+          "sequence": 2,
+          "reference": "secret://ci/database-role-verifier/cccccccccccccccccccccccccccccccc/app_rw",
+          "allowed": true
+        },
+        {
+          "sequence": 3,
+          "reference": "secret://ci/database-role-verifier/cccccccccccccccccccccccccccccccc/app_migrate",
+          "allowed": true
+        },
+        {
+          "sequence": 4,
+          "reference": "secret://ci/database-role-verifier/cccccccccccccccccccccccccccccccc/app_ro",
+          "allowed": true
+        }
+      ],
+      "teardown_bootstrap_read": true,
+      "sealed_verifier_denied_and_channel_remains_closed": true
+    }
+  ],
+  "six_plane_principal_repeat_sequences": "64 successful exchanges each; exchange65 denied",
+  "replay_wrong_start_boolean_sequence_sender_pipeline": "Rejected for all six plane/principal combinations; closed channel stays closed",
+  "six_native_grants": "Internal sealed exact lease binding allowed; each of seven custody condition inversions denied; socket use denied",
+  "owner_text_review": "security09 lines91-105 and140-154 require independent per-message checks, phase/audit checks, persistent single channel, bounded reply framing, failure teardown and disjoint harness/native custody; model does not implement clock/kernel/audit/crypto",
+  "held_originals": 3463,
+  "held_archives": {
+    "LalaPay-Implementation-Playbook-1.0.1.zip": "add956e82cc421303f2935c24368a5e70273e98d4a776b78e30a776823f6ed5b",
+    "LalaPay-Claude-Codex-Stage-Kit-1.0.1.zip": "b482820274a48a406f4085c772521fc6c7d8aeca461b401ab4356c991a17dd8d",
+    "LalaPay-2.1.0-Updated-Documentation.zip": "5b7430e6c7599673643349d0431d8e63a09deaf36301935d10d16afe0fedf552",
+    "LalaPay-3.0.0-Candidate-Documentation.zip": "d3d08de09f96996dbd72a709dff4afd078774e2e4dbb354b72e85d13b21f568d",
+    "LalaPay-3.0.0-Candidate-r2-Documentation.zip": "cdd8a11dfed7e5100de8f087b65f559a4b4898a6ad55dcb38261d7d8db04d629"
+  },
+  "disposition": "PASS closes S1B-SRC-014-F01 at proposal/documentary scope only"
+}

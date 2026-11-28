@@ -1,0 +1,24 @@
+{
+  "status": "PASS_NO_EFFECT_INDEPENDENT_CONTROLS",
+  "counts": {
+    "action_exception_cuts": 66,
+    "observer_exception_cuts": 66,
+    "complete_health_matrix": 729,
+    "clock_boundary_matrix": 154,
+    "all_family_presence_absence_subsets": 8192
+  },
+  "action_order_oracle": [
+    "enter-admin-only-teardown",
+    "audited-admin-disable-logins-and-terminate-sessions",
+    "revoke-all-access",
+    "terminate-clients-and-sessions",
+    "terminate-native-families",
+    "remove-private-leases",
+    "remove-encrypted-object-map",
+    "destroy-accessible-root",
+    "terminate-broker-and-pid-namespace",
+    "verify-network-tmpfs-fd-trust-absence",
+    "verify-host-residue"
+  ],
+  "scope": "Frozen controller only; reports never verify actions, no actual host enforcement, signal, resource or private material."
+}

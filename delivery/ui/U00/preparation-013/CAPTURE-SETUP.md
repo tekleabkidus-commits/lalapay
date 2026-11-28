@@ -1,0 +1,5 @@
+# Capture setup history
+
+The first capture command exited1 with FileNotFoundError for an incorrectly transcribed frontend10 filename. It had verified012 and the final013 result/input identities and copied final input evidence, but reached no artifact move, record append, request directory or immutable manifest. Explicit subsequent checks confirmed both the013 request directory and previous-live-dist backup were absent. The correction resolves source paths and validates file hashes directly from SOURCE-DOCUMENTS.csv. This error concerns capture setup, not the already completed successful validation run. The tool returned the traceback, but no separate complete raw command stream was saved for this failed setup invocation.
+
+An initial apply_patch correction also failed its expected-line guard and applied no edits. The subsequent smaller patch succeeded. Neither failure is represented as a passing test. The retained capture script is the corrected final version; this note records the failed attempts.

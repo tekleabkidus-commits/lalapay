@@ -1,0 +1,323 @@
+{
+  "status": "CONFIRMED_FINDING_WDG042_F01",
+  "source_active_phases": [
+    "PRECHECK",
+    "AUDIT_READY",
+    "ROOT_READY",
+    "CERTIFICATE_ISSUE",
+    "INITDB",
+    "TLS_START",
+    "TLS_VERIFIED",
+    "PROVISION",
+    "TEST",
+    "TEARDOWN",
+    "CLEANUP_PENDING"
+  ],
+  "phase_health_deadline_cases": 198,
+  "matching_cases": 180,
+  "mismatches": [
+    {
+      "plane": "local",
+      "phase": "TLS_VERIFIED",
+      "host_health": "OK_REPORTED",
+      "deadline_delta_ns": -1,
+      "expected_mode": "MONITORING",
+      "expected_first_action": null,
+      "actual_mode": "FAILURE",
+      "actual_first_action": null,
+      "progress_blocked": true,
+      "failures": [
+        "OBSERVATION_UNAVAILABLE_OR_INVALID"
+      ],
+      "matches_phase_and_failure_oracle": false
+    },
+    {
+      "plane": "local",
+      "phase": "TLS_VERIFIED",
+      "host_health": "OK_REPORTED",
+      "deadline_delta_ns": 0,
+      "expected_mode": "FAILURE",
+      "expected_first_action": "revoke-all-access",
+      "actual_mode": "FAILURE",
+      "actual_first_action": null,
+      "progress_blocked": true,
+      "failures": [
+        "OBSERVATION_UNAVAILABLE_OR_INVALID"
+      ],
+      "matches_phase_and_failure_oracle": false
+    },
+    {
+      "plane": "local",
+      "phase": "TLS_VERIFIED",
+      "host_health": "OK_REPORTED",
+      "deadline_delta_ns": 1,
+      "expected_mode": "FAILURE",
+      "expected_first_action": "revoke-all-access",
+      "actual_mode": "FAILURE",
+      "actual_first_action": null,
+      "progress_blocked": true,
+      "failures": [
+        "OBSERVATION_UNAVAILABLE_OR_INVALID"
+      ],
+      "matches_phase_and_failure_oracle": false
+    },
+    {
+      "plane": "local",
+      "phase": "TLS_VERIFIED",
+      "host_health": "FAILED",
+      "deadline_delta_ns": -1,
+      "expected_mode": "FAILURE",
+      "expected_first_action": "revoke-all-access",
+      "actual_mode": "FAILURE",
+      "actual_first_action": null,
+      "progress_blocked": true,
+      "failures": [
+        "OBSERVATION_UNAVAILABLE_OR_INVALID"
+      ],
+      "matches_phase_and_failure_oracle": false
+    },
+    {
+      "plane": "local",
+      "phase": "TLS_VERIFIED",
+      "host_health": "FAILED",
+      "deadline_delta_ns": 0,
+      "expected_mode": "FAILURE",
+      "expected_first_action": "revoke-all-access",
+      "actual_mode": "FAILURE",
+      "actual_first_action": null,
+      "progress_blocked": true,
+      "failures": [
+        "OBSERVATION_UNAVAILABLE_OR_INVALID"
+      ],
+      "matches_phase_and_failure_oracle": false
+    },
+    {
+      "plane": "local",
+      "phase": "TLS_VERIFIED",
+      "host_health": "FAILED",
+      "deadline_delta_ns": 1,
+      "expected_mode": "FAILURE",
+      "expected_first_action": "revoke-all-access",
+      "actual_mode": "FAILURE",
+      "actual_first_action": null,
+      "progress_blocked": true,
+      "failures": [
+        "OBSERVATION_UNAVAILABLE_OR_INVALID"
+      ],
+      "matches_phase_and_failure_oracle": false
+    },
+    {
+      "plane": "local",
+      "phase": "TLS_VERIFIED",
+      "host_health": "MISSING",
+      "deadline_delta_ns": -1,
+      "expected_mode": "FAILURE",
+      "expected_first_action": "revoke-all-access",
+      "actual_mode": "FAILURE",
+      "actual_first_action": null,
+      "progress_blocked": true,
+      "failures": [
+        "OBSERVATION_UNAVAILABLE_OR_INVALID"
+      ],
+      "matches_phase_and_failure_oracle": false
+    },
+    {
+      "plane": "local",
+      "phase": "TLS_VERIFIED",
+      "host_health": "MISSING",
+      "deadline_delta_ns": 0,
+      "expected_mode": "FAILURE",
+      "expected_first_action": "revoke-all-access",
+      "actual_mode": "FAILURE",
+      "actual_first_action": null,
+      "progress_blocked": true,
+      "failures": [
+        "OBSERVATION_UNAVAILABLE_OR_INVALID"
+      ],
+      "matches_phase_and_failure_oracle": false
+    },
+    {
+      "plane": "local",
+      "phase": "TLS_VERIFIED",
+      "host_health": "MISSING",
+      "deadline_delta_ns": 1,
+      "expected_mode": "FAILURE",
+      "expected_first_action": "revoke-all-access",
+      "actual_mode": "FAILURE",
+      "actual_first_action": null,
+      "progress_blocked": true,
+      "failures": [
+        "OBSERVATION_UNAVAILABLE_OR_INVALID"
+      ],
+      "matches_phase_and_failure_oracle": false
+    },
+    {
+      "plane": "ci",
+      "phase": "TLS_VERIFIED",
+      "host_health": "OK_REPORTED",
+      "deadline_delta_ns": -1,
+      "expected_mode": "MONITORING",
+      "expected_first_action": null,
+      "actual_mode": "FAILURE",
+      "actual_first_action": null,
+      "progress_blocked": true,
+      "failures": [
+        "OBSERVATION_UNAVAILABLE_OR_INVALID"
+      ],
+      "matches_phase_and_failure_oracle": false
+    },
+    {
+      "plane": "ci",
+      "phase": "TLS_VERIFIED",
+      "host_health": "OK_REPORTED",
+      "deadline_delta_ns": 0,
+      "expected_mode": "FAILURE",
+      "expected_first_action": "revoke-all-access",
+      "actual_mode": "FAILURE",
+      "actual_first_action": null,
+      "progress_blocked": true,
+      "failures": [
+        "OBSERVATION_UNAVAILABLE_OR_INVALID"
+      ],
+      "matches_phase_and_failure_oracle": false
+    },
+    {
+      "plane": "ci",
+      "phase": "TLS_VERIFIED",
+      "host_health": "OK_REPORTED",
+      "deadline_delta_ns": 1,
+      "expected_mode": "FAILURE",
+      "expected_first_action": "revoke-all-access",
+      "actual_mode": "FAILURE",
+      "actual_first_action": null,
+      "progress_blocked": true,
+      "failures": [
+        "OBSERVATION_UNAVAILABLE_OR_INVALID"
+      ],
+      "matches_phase_and_failure_oracle": false
+    },
+    {
+      "plane": "ci",
+      "phase": "TLS_VERIFIED",
+      "host_health": "FAILED",
+      "deadline_delta_ns": -1,
+      "expected_mode": "FAILURE",
+      "expected_first_action": "revoke-all-access",
+      "actual_mode": "FAILURE",
+      "actual_first_action": null,
+      "progress_blocked": true,
+      "failures": [
+        "OBSERVATION_UNAVAILABLE_OR_INVALID"
+      ],
+      "matches_phase_and_failure_oracle": false
+    },
+    {
+      "plane": "ci",
+      "phase": "TLS_VERIFIED",
+      "host_health": "FAILED",
+      "deadline_delta_ns": 0,
+      "expected_mode": "FAILURE",
+      "expected_first_action": "revoke-all-access",
+      "actual_mode": "FAILURE",
+      "actual_first_action": null,
+      "progress_blocked": true,
+      "failures": [
+        "OBSERVATION_UNAVAILABLE_OR_INVALID"
+      ],
+      "matches_phase_and_failure_oracle": false
+    },
+    {
+      "plane": "ci",
+      "phase": "TLS_VERIFIED",
+      "host_health": "FAILED",
+      "deadline_delta_ns": 1,
+      "expected_mode": "FAILURE",
+      "expected_first_action": "revoke-all-access",
+      "actual_mode": "FAILURE",
+      "actual_first_action": null,
+      "progress_blocked": true,
+      "failures": [
+        "OBSERVATION_UNAVAILABLE_OR_INVALID"
+      ],
+      "matches_phase_and_failure_oracle": false
+    },
+    {
+      "plane": "ci",
+      "phase": "TLS_VERIFIED",
+      "host_health": "MISSING",
+      "deadline_delta_ns": -1,
+      "expected_mode": "FAILURE",
+      "expected_first_action": "revoke-all-access",
+      "actual_mode": "FAILURE",
+      "actual_first_action": null,
+      "progress_blocked": true,
+      "failures": [
+        "OBSERVATION_UNAVAILABLE_OR_INVALID"
+      ],
+      "matches_phase_and_failure_oracle": false
+    },
+    {
+      "plane": "ci",
+      "phase": "TLS_VERIFIED",
+      "host_health": "MISSING",
+      "deadline_delta_ns": 0,
+      "expected_mode": "FAILURE",
+      "expected_first_action": "revoke-all-access",
+      "actual_mode": "FAILURE",
+      "actual_first_action": null,
+      "progress_blocked": true,
+      "failures": [
+        "OBSERVATION_UNAVAILABLE_OR_INVALID"
+      ],
+      "matches_phase_and_failure_oracle": false
+    },
+    {
+      "plane": "ci",
+      "phase": "TLS_VERIFIED",
+      "host_health": "MISSING",
+      "deadline_delta_ns": 1,
+      "expected_mode": "FAILURE",
+      "expected_first_action": "revoke-all-access",
+      "actual_mode": "FAILURE",
+      "actual_first_action": null,
+      "progress_blocked": true,
+      "failures": [
+        "OBSERVATION_UNAVAILABLE_OR_INVALID"
+      ],
+      "matches_phase_and_failure_oracle": false
+    }
+  ],
+  "permanent_block_reproductions": [
+    {
+      "plane": "local",
+      "health_at_TLS_VERIFIED": "OK_REPORTED",
+      "legitimate_phase_transition_permanently_blocks": true,
+      "later_critical_failure_cannot_prepare_revocation": true,
+      "snapshot_sha256": "a904ec1d82730b7bf3bc36d181e479190b4d37e0a2eaff26ee80872b06862b81"
+    },
+    {
+      "plane": "local",
+      "health_at_TLS_VERIFIED": "FAILED",
+      "legitimate_phase_transition_permanently_blocks": true,
+      "later_critical_failure_cannot_prepare_revocation": true,
+      "snapshot_sha256": "a904ec1d82730b7bf3bc36d181e479190b4d37e0a2eaff26ee80872b06862b81"
+    },
+    {
+      "plane": "ci",
+      "health_at_TLS_VERIFIED": "OK_REPORTED",
+      "legitimate_phase_transition_permanently_blocks": true,
+      "later_critical_failure_cannot_prepare_revocation": true,
+      "snapshot_sha256": "d8885c180449c70639f31e03391e6920f53cae4884ab79ccc2e920cbf490c36e"
+    },
+    {
+      "plane": "ci",
+      "health_at_TLS_VERIFIED": "FAILED",
+      "legitimate_phase_transition_permanently_blocks": true,
+      "later_critical_failure_cannot_prepare_revocation": true,
+      "snapshot_sha256": "d8885c180449c70639f31e03391e6920f53cae4884ab79ccc2e920cbf490c36e"
+    }
+  ],
+  "watchdog_sha256": "7ed87dcd7e70be6c3d65ee2a45b342cab29db8413979ffcaa3b005248b919967",
+  "source_protocol_sha256": "72403e9962c4e0b60ea62e4b96ce850351279289954ec092e62438912f6280aa",
+  "scope": "No-effect frozen candidate reproduction. Candidate source was not edited. A successful probe means the documented defect was reproduced, not a controller PASS."
+}

@@ -1,0 +1,21 @@
+[
+  {
+    "id": "S2B-SRC-033-F01",
+    "priority": "P2",
+    "actor": "PLAYER",
+    "journeyId": "UIJ-033-PLAYER-01",
+    "generatedPath": "delivery/ui/U00/preparation-033/JOURNEYS.json",
+    "generatedLine": 2281,
+    "authoredPath": "delivery/ui/U00/preparation-033/AUTHORED-JOURNEYS.json",
+    "authoredLine": 469,
+    "authorPath": "delivery/ui/U00/preparation-033/author-journeys.py",
+    "authorLine": 110,
+    "actualStep": "Render Payment Submitted without the old expiry countdown, then authoritative exact/customized confirmation, PNF, expiry or safe error. Support remains reachable with the public reference.",
+    "sourceUnitId": "SRC074-U0018",
+    "sourceLine": 40,
+    "sourceText": "- **Payment Submitted:** waiting state — \"the agent is confirming your payment\", elapsed indicator, no countdown (submission stops expiry, `domains/07 §5.3`); polling tight.",
+    "sourceSha256": "2d6f271b8fbbd2d9ab01ec3f587952a1456ef06de44bae6304c6bbb79658d882",
+    "requiredCorrection": "Separate pre-submission expiry from Payment Submitted, which stops transaction expiry. A lost submit/expiry race must render fresh authoritative state without asserting successful submission first. Session end-of-life does not expire an already submitted transaction.",
+    "scope": "Source planning defect; unchanged software and runtime not alleged."
+  }
+]

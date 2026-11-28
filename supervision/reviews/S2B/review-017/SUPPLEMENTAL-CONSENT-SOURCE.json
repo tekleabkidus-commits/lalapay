@@ -1,0 +1,26 @@
+[
+  {
+    "unit": "SRC077-U0023",
+    "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/frontend/08-FRONTEND-STATE-MANAGEMENT.md",
+    "sha256": "bd7b9d3ff37c8d349ca039c741aff17b532d92c564a57b3ad40c558e5d80f11a",
+    "start_line": "45",
+    "end_line": "51",
+    "text": "```text\nUser intent begins (opens confirm dialog / starts wizard final step)\n\u2192 mint key (uuid) bound to that intent instance\nRetry of the SAME intent (network error, MFA step-up replay) \u2192 SAME key\nUser cancels/edits inputs \u2192 intent ends \u2192 next attempt = NEW key\nSuccess/definitive rejection \u2192 key retired\n```"
+  },
+  {
+    "unit": "SRC077-U0026",
+    "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/frontend/08-FRONTEND-STATE-MANAGEMENT.md",
+    "sha256": "bd7b9d3ff37c8d349ca039c741aff17b532d92c564a57b3ad40c558e5d80f11a",
+    "start_line": "57",
+    "end_line": "57",
+    "text": "Every financial mutation renders: idle \u2192 confirming (dangerous-action dialog where classed) \u2192 in-flight (button locked, spinner, no duplicate submits \u2014 key protects anyway; UI prevents anxiety-clicks) \u2192 terminal (success invalidates affected scopes; failure maps catalog code to inline guidance). In-flight across navigation: intents survive route changes within the session; abandoned in-flight resolves via cache invalidation when the event lands."
+  },
+  {
+    "unit": "SRC078-U0018",
+    "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/frontend/09-FRONTEND-SECURITY.md",
+    "sha256": "75f4abbcb115671d28ec82a451b674419dd82a8987d3555857c08b0991450414",
+    "start_line": "49",
+    "end_line": "49",
+    "text": "Design-system `<DangerousDialog>`: consequence-first copy (what will happen, sourced from domain-doc semantics), context re-statement (amount/target inline), explicit affirmation (checkbox or type-to-confirm on the severe tier \u2014 block, reversal, emergency, frozen exits), audit notice line, no default-focused confirm button (focus lands on cancel), no Enter-key submit on severe tier. Which actions take which tier: severe = the `security/03` dual/MFA classes; standard = other mutations with irreversible effect."
+  }
+]

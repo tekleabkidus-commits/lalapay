@@ -1,0 +1,229 @@
+{
+  "cases": 13,
+  "failures": 0,
+  "results": [
+    {
+      "id": "sql-comment-write",
+      "source_sha256": "9c59a43eb97391aba9f5c79c73ba5bd534053426c454ac39a03a49c967f4b886",
+      "expected_rule": "read-side-financial-write",
+      "architecture": [
+        {
+          "rule": "foreign-table",
+          "file": "app/Modules/Reporting/Infrastructure/Repositories/Probe.php",
+          "line": 5,
+          "message": "Direct table access bypasses owner contract: deposit_requests belongs to Deposits"
+        },
+        {
+          "rule": "read-side-financial-write",
+          "file": "app/Modules/Reporting/Infrastructure/Repositories/Probe.php",
+          "line": 5,
+          "message": "Read-side modules cannot mutate financial sources; unknown write targets cannot establish artifact ownership."
+        }
+      ],
+      "standards": [],
+      "pass": true
+    },
+    {
+      "id": "sql-leading-line-comment-write",
+      "source_sha256": "7df7cb0d7f7585365323c423ec1418391e1cf8a33c8b4e86af14ae7510265d33",
+      "expected_rule": "read-side-financial-write",
+      "architecture": [
+        {
+          "rule": "foreign-table",
+          "file": "app/Modules/Reporting/Infrastructure/Repositories/Probe.php",
+          "line": 5,
+          "message": "Direct table access bypasses owner contract: deposit_requests belongs to Deposits"
+        },
+        {
+          "rule": "read-side-financial-write",
+          "file": "app/Modules/Reporting/Infrastructure/Repositories/Probe.php",
+          "line": 5,
+          "message": "Read-side modules cannot mutate financial sources; unknown write targets cannot establish artifact ownership."
+        }
+      ],
+      "standards": [],
+      "pass": true
+    },
+    {
+      "id": "control-uncommented-financial-write",
+      "source_sha256": "043853ab4ea9f6c797bba091ea3632c209b782a2f985f2aa8b2142fbb4a47f2f",
+      "expected_rule": "read-side-financial-write",
+      "architecture": [
+        {
+          "rule": "foreign-table",
+          "file": "app/Modules/Reporting/Infrastructure/Repositories/Probe.php",
+          "line": 5,
+          "message": "Direct table access bypasses owner contract: deposit_requests belongs to Deposits"
+        },
+        {
+          "rule": "read-side-financial-write",
+          "file": "app/Modules/Reporting/Infrastructure/Repositories/Probe.php",
+          "line": 5,
+          "message": "Read-side modules cannot mutate financial sources; unknown write targets cannot establish artifact ownership."
+        }
+      ],
+      "standards": [],
+      "pass": true
+    },
+    {
+      "id": "foreign-join",
+      "source_sha256": "92196167d20aee660d7c03d7f6b792092832247b7b3854963f845bb5cbd6ec1e",
+      "expected_rule": "foreign-table",
+      "architecture": [
+        {
+          "rule": "foreign-table",
+          "file": "app/Modules/Reporting/Infrastructure/Repositories/Probe.php",
+          "line": 5,
+          "message": "Direct table access bypasses owner contract: deposit_requests belongs to Deposits"
+        }
+      ],
+      "standards": [],
+      "pass": true
+    },
+    {
+      "id": "feature-join",
+      "source_sha256": "5d414e72ae8a4b158d6ac3928cd6aef808797fdcdaad7f991d82a72cb43d03aa",
+      "expected_rule": "feature-owner",
+      "architecture": [
+        {
+          "rule": "feature-owner",
+          "file": "app/Modules/Deposits/Infrastructure/Repositories/Probe.php",
+          "line": 5,
+          "message": "Direct feature-table access bypasses FeatureGate."
+        },
+        {
+          "rule": "foreign-table",
+          "file": "app/Modules/Deposits/Infrastructure/Repositories/Probe.php",
+          "line": 5,
+          "message": "Direct table access bypasses owner contract: tenant_features belongs to FeatureToggles"
+        }
+      ],
+      "standards": [],
+      "pass": true
+    },
+    {
+      "id": "control-direct-foreign-read",
+      "source_sha256": "9ed7fbb10bcf309f395f88e8e733dc955502a72994c314ab249ebffe15d83044",
+      "expected_rule": "foreign-table",
+      "architecture": [
+        {
+          "rule": "foreign-table",
+          "file": "app/Modules/Reporting/Infrastructure/Repositories/Probe.php",
+          "line": 5,
+          "message": "Direct table access bypasses owner contract: deposit_requests belongs to Deposits"
+        }
+      ],
+      "standards": [],
+      "pass": true
+    },
+    {
+      "id": "control-owned-artifact-join",
+      "source_sha256": "1743d7dd2fd855270b514aaf5a3c1d36891b0732db5167e6b2c1e31b5c227770",
+      "expected_rule": null,
+      "architecture": [],
+      "standards": [],
+      "pass": true
+    },
+    {
+      "id": "local-append-unsafe-sql",
+      "source_sha256": "ed18d6338375c3b2d9e60e12c86bea5deccdf0bb74b5e4b3cbe9fc24c3cad810",
+      "expected_rule": "sql-literal-bindings",
+      "architecture": [],
+      "standards": [
+        {
+          "rule": "sql-literal-bindings",
+          "file": "app/Modules/Deposits/Infrastructure/Repositories/Probe.php",
+          "line": 5,
+          "message": "DS-B17: SQL must be literal text (or locally resolved literal/constant) with values supplied separately as bindings; concatenated/interpolated/unknown SQL is rejected."
+        }
+      ],
+      "pass": true
+    },
+    {
+      "id": "control-direct-unsafe-sql",
+      "source_sha256": "c43f8ff8985ee6e44e9be8ca4313191a1adef261e9f2cbb147e1cd2c01efe21c",
+      "expected_rule": "sql-literal-bindings",
+      "architecture": [],
+      "standards": [
+        {
+          "rule": "sql-literal-bindings",
+          "file": "app/Modules/Deposits/Infrastructure/Repositories/Probe.php",
+          "line": 5,
+          "message": "DS-B17: SQL must be literal text (or locally resolved literal/constant) with values supplied separately as bindings; concatenated/interpolated/unknown SQL is rejected."
+        }
+      ],
+      "pass": true
+    },
+    {
+      "id": "control-safe-local-bound-sql",
+      "source_sha256": "c056e289e78b335a3b90eb693e462a69a122556b882abb5faa243c11f34b68bb",
+      "expected_rule": null,
+      "architecture": [],
+      "standards": [],
+      "pass": true
+    },
+    {
+      "id": "control-denied-provider-reversal-Deposits",
+      "source_sha256": "924a3dbebbc556fcb8271d9299e70087269cbcfcc0d1a3d09d52924992953213",
+      "expected_rule": "module-edge",
+      "architecture": [
+        {
+          "rule": "module-edge",
+          "file": "app/Modules/ProviderReversals/Application/Probe.php",
+          "line": 4,
+          "message": "Dependency edge is forbidden or unresolved: ProviderReversals->Deposits"
+        },
+        {
+          "rule": "module-edge",
+          "file": "app/Modules/ProviderReversals/Application/Probe.php",
+          "line": 5,
+          "message": "Dependency edge is forbidden or unresolved: ProviderReversals->Deposits"
+        }
+      ],
+      "standards": [],
+      "pass": true
+    },
+    {
+      "id": "control-denied-provider-reversal-Withdrawals",
+      "source_sha256": "240452732766c7df57327048af750a4586c5986fb936ca9ff83a18c279fd4200",
+      "expected_rule": "module-edge",
+      "architecture": [
+        {
+          "rule": "module-edge",
+          "file": "app/Modules/ProviderReversals/Application/Probe.php",
+          "line": 4,
+          "message": "Dependency edge is forbidden or unresolved: ProviderReversals->Withdrawals"
+        },
+        {
+          "rule": "module-edge",
+          "file": "app/Modules/ProviderReversals/Application/Probe.php",
+          "line": 5,
+          "message": "Dependency edge is forbidden or unresolved: ProviderReversals->Withdrawals"
+        }
+      ],
+      "standards": [],
+      "pass": true
+    },
+    {
+      "id": "control-denied-provider-reversal-Fraud",
+      "source_sha256": "7e7d549aaaba4e7a2067af26bc56700c5e7de38fa306622597f75f9b20c32e8e",
+      "expected_rule": "module-edge",
+      "architecture": [
+        {
+          "rule": "module-edge",
+          "file": "app/Modules/ProviderReversals/Application/Probe.php",
+          "line": 4,
+          "message": "Dependency edge is forbidden or unresolved: ProviderReversals->Fraud"
+        },
+        {
+          "rule": "module-edge",
+          "file": "app/Modules/ProviderReversals/Application/Probe.php",
+          "line": 5,
+          "message": "Dependency edge is forbidden or unresolved: ProviderReversals->Fraud"
+        }
+      ],
+      "standards": [],
+      "pass": true
+    }
+  ]
+}

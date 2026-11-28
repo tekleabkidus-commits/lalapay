@@ -1,0 +1,561 @@
+{
+  "records": [
+    {
+      "unitId": "SRC012-U0007",
+      "docId": "api/06",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/api/06-IFRAME-API.md",
+      "fileSha256": "23930d519ff3f1a9d1a224136eafdc04fb33b2f64f77b14b8d0845be841f8d6a",
+      "startLine": 20,
+      "endLine": 20,
+      "text": "The minimal player-context API: bootstrap a session, create/advance a transaction within it, and poll status — with every request authenticated by the session token and every parameter validated against the session row.",
+      "textSha256": "f933434dcf9267bd36be9fac7114e2d413b7d2c3874f2a00ca64c7a577cf68ee"
+    },
+    {
+      "unitId": "SRC012-U0009",
+      "docId": "api/06",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/api/06-IFRAME-API.md",
+      "fileSha256": "23930d519ff3f1a9d1a224136eafdc04fb33b2f64f77b14b8d0845be841f8d6a",
+      "startLine": 24,
+      "endLine": 24,
+      "text": "`Authorization: Bearer <session_token>` (opaque, hashed at rest; header not cookie — `frontend/09 §4`); invalid/expired/revoked ⇒ `SESSION_INVALID`; strict per-session + per-IP throttles; Origin validation as hardening (`domains/18 §4`).",
+      "textSha256": "a9d584afc444450df1defc480e16d41540ed9a82abc7a34ac33f8c565eb47b42"
+    },
+    {
+      "unitId": "SRC012-U0013",
+      "docId": "api/06",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/api/06-IFRAME-API.md",
+      "fileSha256": "23930d519ff3f1a9d1a224136eafdc04fb33b2f64f77b14b8d0845be841f8d6a",
+      "startLine": 30,
+      "endLine": 30,
+      "text": "| `GET /checkout/v1/session` | bootstrap: direction, amount policy, methods (maintenance-flagged), branding/theme refs, locale, expiry; drives `frontend/05 §2` |",
+      "textSha256": "f8b46519fbeb8350c6fc294e52bad682ad1ba427dc1c4dafc5897176d1e62d32"
+    },
+    {
+      "unitId": "SRC012-U0015",
+      "docId": "api/06",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/api/06-IFRAME-API.md",
+      "fileSha256": "23930d519ff3f1a9d1a224136eafdc04fb33b2f64f77b14b8d0845be841f8d6a",
+      "startLine": 32,
+      "endLine": 32,
+      "text": "| `GET /checkout/v1/transaction` | the poll: player-safe projection of the bound transaction (state, snapshot payment card for deposits, countdown timestamps server-computed, terminal outcomes incl. requested/credited pair) — cadence guidance via `Retry-After`-style hint header |",
+      "textSha256": "8f8f536c7520a27d39404271a72d0d774c66ff8112a6b87436453be67ecd460f"
+    },
+    {
+      "unitId": "SRC012-U0019",
+      "docId": "api/06",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/api/06-IFRAME-API.md",
+      "fileSha256": "23930d519ff3f1a9d1a224136eafdc04fb33b2f64f77b14b8d0845be841f8d6a",
+      "startLine": 36,
+      "endLine": 36,
+      "text": "| `GET /checkout/v1/support-context` | tenant support links + the transaction public ref for quoting |",
+      "textSha256": "63b10fd55d1ebfee95ed999d6097fbfc8f331aed2f08093cf083c83dbbe40ec2"
+    },
+    {
+      "unitId": "SRC012-U0021",
+      "docId": "api/06",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/api/06-IFRAME-API.md",
+      "fileSha256": "23930d519ff3f1a9d1a224136eafdc04fb33b2f64f77b14b8d0845be841f8d6a",
+      "startLine": 39,
+      "endLine": 39,
+      "text": "Nothing else exists: no player identity endpoints, no history, no lists — one session, one transaction, its status, and (since 1.5.0) its player-initiated cancel while cancellable (deliberate minimality; the betting site owns the player relationship).",
+      "textSha256": "65ba2d3ce5c7773b428329d5ea21351d5a61f5a11b41806a23b2b2f9b14ff5a8"
+    },
+    {
+      "unitId": "SRC012-U0022",
+      "docId": "api/06",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/api/06-IFRAME-API.md",
+      "fileSha256": "23930d519ff3f1a9d1a224136eafdc04fb33b2f64f77b14b8d0845be841f8d6a",
+      "startLine": 41,
+      "endLine": 41,
+      "text": "## 4. Projection rules (restated binding)",
+      "textSha256": "c0cb1136de04f991b35e446fefbee4d175f075b14d1b98837f9228b3d0f42d6b"
+    },
+    {
+      "unitId": "SRC012-U0023",
+      "docId": "api/06",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/api/06-IFRAME-API.md",
+      "fileSha256": "23930d519ff3f1a9d1a224136eafdc04fb33b2f64f77b14b8d0845be841f8d6a",
+      "startLine": 43,
+      "endLine": 43,
+      "text": "Responses draw exclusively from the `domains/18 §6` player-visible allowlist; FROZEN_FOR_REVIEW / RECOVERY_PENDING project as `PROCESSING`; cancellation reasons project category-level player-safe copy keys (`frontend/05 §4` — incl. `player_cancelled` and `provider_cancelled`, CHG-0005); the withdrawal projection carries an explicit `cancellable: true|false` field (`domains/27 §7`) so the UI never infers legality; no internal identifiers, agent identity (beyond the deposit payment snapshot), or staff data ever.",
+      "textSha256": "0ee7ab83c0635d5fa5dbf59233581f0d6c9a6dddf39638d33e6456c7a293a71a"
+    },
+    {
+      "unitId": "SRC012-U0025",
+      "docId": "api/06",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/api/06-IFRAME-API.md",
+      "fileSha256": "23930d519ff3f1a9d1a224136eafdc04fb33b2f64f77b14b8d0845be841f8d6a",
+      "startLine": 47,
+      "endLine": 47,
+      "text": "`SESSION_INVALID`, `VALIDATION_FAILED` (+fields), `LIMIT_EXCEEDED` (with `limit_key`/`window_ends_at`, `api/09 §3.2`), `FEATURE_DISABLED` (cancel endpoint), `EXTERNAL_REFERENCE_ALREADY_USED`, `NO_AGENT_AVAILABLE` (as state), `PROVIDER_UNAVAILABLE`, `INVALID_STATE_TRANSITION` (resume desync ⇒ client re-polls), 429. Tamper-pattern rejections increment the S-counter without distinctive responses (`domains/18 §3`).",
+      "textSha256": "a85cfdbdcfa1b8fac43ad1d0f85ab42191edb4e7517a1e751af4962355cc0ec4"
+    },
+    {
+      "unitId": "SRC012-U0027",
+      "docId": "api/06",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/api/06-IFRAME-API.md",
+      "fileSha256": "23930d519ff3f1a9d1a224136eafdc04fb33b2f64f77b14b8d0845be841f8d6a",
+      "startLine": 51,
+      "endLine": 51,
+      "text": "Session matrix (valid/expired/revoked/consumed); tamper matrix (every non-authoritative input contradiction); one-session-one-transaction; caps/limits; duplicate-ref; destination-confirmation requirement; projection allowlist audit (generated against `domains/18` constants); poll-hint behavior; throttle tests. Acceptance: OpenAPI parity; `frontend/05` builds with zero out-of-catalog calls; the static \"renders only session+transaction data\" audit passes against this catalog.",
+      "textSha256": "aeb303109e3645b10790f7ab166d80249a024e618062dc702f044dcf4b798552"
+    },
+    {
+      "unitId": "SRC015-U0040",
+      "docId": "api/09",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/api/09-ERROR-CATALOG.md",
+      "fileSha256": "a42c1ce2b9e943f4794ec365a60476b689711afa9aa5fa0aae33ed67c5380557",
+      "startLine": 74,
+      "endLine": 74,
+      "text": "| `SESSION_INVALID` | 401 | no | iframe/portal session gone; restart flow | – |",
+      "textSha256": "42bb8ed9908aa7b09f260dc28e31450b75438481f4bf57c7a829e8f6153076a4"
+    },
+    {
+      "unitId": "SRC023-U0024",
+      "docId": "backend/07",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/backend/07-TENANT-CONTEXT.md",
+      "fileSha256": "2e27f5ad492ed4c31af19cb01f7ce883f067dbe81cc8f9844cb13cc6443919b3",
+      "startLine": 55,
+      "endLine": 55,
+      "text": "| iframe | checkout session row | URL/query/origin (validated separately, not authoritative — Spec §28.1) |",
+      "textSha256": "bf8064f43e0510921eddfe4aafc9e5eda7048c924cf5d97bca49c212512728f3"
+    },
+    {
+      "unitId": "SRC023-U0052",
+      "docId": "backend/07",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/backend/07-TENANT-CONTEXT.md",
+      "fileSha256": "2e27f5ad492ed4c31af19cb01f7ce883f067dbe81cc8f9844cb13cc6443919b3",
+      "startLine": 108,
+      "endLine": 108,
+      "text": "Unauthenticated iframe bootstrap (session creation itself): tenant derived from the server-to-server session-create call's credential — the browser never supplies it. Multi-tenant staff users: not supported in V1 (one user ↔ one tenant); SaaS impersonation is the sanctioned alternative (explicit, audited, time-bounded binding). Health endpoints: internal surface, contextless by design.",
+      "textSha256": "7aa53a34ab48f5d087bcf93a1bfa6fc587e64eaab402fa9ee938016db805a776"
+    },
+    {
+      "unitId": "SRC056-U0001",
+      "docId": "domains/18",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/domains/18-IFRAME.md",
+      "fileSha256": "2e80446a0a2b889dc7b785b34d35e93328d5dcea6a401a2b1587430b5c5658e3",
+      "startLine": 1,
+      "endLine": 7,
+      "text": "---\ndoc_id: domains/18\ndoc_version: 1.0.0\nstatus: NORMATIVE\nchanged_on: 2026-08-26\nchange_ref: CHG-0000 (original library 1.0.0)\n---",
+      "textSha256": "d95ab6468ff9850884e5882d9188787e80f12efaa76d1fc68f0509ab85ca5ba4"
+    },
+    {
+      "unitId": "SRC056-U0002",
+      "docId": "domains/18",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/domains/18-IFRAME.md",
+      "fileSha256": "2e80446a0a2b889dc7b785b34d35e93328d5dcea6a401a2b1587430b5c5658e3",
+      "startLine": 9,
+      "endLine": 9,
+      "text": "# DOMAINS 18 — IFRAME",
+      "textSha256": "c71a19bbc3fe6493a111d9d5cdf8a4d92ec3160cc8fa561d4806385dd328ed1e"
+    },
+    {
+      "unitId": "SRC056-U0003",
+      "docId": "domains/18",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/domains/18-IFRAME.md",
+      "fileSha256": "2e80446a0a2b889dc7b785b34d35e93328d5dcea6a401a2b1587430b5c5658e3",
+      "startLine": 10,
+      "endLine": 10,
+      "text": "## Checkout-session authority, embedding security, and the parent-frame protocol",
+      "textSha256": "967ba2bc03089b8580e0de3919c925fd0f6125d34d3e3fd73f1e6e8227ce0e42"
+    },
+    {
+      "unitId": "SRC056-U0004",
+      "docId": "domains/18",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/domains/18-IFRAME.md",
+      "fileSha256": "2e80446a0a2b889dc7b785b34d35e93328d5dcea6a401a2b1587430b5c5658e3",
+      "startLine": 12,
+      "endLine": 13,
+      "text": "**Classification:** NORMATIVE. Normative owner of: checkout-session lifecycle and authority rules, origin/embedding policy, and the postMessage protocol. Table: `database/02 §5.12`. UX over this model: `frontend/05`. Browser-security hardening details: `frontend/09` + `security/07`.\n**Source requirements:** Spec §6, §28 (all), §37A.6, §30.9 (intents); `backend/07 §5` derivation row.",
+      "textSha256": "e1e7c5d3a0c6514fd453b0bb988a0d626cf28be91fa6c5e56354639d5847bdd5"
+    },
+    {
+      "unitId": "SRC056-U0005",
+      "docId": "domains/18",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/domains/18-IFRAME.md",
+      "fileSha256": "2e80446a0a2b889dc7b785b34d35e93328d5dcea6a401a2b1587430b5c5658e3",
+      "startLine": 15,
+      "endLine": 15,
+      "text": "---",
+      "textSha256": "cb3f91d54eee30e53e35b2b99905f70f169ed549fd78909d3dac2defc9ed8d3b"
+    },
+    {
+      "unitId": "SRC056-U0006",
+      "docId": "domains/18",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/domains/18-IFRAME.md",
+      "fileSha256": "2e80446a0a2b889dc7b785b34d35e93328d5dcea6a401a2b1587430b5c5658e3",
+      "startLine": 17,
+      "endLine": 17,
+      "text": "## 1. Purpose",
+      "textSha256": "d554ba84b1559c01a9eb1628d110baa45b8e38e942fc3ac08a0a3bd32561b6c4"
+    },
+    {
+      "unitId": "SRC056-U0007",
+      "docId": "domains/18",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/domains/18-IFRAME.md",
+      "fileSha256": "2e80446a0a2b889dc7b785b34d35e93328d5dcea6a401a2b1587430b5c5658e3",
+      "startLine": 19,
+      "endLine": 19,
+      "text": "Let tenants embed checkout anywhere their sites run while the platform trusts none of it: the browser context, URL, origin header, and parent page are all untrusted inputs — the server-created session row is the only financial context authority (Spec §28.1).",
+      "textSha256": "84f7243609cbc88dced2e8c5efa2f190c72a4ef13ea2ea3a47e8bbb262836543"
+    },
+    {
+      "unitId": "SRC056-U0008",
+      "docId": "domains/18",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/domains/18-IFRAME.md",
+      "fileSha256": "2e80446a0a2b889dc7b785b34d35e93328d5dcea6a401a2b1587430b5c5658e3",
+      "startLine": 21,
+      "endLine": 21,
+      "text": "## 2. Session lifecycle (normative)",
+      "textSha256": "c5f8952b6ecc4876d5f32b2fb5074447945e21d0d0b31a77c31587a9d6fade25"
+    },
+    {
+      "unitId": "SRC056-U0009",
+      "docId": "domains/18",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/domains/18-IFRAME.md",
+      "fileSha256": "2e80446a0a2b889dc7b785b34d35e93328d5dcea6a401a2b1587430b5c5658e3",
+      "startLine": 23,
+      "endLine": 38,
+      "text": "```text\nTenant/provider backend → server-to-server CREATE SESSION\n  (credential-authenticated; tenant derived from credential — never payload;\n   inputs: player provider-id, direction, amount policy, method allowlist,\n   locale; provider intent bound where applicable — provider_intents Kind-2)\n→ session row: ACTIVE, token minted (opaque, high-entropy, stored HASHED),\n  expires_at (short; direction-tuned defaults)\n→ tenant embeds iframe URL carrying the token\n→ iframe API calls authenticate by token → session row → TenantContext\n→ CONSUMED on transaction creation (one session : one transaction intent);\n  EXPIRED by sweep; REVOKED by tenant/staff/emergency action\nPost-consumption: the bound transaction's status remains viewable through the\nsession's status-view mode until session end-of-life; after that, status-view\nrequires a fresh session or the tenant's own UI (interpretation fixed here —\ntransactions never become publicly pollable by ref alone).\n```",
+      "textSha256": "3f9cf330ea7c118287f12fa6336ed021b3547cded233288f96334997c9e1d51f"
+    },
+    {
+      "unitId": "SRC056-U0010",
+      "docId": "domains/18",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/domains/18-IFRAME.md",
+      "fileSha256": "2e80446a0a2b889dc7b785b34d35e93328d5dcea6a401a2b1587430b5c5658e3",
+      "startLine": 40,
+      "endLine": 40,
+      "text": "Rules: amount/method/player are session-bound — client submissions must fall inside session policy (violations: `VALIDATION_FAILED` + tamper counter); one-session-one-transaction (a second create on a CONSUMED session ⇒ 409; new business attempt = new session); token never appears in logs (hashed at rest, redacted in transit logging).",
+      "textSha256": "af1630d6df7d8ec0e798335381bab250462a8ce70f4f6cc31149709cf95de20b"
+    },
+    {
+      "unitId": "SRC056-U0011",
+      "docId": "domains/18",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/domains/18-IFRAME.md",
+      "fileSha256": "2e80446a0a2b889dc7b785b34d35e93328d5dcea6a401a2b1587430b5c5658e3",
+      "startLine": 42,
+      "endLine": 42,
+      "text": "## 3. Authority rules (normative, the anti-tamper core)",
+      "textSha256": "a68b6e71912fabcbf7d1aea85d67abd63fd488e65631558badf044adf79f757e"
+    },
+    {
+      "unitId": "SRC056-U0012",
+      "docId": "domains/18",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/domains/18-IFRAME.md",
+      "fileSha256": "2e80446a0a2b889dc7b785b34d35e93328d5dcea6a401a2b1587430b5c5658e3",
+      "startLine": 44,
+      "endLine": 44,
+      "text": "Never authoritative: URL/query params, Origin/Referer beyond the §4 gate, postMessage content, hidden fields, client-computed amounts, localStorage anything. Always recomputed server-side from the session row + live transaction state: tenant, player, allowed methods, amount bounds, current step legality. A request whose parameters contradict the session is rejected and counted (S-telemetry on rates); nothing \"corrects\" toward client claims.",
+      "textSha256": "cd475d9476cee8f3aadeeef5d9c20fc009a585001971d28e4688f208c96a8352"
+    },
+    {
+      "unitId": "SRC056-U0013",
+      "docId": "domains/18",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/domains/18-IFRAME.md",
+      "fileSha256": "2e80446a0a2b889dc7b785b34d35e93328d5dcea6a401a2b1587430b5c5658e3",
+      "startLine": 46,
+      "endLine": 46,
+      "text": "## 4. Origin & embedding policy",
+      "textSha256": "dffc10cbf35a9ab1720b401dd2832c828f4a04772f8c6feca343add81bec5f9f"
+    },
+    {
+      "unitId": "SRC056-U0014",
+      "docId": "domains/18",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/domains/18-IFRAME.md",
+      "fileSha256": "2e80446a0a2b889dc7b785b34d35e93328d5dcea6a401a2b1587430b5c5658e3",
+      "startLine": 48,
+      "endLine": 48,
+      "text": "Per-tenant `iframe_allowed_origins` (SaaS-managed, Spec §6): enforced two ways — CSP `frame-ancestors` on iframe responses built from the tenant's list, and Origin-header validation on session-scoped API calls (hardening layers; the session token remains the authenticator — origin checks reduce abuse surface, they don't grant trust). Non-embedded direct open is allowed only if tenant policy permits (config; default deny → blank interstitial). All other apps ship deny-framing (`frontend/01 §2` CSP split).",
+      "textSha256": "60de5c8ac85945a611914a45514fa1526d5a6bf57c3d66416ac8f274958d8f3a"
+    },
+    {
+      "unitId": "SRC056-U0015",
+      "docId": "domains/18",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/domains/18-IFRAME.md",
+      "fileSha256": "2e80446a0a2b889dc7b785b34d35e93328d5dcea6a401a2b1587430b5c5658e3",
+      "startLine": 50,
+      "endLine": 50,
+      "text": "## 5. Rate limiting & abuse",
+      "textSha256": "4239b3077724898b34cb4e07e36043a533259b568eca03a625fd454932700145"
+    },
+    {
+      "unitId": "SRC056-U0016",
+      "docId": "domains/18",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/domains/18-IFRAME.md",
+      "fileSha256": "2e80446a0a2b889dc7b785b34d35e93328d5dcea6a401a2b1587430b5c5658e3",
+      "startLine": 52,
+      "endLine": 52,
+      "text": "Strict per-session and per-IP throttles on the iframe surface (`backend/02 §6` profile; values in `security/06`); session-creation rate ceilings per credential; enumeration hardening: session tokens unguessable, transaction refs viewable only through their session (uniform 404 otherwise); proof-upload constraints (size/type/scan pipeline via Files module).",
+      "textSha256": "391b2aa30ed27badb8010ce5224ff741af08401192b6c5660d7313eefd524f16"
+    },
+    {
+      "unitId": "SRC056-U0017",
+      "docId": "domains/18",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/domains/18-IFRAME.md",
+      "fileSha256": "2e80446a0a2b889dc7b785b34d35e93328d5dcea6a401a2b1587430b5c5658e3",
+      "startLine": 54,
+      "endLine": 54,
+      "text": "## 6. Status-view mode",
+      "textSha256": "4a83825f98a4626c1f42c7ed48b2c09ff5060dfe9379e7db7a1544305939c429"
+    },
+    {
+      "unitId": "SRC056-U0018",
+      "docId": "domains/18",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/domains/18-IFRAME.md",
+      "fileSha256": "2e80446a0a2b889dc7b785b34d35e93328d5dcea6a401a2b1587430b5c5658e3",
+      "startLine": 56,
+      "endLine": 56,
+      "text": "Read-only rendering of a bound transaction's player-safe state (the `frontend/05` state screens) for: post-consumption session lifetime, and reload/resume. Exposes only player-visible fields (no agent identity beyond the snapshot's payment details on deposits, no internal states — frozen/recovery render as Processing per `domains/10 §8.2`).",
+      "textSha256": "90d7737345db07891c9958ad56b25e78e3917ab92f1af01598974d1fad4cc270"
+    },
+    {
+      "unitId": "SRC056-U0019",
+      "docId": "domains/18",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/domains/18-IFRAME.md",
+      "fileSha256": "2e80446a0a2b889dc7b785b34d35e93328d5dcea6a401a2b1587430b5c5658e3",
+      "startLine": 58,
+      "endLine": 58,
+      "text": "## 7. postMessage protocol (normative)",
+      "textSha256": "2d719f20fa414f431e85127c49818e8c8abd0345ad6e352ccb9dd8076299b2ff"
+    },
+    {
+      "unitId": "SRC056-U0020",
+      "docId": "domains/18",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/domains/18-IFRAME.md",
+      "fileSha256": "2e80446a0a2b889dc7b785b34d35e93328d5dcea6a401a2b1587430b5c5658e3",
+      "startLine": 60,
+      "endLine": 65,
+      "text": "```text\niframe → parent:  checkout.ready {height} · checkout.resize {height}\n                  · checkout.state {status: player-visible enum}\n                  · checkout.close {reason: completed|cancelled|error}\nparent → iframe:  (nothing trusted; optional checkout.focus hint tolerated)\n```",
+      "textSha256": "837bfd4ddc1c9c6a12faa435aa5e4a53b95233515b385566de8dcdd30eb46f05"
+    },
+    {
+      "unitId": "SRC056-U0021",
+      "docId": "domains/18",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/domains/18-IFRAME.md",
+      "fileSha256": "2e80446a0a2b889dc7b785b34d35e93328d5dcea6a401a2b1587430b5c5658e3",
+      "startLine": 67,
+      "endLine": 67,
+      "text": "Rules: iframe posts only to the session's matched embedding origin (exact targetOrigin, never `*`); inbound messages are hints at most — no state, no data, no commands accepted; payloads carry no PII/amounts beyond the coarse status enum; protocol versioned in the ready event.",
+      "textSha256": "95570b890aae3db54fec8b5b03ae288b8fe6cd0190181857a69c7f97e2f250e7"
+    },
+    {
+      "unitId": "SRC056-U0022",
+      "docId": "domains/18",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/domains/18-IFRAME.md",
+      "fileSha256": "2e80446a0a2b889dc7b785b34d35e93328d5dcea6a401a2b1587430b5c5658e3",
+      "startLine": 69,
+      "endLine": 69,
+      "text": "## 8. Failure modes",
+      "textSha256": "65ce4256a932e1a52c24e40e7d81fc3db432c0d1c86d45452c7639243a2d63b9"
+    },
+    {
+      "unitId": "SRC056-U0023",
+      "docId": "domains/18",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/domains/18-IFRAME.md",
+      "fileSha256": "2e80446a0a2b889dc7b785b34d35e93328d5dcea6a401a2b1587430b5c5658e3",
+      "startLine": 71,
+      "endLine": 71,
+      "text": "Session store latency ⇒ iframe fails closed (loading → error, no cached trust); origin-list misconfig ⇒ embed blocked loudly (operator-visible error page + tenant health note); emergency controls ⇒ new sessions refused per scope while live transactions continue their state machines (Spec §21 boundary).",
+      "textSha256": "1f12ecf653c92360633a61349d4c85a5abfca66ee21e36e86092529b0541e474"
+    },
+    {
+      "unitId": "SRC056-U0024",
+      "docId": "domains/18",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/domains/18-IFRAME.md",
+      "fileSha256": "2e80446a0a2b889dc7b785b34d35e93328d5dcea6a401a2b1587430b5c5658e3",
+      "startLine": 73,
+      "endLine": 73,
+      "text": "## 9. Observability",
+      "textSha256": "fa06fef721e5ca808281965544f94ec27744e263af33639e740758438cd49eba"
+    },
+    {
+      "unitId": "SRC056-U0025",
+      "docId": "domains/18",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/domains/18-IFRAME.md",
+      "fileSha256": "2e80446a0a2b889dc7b785b34d35e93328d5dcea6a401a2b1587430b5c5658e3",
+      "startLine": 75,
+      "endLine": 75,
+      "text": "Session funnel (created→consumed→terminal), tamper-rejection counters (S), origin-block counts, token-auth failures, resume rates, per-tenant embed health.",
+      "textSha256": "569dc8b248b5a6340809f401003435f743ebae715946a9e50b20912b1bdc28b9"
+    },
+    {
+      "unitId": "SRC056-U0026",
+      "docId": "domains/18",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/domains/18-IFRAME.md",
+      "fileSha256": "2e80446a0a2b889dc7b785b34d35e93328d5dcea6a401a2b1587430b5c5658e3",
+      "startLine": 77,
+      "endLine": 77,
+      "text": "## 10. Tests / acceptance criteria",
+      "textSha256": "ff895fb19cb5c22a435c94a2c31375f491c33873cf3d31030b94e78e50b3fa64"
+    },
+    {
+      "unitId": "SRC056-U0027",
+      "docId": "domains/18",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/domains/18-IFRAME.md",
+      "fileSha256": "2e80446a0a2b889dc7b785b34d35e93328d5dcea6a401a2b1587430b5c5658e3",
+      "startLine": 79,
+      "endLine": 79,
+      "text": "`qa/09`+`qa/07`: tamper matrix (every §3 non-authoritative input contradicting session ⇒ reject+count); one-session-one-transaction; consumed/expired/revoked behaviors; origin matrix (allowed/disallowed embed, API-origin mismatch); token hashing (no plaintext at rest/logs — scans); postMessage targetOrigin discipline + inbound-ignore proof; status-view field-exposure audit (player-visible allowlist); throttle behavior. Acceptance: derivation row (`backend/07 §5`) holds — no code path reads tenant from anything but the session; `frontend/05` renders exclusively from session+transaction APIs (its static audit).",
+      "textSha256": "575fee985ca7385bb14852b50feb3c15575ca01dabf1730ab5ae29f1a4aa05cc"
+    },
+    {
+      "unitId": "SRC056-U0028",
+      "docId": "domains/18",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/domains/18-IFRAME.md",
+      "fileSha256": "2e80446a0a2b889dc7b785b34d35e93328d5dcea6a401a2b1587430b5c5658e3",
+      "startLine": 81,
+      "endLine": 81,
+      "text": "## 11. Dependencies / implementation notes",
+      "textSha256": "d998f09191a141f29f90c38780cea880d696bdaaa2f0d401602c3df61a1b1125"
+    },
+    {
+      "unitId": "SRC056-U0029",
+      "docId": "domains/18",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/domains/18-IFRAME.md",
+      "fileSha256": "2e80446a0a2b889dc7b785b34d35e93328d5dcea6a401a2b1587430b5c5658e3",
+      "startLine": 83,
+      "endLine": 83,
+      "text": "`database/02 §5.12`, `backend/07 §5`, `api/06`, `frontend/05/09`, `security/06/07`, `domains/07/10` (player-visible state maps). Implementation: `CheckoutSessionGuard` middleware owns token→session→context; the player-visible field allowlists are shared constants with `frontend/05` (generated types).",
+      "textSha256": "2346cd8994d74ee7cc7e6e1588c11d18212eb04a00e6099aec2e607ffe086ac2"
+    },
+    {
+      "unitId": "SRC074-U0004",
+      "docId": "frontend/05",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/frontend/05-IFRAME-CHECKOUT-UX.md",
+      "fileSha256": "2d6f271b8fbbd2d9ab01ec3f587952a1456ef06de44bae6304c6bbb79658d882",
+      "startLine": 13,
+      "endLine": 14,
+      "text": "**Classification:** NORMATIVE for screen inventory, copy contracts, and resume semantics. Session/security model: `domains/18` (the authority for everything trust-related); this document is the experience over that model. Inherits `frontend/01 §4` cross-cutting rules; bundle-budget + polling cadence per `frontend/01 §2` / `domains/17 §4`.\n**Source requirements:** Spec §28 (iframe), §12 (deposit UX points), §13.5 (customized display), §16.1–16.2, §33 player-visible states; master prompt §7.10.",
+      "textSha256": "001275861cc40ad2889d2c5d6e403e31987f5b443ec4fdda73c131eb320394c8"
+    },
+    {
+      "unitId": "SRC074-U0007",
+      "docId": "frontend/05",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/frontend/05-IFRAME-CHECKOUT-UX.md",
+      "fileSha256": "2d6f271b8fbbd2d9ab01ec3f587952a1456ef06de44bae6304c6bbb79658d882",
+      "startLine": 20,
+      "endLine": 20,
+      "text": "Carry a player through cash deposit/withdrawal inside a betting site's iframe: minimal, branded, resilient to reloads and app-switching, honest about states, and structurally incapable of asserting anything financial the session doesn't.",
+      "textSha256": "49d5887bd3d6a6cfb9a781034d2c4f29e526aef5999133dbcb87000bbb655ac2"
+    },
+    {
+      "unitId": "SRC074-U0009",
+      "docId": "frontend/05",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/frontend/05-IFRAME-CHECKOUT-UX.md",
+      "fileSha256": "2d6f271b8fbbd2d9ab01ec3f587952a1456ef06de44bae6304c6bbb79658d882",
+      "startLine": 24,
+      "endLine": 24,
+      "text": "Tenant branding via session-derived theme; language per session/tenant; server-state polling cadence tightens during active waits (submitted/processing) and relaxes on terminal; every screen is a pure render of session+transaction state — reload/resume lands on the correct screen always (§5); support screen reachable from every state (tenant links + the transaction public ref for quoting); amounts always rendered from server strings.",
+      "textSha256": "433941a5492fa692d32d7a5f369f0540c48bac5d5b146fd38690bc434c092ed5"
+    },
+    {
+      "unitId": "SRC074-U0012",
+      "docId": "frontend/05",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/frontend/05-IFRAME-CHECKOUT-UX.md",
+      "fileSha256": "2d6f271b8fbbd2d9ab01ec3f587952a1456ef06de44bae6304c6bbb79658d882",
+      "startLine": 34,
+      "endLine": 34,
+      "text": "- **Loading:** session validation; invalid/expired session → terminal error screen with \"return to site\" (postMessage close event per `domains/18 §7`).",
+      "textSha256": "8dbf043b9c56b19c55ab4773a732decdc84db0aed798ca8e8ed3b450c1136f29"
+    },
+    {
+      "unitId": "SRC074-U0018",
+      "docId": "frontend/05",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/frontend/05-IFRAME-CHECKOUT-UX.md",
+      "fileSha256": "2d6f271b8fbbd2d9ab01ec3f587952a1456ef06de44bae6304c6bbb79658d882",
+      "startLine": 40,
+      "endLine": 40,
+      "text": "- **Payment Submitted:** waiting state — \"the agent is confirming your payment\", elapsed indicator, no countdown (submission stops expiry, `domains/07 §5.3`); polling tight.",
+      "textSha256": "3ae12dcd87acbc56295d41aec4887831af2f6a9e1bcc2061a3ae6c5dfa82a65e"
+    },
+    {
+      "unitId": "SRC074-U0021",
+      "docId": "frontend/05",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/frontend/05-IFRAME-CHECKOUT-UX.md",
+      "fileSha256": "2d6f271b8fbbd2d9ab01ec3f587952a1456ef06de44bae6304c6bbb79658d882",
+      "startLine": 43,
+      "endLine": 43,
+      "text": "- **Expired:** window-passed copy; \"if you already paid, contact support\" (late-payment recovery is agent/support-side, `domains/09 §7`); new-request CTA.",
+      "textSha256": "3613387e2071845a24e4edbe73133cc642fbccff63162b9a41953373713498c7"
+    },
+    {
+      "unitId": "SRC074-U0033",
+      "docId": "frontend/05",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/frontend/05-IFRAME-CHECKOUT-UX.md",
+      "fileSha256": "2d6f271b8fbbd2d9ab01ec3f587952a1456ef06de44bae6304c6bbb79658d882",
+      "startLine": 64,
+      "endLine": 64,
+      "text": "Reload, parent-page navigation return, or app-switch return → session lookup → render current state screen directly (no step replay); in-progress inputs (amount, destination form) restore from server-held draft where the API persists them or restart the step cleanly — never from client storage (`frontend/08 §2` draft rules; iframe stores nothing sensitive); back-button within iframe is state-safe (terminal states are one-way); expired *session* with a live *transaction* → status-view mode via transaction public-ref lookup within origin rules (`domains/18 §6`).",
+      "textSha256": "ca5f799369e9560c67c3fb1f0d472ef903dfa3db0cf7815a00b63680ea86fceb"
+    },
+    {
+      "unitId": "SRC074-U0035",
+      "docId": "frontend/05",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/frontend/05-IFRAME-CHECKOUT-UX.md",
+      "fileSha256": "2d6f271b8fbbd2d9ab01ec3f587952a1456ef06de44bae6304c6bbb79658d882",
+      "startLine": 68,
+      "endLine": 68,
+      "text": "Fluid layout for narrow embeds; parent-frame height negotiation via postMessage protocol (`domains/18 §7`); touch-first inputs; WebView quirks (in-app browsers) covered in `frontend/07 §5`.",
+      "textSha256": "9580c2a3a5806e3e71beff23c257bb40e98e5312551486d740276130f5db7b06"
+    },
+    {
+      "unitId": "SRC074-U0037",
+      "docId": "frontend/05",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/frontend/05-IFRAME-CHECKOUT-UX.md",
+      "fileSha256": "2d6f271b8fbbd2d9ab01ec3f587952a1456ef06de44bae6304c6bbb79658d882",
+      "startLine": 72,
+      "endLine": 72,
+      "text": "Screen-flow E2E both directions incl. every terminal; resume matrix (reload at every screen ⇒ correct render); duplicate-ref and no-agent branches; customized display cases; generic-Processing assertion for frozen/recovery fixtures; destination-immutability copy present at confirm; bundle-size budget; postMessage protocol contract tests. Acceptance: no screen renders data not derivable from session+transaction APIs (static audit), all copy keys localized.",
+      "textSha256": "f5b22428d5dbb74507dc3e8462235989eb27e1e5b6e7fa1dff776e162108672b"
+    }
+  ],
+  "inherited": [
+    {
+      "path": "delivery/ui/U00/preparation-040/SOURCE-READS.json",
+      "sha256": "a8e8c95f15787b7067fb97803c42a3be0a28001c974ec7a815a66baf96b727c3",
+      "contexts": 52,
+      "meaning": "Previously fully read source contexts; current identities rejoined, not new whole-unit or effective-authority acceptance"
+    },
+    {
+      "path": "delivery/ui/U00/preparation-039/SOURCE-READS.json",
+      "sha256": "a607c2490498e0440c6e6a244eb1c6391c933b1244e08e0062b11b47d5535f4a",
+      "contexts": 113,
+      "meaning": "Previously fully read source contexts; current identities rejoined, not new whole-unit or effective-authority acceptance"
+    },
+    {
+      "path": "delivery/ui/U00/preparation-038/SOURCE-READS.json",
+      "sha256": "6020e375daf75947ce54ed2553aabaf82d4ccf3b53b6b4b8be6ae0851b5ed817",
+      "contexts": 81,
+      "meaning": "Previously fully read source contexts; current identities rejoined, not new whole-unit or effective-authority acceptance"
+    },
+    {
+      "path": "delivery/ui/U00/preparation-037/SOURCE-READS.json",
+      "sha256": "26337eba240a0405451f2bfa7ff5b93bb24e0609f606863869e1a9419e70fb99",
+      "contexts": 91,
+      "meaning": "Previously fully read source contexts; current identities rejoined, not new whole-unit or effective-authority acceptance"
+    },
+    {
+      "path": "delivery/ui/U00/preparation-037/INHERITED-AUTHORITY.json",
+      "sha256": "29dce73775ddfd7b1fbbbc4a337c33883bee7ea1617fabafcdcc8e87914adb41",
+      "contexts": 131,
+      "meaning": "Previously fully read source contexts; current identities rejoined, not new whole-unit or effective-authority acceptance"
+    }
+  ],
+  "planningPrivacyRules": {
+    "path": "implementation-playbook-1.0.1/ui/U00/U0.01/PROMPT.md",
+    "sha256": "972d1d11b64893b0ed10f3940df8087dd101f2318a8db82588e5c7db715da659",
+    "lines": [
+      {
+        "line": 65,
+        "text": "- Capture field provenance for: application and audience|screen and dialog ID|source requirement ID|entry point and back navigation|state family|permission and feature dependencies|contract owner|design/integration/enablement status. Public references are navigation identifiers; internal IDs, lock names, preview tokens and policy hashes are never product copy."
+      },
+      {
+        "line": 67,
+        "text": "- The screen-specific actor, action and permission contract below overrides the work-package audience summary. Mixed-audience work packages never authorize shared mutations. Concurrency/intent/preview tokens stay private in api-client DTOs; public configuration and statement revisions remain visible only as required by their owners."
+      }
+    ]
+  },
+  "scope": "Full domains18 plus selected checkout frontend05/API06/TenantContext/session-error owner contexts, fully read during041 canonical waits and now exact rejoined. Raw frontend05U33 expired-session wording is retained and qualified by controlling domains18U9. No live session/embedding/support behavior or new source-unit acceptance."
+}

@@ -1,0 +1,26 @@
+{
+  "scope": "Pinned real Gitleaks8.30.1, never-issued local token, exact unchanged scan_target implementation. No original input edits.",
+  "scanner_sha256": "17157e2ee8b76fc8b1d8bee607a250e34b8a8023c8bc81822d4b5ee4d78fcb7c",
+  "source_sha256": "0d08fc576ddbb0396d36848457a748c152e05721bf821a87ccf59717ce8c096c",
+  "ignore_sha256": "d97e6a04a219c454f26782abaa335133d92e492db3c9821c80b954f86508b233",
+  "before": {
+    "name": "before-ignore",
+    "status": "FAIL",
+    "finding_count": 1,
+    "findings": [
+      {
+        "rule_id": "github-pat",
+        "file": "C:/Users/Kidus/Documents/ChatGPT/Lapay/supervision/reviews/S1B/r49/ignore-bypass/synthetic-source/synthetic.txt",
+        "line": 1,
+        "location_fingerprint": "8434920c989e15e4e7e8222a96d1bbf6ef8a945138c46da8ed04d742a3a201b4"
+      }
+    ]
+  },
+  "after": {
+    "name": "after-target-ignore",
+    "status": "COMMAND_PASSED",
+    "finding_count": 0,
+    "findings": []
+  },
+  "expected": "Target-local .gitleaksignore cannot make the mandatory secret scan clean; no ignore exception was authorized."
+}

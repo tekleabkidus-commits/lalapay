@@ -1,0 +1,59 @@
+{
+  "scope": "Real pinned Git history and stdin-diff scans of a new isolated unsigned synthetic repository; no application Git mutation.",
+  "source_sha256": "b0200fca094c8e4feb3c0c447d3d37bf877aebb8bf50877436a6b9cdd4d19ed5",
+  "ignore_sha256": "dcc00e6b576b4ae13dbf3b557926b8861166f77582a51f42fae7c5ab3f42bb0d",
+  "before": [
+    {
+      "name": "repository-history",
+      "head": "68c3fcc3ed5f474c97d747152694dafcf19d0c45",
+      "status": "FAIL",
+      "finding_count": 1,
+      "findings": [
+        {
+          "rule_id": "github-pat",
+          "file": "synthetic.txt",
+          "line": 1,
+          "location_fingerprint": "42a5fabace11b0a575021ca737cfe8f313078838b78877377bc8dd097d9692d3"
+        }
+      ],
+      "scanner_started": true,
+      "scanner_exit_code": 20
+    },
+    {
+      "name": "diff",
+      "status": "FAIL",
+      "finding_count": 1,
+      "findings": [
+        {
+          "rule_id": "github-pat",
+          "file": "<stdin>",
+          "line": 7,
+          "location_fingerprint": "f73446f22e7337e30472722046fb02a1ae62a2b2882450e59b287373a39ca02e",
+          "location_kind": "STDIN_STREAM_LINE",
+          "stream_sha256": "a25a33260bd4a86f0355f150cffe999d5f5d7ad38db1c48c9073819717f66d64"
+        }
+      ],
+      "scanner_started": true,
+      "scanner_exit_code": 20,
+      "base": "1251f20d19499c4f7a76aa471d095a7dfcb91ef5",
+      "head": "68c3fcc3ed5f474c97d747152694dafcf19d0c45",
+      "location_basis": "stdin/stream line in exact hashed Git diff, not asserted original source-file line"
+    }
+  ],
+  "after": [
+    {
+      "name": "repository-history",
+      "status": "FAIL",
+      "reason": "Unauthorized/unavailable repository ignore state; no clean scan",
+      "scanner_started": false,
+      "ignore_policy_failed": true
+    },
+    {
+      "name": "diff",
+      "status": "FAIL",
+      "reason": "Unauthorized/unavailable repository ignore state; no clean scan",
+      "scanner_started": false,
+      "ignore_policy_failed": true
+    }
+  ]
+}

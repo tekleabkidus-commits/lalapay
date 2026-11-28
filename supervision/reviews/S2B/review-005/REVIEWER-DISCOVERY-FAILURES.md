@@ -1,0 +1,9 @@
+# Reviewer setup failures
+
+2026-09-09 UTC. The first capture script verified/copied both packet manifests and their files, then exited 1 because B supplied an incorrect sibling fixture directory (`delivery/ui/U00/source-catalog`). No application test ran. The captured original script is `capture_component_005.attempt-1.py.txt`. B inspected the actual test and packet, corrected the fixture path to the included frozen api/09 error catalog, and repeated the still-incomplete reviewer-owned capture. This was a reviewer setup error, not a producer or application failure.
+
+Two exploratory reads also used nonexistent guessed filenames (`tests/source-trace.test.ts` and `packages/ui/src/SearchableCombobox.tsx`); subsequent discovery uses the captured file inventory. No files were changed by those failed reads.
+
+The first independent dependency installation failed with npm ECONNRESET and cleanup EPERM warnings, before application commands ran. Raw streams and exit status remain in independent-commands/. B copied the previously verified dependency cache into the new reviewer-owned cache and retried npm ci in offline mode, saving the new command results separately in independent-commands-02/. Prior frozen files and caches were read only. This is an environment/setup failure, not a passing installation or application test result.
+
+The independent probe wrapper saved stdout, stderr, command metadata and the Playwright JSON report before its final terminal print failed with Windows cp1252 UnicodeEncodeError. The actual Playwright exit code is 1, with four failing focus regressions and three passing state probes. No result was lost or rerun to hide the error. The preserved raw logs were read directly afterward. The CUA session was reset to reload browser API documentation; the same existing review tab was retained.

@@ -1,0 +1,93 @@
+SRC071-U0009 implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/frontend/02-AGENT-PORTAL-UX.md:24
+Header: tenant branding, connection indicator + `Updated Ns ago` + `[⟳ Refresh]` (`frontend/06 §2/§4`), notification bell (center drawer), presence/BUSY toggle, profile menu. Nav (responsive: sidebar → bottom tabs on mobile): Dashboard, Deposits, Withdrawals, Manual Deposit (grant-gated), Float (Ledger, Funding Requests, Transfers where enabled), Performance, More (Accounts, Telegram, Notifications, Profile/Security, Support). Lifecycle banner: SUSPENDED/PENDING states render a persistent explanatory banner; BLOCKED/RISK_FROZEN never render (sessions revoked, `backend/08 §4`).
+
+SRC071-U0004 implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/frontend/02-AGENT-PORTAL-UX.md:13
+**Classification:** NORMATIVE for screen inventory, action availability rules, and dialog contracts. Rendering rules inherit `frontend/01 §4–5`; realtime/refresh behavior inherits `frontend/06` (every screen below is live-updating + Manual-Refresh-covered unless marked static); state discipline inherits `frontend/08`. Status→action availability derives from the constants maps mirroring `domains/02 §3`, `domains/07 §4`, `domains/10 §5` — this document never restates state machines.
+**Source requirements:** Spec §11A, §12, §13, §15, §16, §8/§38.2 (float display); master prompt §7.3–7.4.
+
+SRC125-U0043 implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/security/03-IAM-RBAC-SECURITY.md:82
+Agents authenticate via `backend/08`; capability = (lifecycle status per disposition matrix) × (assignment binding) × (explicit grants: `manual_deposits.create`, `funding_requests.create`, `agent_float.transfer_to_child`). No role editor exists for agents; sub-agents inherit nothing implicitly (hierarchy is reporting structure, not permission structure — `domains/03`).
+
+SRC070-U0014 implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/frontend/01-FRONTEND-ARCHITECTURE.md:46
+1. **No financial truth client-side** (Spec §29.4): amounts, states, eligibility all render server data; client computes nothing money-relevant except display formatting via shared decimal utils (no float math — parity with §30.10).
+
+SRC070-U0015 implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/frontend/01-FRONTEND-ARCHITECTURE.md:47
+2. **Versions on every action:** components carry `resource_version`/`assignment_version`/`reason_version` from the last fetch into every mutation (`frontend/08 §5`); 409s auto-refetch (error-envelope `resource_version`, `api/09 §1`).
+
+SRC070-U0016 implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/frontend/01-FRONTEND-ARCHITECTURE.md:48
+3. **Idempotency keys** minted per user intent at the interaction layer (`frontend/08 §6`).
+
+SRC071-U0011 implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/frontend/02-AGENT-PORTAL-UX.md:28
+Format: route · purpose · key data · actions (all server-gated; UI mirrors `AgentCapabilityGate`) · notes.
+
+SRC071-U0014 implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/frontend/02-AGENT-PORTAL-UX.md:32
+| **Login / MFA** | `/login` | credentials → optional TOTP step; lockout messaging per `backend/08 §3`; no enumeration hints |
+
+SRC071-U0015 implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/frontend/02-AGENT-PORTAL-UX.md:33
+| **Dashboard** | `/` | today counters (assigned/completed/pending action), AVAILABLE headline + three components compact (`domains/05 §3`), SLA-at-risk list, alerts feed; actions: jump-ins only |
+
+SRC071-U0016 implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/frontend/02-AGENT-PORTAL-UX.md:34
+| **Assigned Deposits** | `/deposits` | live list of active assignments (status badge, amount, method, countdown-to-expiry, SLA timer for submitted); filters status/method; virtualized; row → details |
+
+SRC045-U0033 implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/domains/07-DEPOSITS.md:71
+- **The race that matters (Spec §12.6, §39.5):** expiry worker vs player submission both CAS on `AWAITING_PAYMENT` — exactly one wins. A submission that lands first flips to PAYMENT_SUBMITTED and **stops expiry entirely**: submitted deposits never auto-expire; they must end in agent/staff/system explicit resolution (PNF, confirm, or provider-failure) — money may already have moved (Spec §12.6 rule, §49.11).
+
+SRC071-U0017 implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/frontend/02-AGENT-PORTAL-UX.md:35
+| **Deposit Details** | `/deposits/{ref}` | §4 below — the primary financial screen |
+
+SRC071-U0018 implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/frontend/02-AGENT-PORTAL-UX.md:36
+| **Assigned Withdrawals** | `/withdrawals` | live list (status, amount, method, assignment age); row → details |
+
+SRC071-U0019 implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/frontend/02-AGENT-PORTAL-UX.md:37
+| **Withdrawal Details** | `/withdrawals/{ref}` | §5 below |
+
+SRC071-U0020 implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/frontend/02-AGENT-PORTAL-UX.md:38
+| **Manual Deposit** | `/manual-deposit` | grant-gated wizard, §6 below; hidden entirely without `manual_deposits.create` |
+
+SRC071-U0021 implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/frontend/02-AGENT-PORTAL-UX.md:39
+| **Manual Deposit History** | `/manual-deposit/history` | own manual deposits list + statuses |
+
+SRC071-U0022 implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/frontend/02-AGENT-PORTAL-UX.md:40
+| **Payment Accounts** | `/accounts` | accounts grouped by method: status, masked identifier, version note, ceiling meters; actions: add (→ approval), activate/deactivate within ceilings, edit-as-new-version with "live deposits keep old details" notice (`domains/04 §2`) |
+
+SRC071-U0023 implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/frontend/02-AGENT-PORTAL-UX.md:41
+| **Digital Float / Ledger** | `/float` | four numbers prominently (`domains/05 §3` labels), drill-down: active exposures (per deposit), active holds (per source), obligations banner if any; statement list (entry, signed amount, balance_after, counterpart ref) + date filter + export request |
+
+SRC071-U0071 implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/frontend/02-AGENT-PORTAL-UX.md:124
+Daily statement screens distinguish **Open**, **Closing**, and **Final**. Closing copy: “The day has ended; we are checking that all entries are included.” No guaranteed completion countdown. Show persisted timezone/window, revision and publication time; final downloads pin one revision across all pages. A corrected final statement shows its notice/reason, superseded revision and access to both versions; never replace already displayed rows beneath the user without notice. An empty FINAL day says “No activity” with zero counts/amounts, not “unavailable.” A missing/failed statement says unavailable or Closing as supplied by the server, never zero. Contract owner: `api/02 §8`, `domains/20`.
+
+SRC071-U0024 implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/frontend/02-AGENT-PORTAL-UX.md:42
+| **Float Transfers** | `/float/transfers` | own incoming/outgoing transfer history and receipt, both gross movement and any linked recovery; new parent-to-child transfer wizard under §6B |
+
+SRC071-U0065 implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/frontend/02-AGENT-PORTAL-UX.md:112
+Owner: `domains/31`, Flow 25; API `api/04`. This is a new optional parent-to-direct-child movement, available only when `parent_subagent_transfers` is effective, the parent holds `agent_float.transfer_to_child`, and the allowance, lifecycle, hierarchy, emergency and configured limit checks permit it. Feature default is OFF; do not expose an enabled form while mandatory transfer limits are unconfigured.
+
+SRC071-U0066 implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/frontend/02-AGENT-PORTAL-UX.md:114
+Wizard: (1) server-supplied eligible direct child, showing only permitted identity details; (2) amount and optional note; (3) server preview showing the parent's debit and resulting own availability, recipient gross credit, and a safe warning when recovery may consume incoming credit; (4) MFA step-up and explicit confirmation, including acknowledgement of the warning when present. The parent's view never reveals the child's exact debt, recovery amount or resulting balances. Private server-side impact versions/hash bind the full evaluation; preview/version tokens are carried unchanged. Changed impact requires refresh and a new explicit confirmation without exposing private details. A risk-frozen recipient is allowed only under the owner's explicit opt-in rule (default false).
+
+SRC071-U0067 implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/frontend/02-AGENT-PORTAL-UX.md:116
+Example without obligations: parent 30,000 birr, child 2,000; transfer 5,000 → parent 25,000, child 7,000. Each party sees its own resulting balance; the example does not grant the parent visibility of the child's balance. With a permitted risk-frozen child, gross credit 5,000 may be followed by recovery in the same commit. The parent sees the safe warning and gross amount; only the recipient and authorized staff see exact recovery and resulting child availability. Never label the gross credit “5,000 ready to spend” without the recipient's own server-supplied net result.
+
+SRC071-U0068 implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/frontend/02-AGENT-PORTAL-UX.md:118
+Normal transfer states are `DRAFT → POSTED` (or `WITHDRAWN`/`REJECTED` before posting; ordinary guard failures leave DRAFT actionable); the same receipt UI can render correction approval states from the owner map. A submitted command with an uncertain network outcome renders “checking result”; look up the existing intent/receipt before retrying with the original key. No optimistic balance changes, offline queue or second transfer to “undo” uncertainty. A POSTED receipt contains shared `FT-…` reference, time, gross amount, direction, masked counterparty and the viewer's own ledger leg. Parent receipts use the safe recovery flag; recipient receipts may show their own exact recovery and resulting balance. Both legs and detailed recipient consequences are visible together only to authorized staff. Neither party can edit or cancel a posted transfer; correction is an authorized staff process and can fail for insufficient recipient availability.
+
+SRC071-U0025 implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/frontend/02-AGENT-PORTAL-UX.md:43
+| **Performance** | `/performance` | own KPIs per current config, published rank + confidence/probation badge (`domains/14 §5`), period selector; read-only |
+
+SRC071-U0026 implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/frontend/02-AGENT-PORTAL-UX.md:44
+| **Ranking** | `/ranking` | tenant leaderboard per tenant visibility policy; own position highlighted |
+
+SRC071-U0027 implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/frontend/02-AGENT-PORTAL-UX.md:45
+| **Activity / Presence** | `/activity` | own presence timeline (aggregates), BUSY schedule note; BUSY toggle mirrors header |
+
+SRC071-U0028 implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/frontend/02-AGENT-PORTAL-UX.md:46
+| **Telegram** | `/telegram` | connection state per account (primary/secondary), connect flow (deep-link + live status via linking events), disconnect, re-link on stale (`domains/16 §4/§6`) |
+
+SRC071-U0029 implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/frontend/02-AGENT-PORTAL-UX.md:47
+| **Notifications** | `/notifications` | center full view + preferences (locked rows rendered locked, `frontend/06 §7`) |
+
+SRC071-U0030 implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/frontend/02-AGENT-PORTAL-UX.md:48
+| **Profile / Security** | `/profile` | display info, password change, MFA enrollment, sessions list + revoke-others (`backend/08 §4`) |
+
+SRC071-U0031 implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/frontend/02-AGENT-PORTAL-UX.md:49
+| **Support** | `/support` | tenant support links/contacts (branding-config) |

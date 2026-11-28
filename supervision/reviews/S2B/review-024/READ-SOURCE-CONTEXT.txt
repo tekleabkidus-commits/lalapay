@@ -1,0 +1,268 @@
+SRC072-U0040 frontend/03 84-84
+Entry from Deposit Detail on PAYMENT_SUBMITTED with unavailable-agent context banner. **Confirm/Customized on behalf**: evidence mandatory + "this debits the agent's float — evidence must show the agent received the money" warning; maker/checker as §4 frame. **PNF on behalf**: single approver, evidence encouraged, standard PNF consequence copy.
+
+SRC072-U0035 frontend/03 76-76
+Shared frame: case header (ref, amount, agent, frozen age), evidence checklist (attachments/notes mandatory), reason text mandatory, MFA step-up, then **maker/checker**: initiator submits → pending card with payload summary; a *different* holder opens the same case → sees exact payload (hash-matched) → approve/reject with reason; approver UI blocks self-approval visibly (server CHECK is truth).
+
+SRC045-U0054 domains/07 103-103
+- **Confirm-on-behalf (exact or customized):** dangerous permission + MFA + **dual control** (`dual_approval_requests`, payload-hash-bound) + mandatory evidence refs; executes Flows 2–4 with `resolved_on_behalf=true`, `cause=STAFF` in state events. The financial effect is identical — **the agent's float is debited**: staff resolution asserts the agent received the money; evidence must support that (Spec §12.13 rationale).
+
+SRC045-U0055 domains/07 104-104
+- **PNF-on-behalf:** single approver + evidence; executes Flow 6.
+
+SRC045-U0033 domains/07 71-71
+- **The race that matters (Spec §12.6, §39.5):** expiry worker vs player submission both CAS on `AWAITING_PAYMENT` — exactly one wins. A submission that lands first flips to PAYMENT_SUBMITTED and **stops expiry entirely**: submitted deposits never auto-expire; they must end in agent/staff/system explicit resolution (PNF, confirm, or provider-failure) — money may already have moved (Spec §12.6 rule, §49.11).
+
+SRC046-U0017 domains/08 36-36
+3. **Hold equals C** (invariant: player credit amount = converted hold amount = ledger debit amount; Spec §46.4 family). Downward: exposure R splits into hold C + released delta (R−C), one commit (Flow 3). Upward: additional delta (C−R) passes an **atomic AVAILABLE re-check under the account lock**; on failure the confirmation is blocked **before any provider call** and the deposit remains PAYMENT_SUBMITTED and fully actionable — retry after float or authorized policy changes; exact, downward, or PNF actions remain available only when their description matches the verified cash facts (Flow 4; Spec §13.1, §39.9).
+
+SRC046-U0025 domains/08 48-48
+- Upward C above method/tenant/agent maximums: **rejected** at validation (before float check) — maxima exist for risk and must bind confirmations; the request remains PAYMENT_SUBMITTED with its existing exposure and no new hold, delta consumption or provider intent. Staff must resolve the verified received amount under authorized policy and evidence. Never enter a false exact/downward amount, claim PNF despite received cash, or split the same payment into a manual deposit merely to evade a cap. Any independently justified manual recovery still obeys its reference-dedup and policy rules.
+
+SRC046-U0038 domains/08 71-71
+Agent enters C=R via the customized path ⇒ recorded as NONE (normalize at validation; type derives from comparison, not button). Two-step cash (player tops up mid-window) ⇒ single confirmation of the total observed; references already bound. Upward block followed by float top-up ⇒ retry succeeds; ProviderOperation intent is created only on the successful attempt (no orphan intents from blocked validations — Flow 4 ordering). Staff on-behalf customized ⇒ dual control + evidence per `domains/07 §7`.
+
+SRC045-U0057 domains/07 106-106
+- **Caps:** enforce the configured `resolve_on_behalf_max` and `resolve_on_behalf_daily_amount` policy at successful execution of the approved confirmation, with the full confirmed C on the executing staff/tenant day. Proposal/approval timestamps consume nothing. Historical time basis and the serialized tenant/staff gates are owned by `domains/24 §5–§6`; amount choices remain subject to its approved policy/decision register.
+
+SRC125-U0015 security/03 45-45
+- **Deposits:** `deposits.view`, `deposits.view_player_details`/`deposits.view_payment_proof` (unmasked refs/proofs), **`deposits.resolve_on_behalf_confirm`** (dual), **`deposits.resolve_on_behalf_pnf`**
+
+SRC125-U0039 security/03 74-74
+Dangerous actions (bold above; realization of Spec §5.6) require **MFA step-up**: a fresh second-factor verification within a short window (default 5 min, config) bound to the session; the step-up event is recorded (`mfa_reauth_events`) and referenced by the action's audit row. Step-up UX replays the original intent with the same idempotency key (`api/09 MFA_REAUTH_REQUIRED`). Dangerous actions marked *(dual)* additionally require the maker/checker workflow (§6). Every dangerous execution emits a security event; per-actor dangerous-action rates feed staff-risk analytics (Spec §22.3).
+
+SRC011-U0031 api/05 50-50
+Initiating a dual-classed mutation returns `202 {approval: {id, action_type, resource_ref, payload_summary, payload_hash, status: PENDING, expires_at}}` — nothing executed. A different permission-holder calls `POST /approvals/{id}/approve` (MFA step-up): server validates approver ≠ initiator (CHECK), permission, hash; then **executes the bound command in the same transaction** that marks EXECUTED (`security/03 §6`) and returns the executed resource. Reject/expiry paths return the closed approval. Re-initiation after payload change ⇒ new approval (hash-keyed). `frontend/03 §4` renders exactly this shape.
+
+SRC070-U0014 frontend/01 46-46
+1. **No financial truth client-side** (Spec §29.4): amounts, states, eligibility all render server data; client computes nothing money-relevant except display formatting via shared decimal utils (no float math — parity with §30.10).
+
+SRC070-U0020 frontend/01 52-52
+7. **i18n** runtime in shared-utils; all copy keyed; tenant language packs.
+
+SRC079-U0009 frontend/10 24-24
+Full keyboard operability: every interactive element reachable/actionable (Tab order = visual order; roving tabindex in composite widgets); visible focus indicators always (never `outline: none` without replacement — lint); dialogs/drawers trap focus, restore to invoker on close, Esc closes (except severe-tier DangerousDialog where Esc = cancel explicitly announced); skip-to-content links on staff apps; keyboard shortcuts (if any) discoverable + remappable-later architecture, never overriding AT keys.
+
+SRC079-U0013 frontend/10 32-32
+Every input labeled (visible label; placeholder never a label); required/format hints programmatically associated (`aria-describedby`); error messaging inline + summary block on submit-fail with links to fields; catalog-code error copy (`api/09`) written in plain language per code; the consequence lines in financial dialogs (`frontend/02 §4–5`) are part of the accessible name/description of the confirm control (screen-reader users hear what they're confirming).
+
+SRC079-U0019 frontend/10 44-44
+Token breakpoints (mobile <640 / tablet <1024 / desktop); **content-parity rule:** no capability exists only at one breakpoint — mobile collapses layout (tables→cards, sidebars→tabs/sheets), never removes actions; dialogs→full-screen sheets on mobile; density toggle on staff tables (desktop); iframe fluid within embed constraints (`frontend/05 §6`); orientation tolerated everywhere (no portrait-locking of function).
+
+SRC011-U0016 api/05 33-33
+| Deposits | `POST /deposits/{ref}/resolve-on-behalf` → Flows 2/3/4/6 variants (`type: CONFIRM_EXACT|CONFIRM_CUSTOM|PNF`; CONFIRM types dual, PNF single; evidence rules `domains/07 §7`) |
+
+SRC011-U0030 api/05 48-48
+## 4. Dual-control workflow shape (normative contract)
+
+SRC045-U0039 domains/07 79-79
+- **Effects:** SLA timer for agent action starts (tenant-configured; breach ⇒ escalating notifications + staff alert + Health visibility — Spec §12.9; SLA breach never auto-confirms and never auto-PNFs).
+
+SRC045-U0043 domains/07 85-85
+- **Handoff summary (mechanics in `backend/04`):** exposure→hard-hold swap (+ atomic AVAILABLE re-check for upward delta), ProviderOperation intent, provider `creditPlayer`, finality CAS to CONFIRMED (exactly one `DEPOSIT_DEBIT`) / FAILED_PROVIDER (hold released) / RECOVERY_PENDING (hold retained, §4.1 recovery machinery).
+
+SRC045-U0047 domains/07 91-91
+- **Actor:** assigned agent after checking their real account; or staff PNF-on-behalf (§7).
+
+SRC045-U0048 domains/07 92-92
+- **Effects:** exposure released; terminal; **no ledger entry, no player credit** (invariant Spec §46.4); reference stays registered with terminal-failed usage semantics (policy-gated reuse, `database/03 §7.2`); player sees "payment not found" guidance + support path.
+
+SRC045-U0049 domains/07 93-93
+- **Fraud surface:** repeated PNF per player/agent pair, PNF-after-real-payment disputes → signals (`domains/15`); disputes are staff-mediated (no player dispute UI in V1 — locked decision, Spec §49.12/§41).
+
+SRC045-U0050 domains/07 95-95
+## 6. PSP-callback-mode deposits (capability-gated variant)
+
+SRC045-U0051 domains/07 97-97
+*Source: Spec §26.8, §33.1 note.* For integrations with `withdrawal_mode`-independent deposit PSP callbacks: the player-credit finality arrives as an inbound callback instead of a synchronous credit response. State shape is identical; Phase C is executed by the callback handler (inbox-deduped). **Gate:** `callback_ack_semantics = FINANCIAL_FINALITY` required; `RECEIVED_ONLY` without a status-lookup finality mechanism ⇒ PSP-mode deposits disabled for that integration (Spec §26.8). Our 2xx acknowledgment policy per declared semantics is owned by `api/07`. Toggle: `domains/28 §3` key `psp_callback_deposits` (CAPABILITY-GATED — the tenant choice sits inside the capability gate above; OFF ⇒ synchronous-credit mode only for new deposits, in-flight callback-mode deposits complete). Provider-initiated reversal of a CONFIRMED deposit: `domains/25 §4` (the deposit never leaves CONFIRMED).
+
+SRC045-U0052 domains/07 99-99
+## 7. Resolve-on-behalf (staff)
+
+SRC045-U0053 domains/07 101-101
+*Source: Spec §12.13, §33.1; V4 addition.* For PAYMENT_SUBMITTED deposits where the agent is unavailable/BLOCKED/SUSPENDED or non-responsive:
+
+SRC045-U0056 domains/07 105-105
+- **KPI treatment:** excluded from agent response-time metrics; counted in a distinct staff-resolution report; per-staff usage rates are a fraud signal (Spec §22.3).
+
+SRC045-U0058 domains/07 107-107
+- **Disposition context:** required for BLOCKED-agent unresolved deposits — blocked agents' in-flight submitted deposits must reach explicit resolution; they never auto-expire and never silently strand (Spec §3.6 matrix; `domains/02`).
+
+SRC045-U0059 domains/07 109-109
+## 8. Cross-cutting rules
+
+SRC045-U0060 domains/07 111-111
+1. **Never-redirect (normative):** once an account is displayed, the deposit is bound to that agent+account snapshot forever. No reassignment exists in any code path — there is no deposit-redirect transition to guard because none is implemented; QA asserts its absence (attempted API/state fuzz). Failure handling is expiry/PNF/new-request, never rerouting (Spec §12.5, §49.3 locked).
+
+SRC045-U0061 domains/07 112-112
+2. **Exposure discipline:** exposure lives exactly from assignment to {conversion, release-on-expiry, release-on-PNF}; aged-exposure alarm per Spec §46.3.
+
+SRC045-U0062 domains/07 113-113
+3. **Amount edit prohibition:** requested amount is immutable post-creation; the player creates a new request to change it (customized confirmation is the agent-side difference mechanism, not an edit — Spec §13).
+
+SRC045-U0063 domains/07 114-114
+4. **Multi-tab/multi-device:** all player and agent actions are CAS-guarded; stale UIs reconcile via realtime invalidation + Manual Refresh (Spec §11A; `frontend/06`).
+
+SRC045-U0064 domains/07 116-116
+## 9. Authorization
+
+SRC045-U0065 domains/07 118-118
+Player: session-scoped iframe endpoints only. Agent: assignee binding (no extra permission strings); lifecycle matrix gates actions (`domains/02` — e.g. SUSPENDED agents may complete already-submitted work per matrix but receive no new routing). Staff: `deposits.view*`, resolve-on-behalf permissions (dangerous class), SLA/monitoring views per `security/03`.
+
+SRC046-U0011 domains/08 28-28
+- **R**: requested amount (immutable). **C**: confirmed amount (agent-entered).
+
+SRC046-U0012 domains/08 29-29
+- **Customization type**: `NONE (C=R) | DOWNWARD (0<C<R) | UPWARD (C>R)` — an attribute of CONFIRMED, never a distinct state (Spec §33.1).
+
+SRC046-U0013 domains/08 30-30
+- **Metadata**: immutable record `{type, requested, confirmed, difference, pct}` written at confirmation commit.
+
+SRC046-U0014 domains/08 32-32
+## 4. Rules (normative)
+
+SRC046-U0015 domains/08 34-34
+1. Only the assigned agent (or dual-controlled staff on-behalf, `domains/07 §7`) may confirm a different amount; the same CAS/actor guards as exact confirmation apply.
+
+SRC046-U0016 domains/08 35-35
+2. **The provider is credited C** — exactly what the agent verified received. Never R when C≠R.
+
+SRC046-U0018 domains/08 37-37
+4. `C > 0`. `C = 0` is not a customization — that is PNF (no money) or a rejected input. Upper bound: C must respect method/tenant max-amount limits and per-agent transaction limits evaluated at confirmation time; tenant policy may additionally cap upward deviation percentage (config hook; default unlimited within limits).
+
+SRC046-U0019 domains/08 38-38
+5. Metadata is written in the same commit as the hold swap and is append-only; reports and fraud read metadata, never recompute from R/C columns alone (single source for `pct`).
+
+SRC046-U0020 domains/08 39-39
+6. Customization never alters the external-reference registry entry (the submission reference already recorded), the snapshot, or the assignment.
+
+SRC046-U0026 domains/08 49-49
+- Counter bases come from `domains/24 §5–§5.2`: player request caps use creation; agent daily assignment caps initially consume R on assignment day; upward C−R consumes on confirmation day; downward R−C releases on the original assignment day; daily assignment counts stay consumed. On-behalf caps use full C on execution day. A refused upward change consumes no extra delta. Example: 2,000 Monday → 2,500 Tuesday keeps 2,000 Monday and adds only 500 Tuesday; 400 Tuesday headroom refuses the change without moving money.
+
+SRC046-U0039 domains/08 73-73
+## 12. Tests
+
+SRC046-U0040 domains/08 75-75
+`qa/04`: outcome matrix {exact, down, up} × {float sufficient, insufficient} × {actor: agent, staff-on-behalf}. `qa/05`: hold=C=credit=debit equality property; metadata-immutability; released-delta accounting (`exposure.amount = hold.amount + released_amount`, `database/03 §5.5`). `qa/06`: exact-vs-upward race; upward vs admin-deduction race. Report basis labeling checks (`domains/20` acceptance).
+
+SRC046-U0046 domains/08 87-87
+Flows 3–4; `domains/07`; `database/02–03`; `domains/15`; `domains/20`. Implementation: one confirmation endpoint with `confirmed_amount` optional (absent ⇒ exact); type derivation server-side; UI must display the derived consequence ("credits C, releases/holds delta") before submission (`frontend/02`).
+
+SRC062-U0044 domains/24 80-80
+| `resolve_on_behalf_*` | successful on-behalf confirmation execution Phase A (Flow 2–4 variants), not proposal/approval | C | never after execution; duplicate retries do not consume again | — |
+
+SRC062-U0061 domains/24 101-101
+| `resolve_on_behalf_daily_amount` | Executing approved on-behalf confirmation C | Execution day for staff+tenant; approvals consume nothing |
+
+SRC062-U0072 domains/24 115-115
+An agent is assigned **2,000 birr Monday at 23:58**, and confirms **2,500 birr Tuesday at 00:03**. Monday retains 2,000; Tuesday consumes only the extra 500. If Tuesday has 600 headroom, accept the 500 delta, leaving 100. If it has 400, return `CAP_EXCEEDED` for `deposit_daily_amount` before creating a hold/provider intent or sending a provider call. The request remains PAYMENT_SUBMITTED with its original 2,000 exposure/consumption, zero Tuesday delta, and unchanged assignment. Other legitimate actions stay available; staff may resolve the real received amount under authorized rules, never falsely describe a lower payment just to bypass a cap. An unchanged retry is a new decision only while no successful confirmation exists; after successful acceptance, idempotency replays that result.
+
+SRC062-U0073 domains/24 117-117
+For **2,000 → 1,500** across midnight, release 500 against Monday's assignment consumption; Tuesday receives no negative consumption or extra allowance. The daily transaction count remains on Monday. A definitive provider failure releases both the still-counted original amount and any accepted upward delta on their respective stored days; counts remain. An ambiguous provider outcome retains both until authoritative finality. When assignment and confirmation occur on the same day, R plus delta equals C within the same bucket. Historical cap releases may update operational allowance history, but never silently alter a published financial statement revision.
+
+SRC070-U0015 frontend/01 47-47
+2. **Versions on every action:** components carry `resource_version`/`assignment_version`/`reason_version` from the last fetch into every mutation (`frontend/08 §5`); 409s auto-refetch (error-envelope `resource_version`, `api/09 §1`).
+
+SRC070-U0016 frontend/01 48-48
+3. **Idempotency keys** minted per user intent at the interaction layer (`frontend/08 §6`).
+
+SRC070-U0017 frontend/01 49-49
+4. **Error handling** switches on catalog `code` only; localized copy per code; correlation_id surfaced in support-facing error details.
+
+SRC070-U0018 frontend/01 50-50
+5. **Masking by default:** unmasked sensitive renders only behind explicit permissioned reveal components (audited server-side).
+
+SRC070-U0019 frontend/01 51-51
+6. **A11y + responsiveness** per `frontend/10` are design-system-level defaults, not per-app afterthoughts.
+
+SRC072-U0036 frontend/03 77-77
+- **Verified PAID** (`withdrawals.resolve_frozen_paid`): staff-entered payout reference field with duplicate-rejection warning; consequence copy: "credits agent float at provider finality".
+
+SRC072-U0037 frontend/03 78-78
+- **Verified UNPAID → Redirect** (`…_unpaid_redirect`): consequence copy: "reassigns to a new agent; all prior assignees excluded".
+
+SRC072-U0038 frontend/03 79-80
+- **Verified UNPAID → Cancel** (`…_unpaid_cancel`): consequence copy: "returns funds to player after provider release".
+No fourth action exists anywhere on the case (matching `domains/10 §8.6`).
+
+SRC072-U0039 frontend/03 82-82
+## 5. Resolve-on-behalf dialogs
+
+SRC072-U0041 frontend/03 86-86
+## 6. Cross-cutting staff UX rules
+
+SRC072-U0042 frontend/03 88-88
+Dangerous actions use the design-system dangerous-dialog (type-to-confirm on the most severe: block, reversal, emergency); every mutation shows the audit note ("this action is recorded"); all lists virtualize + server-filter; every money figure uses the shared decimal renderer; masked-by-default everywhere with audited reveal components.
+
+SRC079-U0004 frontend/10 13-14
+**Classification:** NORMATIVE for all four apps; implemented at the design-system layer (`frontend/01 §5`) so compliance is the default, not per-feature effort. Target: WCAG 2.1 AA on staff apps and iframe-checkout; agent portal AA with the mobile-operational patterns below.
+**Source requirements:** master prompt §7.13; `frontend/01 §4.6`.
+
+SRC079-U0005 frontend/10 16-16
+---
+
+SRC079-U0006 frontend/10 18-18
+## 1. Purpose
+
+SRC079-U0007 frontend/10 20-20
+Make every surface operable by keyboard and assistive tech, legible under real-world conditions (sunlight, cheap screens, shaky networks), and honest in its responsive behavior — with the rules living in the component layer where they can't be forgotten.
+
+SRC079-U0008 frontend/10 22-22
+## 2. Keyboard & focus (normative)
+
+SRC079-U0010 frontend/10 26-26
+## 3. Semantics & ARIA
+
+SRC079-U0011 frontend/10 28-28
+Native elements first (button/a/input/select) — ARIA only where composites require (tables with sort state, tabs, comboboxes per APG patterns from the design system); landmark structure per app shell (header/nav/main); status badges carry text, never color-only meaning; live regions: realtime list updates announce politely (debounced summaries — "2 new assignments", not per-event chatter), Manual Refresh outcome announced, form errors `role=alert`; icons decorative-by-default with labeled exceptions.
+
+SRC079-U0012 frontend/10 30-30
+## 4. Forms & errors
+
+SRC079-U0014 frontend/10 34-34
+## 5. Contrast, color, motion
+
+SRC079-U0015 frontend/10 36-36
+AA contrast enforced in design tokens (automated token audit); state colors paired with icons/text; dark-mode tokens same rules; `prefers-reduced-motion` respected globally (spinners→progress text, no essential-info-in-animation — countdowns render numerically); no flashing content.
+
+SRC079-U0016 frontend/10 38-38
+## 6. Touch & mobile ergonomics
+
+SRC079-U0017 frontend/10 40-40
+Touch targets ≥ 44×44px with spacing (token-enforced on interactive primitives); destructive actions never edge-adjacent to primary ones on mobile layouts; swipe gestures always have button equivalents; long lists: virtualized with correct AT row semantics; pull-to-refresh mirrors the Refresh button (same reconciliation, `frontend/06 §4`).
+
+SRC079-U0018 frontend/10 42-42
+## 7. Responsive strategy (normative)
+
+SRC079-U0020 frontend/10 46-46
+## 8. Localization interplay
+
+SRC079-U0021 frontend/10 48-48
+Layouts tolerate 1.5–2× string expansion; numerals/dates via shared-utils locale formatting (money stays decimal-string sourced); RTL readiness deferred but not precluded (logical CSS properties from day one — cheap now, painful later).
+
+SRC125-U0010 security/03 37-37
+Separate realms: SaaS permissions (SaaS users only; includes SaaSContext capabilities, `backend/07 §8`) never mix with tenant permissions; agents hold no staff permissions — agent capability is assignment/lifecycle-derived plus the explicit agent grants for manual deposits, funding requests and parent transfers (§7 and §14) below.
+
+SRC125-U0011 security/03 39-39
+## 3. Permission catalog
+
+SRC125-U0012 security/03 41-41
+Grouped; **bold = dangerous class** (§5). Tenant-side unless marked (SaaS). *Note (CHG-0005): group names below are documentation shorthand; the canonical seed strings, their assignment to the default templates, and the completed extension register are owned by `security/13 §4/§7` — the seed uses only those strings.*
+
+SRC125-U0013 security/03 43-43
+- **Agents:** `agents.view`, `agents.create`, `agents.edit`, `agents.activate`, `agents.suspend`, **`agents.block`**, **`agents.risk_freeze`**, **`agents.release_risk_freeze`**, **`agents.topup_balance`**, **`agents.deduct_balance`**, `agents.limits.override`, `agents.reparent`
+
+SRC125-U0014 security/03 44-44
+- **Agent payment accounts:** `agent_payment_accounts.view`, `agent_payment_accounts.add/.edit/.remove/.activate/.deactivate`, **`agent_payment_accounts.approve`**
+
+SRC125-U0040 security/03 76-76
+## 6. Dual control (maker/checker)
+
+SRC125-U0041 security/03 78-78
+Mechanism: `dual_approval_requests` (`database/02 §5.13`) — initiator creates PENDING with exact `payload_hash`; a *different* holder of the same permission approves; the executing transaction validates APPROVED + hash match and marks EXECUTED in-commit (one approval = one execution). Expiry on PENDING (config, default 24h). Mandatory-dual core: FROZEN_FOR_REVIEW exits (Flows 14–16), confirm-type resolve-on-behalf and post-payout exception verdicts. Release 2.0 extensions are fully catalogued in §14/§14.1 and `security/13 §12`: debt policy/write-off/external-recovery, transfer correction, manual statement replacement and conditional risk-recipient policy approval. Config-optional dual: large top-up/deduction/adjustment/reversal above the ODR §50.9 threshold; PendingReversal creation if the owner opts in (`domains/06 §9`). Both approvers' identities, evidence refs, and reason are immutable audit facts.
+
+SRC135-U0031 security/13 53-53
+| **Confirm on behalf** (`deposits.resolve_on_behalf_confirm`) | D | — | D | — | D | — | — | — |
+
+SRC135-U0032 security/13 54-54
+| **PNF on behalf** (`deposits.resolve_on_behalf_pnf`) | ✓ | — | — | — | ✓ | ✓ | — | — |

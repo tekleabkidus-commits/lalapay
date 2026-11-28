@@ -1,0 +1,18 @@
+--- original_additional_controls.py
++++ additional_retest.py
+@@ -76,10 +76,10 @@
+    node=k.handles[fd];calls.append(node);v=ctypes.cast(pointer,ctypes.POINTER(fs._StatFs64)).contents;v.f_type=magic if node=='file' else 0xEF53;v.f_flags=0;return 0
+  libc=SimpleNamespace(gnu_get_libc_version=lambda:b'public',fstatfs=Call())
+  with k.install(),patch.object(fs,'_disk_filesystem',actual_probe),patch.object(fs.ctypes,'CDLL',return_value=libc):
+-  session=k.storage().open_existing(h.REGISTRY);assert session.read_bounded(MAX_LOG)==b'' and calls==['registry']
+-  try:actual_probe(session._fd)
+-  except RegistryFailure as e:assert str(e)=='REGISTRY_LOCAL_DISK_FILESYSTEM_UNVERIFIED'
++  try:k.storage().open_existing(h.REGISTRY)
++  except RegistryFailure as e:assert str(e)=='REGISTRY_OPEN_OR_OWNERSHIP_UNCERTAIN'
+   else:raise AssertionError('unsupported probe accepted')
+-  assert calls==['registry','file'];detail.append({'file_magic':hex(magic),'actual_helper_queried_by_adapter':['registry'],'direct_file_probe_rejected':True,'adapter_accepted_existing_file':True});session.close();assert not k.handles
+- counts['actual_helper_file_probe_omission']=counts.get('actual_helper_file_probe_omission',0)+1
++  assert calls==['registry','file'] and not k.handles and k.nodes['file'].data==b''
++  detail.append({'file_magic':hex(magic),'actual_helper_queried_by_adapter':calls,'adapter_rejected_existing_file':True})
++ counts['actual_helper_file_probe_rejection']=counts.get('actual_helper_file_probe_rejection',0)+1
+ (R/'additional-results.json').write_text(json.dumps({'counts':counts,'descriptor_specific_real_helper_simulations':detail,'all_workers_finished':True,'all_expected_controls_passed':True,'scope':'Inert metadata and simulated OS/libc; no Linux or material operation'},indent=2)+'\n',encoding='utf-8');print(json.dumps(counts,indent=2))

@@ -1,0 +1,171 @@
+{
+  "review_id": "S1B-F234-001",
+  "request": "S1A-REQ-001",
+  "started_utc": "2026-09-08T21:28:16.479909+00:00",
+  "finished_utc": "2026-09-08T21:28:18.526078+00:00",
+  "archive_sha256": {
+    "LalaPay-Implementation-Playbook-1.0.1.zip": "add956e82cc421303f2935c24368a5e70273e98d4a776b78e30a776823f6ed5b",
+    "LalaPay-Claude-Codex-Stage-Kit-1.0.1.zip": "b482820274a48a406f4085c772521fc6c7d8aeca461b401ab4356c991a17dd8d"
+  },
+  "stable_archives_at_end": true,
+  "stable_old_prompt_inputs_at_end": true,
+  "entry_manifest_sha256": "4bd5bdf589d81d1f3a2a63467baa77f93de5cf242ee046cc0124e23a80ff0e1f",
+  "archive_entry_count_inspected": 1069,
+  "historical_prompt_count": 454,
+  "script_sha256": "0e38e8cb2cb7f30ff75bc3e4b5a609a746d13ef904431c127b69a12622061708",
+  "errors": [],
+  "disposition": "PASS F002-F004 bounded content review",
+  "F002": {
+    "substage_count": 227,
+    "roles": 2,
+    "substage_heading_counts": {
+      "Parent-stage review context (apply only where it intersects this substage)": 454,
+      "Parent-stage failure probes (apply only where it intersects this substage)": 454,
+      "Parent-stage repair boundaries (apply only where it intersects this substage)": 454,
+      "Parent-stage evidence and continuity context (apply only where it intersects this substage)": 454
+    },
+    "stage_heading_counts": {
+      "Stage-specific review focus": 76,
+      "Failure probes that must be considered": 76,
+      "Scope-specific repair boundaries": 76,
+      "Required evidence and continuity emphasis": 76
+    },
+    "parent_lenses_compared_to_1_0_0": 1816,
+    "owned_scope_sections_compared_to_1_0_0": 2270
+  },
+  "F003": {
+    "actual": {
+      "shared_scope_templates": 265,
+      "paired_role_variants": 2,
+      "acceptance_scenarios": 1244,
+      "acceptance_unique_texts": 1042,
+      "repeated_scenario_templates": 2,
+      "repeated_template_instances": 204,
+      "screen_contracts": 318
+    },
+    "ui_substages": 102,
+    "ui_floor_counts": {
+      "-AC04": 102,
+      "-AC05": 102
+    },
+    "ui_floor_distinct_texts": {
+      "-AC04": 1,
+      "-AC05": 1
+    },
+    "duplicates": [
+      {
+        "text": "Exercise initial loading, true empty, field error, safe not-found, permission removal, API loss and stale recovery on every named screen; assert no sensitive persistence or financial command replay.",
+        "instances": 102
+      },
+      {
+        "text": "Walk all actions with keyboard and a screen reader at mobile <640, tablet <1024 and desktop widths; retain content/action parity, visible focus, 44×44 touch targets, labeled errors and 2× copy expansion.",
+        "instances": 102
+      }
+    ],
+    "raw_role_changed_line_distribution": {
+      "9": 9,
+      "3": 227,
+      "10": 6,
+      "12": 2,
+      "11": 1,
+      "13": 1,
+      "8": 12,
+      "7": 4,
+      "6": 2,
+      "16": 1
+    },
+    "neutral_role_changed_line_distribution": {
+      "3": 265
+    },
+    "claims": {
+      "PB_README_reuse_section": "There are **1244 scenario instances** and **1042 exact distinct scenario texts**. Two shared UI acceptance floors occur on all 102 UI substages (**204 instances**). Each instance retains its own stable test ID and needs evidence for the specific substage and its listed screen contracts. Reusing text never transfers a PASS between screens or substages.",
+      "KIT_README_reuse_section": "The 265 Claude files and 265 Codex files are paired role variants of 265 shared scope templates. Their title, target name and mode paragraph differ; the source controls and scope content are shared. Counts measure files, not 530 independently authored implementations.\n\nThere are 1,244 scenario instances and 1,042 exact distinct texts. Two UI acceptance floors are repeated across 102 substages (204 instances). Every stable test ID still needs separate evidence for its own substage and screen contracts. Shared text or a passing sibling never proves that instance.",
+      "PB_release_notes": "# Playbook 1.0.1 correction record\n\nSource release remains 2.1.0. No normative source, archive, fixture, source ID, source text or source hash is amended. This release changes derived planning and its tooling only. Claude's supplied review was read-only and did not inspect application code. Its findings are review material, not authorization for external actions.\n\n- **F-001:** Replace inherited document-wide section ownership with explicit content-reviewed heading mappings for the specification and selected normative documents. Each source unit inherits its actual section mapping; unmapped sections retain `document-level fallback` and remain unreviewed. The mapping file pins original source hashes and records rationales. Report fallback counts for every normative/spec document and reject suspicious documents with more than 20 sections routed to one single substage. Destination reading queues include newly mapped consumers. These queues are not complete semantic, implementation or test coverage.\n- **F-002:** Applied in companion Stage Kit 1.0.1. Parent-stage focus, probes, repair boundaries and evidence guidance apply only at their intersection with the selected substage. Its own deliverables, procedure, acceptance IDs and boundary govern work.\n- **F-003:** Counts distinguish 1,244 scenario instances from 1,042 exact distinct texts. Two UI acceptance floors have 204 instances across 102 substages; each ID still requires its own screen-specific evidence. The companion's 265 Claude and 265 Codex files are paired variants of 265 shared scope templates.\n- **F-004:** All 265 descriptions and 265 prompts visibly cite the index, V4.4 specification and errata as global authorities, separately from mapped work ownership.\n\nCorrections to review details: original SOURCE-UNITS.csv had no mapping_basis column; 1.0.1 adds it. Specification §8 covers Agent Digital Float, §12 Deposit Flow, §17 Routing Engine and §24 Commission. The review's proposed §24 float/ledger mapping is rejected against the actual source. Actual source headings and compound-section content determine mappings; no numeric suggestion was copied without checking it.\n\nAll ten existing planning CSVs are merged by stable IDs. Execution status, source classification, assignments, evidence, reviewer fields and custom columns survive; generated-definition changes are recorded in `registers/DEFINITION-RECONCILIATION.json` for revalidation where prior evidence is referenced. No task or test is deleted to make validation pass. Source-gap/decision and contract registers and reusable templates survive regeneration. The separate Stage Kit preserves and reconciles the current live handoffs and includes the supplied review and prior E0 evidence snapshots.\n\nValidation results and fallback coverage are in `VALIDATION-RESULTS.json` and `registers/MAPPING-DIAGNOSTICS.json`. The correction regressions are in `authoring/test_release_corrections.py`. No application implementation, deployment, provider behavior, business approval or stage acceptance is certified by packaging these documents.",
+      "KIT_release_notes": "# Playbook 1.0.1 correction record\n\nSource release remains 2.1.0. No normative source, archive, fixture, source ID, source text or source hash is amended. This release changes derived planning and its tooling only. Claude's supplied review was read-only and did not inspect application code. Its findings are review material, not authorization for external actions.\n\n- **F-001:** Replace inherited document-wide section ownership with explicit content-reviewed heading mappings for the specification and selected normative documents. Each source unit inherits its actual section mapping; unmapped sections retain `document-level fallback` and remain unreviewed. The mapping file pins original source hashes and records rationales. Report fallback counts for every normative/spec document and reject suspicious documents with more than 20 sections routed to one single substage. Destination reading queues include newly mapped consumers. These queues are not complete semantic, implementation or test coverage.\n- **F-002:** Applied in companion Stage Kit 1.0.1. Parent-stage focus, probes, repair boundaries and evidence guidance apply only at their intersection with the selected substage. Its own deliverables, procedure, acceptance IDs and boundary govern work.\n- **F-003:** Counts distinguish 1,244 scenario instances from 1,042 exact distinct texts. Two UI acceptance floors have 204 instances across 102 substages; each ID still requires its own screen-specific evidence. The companion's 265 Claude and 265 Codex files are paired variants of 265 shared scope templates.\n- **F-004:** All 265 descriptions and 265 prompts visibly cite the index, V4.4 specification and errata as global authorities, separately from mapped work ownership.\n\nCorrections to review details: original SOURCE-UNITS.csv had no mapping_basis column; 1.0.1 adds it. Specification §8 covers Agent Digital Float, §12 Deposit Flow, §17 Routing Engine and §24 Commission. The review's proposed §24 float/ledger mapping is rejected against the actual source. Actual source headings and compound-section content determine mappings; no numeric suggestion was copied without checking it.\n\nAll ten existing planning CSVs are merged by stable IDs. Execution status, source classification, assignments, evidence, reviewer fields and custom columns survive; generated-definition changes are recorded in `registers/DEFINITION-RECONCILIATION.json` for revalidation where prior evidence is referenced. No task or test is deleted to make validation pass. Source-gap/decision and contract registers and reusable templates survive regeneration. The separate Stage Kit preserves and reconciles the current live handoffs and includes the supplied review and prior E0 evidence snapshots.\n\nValidation results and fallback coverage are in `VALIDATION-RESULTS.json` and `registers/MAPPING-DIAGNOSTICS.json`. The correction regressions are in `authoring/test_release_corrections.py`. No application implementation, deployment, provider behavior, business approval or stage acceptance is certified by packaging these documents."
+    }
+  },
+  "F004": {
+    "standalone_files_checked": 530,
+    "standalone_global_rows_checked": 1590,
+    "kit_prompt_files_checked": 530,
+    "kit_prompt_global_rows_checked": 1590,
+    "failures": []
+  },
+  "line_anchors": {
+    "PB::README.md": {
+      "## Reuse": [
+        57
+      ],
+      "scenario instances": [
+        59
+      ]
+    },
+    "KIT::README.md": {
+      "## Template reuse": [
+        82
+      ],
+      "paired role variants": [
+        84
+      ],
+      "scenario instances": [
+        86
+      ]
+    },
+    "KIT::engineering/E07/E7.04/CLAUDE-REVIEW-PROMPT.md": {
+      "Parent-stage review context (apply only where it intersects this substage)": [
+        36
+      ],
+      "Parent-stage failure probes (apply only where it intersects this substage)": [
+        45
+      ],
+      "Parent-stage repair boundaries (apply only where it intersects this substage)": [
+        53
+      ],
+      "Parent-stage evidence and continuity context (apply only where it intersects this substage)": [
+        102
+      ],
+      "Parent-stage context does not expand this assignment. Apply only intersecting requirements or verified narrow prerequisites; record unrelated concerns for their owning substage. The deliverables, procedures, acceptance IDs and boundary below define this substage.": [
+        60
+      ]
+    },
+    "PB::engineering/E07/E7.04/README.md": {
+      "## Governing source documents": [
+        55
+      ],
+      "## Mapped section review queue": [
+        74
+      ],
+      "| 00-README |": [
+        59
+      ],
+      "| spec/ERRATA-V4.4 |": [
+        60
+      ],
+      "| spec/agent_payment_platform_authoritative_v4_4_Final |": [
+        61
+      ]
+    },
+    "PB::engineering/E00/PROMPT.md": {
+      "## Global source authority": [
+        17
+      ],
+      "| 00-README |": [
+        21
+      ],
+      "| spec/ERRATA-V4.4 |": [
+        22
+      ],
+      "| spec/agent_payment_platform_authoritative_v4_4_Final |": [
+        23
+      ]
+    }
+  },
+  "command": "C:\\Python314\\python.exe -B supervision\\reviews\\S1B\\historical-findings\\verify_f234_snapshot.py",
+  "limits": [
+    "No ZIP extraction, builder/generator/validator execution, runtime tests, application changes or live-record inspection.",
+    "F001 semantic mapping and full package preservation/mechanical review belong to other reviewers.",
+    "Global source links are checked for direct presence and target existence, not full baseline semantic correctness.",
+    "Historical prompt comparison ignores blank lines and leading/trailing line whitespace; all source requirements text must otherwise match.",
+    "Role pairs use legacy archived Claude/Codex filenames; active reviewer role remains current user-authorized Codex B."
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "verified_at_utc": "2026-09-08T21:26:08.2924763Z",
+  "outcome": "PASS_SETUP_ONLY",
+  "checks": [
+    "Active management and heartbeat are recorded",
+    "Implementation and review use distinct task IDs",
+    "38 stages and 227 substages verified",
+    "Stage schedule respects effective dependencies",
+    "All stage reference paths exist",
+    "Stage plan input hashes match the stable reference",
+    "Persisted heartbeat is active, attached to the supervisor, scheduled every 3 minutes",
+    "New-stage canonical baseline integration gate is documented; no stage or application acceptance granted"
+  ],
+  "coordination_evidence": {
+    "implementation_task": "01a082ae-1be9-7901-aa6c-8553fe198cb1",
+    "review_task": "01a082e3-caf3-73c0-a346-faeba32c9d67",
+    "both_tasks_observed_active": true,
+    "direct_review_request": "S1A-REQ-001",
+    "request_path": "supervision/requests/S1A/S1A-REQ-001.md",
+    "independent_protocol_review": "supervision_stage_plan identified a missing canonical integration prerequisite, resolved in SUP-004 and the runbook"
+  },
+  "stage_acceptance": "NOT_GRANTED",
+  "project_acceptance": "NOT_GRANTED",
+  "runtime_limit": "Local app, host and account must remain available"
+}

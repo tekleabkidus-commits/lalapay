@@ -1,0 +1,32 @@
+{
+  "schema_version": 1,
+  "migration_id": "2026_09_09_203704_expand_outbox_storage",
+  "phase": "EXPAND",
+  "sql_sha256": "936614a8f7b841e7d45c22b40c112166952527d7d3e06579c8d955e9fbd7360f",
+  "logical_change": "outbox_storage",
+  "transactional": true,
+  "idempotency": {
+    "retry_safe": true,
+    "strategy": "One PostgreSQL transaction; failure rolls back DDL. Before initial/retry run, qualified executor verifies absent objects or exact schema plus migration-recorder state. IF NOT EXISTS is not shape verification. Ambiguous committed DDL/recorder split requires inspected reconciliation; do not blindly replay triggers/functions."
+  },
+  "rollback": {
+    "strategy": "forward_only",
+    "previous_binary_compatibility": "Additive unused tables; previous binary and locks still require selection and an actual database compatibility run. Do not down-migrate."
+  },
+  "compatibility": {
+    "queue_payloads": "UNCHANGED",
+    "old_reader_behavior": "No existing columns/routes/jobs changed; N-1 artifact and meaningful database path NOT_RUN."
+  },
+  "tables": {
+    "public.outbox_messages": {
+      "size": "new",
+      "size_evidence": "Authoring: no prior application migration creates this table; actual target absence must be verified before execution."
+    }
+  },
+  "indexes": {
+    "ix_outbox_pending": {
+      "table": "public.outbox_messages",
+      "consumer_query": "Future E5 controlled PENDING/FAILED availability polling; no publisher enabled"
+    }
+  }
+}

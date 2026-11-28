@@ -1,0 +1,1242 @@
+{
+  "sources": [
+    {
+      "path": "implementation-playbook-1.0.1/engineering/E00/E0.04/README.md",
+      "bytes": 6908,
+      "sha256": "c88db7d65a9667d8d23808a8daa477878a0980224f344aa8188456fd8364dc16",
+      "matches_approved_playbook_inventory": true,
+      "copy": "work/dbp/sources/01.md",
+      "actual_headings": [
+        {
+          "line": 1,
+          "heading": "# E0.04 \u2014 Establish PostgreSQL roles and migration safety"
+        },
+        {
+          "line": 11,
+          "heading": "## Entry conditions and dependencies"
+        },
+        {
+          "line": 17,
+          "heading": "## Deliverables"
+        },
+        {
+          "line": 24,
+          "heading": "## Implementation procedure"
+        },
+        {
+          "line": 33,
+          "heading": "## Acceptance scenarios"
+        },
+        {
+          "line": 43,
+          "heading": "## UI and cross-team handoff"
+        },
+        {
+          "line": 48,
+          "heading": "## Boundary and prohibited shortcuts"
+        },
+        {
+          "line": 52,
+          "heading": "## Governing source documents"
+        },
+        {
+          "line": 68,
+          "heading": "## Mapped section review queue"
+        },
+        {
+          "line": 80,
+          "heading": "## Completion and review"
+        }
+      ]
+    },
+    {
+      "path": "implementation-playbook-1.0.1/engineering/E00/E0.05/README.md",
+      "bytes": 10192,
+      "sha256": "abc9ec574fa3608a80243c03c17b0cb24f440d8537493c4449913baa8a56937d",
+      "matches_approved_playbook_inventory": true,
+      "copy": "work/dbp/sources/02.md",
+      "actual_headings": [
+        {
+          "line": 1,
+          "heading": "# E0.05 \u2014 Create shared errors, correlation, audit and transactional outbox append contracts"
+        },
+        {
+          "line": 11,
+          "heading": "## Entry conditions and dependencies"
+        },
+        {
+          "line": 17,
+          "heading": "## Deliverables"
+        },
+        {
+          "line": 24,
+          "heading": "## Implementation procedure"
+        },
+        {
+          "line": 33,
+          "heading": "## Acceptance scenarios"
+        },
+        {
+          "line": 43,
+          "heading": "## UI and cross-team handoff"
+        },
+        {
+          "line": 48,
+          "heading": "## Boundary and prohibited shortcuts"
+        },
+        {
+          "line": 52,
+          "heading": "## Governing source documents"
+        },
+        {
+          "line": 74,
+          "heading": "## Mapped section review queue"
+        },
+        {
+          "line": 99,
+          "heading": "## Completion and review"
+        }
+      ]
+    },
+    {
+      "path": "implementation-playbook-1.0.1/engineering/E01/E1.01/README.md",
+      "bytes": 7789,
+      "sha256": "0266c9dd41eca13dd5590245072497eefc9f948f54c5cac538c729500c084dbf",
+      "matches_approved_playbook_inventory": true,
+      "copy": "work/dbp/sources/03.md",
+      "actual_headings": [
+        {
+          "line": 1,
+          "heading": "# E1.01 \u2014 Enforce TenantContext in HTTP, jobs, schedulers and CLI"
+        },
+        {
+          "line": 11,
+          "heading": "## Entry conditions and dependencies"
+        },
+        {
+          "line": 17,
+          "heading": "## Deliverables"
+        },
+        {
+          "line": 24,
+          "heading": "## Implementation procedure"
+        },
+        {
+          "line": 33,
+          "heading": "## Acceptance scenarios"
+        },
+        {
+          "line": 43,
+          "heading": "## UI and cross-team handoff"
+        },
+        {
+          "line": 48,
+          "heading": "## Boundary and prohibited shortcuts"
+        },
+        {
+          "line": 52,
+          "heading": "## Governing source documents"
+        },
+        {
+          "line": 68,
+          "heading": "## Mapped section review queue"
+        },
+        {
+          "line": 85,
+          "heading": "## Completion and review"
+        }
+      ]
+    },
+    {
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/api/03-INTERNAL-API.md",
+      "bytes": 6792,
+      "sha256": "e92fc9634463925ddc444e5dc4d1a0fbb8d42afe04ab36833be8f607edb06b9b",
+      "matches_approved_playbook_inventory": true,
+      "copy": "work/dbp/sources/04.md",
+      "actual_headings": [
+        {
+          "line": 10,
+          "heading": "# API 03 \u2014 INTERNAL API"
+        },
+        {
+          "line": 11,
+          "heading": "## The SaaS-admin surface and the ops/internal surface"
+        },
+        {
+          "line": 18,
+          "heading": "## 1. Purpose"
+        },
+        {
+          "line": 22,
+          "heading": "## 2. SaaS surface catalog (`/saas/v1/\u2026`, auth:saas_user + permission per row)"
+        },
+        {
+          "line": 41,
+          "heading": "## 3. Internal surface catalog (`/internal/\u2026`, network-restricted + ops auth)"
+        },
+        {
+          "line": 53,
+          "heading": "## 4. Errors / rate limits"
+        },
+        {
+          "line": 57,
+          "heading": "## 5. Tests / acceptance criteria"
+        },
+        {
+          "line": 61,
+          "heading": "## 6. Dependencies"
+        },
+        {
+          "line": 68,
+          "heading": "## 7. SaaS business metrics (CHG-0007)"
+        }
+      ]
+    },
+    {
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/backend/03-DOMAIN-SERVICES-AND-COMMANDS.md",
+      "bytes": 12184,
+      "sha256": "d6dcff1334628f9a86d44073a7f60a39d147d3144debe6fa835280373c9ef628",
+      "matches_approved_playbook_inventory": true,
+      "copy": "work/dbp/sources/05.md",
+      "actual_headings": [
+        {
+          "line": 10,
+          "heading": "# BACKEND 03 \u2014 DOMAIN SERVICES AND COMMANDS"
+        },
+        {
+          "line": 11,
+          "heading": "## Use-case patterns: commands, queries, handlers, validation, policies, DTOs, events"
+        },
+        {
+          "line": 18,
+          "heading": "## 1. Purpose"
+        },
+        {
+          "line": 22,
+          "heading": "## 2. The mutation pipeline (normative)"
+        },
+        {
+          "line": 49,
+          "heading": "## 3. Validation split (who checks what)"
+        },
+        {
+          "line": 60,
+          "heading": "## 4. Financial command inventory (complete; command \u2192 flow binding)"
+        },
+        {
+          "line": 97,
+          "heading": "## 5. Non-financial command families (representative)"
+        },
+        {
+          "line": 101,
+          "heading": "## 6. Policies"
+        },
+        {
+          "line": 105,
+          "heading": "## 7. Domain events (outbox `event_type` registry excerpt)"
+        },
+        {
+          "line": 109,
+          "heading": "## 8. Error handling"
+        },
+        {
+          "line": 113,
+          "heading": "## 9. Concurrency & idempotency hooks"
+        },
+        {
+          "line": 117,
+          "heading": "## 10. Audit & observability"
+        },
+        {
+          "line": 121,
+          "heading": "## 11. Tests / acceptance criteria"
+        },
+        {
+          "line": 125,
+          "heading": "## 12. Dependencies / implementation notes"
+        },
+        {
+          "line": 129,
+          "heading": "## 13. Release 2.0 command bindings"
+        }
+      ]
+    },
+    {
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/backend/05-QUEUE-JOBS-AND-OUTBOX.md",
+      "bytes": 13901,
+      "sha256": "938045fd7ed87c7ff17d6d6b5745cc92055fcf28e03ee594f3039e09a7d699aa",
+      "matches_approved_playbook_inventory": true,
+      "copy": "work/dbp/sources/06.md",
+      "actual_headings": [
+        {
+          "line": 10,
+          "heading": "# BACKEND 05 \u2014 QUEUE JOBS AND OUTBOX"
+        },
+        {
+          "line": 11,
+          "heading": "## Asynchronous execution: the outbox pipeline, queue topology, job standards, and the Laravel hazard register"
+        },
+        {
+          "line": 18,
+          "heading": "## 1. Purpose"
+        },
+        {
+          "line": 22,
+          "heading": "## 2. Scope / Non-goals"
+        },
+        {
+          "line": 26,
+          "heading": "## 3. The outbox pipeline (normative)"
+        },
+        {
+          "line": 52,
+          "heading": "## 4. Queue topology"
+        },
+        {
+          "line": 66,
+          "heading": "## 5. Job coding standards (normative)"
+        },
+        {
+          "line": 76,
+          "heading": "## 6. Consumer dedup & fan-out examples"
+        },
+        {
+          "line": 83,
+          "heading": "## 7. Scheduler inventory (consolidated)"
+        },
+        {
+          "line": 109,
+          "heading": "## 8. Laravel hazard register (normative mitigations)"
+        },
+        {
+          "line": 126,
+          "heading": "## 9. Failure modes"
+        },
+        {
+          "line": 130,
+          "heading": "## 10. Observability"
+        },
+        {
+          "line": 134,
+          "heading": "## 11. Tests / acceptance criteria"
+        },
+        {
+          "line": 138,
+          "heading": "## 12. Open decisions"
+        },
+        {
+          "line": 142,
+          "heading": "## 13. Dependencies / implementation notes"
+        },
+        {
+          "line": 147,
+          "heading": "## Addendum (audit corrections) \u2014 new scheduled-task inventory rows"
+        },
+        {
+          "line": 151,
+          "heading": "## 14. Release 2.0 worker contracts"
+        }
+      ]
+    },
+    {
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/backend/07-TENANT-CONTEXT.md",
+      "bytes": 10079,
+      "sha256": "2e27f5ad492ed4c31af19cb01f7ce883f067dbe81cc8f9844cb13cc6443919b3",
+      "matches_approved_playbook_inventory": true,
+      "copy": "work/dbp/sources/07.md",
+      "actual_headings": [
+        {
+          "line": 10,
+          "heading": "# BACKEND 07 \u2014 TENANT CONTEXT"
+        },
+        {
+          "line": 11,
+          "heading": "## Explicit tenant scoping everywhere: HTTP, jobs, schedulers, cache, storage, notifications, audit"
+        },
+        {
+          "line": 18,
+          "heading": "## 1. Purpose"
+        },
+        {
+          "line": 22,
+          "heading": "## 2. Scope / Non-goals"
+        },
+        {
+          "line": 26,
+          "heading": "## 3. The context object"
+        },
+        {
+          "line": 41,
+          "heading": "## 4. Enforcement (normative)"
+        },
+        {
+          "line": 48,
+          "heading": "## 5. Derivation per surface (normative table)"
+        },
+        {
+          "line": 61,
+          "heading": "## 6. Propagation into async modes"
+        },
+        {
+          "line": 69,
+          "heading": "## 7. Scoping of adjacent systems"
+        },
+        {
+          "line": 77,
+          "heading": "## 8. SaaSContext \u2014 the cross-tenant escape hatch (normative)"
+        },
+        {
+          "line": 94,
+          "heading": "## 9. Errors"
+        },
+        {
+          "line": 98,
+          "heading": "## 10. Concurrency"
+        },
+        {
+          "line": 102,
+          "heading": "## 11. Audit & observability"
+        },
+        {
+          "line": 106,
+          "heading": "## 12. Edge cases"
+        },
+        {
+          "line": 110,
+          "heading": "## 13. Failure modes"
+        },
+        {
+          "line": 114,
+          "heading": "## 14. Tests / acceptance criteria"
+        },
+        {
+          "line": 118,
+          "heading": "## 15. Dependencies / implementation notes"
+        },
+        {
+          "line": 122,
+          "heading": "## 16. Release 2.0 scope boundaries"
+        }
+      ]
+    },
+    {
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/backend/11-MONEY-SCALE-AND-ROUNDING.md",
+      "bytes": 9432,
+      "sha256": "97ef70687ac5af1cad5d3bebb1ebcad1efdb35a23c4c1cad2c26e99ee954c3e9",
+      "matches_approved_playbook_inventory": true,
+      "copy": "work/dbp/sources/08.md",
+      "actual_headings": [
+        {
+          "line": 10,
+          "heading": "# BACKEND 11 \u2014 MONEY: SCALE, ROUNDING, AND THE MONEY VALUE OBJECT"
+        },
+        {
+          "line": 11,
+          "heading": "## The one arithmetic contract for every amount in the platform"
+        },
+        {
+          "line": 18,
+          "heading": "## 1. Purpose"
+        },
+        {
+          "line": 22,
+          "heading": "## 2. Scope / Non-goals"
+        },
+        {
+          "line": 26,
+          "heading": "## 3. Currency scale"
+        },
+        {
+          "line": 28,
+          "heading": "### 3.1 Catalog (SaaS-owned)"
+        },
+        {
+          "line": 32,
+          "heading": "### 3.2 Column scale vs currency scale"
+        },
+        {
+          "line": 36,
+          "heading": "## 4. `Money` value object (normative contract)"
+        },
+        {
+          "line": 64,
+          "heading": "## 5. Rounding rules (normative)"
+        },
+        {
+          "line": 78,
+          "heading": "## 6. Wire exactness (amends `api/01 \u00a72` and the OpenAPI `Money` schema)"
+        },
+        {
+          "line": 82,
+          "heading": "## 7. Adapter scale fidelity (amends `domains/19 \u00a79` item 8)"
+        },
+        {
+          "line": 86,
+          "heading": "## 8. Display"
+        },
+        {
+          "line": 90,
+          "heading": "## 9. Errors / Observability"
+        },
+        {
+          "line": 94,
+          "heading": "## 10. Tests / acceptance criteria"
+        },
+        {
+          "line": 98,
+          "heading": "## 11. Open decisions"
+        },
+        {
+          "line": 102,
+          "heading": "## 12. Dependencies"
+        }
+      ]
+    },
+    {
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/database/01-POSTGRESQL-ARCHITECTURE.md",
+      "bytes": 18461,
+      "sha256": "f7eb608231b9956df77d083993faad2c77dbdccbe2dbd54683b16e5660cc684f",
+      "matches_approved_playbook_inventory": true,
+      "copy": "work/dbp/sources/09.md",
+      "actual_headings": [
+        {
+          "line": 10,
+          "heading": "# DATABASE 01 \u2014 POSTGRESQL ARCHITECTURE"
+        },
+        {
+          "line": 11,
+          "heading": "## The database platform posture: roles, isolation, timeouts, extensions, connections, and why PostgreSQL is the only financial authority"
+        },
+        {
+          "line": 19,
+          "heading": "## 1. Purpose"
+        },
+        {
+          "line": 23,
+          "heading": "## 2. Scope / Non-goals"
+        },
+        {
+          "line": 27,
+          "heading": "## 3. PostgreSQL as sole financial authority"
+        },
+        {
+          "line": 34,
+          "heading": "## 4. Database roles"
+        },
+        {
+          "line": 47,
+          "heading": "## 5. Transaction isolation"
+        },
+        {
+          "line": 59,
+          "heading": "## 6. Timeout classes"
+        },
+        {
+          "line": 73,
+          "heading": "## 7. Extensions"
+        },
+        {
+          "line": 77,
+          "heading": "## 8. Connections and pooling"
+        },
+        {
+          "line": 84,
+          "heading": "## 9. Logical layout"
+        },
+        {
+          "line": 88,
+          "heading": "## 10. Time authority and closure admission"
+        },
+        {
+          "line": 104,
+          "heading": "## 11. Concurrency"
+        },
+        {
+          "line": 108,
+          "heading": "## 12. Security"
+        },
+        {
+          "line": 112,
+          "heading": "## 13. Observability"
+        },
+        {
+          "line": 116,
+          "heading": "## 14. Edge cases / failure modes"
+        },
+        {
+          "line": 120,
+          "heading": "## 15. Tests / acceptance criteria"
+        },
+        {
+          "line": 126,
+          "heading": "## 16. Open decisions"
+        },
+        {
+          "line": 130,
+          "heading": "## 17. Dependencies / implementation notes"
+        }
+      ]
+    },
+    {
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/database/02-FULL-DATABASE-SCHEMA.md",
+      "bytes": 108871,
+      "sha256": "b97fedfad41385770098b8e80602b547bd4644b3872c133503ff1a1a07a6f35d",
+      "matches_approved_playbook_inventory": true,
+      "copy": "work/dbp/sources/10.md",
+      "actual_headings": [
+        {
+          "line": 10,
+          "heading": "# DATABASE 02 \u2014 FULL DATABASE SCHEMA"
+        },
+        {
+          "line": 11,
+          "heading": "## Physical PostgreSQL design for all platform entities"
+        },
+        {
+          "line": 19,
+          "heading": "## 1. Purpose"
+        },
+        {
+          "line": 23,
+          "heading": "## 2. Scope / Non-goals"
+        },
+        {
+          "line": 27,
+          "heading": "## 3. Global conventions"
+        },
+        {
+          "line": 59,
+          "heading": "## 4. Entity inventory by domain"
+        },
+        {
+          "line": 63,
+          "heading": "### 4.1 Platform / Tenant"
+        },
+        {
+          "line": 76,
+          "heading": "### 4.2 Authorization / Identity"
+        },
+        {
+          "line": 89,
+          "heading": "### 4.3 Player"
+        },
+        {
+          "line": 96,
+          "heading": "### 4.4 Agent"
+        },
+        {
+          "line": 109,
+          "heading": "### 4.5 Finance (full detail in `database/03`)"
+        },
+        {
+          "line": 124,
+          "heading": "### 4.6 Deposit"
+        },
+        {
+          "line": 135,
+          "heading": "### 4.7 Withdrawal"
+        },
+        {
+          "line": 144,
+          "heading": "### 4.8 Provider integration"
+        },
+        {
+          "line": 158,
+          "heading": "### 4.9 Iframe / checkout"
+        },
+        {
+          "line": 166,
+          "heading": "### 4.10 Risk / audit / events"
+        },
+        {
+          "line": 175,
+          "heading": "## 5. Full DDL \u2014 key tables"
+        },
+        {
+          "line": 179,
+          "heading": "### 5.1 `tenants`"
+        },
+        {
+          "line": 195,
+          "heading": "### 5.2 `agents`"
+        },
+        {
+          "line": 218,
+          "heading": "### 5.3 `tenant_withdrawal_reasons`"
+        },
+        {
+          "line": 247,
+          "heading": "### 5.4 `agent_payment_accounts` + versions"
+        },
+        {
+          "line": 289,
+          "heading": "### 5.5 `deposit_requests`"
+        },
+        {
+          "line": 339,
+          "heading": "### 5.6 `manual_deposits`"
+        },
+        {
+          "line": 390,
+          "heading": "### 5.7 `withdrawal_requests`"
+        },
+        {
+          "line": 443,
+          "heading": "### 5.8 `withdrawal_assignments`"
+        },
+        {
+          "line": 474,
+          "heading": "### 5.9 `provider_operations`"
+        },
+        {
+          "line": 506,
+          "heading": "### 5.10 `inbound_provider_callbacks` (inbox / replay shield)"
+        },
+        {
+          "line": 526,
+          "heading": "### 5.11 `idempotency_records` + `provider_intents`"
+        },
+        {
+          "line": 564,
+          "heading": "### 5.12 `checkout_sessions`"
+        },
+        {
+          "line": 592,
+          "heading": "### 5.13 `dual_approval_requests`"
+        },
+        {
+          "line": 626,
+          "heading": "### 5.14 `audit_events`, `transaction_state_events`, `outbox_messages`"
+        },
+        {
+          "line": 693,
+          "heading": "### 5.15 Feature toggles (`feature_catalog`, `platform_feature_boundaries`, `tenant_features`, `tenant_features_history`, `agent_feature_allowances`) \u2014 CHG-0005"
+        },
+        {
+          "line": 734,
+          "heading": "### 5.16 `float_funding_requests` \u2014 agent top-up / cash-out requests (CHG-0005, item 10)"
+        },
+        {
+          "line": 795,
+          "heading": "### 5.17 Debt resolution (owners: domains/30, database/03)"
+        },
+        {
+          "line": 904,
+          "heading": "### 5.18 Parent/sub-agent transfers (owner domains/31)"
+        },
+        {
+          "line": 991,
+          "heading": "### 5.19 Report admission, durable captures and statement revisions (owner domains/20)"
+        },
+        {
+          "line": 1136,
+          "heading": "### 5.20 Durable player and on-behalf cap consumption (owner domains/24)"
+        },
+        {
+          "line": 1175,
+          "heading": "## 6. Column-spec summaries for \u25cf tables"
+        },
+        {
+          "line": 1211,
+          "heading": "## 7. Index strategy summary"
+        },
+        {
+          "line": 1218,
+          "heading": "## 8. Retention & partitioning register"
+        },
+        {
+          "line": 1237,
+          "heading": "## 9. Authorization at the database layer"
+        },
+        {
+          "line": 1241,
+          "heading": "## 10. Constraint catalog (master prompt \u00a712) \u2014 where each rule is enforced"
+        },
+        {
+          "line": 1243,
+          "heading": "### 10.1 DB-enforced (constraint/unique/check/trigger)"
+        },
+        {
+          "line": 1273,
+          "heading": "### 10.2 Application-enforced (SQL alone impractical) \u2014 with compensating detection"
+        },
+        {
+          "line": 1292,
+          "heading": "## 11. Edge cases / failure modes"
+        },
+        {
+          "line": 1299,
+          "heading": "## 12. Tests / acceptance criteria"
+        },
+        {
+          "line": 1303,
+          "heading": "## 13. Open decisions"
+        },
+        {
+          "line": 1307,
+          "heading": "## 14. Dependencies / implementation notes"
+        },
+        {
+          "line": 1312,
+          "heading": "## Addendum (R-005) \u2014 typed tenant settings added by the audit corrections"
+        }
+      ]
+    },
+    {
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/database/03-FINANCIAL-LEDGER-SCHEMA.md",
+      "bytes": 26507,
+      "sha256": "d02f5ee1ff1ed4f9cfecc435a4a5814ed61c4246d8660479d53d9f1138c40ea3",
+      "matches_approved_playbook_inventory": true,
+      "copy": "work/dbp/sources/11.md",
+      "actual_headings": [
+        {
+          "line": 10,
+          "heading": "# DATABASE 03 \u2014 FINANCIAL LEDGER SCHEMA"
+        },
+        {
+          "line": 11,
+          "heading": "## Physical design of the money core: float accounts, ledger, exposures, holds, PendingReversals, external-reference registry"
+        },
+        {
+          "line": 18,
+          "heading": "## 1. Purpose"
+        },
+        {
+          "line": 22,
+          "heading": "## 2. Scope / Non-goals"
+        },
+        {
+          "line": 26,
+          "heading": "## 3. `agent_float_accounts`"
+        },
+        {
+          "line": 54,
+          "heading": "## 4. `agent_float_ledger_entries`"
+        },
+        {
+          "line": 136,
+          "heading": "### 4.1 Immutability enforcement"
+        },
+        {
+          "line": 152,
+          "heading": "## 5. `routing_exposures` and `float_holds`"
+        },
+        {
+          "line": 212,
+          "heading": "## 6. `pending_reversals`"
+        },
+        {
+          "line": 257,
+          "heading": "## 7. `external_transaction_refs` (unified registry)"
+        },
+        {
+          "line": 286,
+          "heading": "## 8. Concurrency posture summary"
+        },
+        {
+          "line": 296,
+          "heading": "## 9. Observability"
+        },
+        {
+          "line": 300,
+          "heading": "## 10. Tests / acceptance criteria"
+        },
+        {
+          "line": 304,
+          "heading": "## 11. Open decisions"
+        },
+        {
+          "line": 308,
+          "heading": "## 12. Dependencies / implementation notes"
+        },
+        {
+          "line": 313,
+          "heading": "## 12A. External-reference registry outcome transitions (MR-017)"
+        },
+        {
+          "line": 324,
+          "heading": "## Addendum (CHG-0005) \u2014 `operation_reference` consumers added by release 1.5.0"
+        },
+        {
+          "line": 328,
+          "heading": "## 12B. Transfer and debt integrity extensions (CHG-0007)"
+        }
+      ]
+    },
+    {
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/database/09-AUDIT-FRAUD-REPORTING-SCHEMA.md",
+      "bytes": 13129,
+      "sha256": "fc52b045f5a4f076461c78e1674d58d1393e4cbbd188bef6dc60b81c0932037f",
+      "matches_approved_playbook_inventory": true,
+      "copy": "work/dbp/sources/12.md",
+      "actual_headings": [
+        {
+          "line": 10,
+          "heading": "# DATABASE 09 \u2014 AUDIT, FRAUD & REPORTING SCHEMA"
+        },
+        {
+          "line": 11,
+          "heading": "## Audit events, transaction state events, outbox, fraud rules/signals/flags, player refs + PII vault, and reporting read-model discipline"
+        },
+        {
+          "line": 18,
+          "heading": "## 1. Purpose"
+        },
+        {
+          "line": 22,
+          "heading": "## 2. Scope / Non-goals"
+        },
+        {
+          "line": 26,
+          "heading": "## 3. `audit_events` \u2014 usage discipline"
+        },
+        {
+          "line": 36,
+          "heading": "## 4. `transaction_state_events` \u2014 the timeline"
+        },
+        {
+          "line": 40,
+          "heading": "## 5. `outbox_messages` \u2014 usage discipline"
+        },
+        {
+          "line": 44,
+          "heading": "## 6. Fraud tables"
+        },
+        {
+          "line": 54,
+          "heading": "## 7. Player refs & PII vault"
+        },
+        {
+          "line": 60,
+          "heading": "## 8. `notification_deliveries`"
+        },
+        {
+          "line": 64,
+          "heading": "## 9. Reporting read-model discipline (schema-level rules)"
+        },
+        {
+          "line": 74,
+          "heading": "## 10. Query paths and indexes"
+        },
+        {
+          "line": 86,
+          "heading": "## 11. Authorization"
+        },
+        {
+          "line": 90,
+          "heading": "## 12. Concurrency"
+        },
+        {
+          "line": 94,
+          "heading": "## 13. Observability"
+        },
+        {
+          "line": 98,
+          "heading": "## 14. Edge cases / failure modes"
+        },
+        {
+          "line": 102,
+          "heading": "## 15. Tests / acceptance criteria"
+        },
+        {
+          "line": 106,
+          "heading": "## 16. Open decisions"
+        },
+        {
+          "line": 110,
+          "heading": "## 17. Dependencies / implementation notes"
+        },
+        {
+          "line": 114,
+          "heading": "## 18. Reporting captures, revision notices and debt evidence (CHG-0007)"
+        }
+      ]
+    },
+    {
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/database/11-MIGRATION-STANDARDS.md",
+      "bytes": 13031,
+      "sha256": "d0dda38179738a89c7aa52991080e738b308acfda5610572db277778d5d1aa9f",
+      "matches_approved_playbook_inventory": true,
+      "copy": "work/dbp/sources/13.md",
+      "actual_headings": [
+        {
+          "line": 10,
+          "heading": "# DATABASE 11 \u2014 MIGRATION STANDARDS"
+        },
+        {
+          "line": 11,
+          "heading": "## How the schema evolves without breaking money, rolling deployments, or history"
+        },
+        {
+          "line": 18,
+          "heading": "## 1. Purpose"
+        },
+        {
+          "line": 22,
+          "heading": "## 2. Scope / Non-goals"
+        },
+        {
+          "line": 26,
+          "heading": "## 3. The four-phase rule"
+        },
+        {
+          "line": 50,
+          "heading": "## 4. Hard rules (migration lint enforces)"
+        },
+        {
+          "line": 64,
+          "heading": "## 5. Status-value evolution protocol"
+        },
+        {
+          "line": 89,
+          "heading": "## 6. Rollback compatibility"
+        },
+        {
+          "line": 98,
+          "heading": "## 7. Queue payload compatibility"
+        },
+        {
+          "line": 102,
+          "heading": "## 8. Migration hygiene"
+        },
+        {
+          "line": 111,
+          "heading": "## 9. Edge cases / failure modes"
+        },
+        {
+          "line": 118,
+          "heading": "## 10. Tests / acceptance criteria"
+        },
+        {
+          "line": 122,
+          "heading": "## 11. Open decisions"
+        },
+        {
+          "line": 126,
+          "heading": "## 12. Dependencies / implementation notes"
+        },
+        {
+          "line": 131,
+          "heading": "## Addendum (CHG-0005) \u2014 notes for release 1.5.0 migrations"
+        },
+        {
+          "line": 135,
+          "heading": "## 13. Release 2.0 conformance migration sequence"
+        }
+      ]
+    },
+    {
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/domains/17-REALTIME-NOTIFICATIONS.md",
+      "bytes": 10566,
+      "sha256": "187586f5814bfcae74a9328ecfaea733248618021d446236c55ffa2d3137139c",
+      "matches_approved_playbook_inventory": true,
+      "copy": "work/dbp/sources/14.md",
+      "actual_headings": [
+        {
+          "line": 10,
+          "heading": "# DOMAINS 17 \u2014 REALTIME + NOTIFICATIONS"
+        },
+        {
+          "line": 11,
+          "heading": "## Server-side realtime synchronization and the notification pipeline"
+        },
+        {
+          "line": 18,
+          "heading": "## 1. Purpose"
+        },
+        {
+          "line": 22,
+          "heading": "## 2. Authority & flow (normative)"
+        },
+        {
+          "line": 34,
+          "heading": "## 3. Event envelope (normative)"
+        },
+        {
+          "line": 53,
+          "heading": "## 4. Channels & authorization (normative)"
+        },
+        {
+          "line": 66,
+          "heading": "## 5. Delivery semantics contract (what clients must assume)"
+        },
+        {
+          "line": 70,
+          "heading": "## 6. Reconnect / reconciliation protocol (normative contract)"
+        },
+        {
+          "line": 84,
+          "heading": "## 7. Notification pipeline"
+        },
+        {
+          "line": 92,
+          "heading": "## 8. Failure modes"
+        },
+        {
+          "line": 96,
+          "heading": "## 9. Observability"
+        },
+        {
+          "line": 100,
+          "heading": "## 10. Tests / acceptance criteria"
+        },
+        {
+          "line": 104,
+          "heading": "## 11. Dependencies / implementation notes"
+        },
+        {
+          "line": 108,
+          "heading": "## 12. Release 2.0 event registry and audience rules"
+        }
+      ]
+    },
+    {
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/domains/21-AUDIT.md",
+      "bytes": 4840,
+      "sha256": "d49556eb04e0ca98407f89dae98683eae3335928f1900c3e19bc662830371ddc",
+      "matches_approved_playbook_inventory": true,
+      "copy": "work/dbp/sources/15.md",
+      "actual_headings": [
+        {
+          "line": 10,
+          "heading": "# DOMAINS 21 \u2014 AUDIT"
+        },
+        {
+          "line": 11,
+          "heading": "## The audit event model: what must be recorded, immutability, security events, retention, and access"
+        },
+        {
+          "line": 18,
+          "heading": "## 1. Purpose"
+        },
+        {
+          "line": 22,
+          "heading": "## 2. Event model"
+        },
+        {
+          "line": 26,
+          "heading": "## 3. Mandatory-audit inventory (normative)"
+        },
+        {
+          "line": 30,
+          "heading": "## 4. Immutability & self-protection"
+        },
+        {
+          "line": 34,
+          "heading": "## 5. Retention & access"
+        },
+        {
+          "line": 38,
+          "heading": "## 6. Correlation & forensics"
+        },
+        {
+          "line": 42,
+          "heading": "## 7. Observability / Tests"
+        },
+        {
+          "line": 46,
+          "heading": "## 8. Dependencies"
+        }
+      ]
+    },
+    {
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/infrastructure/03-NETWORK-AND-EDGE.md",
+      "bytes": 5716,
+      "sha256": "b967283abeea018a3e059d490a7ee38394bbb4ead7e7abbcf3fb6bb9c7245659",
+      "matches_approved_playbook_inventory": true,
+      "copy": "work/dbp/sources/16.md",
+      "actual_headings": [
+        {
+          "line": 10,
+          "heading": "# INFRASTRUCTURE 03 \u2014 NETWORK AND EDGE"
+        },
+        {
+          "line": 11,
+          "heading": "## Domains, TLS, surface exposure, IP controls, security headers at the edge, rate-limit placement, and static-asset delivery"
+        },
+        {
+          "line": 18,
+          "heading": "## 1. Surface exposure model (normative)"
+        },
+        {
+          "line": 33,
+          "heading": "## 2. TLS and domains"
+        },
+        {
+          "line": 37,
+          "heading": "## 3. Edge vs application responsibilities (normative)"
+        },
+        {
+          "line": 44,
+          "heading": "## 4. Static assets and the PWA"
+        },
+        {
+          "line": 48,
+          "heading": "## 5. Egress"
+        },
+        {
+          "line": 52,
+          "heading": "## 6. Tests / acceptance criteria"
+        },
+        {
+          "line": 56,
+          "heading": "## 7. Dependencies"
+        }
+      ]
+    },
+    {
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/infrastructure/08-OBSERVABILITY.md",
+      "bytes": 8053,
+      "sha256": "bdb83f5503f35e89f5ad0e256d3f9472ab5ff1613e92cd89c62cbdc1894c9bea",
+      "matches_approved_playbook_inventory": true,
+      "copy": "work/dbp/sources/17.md",
+      "actual_headings": [
+        {
+          "line": 10,
+          "heading": "# INFRASTRUCTURE 08 \u2014 OBSERVABILITY"
+        },
+        {
+          "line": 11,
+          "heading": "## Logs, metrics, traces, security events: correlation, the metric catalog, alert philosophy, dashboards"
+        },
+        {
+          "line": 18,
+          "heading": "## 1. Signals model"
+        },
+        {
+          "line": 22,
+          "heading": "## 2. Correlation (normative)"
+        },
+        {
+          "line": 26,
+          "heading": "## 3. Metric catalog (index \u2014 definitions in owners)"
+        },
+        {
+          "line": 30,
+          "heading": "## 4. Alert philosophy (normative)"
+        },
+        {
+          "line": 34,
+          "heading": "## 5. Dashboards"
+        },
+        {
+          "line": 38,
+          "heading": "## 6. Tests / acceptance criteria"
+        },
+        {
+          "line": 42,
+          "heading": "## 7. Dependencies"
+        },
+        {
+          "line": 49,
+          "heading": "## 8. Release 2.0 metric index"
+        },
+        {
+          "line": 53,
+          "heading": "## 9. Admission and capture alerts (CHG-0008; RW-001)"
+        }
+      ]
+    }
+  ],
+  "scope": "17 selected inputs rejoined to approved inventory; actual contents reviewed and headings recorded, no broad archive rewrite"
+}

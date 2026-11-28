@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "event": "U0_REQ048_REVIEW_SEALED_PASS_SCOPED",
+  "at_utc": "2026-09-12T00:35:00.000000Z",
+  "request": "S2A-REQ-048",
+  "review": "supervision/reviews/S2B/review-048/S2B-U0-048.md",
+  "review_sha256": "4476165716919711a53a12fe0fb71a73ac1672aa570b31319f0a402e801f6f0d",
+  "review_manifest_sha256": "1f2d0179e908838762b90f6923edecfa036827235ce707f4be0a695d77460f39",
+  "request_manifest_sha256": "d43163f29836dd803888c61f0b241f5a92fade9fce9864bbbaa428b6c30d4a23",
+  "submitted_result_sha256": "8a83a3edceb6dbbeb1476153a5d2e48e636872efeb321c6e2800916fd248c936",
+  "inventory_sha256": "3220942958b0f29f97b28af04114518f6e6d9d42eed9200f578969616c86651a",
+  "retest": {
+    "result_sha256": "4d591e0dfdfd70ccdb9f40466c2194a8da36ceaec74cc51e0558a18874ac6cd9",
+    "commands_sha256": "49de9eab5a633f7e557908aa5d72c2a85ee0397f0a30837e1c0370a1ea960f70",
+    "reproduced_p4_sha256": "eff29931a52f5541f193ddea245717989084fbe0d0c10c68ea20b046a007a3fd9",
+    "outer_identities_sha256": "e231517f47b360622fc322b8a4d2819e550e420b6e98e87611c87537938f19f2",
+    "stdout_stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "exit_code": 0
+  },
+  "result": "PASS_SCOPED_NO_CONFIRMED_PRODUCT_FINDING",
+  "independent_checks": [
+    "102+70 source screen records = 172 unique",
+    "16 current + 4 supplement journeys = 20",
+    "owner join exact 172/172",
+    "required keys and identityKeys verified",
+    "seven-input corrected generator retest exit 0 with 172/20 reproduced"
+  ],
+  "qualifications": [
+    "UIINV-SA-040 and UIINV-CO-029 have explicit empty userAction arrays",
+    "four journey base IDs recur but identityKeys are unique",
+    "semantic acceptance and runtime evidence remain open"
+  ],
+  "preservation": [
+    "REQ044 through REQ047",
+    "B047 report and manifests",
+    "historical failures and ten continuity appends"
+  ],
+  "open_gates": [
+    "Real backend/Auth/Files/MFA/provider/financial integration",
+    "AT/device/locale/language-owner and deployed/production qualification",
+    "U0 acceptance and Stage 1 acceptance"
+  ],
+  "next_action": "Hold U0 at P5 external integration/release qualification gate; no new local overlay until required external inputs and authority are available.",
+  "acceptance": "U0_NOT_GRANTED"
+}

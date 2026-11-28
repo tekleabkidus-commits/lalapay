@@ -1,0 +1,36 @@
+{
+  "actual_composed_trace_counts": [
+    {
+      "plane": "local",
+      "records": 110,
+      "by_family": {
+        "protocol": 22,
+        "lifecycle": 57,
+        "native": 31
+      },
+      "exact_source_event_stream_verified_by_composed_capture": true,
+      "original_event_stream_sha256": "e5dea4d37ec932314d35a09e00e3aefa35720d7b147deaad7bdf24fe4f35c3ca",
+      "no_added_actor_crypto_pid_or_delivery": true
+    },
+    {
+      "plane": "ci",
+      "records": 110,
+      "by_family": {
+        "protocol": 22,
+        "lifecycle": 57,
+        "native": 31
+      },
+      "exact_source_event_stream_verified_by_composed_capture": true,
+      "original_event_stream_sha256": "05a7492ba86d8dd664660b9702976f4a87a9066d8a9f402d55e1e4c8950a7b13",
+      "no_added_actor_crypto_pid_or_delivery": true
+    }
+  ],
+  "six_sink_interleaved_records": 12,
+  "terminal_faults": 4,
+  "concurrent_callback_writers": 6,
+  "shape_count": 28,
+  "schema_mutations_denied": 454,
+  "threaded_channel_records": 384,
+  "failed_sink_cleanup_controls": 2,
+  "scope": "Inert producer compatibility only; no material/runtime/backend creation"
+}

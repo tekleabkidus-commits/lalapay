@@ -1,0 +1,1794 @@
+{
+  "at_utc": "2026-09-09T21:10:47.709738+00:00",
+  "status": "PASS_EVIDENCE_AUDIT",
+  "author_commands": [
+    {
+      "run": "20260909T203618-context-first-b5cdd3",
+      "exit_code": 0,
+      "input_count": 783,
+      "different_from_final": [
+        "application/app/Kernel/Tenancy/BelongsToTenant.php",
+        "application/app/Kernel/Tenancy/TenantScope.php",
+        "application/database/migrations/2026_09_09_203701_expand_catalog_and_tenants.php",
+        "application/database/migrations/2026_09_09_203702_expand_audit_storage.php",
+        "application/database/migrations/2026_09_09_203703_expand_state_event_storage.php",
+        "application/database/migrations/2026_09_09_203704_expand_outbox_storage.php",
+        "application/database/migrations/metadata/2026_09_09_203701_expand_catalog_and_tenants.json",
+        "application/database/migrations/metadata/2026_09_09_203702_expand_audit_storage.json",
+        "application/database/migrations/metadata/2026_09_09_203703_expand_state_event_storage.json",
+        "application/database/migrations/metadata/2026_09_09_203704_expand_outbox_storage.json",
+        "application/database/migrations/sql/2026_09_09_203701_expand_catalog_and_tenants.sql",
+        "application/database/migrations/sql/2026_09_09_203702_expand_audit_storage.sql",
+        "application/database/migrations/sql/2026_09_09_203703_expand_state_event_storage.sql",
+        "application/database/migrations/sql/2026_09_09_203704_expand_outbox_storage.sql",
+        "application/database/schema.sql",
+        "application/phpstan.neon",
+        "application/tests/Feature/FoundationProofTest.php",
+        "application/tests/Feature/TenantContextTest.php",
+        "application/tests/Feature/TenantDiagnosticTest.php",
+        "application/tests/Support/Foundation/FixtureLoader.php",
+        "application/tests/Support/Foundation/ProbeModel.php",
+        "application/tests/Support/Foundation/ProbeRecord.php",
+        "application/tests/Support/Foundation/ProbeRepository.php",
+        "application/tests/Support/Foundation/ProofAuditWriter.php",
+        "application/tests/Support/Foundation/ProofCommittedButDiagnosticFailed.php",
+        "application/tests/Support/Foundation/ProofOutboxWriter.php",
+        "application/tests/Support/Foundation/ProofResult.php",
+        "application/tests/Support/Foundation/README.md",
+        "application/tests/Support/Foundation/RecordFoundationProof.php",
+        "application/tests/Support/Foundation/RecordFoundationProofHandler.php",
+        "application/tests/Support/Foundation/install.sql",
+        "application/tooling/migrations/README.md",
+        "application/tooling/migrations/foundation_sql.py",
+        "application/tooling/migrations/migration_lint.py",
+        "application/tooling/migrations/test_foundation_schema.py"
+      ],
+      "final_input_identity": false,
+      "helper_sha256": "92386bdd8e073ec7b90855bf80cbe4ee0f331306648738eadd4fe45426e5ba66",
+      "extra_inputs": [],
+      "raw_log_sha256": "1e534b11cedbcd941e7e3f65edc26d33ca1376c1dd40633e44829c705f126399",
+      "log_tail": "PHPUnit 12.5.34 by Sebastian Bergmann and contributors.\r\n\r\nRuntime:       PHP 8.3.30\nConfiguration: C:\\Users\\Kidus\\Documents\\ChatGPT\\Lapay\\application\\phpunit.xml\n\r\n......                                                              6 / 6 (100%)\r\n\r\nTime: 00:00.495, Memory: 40.00 MB\r\n\r\n\u001b[30;42mOK (6 tests, 40 assertions)\u001b[0m\r\n"
+    },
+    {
+      "run": "20260909T204224-proof-protocol-1f0acc",
+      "exit_code": 0,
+      "input_count": 809,
+      "different_from_final": [
+        "application/app/Kernel/Tenancy/BelongsToTenant.php",
+        "application/app/Kernel/Tenancy/TenantScope.php",
+        "application/phpstan.neon",
+        "application/tests/Feature/FoundationProofTest.php",
+        "application/tests/Feature/TenantContextTest.php",
+        "application/tests/Feature/TenantDiagnosticTest.php",
+        "application/tests/Support/Foundation/FixtureLoader.php",
+        "application/tests/Support/Foundation/ProbeModel.php",
+        "application/tests/Support/Foundation/README.md",
+        "application/tooling/migrations/README.md",
+        "application/tooling/migrations/migration_lint.py"
+      ],
+      "final_input_identity": false,
+      "helper_sha256": "92386bdd8e073ec7b90855bf80cbe4ee0f331306648738eadd4fe45426e5ba66",
+      "extra_inputs": [],
+      "raw_log_sha256": "1a08d911891b1a4b51093d1052b2b579be90bd380e80462ffcf32a3f3c0fa52a",
+      "log_tail": "PHPUnit 12.5.34 by Sebastian Bergmann and contributors.\r\n\r\nRuntime:       PHP 8.3.30\nConfiguration: C:\\Users\\Kidus\\Documents\\ChatGPT\\Lapay\\application\\phpunit.xml\n\r\n\u001b[33;1mN\u001b[0m\u001b[33;1mD\u001b[0m.\u001b[33;1mD\u001b[0m..                                                              6 / 6 (100%)\r\n\r\nTime: 00:00.538, Memory: 44.00 MB\r\n\r\n\u001b[30;43mOK, but there were issues!\u001b[0m\r\n\u001b[30;43mTests: 6\u001b[0m\u001b[30;43m, Assertions: 184\u001b[0m\u001b[30;43m, PHPUnit Deprecations: 2\u001b[0m\u001b[30;43m, PHPUnit Notices: 1\u001b[0m\u001b[30;43m.\u001b[0m\r\n"
+    },
+    {
+      "run": "20260909T204247-schema-controls-a4f717",
+      "exit_code": 1,
+      "input_count": 809,
+      "different_from_final": [
+        "application/app/Kernel/Tenancy/BelongsToTenant.php",
+        "application/app/Kernel/Tenancy/TenantScope.php",
+        "application/phpstan.neon",
+        "application/tests/Feature/FoundationProofTest.php",
+        "application/tests/Feature/TenantContextTest.php",
+        "application/tests/Feature/TenantDiagnosticTest.php",
+        "application/tests/Support/Foundation/FixtureLoader.php",
+        "application/tests/Support/Foundation/ProbeModel.php",
+        "application/tests/Support/Foundation/README.md",
+        "application/tooling/migrations/README.md",
+        "application/tooling/migrations/migration_lint.py"
+      ],
+      "final_input_identity": false,
+      "helper_sha256": "92386bdd8e073ec7b90855bf80cbe4ee0f331306648738eadd4fe45426e5ba66",
+      "extra_inputs": [],
+      "raw_log_sha256": "81d5feb3c40f161ca6cbe4ef9fcbc6c97b6bcc09906fcc237bd3301e18093328",
+      "log_tail": "F.................................\r\n======================================================================\r\nFAIL: test_all_actual_migrations_and_snapshot_agree (test_foundation_schema.FoundationSchema.test_all_actual_migrations_and_snapshot_agree)\r\n----------------------------------------------------------------------\r\nTraceback (most recent call last):\r\n  File \"C:\\Users\\Kidus\\Documents\\ChatGPT\\Lapay\\application\\tooling\\migrations\\test_foundation_schema.py\", line 16, in test_all_actual_migrations_and_snapshot_agree\r\n    self.assertEqual([],ml.lint(sql,metadata,php.read_text()),php.name)\r\n    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\r\nAssertionError: Lists differ: [] != [{'rule': 'MIG000', 'detail': 'Function/ex[151 chars]et'}]\r\n\r\nSecond list contains 2 additional elements.\r\nFirst extra element 0:\r\n{'rule': 'MIG000', 'detail': 'Function/expression call outside the supported declarative subset'}\r\n\r\n- []\r\n+ [{'detail': 'Function/expression call outside the supported declarative subset',\r\n+   'rule': 'MIG000'},\r\n+  {'detail': 'Function/expression call outside the supported declarative subset',\r\n+   'rule': 'MIG000'}] : 2026_09_09_203701_expand_catalog_and_tenants.php\r\n\r\n----------------------------------------------------------------------\r\nRan 34 tests in 0.190s\r\n\r\nFAILED (failures=1)\r\n"
+    },
+    {
+      "run": "20260909T204248-proof-issue-details-e20dd9",
+      "exit_code": 1,
+      "input_count": 809,
+      "different_from_final": [
+        "application/app/Kernel/Tenancy/BelongsToTenant.php",
+        "application/app/Kernel/Tenancy/TenantScope.php",
+        "application/phpstan.neon",
+        "application/tests/Feature/FoundationProofTest.php",
+        "application/tests/Feature/TenantContextTest.php",
+        "application/tests/Feature/TenantDiagnosticTest.php",
+        "application/tests/Support/Foundation/FixtureLoader.php",
+        "application/tests/Support/Foundation/ProbeModel.php",
+        "application/tests/Support/Foundation/README.md",
+        "application/tooling/migrations/README.md",
+        "application/tooling/migrations/migration_lint.py"
+      ],
+      "final_input_identity": false,
+      "helper_sha256": "92386bdd8e073ec7b90855bf80cbe4ee0f331306648738eadd4fe45426e5ba66",
+      "extra_inputs": [],
+      "raw_log_sha256": "6b8d6afcd2ff5ef9336807adef73691c85a7e39491a3a8ed3417efcf781348af",
+      "log_tail": "application\\phpunit.xml\n\r\n\u001b[33;1mN\u001b[0m\u001b[33;1mD\u001b[0m.\u001b[33;1mD\u001b[0m..                                                              6 / 6 (100%)\r\n\r\nTime: 00:00.552, Memory: 44.00 MB\r\n\r\n2 tests triggered 2 PHPUnit deprecations:\n\n1) Tests\\Feature\\FoundationProofTest::test_transaction_protocol_preserves_owned_identity_and_correlation_and_logs_after_return\nisType('callable') is deprecated and will be removed in PHPUnit 13. Please use the isCallable() method instead.\r\n\r\nC:\\Users\\Kidus\\Documents\\ChatGPT\\Lapay\\application\\tests\\Feature\\FoundationProofTest.php:35\n\n2) Tests\\Feature\\FoundationProofTest::test_transaction_exception_never_logs_success_or_retries\nisType('callable') is deprecated and will be removed in PHPUnit 13. Please use the isCallable() method instead.\r\n\r\nC:\\Users\\Kidus\\Documents\\ChatGPT\\Lapay\\application\\tests\\Feature\\FoundationProofTest.php:92\n\n--\n\n1 test triggered 1 PHPUnit notice:\n\n1) Tests\\Feature\\FoundationProofTest::test_missing_context_rejects_before_any_connection_call\nNo expectations were configured for the mock object for Psr\\Log\\LoggerInterface. Consider refactoring your test code to use a test stub instead. The #[AllowMockObjectsWithoutExpectations] attribute can be used to opt out of this check.\r\n\r\nC:\\Users\\Kidus\\Documents\\ChatGPT\\Lapay\\application\\tests\\Feature\\FoundationProofTest.php:26\n\n\u001b[30;43mOK, but there were issues!\u001b[0m\r\n\u001b[30;43mTests: 6\u001b[0m\u001b[30;43m, Assertions: 184\u001b[0m\u001b[30;43m, PHPUnit Deprecations: 2\u001b[0m\u001b[30;43m, PHPUnit Notices: 1\u001b[0m\u001b[30;43m.\u001b[0m\r\n"
+    },
+    {
+      "run": "20260909T204248-static-initial-e7ca5a",
+      "exit_code": 1,
+      "input_count": 809,
+      "different_from_final": [
+        "application/app/Kernel/Tenancy/BelongsToTenant.php",
+        "application/app/Kernel/Tenancy/TenantScope.php",
+        "application/phpstan.neon",
+        "application/tests/Feature/FoundationProofTest.php",
+        "application/tests/Feature/TenantContextTest.php",
+        "application/tests/Feature/TenantDiagnosticTest.php",
+        "application/tests/Support/Foundation/FixtureLoader.php",
+        "application/tests/Support/Foundation/ProbeModel.php",
+        "application/tests/Support/Foundation/README.md",
+        "application/tooling/migrations/README.md",
+        "application/tooling/migrations/migration_lint.py"
+      ],
+      "final_input_identity": false,
+      "helper_sha256": "92386bdd8e073ec7b90855bf80cbe4ee0f331306648738eadd4fe45426e5ba66",
+      "extra_inputs": [],
+      "raw_log_sha256": "a550a9701b809f95684e47bce61b7d661d025443acd58ea116149a7d63734fe9",
+      "log_tail": "-------------------------------- \r\n  Line   Kernel\\Tenancy\\TenantScope.php                                                                                 \r\n ------ --------------------------------------------------------------------------------------------------------------- \r\n  12     Class App\\Kernel\\Tenancy\\TenantScope implements generic interface Illuminate\\Database\\Eloquent\\Scope but does  \r\n         not specify its types: TModel                                                                                  \r\n         \ud83e\udeaa  missingType.generics                                                                                       \r\n  15     Parameter #1 $builder (Illuminate\\Database\\Eloquent\\Builder<Illuminate\\Database\\Eloquent\\Model>) of method Ap  \r\n         p\\Kernel\\Tenancy\\TenantScope::apply() should be compatible with parameter $builder                             \r\n         (Illuminate\\Database\\Eloquent\\Builder<covariant Illuminate\\Database\\Eloquent\\Model>) of method Illuminate\\Dat  \r\n         abase\\Eloquent\\Scope<Illuminate\\Database\\Eloquent\\Model>::apply()                                              \r\n         \ud83e\udeaa  method.childParameterType                                                                                  \r\n ------ --------------------------------------------------------------------------------------------------------------- \r\n\r\n [ERROR] Found 3 errors                                                                                                \r\n\r\n"
+    },
+    {
+      "run": "20260909T204524-schema-controls-repaired-1b55ad",
+      "exit_code": 0,
+      "input_count": 811,
+      "different_from_final": [
+        "application/app/Kernel/Tenancy/BelongsToTenant.php",
+        "application/app/Kernel/Tenancy/TenantModel.php",
+        "application/phpstan.neon",
+        "application/tests/Feature/TenantContextTest.php",
+        "application/tests/Support/Foundation/FixtureLoader.php",
+        "application/tests/Support/Foundation/ProbeModel.php",
+        "application/tests/Support/Foundation/README.md",
+        "application/tooling/migrations/README.md"
+      ],
+      "final_input_identity": false,
+      "helper_sha256": "92386bdd8e073ec7b90855bf80cbe4ee0f331306648738eadd4fe45426e5ba66",
+      "extra_inputs": [],
+      "raw_log_sha256": "6f29fe934c8e94bf7a3aeb41d049e7eb9b8fe68245b0d934265720d4a39cb1ae",
+      "log_tail": "..................................\r\n----------------------------------------------------------------------\r\nRan 34 tests in 0.214s\r\n\r\nOK\r\n"
+    },
+    {
+      "run": "20260909T204525-full-regression-483cf4",
+      "exit_code": 0,
+      "input_count": 811,
+      "different_from_final": [
+        "application/app/Kernel/Tenancy/BelongsToTenant.php",
+        "application/app/Kernel/Tenancy/TenantModel.php",
+        "application/phpstan.neon",
+        "application/tests/Feature/TenantContextTest.php",
+        "application/tests/Support/Foundation/FixtureLoader.php",
+        "application/tests/Support/Foundation/ProbeModel.php",
+        "application/tests/Support/Foundation/README.md",
+        "application/tooling/migrations/README.md"
+      ],
+      "final_input_identity": false,
+      "helper_sha256": "92386bdd8e073ec7b90855bf80cbe4ee0f331306648738eadd4fe45426e5ba66",
+      "extra_inputs": [],
+      "raw_log_sha256": "d3f60c7d91137a4e9a32239dd4a813fb10a15393755228cf8f2771bd937dc82e",
+      "log_tail": "\"tenant_context\":\"UNAVAILABLE\"}}\n.{\"timestamp\":\"2026-09-09T20:45:36+00:00\",\"level\":\"warning\",\"tenant_id\":null,\"module\":\"Kernel\",\"correlation_id\":\"1d53ee07-160c-4ff2-8345-39ef1545d92a\",\"event\":\"application.error\",\"context\":{\"code\":\"FORBIDDEN\",\"base\":\"AuthorizationException\",\"cause\":\"UNCLASSIFIED\",\"unstructured_content\":\"REDACTED\",\"tenant_context\":\"UNAVAILABLE\"}}\n.{\"timestamp\":\"2026-09-09T20:45:36+00:00\",\"level\":\"warning\",\"tenant_id\":null,\"module\":\"Kernel\",\"correlation_id\":\"242e6fc5-a94a-4c90-8bc4-e72862a0d8e6\",\"event\":\"application.error\",\"context\":{\"code\":\"RESOURCE_NOT_FOUND\",\"base\":\"ResourceException\",\"cause\":\"UNCLASSIFIED\",\"unstructured_content\":\"REDACTED\",\"tenant_context\":\"UNAVAILABLE\"}}\n{\"timestamp\":\"2026-09-09T20:45:36+00:00\",\"level\":\"warning\",\"tenant_id\":null,\"module\":\"Kernel\",\"correlation_id\":\"0611d6c4-b991-4ba1-8eba-22e459c6a2ea\",\"event\":\"application.error\",\"context\":{\"code\":\"RESOURCE_NOT_FOUND\",\"base\":\"ResourceException\",\"cause\":\"UNCLASSIFIED\",\"unstructured_content\":\"REDACTED\",\"tenant_context\":\"UNAVAILABLE\"}}\n........................................ 126 / 366 ( 34%)\n............................................................... 189 / 366 ( 51%)\n............................................................... 252 / 366 ( 68%)\n............................................................... 315 / 366 ( 86%)\n...................................................             366 / 366 (100%)\r\n\r\nTime: 00:09.822, Memory: 54.00 MB\r\n\r\n\u001b[30;42mOK (366 tests, 3657 assertions)\u001b[0m\r\n"
+    },
+    {
+      "run": "20260909T204525-static-repaired-57f29d",
+      "exit_code": 1,
+      "input_count": 811,
+      "different_from_final": [
+        "application/app/Kernel/Tenancy/BelongsToTenant.php",
+        "application/app/Kernel/Tenancy/TenantModel.php",
+        "application/phpstan.neon",
+        "application/tests/Feature/TenantContextTest.php",
+        "application/tests/Support/Foundation/FixtureLoader.php",
+        "application/tests/Support/Foundation/ProbeModel.php",
+        "application/tests/Support/Foundation/README.md",
+        "application/tooling/migrations/README.md"
+      ],
+      "final_input_identity": false,
+      "helper_sha256": "92386bdd8e073ec7b90855bf80cbe4ee0f331306648738eadd4fe45426e5ba66",
+      "extra_inputs": [],
+      "raw_log_sha256": "955991d643c48db867f91c7fd8be74fe2f1e36392802eed553cb5b5283450626",
+      "log_tail": "usually indicates a real bug or incorrect type in the code. Fix the underlying cause, do not just make the error go away.\r\nDo not add `@phpstan-ignore` comments, `@phpstan-ignore-next-line` comments, or baseline entries to suppress the error.\r\nDo not use assert() or inline @var PHPDoc tag to override PHPStan's inferred type.\r\nDo not add type casts just to silence errors.\r\nDo not widen parameter or return types just to make the error go away.\r\n ------ --------------------------------------------------------------------------------------------------------- \r\n  Line   Kernel\\Tenancy\\BelongsToTenant.php (in context of class App\\Kernel\\Tenancy\\TenantModel)                  \r\n ------ --------------------------------------------------------------------------------------------------------- \r\n  19     Unsafe call to private method App\\Kernel\\Tenancy\\TenantModel::assertTenantOwnership() through static::.  \r\n         \ud83e\udeaa  staticClassAccess.privateMethod                                                                      \r\n  22     Unsafe call to private method App\\Kernel\\Tenancy\\TenantModel::assertTenantOwnership() through static::.  \r\n         \ud83e\udeaa  staticClassAccess.privateMethod                                                                      \r\n ------ --------------------------------------------------------------------------------------------------------- \r\n\r\n\r\n [ERROR] Found 2 errors                                                                                                \r\n\r\n"
+    },
+    {
+      "run": "20260909T205001-migration-cli-a1a13d",
+      "exit_code": 0,
+      "input_count": 812,
+      "different_from_final": [
+        "application/app/Kernel/Tenancy/TenantModel.php",
+        "application/phpstan.neon",
+        "application/tests/Feature/TenantContextTest.php",
+        "application/tests/Support/Foundation/FixtureLoader.php",
+        "application/tests/Support/Foundation/ProbeModel.php"
+      ],
+      "final_input_identity": false,
+      "helper_sha256": "9c3a99112a3190c2f92a3bca9ec9274937e7b4847766795c5a2bb1ba3a49dfe5",
+      "extra_inputs": [
+        {
+          "path": "work/.venv/Scripts/python.exe",
+          "bytes": 255320,
+          "sha256": "97c3228a59dcc05a771ab4eeec8126ce3f36ebb53616b479adc9f2c8050a9e84"
+        }
+      ],
+      "raw_log_sha256": "32183f93b603055f1d007c031af551e4a9154292be390c51c49a4586886f34dd",
+      "log_tail": "{\r\n  \"scope\": \"Static supported-subset SQL/metadata and PHP-wrapper checks only; runtime rollout/evidence claims are not proven\",\r\n  \"result\": \"PASS\",\r\n  \"migrations\": [\r\n    {\r\n      \"migration\": \"2026_09_09_203701_expand_catalog_and_tenants.php\",\r\n      \"errors\": []\r\n    },\r\n    {\r\n      \"migration\": \"2026_09_09_203702_expand_audit_storage.php\",\r\n      \"errors\": []\r\n    },\r\n    {\r\n      \"migration\": \"2026_09_09_203703_expand_state_event_storage.php\",\r\n      \"errors\": []\r\n    },\r\n    {\r\n      \"migration\": \"2026_09_09_203704_expand_outbox_storage.php\",\r\n      \"errors\": []\r\n    }\r\n  ]\r\n}\r\n"
+    },
+    {
+      "run": "20260909T205001-static-app-and-proof-6bc65c",
+      "exit_code": 1,
+      "input_count": 812,
+      "different_from_final": [
+        "application/app/Kernel/Tenancy/TenantModel.php",
+        "application/phpstan.neon",
+        "application/tests/Feature/TenantContextTest.php",
+        "application/tests/Support/Foundation/FixtureLoader.php",
+        "application/tests/Support/Foundation/ProbeModel.php"
+      ],
+      "final_input_identity": false,
+      "helper_sha256": "9c3a99112a3190c2f92a3bca9ec9274937e7b4847766795c5a2bb1ba3a49dfe5",
+      "extra_inputs": [],
+      "raw_log_sha256": "35386a9bd92ec62de123039c0e86341b386deae9b8acaa300b58314794c6a13f",
+      "log_tail": "URL https://phpstan.org/error-identifiers/<identifier>\r\nThis page contains code example, explanation why is this an error\r\nand instruction how to fix it.\r\nBefore fixing the error, fetch the documentation page for its identifier.\r\n\r\nThe error usually indicates a real bug or incorrect type in the code. Fix the underlying cause, do not just make the error go away.\r\nDo not add `@phpstan-ignore` comments, `@phpstan-ignore-next-line` comments, or baseline entries to suppress the error.\r\nDo not use assert() or inline @var PHPDoc tag to override PHPStan's inferred type.\r\nDo not add type casts just to silence errors.\r\nDo not widen parameter or return types just to make the error go away.\r\n ------ --------------------------------------------------------------------------------------- \r\n  Line   tests\\Support\\Foundation\\FixtureLoader.php                                             \r\n ------ --------------------------------------------------------------------------------------- \r\n  44     Access to an undefined property object::$id.                                           \r\n         \ud83e\udeaa  property.notFound                                                                  \r\n         \ud83d\udca1  Learn more: https://phpstan.org/blog/solving-phpstan-access-to-undefined-property  \r\n ------ --------------------------------------------------------------------------------------- \r\n\r\n\r\n [ERROR] Found 1 error                                                                                                 \r\n\r\n"
+    },
+    {
+      "run": "20260909T205003-architecture-8ff731",
+      "exit_code": 1,
+      "input_count": 812,
+      "different_from_final": [
+        "application/app/Kernel/Tenancy/TenantModel.php",
+        "application/phpstan.neon",
+        "application/tests/Feature/TenantContextTest.php",
+        "application/tests/Support/Foundation/FixtureLoader.php",
+        "application/tests/Support/Foundation/ProbeModel.php"
+      ],
+      "final_input_identity": false,
+      "helper_sha256": "9c3a99112a3190c2f92a3bca9ec9274937e7b4847766795c5a2bb1ba3a49dfe5",
+      "extra_inputs": [],
+      "raw_log_sha256": "c9cd2abb6ba090c3b362f5eb9c8ef3832c2e1d69277e43f632ea3c50dacadf36",
+      "log_tail": "{\n    \"tool\": \"lalapay-architecture\",\n    \"policy\": \"proposed-e0.02-1.0.1\",\n    \"root\": \"C:\\\\Users\\\\Kidus\\\\Documents\\\\ChatGPT\\\\Lapay\\\\application\",\n    \"violations\": [\n        {\n            \"rule\": \"eloquent-location\",\n            \"file\": \"app/Kernel/Tenancy/TenantModel.php\",\n            \"line\": 10,\n            \"message\": \"Eloquent models belong in their module Infrastructure layer.\"\n        }\n    ]\n}\r\n"
+    },
+    {
+      "run": "20260909T205004-standards-168c01",
+      "exit_code": 1,
+      "input_count": 812,
+      "different_from_final": [
+        "application/app/Kernel/Tenancy/TenantModel.php",
+        "application/phpstan.neon",
+        "application/tests/Feature/TenantContextTest.php",
+        "application/tests/Support/Foundation/FixtureLoader.php",
+        "application/tests/Support/Foundation/ProbeModel.php"
+      ],
+      "final_input_identity": false,
+      "helper_sha256": "9c3a99112a3190c2f92a3bca9ec9274937e7b4847766795c5a2bb1ba3a49dfe5",
+      "extra_inputs": [],
+      "raw_log_sha256": "a0923b150e84fe1426e39cf8535cabc5386cebba785c745da03190138b8d6745",
+      "log_tail": "{\n    \"tool\": \"lalapay-source-standards\",\n    \"version\": \"e0.02-checkpoint-1\",\n    \"root\": \"C:\\\\Users\\\\Kidus\\\\Documents\\\\ChatGPT\\\\Lapay\\\\application\",\n    \"scope\": \"Production app/config/routes/bootstrap/public/artisan; generated bootstrap cache, vendor and tests excluded.\",\n    \"limitations\": [\n        \"AST/native types and local flow only; dynamic dispatch and interprocedural behavior require review.\",\n        \"Literal SQL syntax is enforced; this is not a whole-program or full SQL grammar/injection proof.\",\n        \"No financial callback module whitelist is introduced.\"\n    ],\n    \"violations\": [\n        {\n            \"rule\": \"model-guarded\",\n            \"file\": \"app/Kernel/Tenancy/TenantModel.php\",\n            \"line\": 10,\n            \"message\": \"DS-B3/backend/02: Eloquent models need explicit guarded=['*'], locally or in an indexed application base model.\"\n        }\n    ]\n}\r\n"
+    },
+    {
+      "run": "20260909T205116-standards-final-a65d34",
+      "exit_code": 0,
+      "input_count": 812,
+      "different_from_final": [],
+      "final_input_identity": true,
+      "helper_sha256": "9c3a99112a3190c2f92a3bca9ec9274937e7b4847766795c5a2bb1ba3a49dfe5",
+      "extra_inputs": [],
+      "raw_log_sha256": "266712613f3623c1e407e659cab42604afc69dbb7e7f4cd40fa8270af6a337f8",
+      "log_tail": "{\n    \"tool\": \"lalapay-source-standards\",\n    \"version\": \"e0.02-checkpoint-1\",\n    \"root\": \"C:\\\\Users\\\\Kidus\\\\Documents\\\\ChatGPT\\\\Lapay\\\\application\",\n    \"scope\": \"Production app/config/routes/bootstrap/public/artisan; generated bootstrap cache, vendor and tests excluded.\",\n    \"limitations\": [\n        \"AST/native types and local flow only; dynamic dispatch and interprocedural behavior require review.\",\n        \"Literal SQL syntax is enforced; this is not a whole-program or full SQL grammar/injection proof.\",\n        \"No financial callback module whitelist is introduced.\"\n    ],\n    \"violations\": []\n}\r\n"
+    },
+    {
+      "run": "20260909T205116-static-final-bbed8a",
+      "exit_code": 0,
+      "input_count": 812,
+      "different_from_final": [],
+      "final_input_identity": true,
+      "helper_sha256": "9c3a99112a3190c2f92a3bca9ec9274937e7b4847766795c5a2bb1ba3a49dfe5",
+      "extra_inputs": [],
+      "raw_log_sha256": "3bf9fc82019e9e29f24b7ffc5d0200c74fd3f412c5f34202244fcbd2b2b62407",
+      "log_tail": "Note: Using configuration file C:\\Users\\Kidus\\Documents\\ChatGPT\\Lapay\\application\\phpstan.neon.\r\n\r\n [OK] No errors                                                                                                        \r\n\r\n"
+    },
+    {
+      "run": "20260909T205117-architecture-final-410fdb",
+      "exit_code": 0,
+      "input_count": 812,
+      "different_from_final": [],
+      "final_input_identity": true,
+      "helper_sha256": "9c3a99112a3190c2f92a3bca9ec9274937e7b4847766795c5a2bb1ba3a49dfe5",
+      "extra_inputs": [],
+      "raw_log_sha256": "269c4b9b5ef7725093a285f73d7cf519bfcbec300264fbd2adc873acb4a725d0",
+      "log_tail": "{\n    \"tool\": \"lalapay-architecture\",\n    \"policy\": \"proposed-e0.02-1.0.1\",\n    \"root\": \"C:\\\\Users\\\\Kidus\\\\Documents\\\\ChatGPT\\\\Lapay\\\\application\",\n    \"violations\": []\n}\r\n"
+    },
+    {
+      "run": "20260909T205118-final-application-and-r45-probe-f48e19",
+      "exit_code": 0,
+      "input_count": 812,
+      "different_from_final": [],
+      "final_input_identity": true,
+      "helper_sha256": "9c3a99112a3190c2f92a3bca9ec9274937e7b4847766795c5a2bb1ba3a49dfe5",
+      "extra_inputs": [
+        {
+          "path": "work/application-errors-repair/reviewer-probe/probes/BoundaryIndependentTest.php",
+          "bytes": 9198,
+          "sha256": "c4dc6ac48a61e91db2eb3037efad97eea0bf621121d720af6dd19df43af377bc"
+        }
+      ],
+      "raw_log_sha256": "0f8039bd80b9844bd5c532942714d1f257e691003caa3648de06e7c86ca8d364",
+      "log_tail": "20:51:35+00:00\",\"level\":\"info\",\"tenant_id\":null,\"module\":\"SystemHealth\",\"correlation_id\":\"63d5669d-5775-4708-9926-04ccb21f3c31\",\"event\":\"health.query.completed\",\"context\":{\"code\":null,\"base\":null,\"cause\":\"UNCLASSIFIED\",\"unstructured_content\":\"REDACTED\",\"tenant_context\":\"UNAVAILABLE\"}}\n.{\"timestamp\":\"2026-09-09T20:51:35+00:00\",\"level\":\"warning\",\"tenant_id\":null,\"module\":\"Kernel\",\"correlation_id\":\"d9cf6396-b80b-41fb-a01a-184e1f8effbe\",\"event\":\"application.error\",\"context\":{\"code\":\"FORBIDDEN\",\"base\":\"AuthorizationException\",\"cause\":\"UNCLASSIFIED\",\"unstructured_content\":\"REDACTED\",\"tenant_context\":\"UNAVAILABLE\"}}\n.{\"timestamp\":\"2026-09-09T20:51:35+00:00\",\"level\":\"warning\",\"tenant_id\":null,\"module\":\"Kernel\",\"correlation_id\":\"422d5da5-bc9f-4486-9c15-79eebb5a33a8\",\"event\":\"application.error\",\"context\":{\"code\":\"RESOURCE_NOT_FOUND\",\"base\":\"ResourceException\",\"cause\":\"UNCLASSIFIED\",\"unstructured_content\":\"REDACTED\",\"tenant_context\":\"UNAVAILABLE\"}}\n{\"timestamp\":\"2026-09-09T20:51:35+00:00\",\"level\":\"warning\",\"tenant_id\":null,\"module\":\"Kernel\",\"correlation_id\":\"3ed6d778-3f20-4ab6-a449-7628ece12c66\",\"event\":\"application.error\",\"context\":{\"code\":\"RESOURCE_NOT_FOUND\",\"base\":\"ResourceException\",\"cause\":\"UNCLASSIFIED\",\"unstructured_content\":\"REDACTED\",\"tenant_context\":\"UNAVAILABLE\"}}\n.............................. 315 / 372 ( 84%)\n.........................................................       372 / 372 (100%)\r\n\r\nTime: 00:15.879, Memory: 54.00 MB\r\n\r\n\u001b[30;42mOK (372 tests, 4332 assertions)\u001b[0m\r\n"
+    }
+  ],
+  "verified_input_joins": 12948,
+  "unique_verified_blobs": 260,
+  "run_input_blobs": 245,
+  "prior_handoff_blobs": 15,
+  "helper_versions": [
+    "92386bdd8e073ec7b90855bf80cbe4ee0f331306648738eadd4fe45426e5ba66",
+    "9c3a99112a3190c2f92a3bca9ec9274937e7b4847766795c5a2bb1ba3a49dfe5"
+  ],
+  "application_diffs": [
+    {
+      "path": "application/app/Kernel/Diagnostics/DiagnosticContext.php",
+      "sha256": "8ae6b5402dcd492012b7f98d672b3bcc027c78ceb9fae71ca84f64d18b8117e6"
+    },
+    {
+      "path": "application/app/Kernel/Diagnostics/DiagnosticEvent.php",
+      "sha256": "a4857151e9f4115af944ea47372d40082a080e83c73e4d74a0e43cf495b0c87e"
+    },
+    {
+      "path": "application/app/Kernel/Diagnostics/SafeJsonFormatter.php",
+      "sha256": "fbca545823acf1c71d37e899e41de205d40068f3d05b7af6aa465c2a01050810"
+    },
+    {
+      "path": "application/app/Kernel/Diagnostics/SafeLogger.php",
+      "sha256": "2bf1ab4894025f6385d361edbc06611d7fdc8ff09906961b5f6a5ea8fe0cb709"
+    },
+    {
+      "path": "application/app/Kernel/Errors/ErrorCode.php",
+      "sha256": "1a2372c5916529cf3d2375bd739c5ed2c6d1abc7f8aff6e748eee51c975fc28c"
+    },
+    {
+      "path": "application/app/Kernel/Errors/SafeExceptionHandler.php",
+      "sha256": "f4922a367ae1952c0e5af89c4d546d1c7dfffce390839bcc02e37a90ea028d22"
+    },
+    {
+      "path": "application/app/Kernel/Tenancy/BelongsToTenant.php",
+      "sha256": "6ee2a81e93b169c2aec2741d97789bcebf4e89372f465c77a43e990318c0cfd1"
+    },
+    {
+      "path": "application/app/Kernel/Tenancy/TenantContext.php",
+      "sha256": "ee2ebbdda8ffaca50f8baeeb6d602ed0692761bdb92f0ec96a9f93c063b209aa"
+    },
+    {
+      "path": "application/app/Kernel/Tenancy/TenantId.php",
+      "sha256": "1eb6d435a4e2b7c59eb08bb75c3324470fe14e41721fad29b687d6507a4d6e46"
+    },
+    {
+      "path": "application/app/Kernel/Tenancy/TenantMismatchException.php",
+      "sha256": "7b30e52d3679504028eba30a1f0e59ac18e3508aeccfa8c0566db8e1d460696f"
+    },
+    {
+      "path": "application/app/Kernel/Tenancy/TenantScope.php",
+      "sha256": "4b5fbd5547e79072c3b49c517106a2e9df93d743cf2d22cba382b78085eee2b8"
+    },
+    {
+      "path": "application/app/Providers/AppServiceProvider.php",
+      "sha256": "81d24f1df4371cab356e13e6c3cdb9f7bd303bd72f522ec9662ffbe68a8cd39b"
+    },
+    {
+      "path": "application/database/migrations/2026_09_09_203701_expand_catalog_and_tenants.php",
+      "sha256": "5a14019d45c0ce2a079a4b6ec3faaf51ac9ee501ccdc913d23d2efc1e1446154"
+    },
+    {
+      "path": "application/database/migrations/2026_09_09_203702_expand_audit_storage.php",
+      "sha256": "f3a5059a9450d244fe0eaff2bdccf628255aece938ce08fc046e02fec88a9dc9"
+    },
+    {
+      "path": "application/database/migrations/2026_09_09_203703_expand_state_event_storage.php",
+      "sha256": "8fe6286bd7287a7cba6e2cbf53f8efcb63a6278d47aa8d5e7c252e31c10b81ad"
+    },
+    {
+      "path": "application/database/migrations/2026_09_09_203704_expand_outbox_storage.php",
+      "sha256": "b2a0a653f228f93fc5922a444fa6743a6a835fa0d44efea1b295cd17c9f53f9d"
+    },
+    {
+      "path": "application/database/migrations/metadata/2026_09_09_203701_expand_catalog_and_tenants.json",
+      "sha256": "7179a76cc943a609a32a570a0189d9530ed38fc82bcfe3b610b6db92cae3a462"
+    },
+    {
+      "path": "application/database/migrations/metadata/2026_09_09_203702_expand_audit_storage.json",
+      "sha256": "c382822e94f07ae5c4815aa45561db527eaf2a4b9271799ebfdec2bbcbe2fc29"
+    },
+    {
+      "path": "application/database/migrations/metadata/2026_09_09_203703_expand_state_event_storage.json",
+      "sha256": "5bea86825aeca3383ec743f0485e04352df498cd539f5e8427ffcf59b6090d69"
+    },
+    {
+      "path": "application/database/migrations/metadata/2026_09_09_203704_expand_outbox_storage.json",
+      "sha256": "5aa5c8d60b960f7e1ec4889dbc57e3985847fa324e08ea569bec69d28d8a0059"
+    },
+    {
+      "path": "application/database/migrations/sql/2026_09_09_203701_expand_catalog_and_tenants.sql",
+      "sha256": "362d4c29ff42c67ea8183ef227940389aff8572e39728118a1c5dc0d2554e705"
+    },
+    {
+      "path": "application/database/migrations/sql/2026_09_09_203702_expand_audit_storage.sql",
+      "sha256": "792d6025d4a38fe792998416cbed8e910f648d82680dbf71fd889f6c134c034f"
+    },
+    {
+      "path": "application/database/migrations/sql/2026_09_09_203703_expand_state_event_storage.sql",
+      "sha256": "21e97901ad31ae74bfaf0379b5b28f9f9758c2c8f6c972d4c236b65a183d72b9"
+    },
+    {
+      "path": "application/database/migrations/sql/2026_09_09_203704_expand_outbox_storage.sql",
+      "sha256": "14b45e18920b2940708b5c41d54545de793f957c45747cc11028c62929e2e379"
+    },
+    {
+      "path": "application/database/schema.sql",
+      "sha256": "983835be0ec43188d95299fc324acf526a524a68c76f06218cbc440e844f9b1c"
+    },
+    {
+      "path": "application/phpstan.neon",
+      "sha256": "99a388fbeeafaa392420c73e19ab6e3fa3bda3813aba5aa2954a4e0c238bffee"
+    },
+    {
+      "path": "application/tests/Feature/FoundationProofTest.php",
+      "sha256": "a05b614c7860df5e13309a0845a7bc02c3eb006b953ee39d93b889822dde436f"
+    },
+    {
+      "path": "application/tests/Feature/TenantContextTest.php",
+      "sha256": "e7617a49a02cdeeb084d635fdd8727c144b70733f2e79eaad7719d5a55361a27"
+    },
+    {
+      "path": "application/tests/Feature/TenantDiagnosticTest.php",
+      "sha256": "209e43eaf513a1bdec6b6de6325342878a8595b18df75c2ffdaeb03f21e6705e"
+    },
+    {
+      "path": "application/tests/Support/Foundation/FixtureLoader.php",
+      "sha256": "970f114ebb240d71ede63a88cc2abd2a2551032e63df7305f166d775ea5fc90a"
+    },
+    {
+      "path": "application/tests/Support/Foundation/ProbeModel.php",
+      "sha256": "26b1c7fca8b5b7d455af61b16de07c6e098463dc2e4206239e24072672a5d764"
+    },
+    {
+      "path": "application/tests/Support/Foundation/ProbeRecord.php",
+      "sha256": "03653446ac92719c277b3404e78d9dc85c3b9fa385f58d178bdb49880ba8dbd5"
+    },
+    {
+      "path": "application/tests/Support/Foundation/ProbeRepository.php",
+      "sha256": "2dd260db8871cbb561417a077dd1a3e0295cff2f3e298663a71745375c82a94f"
+    },
+    {
+      "path": "application/tests/Support/Foundation/ProofAuditWriter.php",
+      "sha256": "274224e8955d68f315d56689e0266e1da7bde9d4960361ad124d4bd6c8871e08"
+    },
+    {
+      "path": "application/tests/Support/Foundation/ProofCommittedButDiagnosticFailed.php",
+      "sha256": "51114b8327aa96cb3e8f5b62dcd74b3c9285465c37012e3a78587fbad2fe2f83"
+    },
+    {
+      "path": "application/tests/Support/Foundation/ProofOutboxWriter.php",
+      "sha256": "0864ac5584295c955ce9b667794d164c32e1c5e5fc432027631d1fbcb6e2f40c"
+    },
+    {
+      "path": "application/tests/Support/Foundation/ProofResult.php",
+      "sha256": "c792b951b811d81bb7874358d11c64923e81941fa00ac7398103873a188e4745"
+    },
+    {
+      "path": "application/tests/Support/Foundation/README.md",
+      "sha256": "0d35d0e28e5a6eb8750cbe90bd4271786ab45e06e5b4fe0dfb6ebff8a592c8cc"
+    },
+    {
+      "path": "application/tests/Support/Foundation/RecordFoundationProof.php",
+      "sha256": "9c2c928a5429d358762befac26269fa6831e038fab1af44ba64ebc8fc8cf61cc"
+    },
+    {
+      "path": "application/tests/Support/Foundation/RecordFoundationProofHandler.php",
+      "sha256": "4bcd1b23a031edebd6885ae49549a2a41b020b646e80cef7492f537b4fedca59"
+    },
+    {
+      "path": "application/tests/Support/Foundation/install.sql",
+      "sha256": "c0fe373cbbf6dabb75399662d46655618b2b2ed5def0c3b9cd0bbfba42fbd4d2"
+    },
+    {
+      "path": "application/tooling/migrations/README.md",
+      "sha256": "8e4ec98ed601db1f2762c60b69be33649657d650c8a42cbffebf43f190a090ff"
+    },
+    {
+      "path": "application/tooling/migrations/foundation_sql.py",
+      "sha256": "303d19c829973ea2ada7734ae8f9eac4e46ee4e115961d741c724308f5ac1b37"
+    },
+    {
+      "path": "application/tooling/migrations/migration_lint.py",
+      "sha256": "93c713cf9b66f6fa0a5297f1611549207ddd4d85976d75f4f4b151150afd8064"
+    },
+    {
+      "path": "application/tooling/migrations/test_foundation_schema.py",
+      "sha256": "fe19a43ea8edad1349875f8b7d4bce094ab31b3764502f96649d46d4c3103acb"
+    }
+  ],
+  "approved_source_joins": [
+    {
+      "path": "implementation-playbook-1.0.1/engineering/E00/E0.04/README.md",
+      "bytes": 6908,
+      "sha256": "c88db7d65a9667d8d23808a8daa477878a0980224f344aa8188456fd8364dc16",
+      "matches_approved_playbook_inventory": true,
+      "copy": "work/dbp/sources/01.md",
+      "actual_headings": [
+        {
+          "line": 1,
+          "heading": "# E0.04 \u2014 Establish PostgreSQL roles and migration safety"
+        },
+        {
+          "line": 11,
+          "heading": "## Entry conditions and dependencies"
+        },
+        {
+          "line": 17,
+          "heading": "## Deliverables"
+        },
+        {
+          "line": 24,
+          "heading": "## Implementation procedure"
+        },
+        {
+          "line": 33,
+          "heading": "## Acceptance scenarios"
+        },
+        {
+          "line": 43,
+          "heading": "## UI and cross-team handoff"
+        },
+        {
+          "line": 48,
+          "heading": "## Boundary and prohibited shortcuts"
+        },
+        {
+          "line": 52,
+          "heading": "## Governing source documents"
+        },
+        {
+          "line": 68,
+          "heading": "## Mapped section review queue"
+        },
+        {
+          "line": 80,
+          "heading": "## Completion and review"
+        }
+      ]
+    },
+    {
+      "path": "implementation-playbook-1.0.1/engineering/E00/E0.05/README.md",
+      "bytes": 10192,
+      "sha256": "abc9ec574fa3608a80243c03c17b0cb24f440d8537493c4449913baa8a56937d",
+      "matches_approved_playbook_inventory": true,
+      "copy": "work/dbp/sources/02.md",
+      "actual_headings": [
+        {
+          "line": 1,
+          "heading": "# E0.05 \u2014 Create shared errors, correlation, audit and transactional outbox append contracts"
+        },
+        {
+          "line": 11,
+          "heading": "## Entry conditions and dependencies"
+        },
+        {
+          "line": 17,
+          "heading": "## Deliverables"
+        },
+        {
+          "line": 24,
+          "heading": "## Implementation procedure"
+        },
+        {
+          "line": 33,
+          "heading": "## Acceptance scenarios"
+        },
+        {
+          "line": 43,
+          "heading": "## UI and cross-team handoff"
+        },
+        {
+          "line": 48,
+          "heading": "## Boundary and prohibited shortcuts"
+        },
+        {
+          "line": 52,
+          "heading": "## Governing source documents"
+        },
+        {
+          "line": 74,
+          "heading": "## Mapped section review queue"
+        },
+        {
+          "line": 99,
+          "heading": "## Completion and review"
+        }
+      ]
+    },
+    {
+      "path": "implementation-playbook-1.0.1/engineering/E01/E1.01/README.md",
+      "bytes": 7789,
+      "sha256": "0266c9dd41eca13dd5590245072497eefc9f948f54c5cac538c729500c084dbf",
+      "matches_approved_playbook_inventory": true,
+      "copy": "work/dbp/sources/03.md",
+      "actual_headings": [
+        {
+          "line": 1,
+          "heading": "# E1.01 \u2014 Enforce TenantContext in HTTP, jobs, schedulers and CLI"
+        },
+        {
+          "line": 11,
+          "heading": "## Entry conditions and dependencies"
+        },
+        {
+          "line": 17,
+          "heading": "## Deliverables"
+        },
+        {
+          "line": 24,
+          "heading": "## Implementation procedure"
+        },
+        {
+          "line": 33,
+          "heading": "## Acceptance scenarios"
+        },
+        {
+          "line": 43,
+          "heading": "## UI and cross-team handoff"
+        },
+        {
+          "line": 48,
+          "heading": "## Boundary and prohibited shortcuts"
+        },
+        {
+          "line": 52,
+          "heading": "## Governing source documents"
+        },
+        {
+          "line": 68,
+          "heading": "## Mapped section review queue"
+        },
+        {
+          "line": 85,
+          "heading": "## Completion and review"
+        }
+      ]
+    },
+    {
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/api/03-INTERNAL-API.md",
+      "bytes": 6792,
+      "sha256": "e92fc9634463925ddc444e5dc4d1a0fbb8d42afe04ab36833be8f607edb06b9b",
+      "matches_approved_playbook_inventory": true,
+      "copy": "work/dbp/sources/04.md",
+      "actual_headings": [
+        {
+          "line": 10,
+          "heading": "# API 03 \u2014 INTERNAL API"
+        },
+        {
+          "line": 11,
+          "heading": "## The SaaS-admin surface and the ops/internal surface"
+        },
+        {
+          "line": 18,
+          "heading": "## 1. Purpose"
+        },
+        {
+          "line": 22,
+          "heading": "## 2. SaaS surface catalog (`/saas/v1/\u2026`, auth:saas_user + permission per row)"
+        },
+        {
+          "line": 41,
+          "heading": "## 3. Internal surface catalog (`/internal/\u2026`, network-restricted + ops auth)"
+        },
+        {
+          "line": 53,
+          "heading": "## 4. Errors / rate limits"
+        },
+        {
+          "line": 57,
+          "heading": "## 5. Tests / acceptance criteria"
+        },
+        {
+          "line": 61,
+          "heading": "## 6. Dependencies"
+        },
+        {
+          "line": 68,
+          "heading": "## 7. SaaS business metrics (CHG-0007)"
+        }
+      ]
+    },
+    {
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/backend/03-DOMAIN-SERVICES-AND-COMMANDS.md",
+      "bytes": 12184,
+      "sha256": "d6dcff1334628f9a86d44073a7f60a39d147d3144debe6fa835280373c9ef628",
+      "matches_approved_playbook_inventory": true,
+      "copy": "work/dbp/sources/05.md",
+      "actual_headings": [
+        {
+          "line": 10,
+          "heading": "# BACKEND 03 \u2014 DOMAIN SERVICES AND COMMANDS"
+        },
+        {
+          "line": 11,
+          "heading": "## Use-case patterns: commands, queries, handlers, validation, policies, DTOs, events"
+        },
+        {
+          "line": 18,
+          "heading": "## 1. Purpose"
+        },
+        {
+          "line": 22,
+          "heading": "## 2. The mutation pipeline (normative)"
+        },
+        {
+          "line": 49,
+          "heading": "## 3. Validation split (who checks what)"
+        },
+        {
+          "line": 60,
+          "heading": "## 4. Financial command inventory (complete; command \u2192 flow binding)"
+        },
+        {
+          "line": 97,
+          "heading": "## 5. Non-financial command families (representative)"
+        },
+        {
+          "line": 101,
+          "heading": "## 6. Policies"
+        },
+        {
+          "line": 105,
+          "heading": "## 7. Domain events (outbox `event_type` registry excerpt)"
+        },
+        {
+          "line": 109,
+          "heading": "## 8. Error handling"
+        },
+        {
+          "line": 113,
+          "heading": "## 9. Concurrency & idempotency hooks"
+        },
+        {
+          "line": 117,
+          "heading": "## 10. Audit & observability"
+        },
+        {
+          "line": 121,
+          "heading": "## 11. Tests / acceptance criteria"
+        },
+        {
+          "line": 125,
+          "heading": "## 12. Dependencies / implementation notes"
+        },
+        {
+          "line": 129,
+          "heading": "## 13. Release 2.0 command bindings"
+        }
+      ]
+    },
+    {
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/backend/05-QUEUE-JOBS-AND-OUTBOX.md",
+      "bytes": 13901,
+      "sha256": "938045fd7ed87c7ff17d6d6b5745cc92055fcf28e03ee594f3039e09a7d699aa",
+      "matches_approved_playbook_inventory": true,
+      "copy": "work/dbp/sources/06.md",
+      "actual_headings": [
+        {
+          "line": 10,
+          "heading": "# BACKEND 05 \u2014 QUEUE JOBS AND OUTBOX"
+        },
+        {
+          "line": 11,
+          "heading": "## Asynchronous execution: the outbox pipeline, queue topology, job standards, and the Laravel hazard register"
+        },
+        {
+          "line": 18,
+          "heading": "## 1. Purpose"
+        },
+        {
+          "line": 22,
+          "heading": "## 2. Scope / Non-goals"
+        },
+        {
+          "line": 26,
+          "heading": "## 3. The outbox pipeline (normative)"
+        },
+        {
+          "line": 52,
+          "heading": "## 4. Queue topology"
+        },
+        {
+          "line": 66,
+          "heading": "## 5. Job coding standards (normative)"
+        },
+        {
+          "line": 76,
+          "heading": "## 6. Consumer dedup & fan-out examples"
+        },
+        {
+          "line": 83,
+          "heading": "## 7. Scheduler inventory (consolidated)"
+        },
+        {
+          "line": 109,
+          "heading": "## 8. Laravel hazard register (normative mitigations)"
+        },
+        {
+          "line": 126,
+          "heading": "## 9. Failure modes"
+        },
+        {
+          "line": 130,
+          "heading": "## 10. Observability"
+        },
+        {
+          "line": 134,
+          "heading": "## 11. Tests / acceptance criteria"
+        },
+        {
+          "line": 138,
+          "heading": "## 12. Open decisions"
+        },
+        {
+          "line": 142,
+          "heading": "## 13. Dependencies / implementation notes"
+        },
+        {
+          "line": 147,
+          "heading": "## Addendum (audit corrections) \u2014 new scheduled-task inventory rows"
+        },
+        {
+          "line": 151,
+          "heading": "## 14. Release 2.0 worker contracts"
+        }
+      ]
+    },
+    {
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/backend/07-TENANT-CONTEXT.md",
+      "bytes": 10079,
+      "sha256": "2e27f5ad492ed4c31af19cb01f7ce883f067dbe81cc8f9844cb13cc6443919b3",
+      "matches_approved_playbook_inventory": true,
+      "copy": "work/dbp/sources/07.md",
+      "actual_headings": [
+        {
+          "line": 10,
+          "heading": "# BACKEND 07 \u2014 TENANT CONTEXT"
+        },
+        {
+          "line": 11,
+          "heading": "## Explicit tenant scoping everywhere: HTTP, jobs, schedulers, cache, storage, notifications, audit"
+        },
+        {
+          "line": 18,
+          "heading": "## 1. Purpose"
+        },
+        {
+          "line": 22,
+          "heading": "## 2. Scope / Non-goals"
+        },
+        {
+          "line": 26,
+          "heading": "## 3. The context object"
+        },
+        {
+          "line": 41,
+          "heading": "## 4. Enforcement (normative)"
+        },
+        {
+          "line": 48,
+          "heading": "## 5. Derivation per surface (normative table)"
+        },
+        {
+          "line": 61,
+          "heading": "## 6. Propagation into async modes"
+        },
+        {
+          "line": 69,
+          "heading": "## 7. Scoping of adjacent systems"
+        },
+        {
+          "line": 77,
+          "heading": "## 8. SaaSContext \u2014 the cross-tenant escape hatch (normative)"
+        },
+        {
+          "line": 94,
+          "heading": "## 9. Errors"
+        },
+        {
+          "line": 98,
+          "heading": "## 10. Concurrency"
+        },
+        {
+          "line": 102,
+          "heading": "## 11. Audit & observability"
+        },
+        {
+          "line": 106,
+          "heading": "## 12. Edge cases"
+        },
+        {
+          "line": 110,
+          "heading": "## 13. Failure modes"
+        },
+        {
+          "line": 114,
+          "heading": "## 14. Tests / acceptance criteria"
+        },
+        {
+          "line": 118,
+          "heading": "## 15. Dependencies / implementation notes"
+        },
+        {
+          "line": 122,
+          "heading": "## 16. Release 2.0 scope boundaries"
+        }
+      ]
+    },
+    {
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/backend/11-MONEY-SCALE-AND-ROUNDING.md",
+      "bytes": 9432,
+      "sha256": "97ef70687ac5af1cad5d3bebb1ebcad1efdb35a23c4c1cad2c26e99ee954c3e9",
+      "matches_approved_playbook_inventory": true,
+      "copy": "work/dbp/sources/08.md",
+      "actual_headings": [
+        {
+          "line": 10,
+          "heading": "# BACKEND 11 \u2014 MONEY: SCALE, ROUNDING, AND THE MONEY VALUE OBJECT"
+        },
+        {
+          "line": 11,
+          "heading": "## The one arithmetic contract for every amount in the platform"
+        },
+        {
+          "line": 18,
+          "heading": "## 1. Purpose"
+        },
+        {
+          "line": 22,
+          "heading": "## 2. Scope / Non-goals"
+        },
+        {
+          "line": 26,
+          "heading": "## 3. Currency scale"
+        },
+        {
+          "line": 28,
+          "heading": "### 3.1 Catalog (SaaS-owned)"
+        },
+        {
+          "line": 32,
+          "heading": "### 3.2 Column scale vs currency scale"
+        },
+        {
+          "line": 36,
+          "heading": "## 4. `Money` value object (normative contract)"
+        },
+        {
+          "line": 64,
+          "heading": "## 5. Rounding rules (normative)"
+        },
+        {
+          "line": 78,
+          "heading": "## 6. Wire exactness (amends `api/01 \u00a72` and the OpenAPI `Money` schema)"
+        },
+        {
+          "line": 82,
+          "heading": "## 7. Adapter scale fidelity (amends `domains/19 \u00a79` item 8)"
+        },
+        {
+          "line": 86,
+          "heading": "## 8. Display"
+        },
+        {
+          "line": 90,
+          "heading": "## 9. Errors / Observability"
+        },
+        {
+          "line": 94,
+          "heading": "## 10. Tests / acceptance criteria"
+        },
+        {
+          "line": 98,
+          "heading": "## 11. Open decisions"
+        },
+        {
+          "line": 102,
+          "heading": "## 12. Dependencies"
+        }
+      ]
+    },
+    {
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/database/01-POSTGRESQL-ARCHITECTURE.md",
+      "bytes": 18461,
+      "sha256": "f7eb608231b9956df77d083993faad2c77dbdccbe2dbd54683b16e5660cc684f",
+      "matches_approved_playbook_inventory": true,
+      "copy": "work/dbp/sources/09.md",
+      "actual_headings": [
+        {
+          "line": 10,
+          "heading": "# DATABASE 01 \u2014 POSTGRESQL ARCHITECTURE"
+        },
+        {
+          "line": 11,
+          "heading": "## The database platform posture: roles, isolation, timeouts, extensions, connections, and why PostgreSQL is the only financial authority"
+        },
+        {
+          "line": 19,
+          "heading": "## 1. Purpose"
+        },
+        {
+          "line": 23,
+          "heading": "## 2. Scope / Non-goals"
+        },
+        {
+          "line": 27,
+          "heading": "## 3. PostgreSQL as sole financial authority"
+        },
+        {
+          "line": 34,
+          "heading": "## 4. Database roles"
+        },
+        {
+          "line": 47,
+          "heading": "## 5. Transaction isolation"
+        },
+        {
+          "line": 59,
+          "heading": "## 6. Timeout classes"
+        },
+        {
+          "line": 73,
+          "heading": "## 7. Extensions"
+        },
+        {
+          "line": 77,
+          "heading": "## 8. Connections and pooling"
+        },
+        {
+          "line": 84,
+          "heading": "## 9. Logical layout"
+        },
+        {
+          "line": 88,
+          "heading": "## 10. Time authority and closure admission"
+        },
+        {
+          "line": 104,
+          "heading": "## 11. Concurrency"
+        },
+        {
+          "line": 108,
+          "heading": "## 12. Security"
+        },
+        {
+          "line": 112,
+          "heading": "## 13. Observability"
+        },
+        {
+          "line": 116,
+          "heading": "## 14. Edge cases / failure modes"
+        },
+        {
+          "line": 120,
+          "heading": "## 15. Tests / acceptance criteria"
+        },
+        {
+          "line": 126,
+          "heading": "## 16. Open decisions"
+        },
+        {
+          "line": 130,
+          "heading": "## 17. Dependencies / implementation notes"
+        }
+      ]
+    },
+    {
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/database/02-FULL-DATABASE-SCHEMA.md",
+      "bytes": 108871,
+      "sha256": "b97fedfad41385770098b8e80602b547bd4644b3872c133503ff1a1a07a6f35d",
+      "matches_approved_playbook_inventory": true,
+      "copy": "work/dbp/sources/10.md",
+      "actual_headings": [
+        {
+          "line": 10,
+          "heading": "# DATABASE 02 \u2014 FULL DATABASE SCHEMA"
+        },
+        {
+          "line": 11,
+          "heading": "## Physical PostgreSQL design for all platform entities"
+        },
+        {
+          "line": 19,
+          "heading": "## 1. Purpose"
+        },
+        {
+          "line": 23,
+          "heading": "## 2. Scope / Non-goals"
+        },
+        {
+          "line": 27,
+          "heading": "## 3. Global conventions"
+        },
+        {
+          "line": 59,
+          "heading": "## 4. Entity inventory by domain"
+        },
+        {
+          "line": 63,
+          "heading": "### 4.1 Platform / Tenant"
+        },
+        {
+          "line": 76,
+          "heading": "### 4.2 Authorization / Identity"
+        },
+        {
+          "line": 89,
+          "heading": "### 4.3 Player"
+        },
+        {
+          "line": 96,
+          "heading": "### 4.4 Agent"
+        },
+        {
+          "line": 109,
+          "heading": "### 4.5 Finance (full detail in `database/03`)"
+        },
+        {
+          "line": 124,
+          "heading": "### 4.6 Deposit"
+        },
+        {
+          "line": 135,
+          "heading": "### 4.7 Withdrawal"
+        },
+        {
+          "line": 144,
+          "heading": "### 4.8 Provider integration"
+        },
+        {
+          "line": 158,
+          "heading": "### 4.9 Iframe / checkout"
+        },
+        {
+          "line": 166,
+          "heading": "### 4.10 Risk / audit / events"
+        },
+        {
+          "line": 175,
+          "heading": "## 5. Full DDL \u2014 key tables"
+        },
+        {
+          "line": 179,
+          "heading": "### 5.1 `tenants`"
+        },
+        {
+          "line": 195,
+          "heading": "### 5.2 `agents`"
+        },
+        {
+          "line": 218,
+          "heading": "### 5.3 `tenant_withdrawal_reasons`"
+        },
+        {
+          "line": 247,
+          "heading": "### 5.4 `agent_payment_accounts` + versions"
+        },
+        {
+          "line": 289,
+          "heading": "### 5.5 `deposit_requests`"
+        },
+        {
+          "line": 339,
+          "heading": "### 5.6 `manual_deposits`"
+        },
+        {
+          "line": 390,
+          "heading": "### 5.7 `withdrawal_requests`"
+        },
+        {
+          "line": 443,
+          "heading": "### 5.8 `withdrawal_assignments`"
+        },
+        {
+          "line": 474,
+          "heading": "### 5.9 `provider_operations`"
+        },
+        {
+          "line": 506,
+          "heading": "### 5.10 `inbound_provider_callbacks` (inbox / replay shield)"
+        },
+        {
+          "line": 526,
+          "heading": "### 5.11 `idempotency_records` + `provider_intents`"
+        },
+        {
+          "line": 564,
+          "heading": "### 5.12 `checkout_sessions`"
+        },
+        {
+          "line": 592,
+          "heading": "### 5.13 `dual_approval_requests`"
+        },
+        {
+          "line": 626,
+          "heading": "### 5.14 `audit_events`, `transaction_state_events`, `outbox_messages`"
+        },
+        {
+          "line": 693,
+          "heading": "### 5.15 Feature toggles (`feature_catalog`, `platform_feature_boundaries`, `tenant_features`, `tenant_features_history`, `agent_feature_allowances`) \u2014 CHG-0005"
+        },
+        {
+          "line": 734,
+          "heading": "### 5.16 `float_funding_requests` \u2014 agent top-up / cash-out requests (CHG-0005, item 10)"
+        },
+        {
+          "line": 795,
+          "heading": "### 5.17 Debt resolution (owners: domains/30, database/03)"
+        },
+        {
+          "line": 904,
+          "heading": "### 5.18 Parent/sub-agent transfers (owner domains/31)"
+        },
+        {
+          "line": 991,
+          "heading": "### 5.19 Report admission, durable captures and statement revisions (owner domains/20)"
+        },
+        {
+          "line": 1136,
+          "heading": "### 5.20 Durable player and on-behalf cap consumption (owner domains/24)"
+        },
+        {
+          "line": 1175,
+          "heading": "## 6. Column-spec summaries for \u25cf tables"
+        },
+        {
+          "line": 1211,
+          "heading": "## 7. Index strategy summary"
+        },
+        {
+          "line": 1218,
+          "heading": "## 8. Retention & partitioning register"
+        },
+        {
+          "line": 1237,
+          "heading": "## 9. Authorization at the database layer"
+        },
+        {
+          "line": 1241,
+          "heading": "## 10. Constraint catalog (master prompt \u00a712) \u2014 where each rule is enforced"
+        },
+        {
+          "line": 1243,
+          "heading": "### 10.1 DB-enforced (constraint/unique/check/trigger)"
+        },
+        {
+          "line": 1273,
+          "heading": "### 10.2 Application-enforced (SQL alone impractical) \u2014 with compensating detection"
+        },
+        {
+          "line": 1292,
+          "heading": "## 11. Edge cases / failure modes"
+        },
+        {
+          "line": 1299,
+          "heading": "## 12. Tests / acceptance criteria"
+        },
+        {
+          "line": 1303,
+          "heading": "## 13. Open decisions"
+        },
+        {
+          "line": 1307,
+          "heading": "## 14. Dependencies / implementation notes"
+        },
+        {
+          "line": 1312,
+          "heading": "## Addendum (R-005) \u2014 typed tenant settings added by the audit corrections"
+        }
+      ]
+    },
+    {
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/database/03-FINANCIAL-LEDGER-SCHEMA.md",
+      "bytes": 26507,
+      "sha256": "d02f5ee1ff1ed4f9cfecc435a4a5814ed61c4246d8660479d53d9f1138c40ea3",
+      "matches_approved_playbook_inventory": true,
+      "copy": "work/dbp/sources/11.md",
+      "actual_headings": [
+        {
+          "line": 10,
+          "heading": "# DATABASE 03 \u2014 FINANCIAL LEDGER SCHEMA"
+        },
+        {
+          "line": 11,
+          "heading": "## Physical design of the money core: float accounts, ledger, exposures, holds, PendingReversals, external-reference registry"
+        },
+        {
+          "line": 18,
+          "heading": "## 1. Purpose"
+        },
+        {
+          "line": 22,
+          "heading": "## 2. Scope / Non-goals"
+        },
+        {
+          "line": 26,
+          "heading": "## 3. `agent_float_accounts`"
+        },
+        {
+          "line": 54,
+          "heading": "## 4. `agent_float_ledger_entries`"
+        },
+        {
+          "line": 136,
+          "heading": "### 4.1 Immutability enforcement"
+        },
+        {
+          "line": 152,
+          "heading": "## 5. `routing_exposures` and `float_holds`"
+        },
+        {
+          "line": 212,
+          "heading": "## 6. `pending_reversals`"
+        },
+        {
+          "line": 257,
+          "heading": "## 7. `external_transaction_refs` (unified registry)"
+        },
+        {
+          "line": 286,
+          "heading": "## 8. Concurrency posture summary"
+        },
+        {
+          "line": 296,
+          "heading": "## 9. Observability"
+        },
+        {
+          "line": 300,
+          "heading": "## 10. Tests / acceptance criteria"
+        },
+        {
+          "line": 304,
+          "heading": "## 11. Open decisions"
+        },
+        {
+          "line": 308,
+          "heading": "## 12. Dependencies / implementation notes"
+        },
+        {
+          "line": 313,
+          "heading": "## 12A. External-reference registry outcome transitions (MR-017)"
+        },
+        {
+          "line": 324,
+          "heading": "## Addendum (CHG-0005) \u2014 `operation_reference` consumers added by release 1.5.0"
+        },
+        {
+          "line": 328,
+          "heading": "## 12B. Transfer and debt integrity extensions (CHG-0007)"
+        }
+      ]
+    },
+    {
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/database/09-AUDIT-FRAUD-REPORTING-SCHEMA.md",
+      "bytes": 13129,
+      "sha256": "fc52b045f5a4f076461c78e1674d58d1393e4cbbd188bef6dc60b81c0932037f",
+      "matches_approved_playbook_inventory": true,
+      "copy": "work/dbp/sources/12.md",
+      "actual_headings": [
+        {
+          "line": 10,
+          "heading": "# DATABASE 09 \u2014 AUDIT, FRAUD & REPORTING SCHEMA"
+        },
+        {
+          "line": 11,
+          "heading": "## Audit events, transaction state events, outbox, fraud rules/signals/flags, player refs + PII vault, and reporting read-model discipline"
+        },
+        {
+          "line": 18,
+          "heading": "## 1. Purpose"
+        },
+        {
+          "line": 22,
+          "heading": "## 2. Scope / Non-goals"
+        },
+        {
+          "line": 26,
+          "heading": "## 3. `audit_events` \u2014 usage discipline"
+        },
+        {
+          "line": 36,
+          "heading": "## 4. `transaction_state_events` \u2014 the timeline"
+        },
+        {
+          "line": 40,
+          "heading": "## 5. `outbox_messages` \u2014 usage discipline"
+        },
+        {
+          "line": 44,
+          "heading": "## 6. Fraud tables"
+        },
+        {
+          "line": 54,
+          "heading": "## 7. Player refs & PII vault"
+        },
+        {
+          "line": 60,
+          "heading": "## 8. `notification_deliveries`"
+        },
+        {
+          "line": 64,
+          "heading": "## 9. Reporting read-model discipline (schema-level rules)"
+        },
+        {
+          "line": 74,
+          "heading": "## 10. Query paths and indexes"
+        },
+        {
+          "line": 86,
+          "heading": "## 11. Authorization"
+        },
+        {
+          "line": 90,
+          "heading": "## 12. Concurrency"
+        },
+        {
+          "line": 94,
+          "heading": "## 13. Observability"
+        },
+        {
+          "line": 98,
+          "heading": "## 14. Edge cases / failure modes"
+        },
+        {
+          "line": 102,
+          "heading": "## 15. Tests / acceptance criteria"
+        },
+        {
+          "line": 106,
+          "heading": "## 16. Open decisions"
+        },
+        {
+          "line": 110,
+          "heading": "## 17. Dependencies / implementation notes"
+        },
+        {
+          "line": 114,
+          "heading": "## 18. Reporting captures, revision notices and debt evidence (CHG-0007)"
+        }
+      ]
+    },
+    {
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/database/11-MIGRATION-STANDARDS.md",
+      "bytes": 13031,
+      "sha256": "d0dda38179738a89c7aa52991080e738b308acfda5610572db277778d5d1aa9f",
+      "matches_approved_playbook_inventory": true,
+      "copy": "work/dbp/sources/13.md",
+      "actual_headings": [
+        {
+          "line": 10,
+          "heading": "# DATABASE 11 \u2014 MIGRATION STANDARDS"
+        },
+        {
+          "line": 11,
+          "heading": "## How the schema evolves without breaking money, rolling deployments, or history"
+        },
+        {
+          "line": 18,
+          "heading": "## 1. Purpose"
+        },
+        {
+          "line": 22,
+          "heading": "## 2. Scope / Non-goals"
+        },
+        {
+          "line": 26,
+          "heading": "## 3. The four-phase rule"
+        },
+        {
+          "line": 50,
+          "heading": "## 4. Hard rules (migration lint enforces)"
+        },
+        {
+          "line": 64,
+          "heading": "## 5. Status-value evolution protocol"
+        },
+        {
+          "line": 89,
+          "heading": "## 6. Rollback compatibility"
+        },
+        {
+          "line": 98,
+          "heading": "## 7. Queue payload compatibility"
+        },
+        {
+          "line": 102,
+          "heading": "## 8. Migration hygiene"
+        },
+        {
+          "line": 111,
+          "heading": "## 9. Edge cases / failure modes"
+        },
+        {
+          "line": 118,
+          "heading": "## 10. Tests / acceptance criteria"
+        },
+        {
+          "line": 122,
+          "heading": "## 11. Open decisions"
+        },
+        {
+          "line": 126,
+          "heading": "## 12. Dependencies / implementation notes"
+        },
+        {
+          "line": 131,
+          "heading": "## Addendum (CHG-0005) \u2014 notes for release 1.5.0 migrations"
+        },
+        {
+          "line": 135,
+          "heading": "## 13. Release 2.0 conformance migration sequence"
+        }
+      ]
+    },
+    {
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/domains/17-REALTIME-NOTIFICATIONS.md",
+      "bytes": 10566,
+      "sha256": "187586f5814bfcae74a9328ecfaea733248618021d446236c55ffa2d3137139c",
+      "matches_approved_playbook_inventory": true,
+      "copy": "work/dbp/sources/14.md",
+      "actual_headings": [
+        {
+          "line": 10,
+          "heading": "# DOMAINS 17 \u2014 REALTIME + NOTIFICATIONS"
+        },
+        {
+          "line": 11,
+          "heading": "## Server-side realtime synchronization and the notification pipeline"
+        },
+        {
+          "line": 18,
+          "heading": "## 1. Purpose"
+        },
+        {
+          "line": 22,
+          "heading": "## 2. Authority & flow (normative)"
+        },
+        {
+          "line": 34,
+          "heading": "## 3. Event envelope (normative)"
+        },
+        {
+          "line": 53,
+          "heading": "## 4. Channels & authorization (normative)"
+        },
+        {
+          "line": 66,
+          "heading": "## 5. Delivery semantics contract (what clients must assume)"
+        },
+        {
+          "line": 70,
+          "heading": "## 6. Reconnect / reconciliation protocol (normative contract)"
+        },
+        {
+          "line": 84,
+          "heading": "## 7. Notification pipeline"
+        },
+        {
+          "line": 92,
+          "heading": "## 8. Failure modes"
+        },
+        {
+          "line": 96,
+          "heading": "## 9. Observability"
+        },
+        {
+          "line": 100,
+          "heading": "## 10. Tests / acceptance criteria"
+        },
+        {
+          "line": 104,
+          "heading": "## 11. Dependencies / implementation notes"
+        },
+        {
+          "line": 108,
+          "heading": "## 12. Release 2.0 event registry and audience rules"
+        }
+      ]
+    },
+    {
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/domains/21-AUDIT.md",
+      "bytes": 4840,
+      "sha256": "d49556eb04e0ca98407f89dae98683eae3335928f1900c3e19bc662830371ddc",
+      "matches_approved_playbook_inventory": true,
+      "copy": "work/dbp/sources/15.md",
+      "actual_headings": [
+        {
+          "line": 10,
+          "heading": "# DOMAINS 21 \u2014 AUDIT"
+        },
+        {
+          "line": 11,
+          "heading": "## The audit event model: what must be recorded, immutability, security events, retention, and access"
+        },
+        {
+          "line": 18,
+          "heading": "## 1. Purpose"
+        },
+        {
+          "line": 22,
+          "heading": "## 2. Event model"
+        },
+        {
+          "line": 26,
+          "heading": "## 3. Mandatory-audit inventory (normative)"
+        },
+        {
+          "line": 30,
+          "heading": "## 4. Immutability & self-protection"
+        },
+        {
+          "line": 34,
+          "heading": "## 5. Retention & access"
+        },
+        {
+          "line": 38,
+          "heading": "## 6. Correlation & forensics"
+        },
+        {
+          "line": 42,
+          "heading": "## 7. Observability / Tests"
+        },
+        {
+          "line": 46,
+          "heading": "## 8. Dependencies"
+        }
+      ]
+    },
+    {
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/infrastructure/03-NETWORK-AND-EDGE.md",
+      "bytes": 5716,
+      "sha256": "b967283abeea018a3e059d490a7ee38394bbb4ead7e7abbcf3fb6bb9c7245659",
+      "matches_approved_playbook_inventory": true,
+      "copy": "work/dbp/sources/16.md",
+      "actual_headings": [
+        {
+          "line": 10,
+          "heading": "# INFRASTRUCTURE 03 \u2014 NETWORK AND EDGE"
+        },
+        {
+          "line": 11,
+          "heading": "## Domains, TLS, surface exposure, IP controls, security headers at the edge, rate-limit placement, and static-asset delivery"
+        },
+        {
+          "line": 18,
+          "heading": "## 1. Surface exposure model (normative)"
+        },
+        {
+          "line": 33,
+          "heading": "## 2. TLS and domains"
+        },
+        {
+          "line": 37,
+          "heading": "## 3. Edge vs application responsibilities (normative)"
+        },
+        {
+          "line": 44,
+          "heading": "## 4. Static assets and the PWA"
+        },
+        {
+          "line": 48,
+          "heading": "## 5. Egress"
+        },
+        {
+          "line": 52,
+          "heading": "## 6. Tests / acceptance criteria"
+        },
+        {
+          "line": 56,
+          "heading": "## 7. Dependencies"
+        }
+      ]
+    },
+    {
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/infrastructure/08-OBSERVABILITY.md",
+      "bytes": 8053,
+      "sha256": "bdb83f5503f35e89f5ad0e256d3f9472ab5ff1613e92cd89c62cbdc1894c9bea",
+      "matches_approved_playbook_inventory": true,
+      "copy": "work/dbp/sources/17.md",
+      "actual_headings": [
+        {
+          "line": 10,
+          "heading": "# INFRASTRUCTURE 08 \u2014 OBSERVABILITY"
+        },
+        {
+          "line": 11,
+          "heading": "## Logs, metrics, traces, security events: correlation, the metric catalog, alert philosophy, dashboards"
+        },
+        {
+          "line": 18,
+          "heading": "## 1. Signals model"
+        },
+        {
+          "line": 22,
+          "heading": "## 2. Correlation (normative)"
+        },
+        {
+          "line": 26,
+          "heading": "## 3. Metric catalog (index \u2014 definitions in owners)"
+        },
+        {
+          "line": 30,
+          "heading": "## 4. Alert philosophy (normative)"
+        },
+        {
+          "line": 34,
+          "heading": "## 5. Dashboards"
+        },
+        {
+          "line": 38,
+          "heading": "## 6. Tests / acceptance criteria"
+        },
+        {
+          "line": 42,
+          "heading": "## 7. Dependencies"
+        },
+        {
+          "line": 49,
+          "heading": "## 8. Release 2.0 metric index"
+        },
+        {
+          "line": 53,
+          "heading": "## 9. Admission and capture alerts (CHG-0008; RW-001)"
+        }
+      ]
+    }
+  ],
+  "old046_frozen_preserved": 8865,
+  "r46_evidence_preserved": 58,
+  "r45_evidence_preserved": 51,
+  "fex03_evidence_preserved": 28,
+  "all15_A58_prefixes_single_A59": true,
+  "scoped046_acceptance_reconciled_once": true,
+  "locked_packages": 102,
+  "inspected_framework_identities": [
+    {
+      "path": "application/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Builder.php",
+      "sha256": "c4613c5480c40289af99647cd0c11ba8bc355e729e90bd18b9047c4b0c8cb9ac"
+    },
+    {
+      "path": "application/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Model.php",
+      "sha256": "ce1a8b5f13bcab6457b5d1cd0316bf957050cebbe00572df0b31a2e3c508d6a9"
+    },
+    {
+      "path": "application/vendor/laravel/framework/src/Illuminate/Database/Connection.php",
+      "sha256": "e22da1882b790121772512bf6079de0aefe1a36bc2ef23d29a93043c7c4980bf"
+    },
+    {
+      "path": "application/vendor/laravel/framework/src/Illuminate/Database/PostgresConnection.php",
+      "sha256": "4b7fd51c7d9141a89f4b9423356e5c766a1c29f375e011ef2adcfed89bb6c0b7"
+    },
+    {
+      "path": "application/vendor/laravel/framework/src/Illuminate/Database/Concerns/ManagesTransactions.php",
+      "sha256": "ef4d06e1b405485b1285b402760aa53ecb6f0a2f033025e39cc0cf58ea5c70ad"
+    },
+    {
+      "path": "application/vendor/laravel/framework/src/Illuminate/Database/Query/Grammars/PostgresGrammar.php",
+      "sha256": "9cd82829fd474aa081b0148175ee2ed42658831cb0831e64dbda69d74f003d38"
+    }
+  ],
+  "new_zip_byte_comparisons": 1276,
+  "new_zip_sha256": "eaaaa26973b72cc5885416da2e0f69a9161e23018449eb09a7beffa7eeaad4a8",
+  "scope": "Provenance and preservation only. DBP047-F01 remains OPEN; no DB/source/qualified/stage acceptance."
+}

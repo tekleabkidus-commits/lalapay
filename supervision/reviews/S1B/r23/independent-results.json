@@ -1,0 +1,98 @@
+{
+  "scope": "Original inert memory/event helpers, bounded threads and Channel codec only; no POSIX journal/fsync/material/runtime operation",
+  "cases": [
+    {
+      "case": "direct_before",
+      "thread_completed": true,
+      "backend_attempts": 1,
+      "sequence": 0,
+      "callback_count": 1,
+      "reentry": [
+        "AUDIT_JOURNAL_DISABLED"
+      ],
+      "outer": [
+        "AUDIT_JOURNAL_FAILED_OR_UNCERTAIN"
+      ],
+      "retained_lengths": []
+    },
+    {
+      "case": "direct_after",
+      "thread_completed": true,
+      "backend_attempts": 1,
+      "sequence": 0,
+      "callback_count": 1,
+      "reentry": [
+        "AUDIT_JOURNAL_DISABLED"
+      ],
+      "outer": [
+        "AUDIT_JOURNAL_FAILED_OR_UNCERTAIN"
+      ],
+      "retained_lengths": [
+        659
+      ]
+    },
+    {
+      "case": "direct_partial",
+      "thread_completed": true,
+      "backend_attempts": 1,
+      "sequence": 0,
+      "callback_count": 1,
+      "reentry": [
+        "AUDIT_JOURNAL_DISABLED"
+      ],
+      "outer": [
+        "AUDIT_JOURNAL_FAILED_OR_UNCERTAIN"
+      ],
+      "retained_lengths": [
+        31
+      ]
+    },
+    {
+      "case": "eight_writers_during_notification",
+      "all_finished_before_callback_released": true,
+      "callback_was_still_active": true,
+      "denied": 8,
+      "backend_attempts": 1,
+      "callback_count": 1,
+      "retained_lengths": [
+        31
+      ],
+      "sequence": 0,
+      "callback_error_contained": true
+    },
+    {
+      "case": "channel_begin",
+      "thread_completed": true,
+      "channel_closed": true,
+      "channel_failure_callbacks": [
+        "AUDIT_UNAVAILABLE"
+      ],
+      "journal_callbacks": 1,
+      "backend_calls": 1,
+      "retained_records": 1,
+      "journal_sequence": 0,
+      "channel_next_sequence": 1
+    },
+    {
+      "case": "channel_finish",
+      "thread_completed": true,
+      "channel_closed": true,
+      "channel_failure_callbacks": [
+        "AUDIT_UNAVAILABLE"
+      ],
+      "journal_callbacks": 1,
+      "backend_calls": 2,
+      "retained_records": 2,
+      "journal_sequence": 1,
+      "channel_next_sequence": 1
+    },
+    {
+      "case": "positive_concurrent_append",
+      "threads": 8,
+      "records": 64,
+      "global_sequence": "1..64",
+      "failure_callbacks": 0
+    }
+  ],
+  "closure": "S1B-AUD-022-F01"
+}

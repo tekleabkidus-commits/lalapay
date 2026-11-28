@@ -1,0 +1,108 @@
+SRC071-U0033 frontend/02:53
+**Data:** reference, status timeline (state events), amount requested, method, player masked ref, payment window countdown (AWAITING/none), submission block (external ref, proof thumbnail if any, submitted_at, SLA timer), snapshot notice ("player pays the account shown at assignment"), resolution outcome (confirmed amount + customization presentation, or PNF/EXPIRED/FAILED).
+UISEM-004-SRC071-U0033-F01 [field] Show the deposit reference.
+UISEM-004-SRC071-U0033-F02 [field] Show a timeline sourced from state events.
+UISEM-004-SRC071-U0033-F03 [field] Show the requested amount separately from confirmed outcomes.
+UISEM-004-SRC071-U0033-F04 [field] Show the payment method.
+UISEM-004-SRC071-U0033-F05 [privacy] Show the player reference masked.
+UISEM-004-SRC071-U0033-F06 [state] Show the payment window countdown only in the indicated waiting context, not as terminal truth.
+UISEM-004-SRC071-U0033-F07 [field] The submission block includes the external reference.
+UISEM-004-SRC071-U0033-F08 [field] The submission block can show an optional proof thumbnail under the owning Files/reveal rules.
+UISEM-004-SRC071-U0033-F09 [field] The submission block includes the submitted-at time.
+UISEM-004-SRC071-U0033-F10 [field] The submission block includes the SLA timer.
+UISEM-004-SRC071-U0033-F11 [state] Explain that payment details are the assignment snapshot.
+UISEM-004-SRC071-U0033-F12 [state] Confirmed outcomes show the actual confirmed amount and customization presentation.
+UISEM-004-SRC071-U0033-F13 [state] Resolution presentation distinguishes the named non-confirmed outcomes.
+
+SRC071-U0034 frontend/02:55
+**Actions by status** (buttons exist only where the constants map yields them; server CAS is truth):
+UISEM-004-SRC071-U0034-F01 [action] Render only the action set supplied by the owning constants map; do not derive new actions from this inventory.
+UISEM-004-SRC071-U0034-F02 [authority] The server's compare-and-swap check remains authoritative when an action races a state change.
+
+SRC071-U0035 frontend/02:56
+- `PAYMENT_SUBMITTED`: **Confirm exact** · **Confirm different amount** · **Payment not found**.
+UISEM-004-SRC071-U0035-F01 [action] PAYMENT_SUBMITTED permits the exact-confirmation entry.
+UISEM-004-SRC071-U0035-F02 [action] PAYMENT_SUBMITTED permits the different-amount confirmation entry.
+UISEM-004-SRC071-U0035-F03 [action] PAYMENT_SUBMITTED permits the payment-not-found entry.
+
+SRC071-U0036 frontend/02:57
+- All other statuses: no actions (read-only timeline).
+UISEM-004-SRC071-U0036-F01 [state] Outside the permitted submitted state, deposit details remain a read-only timeline.
+
+SRC071-U0037 frontend/02:59
+**Confirm exact dialog:** shows amount, player ref, method; explicit "I verified this exact amount arrived in my account" checkbox; submit → in-flight per `frontend/08 §6`.
+UISEM-004-SRC071-U0037-F01 [field] The exact-confirmation dialog restates the amount being confirmed.
+UISEM-004-SRC071-U0037-F02 [field] The exact-confirmation dialog restates the permitted player reference.
+UISEM-004-SRC071-U0037-F03 [field] The exact-confirmation dialog restates the method.
+UISEM-004-SRC071-U0037-F04 [action] Require explicit affirmation that this exact amount arrived in the agent account.
+UISEM-004-SRC071-U0037-F05 [state] Submitting enters the frontend/08 mutation state discipline; a clicked button is not payment success.
+
+SRC071-U0038 frontend/02:61
+**Confirm different dialog:** amount input (decimal-string field); live derived consequence line — downward: "Credits {C}; releases {R−C} back to Available"; upward: "Credits {C}; holds additional {C−R} from Available (currently {AVAILABLE})" (`domains/08 §15` requirement); `INSUFFICIENT_AVAILABLE_FLOAT` renders inline with the deposit remaining actionable (retry/exact/downward/PNF still offered — `domains/08 §4.3`). A cap-rejected increase likewise leaves the deposit actionable and its original reserved amount unchanged; show the server limit/reset details, never silently submit the smaller amount. If the player actually sent the higher amount, direct the agent to support with evidence instead of encouraging a false confirmation.
+UISEM-004-SRC071-U0038-F01 [field] The different-amount input is decimal text; no binary floating point or fabricated financial calculation.
+UISEM-004-SRC071-U0038-F02 [consequence] The downward review explains credit and released reservation using owner-authoritative consequences.
+UISEM-004-SRC071-U0038-F03 [consequence] The upward review explains credit, additional hold and current own availability using owner-authoritative consequences.
+UISEM-004-SRC071-U0038-F04 [error] Render insufficient availability inline while preserving retry, exact, downward and PNF choices where still allowed.
+UISEM-004-SRC071-U0038-F05 [error] A cap refusal leaves the deposit actionable and its original reservation unchanged.
+UISEM-004-SRC071-U0038-F06 [field] Show supplied limit and reset facts, rather than computing them in the UI.
+UISEM-004-SRC071-U0038-F07 [action] Do not substitute a smaller confirmation after a refused increase.
+UISEM-004-SRC071-U0038-F08 [action] If the higher amount was actually received, direct evidence to support instead of encouraging a false confirmation.
+
+SRC071-U0039 frontend/02:63
+**PNF dialog:** warning copy ("player will be notified; the reference stays recorded"), optional note, confirm. Post-terminal: link to Manual Deposit prefilled with related-deposit when the late-payment case applies (`domains/09 §7` entry point).
+UISEM-004-SRC071-U0039-F01 [consequence] The PNF confirmation explains notification and preservation of the reference.
+UISEM-004-SRC071-U0039-F02 [field] The PNF note is optional.
+UISEM-004-SRC071-U0039-F03 [action] Require confirmation of the PNF action.
+UISEM-004-SRC071-U0039-F04 [action] After a terminal late-payment case, offer the source-authorized related manual-deposit entry; its grant/eligibility gates still apply.
+
+SRC071-U0040 frontend/02:65
+**Errors:** 409s auto-refresh the record (stale tab convergence, `frontend/06 §5`); expiry-while-open flips the screen live to EXPIRED.
+UISEM-004-SRC071-U0040-F01 [error] A conflict refetches current deposit truth; this is not permission to resubmit automatically.
+UISEM-004-SRC071-U0040-F02 [state] If expiry occurs while open, show the current expired state and retire stale available actions.
+
+SRC071-U0042 frontend/02:69
+**Data:** reference, status timeline, amount, method, payout destination card (unmasked to the current assignee only — reveal component, audited; holder name + match guidance where tenant enforces `domains/10 §9.2`), assignment_version (internal; drives actions), redirect-count context per tenant handover policy (`domains/10 §6.4`), reason picker data (live reasons with versions + shown action, `domains/11 §6`).
+UISEM-004-SRC071-U0042-F01 [field] Show the withdrawal reference.
+UISEM-004-SRC071-U0042-F02 [field] Show its status timeline.
+UISEM-004-SRC071-U0042-F03 [field] Show the authoritative withdrawal amount.
+UISEM-004-SRC071-U0042-F04 [field] Show its payment method.
+UISEM-004-SRC071-U0042-F05 [privacy] Only the current assignee receives the unmasked payout destination through audited reveal.
+UISEM-004-SRC071-U0042-F06 [field] Show holder name and the applicable matching guidance where tenant policy enforces it.
+UISEM-004-SRC071-U0042-F07 [internal] Carry assignment version for action correctness without exposing it as product copy.
+UISEM-004-SRC071-U0042-F08 [field] Show redirection context under the tenant handover policy.
+UISEM-004-SRC071-U0042-F09 [field] Use current live reasons in the reason picker.
+UISEM-004-SRC071-U0042-F10 [field] Retain each reason's supplied version for action correctness.
+UISEM-004-SRC071-U0042-F11 [field] Show the resulting action supplied for each reason.
+
+SRC071-U0044 frontend/02:72
+- `AGENT_ASSIGNED`: **Start processing** · **Report issue** (reason picker → shows resulting CANCEL/REDIRECT before submit).
+UISEM-004-SRC071-U0044-F01 [action] AGENT_ASSIGNED exposes Start processing according to the owner state map.
+UISEM-004-SRC071-U0044-F02 [action] AGENT_ASSIGNED exposes Report issue through the reason picker.
+UISEM-004-SRC071-U0044-F03 [consequence] Show whether the selected reason cancels or redirects before submission.
+
+SRC071-U0045 frontend/02:73
+- `PROCESSING`: **Enter payout reference** (→ claim) · **Report issue** — destructive picks from PROCESSING interpose the §16.16 dialog verbatim-equivalent (`domains/10 §7`): *"Have you already sent money for this withdrawal? If yes, do not cancel or redirect. Enter the payout transaction reference instead."* with explicit "I have NOT sent money" confirmation required to proceed.
+UISEM-004-SRC071-U0045-F01 [action] PROCESSING exposes claim entry through the payout reference.
+UISEM-004-SRC071-U0045-F02 [action] PROCESSING also offers the mapped issue-report entry.
+UISEM-004-SRC071-U0045-F03 [consequence] Before a destructive PROCESSING choice, ask whether money was already sent and direct a sent-money case to the payout reference.
+UISEM-004-SRC071-U0045-F04 [action] Require explicit no-money-sent affirmation to continue with cancellation or redirection.
+
+SRC071-U0046 frontend/02:74
+- `PAYOUT_CLAIMED`+ / `FROZEN_FOR_REVIEW`: read-only ("being finalized" / generic locked card; frozen shows no investigation detail to the agent beyond locked status).
+UISEM-004-SRC071-U0046-F01 [state] Claimed-and-later views are read-only with finalization language as provided by the owner map.
+UISEM-004-SRC071-U0046-F02 [state] Frozen agent detail is a generic locked card.
+UISEM-004-SRC071-U0046-F03 [privacy] The agent must not receive investigation detail beyond locked status.
+
+SRC071-U0047 frontend/02:76
+**Claim dialog:** payout reference input (mandatory; method-format hint), optional proof, "reference must be the real transaction ID — duplicates are rejected" notice; `EXTERNAL_REFERENCE_ALREADY_USED` renders as a hard inline error with support guidance.
+UISEM-004-SRC071-U0047-F01 [field] Claim requires a payout reference and the method's format hint.
+UISEM-004-SRC071-U0047-F02 [field] Claim proof is optional under this source contract; the owning Files API still controls upload handling.
+UISEM-004-SRC071-U0047-F03 [consequence] Tell the agent to use the real transaction ID and warn that duplicates are rejected.
+UISEM-004-SRC071-U0047-F04 [error] A duplicate is a hard inline error with support guidance.
+
+SRC071-U0048 frontend/02:78
+**Reason picker:** grouped by category; each row shows label + resulting action chip; on 409 `REASON_CONFIGURATION_CHANGED`: re-fetch, re-render, explicit re-confirmation (never auto-resubmit — `domains/11 §6.6`).
+UISEM-004-SRC071-U0048-F01 [field] Group reasons by their supplied category.
+UISEM-004-SRC071-U0048-F02 [field] Each reason shows its label and resulting action.
+UISEM-004-SRC071-U0048-F03 [error] On this 409, refetch reason configuration and rerender it.
+UISEM-004-SRC071-U0048-F04 [action] Require fresh review of the changed reason facts; never auto-resubmit.

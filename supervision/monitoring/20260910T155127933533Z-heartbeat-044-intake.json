@@ -1,0 +1,31 @@
+{
+  "at_utc": "2026-09-10T15:51:27.933533+00:00",
+  "automation_id": "supervise-lalapay-delivery",
+  "type": "044_ARCHIVE_ALIAS_IDENTITY_INTAKE",
+  "handoffs": {
+    "E0": {
+      "path": "claude-codex-stage-kit-1.0.1/engineering/E00/SESSION-HANDOFF.md",
+      "sha256": "e93ce69b6670bc3e4648dd28dc71de1c41edc593fe5a320904fc082e99ef6db2"
+    },
+    "U0": {
+      "path": "claude-codex-stage-kit-1.0.1/ui/U00/SESSION-HANDOFF.md",
+      "sha256": "7470d9213607ad4cb0e80585435df4fe23ca5e7018324f1a49c865ecddd46185"
+    }
+  },
+  "source_plan_runbook": "Previously read full bodies; current hashes unchanged.",
+  "request044_verified": 1226,
+  "request044_sha256": "2f5b09e841900f26ba1210a2e40c0c991c3c193d5347f340d56168b40477e4dc",
+  "verifier_change": {
+    "path": "supervision/tooling/verify_manifest.py",
+    "sha256": "4966e66f7860c446d770ad0a22957521326d510d27174cab3b1e0a4e79476fa1",
+    "scope": "Explicit optional --entry-path-key archivePath, default path unchanged; validate unique/in-base logical and physical identities. Needed for author-declared short aliases. No source/application/test changes.",
+    "controls": "supervision/monitoring/manifest-alias-controls-20260910T155027022925Z/RESULTS.json",
+    "control_result": "Six PASS: legacy/alias positives, escape/physical collision/logical collision/changed bytes rejected."
+  },
+  "review_states": "S1A idle awaits B050; B050 active; S2A active/read-onlyP2; B044 active cursor14.",
+  "actions": "No duplicate reviewer request or new ports.",
+  "notification": "DONT_NOTIFY",
+  "stage_acceptance": "NOT_GRANTED",
+  "control_before_sha256": "762a7226c5e853bc1492c4ca800e5d2bae2a7d34980d436d63011d7bfe52b499",
+  "control_after_sha256": "1fd4692f57faebc7c883a3f2eb4a0b716c69f131f78e9bfda604c744ab900fa5"
+}

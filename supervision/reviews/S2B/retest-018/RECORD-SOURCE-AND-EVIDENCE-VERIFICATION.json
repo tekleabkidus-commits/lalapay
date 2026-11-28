@@ -1,0 +1,747 @@
+{
+  "created_at_utc": "2026-09-09T06:33:25.185173+00:00",
+  "records": [
+    {
+      "path": "delivery/ui/U00/EXECUTION.md",
+      "REQ017_prefix_preserved": true,
+      "append_bytes": 5912,
+      "sha256": "0242979272c88d195e7d19586cc771033dc1549a6f20ecb0929f7fc53b5eecd1"
+    },
+    {
+      "path": "claude-codex-stage-kit-1.0.1/ui/U00/SESSION-HANDOFF.md",
+      "REQ017_prefix_preserved": true,
+      "append_bytes": 5912,
+      "sha256": "9563b7706ae4e5c605c226ef743b762b6dbcfd2fa3a36b2305fbdabe3aa13554"
+    },
+    {
+      "path": "delivery/ui/U00/U0.01/EXECUTION.md",
+      "REQ017_prefix_preserved": true,
+      "append_bytes": 5929,
+      "sha256": "9faf7d0194ff500b8af2dab3bef535cf992139ace32d30ef8ad6b4f569362495"
+    },
+    {
+      "path": "claude-codex-stage-kit-1.0.1/ui/U00/U0.01/SESSION-HANDOFF.md",
+      "REQ017_prefix_preserved": true,
+      "append_bytes": 5929,
+      "sha256": "7711bd54fd1b01bbf17f9761b811a759881c0d471d3eef4a5fc88d3b074c9228"
+    },
+    {
+      "path": "delivery/ui/U00/U0.02/EXECUTION.md",
+      "REQ017_prefix_preserved": true,
+      "append_bytes": 5937,
+      "sha256": "8ffa5515ca5a47e2ba796315a0d98841bb70ead128172980ee90c6d001ad1287"
+    },
+    {
+      "path": "claude-codex-stage-kit-1.0.1/ui/U00/U0.02/SESSION-HANDOFF.md",
+      "REQ017_prefix_preserved": true,
+      "append_bytes": 5937,
+      "sha256": "0cf51d3409487568d84714ec2f9141160c357799ef85e87a635700ef37c54b72"
+    },
+    {
+      "path": "delivery/ui/U00/U0.03/EXECUTION.md",
+      "REQ017_prefix_preserved": true,
+      "append_bytes": 5912,
+      "sha256": "6244e7991c2a4f8b3daaf94afb4e47a4ccbc82b9c8cdc9c305b1c43bc5c022da"
+    },
+    {
+      "path": "claude-codex-stage-kit-1.0.1/ui/U00/U0.03/SESSION-HANDOFF.md",
+      "REQ017_prefix_preserved": true,
+      "append_bytes": 5912,
+      "sha256": "ce60bc9b6107a3f1c3e64da67fed9d5d975c0073d5699866610ff55f5e344de0"
+    },
+    {
+      "path": "delivery/ui/U00/U0.04/EXECUTION.md",
+      "REQ017_prefix_preserved": true,
+      "append_bytes": 5922,
+      "sha256": "99e50b5b4bd541f9f44220c49b3aeeb530fcbdf7b7efa422ac6a490224a303ab"
+    },
+    {
+      "path": "claude-codex-stage-kit-1.0.1/ui/U00/U0.04/SESSION-HANDOFF.md",
+      "REQ017_prefix_preserved": true,
+      "append_bytes": 5922,
+      "sha256": "0c5f78902bceed2ecc8142cbce9f317e61abf17717b34e16c7b52ab18abdc8ec"
+    }
+  ],
+  "paired_appends": 5,
+  "B017_evidence_files": 809,
+  "frontend_inputs": 105,
+  "frontend_deltas": [
+    {
+      "path": "frontend/apps/agent-portal/src/WithdrawalExamples.tsx",
+      "state": "CHANGED",
+      "old_sha256": "906a5f2da4d775f5ee8af2052b40364934915be50e6ebd3f5871ffcd6e0319e0",
+      "sha256": "aae127b2137404cac7c38360c126053b4b67391ddf9317dd85d6583faa4b8905"
+    },
+    {
+      "path": "frontend/tests/browser/withdrawal-dialogs.spec.ts",
+      "state": "CHANGED",
+      "old_sha256": "a4fa444605b010b9b46f0ab32d8aeecf065b56ce2994f710b86770ada29aa7be",
+      "sha256": "4193787fbd72a92aec8f0030c78a8321dfad7787494efe1b77592e468671e57f"
+    }
+  ],
+  "normalized_code_change": "only t('bank') added to ownerContext; old test text remains a prefix with two new parameterized cases; both changed files also LF-to-CRLF",
+  "producer_runs": [
+    {
+      "run": "baseline-20260909T061028Z",
+      "inputs": 106,
+      "command_exits": [
+        0,
+        1
+      ],
+      "browser_stats": {
+        "startTime": "2026-09-09T06:10:32.686Z",
+        "duration": 15848.868,
+        "expected": 0,
+        "skipped": 0,
+        "unexpected": 2,
+        "flaky": 0
+      }
+    },
+    {
+      "run": "20260909T061144Z",
+      "inputs": 105,
+      "command_exits": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "browser_stats": {
+        "startTime": "2026-09-09T06:12:00.745Z",
+        "duration": 200351.52300000002,
+        "expected": 109,
+        "skipped": 0,
+        "unexpected": 0,
+        "flaky": 0
+      }
+    }
+  ],
+  "source_erratum": {
+    "frozen017ManifestSha256": "bed17e3905fda9cad7ec8f2b3e9cd2647afb7d1efb2bb2e637b4742477ec71d3",
+    "prosePath": "supervision/requests/S2A/S2A-REQ-017/snapshot/delivery/ui/U00/preparation-017/FIELD-CONTRACT.md",
+    "proseSha256": "a66a8615355a2e6296afd916d695a34743611bb08040eeaabf31d4f47f7f3021",
+    "correctImplementationPath": "supervision/requests/S2A/S2A-REQ-017/snapshot/frontend/apps/agent-portal/src/withdrawal-fixtures.ts",
+    "correctImplementationSha256": "7c79fe2b13ac7c84967bf98580738f1654360ddd7dd4697cbd98eee0458dd3df",
+    "correctCodes": [
+      "ACCOUNT_NAME_MISMATCH_WITH_DEPOSIT",
+      "INVALID_ACCOUNT_NUMBER",
+      "ACCOUNT_NOT_FOUND"
+    ],
+    "exactSourceRows": [
+      {
+        "unitId": "SRC049-U0033",
+        "docId": "domains/11",
+        "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/domains/11-WITHDRAWAL-REASON-ENGINE.md",
+        "fileSha256": "99fa3bf780d468c1a890da068cc6d87ba4b2d8acae3d593debe74d1eb76b9911",
+        "startLine": 74,
+        "endLine": 74,
+        "text": "| `ACCOUNT_NAME_MISMATCH_WITH_DEPOSIT` | CANCEL | PLAYER_DETAILS | NONE |",
+        "textSha256": "2e45391942e1eb1d60da8d20783a91b26999292e5cc56a5ab1054e59b0996384"
+      },
+      {
+        "unitId": "SRC049-U0034",
+        "docId": "domains/11",
+        "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/domains/11-WITHDRAWAL-REASON-ENGINE.md",
+        "fileSha256": "99fa3bf780d468c1a890da068cc6d87ba4b2d8acae3d593debe74d1eb76b9911",
+        "startLine": 75,
+        "endLine": 75,
+        "text": "| `INVALID_ACCOUNT_NUMBER` | CANCEL | PLAYER_DETAILS | NONE |",
+        "textSha256": "512d00623d0f225be55dd227022ac619a8f3bd46940f6f19d4153091cd202528"
+      },
+      {
+        "unitId": "SRC049-U0035",
+        "docId": "domains/11",
+        "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/domains/11-WITHDRAWAL-REASON-ENGINE.md",
+        "fileSha256": "99fa3bf780d468c1a890da068cc6d87ba4b2d8acae3d593debe74d1eb76b9911",
+        "startLine": 76,
+        "endLine": 76,
+        "text": "| `ACCOUNT_NOT_FOUND` | CANCEL | PLAYER_DETAILS | NONE |",
+        "textSha256": "a7b374763d89507f39b3289ac91af8c0ea6fa156dcc8e618f43e487d73606574"
+      }
+    ],
+    "correction": "PROTECTED-REASON-ERRATUM.md",
+    "softwareDelta": [],
+    "B017Disposition": "PENDING_INDEPENDENT_REVIEW"
+  },
+  "erratum_metadata_qualification": "B017Disposition PENDING_INDEPENDENT_REVIEW is retained historical pre-final metadata; the current B017 disposition and hashes appear separately.",
+  "independent_browser": {
+    "startTime": "2026-09-09T06:21:08.624Z",
+    "duration": 199086.85100000002,
+    "expected": 109,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  },
+  "independent_probes": [
+    {
+      "run": "independent-probes",
+      "stats": {
+        "startTime": "2026-09-09T06:21:56.570Z",
+        "duration": 22930.575,
+        "expected": 8,
+        "skipped": 0,
+        "unexpected": 0,
+        "flaky": 0
+      },
+      "command": {
+        "command": [
+          "node.exe",
+          "node_modules/@playwright/test/cli.js",
+          "test",
+          "--config=reviewer.playwright.config.ts"
+        ],
+        "cwd": "C:\\Users\\Kidus\\Documents\\ChatGPT\\Lapay\\supervision\\reviews\\S2B\\retest-018\\frontend",
+        "start_utc": "2026-09-09T06:21:55.286688+00:00",
+        "end_utc": "2026-09-09T06:22:19.527878+00:00",
+        "exit_code": 0,
+        "stdout_sha256": "f67eae08113cbb071f3e62422179d206479d3ada33fb21fb410c6439ad25deea",
+        "stderr_sha256": "017692cd0e40566524a01a46eac0b52f477d7a74efc562d834fa8799300ef73a"
+      },
+      "tests": [
+        {
+          "title": "issue: payment method copy replacement must invalidate reviewed consent",
+          "status": "passed",
+          "errors": [],
+          "attachments": [
+            {
+              "name": "payment-method-copy-reproduction",
+              "sha256": "1988cb2b9f130400b96cba024311a0b72393db9d2aafa940d43eb0c686678113",
+              "value": {
+                "kind": "issue",
+                "before": "Review the configured outcomeHave you already sent money for this withdrawal? If yes, do not cancel or redirect. Enter the payout transaction reference instead. This configured reason redirects the withdrawal to a new eligible agent, excluding prior assignees. If permitted handovers are exhausted or no eligible replacement is available, it proceeds to cancellation.WD-LOCAL-PROCESSING \u00b7 2,500.00 ETB\u2022\u2022\u2022\u2022 1234 \u00b7 Bank transferEnter payout reference insteadReason for reporting an issuePlayer detailsInvalid account number Cancel withdrawalAgentAgent unable to process Redirect withdrawalOptional review noteKeep this note with the reason being reviewed.Have you already sent money for this withdrawal? If yes, do not cancel or redirect. Enter the payout transaction reference instead. This configured reason redirects the withdrawal to a new eligible agent, excluding prior assignees. If permitted handovers are exhausted or no eligible replacement is available, it proceeds to cancellation.I have NOT sent money.This local review sends no command or audit event. Live actions require current assignment, versions and an audit record.CancelComplete local withdrawal review",
+                "state": {
+                  "checked": false,
+                  "disabled": true,
+                  "focused": "Cancel",
+                  "after": "Review the configured outcomeHave you already sent money for this withdrawal? If yes, do not cancel or redirect. Enter the payout transaction reference instead. This configured reason redirects the withdrawal to a new eligible agent, excluding prior assignees. If permitted handovers are exhausted or no eligible replacement is available, it proceeds to cancellation.WD-LOCAL-PROCESSING \u00b7 2,500.00 ETB\u2022\u2022\u2022\u2022 1234 \u00b7 Current payment methodEnter payout reference insteadReason for reporting an issuePlayer detailsInvalid account number Cancel withdrawalAgentAgent unable to process Redirect withdrawalOptional review noteKeep this note with the reason being reviewed.Have you already sent money for this withdrawal? If yes, do not cancel or redirect. Enter the payout transaction reference instead. This configured reason redirects the withdrawal to a new eligible agent, excluding prior assignees. If permitted handovers are exhausted or no eligible replacement is available, it proceeds to cancellation.I have NOT sent money.This local review sends no command or audit event. Live actions require current assignment, versions and an audit record.CancelComplete local withdrawal review"
+                },
+                "completion": ""
+              }
+            },
+            {
+              "name": "console-and-mutations",
+              "sha256": "b35cd0a9afa7f3ee66017cd61a7a781a427a8c683203715111d050e8dd407cb5",
+              "value": {
+                "errors": [],
+                "requests": []
+              }
+            }
+          ]
+        },
+        {
+          "title": "claim: payment method copy replacement must invalidate reviewed consent",
+          "status": "passed",
+          "errors": [],
+          "attachments": [
+            {
+              "name": "payment-method-copy-reproduction",
+              "sha256": "fa7a6811d0e873dceec8ce72385c0fca837a25c3b5e82db0409edee6ab8e28ec",
+              "value": {
+                "kind": "claim",
+                "before": "Enter payout transaction referenceA payout claim records the real external transaction reference for provider finalization. It does not credit float before finality.WD-LOCAL-PROCESSING \u00b7 2,500.00 ETB\u2022\u2022\u2022\u2022 1234 \u00b7 Bank transferPayout transaction reference *Use the transaction ID shown by the payment method, including any letters or separators.The reference must be the real transaction ID. Duplicates are rejected.Proof is optional in this supplied example. No upload or preview is connected.A payout claim records the real external transaction reference for provider finalization. It does not credit float before finality.I entered the real transaction reference for the payout I sent.This local review sends no command or audit event. Live actions require current assignment, versions and an audit record.CancelComplete local withdrawal review",
+                "state": {
+                  "checked": false,
+                  "disabled": true,
+                  "focused": "Cancel",
+                  "after": "Enter payout transaction referenceA payout claim records the real external transaction reference for provider finalization. It does not credit float before finality.WD-LOCAL-PROCESSING \u00b7 2,500.00 ETB\u2022\u2022\u2022\u2022 1234 \u00b7 Current payment methodPayout transaction reference *Use the transaction ID shown by the payment method, including any letters or separators.The reference must be the real transaction ID. Duplicates are rejected.Proof is optional in this supplied example. No upload or preview is connected.A payout claim records the real external transaction reference for provider finalization. It does not credit float before finality.I entered the real transaction reference for the payout I sent.This local review sends no command or audit event. Live actions require current assignment, versions and an audit record.CancelComplete local withdrawal review"
+                },
+                "completion": ""
+              }
+            },
+            {
+              "name": "console-and-mutations",
+              "sha256": "b35cd0a9afa7f3ee66017cd61a7a781a427a8c683203715111d050e8dd407cb5",
+              "value": {
+                "errors": [],
+                "requests": []
+              }
+            }
+          ]
+        },
+        {
+          "title": "issue: private versions, destination and material consequence reset; harmless copy and result stay current",
+          "status": "passed",
+          "errors": [],
+          "attachments": [
+            {
+              "name": "material-resets",
+              "sha256": "9f5d8540103ae5537300bb795bdd77951e72b931bfd36aa536478b80f2934954",
+              "value": [
+                {
+                  "patch": {
+                    "resourceVersion": "B-private-resource-2"
+                  }
+                },
+                {
+                  "patch": {
+                    "resourceVersion": "1"
+                  }
+                },
+                {
+                  "patch": {
+                    "assignmentVersion": "B-private-assignment-2"
+                  }
+                },
+                {
+                  "patch": {
+                    "assignmentVersion": "1"
+                  }
+                },
+                {
+                  "patch": {
+                    "maskedDestination": "\u2022\u2022\u2022\u2022 9876"
+                  }
+                },
+                {
+                  "patch": {
+                    "maskedDestination": "\u2022\u2022\u2022\u2022 1234"
+                  }
+                },
+                {
+                  "copy": {
+                    "redirectConsequence": "Current consequence"
+                  }
+                },
+                {
+                  "copy": {}
+                },
+                {
+                  "copy": {
+                    "unpaidAffirmation": "Current affirmation"
+                  }
+                },
+                {
+                  "copy": {}
+                }
+              ]
+            },
+            {
+              "name": "console-and-mutations",
+              "sha256": "b35cd0a9afa7f3ee66017cd61a7a781a427a8c683203715111d050e8dd407cb5",
+              "value": {
+                "errors": [],
+                "requests": []
+              }
+            }
+          ]
+        },
+        {
+          "title": "claim: private versions, destination and material consequence reset; harmless copy and result stay current",
+          "status": "passed",
+          "errors": [],
+          "attachments": [
+            {
+              "name": "material-resets",
+              "sha256": "c0618fd811ef7a4319ab6fb9d9d51e39a194336b76d3ea1af6b3a29a8e52e43c",
+              "value": [
+                {
+                  "patch": {
+                    "resourceVersion": "B-private-resource-2"
+                  }
+                },
+                {
+                  "patch": {
+                    "resourceVersion": "1"
+                  }
+                },
+                {
+                  "patch": {
+                    "assignmentVersion": "B-private-assignment-2"
+                  }
+                },
+                {
+                  "patch": {
+                    "assignmentVersion": "1"
+                  }
+                },
+                {
+                  "patch": {
+                    "maskedDestination": "\u2022\u2022\u2022\u2022 9876"
+                  }
+                },
+                {
+                  "patch": {
+                    "maskedDestination": "\u2022\u2022\u2022\u2022 1234"
+                  }
+                },
+                {
+                  "copy": {
+                    "claimConsequence": "Current consequence"
+                  }
+                },
+                {
+                  "copy": {}
+                },
+                {
+                  "copy": {
+                    "claimAffirmation": "Current affirmation"
+                  }
+                },
+                {
+                  "copy": {}
+                }
+              ]
+            },
+            {
+              "name": "console-and-mutations",
+              "sha256": "b35cd0a9afa7f3ee66017cd61a7a781a427a8c683203715111d050e8dd407cb5",
+              "value": {
+                "errors": [],
+                "requests": []
+              }
+            }
+          ]
+        },
+        {
+          "title": "current reason labels and inactive-reverted rows reset consent without exposing protected invalid outcomes",
+          "status": "passed",
+          "errors": [],
+          "attachments": [
+            {
+              "name": "console-and-mutations",
+              "sha256": "b35cd0a9afa7f3ee66017cd61a7a781a427a8c683203715111d050e8dd407cb5",
+              "value": {
+                "errors": [],
+                "requests": []
+              }
+            }
+          ]
+        },
+        {
+          "title": "each reference edit or revert clears consent and preserves the exact native draft; duplicate and missing proof block synthetic clicks",
+          "status": "passed",
+          "errors": [],
+          "attachments": [
+            {
+              "name": "console-and-mutations",
+              "sha256": "b35cd0a9afa7f3ee66017cd61a7a781a427a8c683203715111d050e8dd407cb5",
+              "value": {
+                "errors": [],
+                "requests": []
+              }
+            }
+          ]
+        },
+        {
+          "title": "issue: revoked scope removes DOM data and drafts; claimed/frozen removes review actions",
+          "status": "passed",
+          "errors": [],
+          "attachments": [
+            {
+              "name": "console-and-mutations",
+              "sha256": "b35cd0a9afa7f3ee66017cd61a7a781a427a8c683203715111d050e8dd407cb5",
+              "value": {
+                "errors": [],
+                "requests": []
+              }
+            }
+          ]
+        },
+        {
+          "title": "claim: revoked scope removes DOM data and drafts; claimed/frozen removes review actions",
+          "status": "passed",
+          "errors": [],
+          "attachments": [
+            {
+              "name": "console-and-mutations",
+              "sha256": "b35cd0a9afa7f3ee66017cd61a7a781a427a8c683203715111d050e8dd407cb5",
+              "value": {
+                "errors": [],
+                "requests": []
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "run": "independent-fallback-probes",
+      "stats": {
+        "startTime": "2026-09-09T06:29:17.590Z",
+        "duration": 17351.923,
+        "expected": 0,
+        "skipped": 0,
+        "unexpected": 2,
+        "flaky": 0
+      },
+      "command": {
+        "command": [
+          "node.exe",
+          "node_modules/@playwright/test/cli.js",
+          "test",
+          "--config=reviewer.fallback.config.ts"
+        ],
+        "cwd": "C:\\Users\\Kidus\\Documents\\ChatGPT\\Lapay\\supervision\\reviews\\S2B\\retest-018\\frontend",
+        "start_utc": "2026-09-09T06:29:17.043546+00:00",
+        "end_utc": "2026-09-09T06:29:34.968914+00:00",
+        "exit_code": 1,
+        "stdout_sha256": "0d9a244e3297048db05da9bfca9353793c5829414a2d4db9924f637692d9852d",
+        "stderr_sha256": "d8285c2733eccc9c58f2f6dfa7e7f26167ac7aff7723452d704362cc73afdacc"
+      },
+      "tests": [
+        {
+          "title": "issue: actual empty and blank copy fallback resets only material method changes",
+          "status": "failed",
+          "errors": [
+            "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeChecked\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator:  getByRole('dialog').getByRole('checkbox')\nExpected: checked\nReceived: unchecked\nTimeout:  5000ms\n\nCall log:\n\u001b[2m  - Expect \"toBeChecked\" getByRole('dialog').getByRole('checkbox') with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for getByRole('dialog').getByRole('checkbox')\u001b[22m\n\u001b[2m    14 \u00d7 locator resolved to <input type=\"checkbox\"/>\u001b[22m\n\u001b[2m       - unexpected value \"unchecked\"\u001b[22m\n\n\n  13 |  }\n  14 |  await check.check();await field.focus();\n> 15 |  for(const copy of [{},{bank:''},{bank:'Bank transfer',resultLabel:'Current result label'},{}]){await update(page,{copy});await expect(check).toBeChecked();await expect(confirm(page)).toBeEnabled();await expect(field).toBeFocused();await expect(field).toHaveValue('B018 / \u1263\u1295\u12ad-001');rows.push({copy,preserved:true});}\n     |                                                                                                                                               ^\n  16 |  await confirm(page).click();await expect(dialog(page)).not.toBeVisible();await expect(section(page).getByRole('button',{name:kind==='issue'?'Review report issue':'Review payout reference',exact:true})).toBeFocused();await expect(section(page).getByRole('status')).toContainText('was reviewed locally');await info.attach('fallback-observations',{body:JSON.stringify(rows),contentType:'application/json'});\n  17 | });\n  18 |\n    at C:\\Users\\Kidus\\Documents\\ChatGPT\\Lapay\\supervision\\reviews\\S2B\\retest-018\\frontend\\reviewer-fallback-tests\\fallback.spec.ts:15:143"
+          ],
+          "attachments": [
+            {
+              "name": "console-and-mutations",
+              "sha256": "b35cd0a9afa7f3ee66017cd61a7a781a427a8c683203715111d050e8dd407cb5",
+              "value": {
+                "errors": [],
+                "requests": []
+              }
+            }
+          ]
+        },
+        {
+          "title": "claim: actual empty and blank copy fallback resets only material method changes",
+          "status": "failed",
+          "errors": [
+            "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeChecked\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator:  getByRole('dialog').getByRole('checkbox')\nExpected: checked\nReceived: unchecked\nTimeout:  5000ms\n\nCall log:\n\u001b[2m  - Expect \"toBeChecked\" getByRole('dialog').getByRole('checkbox') with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for getByRole('dialog').getByRole('checkbox')\u001b[22m\n\u001b[2m    14 \u00d7 locator resolved to <input type=\"checkbox\"/>\u001b[22m\n\u001b[2m       - unexpected value \"unchecked\"\u001b[22m\n\n\n  13 |  }\n  14 |  await check.check();await field.focus();\n> 15 |  for(const copy of [{},{bank:''},{bank:'Bank transfer',resultLabel:'Current result label'},{}]){await update(page,{copy});await expect(check).toBeChecked();await expect(confirm(page)).toBeEnabled();await expect(field).toBeFocused();await expect(field).toHaveValue('B018 / \u1263\u1295\u12ad-001');rows.push({copy,preserved:true});}\n     |                                                                                                                                               ^\n  16 |  await confirm(page).click();await expect(dialog(page)).not.toBeVisible();await expect(section(page).getByRole('button',{name:kind==='issue'?'Review report issue':'Review payout reference',exact:true})).toBeFocused();await expect(section(page).getByRole('status')).toContainText('was reviewed locally');await info.attach('fallback-observations',{body:JSON.stringify(rows),contentType:'application/json'});\n  17 | });\n  18 |\n    at C:\\Users\\Kidus\\Documents\\ChatGPT\\Lapay\\supervision\\reviews\\S2B\\retest-018\\frontend\\reviewer-fallback-tests\\fallback.spec.ts:15:143"
+          ],
+          "attachments": [
+            {
+              "name": "console-and-mutations",
+              "sha256": "b35cd0a9afa7f3ee66017cd61a7a781a427a8c683203715111d050e8dd407cb5",
+              "value": {
+                "errors": [],
+                "requests": []
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "run": "independent-fallback-probes-02",
+      "stats": {
+        "startTime": "2026-09-09T06:30:52.930Z",
+        "duration": 6071.3910000000005,
+        "expected": 2,
+        "skipped": 0,
+        "unexpected": 0,
+        "flaky": 0
+      },
+      "command": {
+        "command": [
+          "node.exe",
+          "node_modules/@playwright/test/cli.js",
+          "test",
+          "--config=reviewer.fallback.02.config.ts"
+        ],
+        "cwd": "C:\\Users\\Kidus\\Documents\\ChatGPT\\Lapay\\supervision\\reviews\\S2B\\retest-018\\frontend",
+        "start_utc": "2026-09-09T06:30:52.421400+00:00",
+        "end_utc": "2026-09-09T06:30:59.034545+00:00",
+        "exit_code": 0,
+        "stdout_sha256": "13c65cea858d674aa5c084e0e9058ba4d55e2266b52d07a4dd0aa653c833bfae",
+        "stderr_sha256": "ef84273811ccc533122b2b2213af6cf894a6059d7df138cb14121de3b9095b5f"
+      },
+      "tests": [
+        {
+          "title": "issue: actual empty fallback and explicit blank method reset only material changes",
+          "status": "passed",
+          "errors": [],
+          "attachments": [
+            {
+              "name": "fallback-observations",
+              "sha256": "316663d54e710634bcdf8cf479d10e33f85db163c01b00332f2d4303cd66e8d9",
+              "value": [
+                {
+                  "copy": {
+                    "bank": "Current payment method"
+                  },
+                  "reset": true
+                },
+                {
+                  "copy": {},
+                  "reset": true
+                },
+                {
+                  "copy": {
+                    "bank": "Current payment method"
+                  },
+                  "reset": true
+                },
+                {
+                  "copy": {
+                    "bank": ""
+                  },
+                  "reset": true
+                },
+                {
+                  "copy": {
+                    "bank": "Current payment method"
+                  },
+                  "reset": true
+                },
+                {
+                  "copy": {
+                    "bank": "Bank transfer"
+                  },
+                  "reset": true
+                },
+                {
+                  "copy": {},
+                  "preserved": true
+                },
+                {
+                  "copy": {
+                    "bank": "Bank transfer",
+                    "resultLabel": "Current result label"
+                  },
+                  "preserved": true
+                },
+                {
+                  "copy": {},
+                  "preserved": true
+                }
+              ]
+            },
+            {
+              "name": "console-and-mutations",
+              "sha256": "b35cd0a9afa7f3ee66017cd61a7a781a427a8c683203715111d050e8dd407cb5",
+              "value": {
+                "errors": [],
+                "requests": []
+              }
+            }
+          ]
+        },
+        {
+          "title": "claim: actual empty fallback and explicit blank method reset only material changes",
+          "status": "passed",
+          "errors": [],
+          "attachments": [
+            {
+              "name": "fallback-observations",
+              "sha256": "316663d54e710634bcdf8cf479d10e33f85db163c01b00332f2d4303cd66e8d9",
+              "value": [
+                {
+                  "copy": {
+                    "bank": "Current payment method"
+                  },
+                  "reset": true
+                },
+                {
+                  "copy": {},
+                  "reset": true
+                },
+                {
+                  "copy": {
+                    "bank": "Current payment method"
+                  },
+                  "reset": true
+                },
+                {
+                  "copy": {
+                    "bank": ""
+                  },
+                  "reset": true
+                },
+                {
+                  "copy": {
+                    "bank": "Current payment method"
+                  },
+                  "reset": true
+                },
+                {
+                  "copy": {
+                    "bank": "Bank transfer"
+                  },
+                  "reset": true
+                },
+                {
+                  "copy": {},
+                  "preserved": true
+                },
+                {
+                  "copy": {
+                    "bank": "Bank transfer",
+                    "resultLabel": "Current result label"
+                  },
+                  "preserved": true
+                },
+                {
+                  "copy": {},
+                  "preserved": true
+                }
+              ]
+            },
+            {
+              "name": "console-and-mutations",
+              "sha256": "b35cd0a9afa7f3ee66017cd61a7a781a427a8c683203715111d050e8dd407cb5",
+              "value": {
+                "errors": [],
+                "requests": []
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "CUA": {
+    "note": "Actual App under StrictMode; native reviewer-only copy controls. Initial wrong note label timed out; corrected from observed AX label without application changes. Initial DOM read assumed textarea; note is input, so read corrected without mutation.",
+    "issueChanged": {
+      "checked": false,
+      "context": "Review the configured outcomeHave you already sent money for this withdrawal? If yes, do not cancel or redirect. Enter the payout transaction reference instead. This configured reason redirects the withdrawal to a new eligible agent, excluding prior assignees. If permitted handovers are exhausted or no eligible replacement is available, it proceeds to cancellation.WD-LOCAL-PROCESSING \u00b7 2,500.00 ETB\u2022\u2022\u2022\u2022 1234 \u00b7 Current payment methodEnter payout reference insteadReason for reporting an issuePlayer detailsInvalid account number Cancel withdrawalAgentAgent unable to process Redirect withdrawalOptional review noteKeep this note with the reason being reviewed.Have you already sent money for this withdrawal? If yes, do not cancel or redirect. Enter the payout transaction reference instead. This configured reason redirects the withdrawal to a new eligible agent, excluding prior assignees. If permitted handovers are exhausted or no eligible replacement is available, it proceeds to cancellation.I have NOT sent money.This local review sends no command or audit event. Live actions require current assignment, versions and an audit record.CancelComplete local withdrawal reviewB test-only copy controlsB replace payment-method copyB restore default copy",
+      "disabled": true,
+      "drafts": [
+        "B018 retained issue draft"
+      ],
+      "focused": "Cancel"
+    },
+    "issueRestored": {
+      "checked": false,
+      "context": "Review the configured outcomeHave you already sent money for this withdrawal? If yes, do not cancel or redirect. Enter the payout transaction reference instead. This configured reason redirects the withdrawal to a new eligible agent, excluding prior assignees. If permitted handovers are exhausted or no eligible replacement is available, it proceeds to cancellation.WD-LOCAL-PROCESSING \u00b7 2,500.00 ETB\u2022\u2022\u2022\u2022 1234 \u00b7 Bank transferEnter payout reference insteadReason for reporting an issuePlayer detailsInvalid account number Cancel withdrawalAgentAgent unable to process Redirect withdrawalOptional review noteKeep this note with the reason being reviewed.Have you already sent money for this withdrawal? If yes, do not cancel or redirect. Enter the payout transaction reference instead. This configured reason redirects the withdrawal to a new eligible agent, excluding prior assignees. If permitted handovers are exhausted or no eligible replacement is available, it proceeds to cancellation.I have NOT sent money.This local review sends no command or audit event. Live actions require current assignment, versions and an audit record.CancelComplete local withdrawal reviewB test-only copy controlsB replace payment-method copyB restore default copy",
+      "disabled": true,
+      "drafts": [
+        "B018 retained issue draft"
+      ],
+      "focused": "Cancel"
+    },
+    "issueResult": {
+      "dialogs": 0,
+      "focused": "Review report issue",
+      "result": "The report-issue interaction for WD-LOCAL-PROCESSING was reviewed locally. No withdrawal command or financial action was submitted."
+    },
+    "claimChanged": {
+      "checked": false,
+      "context": "Enter payout transaction referenceA payout claim records the real external transaction reference for provider finalization. It does not credit float before finality.WD-LOCAL-PROCESSING \u00b7 2,500.00 ETB\u2022\u2022\u2022\u2022 1234 \u00b7 Current payment methodPayout transaction reference *Use the transaction ID shown by the payment method, including any letters or separators.The reference must be the real transaction ID. Duplicates are rejected.Proof is optional in this supplied example. No upload or preview is connected.A payout claim records the real external transaction reference for provider finalization. It does not credit float before finality.I entered the real transaction reference for the payout I sent.This local review sends no command or audit event. Live actions require current assignment, versions and an audit record.CancelComplete local withdrawal reviewB test-only copy controlsB replace payment-method copyB restore default copy",
+      "disabled": true,
+      "drafts": [
+        "B018 / \u1263\u1295\u12ad-001"
+      ],
+      "focused": "Cancel"
+    },
+    "claimRestored": {
+      "checked": false,
+      "context": "Enter payout transaction referenceA payout claim records the real external transaction reference for provider finalization. It does not credit float before finality.WD-LOCAL-PROCESSING \u00b7 2,500.00 ETB\u2022\u2022\u2022\u2022 1234 \u00b7 Bank transferPayout transaction reference *Use the transaction ID shown by the payment method, including any letters or separators.The reference must be the real transaction ID. Duplicates are rejected.Proof is optional in this supplied example. No upload or preview is connected.A payout claim records the real external transaction reference for provider finalization. It does not credit float before finality.I entered the real transaction reference for the payout I sent.This local review sends no command or audit event. Live actions require current assignment, versions and an audit record.CancelComplete local withdrawal reviewB test-only copy controlsB replace payment-method copyB restore default copy",
+      "disabled": true,
+      "drafts": [
+        "B018 / \u1263\u1295\u12ad-001"
+      ],
+      "focused": "Cancel"
+    },
+    "claimResult": {
+      "dialogs": 0,
+      "focused": "Review payout reference",
+      "result": "The payout-reference interaction for WD-LOCAL-PROCESSING was reviewed locally. No withdrawal command or financial action was submitted."
+    }
+  },
+  "submitted_test_qualification": "copy:undefined event is ignored by truthy harness guard; real {} fallback independently verified. Explicit empty string is a blank label under nullish translator, not default fallback. First B extra run had wrong equal-blank expectation; exact first source/logs/traces remain; separate corrected two-case run passes.",
+  "result": "PASS_SCOPED",
+  "closed_findings": [
+    "S2B-UI-017-F01",
+    "S2B-UI-017-F02"
+  ],
+  "open_findings": [],
+  "stage_acceptance": "NOT_GRANTED",
+  "prior_semantic_review": "UNCHANGED_NOT_RERUN",
+  "source_019": "Relocation note only in018; substantive facts excluded and queued separately"
+}

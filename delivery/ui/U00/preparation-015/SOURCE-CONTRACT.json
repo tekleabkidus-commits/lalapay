@@ -1,0 +1,192 @@
+{
+  "sourceRelease": "2.1.0",
+  "planningRelease": "1.0.1",
+  "registerInputs": [
+    {
+      "path": "implementation-playbook-1.0.1/registers/SOURCE-UNITS.csv",
+      "sha256": "fc8487a03a9c4e16ef534fd8d5457fd2d4444fa5b0b9c88b84b1579b2e965117"
+    },
+    {
+      "path": "implementation-playbook-1.0.1/registers/SOURCE-DOCUMENTS.csv",
+      "sha256": "664bac2c58d793d984a80633a2990818ffe29e0a7c44ee8c24ad4f71e9058145"
+    }
+  ],
+  "unitAspects": [
+    {
+      "unitId": "SRC071-U0034",
+      "docId": "frontend/02",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/frontend/02-AGENT-PORTAL-UX.md",
+      "fileSha256": "b899d432d6aff05a828ec0f8136264832d5655e7d4296c9dda8279f9ceafb236",
+      "startLine": 55,
+      "endLine": 55,
+      "text": "**Actions by status** (buttons exist only where the constants map yields them; server CAS is truth):",
+      "textSha256": "6d1af7a0c013e1a973b03705e71015b5f4d4852392ab7537559b5cf1328a6fdf",
+      "boundedPreparationAspect": "An explicit frozen action map covers the four declared local fixture states; full generated map/server CAS remain open.",
+      "remainingOwnedGap": "FIELD-CONTRACT.md details missing generated state/projection/command/authority, late manual and production qualification joins.",
+      "wholeUnitAcceptance": "NOT_CLAIMED",
+      "semanticQueueMutation": "NONE"
+    },
+    {
+      "unitId": "SRC071-U0035",
+      "docId": "frontend/02",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/frontend/02-AGENT-PORTAL-UX.md",
+      "fileSha256": "b899d432d6aff05a828ec0f8136264832d5655e7d4296c9dda8279f9ceafb236",
+      "startLine": 56,
+      "endLine": 56,
+      "text": "- `PAYMENT_SUBMITTED`: **Confirm exact** · **Confirm different amount** · **Payment not found**.",
+      "textSha256": "c74a559d0b3b9488b9adf4e64be676e7137ecff28c16bb62b8581f21bc914828",
+      "boundedPreparationAspect": "Submitted fixtures expose exact, customized and PNF local review entries only.",
+      "remainingOwnedGap": "FIELD-CONTRACT.md details missing generated state/projection/command/authority, late manual and production qualification joins.",
+      "wholeUnitAcceptance": "NOT_CLAIMED",
+      "semanticQueueMutation": "NONE"
+    },
+    {
+      "unitId": "SRC071-U0036",
+      "docId": "frontend/02",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/frontend/02-AGENT-PORTAL-UX.md",
+      "fileSha256": "b899d432d6aff05a828ec0f8136264832d5655e7d4296c9dda8279f9ceafb236",
+      "startLine": 57,
+      "endLine": 57,
+      "text": "- All other statuses: no actions (read-only timeline).",
+      "textSha256": "90b56b90d83ebbc807d92afc094ab866b45b29a0fe80c23e75ee93953023e5e1",
+      "boundedPreparationAspect": "The three other declared fixture states expose no financial review entry; no full-state-map acceptance.",
+      "remainingOwnedGap": "FIELD-CONTRACT.md details missing generated state/projection/command/authority, late manual and production qualification joins.",
+      "wholeUnitAcceptance": "NOT_CLAIMED",
+      "semanticQueueMutation": "NONE"
+    },
+    {
+      "unitId": "SRC071-U0037",
+      "docId": "frontend/02",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/frontend/02-AGENT-PORTAL-UX.md",
+      "fileSha256": "b899d432d6aff05a828ec0f8136264832d5655e7d4296c9dda8279f9ceafb236",
+      "startLine": 59,
+      "endLine": 59,
+      "text": "**Confirm exact dialog:** shows amount, player ref, method; explicit \"I verified this exact amount arrived in my account\" checkbox; submit → in-flight per `frontend/08 §6`.",
+      "textSha256": "8c353d568679c8723666ae91a4b14f419b71e0a470b6e57c500ba124f0718ff8",
+      "boundedPreparationAspect": "Exact local review restates requested amount/player/method and requires explicit verification.",
+      "remainingOwnedGap": "FIELD-CONTRACT.md details missing generated state/projection/command/authority, late manual and production qualification joins.",
+      "wholeUnitAcceptance": "NOT_CLAIMED",
+      "semanticQueueMutation": "NONE"
+    },
+    {
+      "unitId": "SRC071-U0038",
+      "docId": "frontend/02",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/frontend/02-AGENT-PORTAL-UX.md",
+      "fileSha256": "b899d432d6aff05a828ec0f8136264832d5655e7d4296c9dda8279f9ceafb236",
+      "startLine": 61,
+      "endLine": 61,
+      "text": "**Confirm different dialog:** amount input (decimal-string field); live derived consequence line — downward: \"Credits {C}; releases {R−C} back to Available\"; upward: \"Credits {C}; holds additional {C−R} from Available (currently {AVAILABLE})\" (`domains/08 §15` requirement); `INSUFFICIENT_AVAILABLE_FLOAT` renders inline with the deposit remaining actionable (retry/exact/downward/PNF still offered — `domains/08 §4.3`). A cap-rejected increase likewise leaves the deposit actionable and its original reserved amount unchanged; show the server limit/reset details, never silently submit the smaller amount. If the player actually sent the higher amount, direct the agent to support with evidence instead of encouraging a false confirmation.",
+      "textSha256": "0d71fdb64ada67305353ced953bfed16bcc54b66e774cd8f0e382bf8a63ff887",
+      "boundedPreparationAspect": "Supplied custom consequence strings, editable decimal draft, inline float/cap guidance and no financial derivation.",
+      "remainingOwnedGap": "FIELD-CONTRACT.md details missing generated state/projection/command/authority, late manual and production qualification joins.",
+      "wholeUnitAcceptance": "NOT_CLAIMED",
+      "semanticQueueMutation": "NONE"
+    },
+    {
+      "unitId": "SRC071-U0039",
+      "docId": "frontend/02",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/frontend/02-AGENT-PORTAL-UX.md",
+      "fileSha256": "b899d432d6aff05a828ec0f8136264832d5655e7d4296c9dda8279f9ceafb236",
+      "startLine": 63,
+      "endLine": 63,
+      "text": "**PNF dialog:** warning copy (\"player will be notified; the reference stays recorded\"), optional note, confirm. Post-terminal: link to Manual Deposit prefilled with related-deposit when the late-payment case applies (`domains/09 §7` entry point).",
+      "textSha256": "e4d68160eb4aad42e2853d6583e42d6bd1fff5b945f2a833704c5d79992e7851",
+      "boundedPreparationAspect": "PNF warning/optional note/local review; late manual entry remains a separately gated missing implementation.",
+      "remainingOwnedGap": "FIELD-CONTRACT.md details missing generated state/projection/command/authority, late manual and production qualification joins.",
+      "wholeUnitAcceptance": "NOT_CLAIMED",
+      "semanticQueueMutation": "NONE"
+    },
+    {
+      "unitId": "SRC071-U0040",
+      "docId": "frontend/02",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/frontend/02-AGENT-PORTAL-UX.md",
+      "fileSha256": "b899d432d6aff05a828ec0f8136264832d5655e7d4296c9dda8279f9ceafb236",
+      "startLine": 65,
+      "endLine": 65,
+      "text": "**Errors:** 409s auto-refresh the record (stale tab convergence, `frontend/06 §5`); expiry-while-open flips the screen live to EXPIRED.",
+      "textSha256": "4665f781a712d6d1c01fc2ae5c7c12cc8164c12721efb209cea16f5db61299cb",
+      "boundedPreparationAspect": "Stale/fresh supplied replacement and legal terminal invalidation; expiry applies only to awaiting detail, not submitted.",
+      "remainingOwnedGap": "FIELD-CONTRACT.md details missing generated state/projection/command/authority, late manual and production qualification joins.",
+      "wholeUnitAcceptance": "NOT_CLAIMED",
+      "semanticQueueMutation": "NONE"
+    },
+    {
+      "unitId": "SRC070-U0014",
+      "docId": "frontend/01",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/frontend/01-FRONTEND-ARCHITECTURE.md",
+      "fileSha256": "dc1fcec44f9d36a6fd2d7b7fb1b8625e9aa0d82af2203996edac001fef1b0489",
+      "startLine": 46,
+      "endLine": 46,
+      "text": "1. **No financial truth client-side** (Spec §29.4): amounts, states, eligibility all render server data; client computes nothing money-relevant except display formatting via shared decimal utils (no float math — parity with §30.10).",
+      "textSha256": "948651cb9501381292ac34fa828d77039efb27cf3d11a51fe2b12d4c75c2a339",
+      "boundedPreparationAspect": "No client financial arithmetic or authority; supplied type/delta/available/limits remain provisional data.",
+      "remainingOwnedGap": "FIELD-CONTRACT.md details missing generated state/projection/command/authority, late manual and production qualification joins.",
+      "wholeUnitAcceptance": "NOT_CLAIMED",
+      "semanticQueueMutation": "NONE"
+    },
+    {
+      "unitId": "SRC070-U0020",
+      "docId": "frontend/01",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/frontend/01-FRONTEND-ARCHITECTURE.md",
+      "fileSha256": "dc1fcec44f9d36a6fd2d7b7fb1b8625e9aa0d82af2203996edac001fef1b0489",
+      "startLine": 52,
+      "endLine": 52,
+      "text": "7. **i18n** runtime in shared-utils; all copy keyed; tenant language packs.",
+      "textSha256": "8bb9ce51acdda12d54a064f7d52d590c33f2302b5a4994a2cb0e1ba034ed13fe",
+      "boundedPreparationAspect": "New gallery copy is keyed with caller/default selection; approved language and delivery remain open.",
+      "remainingOwnedGap": "FIELD-CONTRACT.md details missing generated state/projection/command/authority, late manual and production qualification joins.",
+      "wholeUnitAcceptance": "NOT_CLAIMED",
+      "semanticQueueMutation": "NONE"
+    },
+    {
+      "unitId": "SRC079-U0013",
+      "docId": "frontend/10",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/frontend/10-FRONTEND-ACCESSIBILITY-RESPONSIVENESS.md",
+      "fileSha256": "69e0317322e786cf836d838fdd48f6d4a8a690c4f589a5300b4aae54b2d773af",
+      "startLine": 32,
+      "endLine": 32,
+      "text": "Every input labeled (visible label; placeholder never a label); required/format hints programmatically associated (`aria-describedby`); error messaging inline + summary block on submit-fail with links to fields; catalog-code error copy (`api/09`) written in plain language per code; the consequence lines in financial dialogs (`frontend/02 §4–5`) are part of the accessible name/description of the confirm control (screen-reader users hear what they're confirming).",
+      "textSha256": "9c3e81cd0a9d094a1981688108f58d1f3c43253f9d7bcfa7c851ab6601451bc1",
+      "boundedPreparationAspect": "Visible labels, associated hints/errors, linked invalid-field summary and confirm consequence description.",
+      "remainingOwnedGap": "FIELD-CONTRACT.md details missing generated state/projection/command/authority, late manual and production qualification joins.",
+      "wholeUnitAcceptance": "NOT_CLAIMED",
+      "semanticQueueMutation": "NONE"
+    },
+    {
+      "unitId": "SRC079-U0019",
+      "docId": "frontend/10",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/frontend/10-FRONTEND-ACCESSIBILITY-RESPONSIVENESS.md",
+      "fileSha256": "69e0317322e786cf836d838fdd48f6d4a8a690c4f589a5300b4aae54b2d773af",
+      "startLine": 44,
+      "endLine": 44,
+      "text": "Token breakpoints (mobile <640 / tablet <1024 / desktop); **content-parity rule:** no capability exists only at one breakpoint — mobile collapses layout (tables→cards, sidebars→tabs/sheets), never removes actions; dialogs→full-screen sheets on mobile; density toggle on staff tables (desktop); iframe fluid within embed constraints (`frontend/05 §6`); orientation tolerated everywhere (no portrait-locking of function).",
+      "textSha256": "82c9162e139cb0193955a9e6b401701c06e5406e6e1da4aeb1d87903cf82aa31",
+      "boundedPreparationAspect": "Declared local dialog cases exercised at390/800/1280; no actual device/orientation or full surface qualification.",
+      "remainingOwnedGap": "FIELD-CONTRACT.md details missing generated state/projection/command/authority, late manual and production qualification joins.",
+      "wholeUnitAcceptance": "NOT_CLAIMED",
+      "semanticQueueMutation": "NONE"
+    },
+    {
+      "unitId": "SRC079-U0021",
+      "docId": "frontend/10",
+      "path": "implementation-playbook-1.0.1/reference/baseline-2.1.0/docs-engineering/frontend/10-FRONTEND-ACCESSIBILITY-RESPONSIVENESS.md",
+      "fileSha256": "69e0317322e786cf836d838fdd48f6d4a8a690c4f589a5300b4aae54b2d773af",
+      "startLine": 48,
+      "endLine": 48,
+      "text": "Layouts tolerate 1.5–2× string expansion; numerals/dates via shared-utils locale formatting (money stays decimal-string sourced); RTL readiness deferred but not precluded (logical CSS properties from day one — cheap now, painful later).",
+      "textSha256": "ecc3d022f4134dcd0234b65051f2c1b15f89ca7639901b0d18f477790f005075",
+      "boundedPreparationAspect": "Expanded caller copy, logical existing layout and unchanged decimal/time display helpers.",
+      "remainingOwnedGap": "FIELD-CONTRACT.md details missing generated state/projection/command/authority, late manual and production qualification joins.",
+      "wholeUnitAcceptance": "NOT_CLAIMED",
+      "semanticQueueMutation": "NONE"
+    }
+  ],
+  "qualifications": [
+    "No client money derivation; amount/delta/type/available/limit/reset are supplied decimal/text/time fixtures.",
+    "PAYMENT_SUBMITTED never auto-expires; only awaiting-payment expiry is modeled.",
+    "Separate api04 exact/custom route rows versus domains08 optional-amount endpoint note remain an owner-ratification join; no preview endpoint/DTO invented.",
+    "Terminal routed record stays terminal; late manual entry separately gated by eligibility/receipt verification/reference-policy rules.",
+    "No global register,original192fact ledger,967queue or195reading-only discrepancy mutation."
+  ],
+  "status": "TWELVE_BOUNDED_PREPARATION_ASPECTS_ONLY"
+}

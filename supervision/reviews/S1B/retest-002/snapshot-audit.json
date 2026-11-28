@@ -1,0 +1,601 @@
+{
+  "at_utc": "2026-09-08T21:50:27.442549+00:00",
+  "manifest_sha256": "f93c0ca2918cf8d8953cbc156684825fe2974c67dd1b5068d838096a1fdc4bb9",
+  "snapshot_files_verified": 87,
+  "source_identity_matches_original_archive_files": 172,
+  "command_records": [
+    {
+      "path": "evidence/documentation-1.0.1/commands/001-authoring-syntax.json",
+      "sha256": "412c71d83de49a269dea0659bfab271b61fa1e369723dc1e770ee744c6ba9e16",
+      "exit_code": 0,
+      "argv": [
+        "python",
+        "-B",
+        "-c",
+        "import ast; from pathlib import Path; paths=[p for base in ['implementation-playbook-1.0.1/authoring','claude-codex-stage-kit-1.0.1/authoring'] for p in Path(base).glob('*.py')]; [ast.parse(p.read_text(encoding='utf-8'),filename=str(p)) for p in paths]; print('Syntax checked',len(paths),'authoring files')"
+      ],
+      "started": "2026-09-08T20:46:59.227361+00:00",
+      "finished": "2026-09-08T20:46:59.355188+00:00",
+      "has_application_snapshot": false,
+      "has_authoring_snapshot": false
+    },
+    {
+      "path": "evidence/documentation-1.0.1/commands/002-frozen-baseline-verifier.json",
+      "sha256": "68a3c2cdee8df7f5d5182f8708bfcbd7983667ee1141041e0cdd6033f50268ff",
+      "exit_code": 0,
+      "argv": [
+        "C:/Users/Kidus/Documents/ChatGPT/Lapay/work/.venv/Scripts/python.exe",
+        "-B",
+        "scripts/verify_documentation.py",
+        "--json",
+        "C:/Users/Kidus/Documents/ChatGPT/Lapay/evidence/documentation-1.0.1/baseline-verification.json"
+      ],
+      "started": "2026-09-08T20:50:47.285847+00:00",
+      "finished": "2026-09-08T20:50:49.512024+00:00",
+      "has_application_snapshot": false,
+      "has_authoring_snapshot": false
+    },
+    {
+      "path": "evidence/documentation-1.0.1/commands/003-frozen-baseline-regressions.json",
+      "sha256": "895117ca7bc3e730d14d9aa022f769390bedac7312f157cedb40b0b3382f6b7b",
+      "exit_code": 0,
+      "argv": [
+        "C:/Users/Kidus/Documents/ChatGPT/Lapay/work/.venv/Scripts/python.exe",
+        "-B",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "scripts",
+        "-p",
+        "test_verify_documentation.py",
+        "-v"
+      ],
+      "started": "2026-09-08T20:50:58.578098+00:00",
+      "finished": "2026-09-08T20:50:59.308663+00:00",
+      "has_application_snapshot": false,
+      "has_authoring_snapshot": false
+    },
+    {
+      "path": "evidence/documentation-1.0.1/commands/004-authoring-syntax.json",
+      "sha256": "998c29bc2e156105c03e3c1e612c41c48682ffa47926ba1694ac7517a4e16d3f",
+      "exit_code": 0,
+      "argv": [
+        "python",
+        "-B",
+        "-c",
+        "import ast; from pathlib import Path; paths=[p for base in ['implementation-playbook-1.0.1/authoring','claude-codex-stage-kit-1.0.1/authoring'] for p in Path(base).glob('*.py')]; [ast.parse(p.read_text(encoding='utf-8'),filename=str(p)) for p in paths]; print('Syntax checked',len(paths),'authoring files')"
+      ],
+      "started": "2026-09-08T20:53:38.144606+00:00",
+      "finished": "2026-09-08T20:53:38.269789+00:00",
+      "has_application_snapshot": false,
+      "has_authoring_snapshot": false
+    },
+    {
+      "path": "evidence/documentation-1.0.1/commands/005-assemble-mappings.json",
+      "sha256": "08a08720da2d0d8f31df0ec477911fef4b29ee761d81962373b9fd9067a945ee",
+      "exit_code": 0,
+      "argv": [
+        "python",
+        "-B",
+        "work/release-1.0.1/assemble_mappings.py"
+      ],
+      "started": "2026-09-08T20:53:44.171995+00:00",
+      "finished": "2026-09-08T20:53:44.361476+00:00",
+      "has_application_snapshot": false,
+      "has_authoring_snapshot": false
+    },
+    {
+      "path": "evidence/documentation-1.0.1/commands/006-build-playbook.json",
+      "sha256": "9a95b657c575bd9f909c3fcc7df446d7581e575982d5c6729a69ae7e18c38360",
+      "exit_code": 0,
+      "argv": [
+        "python",
+        "-B",
+        "authoring/build_library.py"
+      ],
+      "started": "2026-09-08T20:54:11.387900+00:00",
+      "finished": "2026-09-08T20:54:14.335198+00:00",
+      "has_application_snapshot": false,
+      "has_authoring_snapshot": true
+    },
+    {
+      "path": "evidence/documentation-1.0.1/commands/007-release-regressions.json",
+      "sha256": "2c70934af0c5146ec4ae1add0af530fcb47fae02848cc69dad98013cf20e0c40",
+      "exit_code": 0,
+      "argv": [
+        "python",
+        "-B",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "authoring",
+        "-p",
+        "test_release_corrections.py",
+        "-v"
+      ],
+      "started": "2026-09-08T20:54:22.623308+00:00",
+      "finished": "2026-09-08T20:54:22.894253+00:00",
+      "has_application_snapshot": false,
+      "has_authoring_snapshot": true
+    },
+    {
+      "path": "evidence/documentation-1.0.1/commands/008-validate-playbook.json",
+      "sha256": "6f3844e4eb3c4d8b74cb7787fdbac5c1520a020624b73b77072fa65c05675086",
+      "exit_code": 1,
+      "argv": [
+        "python",
+        "-B",
+        "authoring/validate_library.py"
+      ],
+      "started": "2026-09-08T20:54:23.002090+00:00",
+      "finished": "2026-09-08T20:54:29.489035+00:00",
+      "has_application_snapshot": false,
+      "has_authoring_snapshot": true
+    },
+    {
+      "path": "evidence/documentation-1.0.1/commands/009-rebuild-playbook.json",
+      "sha256": "af1f1f2e38c01b01e3c6cc8f3ebdc21faa7d1403f3805a792bf0d30f455852c0",
+      "exit_code": 0,
+      "argv": [
+        "python",
+        "-B",
+        "authoring/build_library.py"
+      ],
+      "started": "2026-09-08T20:55:05.853802+00:00",
+      "finished": "2026-09-08T20:55:08.207284+00:00",
+      "has_application_snapshot": false,
+      "has_authoring_snapshot": true
+    },
+    {
+      "path": "evidence/documentation-1.0.1/commands/010-release-regressions.json",
+      "sha256": "fd8dfafc74f6b5182565092db88d8a3cae528d5e3d9a2503b98cb95686aaf500",
+      "exit_code": 0,
+      "argv": [
+        "python",
+        "-B",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "authoring",
+        "-p",
+        "test_release_corrections.py",
+        "-v"
+      ],
+      "started": "2026-09-08T20:55:27.560606+00:00",
+      "finished": "2026-09-08T20:55:27.857633+00:00",
+      "has_application_snapshot": false,
+      "has_authoring_snapshot": true
+    },
+    {
+      "path": "evidence/documentation-1.0.1/commands/010-validate-playbook.json",
+      "sha256": "9764b891659fbee3755f1fdae882282da76ce6d09fb0a889ba0d2464a3d542ff",
+      "exit_code": 0,
+      "argv": [
+        "python",
+        "-B",
+        "authoring/validate_library.py"
+      ],
+      "started": "2026-09-08T20:55:27.554072+00:00",
+      "finished": "2026-09-08T20:55:33.845492+00:00",
+      "has_application_snapshot": false,
+      "has_authoring_snapshot": true
+    },
+    {
+      "path": "evidence/documentation-1.0.1/commands/012-preservation-before-reconciliation.json",
+      "sha256": "dc0bf7a66b9c75f9ea83b5531b7a151a1d065948a36e850487676008d8e967cc",
+      "exit_code": 0,
+      "argv": [
+        "python",
+        "-B",
+        "work/release-1.0.1/check_preservation.py"
+      ],
+      "started": "2026-09-08T20:56:31.021800+00:00",
+      "finished": "2026-09-08T20:56:36.782536+00:00",
+      "has_application_snapshot": false,
+      "has_authoring_snapshot": false
+    },
+    {
+      "path": "evidence/documentation-1.0.1/commands/013-release-regressions.json",
+      "sha256": "a965dc20ece9c43c6783c61d1d5a7f6afe736d23b23b603a7c5b58ed5f6df26e",
+      "exit_code": 0,
+      "argv": [
+        "python",
+        "-B",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "authoring",
+        "-p",
+        "test_release_corrections.py",
+        "-v"
+      ],
+      "started": "2026-09-08T20:57:44.421315+00:00",
+      "finished": "2026-09-08T20:57:44.678717+00:00",
+      "has_application_snapshot": false,
+      "has_authoring_snapshot": true
+    },
+    {
+      "path": "evidence/documentation-1.0.1/commands/014-package-playbook.json",
+      "sha256": "8845c8e665549134375600b619153b635b13c1f50c1e98797b7d2efd80c9134f",
+      "exit_code": 0,
+      "argv": [
+        "python",
+        "-B",
+        "authoring/package_library.py",
+        "--output-dir",
+        "C:/Users/Kidus/Documents/ChatGPT/Lapay/outputs"
+      ],
+      "started": "2026-09-08T20:59:24.573791+00:00",
+      "finished": "2026-09-08T20:59:37.862841+00:00",
+      "has_application_snapshot": false,
+      "has_authoring_snapshot": true
+    },
+    {
+      "path": "evidence/documentation-1.0.1/commands/015-build-kit.json",
+      "sha256": "515d844777052dea2fe00986c09800af32e919408f83bf5245c71d5b5b5fab76",
+      "exit_code": 0,
+      "argv": [
+        "python",
+        "-B",
+        "authoring/build_kit.py"
+      ],
+      "started": "2026-09-08T21:00:15.191193+00:00",
+      "finished": "2026-09-08T21:00:17.768424+00:00",
+      "has_application_snapshot": false,
+      "has_authoring_snapshot": true
+    },
+    {
+      "path": "evidence/documentation-1.0.1/commands/016-preserve-kit.json",
+      "sha256": "af9737053f15c9ccb9798b078fcbf8769e1abba2df750c230eccfc7cd6af4c3c",
+      "exit_code": 0,
+      "argv": [
+        "python",
+        "-B",
+        "authoring/check_live_preservation.py"
+      ],
+      "started": "2026-09-08T21:00:17.855242+00:00",
+      "finished": "2026-09-08T21:00:20.546423+00:00",
+      "has_application_snapshot": false,
+      "has_authoring_snapshot": true
+    },
+    {
+      "path": "evidence/documentation-1.0.1/commands/017-validate-kit.json",
+      "sha256": "31bc1593aeeae60dba6a620fd72773fcc5243d4d418e84d65398bc1d703eb3ea",
+      "exit_code": 1,
+      "argv": [
+        "python",
+        "-B",
+        "authoring/validate_kit.py"
+      ],
+      "started": "2026-09-08T21:00:38.760655+00:00",
+      "finished": "2026-09-08T21:01:04.639373+00:00",
+      "has_application_snapshot": false,
+      "has_authoring_snapshot": true
+    },
+    {
+      "path": "evidence/documentation-1.0.1/commands/018-validate-kit.json",
+      "sha256": "96fdc400e1a0446a1c6a9e46995782d9ae9df904c0c1564febfe300450e8c5b4",
+      "exit_code": 0,
+      "argv": [
+        "python",
+        "-B",
+        "authoring/validate_kit.py"
+      ],
+      "started": "2026-09-08T21:04:45.033357+00:00",
+      "finished": "2026-09-08T21:05:14.367883+00:00",
+      "has_application_snapshot": false,
+      "has_authoring_snapshot": true
+    },
+    {
+      "path": "evidence/documentation-1.0.1/commands/019-preserve-kit-final.json",
+      "sha256": "b342cd4d7d17e37e93bd7dda22ef510d58103319d373c49f2c2d29e805a4c76f",
+      "exit_code": 0,
+      "argv": [
+        "python",
+        "-B",
+        "authoring/check_live_preservation.py"
+      ],
+      "started": "2026-09-08T21:06:23.812128+00:00",
+      "finished": "2026-09-08T21:06:28.566466+00:00",
+      "has_application_snapshot": false,
+      "has_authoring_snapshot": true
+    },
+    {
+      "path": "evidence/documentation-1.0.1/commands/020-package-kit.json",
+      "sha256": "50bf4d313b498d394a0754f3b84d6dafabc5d880d12b21f73b9bfa6193557da1",
+      "exit_code": 0,
+      "argv": [
+        "python",
+        "-B",
+        "authoring/package_kit.py",
+        "--output-dir",
+        "C:/Users/Kidus/Documents/ChatGPT/Lapay/outputs"
+      ],
+      "started": "2026-09-08T21:06:43.931059+00:00",
+      "finished": "2026-09-08T21:07:20.561356+00:00",
+      "has_application_snapshot": false,
+      "has_authoring_snapshot": true
+    },
+    {
+      "path": "evidence/documentation-1.0.1/commands/021-raw-log-regression-d0eed87f.json",
+      "sha256": "378a1896ebedf476e7ad64ee677d431db0dfb6afe0edcd301768409280d12490",
+      "exit_code": 0,
+      "argv": [
+        "C:\\Python314\\python.exe",
+        "-X",
+        "utf8",
+        "-c",
+        "print('alpha'); print('beta'); print('\\u2713')"
+      ],
+      "started": "2026-09-08T21:37:06.479318+00:00",
+      "finished": "2026-09-08T21:37:06.513305+00:00",
+      "has_application_snapshot": false,
+      "has_authoring_snapshot": false
+    },
+    {
+      "path": "evidence/e0/resumed/commands/20260908T211300-framework-source-cba401.json",
+      "sha256": "102083731d36505b98dae7dd751befc5e84ebcd1084305504ab21356503b28ca",
+      "exit_code": 0,
+      "argv": [
+        "pwsh",
+        "-NoProfile",
+        "-Command",
+        "composer create-project laravel/laravel work/framework-13.10.1 13.10.1 --no-install --no-scripts --no-interaction"
+      ],
+      "started": "2026-09-08T21:13:00.653621+00:00",
+      "finished": "2026-09-08T21:13:06.952914+00:00",
+      "has_application_snapshot": false,
+      "has_authoring_snapshot": false
+    },
+    {
+      "path": "evidence/e0/resumed/commands/20260908T211717-e001-acceptance-c7ac09.json",
+      "sha256": "75472abbb3e4346d44380941eee9a39f4125bea14bdec5530639bc28fda014ef",
+      "exit_code": 0,
+      "argv": [
+        "C:/Users/Kidus/Documents/ChatGPT/Lapay/work/.venv/Scripts/python.exe",
+        "-B",
+        "application/tooling/baseline/verify_baseline.py",
+        "--workspace-root",
+        "."
+      ],
+      "started": "2026-09-08T21:17:17.935282+00:00",
+      "finished": "2026-09-08T21:17:23.241729+00:00",
+      "has_application_snapshot": true,
+      "has_authoring_snapshot": false
+    },
+    {
+      "path": "evidence/e0/resumed/commands/20260908T211811-composer-lock-6f28a1.json",
+      "sha256": "286310a315dad1ece63353ab106a9a651de71bf6c4db5d14619b1ee4587d32ac",
+      "exit_code": 0,
+      "argv": [
+        "pwsh",
+        "-NoProfile",
+        "-Command",
+        "composer update --no-scripts --no-plugins --no-interaction --prefer-dist"
+      ],
+      "started": "2026-09-08T21:18:11.959202+00:00",
+      "finished": "2026-09-08T21:18:43.501833+00:00",
+      "has_application_snapshot": true,
+      "has_authoring_snapshot": false
+    },
+    {
+      "path": "evidence/e0/resumed/commands/20260908T211957-e002-boot-254c7f.json",
+      "sha256": "87a4c6aabc148f555ae7587038e651b4a4be1be2e2789e88f1d1080ecdeb21a5",
+      "exit_code": 1,
+      "argv": [
+        "php",
+        "vendor/phpunit/phpunit",
+        "--log-junit",
+        "../evidence/e0/resumed/e002-boot.xml"
+      ],
+      "started": "2026-09-08T21:19:57.104897+00:00",
+      "finished": "2026-09-08T21:19:58.440245+00:00",
+      "has_application_snapshot": true,
+      "has_authoring_snapshot": false
+    },
+    {
+      "path": "evidence/e0/resumed/commands/20260908T211957-e002-routes-348de8.json",
+      "sha256": "47b5f46183f7ebc539bf8e1f56f707f5f2a870a48ddcb4b5e21af4536073d150",
+      "exit_code": 0,
+      "argv": [
+        "php",
+        "artisan",
+        "route:list",
+        "--json"
+      ],
+      "started": "2026-09-08T21:19:57.937898+00:00",
+      "finished": "2026-09-08T21:19:59.326343+00:00",
+      "has_application_snapshot": true,
+      "has_authoring_snapshot": false
+    },
+    {
+      "path": "evidence/e0/resumed/commands/20260908T211957-e002-static-59fa1a.json",
+      "sha256": "bbef20b93214b04179ca21f2d8c27d2edea3286dc64660cd08600ee518ff76f4",
+      "exit_code": 0,
+      "argv": [
+        "php",
+        "vendor/phpstan/phpstan/phpstan",
+        "analyse",
+        "--memory-limit=1G"
+      ],
+      "started": "2026-09-08T21:19:57.847186+00:00",
+      "finished": "2026-09-08T21:20:04.467703+00:00",
+      "has_application_snapshot": true,
+      "has_authoring_snapshot": false
+    },
+    {
+      "path": "evidence/e0/resumed/commands/20260908T212004-composer-validation-c1c518.json",
+      "sha256": "93cf7ea3a1428b026cdaacb103f88f354b6aef5e46d4ee4d542a2a2deca94afb",
+      "exit_code": 0,
+      "argv": [
+        "pwsh",
+        "-NoProfile",
+        "-Command",
+        "composer validate --strict --no-check-publish"
+      ],
+      "started": "2026-09-08T21:20:04.912988+00:00",
+      "finished": "2026-09-08T21:20:10.625292+00:00",
+      "has_application_snapshot": true,
+      "has_authoring_snapshot": false
+    },
+    {
+      "path": "evidence/e0/resumed/commands/20260908T212211-e002-boot-retest-06bb45.json",
+      "sha256": "ce174e9cbad1e8e0c182eafcc423826cb9d112416164be40626cdca8c922d822",
+      "exit_code": 0,
+      "argv": [
+        "php",
+        "vendor/phpunit/phpunit/phpunit",
+        "--log-junit",
+        "../evidence/e0/resumed/e002-boot-retest.xml"
+      ],
+      "started": "2026-09-08T21:22:11.089030+00:00",
+      "finished": "2026-09-08T21:22:13.271719+00:00",
+      "has_application_snapshot": true,
+      "has_authoring_snapshot": false
+    },
+    {
+      "path": "evidence/e0/resumed/commands/20260908T212245-e002-static-all-c6a558.json",
+      "sha256": "28cd7fc2d9122aae1075a28069bba4154732c1b94ac0341409c29ebf3438993b",
+      "exit_code": 1,
+      "argv": [
+        "php",
+        "vendor/phpstan/phpstan/phpstan",
+        "analyse",
+        "--memory-limit=1G"
+      ],
+      "started": "2026-09-08T21:22:45.130793+00:00",
+      "finished": "2026-09-08T21:22:59.860451+00:00",
+      "has_application_snapshot": true,
+      "has_authoring_snapshot": false
+    },
+    {
+      "path": "evidence/e0/resumed/commands/20260908T212300-e002-routes-retest-b90284.json",
+      "sha256": "97f8f3c18297d7aa33ef023e317fb870d1d5f1d2c3c72dfe3199e2e256739418",
+      "exit_code": 0,
+      "argv": [
+        "php",
+        "artisan",
+        "route:list",
+        "--json"
+      ],
+      "started": "2026-09-08T21:23:00.149191+00:00",
+      "finished": "2026-09-08T21:23:01.836964+00:00",
+      "has_application_snapshot": true,
+      "has_authoring_snapshot": false
+    },
+    {
+      "path": "evidence/e0/resumed/commands/20260908T212554-e002-static-all-retest-c298a7.json",
+      "sha256": "21a5bc5b6511cc7028ed2df10f8460e2da895b4c045398e8364af020ae56ace4",
+      "exit_code": 0,
+      "argv": [
+        "php",
+        "vendor/phpstan/phpstan/phpstan",
+        "analyse",
+        "--memory-limit=1G"
+      ],
+      "started": "2026-09-08T21:25:54.120769+00:00",
+      "finished": "2026-09-08T21:26:00.050993+00:00",
+      "has_application_snapshot": true,
+      "has_authoring_snapshot": false
+    },
+    {
+      "path": "evidence/e0/resumed/commands/20260908T212600-e002-boot-adjacent-99fc43.json",
+      "sha256": "23e64aa9f5add9dbaf826c0894d099add35ebfec93cb08f458c7399c946eacca",
+      "exit_code": 0,
+      "argv": [
+        "php",
+        "vendor/phpunit/phpunit/phpunit",
+        "--log-junit",
+        "../evidence/e0/resumed/e002-boot-adjacent.xml"
+      ],
+      "started": "2026-09-08T21:26:00.367938+00:00",
+      "finished": "2026-09-08T21:26:02.411973+00:00",
+      "has_application_snapshot": true,
+      "has_authoring_snapshot": false
+    },
+    {
+      "path": "evidence/e0/resumed/commands/20260908T213046-e002-integrated-921084.json",
+      "sha256": "66240ba57abd3a938d6d83cfcd02de08d9d901afb1aff7ecfdee9feac37217d2",
+      "exit_code": 0,
+      "argv": [
+        "php",
+        "vendor/phpunit/phpunit/phpunit",
+        "--log-junit",
+        "../evidence/e0/resumed/e002-integrated.xml"
+      ],
+      "started": "2026-09-08T21:30:46.465283+00:00",
+      "finished": "2026-09-08T21:30:49.165662+00:00",
+      "has_application_snapshot": true,
+      "has_authoring_snapshot": false
+    },
+    {
+      "path": "evidence/e0/resumed/commands/20260908T213049-e002-architecture-4315a1.json",
+      "sha256": "8c2060473accf1e4555701881cbab7961b13a130a42f22da74ac727908d2e415",
+      "exit_code": 0,
+      "argv": [
+        "php",
+        "tools/architecture/check.php",
+        "."
+      ],
+      "started": "2026-09-08T21:30:49.379361+00:00",
+      "finished": "2026-09-08T21:30:50.315349+00:00",
+      "has_application_snapshot": true,
+      "has_authoring_snapshot": false
+    },
+    {
+      "path": "evidence/e0/resumed/commands/20260908T213705-raw-log-regression-suite-55324c.json",
+      "sha256": "535e022e8eaa375ced23e9a8fb3dbf4ab78c6867b7c8b7796bee4dab87c19088",
+      "exit_code": 0,
+      "argv": [
+        "python",
+        "-B",
+        "work/test_evidence_runners.py"
+      ],
+      "started": "2026-09-08T21:37:05.392171+00:00",
+      "finished": "2026-09-08T21:37:07.356147+00:00",
+      "has_application_snapshot": true,
+      "has_authoring_snapshot": false
+    },
+    {
+      "path": "evidence/e0/resumed/commands/20260908T213706-raw-log-regression-33d2f57d-62ee3f.json",
+      "sha256": "ca97130625fbc7e9e7d65044bb93c2903a384954752978d43116218ed84d846f",
+      "exit_code": 0,
+      "argv": [
+        "C:\\Python314\\python.exe",
+        "-X",
+        "utf8",
+        "-c",
+        "print('alpha'); print('beta'); print('\\u2713')"
+      ],
+      "started": "2026-09-08T21:37:06.600846+00:00",
+      "finished": "2026-09-08T21:37:07.215847+00:00",
+      "has_application_snapshot": true,
+      "has_authoring_snapshot": false
+    }
+  ],
+  "failed_command_records": [
+    "evidence/documentation-1.0.1/commands/008-validate-playbook.json",
+    "evidence/documentation-1.0.1/commands/017-validate-kit.json",
+    "evidence/e0/resumed/commands/20260908T211957-e002-boot-254c7f.json",
+    "evidence/e0/resumed/commands/20260908T212245-e002-static-all-c6a558.json"
+  ],
+  "reported_e001_test_counts": [
+    23,
+    3
+  ],
+  "reported_e001_result": "PASS_WITH_SKIPS",
+  "referenced_e001_report_outside_snapshot": {
+    "path": "evidence/e0/E0.01/20260908T211718Z-6daf4704d329411ba27e5012fcf421a6/run.json",
+    "sha256": "70f6334ed7619ebfc63dae22950cce8a3e97920c206dcfa45107befa842740ec"
+  },
+  "reported_e002_phpunit": "107 tests, 2050 assertions",
+  "reported_e002_static": "51/51, no errors",
+  "reported_e002_ast": "no violations",
+  "scope": "Identity and consistency of reported evidence only; no application test or correctness claim",
+  "errors": [],
+  "all_inputs_stable_after": true
+}
