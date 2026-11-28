@@ -276,20 +276,27 @@ def dependency_scope(data, task_id, affected=()):
         raise ValueError("unknown work package or stage: " + ", ".join(sorted(seeds - valid)))
     forward, reverse = graphs(data["edges"])
     # Stage prerequisites cover their child tasks; include all, then recurse.
-    def expand(nodes):
+    def expand(nodes, include_parent_gates=False):
         expanded = set(nodes)
         while True:
-            nxt = reach(forward, expanded)
+            starts = expanded.copy()
+            if include_parent_gates:
+                for node in expanded & tasks.keys():
+                    starts.update(forward.get(tasks[node]["stage_id"], ()))
+            nxt = reach(forward, starts)
             nxt |= {t for t, row in tasks.items() if row["stage_id"] in nxt}
             if nxt == expanded:
                 return nxt
             expanded = nxt
     direct = seeds | {t for t, row in tasks.items() if row["stage_id"] in seeds}
     closure = expand(direct)
+    context_nodes = expand(direct, include_parent_gates=True)
     # Include stage-level consumers even for a substage; this is impact review only.
-    impact_seeds = closure | {tasks[t]["stage_id"] for t in closure if t in tasks}
-    impact = reach(reverse, impact_seeds) - closure
-    return {"direct": sorted(direct), "prerequisites": sorted(closure - direct), "reverse_impact_candidates": sorted(impact)}
+    impact_seeds = context_nodes | {tasks[t]["stage_id"] for t in context_nodes if t in tasks}
+    impact = reach(reverse, impact_seeds) - context_nodes
+    return {"direct": sorted(direct), "prerequisites": sorted(closure - direct),
+            "additional_parent_stage_prerequisites": sorted(context_nodes - closure),
+            "reverse_impact_candidates": sorted(impact)}
 
 def required_documents(data, selected, tasks, doc_ids, extra_sources=()):
     selected_tasks = selected & tasks.keys()
@@ -313,7 +320,7 @@ def build_packet(data, task_id, affected=(), extra_sources=()):
     if errors:
         raise ValueError("; ".join(errors))
     scope = dependency_scope(data, task_id, affected)
-    selected = set(scope["direct"]) | set(scope["prerequisites"])
+    selected = set(scope["direct"] + scope["prerequisites"] + scope["additional_parent_stage_prerequisites"])
     selected_tasks = selected & tasks.keys()
     direct_tasks = set(scope["direct"]) & tasks.keys()
     required = required_documents(data, selected, tasks, docs.keys(), extra_sources)

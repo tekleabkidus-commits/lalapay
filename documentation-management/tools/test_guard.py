@@ -49,6 +49,15 @@ class RegisterRegressionTests(unittest.TestCase):
     def setUpClass(cls):
         cls.data = load_registers()
 
+    def test_parent_gate_evidence_in_substage_packet(self):
+        packet = build_packet(self.data, "E14.01")
+        scope = packet["scope"]
+        self.assertNotIn("E11", scope["prerequisites"])
+        self.assertIn("E11", scope["additional_parent_stage_prerequisites"])
+        children = {t["task_id"] for t in self.data["work_packages"] if t["stage_id"] == "E11"}
+        self.assertTrue(children <= set(scope["additional_parent_stage_prerequisites"]))
+        self.assertTrue(children <= {row["task_id"] for row in packet["acceptance_scenarios"]})
+
     def test_full_register_joins(self):
         errors, _ = coverage(self.data)
         self.assertEqual(errors, [])

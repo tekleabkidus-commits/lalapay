@@ -104,7 +104,7 @@ def populate(db, revision):
                    row, " ".join(row.values()))
     for node in sorted(tasks.keys() | stages):
         scope = dependency_scope(data, node)
-        selected = set(scope["direct"] + scope["prerequisites"])
+        selected = set(scope["direct"] + scope["prerequisites"] + scope["additional_parent_stage_prerequisites"])
         db.execute("INSERT INTO scope VALUES(?,?)", (node, json.dumps(scope)))
         db.executemany("INSERT INTO scope_task VALUES(?,?)", [(node, t) for t in selected & tasks.keys()])
         db.executemany("INSERT INTO scope_doc VALUES(?,?)",
