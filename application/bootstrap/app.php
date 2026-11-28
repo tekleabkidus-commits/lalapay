@@ -24,6 +24,7 @@ $application = Application::configure(basePath: dirname(__DIR__))
 // Framework defaults read raw APP_KEY/DB/AWS/queue secrets into cached config.
 // Only explicitly owned reference-based application configuration is admitted.
 $application->dontMergeFrameworkConfiguration();
+App\Kernel\Secrets\CloudConfigurationAdmission::register($application);
 
 $application->singleton(Illuminate\Contracts\Debug\ExceptionHandler::class, App\Kernel\Errors\SafeExceptionHandler::class);
 $application->singleton('log', static fn (Application $app): App\Kernel\Diagnostics\SafeLogManager => new App\Kernel\Diagnostics\SafeLogManager($app));
