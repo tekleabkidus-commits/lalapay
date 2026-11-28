@@ -63,3 +63,119 @@ The [release receipt and reconstruction instructions](SUP-G004-A-APPLICATION-PAC
 The scoped host precheck and a second inspection found 21 of 24 observed controls as requested. The process saw a 16 GiB memory limit, unlimited swap and unlimited PIDs against a requested 256 MiB, zero swap and 32 PIDs. The nonmaterial precheck exited 2 and confirmed the inspection container was absent after cleanup. These are observations of this runner. The infrastructure owner must verify actual kernel enforcement and trusted host guarantees on the proposed execution host.
 
 Security adjudication is outstanding. Full scans of both r3 and the expanded candidate returned 14 findings apiece, with matching paths, rules and affected line bytes. The scan over all changed full files reported two findings. The delivery delta reported zero. No ignore rule or threshold changed. Signatories must inspect the private findings and disposition them under the existing policy. Passing structural and comparative source checks grants no scan or operational acceptance.
+
+## Dedicated Linux host and consolidated review packet
+
+**Decision requested.** Use one already-owned, dedicated physical x86-64 computer with Debian 13 (trixie) amd64 minimal, local console administration, cgroup v2 and a local rootful Docker Engine. This removes a hypervisor administrator and memory snapshots from the trust boundary. The machine may be powered off between qualification windows after verified cleanup. The separately retained audit record must outlive it. This is a disposable development fixture. Hosted verification, production hosting, deployment and disaster recovery have separate availability and approval requirements.
+
+| Choice | Recommendation and evidence needed |
+|---|---|
+| Capacity | Start with 4 physical/logical CPU threads, 16 GiB RAM, 80 GiB of dedicated OS/image space and 10 GiB of separate durable audit storage. These are proposed sizing allowances. Check actual free RAM/disk and evidence growth before each run. The inspection process has a separate exact 256 MiB/32 PID limit. Size the operational PG and broker cgroups from the reviewed workload, including bounded tmpfs, concurrency and timeouts. |
+| VM alternative | A single-tenant, full Debian amd64 VM on a self-controlled KVM host is acceptable for consideration only if its owner also enforces and attests hypervisor swap, ballooning, hibernation, snapshot/suspend-to-disk, crash dumps, live migration and administrative access. Supply guest and hypervisor evidence. A managed container or a VM without that control stays blocked. |
+| Access | Name the infrastructure operator, a separate reviewer and the evidence custodian. Use the existing trusted local administrator. Limit root and the Docker Unix socket to authorized infrastructure operators. Docker socket access is root-equivalent. Separate trusted host services from fixture processes. Keep production credentials, corporate proxy settings, customer/vendor data and development workloads off this host. Use an approved offline source bundle if the account requires authentication. |
+
+### Installation on a fresh, designated host
+
+1. The owner selects an empty dedicated disk and confirms the separate audit volume and retention owner. Use official Debian 13 amd64 netinst media. On a trusted staging machine, verify the signed `SHA512SUMS` with `gpgv --keyring "$DEBIAN_CD_KEYRING" SHA512SUMS.sign SHA512SUMS` using an independently authenticated Debian CD signing keyring. Require the selected ISO filename and SHA-512 to match the signed entry. Record the ISO URL, digest, signing fingerprint, actual point release and architecture. Select **standard system utilities**, local console, no desktop, remote-access server, database packages or swap. Use the signed Debian stable and security repositories. An existing shared host or occupied disk requires a separate owner decision. [Debian media verification](https://www.debian.org/CD/verify)
+2. In a maintenance window on that dedicated system, stage the packages and pinned container while network access is available. The following commands require the authorized local administrator. The signed repository package set is captured below. Retain the selected signed package versions, repository snapshot/release identities and installation media in the private reproducibility record. An unavailable package or digest blocks this profile until reviewed. A distro CLI sometimes lives in `docker-cli`, separately from `docker.io`.
+
+```sh
+set -eu
+umask 077
+sudo apt-get update
+sudo apt-get install --no-install-recommends linux-image-amd64 systemd docker.io docker-cli apparmor acl ca-certificates git jq python3 util-linux
+sudo systemctl enable --now docker.service
+image='postgres@sha256:1eff563f6c868b9b433566e9f3cf6e5c79fbd3b95bf70ec7277d376cdbfc50d7'
+sudo docker --host=unix:///var/run/docker.sock pull --platform=linux/amd64 "$image"
+sudo docker --host=unix:///var/run/docker.sock image inspect "$image" --format '{{.Os}}/{{.Architecture}} {{.Id}} {{json .RepoDigests}}'
+```
+
+   Require `linux/amd64`, the selected repo digest and config ID `sha256:850a2f036953dbe09006295666ee46737e4a15f9ede370bf3bf5718ec0a9e087`. The digest check establishes artifact identity. Supply image publisher/signature, software inventory, vulnerability findings and qualified disposition separately. Do not start the image's normal entrypoint. Configure the daemon for the local Unix socket only, the systemd cgroup driver, private cgroup namespace and seccomp. Make sure no general user, fixture UID or fixture container can reach the socket or host admin APIs. Verify effective service and socket ACLs and listeners. Disconnect external networking under the host owner's control after staging. Future trusted audit export is an offline custodian operation; fixture clients receive only the private loopback namespace.
+
+3. Boot the Debian-supported security-updated `linux-image-amd64` kernel with unified cgroup v2, memory/swap accounting, PIDs controller, namespaces, seccomp, tmpfs, pidfds and Yama. Record the **exact** kernel build/config and boot, Docker client/daemon, containerd/runc, LSM profile and package versions. Configure `/etc/default/grub` to preserve site-required arguments and add `nohibernate`, remove resume and crash-dump boot configuration, run `sudo update-grub`, and reboot at the operator's console. Create no swap partition, swapfile, encrypted swap or zram swap; remove automatic swap activation from the approved build. Mask `sleep.target`, `suspend.target`, `hibernate.target`, `hybrid-sleep.target` and `suspend-then-hibernate.target` with `systemctl mask` on this dedicated machine. Enforce `kernel.yama.ptrace_scope=3`, `fs.suid_dumpable=0` and a non-piped `kernel.core_pattern=/dev/null` in a reviewed `/etc/sysctl.d/` file. Load it with `sysctl -p <that-file>`. Scope 3 prevents ptrace attachment until reboot. Apply zero hard/soft core limits to every fixture unit and process. Disable kernel/firmware/remote crash dumps and untrusted BPF/perf/debug or privileged observers. Verify effective controls after the reboot. Sleeping targets or empty guest swap alone do not establish physical-host guarantees.
+4. Mount a separately administered local durable ext4 filesystem at `/srv/lalapay-audit` for the proposed host profile, with `nodev,nosuid,noexec` and working flush/barrier semantics. Verify actual persistence, capacity/quota, failure reporting and recovery with its custodian. Set the root directory to root ownership/mode 0700 for this preflight; keep it outside every container mount. Later give only the trusted audit writer the reviewed append path and an independent custodian controlled read access. Consumers never read or modify the journal. Protect durable records against truncation/overwrite, and test file/directory fsync, rotation, restart and disk-full behavior with sentinel metadata before approval. Retain sanitized evidence and its checksum in a separate custodian-controlled store. PGDATA, WAL, protected leases, broker object store and run trust belong to the disposable namespace and private volatile storage. No operational data belongs on the durable audit mount.
+5. Copy the full repository via a trusted checkout or offline bundle into a root-controlled directory before running any code with Docker access. The submission identifies its precheck code baseline as `fa6dca343b1abc84e0a26edfedd393442a51dc52`. For example, `sudo git clone --no-checkout /media/qualification/lalapay.bundle /opt/lalapay-fixture` followed by `sudo git -C /opt/lalapay-fixture checkout --detach fa6dca343b1abc84e0a26edfedd393442a51dc52`. Verify the signed/approved transfer manifest, Git object, clean tree, owner, parent traversal permissions and absence of untrusted writable files or ACLs. Use a new identity set and repeat checks after any change. The repository's Python precheck uses only the standard library. Source-release reconstruction separately uses its documented Python and zlib versions. [Exact release inputs and reproduction](SUP-G004-A-APPLICATION-PACKAGE.md)
+
+### Pre-material preflight and evidence
+
+Run the following as the trusted host administrator on the selected physical machine. The initial block is read-only. An unavailable field or an unexpected exit stops the procedure. Use the actual delegated unit/scope paths to inspect controller propagation throughout the workload hierarchy. The Docker daemon can delegate OCI workloads into sibling systemd scopes. The process-level test below is necessary even when daemon configuration appears correct.
+
+```sh
+set -eu
+test "$(id -u)" = 0
+test "$(dpkg --print-architecture)" = amd64
+test "$(systemd-detect-virt || :)" = none
+test "$(stat -fc %T /sys/fs/cgroup)" = cgroup2fs
+for controller in memory pids; do grep -qw "$controller" /sys/fs/cgroup/cgroup.controllers; done
+test "$(docker --host=unix:///var/run/docker.sock info --format '{{.CgroupDriver}} {{.CgroupVersion}}')" = 'systemd 2'
+awk 'NR==1 && $1=="Filename" {header=1} END {exit !(header && NR==1)}' /proc/swaps
+grep -qw nohibernate /proc/cmdline
+test "$(cat /proc/sys/kernel/yama/ptrace_scope)" = 3
+test "$(cat /proc/sys/fs/suid_dumpable)" = 0
+test "$(cat /proc/sys/kernel/core_pattern)" = /dev/null
+test -c /dev/null
+if [ -r /sys/kernel/kexec_crash_loaded ]; then
+    test "$(cat /sys/kernel/kexec_crash_loaded)" = 0
+else
+    grep -Fxq '# CONFIG_CRASH_DUMP is not set' "/boot/config-$(uname -r)"
+fi
+for target in sleep suspend hibernate hybrid-sleep suspend-then-hibernate; do
+    test "$(systemctl is-enabled "$target.target" || :)" = masked
+done
+mountpoint -q /srv/lalapay-audit
+test "$(findmnt -n -T /srv/lalapay-audit -o FSTYPE)" = ext4
+test "$(stat -c '%u:%g:%a' /srv/lalapay-audit)" = 0:0:700
+for opt in rw nodev nosuid noexec; do findmnt -n -T /srv/lalapay-audit -o OPTIONS | tr ',' '\n' | grep -Fxq "$opt"; done
+systemctl show docker.service -p Delegate -p ControlGroup
+```
+
+Keep current boot and policy records private. Confirm physical custody, firmware behavior and no RAM snapshots, resume configuration, kdump or host agents capable of memory extraction. Inspect Docker and audit directory ACLs, authorized groups, systemd scope delegation, ancestor controllers and cgroup files. Confirm all fixture UIDs/GIDs 1100–1106 and proposed 1107–1109 are isolated from trusted host users, with reviewed numeric mappings, no inherited admin groups and no conflicting identities. Use independent operator observation for namespace, process/FD inheritance and denial cases. The shell block cannot attest these points.
+
+In the same root-controlled shell, capture the inert precheck with its **r3** owner/contract pins. The optional application release has separate hashes. Supplying its directory to the r3 precheck must fail. No fallback to a floating tag or changing the pins is permitted.
+
+```sh
+set -eu
+umask 077
+repo=/opt/lalapay-fixture
+rev=fa6dca343b1abc84e0a26edfedd393442a51dc52
+test "$(git -C "$repo" rev-parse HEAD)" = "$rev"
+test -z "$(git -C "$repo" status --porcelain)"
+proof=$(mktemp -d /srv/lalapay-audit/preflight.XXXXXXXX)
+mkdir -m 700 "$proof/client"
+seal_capture() {
+    status=$?
+    trap - EXIT
+    printf '%s\n' "$status" > "$proof/assessment.exit"
+    (cd "$proof" && find . -type f ! -name SHA256SUMS -print0 | LC_ALL=C sort -z | xargs -0 -r sha256sum > SHA256SUMS)
+    exit "$status"
+}
+trap seal_capture EXIT
+cd "$repo"
+printf '%s\n' "$rev" > "$proof/commit.txt"
+uname -srvmo > "$proof/kernel.txt"
+dpkg-query -W -f='${binary:Package}\t${Version}\n' > "$proof/packages.tsv"
+docker --host=unix:///var/run/docker.sock version > "$proof/docker-version.txt"
+sha256sum candidate-fixture/precheck.py candidate-fixture/pg_host_probe.py > "$proof/code.sha256"
+rc=0
+env -i PATH=/usr/sbin:/usr/bin:/sbin:/bin LANG=C TZ=UTC DOCKER_CONFIG="$proof/client" DOCKER_HOST=unix:///var/run/docker.sock /usr/bin/python3 -B candidate-fixture/precheck.py --candidate-root candidate-documentation-3.0.0-r3 --evidence-root "$proof/run" --probe-pg17-host-controls > "$proof/stdout" 2> "$proof/stderr" || rc=$?
+printf '%s\n' "$rc" > "$proof/precheck.exit"
+test "$rc" = 2
+report=$(jq -er '.report' "$proof/stdout")
+jq -e '.status=="NOT_READY_ISSUANCE_DISABLED" and .fixture_execution=="DISABLED" and .operational_material_generated==false and .pg17_host_probe.status=="OBSERVED_CONTROLS_MATCH" and .pg17_host_probe.probe_command.exit_code==0 and .pg17_host_probe.cleanup.status=="ABSENT_AT_CHECK" and (.pg17_host_probe.controls|length)==24 and all(.pg17_host_probe.controls[]; .status=="OBSERVED_MATCH")' "$report" > "$proof/control-assessment.json"
+```
+
+The code always returns **2** after successful metadata collection. Exit 1 indicates a source identity or I/O failure. Exit 2 by itself says nothing about control matches. The separate JSON assertion requires all 24 checks and verified absence of the exact inspection container. The outer discovery can report an unrelated legacy image unavailable. The selected PG17 probe separately matches its platform, repo digest and local image ID. The fixed digest includes the PostgreSQL server executable `5a497342435d67f84119f5de3ea7d5efe97a07ebca766505abebe6caa008be36`, `initdb` `2780202faeca9f951757646adac62aec4f7ff1f8714adc816e10e7c10907ff33`, libpq `12d63e40f6e1637ef3567125043e7b026c8a2be1a909ca529f32f59cc9eaa699` and libcrypto `aa01e614af634bc7c8b678c9250b5c4f613c61989bacf0a5d6aed6570e7dcabd`. Inspect the selected image hashes for PostgreSQL 17.12, image libpq 19.0, OpenSSL default provider 3.0.22 and the executable/library digests against the existing runtime receipt. The probe uses a read-only root, no capabilities, private cgroup/IPC and isolated network with only loopback, UID/GID 1102, seccomp, memory, swap, PID and core limits, and restricted tmpfs. It runs a bounded inspection process. There is no PostgreSQL entrypoint, authentication, fixture grant or database initialization.
+
+At `fa6dca3` the managed runner again returned 2 and `CONTROLS_UNSATISFIED`. The observed `memory.max` was `17179869184` instead of `268435456`, `memory.swap.max` was `max` instead of `0`, and `pids.max` was `max` instead of `32`. The other 21 checks matched and the labeled inspection container was absent at cleanup. Nine probe tests passed. A dedicated-host installation, power/hibernation guarantee, durable audit acceptance, trusted host attestation and material-bearing FX/PG run remain unexecuted. On an unsatisfied or missing field, preserve evidence, correct the host or delegation under its owner and repeat in a new evidence directory. On ambiguous cleanup, isolate the host and assign the exact resource to the custodian. No broad prune, restart of old state or new run is allowed while cleanup is pending.
+
+### Decisions to record together
+
+| Decision and authority | Recommended choice | Other disposition and evidence required |
+|---|---|---|
+| Architecture and source control | Review optional-profile ZIP `04ab654025db9c064aaca417b236271efcf206974ab8f949dce2a509f032f0d9` against active 2.1.0, frozen V4.4 and errata. Keep base FX and application phases separate. Record 9 base socket bindings and 14 or 16 application bindings, 3 native leases, setup/revocation windows and independent transaction observation. | Return exact source corrections, require errata or withhold adoption. Record the release, owner, contract, affected E0/E1/E2 scope, code identities, objections and decision. Qualified architecture and security reviews must come from at least two distinct actual people. |
+| Qualified security | Disposition each original scan finding under existing policy using the sealed private evidence, then review actual process/FD custody, crypto, TLS-before-credential, audit, expiry and interruption controls on the named host. The 14 expanded findings match original r3 by rule/path/line bytes. Both scans exited 20, changed full members had 2 findings and the delivery delta had zero. | Require source remediation or keep the existing failed scan. Provenance and clean delivery delta alone do not satisfy security acceptance. Record exact private evidence references, individual finding disposition, signer, date and residual risk. |
+| Database owner | Freeze the least-privilege SQL, membership/default/PUBLIC grants, role ownership, HBA, revocation, sequence/column use, trigger variant and session boundaries. Bind qualified global-catalog provenance, tenant setup rollback/denial expectations and an N−1 artifact owner. | Narrow or reject the case matrix when evidence, global actor authority or artifacts are missing. Require the actual connectors and 18 PostgreSQL observations, including concurrent transactions and tenant-negative cases, before database acceptance. |
+| Infrastructure owner and independent custodian | Nominate a physical Debian 13 host and operators with authority to enforce the policies above. Attach exact install/boot/package, host and image receipt, short-lived role/process inventory, namespace/FD/ACL proofs, fsync, interruption and teardown evidence. Set retention, review access, capacity, expiry and custody. | Accept a self-controlled VM only with host-and-guest proof, or defer. Unknown hardware/administrator custody, swap/hibernation, dump/trace exposure, unenforced limits or missing durability blocks use. |
+| Source owner and run authority | After the qualified dispositions, adopt only the signed exact source through change control. Progress separately to operational implementation review and a signed bounded FX01–13 request for the approved run, maximum 1,800 seconds, no renewal. Require cleanup and independent results before considering a separately authorized application PG01–18 slice. | Defer one or both run phases and continue independent engineering. Record named operators and reviewers, time, scopes, identities, abort criteria and decision. Source adoption alone cannot release material. Deployment, hosted parity, production provider capability and real rollback each retain their separate authority. |
+
+The decision log must contain an actual identity, qualification, role, scoped decision, signature/reference and timestamp for each responsible party, with unresolved items and closure evidence. No qualified signatures or host allocations are inferred by the preparation. When eventually authorized, register exact run-owned immutable IDs and private mounts before use. A watchdog outside the run terminates its process trees and connections, destroys volatile cluster/lease/key material, removes public trust and verifies absence by exact identities at expiry, interruption or completion. Preserve only sanitized private evidence and its hash chain. Exercise recovery independently before signing off cleanup.
