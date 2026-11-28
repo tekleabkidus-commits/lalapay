@@ -92,7 +92,7 @@ def populate(db, revision):
             if kind == "source_units":
                 db.execute("INSERT INTO unit VALUES(?,?,?,?,?)", (row[key], row["section_id"],
                            row["doc_id"], int(row["start_line"]), int(row["end_line"])))
-                labels = set(re.findall(r"\b[A-Z][A-Z0-9]*(?:-[A-Z0-9]+)*-[0-9]+(?:\.[0-9]+)*\b", row["text"]))
+                labels = set(re.findall(r"\b[A-Z][A-Z0-9]*(?:-[A-Z0-9]+)+(?:\.[0-9]+)*\b", row["text"]))
                 db.executemany("INSERT INTO reference VALUES(?,?)", [(label, row[key]) for label in labels])
                 db.executemany("INSERT INTO allocation VALUES(?,?)",
                                [(task, row[key]) for task in split_ids(row["candidate_work_packages"])])
