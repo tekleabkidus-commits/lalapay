@@ -85,3 +85,67 @@ test('invalid approval expiry preserves sealed review and blocks checker actions
  await expect(approve).toBeEnabled();
  await expect(reject).toBeEnabled();
 });
+
+for(const [scenario,opener] of [
+ ['proposal','Confirm exact on behalf'],['upward','Confirm customized on behalf'],['pnfEvidence','Payment not found on behalf']
+]){
+ test(`missing staff review currency preserves ${scenario} context and prevents completion`,async({page})=>{
+  await page.goto(url+'/?onbehalf='+scenario);
+  const section=page.locator('#on-behalf-examples');
+  await section.getByRole('button',{name:opener,exact:true}).click();
+  const dialog=page.getByRole('dialog'),check=dialog.getByRole('checkbox');
+  const complete=dialog.getByRole('button',{name:'Complete local on-behalf review',exact:true});
+  if(scenario!=='pnfEvidence')await fillReview(page);
+  await check.check();
+  await expect(complete).toBeEnabled();
+  for(const currency of [['ETB'],null,'etb']){
+   await update(page,{patch:{currency}});
+   await expect(dialog).toHaveAccessibleDescription('The currency is unavailable. Refresh the deposit details before completing this review.');
+   await expect(dialog).not.toContainText('ETB');
+   await expect(dialog.getByText('Amount unavailable',{exact:true}).first()).toBeVisible();
+   await check.check();
+   await expect(complete).toBeDisabled();
+   await complete.evaluate(button=>(button as HTMLButtonElement).click());
+   await expect(dialog).toBeVisible();
+   await expect(section.locator('[aria-label="Local on-behalf review result"]')).toBeEmpty();
+  }
+  await update(page,{patch:{currency:'ETB',mfaCurrent:false}});
+  await check.check();
+  await expect(complete).toBeDisabled();
+  await update(page,{patch:{mfaCurrent:true}});
+  await expect(check).not.toBeChecked();
+  await check.check();
+  await expect(complete).toBeEnabled();
+  await complete.click();
+  await expect(section.getByRole('status')).toContainText('No approval, deposit resolution or financial action was submitted.');
+ });
+}
+
+test('missing staff review currency withholds sealed amounts and blocks both checker choices',async({page})=>{
+ await page.goto(url+'/?onbehalf=checker');
+ const section=page.locator('#on-behalf-examples'),approval=onBehalfFixtures.checker.approval;
+ const approve=section.getByRole('button',{name:'Review approval',exact:true});
+ const reject=section.getByRole('button',{name:'Review rejection',exact:true});
+ await approve.click();
+ const dialog=page.getByRole('dialog'),check=dialog.getByRole('checkbox');
+ const complete=dialog.getByRole('button',{name:'Complete local on-behalf review',exact:true});
+ await dialog.getByRole('textbox',{name:'Review decision reason'}).fill('Independent exact review');
+ await check.check();
+ await expect(complete).toBeEnabled();
+ await update(page,{patch:{approval:{...approval,payload:{...approval.payload,currency:['ETB']}}}});
+ await expect(dialog).toHaveAccessibleDescription('The currency is unavailable. Refresh the deposit details before completing this review.');
+ await expect(dialog.getByText('Amount unavailable',{exact:true})).toHaveCount(2);
+ await expect(check).not.toBeChecked();
+ await check.check();
+ await expect(complete).toBeDisabled();
+ await dialog.getByRole('button',{name:'Cancel',exact:true}).click();
+ for(const currency of [null,'etb']){
+  await update(page,{patch:{approval:{...approval,payload:{...approval.payload,currency}}}});
+  await expect(section.getByText('Amount unavailable',{exact:true})).toHaveCount(2);
+  await expect(approve).toBeDisabled();
+  await expect(reject).toBeDisabled();
+ }
+ await update(page,{case:'checker'});
+ await expect(approve).toBeEnabled();
+ await expect(reject).toBeEnabled();
+});
