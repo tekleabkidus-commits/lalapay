@@ -84,6 +84,36 @@ def copy_file(source,target):
     target.parent.mkdir(parents=True,exist_ok=True)
     if target.exists():raise InvalidReport('Isolated input already exists')
     target.write_bytes(source.read_bytes())
+FRONTEND_WORKSPACE_ROOTS = ('apps', 'packages')
+
+
+def verify_workspace_layout(frontend, manifests):
+    patterns = json.loads((frontend/'package.json').read_bytes()).get('workspaces')
+    expected_patterns = [name + '/*' for name in FRONTEND_WORKSPACE_ROOTS]
+    if not isinstance(patterns, list) or len(patterns) != len(expected_patterns) or any(p not in patterns for p in expected_patterns):
+        raise InvalidReport('Unreviewed npm workspace patterns')
+    expected = {Path(name).parent.relative_to('frontend').as_posix()
+                for name in manifests if name.endswith('/package.json') and name != 'frontend/package.json'}
+    actual = set()
+    for root in FRONTEND_WORKSPACE_ROOTS:
+        directory = frontend/root
+        if directory.is_symlink():
+            raise InvalidReport('Linked npm workspace directory')
+        if directory.is_dir():
+            for child in directory.iterdir():
+                if child.is_symlink():
+                    raise InvalidReport('Linked npm workspace member')
+                package = child/'package.json'
+                if child.is_dir() and (package.is_file() or package.is_symlink()):
+                    actual.add(root + '/' + child.name)
+    if actual != expected:
+        raise InvalidReport('Unreviewed npm workspace package layout')
+    lock = json.loads((frontend/'package-lock.json').read_bytes())
+    for package in lock.get('packages', {}).values():
+        if package.get('link') and package.get('resolved') not in expected:
+            raise InvalidReport('Unreviewed npm lock workspace link')
+
+
 def current_dependency_inputs(workspace, out):
     """Authenticate the inputs used by both installers and record the historical comparison separately."""
     inventory = frontend_inventory(workspace)
@@ -116,8 +146,12 @@ def current_dependency_inputs(workspace, out):
             continue
         meta, filename = entry.split(b'\t', 1)
         name = filename.decode()
+        mode, kind, oid = meta.split()
+        parts = name.split('/')
+        if (len(parts) in (2, 3) and parts[0] == 'frontend' and parts[1] in FRONTEND_WORKSPACE_ROOTS
+                and mode in (b'120000', b'160000')):
+            raise InvalidReport('Linked or submodule npm workspace member in commit')
         if name in backend or name.endswith(('/package.json', '/package-lock.json', '/npm-shrinkwrap.json', '/.npmrc')):
-            mode, kind, oid = meta.split()
             if mode not in (b'100644', b'100755') or kind != b'blob':
                 raise InvalidReport('Non-regular dependency input in commit')
             tracked[name] = oid.decode('ascii')
@@ -137,6 +171,7 @@ def current_dependency_inputs(workspace, out):
         if name in historical and historical[name] != identity:
             changed.append(name)
         current.append({'path': name, 'bytes': len(blob), 'sha256': identity, 'git_blob': oid})
+    verify_workspace_layout(workspace/'frontend', historical)
     if 'frontend/.npmrc' in changed:
         raise InvalidReport('npm policy differs from the pinned configuration')
     comparison = {'name': 'frozen-frontend-comparison', 'snapshot_verified': frozen_verified,
@@ -159,6 +194,7 @@ def dependency_audit(workspace,out):
     package=json.loads((backend/'composer.json').read_bytes());lock=json.loads((backend/'composer.lock').read_bytes())
     if package.get('repositories') or package.get('config',{}).get('audit') or not lock.get('packages'):
         raise InvalidReport('Unreviewed Composer repository/audit policy or empty lock')
+    verify_workspace_layout(frontend, [row['path'] for row in inputs])
     npm_lock=json.loads((frontend/'package-lock.json').read_bytes())
     if npm_lock.get('lockfileVersion')!=3 or len(npm_lock.get('packages',{}))<2:raise InvalidReport('Missing supported nonempty npm lock')
     save(out/'dependency-inputs.json',inputs)

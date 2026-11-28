@@ -19,7 +19,7 @@ class CurrentDependencyInputsTest(unittest.TestCase):
         self.root = Path(directory.name).resolve()
         frontend = self.root / "frontend"
         frontend.mkdir()
-        (frontend / "package.json").write_text('{"name":"synthetic"}')
+        (frontend / "package.json").write_text('{"name":"synthetic","workspaces":["apps/*","packages/*"]}')
         (frontend / ".npmrc").write_text("ignore-scripts=true\n")
         (frontend / "package-lock.json").write_text('{"lockfileVersion":3,"packages":{"":{},"node_modules/x":{}}}\n')
         backend = self.root / "application"
@@ -112,6 +112,51 @@ class CurrentDependencyInputsTest(unittest.TestCase):
         for report in reports:
             self.assertEqual('required-input-or-tool',json.loads(report.read_bytes())['results'][0]['name'])
             self.assertFalse((report.parent/'install').exists())
+
+    def test_linked_and_untracked_workspace_members_are_rejected(self):
+        frontend = self.root/'frontend'
+        (frontend/'apps').mkdir()
+        outside = self.root/'external'
+        outside.mkdir()
+        (outside/'package.json').write_text('{"name":"release-control"}')
+        member = frontend/'apps/new'
+        member.symlink_to(outside, target_is_directory=True)
+        with self.assertRaisesRegex(InvalidReport,'Linked npm workspace'):
+            self.run_inputs()
+        self.commit()
+        with self.assertRaisesRegex(InvalidReport,'workspace member in commit'):
+            self.run_inputs()
+        member.unlink()
+        with self.assertRaisesRegex(InvalidReport,'workspace member in commit'):
+            self.run_inputs()
+        self.commit()
+        member.mkdir()
+        (member/'package.json').write_text('{}')
+        with self.assertRaisesRegex(InvalidReport,'workspace package layout'):
+            self.run_inputs()
+
+    def test_unmounted_gitlink_is_rejected_from_git_tree(self):
+        head = subprocess.check_output(['git','rev-parse','HEAD'],cwd=self.root,text=True).strip()
+        subprocess.run(['git','update-index','--add','--cacheinfo','160000,'+head+',frontend/apps/other'],
+                       cwd=self.root,check=True)
+        subprocess.run(['git','-c','user.name=test','-c','user.email=test@invalid','commit','-qm','gitlink'],
+                       cwd=self.root,check=True)
+        with self.assertRaisesRegex(InvalidReport,'submodule'):
+            self.run_inputs()
+
+    def test_alternate_workspace_pattern_and_outside_lock_link_rejected(self):
+        path=self.root/'frontend/package.json'
+        original=path.read_bytes()
+        path.write_text('{"workspaces":["../extras/*"]}')
+        self.commit()
+        with self.assertRaisesRegex(InvalidReport,'workspace patterns'):
+            self.run_inputs()
+        path.write_bytes(original)
+        (self.root/'frontend/package-lock.json').write_text(
+            '{"lockfileVersion":3,"packages":{"node_modules/new":{"link":true,"resolved":"../extra"}}}')
+        self.commit()
+        with self.assertRaisesRegex(InvalidReport,'lock workspace link'):
+            self.run_inputs()
 
     def test_normal_dependency_lane_runs_both_audits_and_keeps_frozen_failure(self):
         actual_run = scan_gates.run_command
