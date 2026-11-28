@@ -40,8 +40,7 @@ function displayable(page:StatementPage,metadata:Metadata):boolean{
   if(!Number.isSafeInteger(page.revision)||page.revision<1||!Number.isSafeInteger(page.ordinal)||page.ordinal<1||!Number.isSafeInteger(page.pageCount)||page.pageCount<page.ordinal||!displayableValues(page.totals,page.rows,metadata.currency))return false;
   if(page.supersedes!==null&&(!Number.isSafeInteger(page.supersedes)||page.supersedes<1||page.supersedes>=page.revision))return false;
   if((page.cursor===null)!==(page.ordinal===1)||page.rows.length>page.totals.rowCount)return false;
-  formatTimestamp(page.publishedAt,metadata.timeZone);
-  return true;
+  return compareUtcTimestamps(page.publishedAt,metadata.windowTo)>=0;
  }catch{return false;}
 }
 

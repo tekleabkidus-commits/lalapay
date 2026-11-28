@@ -69,6 +69,7 @@ test('historical time rejects invalid Final periods and publication dates',async
   {windowTo:statementFixtures.final.windowFrom},
   {windowFrom:'2026-09-08T20:59:59.000009Z',windowTo:'2026-09-08T20:59:59.000008Z'},
   {timeZone:'+03:00'},
+  {windowTo:'2026-09-09T00:15:00.000001Z'},
   {pages:statementFixtures.final.pages.map(p=>({...p,publishedAt:'2026-02-30T00:00:00Z'}))}
  ].entries()){
   await update(page,{case:'final',patch:{...patch,lineage:'invalid-period-'+index}});
