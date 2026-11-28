@@ -91,6 +91,11 @@ def current_dependency_inputs(workspace, out):
     except (InvalidReport, OSError):
         frozen_verified = False
 
+    # npm gives a root shrinkwrap precedence over package-lock.json. Reject even
+    # an untracked file or dangling symlink before staging the reviewed lock.
+    shrinkwrap = workspace / 'frontend/npm-shrinkwrap.json'
+    if shrinkwrap.exists() or shrinkwrap.is_symlink():
+        raise InvalidReport('npm shrinkwrap overrides the reviewed package lock')
     backend = {'application/composer.json', 'application/composer.lock'}
     git = require_tool('git')
     code, raw, _ = run_command([git, 'rev-parse', '--verify', 'HEAD^{commit}'], workspace, out, 'current-dependency-commit')
@@ -107,7 +112,7 @@ def current_dependency_inputs(workspace, out):
             continue
         meta, filename = entry.split(b'\t', 1)
         name = filename.decode()
-        if name in backend or name.endswith(('/package.json', '/package-lock.json', '/.npmrc')):
+        if name in backend or name.endswith(('/package.json', '/package-lock.json', '/npm-shrinkwrap.json', '/.npmrc')):
             mode, kind, oid = meta.split()
             if mode not in (b'100644', b'100755') or kind != b'blob':
                 raise InvalidReport('Non-regular dependency input in commit')

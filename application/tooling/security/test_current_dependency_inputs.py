@@ -78,6 +78,30 @@ class CurrentDependencyInputsTest(unittest.TestCase):
         with self.assertRaisesRegex(InvalidReport, "package layout"):
             self.run_inputs()
 
+    def test_normal_entry_rejects_an_overriding_shrinkwrap_before_audit(self):
+        shrinkwrap = self.root / 'frontend/npm-shrinkwrap.json'
+        shrinkwrap.write_text('{"lockfileVersion":3}')
+        argv = ['scan_gates.py','dependency_audit','--workspace-root',str(self.root),
+                '--evidence-root',str(self.root/'evidence')]
+        for state in ('untracked','committed','removed-from-working-tree'):
+            with self.subTest(state=state):
+                if state=='committed':
+                    self.commit()
+                elif state=='removed-from-working-tree':
+                    shrinkwrap.unlink()
+                with (patch.object(sys, 'argv', argv),
+                      patch.object(scan_gates,'frontend_inventory',return_value=self.manifests),
+                      patch.object(scan_gates,'frontend_reference',side_effect=InvalidReport('absent')),
+                      patch.object(scan_gates,'tools',return_value={}),
+                      patch.object(scan_gates,'dependency_negative_control') as control):
+                    self.assertEqual(1, scan_gates.main())
+                control.assert_not_called()
+        reports=list((self.root/'evidence').glob('*/run.json'))
+        self.assertEqual(3,len(reports))
+        for report in reports:
+            self.assertEqual('required-input-or-tool',json.loads(report.read_bytes())['results'][0]['name'])
+            self.assertFalse((report.parent/'install').exists())
+
     def test_normal_dependency_lane_runs_both_audits_and_keeps_frozen_failure(self):
         actual_run = scan_gates.run_command
         called = []
