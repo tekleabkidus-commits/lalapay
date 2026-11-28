@@ -1,5 +1,5 @@
 import { useEffect, useLayoutEffect, useId, useRef, useState, type ReactNode, type ButtonHTMLAttributes, type InputHTMLAttributes } from 'react';
-import { formatMoney, isDisplayMoney } from '@lalapay/shared-utils';
+import { formatMoney } from '@lalapay/shared-utils';
 import {useComponentText} from './component-copy';
 
 export function Button({kind = 'secondary', ...props}: ButtonHTMLAttributes<HTMLButtonElement> & {kind?: 'primary'|'secondary'|'danger'|'quiet'}) {
@@ -25,10 +25,15 @@ export function Notice({title,children,tone='neutral'}:{title:string;children?:R
   return <section className={`notice notice--${tone}`}><strong>{title}</strong>{children && <div>{children}</div>}</section>;
 }
 export function Skeleton({label}:{label:string}) {return <div className="skeleton" role="status"><span>{label}</span><i aria-hidden="true"/><i aria-hidden="true"/></div>;}
+function metricAmount(amount:string|null,currency:string):string|null {
+  if (typeof amount !== 'string' || typeof currency !== 'string') return null;
+  try { return formatMoney(amount,currency); }
+  catch { return null; }
+}
 export function Metric({label,amount,currency,state,asOf,basis}:{label:string;amount:string|null;currency:string;state:'AVAILABLE'|'STALE'|'NOT_CONFIGURED'|'UNAVAILABLE';asOf?:string;basis:string}) {
   const t=useComponentText();const hasAsOf=typeof asOf==='string' && asOf.trim().length>0;
-  const valid=(state==='AVAILABLE' || (state==='STALE' && hasAsOf)) && isDisplayMoney(amount,currency);
-  return <article className="metric"><p>{label}</p><strong className="metric-value">{valid ? formatMoney(amount,currency) : state === 'NOT_CONFIGURED' ? t('notConfigured') : t('unavailable')}</strong><p className="hint">{basis}</p>{valid && state === 'STALE' && <StatusBadge label={t('stale')} tone="warning"/>}{hasAsOf && <p className="hint">{asOf}</p>}</article>;
+  const value=state==='AVAILABLE' || (state==='STALE' && hasAsOf) ? metricAmount(amount,currency) : null;
+  return <article className="metric"><p>{label}</p><strong className="metric-value">{value ?? (state === 'NOT_CONFIGURED' ? t('notConfigured') : t('unavailable'))}</strong><p className="hint">{basis}</p>{value!==null && state === 'STALE' && <StatusBadge label={t('stale')} tone="warning"/>}{hasAsOf && <p className="hint">{asOf}</p>}</article>;
 }
 export function ErrorSummary({title,errors}:{title:string;errors:readonly {id:string;text:string}[]}) {
   return <div className="notice notice--danger error-summary" role="alert"><strong>{title}</strong><ul>{errors.map(e=><li key={e.id}><a href={`#${e.id}`} onClick={()=>document.getElementById(e.id)?.focus()}>{e.text}</a></li>)}</ul></div>;
