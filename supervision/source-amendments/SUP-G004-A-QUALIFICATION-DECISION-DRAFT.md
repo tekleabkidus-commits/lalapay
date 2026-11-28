@@ -64,6 +64,31 @@ The scoped host precheck and a second inspection found 21 of 24 observed control
 
 Security adjudication is outstanding. Full scans of both r3 and the expanded candidate returned 14 findings apiece, with matching paths, rules and affected line bytes. The scan over all changed full files reported two findings. The delivery delta reported zero. No ignore rule or threshold changed. Signatories must inspect the private findings and disposition them under the existing policy. Passing structural and comparative source checks grants no scan or operational acceptance.
 
+### Individual security findings for qualified review
+
+Engineering traced all 14 `generic-api-key` occurrences on the sealed r3 ZIP (`796fbc4107d51d48add2505294234b494e97bad93b5ef215293ecea931dddc75`) and the expanded application-profile ZIP (`04ab654025db9c064aaca417b236271efcf206974ab8f949dce2a509f032f0d9`). Both fresh scans with repository-pinned Gitleaks 8.30.1 returned **FAIL, exit 20, 14 findings**. Each row identifies one occurrence in both archives. The row numbers also identify the private evidence records.
+
+| # | Package member | r3 line | Expanded line | Engineering disposition and original source |
+|---|---|---:|---:|---|
+| 1 | `CANDIDATE-R2-DIFF.patch` | 106 | 106 | Noncredential. This added line in the r2 owner diff records three required ancillary-message rejection cases. |
+| 2 | `CANDIDATE-R3-DIFF.patch` | 53 | 53 | Noncredential. The r3 patch retains the same three-case owner sentence as context from r2. |
+| 3 | `OWNER-DIFF.patch` | 306 | 2592 | Noncredential. The regenerated owner diff adds the same three-case sentence. Its line number changed during reconstruction. |
+| 4 | `PREDECESSOR-SHA256.json` | 23 | 23 | Noncredential. SHA-256 recomputed over the exact 2.1.0 ZIP member `docs-external/integration/01-lalapay-openapi.yaml`. |
+| 5 | `PREDECESSOR-SHA256.json` | 41 | 41 | Noncredential. SHA-256 recomputed over the exact 2.1.0 ZIP member `docs-engineering/api/01-API-ARCHITECTURE.md`. |
+| 6 | `PREDECESSOR-SHA256.json` | 42 | 42 | Noncredential. SHA-256 recomputed over the exact 2.1.0 ZIP member `docs-engineering/api/02-PROVIDER-PUBLIC-API.md`. |
+| 7 | `PREDECESSOR-SHA256.json` | 43 | 43 | Noncredential. SHA-256 recomputed over the exact 2.1.0 ZIP member `docs-engineering/api/03-INTERNAL-API.md`. |
+| 8 | `PREDECESSOR-SHA256.json` | 44 | 44 | Noncredential. SHA-256 recomputed over the exact 2.1.0 ZIP member `docs-engineering/api/04-AGENT-PORTAL-API.md`. |
+| 9 | `PREDECESSOR-SHA256.json` | 45 | 45 | Noncredential. SHA-256 recomputed over the exact 2.1.0 ZIP member `docs-engineering/api/05-BACKOFFICE-API.md`. |
+| 10 | `PREDECESSOR-SHA256.json` | 46 | 46 | Noncredential. SHA-256 recomputed over the exact 2.1.0 ZIP member `docs-engineering/api/06-IFRAME-API.md`. |
+| 11 | `PREDECESSOR-SHA256.json` | 165 | 165 | Noncredential. SHA-256 recomputed over the exact 2.1.0 ZIP member `docs-engineering/security/06-API-WEBHOOK-SECURITY.md`. |
+| 12 | `PREDECESSOR-SHA256.json` | 168 | 168 | Noncredential. SHA-256 recomputed over the exact 2.1.0 ZIP member `docs-engineering/security/09-SECRETS-KEY-MANAGEMENT.md`. |
+| 13 | `docs-engineering/security/09-SECRETS-KEY-MANAGEMENT.md` | 99 | 99 | Noncredential. The security owner specifies three negative ancillary-message test cases. Its line is byte-identical to r2. |
+| 14 | `docs-external/00-EXTERNAL-DOCS-INDEX.md` | 22 | 22 | Noncredential. The integration-guide summary names two financial operations. The same line appears in the active 2.1.0 index. |
+
+For rows 4–12, the entire captured value equals the named predecessor member’s digest. The manifest first appears in the original 3.0.0 candidate. For rows 1–3 and 13, the entire capture consists of the same three rejection-case labels. Row 14 captures two operation names in index prose. The engineering review identified no credential or rotation target in these 14 occurrences. Existing checksum, history and owner bytes remain necessary to reproduce the evidence.
+
+Private occurrence receipt SHA-256 `3f1168ad414a3b43b9ed5c348a5a424d55906a934930e9f4bff52b4f58e502e4` binds both scans’ redacted coordinates, whole-line digests, member digests, predecessor relationships and comparisons. The independent engineering reviewer reconstructed the expanded ZIP, verified each occurrence and recorded receipt SHA-256 `93a736bd789f63d4b2d3ffcbee33e28a3f7fbd3ed174175567fb768f92712857`. Seeded secret detection and unauthorized-ignore rejection both enforced the existing policy. The raw full-package scanner gate remains failed. The named security authority must record a disposition on this exact revision under the project’s existing policy. Source adoption, release qualification and material-bearing activity remain open.
+
 ## Dedicated Linux host and consolidated review packet
 
 **Decision requested.** Use one already-owned, dedicated physical x86-64 computer with Debian 13 (trixie) amd64 minimal, local console administration, cgroup v2 and a local rootful Docker Engine. This removes a hypervisor administrator and memory snapshots from the trust boundary. The machine may be powered off between qualification windows after verified cleanup. The separately retained audit record must outlive it. This is a disposable development fixture. Hosted verification, production hosting, deployment and disaster recovery have separate availability and approval requirements.
