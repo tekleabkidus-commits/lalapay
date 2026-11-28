@@ -85,3 +85,5 @@ Private evidence SHA-256 identities:
 | HBA/TLS base profile independent review | f8f1a4bded71b5f081b1b12e3283471c2929070e5cd140bda4f0795d10c65e5f |
 | Host-control implementation archive | d9edc3d0b48dc73a545e3331b8ef4ac5f850a1edfa93578c9272ba5ff3c48dfb |
 | Host-control independent archive | a4dec67a40f87056a2d01462dafd2740f332a92b20599ed5273b483f00d29ac6 |
+| Source candidate implementation evidence archive | 23441e764b1ce2db5791e6efc71deaac56a962c4a93a1c1c7ae1052aae0a4450 |
+| Source candidate exact-package independent review | 9e1485a986270668619cd0d91a7bfa011bed7ba7e2359eaf4ecb834e2991950a |
