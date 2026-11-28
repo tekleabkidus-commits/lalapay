@@ -1,0 +1,22 @@
+# S2A-REQ-049 — U0 browser and dependency repairs
+
+The U0.02 target-size and dialog checks and U0.03 locked toolchain are the scope of this package. Source 2.1.0 and the previous B048 structural disposition apply. Frontend/10 (responsive behavior, accessibility, keyboard, target size and enlarged copy), frontend/09 §8 (dependency and artifact verification) and security/12 §§1–4 govern. The reviewed scope contains no API, financial command, stored state or permission changes. Full acceptance remains with the supervisor.
+
+At base 4f81d01162603e74ca0539a8b640160d91cc809d the three disclosure tests failed on a two-element locator. The fourth failure came from the page heading behind the modal at doubled font size. The dialog itself was 390px wide. Browser repair 43378a2eda7e51f340c3a870976743ddfeb368b9 limits the assertion to the disclosure that received keyboard activation and lets the heading wrap inside its flex item. The four original failure identities were reproduced and passed after repair. No viewport or target-size criterion changed.
+
+On that base, npm audit found two high and two moderate vulnerable packages across the locked development and build dependencies. Follow-on 5eab03b04309c155ac056976d4777b91bf3546da pins Vite 8.2.6 and Vitest 5.0.5, with source-map-js 1.2.4 in the lockfile. These updates retain their original major and minor versions. A script-disabled clean install and all-scope npm audit returned zero vulnerable packages (99 dependencies) in the implementation and reviewer environments, including independent verification on Node 24.14.1/npm 11.11.0. The two clean 24.22.3/11.19.1 builds each produced 16 identical app artifacts. The artifact manifest digest is 6816cab1eed016783c81ae885822b7f9ab1842e684480f949370c4eaadd2577e. The engineering scanner checked all four artifact directories with pinned Gitleaks 8.30.1. The historical frozen inputs stay in their original records.
+
+Commit 1e3a2c9ed9c8699687512b63f54f76e8fe5a3615 has the same frontend tree a94df7a3a563feb3e87af7551d6b0cb95c672540. Its separate workflow commit selects the independently reviewed Ubuntu 24.04 image for the pinned Python 3.14.3 interpreter. All active local baseline commands returned zero and retained PASS_WITH_SKIPS for the unavailable historical comparison. Hosted push run 46182340847 on the combined commit passed. The earlier browser-only broad run retained three screenshot timeouts before it was stopped in favor of the combined revision. Its partial results are private.
+
+## Executed checks
+
+| Check | Local result | Evidence SHA-256 |
+|---|---|---|
+| `npm run verify` on 5eab03b | TypeScript and boundaries passed, 79 unit tests passed, four apps built and artifact checks passed. | 517f475444ba6642005551bd272ca3e4fecde8caf81246fdb3ff290498f8a2c4 |
+| `npm audit --json --ignore-scripts --include=dev --include=optional --include=peer` | Exit 0, all reported advisory severities zero. | 179e5eff1a196f452bda76b488c64006730681af7f8c6252f4ce04065986106e |
+| Full Playwright suite on 5eab03b | 266 passed, zero skipped, unexpected or flaky. Elapsed 765 seconds. | 983a4426ae73966725e5487218f1ee57fb78ce8ed2764b214c16d4153187594c |
+| Local workflow replay on 1e3a2c9 | Exit 0, historical comparison unavailable, all 10 wrapper regressions passed. | 17a406d7a4e2b3b3952e66b4b30c2dbe73f90a0c1a6dd8db011cee5045cbbbf7 |
+
+Chromium was Debian 156.0.8078.79. The full run used `npm run test:browser -- --config local.config.ts --reporter=list,json`. The private config inherits the tracked Playwright config and selects the installed Chromium executable. All tests kept the original worker count, assertions and deadlines. Historical screenshots and reports remain untouched in the source branch. The four known failures, the complete corrected run, current artifact hashes, command logs and independent reports are retained privately. The reviewer independently passed the four affected cases, the verify script and the stable lock audit before the broad run completed. Independent broad reproduction is tracked separately.
+
+No stage exit or enablement is requested. The UI is exercised with synthetic local galleries. Real browser/AT/device/locale checks, normative semantic coverage, qualified backend/Auth/Files/MFA/provider contracts, financial integration, deployment and the P5 release requirements remain with their existing owners. The source and prior execution/evidence records are preserved. The original hashes identify the prior failures. Verify this code scope independently and carry open gates forward.
