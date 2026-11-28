@@ -16,20 +16,40 @@ final readonly class FixtureLoader
     /** @return array{A:int,B:int} */
     public function load(string $expectedDisposableDatabase, string $qualifiedLoaderRole, RecordFoundationProof $references): array
     {
+        // Bind both members of a run-specific pair. Older independently named fixtures
+        // still require the qualified identity, same-session query and rights checks.
+        $usesRunIdentity = preg_match('/\Alp_[0-9a-f]{32}(?:_|\z)/D', $expectedDisposableDatabase)
+            || preg_match('/\Alp_[0-9a-f]{32}(?:_|\z)/D', $qualifiedLoaderRole);
         if ($expectedDisposableDatabase === '' || in_array($expectedDisposableDatabase, ['postgres','template0','template1'], true)
             || !preg_match('/\A[a-z][a-z0-9_]{0,62}\z/D', $qualifiedLoaderRole)
-            || in_array($qualifiedLoaderRole, ['app_migrate','app_rw','app_ro','postgres'], true)) {
+            || in_array($qualifiedLoaderRole, ['app_migrate','app_rw','app_ro','postgres'], true)
+            || ($usesRunIdentity && (!preg_match('/\Alp_[0-9a-f]{32}\z/D', $expectedDisposableDatabase)
+                || $qualifiedLoaderRole !== $expectedDisposableDatabase.'_loader'))) {
             throw new \InvalidArgumentException('Explicit disposable database and dedicated qualified loader identity required.');
         }
         if ($this->context->currentOrNull() !== null || $this->db->transactionLevel() !== 0) {
             throw new \LogicException('Fixture load must start in a clean top-level execution.');
         }
-        $identity = $this->db->selectOne('SELECT current_database() AS database, current_user AS role, session_user AS session_role', [], false);
-        if (!is_object($identity) || ($identity->database ?? null) !== $expectedDisposableDatabase
-            || ($identity->role ?? null) !== $qualifiedLoaderRole || ($identity->session_role ?? null) !== $qualifiedLoaderRole) {
-            throw new \LogicException('Fixture connection identity differs from the qualified execution plan.');
-        }
-        return $this->db->transaction(function () use ($references): array {
+        return $this->db->transaction(function () use ($expectedDisposableDatabase, $qualifiedLoaderRole, $references): array {
+            // Verify the session that actually owns this transaction, including after a reconnect at BEGIN.
+            $identity = $this->db->selectOne(<<<'SQL'
+                SELECT current_database() AS database, current_user AS role, session_user AS session_role
+                FROM pg_catalog.pg_roles AS login
+                WHERE login.rolname = session_user AND login.rolcanlogin
+                  AND NOT EXISTS (
+                      SELECT 1 FROM pg_catalog.pg_roles AS granted
+                      WHERE pg_catalog.pg_has_role(login.oid, granted.oid, 'MEMBER')
+                        AND (granted.rolsuper OR granted.rolcreaterole OR granted.rolcreatedb
+                             OR granted.rolreplication OR granted.rolbypassrls
+                             OR granted.rolname IN ('app_rw', 'app_ro', 'app_migrate', 'postgres')
+                             OR (granted.rolname ~ '^lp_[0-9a-f]{32}_' AND granted.oid <> login.oid)
+                             OR granted.rolname ~ '^pg_')
+                  )
+                SQL, [], false);
+            if (!is_object($identity) || ($identity->database ?? null) !== $expectedDisposableDatabase
+                || ($identity->role ?? null) !== $qualifiedLoaderRole || ($identity->session_role ?? null) !== $qualifiedLoaderRole) {
+                throw new \LogicException('Fixture connection identity differs from the qualified execution plan.');
+            }
             // Catalog setup belongs to qualified global provisioning, with its own
             // truthful SaaS-scope audit. This loader cannot silently create/alter it.
             $currency = $this->db->selectOne("SELECT code, minor_units FROM public.currencies WHERE code = 'ETB' AND minor_units = 2 AND enabled = TRUE", [], false);
