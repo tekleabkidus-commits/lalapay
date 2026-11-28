@@ -1,6 +1,6 @@
 # Current observed state
 
-Index prepared 2026-11-28 from the GitHub main snapshot recorded in [SOURCE-OF-TRUTH.json](SOURCE-OF-TRUTH.json). The underlying engineering and UI records are dated 2026-09-11/12; do not treat them as new test results. No live local environment or production was inspected.
+Index prepared 2026-11-28 from the branch snapshot recorded in [SOURCE-OF-TRUTH.json](SOURCE-OF-TRUTH.json). The underlying engineering and UI records are dated 2026-09-11/12; do not treat them as new test results. No live local environment or production was inspected.
 
 | Area | Observed state |
 | --- | --- |
@@ -18,3 +18,7 @@ Index prepared 2026-11-28 from the GitHub main snapshot recorded in [SOURCE-OF-T
 - [Live control](../supervision/CONTROL.json) retains both workstreams in progress and records the integration prerequisite. [Older progress summary](../supervision/PROGRESS.md) is not sufficient to resume by itself.
 
 This is a non-normative compact reconciliation, not a supervisor acceptance record. When a new checkpoint changes any anchored record, update the affected compact files with the actual disposition, evidence and date; keep historical records intact.
+
+## Integrated worktree checkpoint
+
+This branch includes approved main merge 4572fbf848b22715c2ecae764a19a7ad8e0cb467. PR #1 documents the accepted documentation-only historical comparison limitation. The predecessor archive remains outstanding. Independent Foundation runs on 54912b0 returned 1. Five lanes passed, two failed and three were blocked. The owner selected the PostgreSQL 17.12 design for preparation. Qualified adoption and run approvals remain open. [Branch evidence](../supervision/requests/S1A/FOUNDATION-QUALIFICATION-20261128.md)
