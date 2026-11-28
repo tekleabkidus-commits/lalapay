@@ -1,0 +1,41 @@
+name: Context integrity
+
+on:
+  pull_request:
+    paths:
+      - 'AGENTS.md'
+      - 'README.md'
+      - 'context/**'
+      - 'supervision/CONTROL.json'
+      - 'supervision/reviews/**'
+      - 'delivery/**'
+      - 'documentation/docs-manifest.json'
+      - 'work/FOUNDATION-EXIT-ASSESSMENT-r2.md'
+      - '.github/workflows/context-integrity.yml'
+  push:
+    paths:
+      - 'AGENTS.md'
+      - 'README.md'
+      - 'context/**'
+      - 'supervision/CONTROL.json'
+      - 'supervision/reviews/**'
+      - 'delivery/**'
+      - 'documentation/docs-manifest.json'
+      - 'work/FOUNDATION-EXIT-ASSESSMENT-r2.md'
+      - '.github/workflows/context-integrity.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  context-integrity:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Checkout
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - name: Check compact index
+        run: python3 context/check_context.py
