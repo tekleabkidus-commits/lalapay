@@ -22,3 +22,5 @@ This is a non-normative compact reconciliation, not a supervisor acceptance reco
 ## Integrated worktree checkpoint
 
 This branch includes approved main merge 4572fbf848b22715c2ecae764a19a7ad8e0cb467. PR #1 documents the accepted documentation-only historical comparison limitation. The predecessor archive remains outstanding. Two environments passed 266 Chromium cases, 79 unit tests and the full npm audit on the repaired frontend. U0 semantic, device, AT, locale, backend and release qualification remain open. [Branch evidence](../supervision/requests/S2A/S2A-REQ-049.md)
+
+The scoped U0.04 checkpoint validated historical statement times and invalid cap/approval metadata in the financial fixture galleries. Two isolated environments passed 80 unit and 273 Chromium cases at f0f475647a04959ecfd9b129d7240f01fe583241. Physical device, assistive technology, backend and stage qualification remain open. [U0 checkpoint](../supervision/requests/S2A/S2A-REQ-050.md)

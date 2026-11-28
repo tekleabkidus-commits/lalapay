@@ -1431,3 +1431,7 @@ Source qualifications are retained: `UIINV-SA-040` and `UIINV-CO-029` have expli
 ## U0 browser and dependency repair, 2026-11-28
 
 S2A-REQ-049 (supervision/requests/S2A/S2A-REQ-049.md) records the four reproduced Chromium failures, the responsive and test repairs, locked dependency audit remediation, 79 unit tests, 266 Chromium passes, exact software and artifact identities, independent checks and remaining P5 gates. U0 remains in progress.
+
+## U0.04 historical statement and financial review times
+
+Application f0f475647a04959ecfd9b129d7240f01fe583241 passed 273 Chromium cases and 80 units in two isolated environments. Invalid calendar, window and publication metadata cannot promote a Final; missing cap and expiry times preserve review and gate affected financial controls. Prior failures and remaining semantic, runtime, device, accessibility and integration gates are recorded in supervision/requests/S2A/S2A-REQ-050.md. U0 remains in progress.
