@@ -49,6 +49,29 @@ class ScanPolicyTests(unittest.TestCase):
                 self.assertEqual(status[f'artifact-{index}'],'BLOCKED')
             self.assertEqual(aggregate(rows),'FAIL')
 
+    def test_rejected_history_keeps_independently_scoped_diff(self):
+        base='a'*40
+        head='b'*40
+        for name, expected in [('application/README.md','COMMAND_PASSED'), ('interactive-demo/README.md','BLOCKED')]:
+            with self.subTest(name=name), tempfile.TemporaryDirectory() as directory:
+                root=Path(directory);out=root/'out';out.mkdir()
+                replies=[(0,head.encode(),{}),(0,b'interactive-demo/README.md\0',{}),
+                         (0,base.encode(),{}),(0,name.encode()+b'\0',{}),(0,b'sample diff',{})]
+                with (patch('scan_gates.shutil.which',return_value='git'),
+                      patch('scan_gates.run_command',side_effect=replies) as invoke,
+                      patch('scan_gates.guarded_secret_command',return_value={'status':'COMMAND_PASSED'}) as scan):
+                    rows=scan_git_scopes(root,out,root/'unused',base)
+                self.assertEqual([(r['name'],r['status']) for r in rows],
+                                 [('repository-history','BLOCKED'),('diff',expected)])
+                self.assertIn('--no-renames',invoke.call_args_list[3].args[0])
+                if expected=='BLOCKED':
+                    scan.assert_not_called()
+                    self.assertEqual(invoke.call_count,4)
+                else:
+                    scan.assert_called_once()
+                    self.assertEqual(scan.call_args.args[1],['stdin'])
+                    self.assertEqual(scan.call_args.kwargs['input_bytes'],b'sample diff')
+
     def test_valid_actual_schemas_can_pass(self):
         self.assertEqual('COMMAND_PASSED',composer_result({'advisories':[],'abandoned':[]},0)['status'])
         self.assertEqual('COMMAND_PASSED',npm_result(npm_clean(),0)['status'])

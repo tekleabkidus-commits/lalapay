@@ -191,22 +191,23 @@ def scan_git_scopes(workspace,out,executable,diff_base):
     head=raw.decode().strip()
     # Read only path metadata before allowing a repository-wide scan. Rejected
     # task inputs must never enter a scanner just because a future Git tree exists.
-    code,paths,_=run_command([git,'log','--all','--format=','--name-only','-z'],workspace,out,'git-history-paths',private=True)
+    code,paths,_=run_command([git,'log','--all','--format=','--no-renames','--name-only','-z'],workspace,out,'git-history-paths',private=True)
     forbidden=('interactive-demo/','work/lalapay-demo.tar.gz')
-    if code!=0 or any(line.lstrip('\n').replace('\\','/').lower().startswith(forbidden) for line in paths.decode('utf-8',errors='strict').split('\0')):
-        return [{'name':name,'status':'BLOCKED','reason':'Repository scope is unavailable or includes explicitly rejected inputs'} for name in ('repository-history','diff')]
     rows=[]
-    result=guarded_secret_command(executable,['git',str(workspace),'--log-opts=--all'],workspace,[workspace],out,'repository-history')
-    rows.append({'name':'repository-history','head':head,**result});save(out/'repository-history.result.json',result)
+    if code!=0 or any(line.lstrip('\n').replace('\\','/').lower().startswith(forbidden) for line in paths.decode('utf-8',errors='strict').split('\0')):
+        rows.append({'name':'repository-history','status':'BLOCKED','reason':'Repository scope is unavailable or includes explicitly rejected inputs'})
+    else:
+        result=guarded_secret_command(executable,['git',str(workspace),'--log-opts=--all'],workspace,[workspace],out,'repository-history')
+        rows.append({'name':'repository-history','head':head,**result});save(out/'repository-history.result.json',result)
     if not diff_base or not re.fullmatch(r'[0-9a-f]{40}|[0-9a-f]{64}',diff_base):
         rows.append({'name':'diff','status':'BLOCKED','reason':'Exact existing diff-base commit identity has not been supplied'});return rows
     code,base_raw,_=run_command([git,'rev-parse','--verify',diff_base+'^{commit}'],workspace,out,'git-diff-base')
     if code!=0 or base_raw.decode().strip()!=diff_base:
         rows.append({'name':'diff','status':'BLOCKED','reason':'Provided diff-base commit is unavailable'});return rows
-    code,paths,_=run_command([git,'diff','--no-ext-diff','--no-textconv','--name-only','-z',diff_base,'--'],workspace,out,'git-diff-paths',private=True)
+    code,paths,_=run_command([git,'diff','--no-ext-diff','--no-textconv','--no-renames','--name-only','-z',diff_base,'--'],workspace,out,'git-diff-paths',private=True)
     if code!=0 or any(path.replace('\\','/').lower().startswith(forbidden) for path in paths.decode('utf-8',errors='strict').split('\0')):
         rows.append({'name':'diff','status':'BLOCKED','reason':'Diff scope is unavailable or includes explicitly rejected inputs'});return rows
-    code,patch,_=run_command([git,'diff','--no-ext-diff','--no-textconv',diff_base,'--'],workspace,out,'git-diff-input',private=True)
+    code,patch,_=run_command([git,'diff','--no-ext-diff','--no-textconv','--no-renames',diff_base,'--'],workspace,out,'git-diff-input',private=True)
     if code!=0:rows.append({'name':'diff','status':'FAIL','reason':'Actual Git diff generation failed'});return rows
     try:checked_ignore_state(out,[workspace])
     except (OSError,InvalidReport):
