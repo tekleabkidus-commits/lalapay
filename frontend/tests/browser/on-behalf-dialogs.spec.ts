@@ -98,6 +98,10 @@ for(const [scenario,opener] of [
   if(scenario!=='pnfEvidence')await fillReview(page);
   await check.check();
   await expect(complete).toBeEnabled();
+  await update(page,{copy:{currencyRequired:'Unused currency warning',amountUnavailable:'Unused amount message'}});
+  await expect(check).toBeChecked();
+  await update(page,{copy:{}});
+  await expect(check).toBeChecked();
   for(const currency of [['ETB'],null,'etb']){
    await update(page,{patch:{currency}});
    await expect(dialog).toHaveAccessibleDescription('The currency is unavailable. Refresh the deposit details before completing this review.');
