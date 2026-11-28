@@ -10,7 +10,7 @@ All 12,612 original paths and modes survive. All 7,333 original Markdown files a
 
 ## Engineering verification
 
-The reviewed scanner and lock changes are at 3ae793fafac4dec43f8c87ef8f49401b4295ac81. The fixture-loader session identity now runs inside its write transaction, before the first database lookup. Its independently reviewed code originated at 7719b269bec0a3162309a211acbd3e6cbd6927d8. Combined application commit 54912b0fe280b7a18d3deff0cc481465a4a5df8f passed its hosted push documentation baseline in [run 46183026162](https://github.com/tekleabkidus-commits/lalapay/actions/runs/46183026162).
+The reviewed scanner and lock changes are at 3ae793fafac4dec43f8c87ef8f49401b4295ac81. The fixture-loader session identity now runs as the first query inside its write transaction, before checking the catalog or writing rows. Its independently reviewed code originated at 7719b269bec0a3162309a211acbd3e6cbd6927d8. Combined application commit 54912b0fe280b7a18d3deff0cc481465a4a5df8f passed its hosted push documentation baseline in [run 46183026162](https://github.com/tekleabkidus-commits/lalapay/actions/runs/46183026162).
 
 | Fixed Foundation lane at combined commit | Observed result |
 |---|---|
@@ -29,7 +29,7 @@ Of 182 original B050 seal entries, 18 exist at their sealed paths. One more file
 
 The separate frozen039 investigation accounted for 144 of 156 expected file identities, including five fresh artifact digest matches. One source script and 11 outputs are still missing. The original frozen snapshot path and historical build provenance were unavailable. The mandatory gate remains open.
 
-Frontend handoff e60dd4d30a7717c7421ce7ab8554f1db94d7b39e records the four browser failures and repairs, 266 Chromium passes, 79 unit passes, zero audited npm vulnerabilities and four scanned application bundles. Physical device, assistive technology, locale, semantic, backend integration and deployment acceptance remain open. See the [U0 execution handoff](https://github.com/tekleabkidus-commits/lalapay/blob/e60dd4d30a7717c7421ce7ab8554f1db94d7b39e/supervision/requests/S2A/S2A-REQ-049.md).
+Frontend handoff e60dd4d30a7717c7421ce7ab8554f1db94d7b39e records the four browser failures and repairs, 266 Chromium passes, 79 unit passes, zero audited npm vulnerabilities and four scanned application bundles. An independent reviewer reproduced 266 of 266 browser passes, with zero failures, skips or flaky tests, on 1e3a2c9ed9c8699687512b63f54f76e8fe5a3615. The frontend tree a94df7a3a563feb3e87af7551d6b0cb95c672540 is identical on that commit and the U0 handoff. The reviewer also reproduced the 79 unit passes and zero npm findings. Physical device, assistive technology, locale, semantic, backend integration and deployment acceptance remain open. See the [U0 execution handoff](https://github.com/tekleabkidus-commits/lalapay/blob/e60dd4d30a7717c7421ce7ab8554f1db94d7b39e/supervision/requests/S2A/S2A-REQ-049.md).
 
 ## Private evidence identities
 
@@ -48,6 +48,8 @@ These SHA-256 digests identify retained command, environment and result records.
 | B050 search manifest | af13ee5a3924f892ec21aaa8f9a0b8db84f81ed4b0b681b52340b433349c375d |
 | Frozen039 search manifest | f735c6956a394171ff123f9bab8191df3d760464773a5c5d636d0fb2b12c4668 |
 | U0 implementation archive | 13e070d15e01d862073e630c9702b9b12c90be66494754266114a89e87391f68 |
+| U0 independent browser JSON | f27785206a0f07cf5ec7c75f83380559a33c90edc1a90affd178561fd73d7cef |
+| U0 independent manifest, 143 entries | dabf163ad3a5771e57e7e1e2dca3f0c7c6bf07197e83d3b4af59ce697f72e9f0 |
 | Documentation integration independent manifest | fbe3f0cf5dcee1881bc7b7b017123f19638aeec75035437a6139e847116b999a |
 | SUP-G004-A decision submission review manifest | 3591901a3c0e78809894c2aab7887be2d4901d114c6095ea02edd4dd0b16ac67 |
 
