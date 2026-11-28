@@ -59,6 +59,8 @@ class SearchIndexTests(unittest.TestCase):
                      ("--kind", "acceptance_scenarios", "--task", "E3.02")):
             self.assertGreater(self.call(*args)["total_candidates"], 0)
         rule = self.call("--source", "spec/ERRATA-V4.4", "--reference", "INV-014", "--require-hit")
+        for label, count in (("D-50.1.1", 16), ("D-50", 5)):
+            self.assertEqual(self.call("--reference", label)["total_candidates"], count)
         self.assertIn("INV-014", rule["results"][0]["value"]["text"])
         self.assertIn("absent", self.call("--id", "MISSING-UNIT", "--require-hit", success=False))
 
