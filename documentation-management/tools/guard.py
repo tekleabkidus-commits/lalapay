@@ -54,6 +54,10 @@ def preservation_errors(old, new, policy):
             errors.append(f"unapproved addition to frozen prefix: {p}")
     return errors
 
+def changed_paths(*args):
+    return {p.decode("utf-8", "surrogateescape") for p in git(*args).split(b"\0") if p}
+
+
 def integrity():
     policy = read_json(POLICY / "DOCUMENT-INVENTORY.json")
     baseline = policy["baseline_commit"]
@@ -73,6 +77,18 @@ def integrity():
             if sum(p.startswith(prefix) for p in old) != count:
                 errors.append(f"baseline prefix count mismatch: {prefix}")
     errors.extend(preservation_errors(old, new, policy))
+    staged = changed_paths("diff", "--cached", "--no-renames", "--name-only", "-z", "HEAD")
+    unstaged = changed_paths("diff", "--no-renames", "--name-only", "-z")
+    untracked = changed_paths("ls-files", "--others", "-z", "--", *policy["immutable_prefixes"])
+    for path in sorted(staged | unstaged | untracked):
+        if under(path, policy["immutable_prefixes"]):
+            errors.append(f"frozen source differs in index or worktree: {path}")
+    deleted = changed_paths("diff", "--no-renames", "--diff-filter=D", "--name-only", "-z")
+    deleted |= changed_paths("diff", "--cached", "--no-renames", "--diff-filter=D", "--name-only", "-z", "HEAD")
+    errors.extend(preservation_errors(
+        {p: old[p] for p in deleted & old.keys() if not under(p, policy["immutable_prefixes"])},
+        {}, policy,
+    ))
     manifest = json.loads(read_commit(policy["source_manifest"]).decode("utf-8-sig"))
     docs = manifest["documents"]
     if manifest["library_release"] != policy["source_release"] or len(docs) != manifest["count"] or len(docs) != policy["baseline_counts"]["canonical_documents"]:
@@ -83,7 +99,7 @@ def integrity():
             errors.append(f"canonical document missing: {path}")
         elif hashlib.sha256(read_commit(path)).hexdigest() != d["sha256"]:
             errors.append(f"canonical SHA-256 mismatch: {path}")
-    return errors, {"original_paths": len(old), "canonical_documents_checked": len(docs), "scope": "committed HEAD; live record changes require separate review"}
+    return errors, {"original_paths": len(old), "canonical_documents_checked": len(docs), "scope": "committed HEAD and local frozen files; live record changes require separate review"}
 
 def load_registers():
     cfg = read_json(POLICY / "REQUIREMENT-REGISTRY.json")
@@ -93,6 +109,16 @@ def load_registers():
     data = {k: csv_rows(root + "/" + cfg[k]) for k in keys}
     data["edges"] = csv_rows(graph["register_root"] + "/" + graph["edge_register"])
     data["manifest"] = json.loads(read_commit(cfg["source_manifest"]).decode("utf-8-sig"))
+    data["source_lines"] = {
+        d["doc_id"]: read_commit("documentation/" + d["path"]).decode("utf-8-sig").splitlines()
+        for d in data["manifest"]["documents"]
+    }
+    data["supporting_registers"] = {
+        key: f"{root}/{cfg[key]}"
+        for key in ("financial_flows", "named_races", "module_ownership", "screen_inventory")
+    }
+    for path in data["supporting_registers"].values():
+        git("cat-file", "-e", f"HEAD:{path}")
     data["cfg"] = cfg
     data["graph"] = graph
     return data
@@ -147,6 +173,15 @@ def coverage(data):
         if a["source_path"] != b["path"] or a["sha256"] != b["sha256"]:
             errors.append(f"source document path/hash mismatch: {did}")
     section_counts, unit_counts = Counter(), Counter()
+    source_lines = data["source_lines"]
+    stage_sources = data["graph"].get("stage_review_sources", {})
+    configured_sources = set(data["graph"]["mandatory_source_ids"])
+    for source_ids in stage_sources.values():
+        configured_sources.update(source_ids)
+    if configured_sources - docs.keys():
+        errors.append("review configuration references unknown source IDs")
+    if stage_sources.keys() - {t["stage_id"] for t in tasks.values()}:
+        errors.append("review configuration references unknown stages")
     stages = {t["stage_id"] for t in tasks.values()}
     nodes = stages | set(tasks)
     for sid, s in sections.items():
@@ -154,7 +189,7 @@ def coverage(data):
         section_counts[did] += 1
         if did not in docs or s["source_path"] != docs[did]["source_path"]:
             errors.append(f"section source mismatch: {sid}")
-        if int(s["start_line"]) < 1 or int(s["end_line"]) < int(s["start_line"]):
+        if not 1 <= int(s["start_line"]) <= int(s["end_line"]) <= len(source_lines.get(did, ())):
             errors.append(f"invalid section range: {sid}")
         if split_ids(s["candidate_work_packages"]) - set(tasks):
             errors.append(f"unknown section work package: {sid}")
@@ -163,8 +198,16 @@ def coverage(data):
         unit_counts[sid] += 1
         if sid not in sections or did != sections[sid]["doc_id"] or did not in docs:
             errors.append(f"unit source join mismatch: {uid}")
-        if int(u["start_line"]) < 1 or int(u["end_line"]) < int(u["start_line"]):
+        start, end = int(u["start_line"]), int(u["end_line"])
+        lines = source_lines.get(did, ())
+        if not 1 <= start <= end <= len(lines):
             errors.append(f"invalid unit range: {uid}")
+        elif "\n".join(lines[start - 1:end]) != u["text"]:
+            errors.append(f"unit differs from canonical source lines: {uid}")
+        if sid in sections and not int(sections[sid]["start_line"]) <= start <= end <= int(sections[sid]["end_line"]):
+            errors.append(f"unit outside section range: {uid}")
+        if not split_ids(u["candidate_work_packages"]):
+            errors.append(f"unit has no candidate mapping: {uid}")
         if hashlib.sha256(u["text"].encode("utf-8")).hexdigest() != u["text_sha256"]:
             errors.append(f"unit text SHA-256 mismatch: {uid}")
         if split_ids(u["candidate_work_packages"]) - set(tasks):
@@ -183,12 +226,17 @@ def coverage(data):
         if test["task_id"] not in tasks:
             errors.append(f"acceptance scenario has unknown task: {testid}")
     forward, _ = graphs(data["edges"])
+    for tid, task in tasks.items():
+        if forward.get(tid, set()) != split_ids(task["dependencies"]):
+            errors.append(f"work package/edge prerequisite mismatch: {tid}")
     for edge in data["edges"]:
         if edge["node"] not in nodes or edge["depends_on"] not in nodes:
             errors.append(f"unknown dependency endpoint: {edge['node']} -> {edge['depends_on']}")
     for node in forward:
         if node in reach(forward, forward[node]):
             errors.append(f"dependency cycle: {node}")
+    for sid in sections.keys() - unit_counts.keys():
+        errors.append(f"section has no source units: {sid}")
     stats = {"documents": len(docs), "sections": len(sections), "units": len(units), "work_packages": len(tasks), "acceptance_scenarios": len(tests),
              "unclassified_units": sum(u["requirement_classification"] == "UNCLASSIFIED_SOURCE_UNIT" for u in units.values()),
              "source_review_required": sum(u["review_status"] == "SOURCE_REVIEW_REQUIRED" for u in units.values()),
@@ -235,6 +283,10 @@ def build_packet(data, task_id, affected=(), extra_sources=()):
         raise ValueError("unknown source IDs: " + ", ".join(sorted(unknown)))
     for tid in selected_tasks:
         required |= split_ids(tasks[tid]["source_ids"])
+    review_sources = data["graph"].get("stage_review_sources", {})
+    selected_stages = (selected - tasks.keys()) | {tasks[tid]["stage_id"] for tid in selected_tasks}
+    for stage in selected_stages:
+        required.update(review_sources.get(stage, ()))
     if required - docs.keys():
         raise ValueError("task source pointers unresolved: " + ", ".join(sorted(required - docs.keys())))
     # Include every unit for required documents, plus all units allocated to selected tasks.
@@ -255,4 +307,5 @@ def build_packet(data, task_id, affected=(), extra_sources=()):
     return {"task": task_id, "scope": scope, "source_documents": [{"doc_id": d, "path": "documentation/" + docs[d]["source_path"], "sha256": docs[d]["sha256"]} for d in sorted(included_docs)],
             "units": candidates, "acceptance_scenarios": [{"test_id": t, "task_id": row["task_id"], "register_status": row["status"]} for t, row in tests.items() if row["task_id"] in selected_tasks],
             "unallocated_unit_ids": sorted(uid for uid, u in units.items() if not split_ids(u["candidate_work_packages"])),
+            "supporting_registers": data.get("supporting_registers", {}),
             "review_required": True, "warning": "Candidate retrieval only: review source authority, unclassified/fallback and omitted dependencies, reverse effects, relevant races/flows/screens and all open gates. No acceptance or completeness assertion."}

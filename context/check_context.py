@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Check compact context navigation and committed evidence identity; not product QA."""
 import argparse
+from datetime import date
 import json
 from pathlib import Path
 import re
@@ -61,6 +62,18 @@ def check():
     m = load(MANIFEST)
     if m["schema_version"] != 1:
         fail("unknown manifest schema")
+    recorded_on = date.fromisoformat(m["recorded_on"]).isoformat()
+    current = resolve("context/CURRENT-STATE.md").read_text(encoding="utf-8-sig")
+    if not current.startswith(f"# Current observed state\n\nIndex prepared {recorded_on} "):
+        fail("current-state snapshot date differs from the manifest")
+    observed = m["observed_git_commit"]
+    if not isinstance(observed, str) or not re.fullmatch(r"[0-9a-f]{40,64}", observed):
+        fail("invalid observed commit identity")
+    elif subprocess.run(
+        ["git", "-C", str(ROOT), "merge-base", "--is-ancestor", observed, "HEAD"],
+        check=False, stderr=subprocess.PIPE,
+    ).returncode:
+        fail("observed commit is unavailable or is not an ancestor of HEAD")
     c = load(m["supervision"]["control"])
     if str(c["source_release"]) != m["source"]["release"]:
         fail("active source release changed; reconcile compact index")
@@ -103,8 +116,10 @@ def check():
         )
         if result.returncode != 0:
             fail(f"{relative}: working/staged evidence differs from HEAD or diff failed")
-    if len(m["anchors"]) < 1:
-        fail("no evidence anchors")
+    required_anchors = {m["supervision"]["control"], m["source"]["manifest"]}
+    required_anchors.update(s[key] for s in m["workstreams"] for key in ("execution", "assessment", "review"))
+    for path in sorted(required_anchors - m["anchors"].keys()):
+        fail(f"missing required evidence anchor: {path}")
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)

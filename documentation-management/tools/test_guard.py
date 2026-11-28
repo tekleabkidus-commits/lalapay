@@ -1,6 +1,6 @@
 import hashlib
 import unittest
-from guard import build_packet, dependency_scope, preservation_errors, reach
+from guard import build_packet, coverage, dependency_scope, load_registers, preservation_errors, reach
 
 class GuardTests(unittest.TestCase):
     def test_protection(self):
@@ -43,6 +43,46 @@ class GuardTests(unittest.TestCase):
         self.assertEqual(packet["unallocated_unit_ids"], ["a"])
         self.assertTrue(packet["review_required"])
         self.assertEqual(packet["acceptance_scenarios"][0]["register_status"], "NOT_RUN")
+
+class RegisterRegressionTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.data = load_registers()
+
+    def test_full_register_joins(self):
+        errors, _ = coverage(self.data)
+        self.assertEqual(errors, [])
+
+    def test_source_omission_and_forged_text(self):
+        unit, *remaining = self.data["source_units"]
+        errors, _ = coverage(dict(self.data, source_units=remaining))
+        self.assertTrue(any("source_units: expected" in error for error in errors))
+        forged = dict(unit, text="Rehashed text that differs from the source line range")
+        forged["text_sha256"] = hashlib.sha256(forged["text"].encode()).hexdigest()
+        errors, _ = coverage(dict(self.data, source_units=[forged, *remaining]))
+        self.assertIn(f"unit differs from canonical source lines: {unit['unit_id']}", errors)
+
+    def test_changed_prerequisite_with_valid_endpoints(self):
+        first, *remaining = self.data["edges"]
+        changed = dict(first, depends_on="E1.01")
+        errors, _ = coverage(dict(self.data, edges=[changed, *remaining]))
+        self.assertIn(f"work package/edge prerequisite mismatch: {first['node']}", errors)
+
+    def test_audited_review_sources_include_original_line_ranges(self):
+        cases = {
+            "E6.01": {"domains/08", "domains/09"},
+            "E7.01": {"domains/27", "operations/09"},
+            "E3.02": {"domains/26", "qa/06", "security/05"},
+            "E1.06": {"qa/07", "security/04", "security/02"},
+            "E2.06": {"security/06", "security/11", "operations/11"},
+        }
+        for task, sources in cases.items():
+            with self.subTest(task=task):
+                packet = build_packet(self.data, task)
+                actual = {u["doc_id"] for u in packet["units"]}
+                self.assertFalse(sources - actual)
+                self.assertIn("named_races", packet["supporting_registers"])
+
 
 if __name__ == "__main__":
     unittest.main()

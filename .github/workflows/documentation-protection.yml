@@ -24,5 +24,9 @@ jobs:
         run: python3 -B documentation-management/tools/verify_integrity.py
       - name: Verify source-unit and acceptance register joins
         run: python3 -B documentation-management/tools/verify_coverage.py
+      - name: Verify structural conflicts
+        run: python3 -B documentation-management/tools/detect_conflicts.py
+      - name: Resolve a financial work package
+        run: python3 -B documentation-management/tools/resolve_dependencies.py E6.01
       - name: Generate example candidate packet without source truncation
         run: python3 -B documentation-management/tools/build_task_context.py E0.01 --output "$RUNNER_TEMP/lalapay-context.json"

@@ -15,11 +15,11 @@ if __name__ == "__main__":
     try:
         errors, _ = integrity()
         if errors:
-            raise ValueError("integrity check failed; run verify_integrity.py")
+            raise ValueError("integrity check failed: " + "; ".join(errors))
         data = load_registers()
         errors, _ = coverage(data)
         if errors:
-            raise ValueError("register verification failed; run verify_coverage.py")
+            raise ValueError("register verification failed: " + "; ".join(errors))
         packet = build_packet(data, args.task, args.affected, args.source_id)
         packet["git_head"] = git("rev-parse", "HEAD").decode().strip()
         payload = (json.dumps(packet, ensure_ascii=False, indent=2) + "\n").encode("utf-8")
