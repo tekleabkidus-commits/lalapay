@@ -1099,3 +1099,8 @@ See supervision/requests/S1A/LOCAL-E006-VERIFICATION.md for the verified code an
 ## 2026-11-28 qualification checkpoint
 
 Eight backend lock updates and scanner platform coverage were independently reviewed. The mandatory dependency and secret lanes each exited 1 on the combined commit. Deployment rehearsal remains blocked. [Evidence and outstanding decisions](../../../../supervision/requests/S1A/FOUNDATION-QUALIFICATION-20261128.md)
+
+
+## 2026-11-28 post-integration verification
+
+Two separate Ubuntu hosted job attempts at f0180ba9 ran the mandatory live Composer JSON audit: exit 0 on the repaired lock, 0 advisories, ignored groups or abandoned packages, and exit 1 on the historical lock with 17 advisories across seven packages. The seeded enforcement check passed. The canonical fixed Foundation runner at 999b083 still returned 1 in two environments. Five commands passed, two scanner lanes failed and three lanes were blocked. The scoped Composer result supplies new evidence for the repaired lock only.

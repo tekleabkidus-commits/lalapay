@@ -1193,3 +1193,8 @@ See supervision/requests/S1A/LOCAL-E006-VERIFICATION.md for the verified code an
 ## 2026-11-28 qualification checkpoint
 
 The fixed Foundation runner on combined commit 54912b0 exited 1 in two independent environments. Five lanes passed, two failed and three were blocked. E0 remains open. [Evidence and outstanding decisions](../../../supervision/requests/S1A/FOUNDATION-QUALIFICATION-20261128.md)
+
+
+## 2026-11-28 post-integration verification
+
+After documentation merge 4572fbf, seven distinct revisions in eight existing workspaces adopted the integrated instructions. The owner accepted the historical documentation comparison limitation for integration only. E0 remains in progress. The 999b083 Foundation run failed independently in both environments. The owner selected the PG17.12 development design; source qualification and live execution authority are pending.

@@ -1116,3 +1116,8 @@ An isolated PostgreSQL 17.12 image was staged. TLS, credentials, trusted host ev
 ## PostgreSQL 17.12 security profile preparation, 2026-11-28
 
 The candidate renderer binds the proposed TLS endpoint, broker-backed login and phase for each client. It limits maintenance access to the provisioner. Locally reproduced candidate configuration and parser results are recorded in [E0.04](../E0.04/EXECUTION.md). Scoped Gitleaks returned zero findings. Issuer and server key custody, bootstrap and teardown, live TLS verification, tenant isolation and security integration still need the adopted source, qualified architecture and security approvals, and bounded run authority.
+
+
+## 2026-11-28 post-integration verification
+
+The owner selected the isolated PostgreSQL 17.12 design. The pinned precheck at e47176c and a separate live inspection observed 21 of 24 controls as requested. Actual cgroup ceilings were 16 GiB memory, unlimited swap and unlimited PIDs despite requests for 256 MiB, zero swap and 32 PIDs. The probe verified its temporary resources were absent after cleanup. Precheck exit 2 is the required denial. The live FX and database cases remain unexecuted.
