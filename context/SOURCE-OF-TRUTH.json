@@ -1,0 +1,61 @@
+{
+  "schema_version": 1,
+  "observed_git_commit": "4f81d01162603e74ca0539a8b640160d91cc809d",
+  "recorded_on": "2026-11-28",
+  "record_owner": "supervisor (delegated compact-index maintainer)",
+  "status": "observed remote snapshot; acceptance and local integration not verified",
+  "source": {
+    "release": "2.1.0",
+    "index": "documentation/docs-engineering/00-README-DOCUMENTATION-INDEX.md",
+    "specification": "documentation/docs-engineering/spec/agent_payment_platform_authoritative_v4_4_Final.md",
+    "errata": "documentation/docs-engineering/spec/ERRATA-V4.4.md",
+    "manifest": "documentation/docs-manifest.json",
+    "unadopted_candidate": "3.0.0-r3"
+  },
+  "planning": {
+    "playbook": "implementation-playbook-1.0.1",
+    "stage_kit": "claude-codex-stage-kit-1.0.1",
+    "adoption": "SUP-007; bounded reference scope"
+  },
+  "supervision": {
+    "control": "supervision/CONTROL.json",
+    "policy": "supervision/DOCUMENTATION-POLICY.md",
+    "runbook": "supervision/SUPERVISOR-RUNBOOK.md",
+    "implementer": "supervision/IMPLEMENTER-INSTRUCTIONS.md",
+    "reviewer": "supervision/REVIEWER-INSTRUCTIONS.md",
+    "parallel": "supervision/PARALLEL-WORKSTREAMS.md",
+    "decisions": "supervision/DECISIONS.md"
+  },
+  "workstreams": [
+    {
+      "stage": "E0",
+      "implementer": "S1A",
+      "reviewer": "S1B",
+      "status": "IN_PROGRESS",
+      "execution": "delivery/engineering/E00/EXECUTION.md",
+      "assessment": "work/FOUNDATION-EXIT-ASSESSMENT-r2.md",
+      "review": "supervision/reviews/S1B/r51/S1B-REV-051.md",
+      "code_root": "application"
+    },
+    {
+      "stage": "U0",
+      "implementer": "S2A",
+      "reviewer": "S2B",
+      "status": "IN_PROGRESS",
+      "execution": "delivery/ui/U00/EXECUTION.md",
+      "assessment": "supervision/reviews/S2B/STATUS.md",
+      "review": "supervision/reviews/S2B/review-048/S2B-U0-048.md",
+      "code_root": "frontend"
+    }
+  ],
+  "anchors": {
+    "supervision/CONTROL.json": "7baeda69c35fdc35586515654e14c57804a1d2e8",
+    "work/FOUNDATION-EXIT-ASSESSMENT-r2.md": "338ac93b5a483ed53dd5fb2505cfa26b8c351b64",
+    "supervision/reviews/S1B/r51/S1B-REV-051.md": "cde6a6580c1a640ebc20a0b85767500a0051c9e2",
+    "supervision/reviews/S2B/STATUS.md": "434d87577e087c6426030eb6a04a10bb422cb1d4",
+    "supervision/reviews/S2B/review-048/S2B-U0-048.md": "8002b673f24bdc7192f4859b3121c4f8149ef8d4",
+    "delivery/engineering/E00/EXECUTION.md": "b3bbc01a5e0d98c0fd55f80351a6251556e4b26c",
+    "delivery/ui/U00/EXECUTION.md": "14214ff47881bbd063e51c7717cea2a0106f7ddb",
+    "documentation/docs-manifest.json": "43c088a0b2c81a226881e4b6f28ec7c8bd484b55"
+  }
+}
