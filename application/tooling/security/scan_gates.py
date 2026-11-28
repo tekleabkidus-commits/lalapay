@@ -64,14 +64,17 @@ def tools(out):
     return commands
 def frontend_inventory(workspace):
     pin=PIN['frontend_reference'];manifest_path=workspace/pin['manifest']
-    if not manifest_path.is_file() or sha(manifest_path.read_bytes())!=pin['sha256']:raise InvalidReport('Required identified frontend snapshot absent/different')
-    manifest=json.loads(manifest_path.read_bytes())
+    if not manifest_path.is_file():raise InvalidReport('Required identified frontend manifest absent')
+    manifest_bytes=manifest_path.read_bytes()
+    if sha(manifest_bytes)!=pin['sha256']:raise InvalidReport('Required identified frontend manifest differs')
+    manifest=json.loads(manifest_bytes)
     rows=[row for row in manifest['files'] if row['path'].startswith('frontend/')]
     if len(rows)!=156:raise InvalidReport('Frontend source/artifact scope is incomplete')
     return rows
 
-def frontend_reference(workspace,out):
-    pin=PIN['frontend_reference'];root=workspace/pin['root'];rows=frontend_inventory(workspace)
+def frontend_reference(workspace,out,*,rows=None):
+    pin=PIN['frontend_reference'];root=workspace/pin['root']
+    if rows is None:rows=frontend_inventory(workspace)
     for row in rows:
         rel=row['path'].removeprefix('frontend/');path=root/rel
         if path.is_symlink() or not path.is_file() or sha(path.read_bytes())!=row['sha256']:raise InvalidReport('Frozen frontend input changed/missing')
@@ -83,10 +86,11 @@ def copy_file(source,target):
     target.write_bytes(source.read_bytes())
 def current_dependency_inputs(workspace, out):
     """Authenticate the inputs used by both installers and record the historical comparison separately."""
-    historical = {row['path']: row['sha256'] for row in frontend_inventory(workspace)
+    inventory = frontend_inventory(workspace)
+    historical = {row['path']: row['sha256'] for row in inventory
                   if row['path'].endswith('/package.json') or row['path'] in ('frontend/.npmrc', 'frontend/package-lock.json')}
     try:
-        frontend_reference(workspace, out)
+        frontend_reference(workspace, out, rows=inventory)
         frozen_verified = True
     except (InvalidReport, OSError):
         frozen_verified = False

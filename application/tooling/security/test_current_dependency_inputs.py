@@ -65,6 +65,17 @@ class CurrentDependencyInputsTest(unittest.TestCase):
         with self.assertRaisesRegex(InvalidReport, "npm policy"):
             self.run_inputs()
 
+    def test_inventory_only_parses_the_bytes_it_authenticated(self):
+        records=[{'path': f'frontend/member-{n}', 'sha256':'a'*64} for n in range(156)]
+        payload=json.dumps({'files':records}).encode()
+        manifest=self.root/'manifest.json'
+        manifest.write_bytes(payload)
+        pin={'manifest':manifest.name,'sha256':hashlib.sha256(payload).hexdigest()}
+        with (patch.dict(scan_gates.PIN,{'frontend_reference':pin}),
+              patch.object(Path,'read_bytes',side_effect=[payload, b'{}']) as read):
+            self.assertEqual(records,scan_gates.frontend_inventory(self.root))
+            self.assertEqual(1,read.call_count)
+
     def test_uncommitted_backend_input_is_rejected(self):
         (self.root / "application/composer.lock").write_text("modified")
         with self.assertRaisesRegex(InvalidReport, "committed blob"):
