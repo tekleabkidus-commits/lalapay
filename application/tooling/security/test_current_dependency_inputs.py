@@ -1,0 +1,114 @@
+"""Regression coverage for current audit inputs when sealed historical objects are absent."""
+import hashlib
+import json
+import sys
+from pathlib import Path
+import subprocess
+import tempfile
+import unittest
+from unittest.mock import patch
+
+import scan_gates
+from scan_gates import current_dependency_inputs, InvalidReport
+
+
+class CurrentDependencyInputsTest(unittest.TestCase):
+    def setUp(self):
+        directory = tempfile.TemporaryDirectory()
+        self.addCleanup(directory.cleanup)
+        self.root = Path(directory.name).resolve()
+        frontend = self.root / "frontend"
+        frontend.mkdir()
+        (frontend / "package.json").write_text('{"name":"synthetic"}')
+        (frontend / ".npmrc").write_text("ignore-scripts=true\n")
+        (frontend / "package-lock.json").write_text('{"lockfileVersion":3,"packages":{"":{},"node_modules/x":{}}}\n')
+        backend = self.root / "application"
+        backend.mkdir()
+        (backend / "composer.json").write_text('{"name":"synthetic/test"}')
+        (backend / "composer.lock").write_text('{"packages":[{"name":"synthetic/test"}]}')
+        self.out = self.root / "audit"
+        self.out.mkdir()
+        self.manifests = [{"path": "frontend/" + p.name,
+                           "sha256": hashlib.sha256(p.read_bytes()).hexdigest()}
+                          for p in sorted(frontend.iterdir())]
+        subprocess.run(["git", "init", "-q"], cwd=self.root, check=True)
+        self.commit()
+
+    def commit(self):
+        subprocess.run(["git", "add", "frontend", "application"], cwd=self.root, check=True)
+        subprocess.run(["git", "-c", "user.name=test", "-c", "user.email=test@invalid",
+                        "commit", "-qm", "isolated inputs"], cwd=self.root, check=True)
+
+    def run_inputs(self):
+        with patch("scan_gates.frontend_inventory", return_value=self.manifests), \
+             patch("scan_gates.frontend_reference", side_effect=InvalidReport("absent")):
+            return current_dependency_inputs(self.root, self.out)
+
+    def test_changed_committed_lock_retains_frozen_failure_and_proves_current_bytes(self):
+        lock = self.root / "frontend/package-lock.json"
+        lock.write_text('{"lockfileVersion":3}\n')
+        self.commit()
+        inputs, historical = self.run_inputs()
+        self.assertEqual("FAIL", historical["status"])
+        self.assertEqual(["frontend/package-lock.json"], historical["changed_dependency_paths"])
+        by_path = {row["path"]: row["sha256"] for row in inputs}
+        self.assertEqual(hashlib.sha256(lock.read_bytes()).hexdigest(), by_path["frontend/package-lock.json"])
+
+    def test_uncommitted_input_is_rejected(self):
+        (self.root / "frontend/package.json").write_text("changed")
+        with self.assertRaisesRegex(InvalidReport, "committed blob"):
+            self.run_inputs()
+
+    def test_unreviewed_npm_config_is_rejected_even_if_committed(self):
+        (self.root / "frontend/.npmrc").write_text("ignore-scripts=false\n")
+        self.commit()
+        with self.assertRaisesRegex(InvalidReport, "npm policy"):
+            self.run_inputs()
+
+    def test_uncommitted_backend_input_is_rejected(self):
+        (self.root / "application/composer.lock").write_text("modified")
+        with self.assertRaisesRegex(InvalidReport, "committed blob"):
+            self.run_inputs()
+
+    def test_new_package_manifest_requires_review(self):
+        package = self.root / "frontend/apps/new/package.json"
+        package.parent.mkdir(parents=True)
+        package.write_text("{}")
+        self.commit()
+        with self.assertRaisesRegex(InvalidReport, "package layout"):
+            self.run_inputs()
+
+    def test_normal_dependency_lane_runs_both_audits_and_keeps_frozen_failure(self):
+        actual_run = scan_gates.run_command
+        called = []
+        def run(argv, cwd, out, label, **options):
+            if label.startswith('current-dependency-'):
+                return actual_run(argv, cwd, out, label, **options)
+            called.append(label)
+            reports = {'composer-audit': {'advisories': {}, 'abandoned': {}},
+                       'npm-audit': {'auditReportVersion': 2, 'vulnerabilities': {},
+                                     'metadata': {'dependencies': {'total': 2}, 'vulnerabilities': dict.fromkeys(
+                                         ['info','low','moderate','high','critical','total'], 0)}}}
+            return 0, json.dumps(reports.get(label, {})).encode(), {}
+        negative = {'name':'seeded-dependency-enforcement','status':'COMMAND_PASSED'}
+        argv = ['scan_gates.py','dependency_audit','--workspace-root',str(self.root),
+                '--evidence-root',str(self.root/'evidence')]
+        with (patch.object(sys, 'argv', argv),
+              patch.object(scan_gates, 'frontend_inventory', return_value=self.manifests),
+              patch.object(scan_gates, 'frontend_reference', side_effect=InvalidReport('absent')),
+              patch.object(scan_gates, 'tools', return_value={'composer':['composer'], 'npm':['npm']}),
+              patch.object(scan_gates, 'run_command', side_effect=run),
+              patch.object(scan_gates, 'dependency_negative_control', return_value=negative) as control):
+            self.assertEqual(1, scan_gates.main())
+        control.assert_called_once()
+        self.assertEqual(['composer-lock-validation','composer-install','npm-ci','composer-audit','npm-audit'], called)
+        report, = (self.root/'evidence').glob('*/run.json')
+        full = json.loads(report.read_bytes())
+        current = json.loads((report.parent/'current-dependency-result.json').read_bytes())
+        self.assertEqual('COMMAND_PASSED', current['status'])
+        self.assertEqual('FAIL', full['status'])
+        self.assertEqual('FAIL', full['results'][-1]['status'])
+
+
+if __name__ == "__main__":
+    unittest.main()
