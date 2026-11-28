@@ -21,3 +21,6 @@ Suggested initial navigation budget: 8,000 tokens maximum, ideally 3,000–5,000
 
 ## Freshness and ownership
 The compact layer is derived. If evidence conflicts, normative sources and the supervisor's recorded disposition govern; flag the discrepancy rather than rewriting the past. The compact maintainer must review the affected actual records before updating source pointers or anchor SHAs. Run the checker before checkpoint and after integration. If a scope legitimately changes, update the active tasks, next actions, blockers, source pointers and current state together as applicable.
+
+## Completeness has priority
+Use the [dependency-aware retrieval rules](../documentation-management/CONTEXT-RETRIEVAL-RULES.md) and [completeness checklist](../documentation-management/CONTEXT-COMPLETENESS-CHECKLIST.md). No arbitrary budget can cut an applicable rule. Load direct and indirect dependencies, source exceptions and affected contracts; review unclassified/fallback mappings. Split work when necessary and preserve full traceability. Do not replace original source with summaries.

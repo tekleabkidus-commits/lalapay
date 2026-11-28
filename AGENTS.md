@@ -21,3 +21,6 @@ These repository-level instructions add a compact navigation and handoff layer. 
 Initial shared navigation should be under about 8,000 tokens, ideally much smaller. Read the compact files first. Search or use line ranges for large records, load only task-specific code and evidence, and save a checkpoint before compaction or a fresh session. See [context/CONTEXT-LOADING-RULES.md](context/CONTEXT-LOADING-RULES.md).
 
 Run `python3 context/check_context.py` from the repository root to verify the compact index. This checks navigation and freshness, not product acceptance or security.
+
+## Documentation completeness overrides context budget
+Read [documentation protection](documentation-management/DOCUMENTATION-PROTECTION-POLICY.md) and [zero-loss objective](documentation-management/ZERO-REQUIREMENT-LOSS-POLICY.md). Use dependency-aware candidate retrieval and the [mandatory completeness checklist](documentation-management/CONTEXT-COMPLETENESS-CHECKLIST.md) before affected implementation or stage acceptance. Do not omit required material to meet a token target: split dependency-ready work and retain the entire source/coverage manifest. Original source, IDs and history remain authoritative. Structural checks do not establish semantic completeness.

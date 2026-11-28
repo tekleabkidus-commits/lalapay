@@ -1,0 +1,13 @@
+{
+  "schema_version": 1,
+  "register_root": "implementation-playbook-1.0.1/registers",
+  "edge_register": "DEPENDENCIES.csv",
+  "work_package_register": "WORK-PACKAGES.csv",
+  "direction": "node depends_on prerequisite",
+  "mode": "candidate retrieval only; stage prerequisites, reverse consumers, source allocation, and manually identified cross-module effects must be reconciled",
+  "mandatory_source_ids": [
+    "00-README",
+    "spec/agent_payment_platform_authoritative_v4_4_Final",
+    "spec/ERRATA-V4.4"
+  ]
+}

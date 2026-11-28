@@ -17,3 +17,5 @@ LalaPay is a multi-tenant agent payment platform under staged engineering and UI
 Foundation engineering E0 and UI U0 are still open in the observed records. Nothing in this README authorizes live payment processing or deployment. Use the existing source-defined setup and review gates. The repository has been observed as public; the owner should review visibility and sensitive-history exposure before any operational use.
 
 Context integrity: `python3 context/check_context.py` (Python 3, Git; no external dependencies). See [context/CI-PLAN.md](context/CI-PLAN.md) for what this does and does not verify.
+
+Documentation preservation and dependency-aware retrieval: [documentation-management/README.md](documentation-management/README.md). Financial integrity, security and requirement completeness outrank token savings; all original source and historical records remain protected.

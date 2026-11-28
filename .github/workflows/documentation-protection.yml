@@ -1,0 +1,28 @@
+name: Documentation protection
+
+on:
+  pull_request:
+  push:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  documentation-protection:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout complete history
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Test guard logic
+        run: python3 -B documentation-management/tools/test_guard.py
+      - name: Verify protected history and canonical source hashes
+        run: python3 -B documentation-management/tools/verify_integrity.py
+      - name: Verify source-unit and acceptance register joins
+        run: python3 -B documentation-management/tools/verify_coverage.py
+      - name: Generate example candidate packet without source truncation
+        run: python3 -B documentation-management/tools/build_task_context.py E0.01 --output "$RUNNER_TEMP/lalapay-context.json"
