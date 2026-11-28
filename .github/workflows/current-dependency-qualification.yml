@@ -54,7 +54,7 @@ jobs:
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
-          ref: 73196bdd3441c68c85343ce5e63e703ac1bc8742
+          ref: 10cf296596d48c2bdccb610c2630a8548208e3ca
           fetch-depth: 0
           persist-credentials: false
       - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
@@ -73,7 +73,7 @@ jobs:
           cp image-id SHA256SUMS "$RUNNER_TEMP/receipt/"
           docker run --rm --network=none --read-only lalapay-current-audit:qualified dpkg-query -W > "$RUNNER_TEMP/receipt/debian-packages.txt"
           cd "$GITHUB_WORKSPACE"
-          test "$(git rev-parse HEAD)" = '73196bdd3441c68c85343ce5e63e703ac1bc8742'
+          test "$(git rev-parse HEAD)" = '10cf296596d48c2bdccb610c2630a8548208e3ca'
           git show -s --format='%H %T %P' > "$RUNNER_TEMP/receipt/source.txt"
           printf '%s\n' "$GITHUB_SHA" > "$RUNNER_TEMP/receipt/workflow-sha.txt"
           printf '%s\n' 'f3a2331bd26a7a343902140c424cc54187397a9c544321e02a2722692b0e5785  application/composer.lock' 'd78c9c5398677a639e7c265530a7c57087e0ce678df72dd8e25d49be4742c4a3  frontend/package-lock.json' | sha256sum -c -
