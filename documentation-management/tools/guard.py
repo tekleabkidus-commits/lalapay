@@ -279,16 +279,10 @@ def dependency_scope(data, task_id, affected=()):
     impact = reach(reverse, impact_seeds) - closure
     return {"direct": sorted(direct), "prerequisites": sorted(closure - direct), "reverse_impact_candidates": sorted(impact)}
 
-def build_packet(data, task_id, affected=(), extra_sources=()):
-    docs, sections, units, tasks, tests, errors = indices(data)
-    if errors:
-        raise ValueError("; ".join(errors))
-    scope = dependency_scope(data, task_id, affected)
-    selected = set(scope["direct"]) | set(scope["prerequisites"])
+def required_documents(data, selected, tasks, doc_ids, extra_sources=()):
     selected_tasks = selected & tasks.keys()
-    direct_tasks = set(scope["direct"]) & tasks.keys()
     required = set(data["graph"]["mandatory_source_ids"]) | set(extra_sources)
-    unknown = required - docs.keys()
+    unknown = required - doc_ids
     if unknown:
         raise ValueError("unknown source IDs: " + ", ".join(sorted(unknown)))
     for tid in selected_tasks:
@@ -297,8 +291,19 @@ def build_packet(data, task_id, affected=(), extra_sources=()):
     selected_stages = (selected - tasks.keys()) | {tasks[tid]["stage_id"] for tid in selected_tasks}
     for stage in selected_stages:
         required.update(review_sources.get(stage, ()))
-    if required - docs.keys():
-        raise ValueError("task source pointers unresolved: " + ", ".join(sorted(required - docs.keys())))
+    if required - doc_ids:
+        raise ValueError("task source pointers unresolved: " + ", ".join(sorted(required - doc_ids)))
+    return required
+
+def build_packet(data, task_id, affected=(), extra_sources=()):
+    docs, sections, units, tasks, tests, errors = indices(data)
+    if errors:
+        raise ValueError("; ".join(errors))
+    scope = dependency_scope(data, task_id, affected)
+    selected = set(scope["direct"]) | set(scope["prerequisites"])
+    selected_tasks = selected & tasks.keys()
+    direct_tasks = set(scope["direct"]) & tasks.keys()
+    required = required_documents(data, selected, tasks, docs.keys(), extra_sources)
     # Include every unit for required documents, plus all units allocated to selected tasks.
     # No truncation or ranking; document-only fallback and unresolved mappings remain visible.
     candidates = []
