@@ -174,6 +174,7 @@ def coverage(data):
             errors.append(f"source document path/hash mismatch: {did}")
     section_counts, unit_counts = Counter(), Counter()
     source_lines = data["source_lines"]
+    covered_lines = defaultdict(set)
     stage_sources = data["graph"].get("stage_review_sources", {})
     configured_sources = set(data["graph"]["mandatory_source_ids"])
     for source_ids in stage_sources.values():
@@ -202,8 +203,10 @@ def coverage(data):
         lines = source_lines.get(did, ())
         if not 1 <= start <= end <= len(lines):
             errors.append(f"invalid unit range: {uid}")
-        elif "\n".join(lines[start - 1:end]) != u["text"]:
-            errors.append(f"unit differs from canonical source lines: {uid}")
+        else:
+            covered_lines[did].update(range(start, end + 1))
+            if "\n".join(lines[start - 1:end]) != u["text"]:
+                errors.append(f"unit differs from canonical source lines: {uid}")
         if sid in sections and not int(sections[sid]["start_line"]) <= start <= end <= int(sections[sid]["end_line"]):
             errors.append(f"unit outside section range: {uid}")
         if not split_ids(u["candidate_work_packages"]):
@@ -235,6 +238,12 @@ def coverage(data):
     for node in forward:
         if node in reach(forward, forward[node]):
             errors.append(f"dependency cycle: {node}")
+    uncovered_lines = 0
+    for did, lines in source_lines.items():
+        missing = [n for n, line in enumerate(lines, 1) if line.strip() and n not in covered_lines[did]]
+        if missing:
+            uncovered_lines += len(missing)
+            errors.append(f"{did}: {len(missing)} uncovered nonblank source lines, starting at {missing[0]}")
     for sid in sections.keys() - unit_counts.keys():
         errors.append(f"section has no source units: {sid}")
     stats = {"documents": len(docs), "sections": len(sections), "units": len(units), "work_packages": len(tasks), "acceptance_scenarios": len(tests),
@@ -242,6 +251,7 @@ def coverage(data):
              "source_review_required": sum(u["review_status"] == "SOURCE_REVIEW_REQUIRED" for u in units.values()),
              "units_without_candidate_task": sum(not split_ids(u["candidate_work_packages"]) for u in units.values()),
              "sections_without_units": sum(not unit_counts[s] for s in sections),
+             "uncovered_nonblank_lines": uncovered_lines,
              "scope": "structural joins and text hashes only; semantic completeness and applicability not verified"}
     return errors, stats
 

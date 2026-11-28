@@ -62,9 +62,22 @@ class RegisterRegressionTests(unittest.TestCase):
         errors, _ = coverage(dict(self.data, source_units=[forged, *remaining]))
         self.assertIn(f"unit differs from canonical source lines: {unit['unit_id']}", errors)
 
+    def test_duplicated_range_does_not_hide_a_missing_requirement(self):
+        units = self.data["source_units"]
+        by_section = {}
+        for row in units:
+            previous = by_section.get(row["section_id"])
+            if previous is not None:
+                break
+            by_section[row["section_id"]] = row
+        duplicate = dict(previous, unit_id=row["unit_id"])
+        changed = [duplicate if unit is row else unit for unit in units]
+        errors, _ = coverage(dict(self.data, source_units=changed))
+        self.assertTrue(any("uncovered nonblank source lines" in error for error in errors))
+
     def test_changed_prerequisite_with_valid_endpoints(self):
         first, *remaining = self.data["edges"]
-        changed = dict(first, depends_on="E1.01")
+        changed = dict(first, depends_on="E0")
         errors, _ = coverage(dict(self.data, edges=[changed, *remaining]))
         self.assertIn(f"work package/edge prerequisite mismatch: {first['node']}", errors)
 

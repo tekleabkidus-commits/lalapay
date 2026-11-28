@@ -79,6 +79,18 @@ def check():
         fail("active source release changed; reconcile compact index")
     for key in ("index", "specification", "errata", "manifest"):
         exists(m["source"][key])
+    source_manifest = load(m["source"]["manifest"])
+    if source_manifest["library_release"] != m["source"]["release"]:
+        fail("source manifest release differs from the compact index")
+    source_paths = {doc["doc_id"]: f"documentation/{doc['path']}" for doc in source_manifest["documents"]}
+    source_ids = {
+        "index": "00-README",
+        "specification": "spec/agent_payment_platform_authoritative_v4_4_Final",
+        "errata": "spec/ERRATA-V4.4",
+    }
+    for field, doc_id in source_ids.items():
+        if source_paths.get(doc_id) != m["source"][field]:
+            fail(f"{field} pointer differs from the canonical source manifest")
     for key in ("playbook", "stage_kit"):
         exists(m["planning"][key])
     for key, value in m["supervision"].items():
