@@ -1183,3 +1183,8 @@ Current r2 assessment: work/FOUNDATION-EXIT-ASSESSMENT-r2.md. It maps E0.01-E0.0
 Concrete next action is to obtain the actual repository/runner/owner/provenance and PostgreSQL/TLS/store/role inputs, record the E0 versus E1/E2 scope decision, then authorize one fresh application-to-PostgreSQL vertical slice. Until those facts exist, continue only focused local checks and source-consistent preparation with direct E0 payoff; do not dispatch E1, create generic fixture infrastructure, rerun broad suites, recapture immutable packages or claim stage/project acceptance.
 
 Source 2.1.0 and corrected Playbook/Stage Kit 1.0.1 remain unchanged. Candidate 3.0.0-r3 remains not adopted. No credential, database, hosted, deployment, source-adoption, remote-signing or UI-owned action occurred. B should review only the changed assessment and this normal append against the cited immutable evidence.
+
+
+## Temporary local verification, 2026-11-28
+
+See supervision/requests/S1A/LOCAL-E006-VERIFICATION.md for the verified code and PR commits, independent reproduction, historical evidence gap and hosted replay inventory. Foundation exit 1. E0 remains in progress.
