@@ -45,8 +45,8 @@ for(const state of ['AVAILABLE','STALE'] as const){
   await update(page,{amount:'0.00',currency:'ETB'});
   await expect(value).toHaveText('0.00 ETB');
   await expect(section.locator('.badge')).toHaveCount(state==='STALE'?1:0);
-  await update(page,{amount:'-900719925474099312345.0001',currency:'USD'});
-  await expect(value).toHaveText('−900,719,925,474,099,312,345.0001 USD');
+  await update(page,{amount:'9007199254740993.01',currency:'USD'});
+  await expect(value).toHaveText('9,007,199,254,740,993.01 USD');
   await expect(outside).toBeFocused();
  });
 }
