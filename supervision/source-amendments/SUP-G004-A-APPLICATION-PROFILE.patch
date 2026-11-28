@@ -1,0 +1,147 @@
+--- a/docs-engineering/security/09-SECRETS-KEY-MANAGEMENT.md
++++ b/docs-engineering/security/09-SECRETS-KEY-MANAGEMENT.md
+@@ -2,7 +2,7 @@
+ doc_id: security/09
+ doc_version: 2.0.0
+ status: NORMATIVE
+-changed_on: 2026-09-09
++changed_on: 2026-11-28
+ change_ref: CHG-0009
+ supersedes: 1.0.0
+ ---
+@@ -213,3 +213,32 @@
+ 
+ 
+ Candidate r3 lifecycle repair: S1B-SRC-014-F01 is addressed by §9.3 and corresponding §9 protocol/profile corrections. Revision r2 and its failed compatibility review are preserved. This is still unreleased CHG-0009, not a new adopted release or qualified approval.
++
++## 14. Optional application qualification profile (unadopted review delta)
++
++The counts, exact consumers, object counts, HBA roles and phase transitions in §§7–13 specify the base FX-only profile. Apply the following specific extensions only to an independently authorized application profile. Default profile selection, absent adoption or absent a bounded decision, cannot enable either profile. Keep all unmodified security controls and FX01–13 obligations.
++
++**Profile selection and phase authority.** Freeze the profile, cases, binaries, expected role/grant matrix and image into the signed run request before PRECHECK. The r3 FX-only profile retains its four clients, nine socket grants and three native grants. In the proposed application profile, add two sequential phases between PROVISION and TEST. FIXTURE_SETUP admits the global catalog writer and then the tenant loader, in disjoint windows. SEAL_SETUP admits only the existing provisioning harness for revocation and inspection. A broker-owned transition closes each setup channel, terminates and reaps its client and verifies that its DB sessions are gone before opening the next window. A failed, ambiguous or interrupted transition aborts to teardown. Never return to an earlier phase. No bootstrap connection survives into TEST. Negative-certificate runs cannot enter PROVISION or any subsequent material-bearing application phase.
++
++**Extension to security/09 §8.** The following seven additional tuples are exhaustive. A tuple grants only the indicated run, same-plane reference, launcher identity and phase. The three role passwords use the registered PostgreSQL connection-credential class. Each has a separately generated SCRAM verifier and a separate encrypted child object. The existing §9 transport, per-request kernel identity, nonce reservation, authenticated binding and fsync-before-release controls apply to every tuple. No new native lease or externally readable root is proposed.
++
++| Namespace / item | Harness and UID | Permitted phase and purpose |
++|---|---|---|
++| database-fixture-catalog / password | db.catalog, 1107 | FIXTURE_SETUP, global catalog window only |
++| database-fixture-loader / password | db.loader, 1108 | FIXTURE_SETUP, A/B loader window only |
++| database-fixture-trigger / password | db.trigger, 1109 | TEST, PG15/16 trigger-proof variant only |
++| database-role-verifier / fixture_catalog | db.provision, 1103 | PROVISION, initialize catalog LOGIN |
++| database-role-verifier / fixture_loader | db.provision, 1103 | PROVISION, initialize tenant-loader LOGIN |
++| database-role-verifier / fixture_trigger | db.provision, 1103 | PROVISION, trigger-proof variant only |
++| database-bootstrap / password | db.provision, 1103 | SEAL_SETUP, revoke setup rights, terminate orphan sessions and verify the final ACL only |
++
++The superset has 16 socket tuples and the original three native lease tuples. A variant that does not exercise trigger behavior excludes its two corresponding tuples, object generation, HBA rule, process and DB role. Each verifier is a distinct request. The complete trigger variant uses seven exchanges in PROVISION (one bootstrap password and six verifiers). SEAL_SETUP and TEARDOWN each require a fresh permitted bootstrap resolution. The original 64-exchange ceiling, single persistent authenticated channel per harness, immutable absolute 1,800-second lifetime, original UID bindings and TLS-before-client-release requirement still apply. Derive the extra HBA tuples from the exact run-specific LOGINS and database. Each uses hostssl/SCRAM and the verified endpoint. Reject all other combinations. The three new harnesses inherit the original in-process, least-capability, non-forking client profile with independently pinned binaries. A caller cannot select a profile, case, window or identity.
++
++**Database grant and proof boundary.** Propose run-specific LOGIN suffixes catalog, loader and trigger on the existing lp_<run_id> prefix. Each is a distinct, non-owner, nonadministrative role. None can SET ROLE to a privileged group, create roles/databases/schema objects, bypass RLS, replicate, disable triggers, create temporary objects, or use another role's credentials. Keep app_rw and app_ro as isolated NOLOGIN grant groups for the reviewed migrations. The SQL owner must freeze exact membership and defaults for the selected PostgreSQL version. Give each harness only its own CONNECT, schema USAGE and the following case-scoped operations. Account for identity sequence and INSERT RETURNING rights against the actual migrations. Capture catalog evidence of effective and inherited rights before and after revocation. Restrict who can start each pinned harness and prevent direct arbitrary SQL traffic under these credentials.
++
++- Catalog harness may provision the synthetic enabled ETB/2 row and its truthful, authorized SaaS-scoped audit in one transaction. Existing incompatible values fail closed. A distinct approval must supply the global actor, authority, event contract and source of provenance. A database role alone cannot supply business authorization.
++- Tenant loader may read the ETB prerequisite, insert the two fresh tenant rows, read their generated identifiers and insert their creation audit rows. The first query inside its sole write transaction verifies the effective and session identities and the disposable database. Existing data, catalog writes, global actions, duplicate references or a failed audit cannot silently pass. Revoke all setup rights including CONNECT; actual grant state and independent rollback observations are mandatory.
++- Trigger harness operates only on seeded disposable rows in a separate case variant. Grant only required predicate reads and the bounded UPDATE/DELETE rights for the exact probe/audit/state/outbox tables under test. Preserve the immutability backstops and app_rw denial. Positive outbox metadata transition and purge observations are case-specific; no delivery, release, provider operation, owner rights, TRUNCATE, or live financial capability follows. Revoke test grants and verify cleanup independently.
++- For every new binding, cover wrong consumer/UID, wrong profile, phase or subwindow, wrong run, wrong role/database, malformed reference, replay and interruption. Capture no material. Repeat protected-store, sender, TLS, rights, audit, teardown and reconciliation tests for the extended matrix. A success on the four-principal FX profile cannot qualify the extra three principals.
++
++**Cross-section construction and teardown.** Under §9.1 the broker generates each additional authorized credential and verifier in INITDB, with a fresh reserved nonce and the same authenticated run/reference/class/version/expiry/contract binding. The TLS object count remains two. Admit and encrypt zero objects for omitted consumers. Before sealing a setup role, obtain a durable pre-revocation observation and make the harness ineligible for further resolution. The exact pinned provisioning operation in SEAL_SETUP revokes role-specific grants and CONNECT, disables LOGIN and verifies zero remaining sessions and no effective inherited privileges. Audit both the start and final disposition. Fail closed to cleanup on ambiguous revocation, missing observation or durable sink failure. Never grant the TEST harness additional setup rights. Discard all extra encrypted objects, verifiers, authenticated channels, DB sessions, roles and their parent cluster on teardown under §11; preserve only approved sanitized receipts. Negative validation must include every new tuple, role substitution across windows and independent observation of revocation.
+--- a/FIXTURE-CONTRACT.json
++++ b/FIXTURE-CONTRACT.json
+@@ -1,7 +1,7 @@
+ {
+   "artifact_kind": "candidate contract projection, not runtime policy",
+-  "owner": "security/09 sections7-13",
+-  "owner_sha256": "f93a72344cb6e1f51a39379e73e273cb74552ef81d1df46d113519da1273a43e",
++  "owner": "security/09 sections7-14",
++  "owner_sha256": "53d328cce0618993813aff6d4bb820f160ba2bf2e317b063c7dccfe7f191c351",
+   "status": "NOT_ADOPTED",
+   "library_release": "3.0.0",
+   "security_version": "2.0.0",
+@@ -157,7 +157,7 @@
+     "FX12": "BLOCKED/NOT_RUN",
+     "FX13": "BLOCKED/NOT_RUN"
+   },
+-  "candidate_revision": "r3",
++  "candidate_revision": "application-profile-review-delta",
+   "request_protocol": {
+     "version": 1,
+     "max_packet_bytes": 4096,
+@@ -259,5 +259,81 @@
+     "lease_launch_identity_failure": "remove lease and terminate native tree; fixture teardown",
+     "root_lease": false,
+     "runtime_status": "BLOCKED/NOT_RUN"
++  },
++  "application_qualification_profile": {
++    "status": "NOT_ADOPTED",
++    "default_enabled": false,
++    "source": "security/09 §14",
++    "additional_phases_between_provision_and_test": [
++      "FIXTURE_SETUP",
++      "SEAL_SETUP"
++    ],
++    "setup_windows": [
++      "catalog",
++      "loader"
++    ],
++    "required_run_authority": "separate bounded application qualification decision after applicable FX qualification",
++    "extra_bindings": [
++      {
++        "namespace": "database-fixture-catalog",
++        "item": "password",
++        "consumer": "db.catalog",
++        "uid": 1107,
++        "phase": "FIXTURE_SETUP",
++        "window_or_variant": "catalog"
++      },
++      {
++        "namespace": "database-fixture-loader",
++        "item": "password",
++        "consumer": "db.loader",
++        "uid": 1108,
++        "phase": "FIXTURE_SETUP",
++        "window_or_variant": "loader"
++      },
++      {
++        "namespace": "database-fixture-trigger",
++        "item": "password",
++        "consumer": "db.trigger",
++        "uid": 1109,
++        "phase": "TEST",
++        "window_or_variant": "trigger-variant"
++      },
++      {
++        "namespace": "database-role-verifier",
++        "item": "fixture_catalog",
++        "consumer": "db.provision",
++        "uid": 1103,
++        "phase": "PROVISION",
++        "window_or_variant": "all-application"
++      },
++      {
++        "namespace": "database-role-verifier",
++        "item": "fixture_loader",
++        "consumer": "db.provision",
++        "uid": 1103,
++        "phase": "PROVISION",
++        "window_or_variant": "all-application"
++      },
++      {
++        "namespace": "database-role-verifier",
++        "item": "fixture_trigger",
++        "consumer": "db.provision",
++        "uid": 1103,
++        "phase": "PROVISION",
++        "window_or_variant": "trigger-variant"
++      },
++      {
++        "namespace": "database-bootstrap",
++        "item": "password",
++        "consumer": "db.provision",
++        "uid": 1103,
++        "phase": "SEAL_SETUP",
++        "window_or_variant": "revoke-and-inspect"
++      }
++    ],
++    "maximum_socket_tuples": 16,
++    "unchanged_native_lease_tuples": 3,
++    "provision_exchanges_with_trigger": 7,
++    "source_runtime_evidence": "NOT_RUN"
+   }
+ }
