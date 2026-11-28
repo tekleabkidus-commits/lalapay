@@ -18,7 +18,8 @@ final readonly class FixtureLoader
     {
         if ($expectedDisposableDatabase === '' || in_array($expectedDisposableDatabase, ['postgres','template0','template1'], true)
             || !preg_match('/\A[a-z][a-z0-9_]{0,62}\z/D', $qualifiedLoaderRole)
-            || in_array($qualifiedLoaderRole, ['app_migrate','app_rw','app_ro','postgres'], true)) {
+            || in_array($qualifiedLoaderRole, ['app_migrate','app_rw','app_ro','postgres'], true)
+            || preg_match('/\Alp_[0-9a-f]{32}_(?:admin|migrate|rw|ro)\z/D', $qualifiedLoaderRole)) {
             throw new \InvalidArgumentException('Explicit disposable database and dedicated qualified loader identity required.');
         }
         if ($this->context->currentOrNull() !== null || $this->db->transactionLevel() !== 0) {
@@ -26,7 +27,20 @@ final readonly class FixtureLoader
         }
         return $this->db->transaction(function () use ($expectedDisposableDatabase, $qualifiedLoaderRole, $references): array {
             // Verify the session that actually owns this transaction, including after a reconnect at BEGIN.
-            $identity = $this->db->selectOne('SELECT current_database() AS database, current_user AS role, session_user AS session_role', [], false);
+            $identity = $this->db->selectOne(<<<'SQL'
+                SELECT current_database() AS database, current_user AS role, session_user AS session_role
+                FROM pg_catalog.pg_roles AS login
+                WHERE login.rolname = session_user AND login.rolcanlogin
+                  AND NOT EXISTS (
+                      SELECT 1 FROM pg_catalog.pg_roles AS granted
+                      WHERE pg_catalog.pg_has_role(login.oid, granted.oid, 'MEMBER')
+                        AND (granted.rolsuper OR granted.rolcreaterole OR granted.rolcreatedb
+                             OR granted.rolreplication OR granted.rolbypassrls
+                             OR granted.rolname IN ('app_rw', 'app_ro', 'app_migrate', 'postgres')
+                             OR granted.rolname ~ '^lp_[0-9a-f]{32}_(admin|migrate|rw|ro)$'
+                             OR granted.rolname ~ '^pg_')
+                  )
+                SQL, [], false);
             if (!is_object($identity) || ($identity->database ?? null) !== $expectedDisposableDatabase
                 || ($identity->role ?? null) !== $qualifiedLoaderRole || ($identity->session_role ?? null) !== $qualifiedLoaderRole) {
                 throw new \LogicException('Fixture connection identity differs from the qualified execution plan.');

@@ -116,10 +116,31 @@ final class FoundationProofTest extends TestCase
     public function test_loader_rejects_application_or_migration_identity_before_io(): void
     {
         $db = $this->createMock(ConnectionInterface::class); $db->expects(self::never())->method('selectOne');
-        foreach (['app_rw','app_ro','app_migrate','postgres'] as $role) {
+        $runRolePrefix = 'lp_'.str_repeat('a', 32).'_';
+        foreach (['app_rw','app_ro','app_migrate','postgres', $runRolePrefix.'admin', $runRolePrefix.'migrate',
+            $runRolePrefix.'rw', $runRolePrefix.'ro'] as $role) {
             try { (new FixtureLoader($db, new TenantContext()))->load('synthetic_disposable', $role, $this->command()); self::fail('Disallowed loader role'); }
             catch (\InvalidArgumentException) { self::assertTrue(true); }
         }
+    }
+
+    public function test_loader_stops_before_catalog_or_writes_when_the_role_catalog_rejects_a_login(): void
+    {
+        $db = $this->createMock(ConnectionInterface::class);
+        $db->method('transactionLevel')->willReturn(0);
+        $db->expects(self::once())->method('transaction')->with(self::isCallable(), 1)
+            ->willReturnCallback(static fn ($operation) => $operation());
+        $db->expects(self::once())->method('selectOne')->willReturnCallback(
+            static function (string $sql, array $bindings, bool $useReadPdo) {
+                self::assertStringContainsString('pg_catalog.pg_has_role', $sql);
+                self::assertSame([], $bindings);
+                self::assertFalse($useReadPdo);
+                return null;
+            }
+        );
+        $db->expects(self::never())->method('insert');
+        $this->expectException(\LogicException::class);
+        (new FixtureLoader($db, new TenantContext()))->load('synthetic_disposable', 'fixture_loader', $this->command());
     }
 
     public function test_each_writer_failure_escapes_transaction_without_success_log(): void
