@@ -1,0 +1,58 @@
+# Foundation qualification checkpoint, 28 November 2026
+
+E0 and U0 remain open. Software and verification branches are separate from main. No release, deployment, source adoption or financial capability is authorized by this checkpoint.
+
+## Integration and preservation
+
+PR #1 is ready for an owner decision on documentation integration at 59e05d9b7545da73b1c52d2bbd0d0b7891ac0f96 over 4f81d01162603e74ca0539a8b640160d91cc809d. The final revision corrects parent-stage prerequisites in SQLite retrieval and context packets. An independent Codex reviewer approved that exact revision for documentation integration. Replays on head and GitHub's test merge executed all 41 commands. GitHub Actions completed the three PR jobs successfully in runs 46181511090, 46181511150 and 46181511155. The approval and preservation record are in [PR #1](https://github.com/tekleabkidus-commits/lalapay/pull/1).
+
+All 12,612 original paths and modes survive. All 7,333 original Markdown files and all original application, source requirement and historical evidence files retain their Git blobs. The existing baseline workflow changed its runner OS. The baseline verified the pinned 2.1.0 documentation. PASS_WITH_SKIPS records the unavailable eligible predecessor release and root manifest. Historical release-to-release comparison remains outstanding. Merge requires explicit owner authorization. Workspace synchronization and adoption of the SQLite and AGENTS.md instructions follow integration.
+
+## Engineering verification
+
+The reviewed scanner and lock changes are at 3ae793fafac4dec43f8c87ef8f49401b4295ac81. The fixture-loader session identity now runs inside its write transaction, before the first database lookup. Its independently reviewed code originated at 7719b269bec0a3162309a211acbd3e6cbd6927d8. Combined application commit 54912b0fe280b7a18d3deff0cc481465a4a5df8f passed its hosted push documentation baseline in [run 46183026162](https://github.com/tekleabkidus-commits/lalapay/actions/runs/46183026162).
+
+| Fixed Foundation lane at combined commit | Observed result |
+|---|---|
+| Documentation | Command passed with the historical comparison limitation above. |
+| Unit/feature | 374 tests and 3,925 assertions passed. No skips. |
+| Architecture, PHPStan, migration lint | Each passed. Migration lint checked four migrations. Standards also passed in the separate application verification. |
+| Dependency audit | Failed. Eight lock updates reduced the native Composer summary from 17 advisories to zero across 102 packages. Independent metadata checks reproduced the change. The mandatory full JSON audit returned 100 on the managed Packagist restriction. Frozen historical audit inputs also remain incomplete. |
+| Secret scan | Failed. On the scanner branch, 23 checks passed, including the scoped Git diff, source partitions and seeded control. Seven scopes remained blocked and the required historical frontend snapshot failed verification. Seventeen scanner policy regressions passed. |
+| PostgreSQL integration, tenant/security integration, deployment rehearsal | Three blocked lanes. Real database, tenant, transaction and deployment results remain outstanding. |
+
+The implementation and independent runs used separate clean checkouts, pinned environments and offline Composer installs from verified distributions. All 102 packages installed with scripts and plugins disabled. Both fixed Foundation runs exited 1 with identical ten-lane dispositions. Only the documentation baseline ran on GitHub for this development branch.
+
+## Historical evidence and frontend work
+
+Of 182 original B050 seal entries, 18 exist at their sealed paths. One more file's bytes were recovered from a contemporaneously sealed member and verified against its original digest. All 164 original missing paths are still absent. The other 163 contents are unresolved. The search covered accessible workspaces, Git blobs, evidence directories, archives and backups. Fresh results retain their own provenance.
+
+The separate frozen039 investigation accounted for 144 of 156 expected file identities, including five fresh artifact digest matches. One source script and 11 outputs are still missing. The original frozen snapshot path and historical build provenance were unavailable. The mandatory gate remains open.
+
+Frontend handoff e60dd4d30a7717c7421ce7ab8554f1db94d7b39e records the four browser failures and repairs, 266 Chromium passes, 79 unit passes, zero audited npm vulnerabilities and four scanned application bundles. Physical device, assistive technology, locale, semantic, backend integration and deployment acceptance remain open. See the [U0 execution handoff](https://github.com/tekleabkidus-commits/lalapay/blob/e60dd4d30a7717c7421ce7ab8554f1db94d7b39e/supervision/requests/S2A/S2A-REQ-049.md).
+
+## Private evidence identities
+
+These SHA-256 digests identify retained command, environment and result records. Independent results have separate manifests.
+
+| Record | SHA-256 |
+|---|---|
+| Combined implementation archive | 6b0bf69d63d498867b31d2f0f38295f27cb638881904ff9465eca43519f10226 |
+| Combined implementation manifest, 329 entries | 29d19aade81ff7f54b2009dd457e446559449a8c744c55be1b96fa990c99ba01 |
+| Combined implementation Foundation run.json | 87a5466d9d9a1a4c606f13dd46d802ce31b4fdbc8bd63b6bfdf5b2abdd4bbec0 |
+| Combined independent Foundation run.json | 9a8d35732e02259daf9ed4742660b7f331ef1a35dc2c62e23df11ac0fa045f6e |
+| Combined independent manifest, 141 entries | 73ef33075d4d28a761bc7d74ce83ef4908e93f23d3c03968ddff4f29ef35467f |
+| Verified distribution provenance | 87f005410a16e7a57af5fb0482efa8199fa32ccf660e0d406e09242ad0f5936b |
+| Dependency and secret scanner implementation archive | c5c2c8121dff6f7a7e1772cf4c42338d01a83562d98ebb9fba49d0a5406a7009 |
+| Dependency and secret scanner independent manifest | a6197c0bbee5dd23c4c28b4e0d14b85c8255f0f17b7c58e46d82313bb2b18236 |
+| B050 search manifest | af13ee5a3924f892ec21aaa8f9a0b8db84f81ed4b0b681b52340b433349c375d |
+| Frozen039 search manifest | f735c6956a394171ff123f9bab8191df3d760464773a5c5d636d0fb2b12c4668 |
+| U0 implementation archive | 13e070d15e01d862073e630c9702b9b12c90be66494754266114a89e87391f68 |
+| Documentation integration independent manifest | fbe3f0cf5dcee1881bc7b7b017123f19638aeec75035437a6139e847116b999a |
+| SUP-G004-A decision submission review manifest | 3591901a3c0e78809894c2aab7887be2d4901d114c6095ea02edd4dd0b16ac67 |
+
+## Decisions for the owner
+
+1. Authorize or defer integration of PR #1 at the exact reviewed SHA. Advance active workspaces to the merged instructions only after integration.
+2. Select or revise the proposed isolated r3 fixture design for completion. Nominate the architecture owner, qualified security engineer, database and infrastructure owners, synthetic host and evidence custodian. Identify the N−1 artifact owner, formal E0/E1/E2 scope and deployment authority. The [SUP-G004-A decision draft](../../source-amendments/SUP-G004-A-QUALIFICATION-DECISION-DRAFT.md) details decisions on database role mappings and missing loader/trigger bindings, TLS, credential management, audit, expiry, cleanup and acceptance. It was independently reviewed for submission. Two distinct qualified reviewers, exact source adoption and subsequent bounded execution authority remain outstanding. The isolated PostgreSQL 17.12 image was staged without starting a database. FX01–13 and PG01–18 are unexecuted.
+3. Have the managed-environment administrator enable access to the Composer advisory endpoint on packagist.org for the mandatory full audit. The current instance rejected the settings update. api.github.com access is also needed for the default cold Composer distribution path. Keep all applicable gates in force.

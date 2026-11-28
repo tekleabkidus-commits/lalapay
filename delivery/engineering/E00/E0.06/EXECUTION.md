@@ -1094,3 +1094,8 @@ Source 2.1.0 and corrected Playbook/Stage Kit 1.0.1 remain unchanged. Candidate 
 ## Temporary local verification, 2026-11-28
 
 See supervision/requests/S1A/LOCAL-E006-VERIFICATION.md for the verified code and PR commits, independent reproduction, historical evidence gap and hosted replay inventory. Foundation exit 1. E0 remains in progress.
+
+
+## 2026-11-28 qualification checkpoint
+
+Eight backend lock updates and scanner platform coverage were independently reviewed. The mandatory dependency and secret lanes each exited 1 on the combined commit. Deployment rehearsal remains blocked. [Evidence and outstanding decisions](../../../../supervision/requests/S1A/FOUNDATION-QUALIFICATION-20261128.md)

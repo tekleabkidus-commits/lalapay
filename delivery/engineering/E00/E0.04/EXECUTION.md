@@ -1087,3 +1087,8 @@ Current r2 assessment: work/FOUNDATION-EXIT-ASSESSMENT-r2.md. It maps E0.01-E0.0
 Concrete next action is to obtain the actual repository/runner/owner/provenance and PostgreSQL/TLS/store/role inputs, record the E0 versus E1/E2 scope decision, then authorize one fresh application-to-PostgreSQL vertical slice. Until those facts exist, continue only focused local checks and source-consistent preparation with direct E0 payoff; do not dispatch E1, create generic fixture infrastructure, rerun broad suites, recapture immutable packages or claim stage/project acceptance.
 
 Source 2.1.0 and corrected Playbook/Stage Kit 1.0.1 remain unchanged. Candidate 3.0.0-r3 remains not adopted. No credential, database, hosted, deployment, source-adoption, remote-signing or UI-owned action occurred. B should review only the changed assessment and this normal append against the cited immutable evidence.
+
+
+## 2026-11-28 qualification checkpoint
+
+The disposable fixture loader now verifies session role/database inside its write transaction. Strict unit/feature and static checks passed. PG01–18 and the real transaction/isolation checks remain unexecuted. [Evidence and outstanding decisions](../../../../supervision/requests/S1A/FOUNDATION-QUALIFICATION-20261128.md)
