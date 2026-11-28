@@ -40,7 +40,7 @@ def fresh_inputs():
               "context/", "supervision/", "evidence/", "delivery/", "reviews/", "outputs/", "work/"]
     inputs.extend(read_json(POLICY / "DOCUMENT-INVENTORY.json")["immutable_prefixes"])
     for args in (("diff", "--cached", "--name-only", "HEAD"), ("diff", "--name-only"),
-                 ("ls-files", "--others", "--exclude-standard")):
+                 ("ls-files", "--others", "--exclude-standard", "--exclude=documentation-management/tools/__pycache__/*.pyc")):
         if git(*args, "--", *inputs):
             raise ValueError("index inputs have local changes; use a clean checkout")
 
@@ -200,7 +200,8 @@ def query(db, args, revision):
         companions.append({"id": identity, "value": passage(db, row, args, revision)})
     return {"commit": revision, "reviewer_selected_companions": companions, "total_candidates": total, "offset": args.offset,
             "applicability": "UNRESOLVED; review source, exceptions, errata and cross-module owners",
-            "authority": record(db, "source_documents", "spec/ERRATA-V4.4")["source_path"],
+            "authority": ["documentation/" + record(db, "source_documents", doc)["source_path"]
+                          for doc in ("spec/agent_payment_platform_authoritative_v4_4_Final", "spec/ERRATA-V4.4")],
             "dependency_scope": scope if args.show_scope else None, "results": results}
 
 

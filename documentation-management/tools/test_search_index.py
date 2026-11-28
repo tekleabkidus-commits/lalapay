@@ -24,7 +24,7 @@ class SearchIndexTests(unittest.TestCase):
         cls.data = load_registers()
 
     def call(self, *args, success=True):
-        result = subprocess.run([sys.executable, "-B", SCRIPT, "query", self.index, *args],
+        result = subprocess.run([sys.executable, SCRIPT, "query", self.index, *args],
                                 capture_output=True, text=True)
         if success:
             self.assertEqual(result.returncode, 0, result.stderr)
