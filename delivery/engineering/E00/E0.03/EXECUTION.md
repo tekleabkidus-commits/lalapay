@@ -1112,3 +1112,7 @@ Source 2.1.0 and corrected Playbook/Stage Kit 1.0.1 remain unchanged. Candidate 
 ## 2026-11-28 qualification checkpoint
 
 An isolated PostgreSQL 17.12 image was staged. TLS, credentials, trusted host evidence and the approved environment require the signed decisions in SUP-G004-A. No database was initialized. [Evidence and outstanding decisions](../../../../supervision/requests/S1A/FOUNDATION-QUALIFICATION-20261128.md)
+
+## PostgreSQL 17.12 security profile preparation, 2026-11-28
+
+The candidate renderer binds the proposed TLS endpoint, broker-backed login and phase for each client. It limits maintenance access to the provisioner. Locally reproduced candidate configuration and parser results are recorded in [E0.04](../E0.04/EXECUTION.md). Scoped Gitleaks returned zero findings. Issuer and server key custody, bootstrap and teardown, live TLS verification, tenant isolation and security integration still need the adopted source, qualified architecture and security approvals, and bounded run authority.
