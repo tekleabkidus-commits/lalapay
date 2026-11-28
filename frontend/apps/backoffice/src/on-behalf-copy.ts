@@ -9,6 +9,7 @@ export const onBehalfCopy={
  exactConsequence:'This debits the agent’s float by {confirmed} and credits the player {confirmed} after authorized execution and provider finality. Evidence must show the agent received the money.',
  downwardConsequence:'This confirms the real received amount {confirmed}, debits the agent’s float by that amount and releases the supplied exposure difference {delta}. The player is credited {confirmed} through authorized execution and provider finality. Evidence must show the agent received the money.',
  upwardConsequence:'This confirms the real received amount {confirmed} and requires the supplied additional float {delta}. The agent’s float is debited by {confirmed} and the player is credited {confirmed} through authorized execution and provider finality. Evidence must show the agent received the money.',
+ amountUnavailable:'Amount unavailable',currencyRequired:'The currency is unavailable. Refresh the deposit details before completing this review.',
  pendingConsequence:'A current authoritative review is needed for this entered amount before confirmation can be reviewed.',
  pnfConsequence:'This releases the deposit exposure and records payment not found. No ledger entry or player credit is created. The evidence must support that no money was received.',
  confirmAffirmation:'I reviewed the evidence proving the agent received this exact amount.',pnfAffirmation:'I reviewed the evidence supporting payment not found.',checkerAffirmation:'I reviewed this exact sealed confirmation and the current evidence.',
