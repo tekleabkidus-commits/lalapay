@@ -107,6 +107,7 @@ def load_registers():
     root = cfg["register_root"]
     keys = ("source_documents", "source_sections", "source_units", "work_packages", "acceptance_scenarios")
     data = {k: csv_rows(root + "/" + cfg[k]) for k in keys}
+    data["stage_catalog"] = json.loads(read_commit(root + "/CATALOG.json"))["stages"]
     data["edges"] = csv_rows(graph["register_root"] + "/" + graph["edge_register"])
     data["manifest"] = json.loads(read_commit(cfg["source_manifest"]).decode("utf-8-sig"))
     data["source_lines"] = {
@@ -177,6 +178,11 @@ def coverage(data):
     covered_lines = defaultdict(set)
     stage_sources = data["graph"].get("stage_review_sources", {})
     configured_sources = set(data["graph"]["mandatory_source_ids"])
+    task_sources = data["graph"].get("work_package_review_sources", {})
+    if task_sources.keys() - tasks.keys():
+        errors.append("review configuration references unknown work packages")
+    for source_ids in task_sources.values():
+        configured_sources.update(source_ids)
     for source_ids in stage_sources.values():
         configured_sources.update(source_ids)
     if configured_sources - docs.keys():
@@ -229,6 +235,12 @@ def coverage(data):
         if test["task_id"] not in tasks:
             errors.append(f"acceptance scenario has unknown task: {testid}")
     forward, _ = graphs(data["edges"])
+    catalog = {s["id"]: set(s["dependencies"]) for s in data["stage_catalog"]}
+    if set(catalog) != stages:
+        errors.append("stage catalog and work packages disagree on stage identities")
+    for stage, dependencies in catalog.items():
+        if dependencies != forward.get(stage, set()):
+            errors.append(f"stage catalog/edge prerequisite mismatch: {stage}")
     for tid, task in tasks.items():
         if forward.get(tid, set()) != split_ids(task["dependencies"]):
             errors.append(f"work package/edge prerequisite mismatch: {tid}")
@@ -287,6 +299,7 @@ def required_documents(data, selected, tasks, doc_ids, extra_sources=()):
         raise ValueError("unknown source IDs: " + ", ".join(sorted(unknown)))
     for tid in selected_tasks:
         required |= split_ids(tasks[tid]["source_ids"])
+        required.update(data["graph"].get("work_package_review_sources", {}).get(tid, []))
     review_sources = data["graph"].get("stage_review_sources", {})
     selected_stages = (selected - tasks.keys()) | {tasks[tid]["stage_id"] for tid in selected_tasks}
     for stage in selected_stages:

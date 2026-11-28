@@ -20,6 +20,8 @@ jobs:
           persist-credentials: false
       - name: Test guard logic
         run: python3 -B documentation-management/tools/test_guard.py
+      - name: Exercise local SQLite retrieval
+        run: python3 -B documentation-management/tools/test_search_index.py
       - name: Verify protected history and canonical source hashes
         run: python3 -B documentation-management/tools/verify_integrity.py
       - name: Verify source-unit and acceptance register joins

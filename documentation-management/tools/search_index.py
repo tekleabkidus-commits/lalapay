@@ -8,7 +8,7 @@ import sqlite3
 import sys
 import tempfile
 
-from guard import (ROOT, coverage, csv_rows, dependency_scope, git, git_tree,
+from guard import (ROOT, POLICY, read_json, coverage, csv_rows, dependency_scope, git, git_tree,
                    integrity, load_registers, read_commit, required_documents, split_ids)
 
 SCHEMA = """
@@ -38,6 +38,7 @@ def fresh_inputs():
     # Both views matter when staged and unstaged edits cancel each other.
     inputs = ["documentation/", "implementation-playbook-1.0.1/", "documentation-management/",
               "context/", "supervision/", "evidence/", "delivery/", "reviews/", "outputs/", "work/"]
+    inputs.extend(read_json(POLICY / "DOCUMENT-INVENTORY.json")["immutable_prefixes"])
     for args in (("diff", "--cached", "--name-only", "HEAD"), ("diff", "--name-only"),
                  ("ls-files", "--others", "--exclude-standard")):
         if git(*args, "--", *inputs):
@@ -150,8 +151,16 @@ def query(db, args, revision):
         if not item:
             raise ValueError(f"unknown stage or substage {node}")
         scope = json.loads(item[0])
-        if args.kind != "source_units":
-            raise ValueError("scope selectors apply to source passages")
+        if args.kind == "dependencies":
+            field = "depends_on" if args.dependency else "node"
+            clauses.append("json_extract(r.data, ?) = ?")
+            params.extend(["$." + field, node])
+        elif args.kind == "acceptance_scenarios":
+            clauses.append("json_extract(r.data, '$.task_id') IN (SELECT task FROM scope_task WHERE node=?)")
+            params.append(node)
+        elif args.kind != "source_units":
+            raise ValueError("scope applies to passages, dependencies and acceptance scenarios")
+    if node and args.kind == "source_units":
         condition = """u.doc IN (SELECT doc FROM scope_doc WHERE node=?) OR
             u.id IN (SELECT a.unit FROM scope_task s JOIN allocation a ON a.task=s.task WHERE s.node=?)"""
         params.extend([node, node])
@@ -185,7 +194,11 @@ def query(db, args, revision):
         if args.kind == "source_units":
             row = passage(db, row, args, revision)
         results.append({"id": identity, "register": register, "record_number": ordinal, "value": row})
-    return {"commit": revision, "total_candidates": total, "offset": args.offset,
+    companions = []
+    for identity in dict.fromkeys(args.companion):
+        row = record(db, "source_units", identity)
+        companions.append({"id": identity, "value": passage(db, row, args, revision)})
+    return {"commit": revision, "reviewer_selected_companions": companions, "total_candidates": total, "offset": args.offset,
             "applicability": "UNRESOLVED; review source, exceptions, errata and cross-module owners",
             "authority": record(db, "source_documents", "spec/ERRATA-V4.4")["source_path"],
             "dependency_scope": scope if args.show_scope else None, "results": results}
@@ -225,6 +238,8 @@ def main():
     group.add_argument("--module")
     parser.add_argument("--show-scope", action="store_true")
     parser.add_argument("--text", help="SQLite FTS5 query")
+    parser.add_argument("--companion", action="append", default=[], metavar="UNIT_ID",
+                        help="also return this reviewer-selected exception or cross-reference regardless of page or scope")
     parser.add_argument("--whole-section", action="store_true")
     parser.add_argument("--around", type=int, default=1)
     parser.add_argument("--limit", type=int, default=3)
