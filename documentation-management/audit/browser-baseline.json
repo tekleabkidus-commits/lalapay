@@ -1,0 +1,110 @@
+{
+  "original_main": "4f81d01162603e74ca0539a8b640160d91cc809d",
+  "browser": "Chromium 156.0.8078.79",
+  "observations": [
+    "Three viewport cases resolve the disclosure locator to two details elements.",
+    "The enlarged mobile severe-action sheet exceeds the viewport width."
+  ],
+  "runs": {
+    "audit": {
+      "report": "browser-audit.json",
+      "sha256": "0a4aec08167ab56430dcc2c528ab27c8a2b440baa969307424c5f5f49507379d",
+      "stats": {
+        "startTime": "2026-11-28T16:12:33.270Z",
+        "duration": 551226.771,
+        "expected": 262,
+        "skipped": 0,
+        "unexpected": 4,
+        "flaky": 0
+      },
+      "failures": [
+        {
+          "test": "foundation-repairs.spec.ts",
+          "line": 5,
+          "title": "F01 links and disclosures meet 44px in default and error states at 390px",
+          "status": "failed",
+          "trace_sha256": [
+            "59c89342e4ee75f7c54310f30a4435379e5e05c24840393464f6eacbc5d1550c"
+          ]
+        },
+        {
+          "test": "foundation-repairs.spec.ts",
+          "line": 5,
+          "title": "F01 links and disclosures meet 44px in default and error states at 800px",
+          "status": "failed",
+          "trace_sha256": [
+            "792a1195e9f5ca6e604a863ea5a381b55cecb658767a72ee29e54bac9113e221"
+          ]
+        },
+        {
+          "test": "foundation-repairs.spec.ts",
+          "line": 5,
+          "title": "F01 links and disclosures meet 44px in default and error states at 1280px",
+          "status": "failed",
+          "trace_sha256": [
+            "d9fe325d710cd387f8847c4ba7d1b24b829f3502c95a3aad7916bca27ad6d1c2"
+          ]
+        },
+        {
+          "test": "foundations.spec.ts",
+          "line": 36,
+          "title": "mobile severe sheet, 2x text, reduced motion, consequence and focus remain usable",
+          "status": "failed",
+          "trace_sha256": [
+            "44b77f3a8103a040d9b5990741359e0b3282dcac5c96dac84044d244826703a5"
+          ]
+        }
+      ]
+    },
+    "main_replay": {
+      "report": "browser-main-replay.json",
+      "sha256": "aece9cda2bf6a23da56c5b5d213feef4c79318bf95fea14a2513a28922d997a6",
+      "stats": {
+        "startTime": "2026-11-28T16:21:46.639Z",
+        "duration": 10452.421,
+        "expected": 0,
+        "skipped": 0,
+        "unexpected": 4,
+        "flaky": 0
+      },
+      "failures": [
+        {
+          "test": "foundation-repairs.spec.ts",
+          "line": 5,
+          "title": "F01 links and disclosures meet 44px in default and error states at 390px",
+          "status": "failed",
+          "trace_sha256": [
+            "795fdd89b3cf4d920074175ae9d4a0f88759a781b257e9887b460e4fe3e6c6a8"
+          ]
+        },
+        {
+          "test": "foundation-repairs.spec.ts",
+          "line": 5,
+          "title": "F01 links and disclosures meet 44px in default and error states at 800px",
+          "status": "failed",
+          "trace_sha256": [
+            "bd7c06fa90dd65ed392481413344cad0e72b0d56655773775140e8309e3d3e00"
+          ]
+        },
+        {
+          "test": "foundation-repairs.spec.ts",
+          "line": 5,
+          "title": "F01 links and disclosures meet 44px in default and error states at 1280px",
+          "status": "failed",
+          "trace_sha256": [
+            "13af46a1640ccf3985d7856d51289a8ab064b10d2a76c1f48799a03e571f31b8"
+          ]
+        },
+        {
+          "test": "foundations.spec.ts",
+          "line": 36,
+          "title": "mobile severe sheet, 2x text, reduced motion, consequence and focus remain usable",
+          "status": "failed",
+          "trace_sha256": [
+            "4500a2212eb39d578473694ab9a181753c8a5d0fd56af12cde1e4b0e11c4bf09"
+          ]
+        }
+      ]
+    }
+  }
+}
