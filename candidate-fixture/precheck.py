@@ -10,6 +10,8 @@ import subprocess
 import sys
 import uuid
 
+import pg_host_probe
+
 CONTRACT_SHA256 = 'f14adfb6c3a0786f3c52ff77ba4d30f885254b4ec8cc93384d7bfa29cdc878b5'
 OWNER_SHA256 = 'f93a72344cb6e1f51a39379e73e273cb74552ef81d1df46d113519da1273a43e'
 IMAGE_ID = 'sha256:18cfe3ef5e6815560c98237d6216d1e5119702fb0f3894c8785dd58b8bbe5d73'
@@ -60,11 +62,11 @@ def verify_candidate(candidate):
             'active_source_release': '2.1.0', 'source_or_runtime_acceptance': 'NOT_GRANTED'}
 
 
-def inspect_command(label, argv, destination):
+def inspect_command(label, argv, destination, *, env=None):
     row = {'label': label, 'argv': list(argv), 'started_at_utc': datetime.now(timezone.utc).isoformat()}
     raw = b''
     try:
-        result = subprocess.run(argv, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, timeout=20, check=False)
+        result = subprocess.run(argv, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, timeout=20, check=False, env=env)
         raw = result.stdout
         row['exit_code'] = result.returncode
         row['status'] = 'OBSERVED_METADATA' if result.returncode == 0 else 'UNAVAILABLE'
@@ -101,7 +103,7 @@ def discover(destination):
             'inspection_boundary': 'Read-only info and existing-image metadata only. No pull/run/create/exec/start or container/volume/network mutation.'}
 
 
-def precheck(candidate, evidence_root):
+def precheck(candidate, evidence_root, *, probe_host_controls=False):
     candidate = candidate.resolve(strict=True)
     identity = verify_candidate(candidate)
     workspace = Path(__file__).resolve().parents[1]
@@ -127,6 +129,13 @@ def precheck(candidate, evidence_root):
               'read_only_cli_processes_completed': sum(row.get('exit_code') is not None for row in observations['observations']),
               'qualified_approval': 'NOT_GRANTED', 'G004_A_B_C': 'OPEN',
               'next': 'Review exact disabled code and observed metadata, supply qualified host guarantees and implement/review remaining controls before any separate material-bearing run request.'}
+    if probe_host_controls:
+        report['pg17_host_probe'] = pg_host_probe.collect(destination, inspect_command)
+        report['pg17_host_probe_code_sha256'] = sha(Path(pg_host_probe.__file__).read_bytes())
+        report['required_controls']['network_mount_pid_tmpfs_isolation']['reason'] = (
+            'The separate pg17_host_probe records process-local indicators. Full fixture isolation remains unverified.')
+        report['required_controls']['swap_core_hibernation_trace_exclusion']['reason'] = (
+            'Container limits and visible swap entries do not attest host swap, dump, hibernation or tracing policy.')
     # Never interpret daemon availability, image presence or a model PASS as qualification.
     verify_candidate(candidate)
     (destination / 'precheck.json').write_bytes((json.dumps(report, indent=2) + '\n').encode())
@@ -137,9 +146,11 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--candidate-root', type=Path, required=True)
     parser.add_argument('--evidence-root', type=Path, required=True)
+    parser.add_argument('--probe-pg17-host-controls', action='store_true',
+                        help='Inspect a disposable nonmaterial process on the pinned local Linux PostgreSQL image.')
     args = parser.parse_args()
     try:
-        report, destination = precheck(args.candidate_root, args.evidence_root)
+        report, destination = precheck(args.candidate_root, args.evidence_root, probe_host_controls=args.probe_pg17_host_controls)
     except (ValueError, OSError, KeyError) as error:
         print(json.dumps({'status': 'FAIL', 'error_type': type(error).__name__, 'fixture_execution': 'DISABLED'}))
         return 1
