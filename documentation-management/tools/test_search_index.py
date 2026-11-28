@@ -58,7 +58,9 @@ class SearchIndexTests(unittest.TestCase):
                      ("--kind", "dependencies", "--dependency", "E0"),
                      ("--kind", "acceptance_scenarios", "--task", "E3.02")):
             self.assertGreater(self.call(*args)["total_candidates"], 0)
-        self.assertEqual(self.call("--id", "MISSING-UNIT")["results"], [])
+        rule = self.call("--source", "spec/ERRATA-V4.4", "--reference", "INV-014", "--require-hit")
+        self.assertIn("INV-014", rule["results"][0]["value"]["text"])
+        self.assertIn("absent", self.call("--id", "MISSING-UNIT", "--require-hit", success=False))
 
     def test_modified_index_and_stale_revision(self):
         file = self.index / "index.sqlite"

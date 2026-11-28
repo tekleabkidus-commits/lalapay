@@ -3,6 +3,7 @@ import argparse
 from contextlib import closing
 import hashlib
 import json
+import re
 from pathlib import Path
 import sqlite3
 import sys
@@ -19,6 +20,7 @@ CREATE VIRTUAL TABLE search USING fts5(body);
 CREATE TABLE unit(id TEXT PRIMARY KEY, section TEXT, doc TEXT, start INTEGER, end INTEGER);
 CREATE INDEX by_section ON unit(section);
 CREATE INDEX by_document ON unit(doc);
+CREATE TABLE reference(label TEXT, unit TEXT, PRIMARY KEY(label,unit)) WITHOUT ROWID;
 CREATE TABLE allocation(task TEXT, unit TEXT, PRIMARY KEY(task,unit)) WITHOUT ROWID;
 CREATE TABLE scope(node TEXT PRIMARY KEY, data TEXT);
 CREATE TABLE scope_task(node TEXT, task TEXT, PRIMARY KEY(node,task)) WITHOUT ROWID;
@@ -84,11 +86,14 @@ def populate(db, revision):
                 raise ValueError(f"unknown qualification task for {row[key]}")
             if kind == "named_races":
                 line = int(row["source_line"])
-                if not 1 <= line <= len(data["source_lines"][row["source_doc"]]):
+                lines = data["source_lines"][row["source_doc"]]
+                if not 1 <= line <= len(lines) or lines[line-1].split("|")[1:2] != [" " + row[key] + " "]:
                     raise ValueError(f"invalid race citation {row[key]}")
             if kind == "source_units":
                 db.execute("INSERT INTO unit VALUES(?,?,?,?,?)", (row[key], row["section_id"],
                            row["doc_id"], int(row["start_line"]), int(row["end_line"])))
+                labels = set(re.findall(r"\b[A-Z][A-Z0-9]*(?:-[A-Z0-9]+)*-[0-9]+\b", row["text"]))
+                db.executemany("INSERT INTO reference VALUES(?,?)", [(label, row[key]) for label in labels])
                 db.executemany("INSERT INTO allocation VALUES(?,?)",
                                [(task, row[key]) for task in split_ids(row["candidate_work_packages"])])
             add_record(db, kind, row[key], path, n, row, row.get("text") or " ".join(row.values()))
@@ -178,6 +183,11 @@ def query(db, args, revision):
             if value:
                 clauses.append("u." + name + "=?")
                 params.append(value)
+    if args.reference:
+        if args.kind != "source_units":
+            raise ValueError("exact references apply to passages")
+        clauses.append("r.id IN (SELECT unit FROM reference WHERE label=?)")
+        params.append(args.reference)
     if args.text:
         clauses.append("r.rowid IN (SELECT rowid FROM search WHERE search MATCH ?)")
         params.append(args.text)
@@ -186,6 +196,8 @@ def query(db, args, revision):
         tables += " JOIN unit u ON u.id=r.id"
     where = " FROM " + tables + " WHERE " + " AND ".join(clauses)
     total = db.execute("SELECT count(*)" + where, params).fetchone()[0]
+    if args.require_hit and not total:
+        raise ValueError("required passage or register identity absent from selection")
     rows = db.execute("SELECT r.id,r.data,r.register_path,r.ordinal" + where +
                       " ORDER BY r.id LIMIT ? OFFSET ?", [*params, args.limit, args.offset])
     results = []
@@ -238,6 +250,8 @@ def main():
     group.add_argument("--dependency", help="select the named prerequisite and its own dependency scope")
     group.add_argument("--module")
     parser.add_argument("--show-scope", action="store_true")
+    parser.add_argument("--reference", help="exact source label, for example INV-014")
+    parser.add_argument("--require-hit", action="store_true", help="exit nonzero for an empty selection")
     parser.add_argument("--text", help="SQLite FTS5 query")
     parser.add_argument("--companion", action="append", default=[], metavar="UNIT_ID",
                         help="also return this reviewer-selected exception or cross-reference regardless of page or scope")

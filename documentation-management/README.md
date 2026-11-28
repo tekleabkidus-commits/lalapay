@@ -28,4 +28,6 @@ python3 -B documentation-management/tools/search_index.py query /tmp/lalapay-ind
 
 Use `--source`, `--section`, or `--id` for exact source identities. A stage or substage supplied to `--task` includes its prerequisites and review sources. Modules use their registered primary stage and normative owners. Use `--show-scope` for reverse-impact candidates. Results sort by stable identity and report the full match count. Use `--offset` and `--limit` for paging. The commit, path and inclusive line ranges identify the original passage and displayed context. Register citations identify the data record number after the CSV header. An empty result requires reconciliation when a rule was expected.
 
+Use `--reference INV-014` to retrieve occurrences of an exact hyphenated source label, including in the errata. Use `--require-hit` to reject an empty expected result.
+
 Use `--whole-section` for definitions and local exceptions. Supply repeatable `--companion UNIT_ID` for verified cross-references, exceptions and errata outside the selected page. Reconcile applicability with the canonical specification, errata, financial flows, race register and reverse dependents. Keyword matches and structural candidates require independent semantic review.
