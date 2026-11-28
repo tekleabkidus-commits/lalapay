@@ -24,3 +24,29 @@ for(const width of [390,800,1280]){
   await update(page,{asOf:''});await expect(section.locator('.metric-value')).toHaveText('Unavailable Unavailable');await expect(section.locator('.badge')).toHaveCount(0);await expect(page.locator('#metric-outside')).toBeFocused();expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);axe=await new AxeBuilder({page}).include('#metric-example').withTags(['wcag2a','wcag2aa','wcag21aa']).analyze();expect(axe.violations.filter(v=>['serious','critical'].includes(v.impact??''))).toEqual([]);await section.screenshot({path:info.outputPath(`withheld-metric-${width}.png`)});
  });
 }
+
+for(const state of ['AVAILABLE','STALE'] as const){
+ test(`invalid metric money stays unavailable in ${state} and recovers without losing context`,async({page})=>{
+  const section=await open(page,800,true),value=section.locator('.metric-value');
+  const outside=page.locator('#metric-outside');
+  await outside.focus();
+  for(const [amount,currency] of [
+   ...(state==='AVAILABLE'?[[0,'ETB'],['123.45',['ETB']]]:[['123.45',['ETB']],[0,'ETB']]),
+   ['123.45','etb'],['123.45',null],[false,'ETB'],[['0.00'],'ETB'],[{},'ETB'],[null,'ETB'],
+   ['1e3','ETB'],['-','ETB'],['1,000.00','ETB'],['00.1','ETB']
+  ]){
+   await update(page,{state,amount,currency,asOf:'Supplied observation',basis:'Supplied report basis'});
+   await expect(value).toHaveText('Unavailable Unavailable');
+   await expect(section.locator('.badge')).toHaveCount(0);
+   await expect(section.getByText('Supplied report basis',{exact:true})).toBeVisible();
+   await expect(section.getByText('Supplied observation',{exact:true})).toBeVisible();
+   await expect(outside).toBeFocused();
+  }
+  await update(page,{amount:'0.00',currency:'ETB'});
+  await expect(value).toHaveText('0.00 ETB');
+  await expect(section.locator('.badge')).toHaveCount(state==='STALE'?1:0);
+  await update(page,{amount:'-900719925474099312345.0001',currency:'USD'});
+  await expect(value).toHaveText('−900,719,925,474,099,312,345.0001 USD');
+  await expect(outside).toBeFocused();
+ });
+}

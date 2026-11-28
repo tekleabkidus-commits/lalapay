@@ -7,6 +7,8 @@ describe('display-only boundaries',()=>{
     expect(formatMoney('0.00','ETB','en-US')).toBe('0.00 ETB');
     expect(formatMoney(null,'ETB')).toBe('Unavailable');
     expect(()=>formatMoney('1e8','ETB')).toThrow();
+    expect(()=>formatMoney('0.00',['ETB'] as unknown as string)).toThrow('Invalid decimal-string display input');
+    expect(()=>formatMoney(0 as unknown as string,'ETB')).toThrow('Invalid decimal-string display input');
   });
   it('uses an explicit time zone and rejects a local timestamp',()=>{
     expect(formatTimestamp('2026-09-08T21:00:00Z','Africa/Addis_Ababa','en-US')).toContain('Sep 9, 2026');

@@ -1,5 +1,5 @@
 import { useEffect, useLayoutEffect, useId, useRef, useState, type ReactNode, type ButtonHTMLAttributes, type InputHTMLAttributes } from 'react';
-import { formatMoney } from '@lalapay/shared-utils';
+import { formatMoney, isDisplayMoney } from '@lalapay/shared-utils';
 import {useComponentText} from './component-copy';
 
 export function Button({kind = 'secondary', ...props}: ButtonHTMLAttributes<HTMLButtonElement> & {kind?: 'primary'|'secondary'|'danger'|'quiet'}) {
@@ -27,7 +27,7 @@ export function Notice({title,children,tone='neutral'}:{title:string;children?:R
 export function Skeleton({label}:{label:string}) {return <div className="skeleton" role="status"><span>{label}</span><i aria-hidden="true"/><i aria-hidden="true"/></div>;}
 export function Metric({label,amount,currency,state,asOf,basis}:{label:string;amount:string|null;currency:string;state:'AVAILABLE'|'STALE'|'NOT_CONFIGURED'|'UNAVAILABLE';asOf?:string;basis:string}) {
   const t=useComponentText();const hasAsOf=typeof asOf==='string' && asOf.trim().length>0;
-  const valid=amount!==null && (state==='AVAILABLE' || (state==='STALE' && hasAsOf));
+  const valid=(state==='AVAILABLE' || (state==='STALE' && hasAsOf)) && isDisplayMoney(amount,currency);
   return <article className="metric"><p>{label}</p><strong className="metric-value">{valid ? formatMoney(amount,currency) : state === 'NOT_CONFIGURED' ? t('notConfigured') : t('unavailable')}</strong><p className="hint">{basis}</p>{valid && state === 'STALE' && <StatusBadge label={t('stale')} tone="warning"/>}{hasAsOf && <p className="hint">{asOf}</p>}</article>;
 }
 export function ErrorSummary({title,errors}:{title:string;errors:readonly {id:string;text:string}[]}) {

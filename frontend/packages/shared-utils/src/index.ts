@@ -1,9 +1,14 @@
 export const displayCopy=Object.freeze({unavailable:'Unavailable'});
 export type DisplayCopyPack=Partial<Record<keyof typeof displayCopy,string>>;
+/** Monetary display inputs must retain their supplied string representation. */
+export function isDisplayMoney(amount: unknown, currency: unknown): amount is string {
+  return typeof amount === 'string' && /^-?(?:0|[1-9]\d*)(?:\.\d+)?$/.test(amount)
+    && typeof currency === 'string' && /^[A-Z]{3}$/.test(currency);
+}
 /** Display-only decimal formatting. No money arithmetic or scale inference. */
 export function formatMoney(amount: string | null, currency: string, locale = 'en-ET', copy:DisplayCopyPack = {}): string {
   if (amount === null) return typeof copy.unavailable==='string'?copy.unavailable:displayCopy.unavailable;
-  if (!/^[A-Z]{3}$/.test(currency) || !/^-?(?:0|[1-9]\d*)(?:\.\d+)?$/.test(amount)) {
+  if (!isDisplayMoney(amount, currency)) {
     throw new Error('Invalid decimal-string display input');
   }
   const negative = amount.startsWith('-');
