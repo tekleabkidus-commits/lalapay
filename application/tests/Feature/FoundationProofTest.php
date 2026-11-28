@@ -118,9 +118,26 @@ final class FoundationProofTest extends TestCase
         $db = $this->createMock(ConnectionInterface::class); $db->expects(self::never())->method('selectOne');
         $runRolePrefix = 'lp_'.str_repeat('a', 32).'_';
         foreach (['app_rw','app_ro','app_migrate','postgres', $runRolePrefix.'admin', $runRolePrefix.'migrate',
-            $runRolePrefix.'rw', $runRolePrefix.'ro'] as $role) {
+            $runRolePrefix.'rw', $runRolePrefix.'ro', $runRolePrefix.'catalog', $runRolePrefix.'trigger'] as $role) {
             try { (new FixtureLoader($db, new TenantContext()))->load('synthetic_disposable', $role, $this->command()); self::fail('Disallowed loader role'); }
             catch (\InvalidArgumentException) { self::assertTrue(true); }
+        }
+    }
+
+    public function test_run_specific_loader_must_belong_to_the_exact_disposable_database(): void
+    {
+        $run = 'lp_'.str_repeat('a', 32);
+        $other = 'lp_'.str_repeat('b', 32);
+        $db = $this->createMock(ConnectionInterface::class);
+        $db->expects(self::never())->method('transaction');
+        foreach ([[$run, $other.'_loader'], [$run, 'fixture_loader'], ['synthetic_disposable', $run.'_loader'],
+            [$run, $run.'_catalog'], [$run, $run.'_trigger'], [$run, $run.'_other_loader']] as [$database, $role]) {
+            try {
+                (new FixtureLoader($db, new TenantContext()))->load($database, $role, $this->command());
+                self::fail('Unexpected database and loader pair.');
+            } catch (\InvalidArgumentException) {
+                self::assertTrue(true);
+            }
         }
     }
 
@@ -140,7 +157,8 @@ final class FoundationProofTest extends TestCase
         );
         $db->expects(self::never())->method('insert');
         $this->expectException(\LogicException::class);
-        (new FixtureLoader($db, new TenantContext()))->load('synthetic_disposable', 'fixture_loader', $this->command());
+        $run = 'lp_'.str_repeat('a', 32);
+        (new FixtureLoader($db, new TenantContext()))->load($run, $run.'_loader', $this->command());
     }
 
     public function test_each_writer_failure_escapes_transaction_without_success_log(): void

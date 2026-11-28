@@ -16,10 +16,15 @@ final readonly class FixtureLoader
     /** @return array{A:int,B:int} */
     public function load(string $expectedDisposableDatabase, string $qualifiedLoaderRole, RecordFoundationProof $references): array
     {
+        // Bind both members of a run-specific pair. Older independently named fixtures
+        // still require the qualified identity, same-session query and rights checks.
+        $usesRunIdentity = preg_match('/\Alp_[0-9a-f]{32}(?:_|\z)/D', $expectedDisposableDatabase)
+            || preg_match('/\Alp_[0-9a-f]{32}(?:_|\z)/D', $qualifiedLoaderRole);
         if ($expectedDisposableDatabase === '' || in_array($expectedDisposableDatabase, ['postgres','template0','template1'], true)
             || !preg_match('/\A[a-z][a-z0-9_]{0,62}\z/D', $qualifiedLoaderRole)
             || in_array($qualifiedLoaderRole, ['app_migrate','app_rw','app_ro','postgres'], true)
-            || preg_match('/\Alp_[0-9a-f]{32}_(?:admin|migrate|rw|ro)\z/D', $qualifiedLoaderRole)) {
+            || ($usesRunIdentity && (!preg_match('/\Alp_[0-9a-f]{32}\z/D', $expectedDisposableDatabase)
+                || $qualifiedLoaderRole !== $expectedDisposableDatabase.'_loader'))) {
             throw new \InvalidArgumentException('Explicit disposable database and dedicated qualified loader identity required.');
         }
         if ($this->context->currentOrNull() !== null || $this->db->transactionLevel() !== 0) {
@@ -37,7 +42,7 @@ final readonly class FixtureLoader
                         AND (granted.rolsuper OR granted.rolcreaterole OR granted.rolcreatedb
                              OR granted.rolreplication OR granted.rolbypassrls
                              OR granted.rolname IN ('app_rw', 'app_ro', 'app_migrate', 'postgres')
-                             OR granted.rolname ~ '^lp_[0-9a-f]{32}_(admin|migrate|rw|ro)$'
+                             OR (granted.rolname ~ '^lp_[0-9a-f]{32}_' AND granted.oid <> login.oid)
                              OR granted.rolname ~ '^pg_')
                   )
                 SQL, [], false);
