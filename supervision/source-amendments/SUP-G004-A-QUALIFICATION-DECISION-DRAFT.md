@@ -107,15 +107,33 @@ Private occurrence receipt SHA-256 `3f1168ad414a3b43b9ed5c348a5a424d55906a934930
 ```sh
 set -eu
 umask 077
-sudo apt-get update
-sudo apt-get install --no-install-recommends linux-image-amd64 systemd docker.io docker-cli apparmor acl ca-certificates git jq python3 util-linux
-sudo systemctl enable --now docker.service
+test "$(id -u)" = 0
+apt-get update
+apt-get install --no-install-recommends linux-image-amd64 systemd docker.io docker-cli apparmor acl ca-certificates git jq python3 util-linux
+staging=$(mktemp -d /var/tmp/lalapay-daemon-config.XXXXXXXX)
+printf '%s\n' '{"exec-opts":["native.cgroupdriver=systemd"],"default-cgroupns-mode":"private"}' > "$staging/daemon.json"
+/usr/sbin/dockerd --validate --config-file "$staging/daemon.json"
+printf '%s\n' '[Service]' 'Delegate=yes' 'LimitCORE=0' > "$staging/fixture.conf"
+# Use only the fresh designated host. Existing files require owner reconciliation.
+test ! -e /etc/docker/daemon.json
+for service in docker containerd; do
+    test ! -e "/etc/systemd/system/$service.service.d/40-lalapay-fixture.conf"
+done
+install -d -m 0755 /etc/docker
+install -m 0644 "$staging/daemon.json" /etc/docker/daemon.json
+for service in docker containerd; do
+    install -d -m 0755 "/etc/systemd/system/$service.service.d"
+    install -m 0644 "$staging/fixture.conf" "/etc/systemd/system/$service.service.d/40-lalapay-fixture.conf"
+done
+systemctl daemon-reload
+systemctl enable docker.service containerd.service
+systemctl restart containerd.service docker.service
 image='postgres@sha256:1eff563f6c868b9b433566e9f3cf6e5c79fbd3b95bf70ec7277d376cdbfc50d7'
-sudo docker --host=unix:///var/run/docker.sock pull --platform=linux/amd64 "$image"
-sudo docker --host=unix:///var/run/docker.sock image inspect "$image" --format '{{.Os}}/{{.Architecture}} {{.Id}} {{json .RepoDigests}}'
+docker --host=unix:///var/run/docker.sock pull --platform=linux/amd64 "$image"
+docker --host=unix:///var/run/docker.sock image inspect "$image" --format '{{.Os}}/{{.Architecture}} {{.Id}} {{json .RepoDigests}}'
 ```
 
-   An isolated APT solver with empty package status and Debian-signed trixie main and security indexes resolved this exact package list. It selected `linux-image-amd64` 6.12.118-1 (6.12.118+deb13-amd64), `docker.io` and `docker-cli` 26.1.5+dfsg1-9+deb13u1+b1, containerd 1.7.24~ds1-6+deb13u1 and runc 1.1.15+ds1-2+deb13u1. This was a simulation. Before installation, verify the currently approved signed snapshot and record any version drift for review. The media server returned HTTP 403 to this workspace, so the actual ISO digest verification and installation belong to host setup.
+   An isolated APT solver with empty package status and Debian-signed trixie main and security indexes resolved this exact package list. It selected `linux-image-amd64` 6.12.118-1 (6.12.118+deb13-amd64), `docker.io` and `docker-cli` 26.1.5+dfsg1-9+deb13u1+b1, containerd 1.7.24~ds1-6+deb13u1 and runc 1.1.15+ds1-2+deb13u1. This was a simulation. The authenticated Debian `docker.io` package includes a socket-activated local service with `Delegate=yes` and a default `LimitCORE=infinity`. Its extracted daemon validated the JSON above offline with exit 0. The dedicated service drop-ins set the core limits explicitly. Before installation, verify the currently approved signed snapshot and record any version drift for review. The media server returned HTTP 403 to this workspace, so the actual ISO digest verification and installation belong to host setup.
 
    Require `linux/amd64`, the selected repo digest and config ID `sha256:850a2f036953dbe09006295666ee46737e4a15f9ede370bf3bf5718ec0a9e087`. The digest check establishes artifact identity. Supply image publisher/signature, software inventory, vulnerability findings and qualified disposition separately. Do not start the image's normal entrypoint. Configure the daemon for the local Unix socket only, the systemd cgroup driver, private cgroup namespace and seccomp. Make sure no general user, fixture UID or fixture container can reach the socket or host admin APIs. Verify effective service and socket ACLs and listeners. Disconnect external networking under the host owner's control after staging. Future trusted audit export is an offline custodian operation; fixture clients receive only the private loopback namespace.
 
@@ -170,7 +188,12 @@ mountpoint -q /srv/lalapay-audit
 test "$(findmnt -n -T /srv/lalapay-audit -o FSTYPE)" = ext4
 test "$(stat -c '%u:%g:%a' /srv/lalapay-audit)" = 0:0:700
 for opt in rw nodev nosuid noexec; do findmnt -n -T /srv/lalapay-audit -o OPTIONS | tr ',' '\n' | grep -Fxq "$opt"; done
-systemctl show docker.service -p Delegate -p ControlGroup
+for service in docker containerd; do
+    test "$(systemctl show "$service.service" -p Delegate --value)" = yes
+    test "$(systemctl show "$service.service" -p LimitCORE --value)" = 0
+    test "$(systemctl show "$service.service" -p LimitCORESoft --value)" = 0
+    systemctl show "$service.service" -p ControlGroup
+done
 ```
 
 Keep current boot and policy records private. Confirm physical custody, firmware behavior and no RAM snapshots, resume configuration, kdump or host agents capable of memory extraction. Inspect Docker and audit directory ACLs, authorized groups, systemd scope delegation, ancestor controllers and cgroup files. Confirm all fixture UIDs/GIDs 1100–1106 and proposed 1107–1109 are isolated from trusted host users, with reviewed numeric mappings, no inherited admin groups and no conflicting identities. Use independent operator observation for namespace, process/FD inheritance and denial cases. The shell block cannot attest these points.
