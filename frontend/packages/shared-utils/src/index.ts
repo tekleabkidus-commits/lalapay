@@ -47,6 +47,12 @@ export function formatTimestamp(utc: string, timeZone: string, locale = 'en-ET')
   const {wholeSecondMs} = parseUtcTimestamp(utc);
   return new Intl.DateTimeFormat(locale, {timeZone, dateStyle:'medium',timeStyle:'short'}).format(wholeSecondMs);
 }
+/** A missing or malformed server time has no local substitute. */
+export function tryFormatTimestamp(utc: string | undefined, timeZone: string, locale = 'en-ET'): string | null {
+  if (utc === undefined) return null;
+  try { return formatTimestamp(utc, timeZone, locale); }
+  catch { return null; }
+}
 export function safeExternalUrl(value: string): string | null {
   try { const url = new URL(value); return ['https:', 'tel:', 'mailto:'].includes(url.protocol) ? url.href : null; } catch { return null; }
 }

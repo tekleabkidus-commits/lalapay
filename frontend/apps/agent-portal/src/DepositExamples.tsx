@@ -1,7 +1,7 @@
 import {useEffect,useId,useRef,useState} from 'react';
 import {Button,ChoiceField,DangerousDialog,AmountField,Field,ErrorSummary,Notice,StatusBadge} from '@lalapay/design-system';
 import {mapProblem,type ProblemCopyPack} from '@lalapay/api-client';
-import {createTranslator,formatMoney,formatTimestamp} from '@lalapay/shared-utils';
+import {createTranslator,formatMoney,tryFormatTimestamp} from '@lalapay/shared-utils';
 import {depositCopy} from './deposit-copy';
 import {depositFixtures,depositReviewActions,type DepositReviewFixture,type DepositReviewKind as Kind} from './deposit-fixtures';
 export function DepositExamples({copyPack,fixture,problemCopy}:{copyPack?:Partial<Record<keyof typeof depositCopy,string>>;fixture?:DepositReviewFixture;problemCopy?:ProblemCopyPack}){
@@ -17,6 +17,7 @@ export function DepositExamples({copyPack,fixture,problemCopy}:{copyPack?:Partia
  const consequence=kind==='custom'&&!matches?t('pendingConsequence'):suppliedConsequence;
  const affirmation=t(kind==='pnf'?'verifiedPnf':kind==='exact'?'verifiedExact':'verifiedCustom');
  const problem=record.problem?mapProblem({code:record.problem.code,correlation_id:'fixture-support-reference'},[],problemCopy):null;
+ const resetTime=tryFormatTimestamp(record.problem?.windowEndsAt,record.timeZone);
  const stateLabel=t(record.status==='AWAITING_PAYMENT'?'awaitingState':record.status==='EXPIRED'?'expiredState':record.status==='PAYMENT_NOT_FOUND'?'pnfState':'submitted');
  return <section id="deposit-dialog-examples" className="panel spaced-panel"><h2 ref={heading} tabIndex={-1}>{t('heading')}</h2><p>{t('intro')}</p>
   {!fixture&&<ChoiceField label={t('scenario')} value={choice} onChange={value=>setChoice(value as keyof typeof depositFixtures)} options={(Object.keys(depositFixtures) as (keyof typeof depositFixtures)[]).map(value=>({value,label:t(value)}))}/>}
@@ -28,7 +29,7 @@ export function DepositExamples({copyPack,fixture,problemCopy}:{copyPack?:Partia
    title={t(kind==='pnf'?'pnfTitle':kind==='exact'?'exactTitle':'customTitle')} consequence={consequence} affirmation={affirmation} auditNotice={t('audit')} cancelLabel={t('cancel')} confirmLabel={t('confirm')} confirmDisabled={!record.fresh||(kind==='custom'&&(!matches||!!problem))}
    context={<><p><strong>{record.reference} · {money(record.requested)}</strong></p><p>{record.maskedPlayer} · {t('bankTransfer')}</p>
     {kind==='custom'&&<>{!validAmount&&<ErrorSummary title={t('invalidTitle')} errors={[{id:amountId,text:t('invalidAmount')}]}/>}<AmountField id={amountId} label={t('amount')} hint={t('amountHint')} required value={amount} onChange={event=>setAmount(event.target.value)} error={!validAmount?t('invalidAmount'):problem?.title}/>
-     {problem&&<Notice title={problem.title} tone="warning"><p>{problem.guidance}</p><p>{t('available')}: {money(record.available)}</p>{record.problem?.bound&&<p>{t('bound')}: {money(record.problem.bound)}</p>}{record.problem?.limitKey&&<p>{t('limit')}: {record.problem.limitKey}</p>}{record.problem?.windowEndsAt&&<p>{t('resets',{time:formatTimestamp(record.problem.windowEndsAt,record.timeZone)})}</p>}<p>{t('rejectedReserve')}</p><p>{t('cashFacts')}</p>{record.problem?.code==='CAP_EXCEEDED'&&<p>{t('support')}</p>}<details><summary>{t('supportDetails')}</summary><p>{problem.supportCorrelationId}</p></details></Notice>}</>}
+     {problem&&<Notice title={problem.title} tone="warning"><p>{problem.guidance}</p><p>{t('available')}: {money(record.available)}</p>{record.problem?.bound&&<p>{t('bound')}: {money(record.problem.bound)}</p>}{record.problem?.limitKey&&<p>{t('limit')}: {record.problem.limitKey}</p>}{(record.problem?.windowEndsAt||record.problem?.code==='CAP_EXCEEDED')&&<p>{resetTime?t('resets',{time:resetTime}):t('resetUnavailable')}</p>}<p>{t('rejectedReserve')}</p><p>{t('cashFacts')}</p>{record.problem?.code==='CAP_EXCEEDED'&&<p>{t('support')}</p>}<details><summary>{t('supportDetails')}</summary><p>{problem.supportCorrelationId}</p></details></Notice>}</>}
     {kind==='pnf'&&<Field label={t('note')} hint={t('noteHint')} value={note} onChange={event=>setNote(event.target.value)}/>}{!record.fresh&&<Notice title={t('staleTitle')} tone="warning">{t('staleBody')}</Notice>}
    </>}
    onClose={()=>setKind(null)} onConfirm={()=>{if(actionable&&record.fresh&&(kind!=='custom'||(matches&&!problem))){setResult(record.reference);setKind(null);}}}/>

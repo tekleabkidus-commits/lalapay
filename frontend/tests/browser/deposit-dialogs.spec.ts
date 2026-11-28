@@ -67,3 +67,20 @@ for(const width of [390,800,1280])test(`deposit dialogs ${width}px support expan
   await dialog.screenshot({path:info.outputPath(`deposit-${kind}-actions-${width}.png`)});await page.keyboard.press('Escape');await expect(dialog).not.toBeVisible();await expect(opener).toBeFocused();
  }
 });
+
+test('invalid cap reset keeps the original deposit rejection readable',async({page})=>{
+ await page.goto(url+'/?deposit=cap');
+ const section=page.locator('#deposit-dialog-examples');
+ await section.getByRole('button',{name:'Review different amount',exact:true}).click();
+ const dialog=page.getByRole('dialog');
+ await page.evaluate(()=>window.dispatchEvent(new CustomEvent('fixture-deposit-update',{detail:{patch:{
+  problem:{code:'CAP_EXCEEDED',bound:'1100.00',windowEndsAt:'2026-02-30T04:00:00Z'}
+ }}})));
+ await expect(dialog.getByText('Reset time unavailable',{exact:true})).toBeVisible();
+ await expect(dialog).toContainText('1,100.00 ETB');
+ await dialog.getByRole('checkbox').check();
+ await expect(dialog.getByRole('button',{name:'Complete local deposit review'})).toBeDisabled();
+ await page.evaluate(()=>window.dispatchEvent(new CustomEvent('fixture-deposit-update',{detail:{case:'cap'}})));
+ await expect(dialog.getByText(/^Resets at /)).toBeVisible();
+ await expect(dialog.getByRole('checkbox')).not.toBeChecked();
+});
