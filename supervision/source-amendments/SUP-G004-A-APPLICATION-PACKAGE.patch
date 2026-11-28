@@ -1,0 +1,1043 @@
+diff --git a/review/CANDIDATE-APPLICATION-DIFF.patch b/review/CANDIDATE-APPLICATION-DIFF.patch
+new file mode 100644
+index 0000000..5b26be1
+--- /dev/null
++++ b/review/CANDIDATE-APPLICATION-DIFF.patch
+@@ -0,0 +1,149 @@
++--- candidate-r3/CHANGELOG.md
+++++ application-profile-review-delta/CHANGELOG.md
++@@ -2,7 +2,7 @@
++ doc_id: CHANGELOG
++ doc_version: 3.0.0
++ status: AUDIT
++-changed_on: 2026-09-09
+++changed_on: 2026-11-28
++ change_ref: CHG-0009
++ supersedes: 2.1.0
++ ---
++@@ -14,6 +14,9 @@
++ ---
++ 
++ ## 3.0.0 — 2026-09-09 — CHG-0009 — Candidate DB credentials and fixture TLS custody
+++
+++Within the unreleased library 3.0.0 and security/09 2.0.0, §14 proposes an optional application fixture. Seven extra run-bound socket bindings cover separate catalog and loader windows, a trigger-only case variant and the provisioning harness at setup revocation. Six live documents are affected against active 2.1.0. Source adoption, FX01–13, PG01–18 and qualified decisions remain open. Prior release entries retain their historical scope.
+++
++ 
++ **CANDIDATE / NOT ADOPTED / NO PROVISIONING AUTHORITY.** The highest change is MAJOR: security/09 changes a closed registry from prohibiting absent database/TLS classes to a precisely bounded proposed authorization after qualified gates. Preserve all eight existing rows; add PostgreSQL credentials (including mandatory derived SCRAM verifier custody), local/CI server/issuer TLS keys and an explicit broker-only root encryption-key class, a single audited broker/resolver, role/run namespaces, protected volatile leases, bootstrap/TLS sequencing and expiry/interruption/cleanup. The lease/authentication-catalog clarification in §1 is an explicit part of the MAJOR diff, not a hidden wording exception. Actual execution remains blocked.
++ 
++--- candidate-r3/docs-engineering/00-README-DOCUMENTATION-INDEX.md
+++++ application-profile-review-delta/docs-engineering/00-README-DOCUMENTATION-INDEX.md
++@@ -2,7 +2,7 @@
++ doc_id: 00-README
++ doc_version: 2.1.1
++ status: NORMATIVE
++-changed_on: 2026-09-09
+++changed_on: 2026-11-28
++ change_ref: CHG-0009
++ supersedes: 2.1.0
++ ---
++@@ -316,3 +316,8 @@
++ ### Candidate r2 encrypted-store correction — SUP-010 / S1B-SRC-011-Q01
++ 
++ No volatile-store exemption from Spec37.3 is inferred. security/09 now proposes authenticated encrypted child objects and a separately registered broker-only root encryption-key class, direct AES-256-GCM rather than an invented wrapping hierarchy. §§9.1–9.2 define bounded exact frame/AAD/reference/run/version/deadline binding, serialized non-reused nonce reservation, no-export root bootstrap/audit without recursion, limited plaintext use and verified object/root cleanup. FX13 and static metadata fault cases extend the pending qualification contract. This is additional proposed normative scope within the same unreleased MAJOR CHG-0009, not material issuance, KMS/host-compromise parity or qualified conformance. The first unencrypted candidate/REQ011 remains retained unchanged; its rationale is superseded for authoring. Current3.0.0 r2 and security09 2.0.0 remain NOT ADOPTED; all G004 phases and qualified decisions remain OPEN/PENDING.
+++
+++
+++### 2026-11-28 application qualification review candidate (CHG-0009)
+++
+++For the optional application fixture, use security/09 §14, database/01 §12 and 97 §9. Reviewers must distinguish both the base FX-only profile and the longer application qualification profile. No profile is enabled by default.
++--- candidate-r3/docs-engineering/97-CONSISTENCY-MATRIX.md
+++++ application-profile-review-delta/docs-engineering/97-CONSISTENCY-MATRIX.md
++@@ -2,7 +2,7 @@
++ doc_id: 97
++ doc_version: 2.2.0
++ status: NORMATIVE
++-changed_on: 2026-09-09
+++changed_on: 2026-11-28
++ change_ref: CHG-0009
++ supersedes: 2.1.0
++ ---
++@@ -125,6 +125,12 @@
++ | Additional r2 rule | Owner | Consumers | Verification / disposition |
++ |---|---|---|---|
++ | M45 Explicit local/CI root encryption-key registry and encrypted-store contract; no volatile exemption from Spec37.3 | security/09 §§2/8/9.1/9.2 | Broker internal store.crypto; E0.03/04, inherited E0.05/06; no external/hosted root namespace | FX13 plus FX01–05/09–12; static model only, actual GCM/nonce/root/audit/custody BLOCKED; SUP-010, qualified conformance PENDING |
+++| M46 Optional application fixture qualification | security/09 §14 | database/01 §12 | Separate catalog, tenant-loader, trigger variant and provisioning revocation tuples; local/CI only; source and run approvals pending |
++ 
++ 
++ Candidate r3 CHG-0009 clarification: security/09 §9.3 repairs S1B-SRC-014-F01 with repeat resolution on one persistent broker channel and disjoint native lease launch profiles. The earlier single-use socket design was incompatible with provisioning/reconnect and remains preserved in candidate r2. This is an unreleased candidate correction; actual qualification and source adoption remain pending.
+++
+++
+++### 2026-11-28 application qualification review candidate (CHG-0009)
+++
+++The optional application qualification extension is owned by security/09 §14 and consumed by database/01 §12. Trace separate catalog and loader FIXTURE_SETUP windows, SEAL_SETUP revocation and the trigger-only TEST variant to the seven exact optional bindings in FIXTURE-CONTRACT.json. FX and PG verification must establish each applicable grant, denial, session revocation and rollback before acceptance.
++--- candidate-r3/docs-engineering/99-DOCUMENTATION-CONSISTENCY-AUDIT.md
+++++ application-profile-review-delta/docs-engineering/99-DOCUMENTATION-CONSISTENCY-AUDIT.md
++@@ -2,7 +2,7 @@
++ doc_id: 99
++ doc_version: 1.8.1
++ status: AUDIT
++-changed_on: 2026-09-09
+++changed_on: 2026-11-28
++ change_ref: CHG-0009
++ supersedes: 1.8.0
++ ---
++@@ -263,3 +263,8 @@
++ 
++ 
++ Candidate r3 CHG-0009 clarification: security/09 §9.3 repairs S1B-SRC-014-F01 with repeat resolution on one persistent broker channel and disjoint native lease launch profiles. The earlier single-use socket design was incompatible with provisioning/reconnect and remains preserved in candidate r2. This is an unreleased candidate correction; actual qualification and source adoption remain pending.
+++
+++
+++### 2026-11-28 application qualification review candidate (CHG-0009)
+++
+++For this review package the comparative baseline is the supplied 2.1.0 archive. The optional §14 application projection is checked separately from the r3 base grants. Read VERIFICATION-RESULTS.json for the current evidence and RELEASE-REVIEW.md for outstanding decisions. No historical pass is credited to the optional extension.
++--- candidate-r3/docs-engineering/database/01-POSTGRESQL-ARCHITECTURE.md
+++++ application-profile-review-delta/docs-engineering/database/01-POSTGRESQL-ARCHITECTURE.md
++@@ -2,7 +2,7 @@
++ doc_id: database/01
++ doc_version: 2.1.1
++ status: NORMATIVE
++-changed_on: 2026-09-09
+++changed_on: 2026-11-28
++ change_ref: CHG-0009
++ supersedes: 2.1.0
++ ---
++@@ -109,6 +109,8 @@
++ 
++ Least-privilege roles (§4); TLS-only connections; no database superuser in application configuration; SQL injection posture per Spec §37A.5 is application-owned (parameterized queries, DS-B17) — the database contributes least privilege so a hypothetical injection in a read path cannot mutate financial tables. Secrets for DB credentials live in the platform secret store (`security/09`). The bounded local/CI fixture uses only the explicitly scoped candidate test-store/lease and authentication-verifier custody in security/09 §§7–12, subject to source adoption and qualified test-execution authority; it does not establish platform-store parity. Role separation and TLS are mandatory in that fixture, including bootstrap administration. Hosted issuance remains gated. The candidate itself is NOT ADOPTED and grants no credential or key issuance.
++ 
+++For an explicitly authorized application qualification variant, security/09 §14 additionally bounds the catalog, tenant-loader and trigger principals. Its role, transaction and revocation observations require qualified SQL and security review.
+++
++ ## 13. Observability
++ 
++ `pg_stat_statements` scraped into the metrics pipeline; alerts on: lock-wait spikes on `agent_float_accounts`, transaction age > financial budget, connection-pool saturation per fleet, replication lag (if replica), bloat/vacuum health on high-churn tables (`database/10 §7`). Every financial closure carries the correlation ID in `application_name` for lock-forensics joinability where practical. Capture telemetry additionally records writer admission wait, closer acquisition wait, exclusive hold through release, captured rows/bytes, retries/coalescing, deadline cancellation outcome and per-scope backlog; alerts and proposed p99/deadline thresholds follow `infrastructure/12 §11`. Metrics and largest-scope load tests must demonstrate the target before enabling that tier; documentation values are not benchmark results.
++--- candidate-r3/docs-engineering/security/09-SECRETS-KEY-MANAGEMENT.md
+++++ application-profile-review-delta/docs-engineering/security/09-SECRETS-KEY-MANAGEMENT.md
++@@ -2,7 +2,7 @@
++ doc_id: security/09
++ doc_version: 2.0.0
++ status: NORMATIVE
++-changed_on: 2026-09-09
+++changed_on: 2026-11-28
++ change_ref: CHG-0009
++ supersedes: 1.0.0
++ ---
++@@ -213,3 +213,32 @@
++ 
++ 
++ Candidate r3 lifecycle repair: S1B-SRC-014-F01 is addressed by §9.3 and corresponding §9 protocol/profile corrections. Revision r2 and its failed compatibility review are preserved. This is still unreleased CHG-0009, not a new adopted release or qualified approval.
+++
+++## 14. Optional application qualification profile (unadopted review delta)
+++
+++The counts, exact consumers, object counts, HBA roles and phase transitions in §§7–13 specify the base FX-only profile. Apply the following specific extensions only to an independently authorized application profile. Default profile selection, absent adoption or absent a bounded decision, cannot enable either profile. Keep all unmodified security controls and FX01–13 obligations.
+++
+++**Profile selection and phase authority.** Freeze the profile, cases, binaries, expected role/grant matrix and image into the signed run request before PRECHECK. The r3 FX-only profile retains its four clients, nine socket grants and three native grants. In the proposed application profile, add two sequential phases between PROVISION and TEST. FIXTURE_SETUP admits the global catalog writer and then the tenant loader, in disjoint windows. SEAL_SETUP admits only the existing provisioning harness for revocation and inspection. A broker-owned transition closes the one-shot catalog or loader channel, terminates and reaps that client, and verifies that its DB sessions are gone before opening the next window. The separate db.provision harness retains its original launch-bound broker channel across PROVISION, SEAL_SETUP and TEARDOWN. It closes its database sessions at each phase boundary and resolves a fresh bootstrap credential only in an expressly granted phase. Loss of its broker channel aborts the run to supervised cleanup. Never replace its FD or reset its sequence. A failed, ambiguous or interrupted transition aborts to teardown. Never return to an earlier phase. No bootstrap connection survives into TEST. Negative-certificate runs cannot enter PROVISION or any subsequent material-bearing application phase.
+++
+++**Extension to security/09 §8.** The following seven additional tuples are exhaustive. A tuple grants only the indicated run, same-plane reference, launcher identity and phase. The three role passwords use the registered PostgreSQL connection-credential class. Each has a separately generated SCRAM verifier and a separate encrypted child object. The existing §9 transport, per-request kernel identity, nonce reservation, authenticated binding and fsync-before-release controls apply to every tuple. No new native lease or externally readable root is proposed.
+++
+++| Namespace / item | Harness and UID | Permitted phase and purpose |
+++|---|---|---|
+++| database-fixture-catalog / password | db.catalog, 1107 | FIXTURE_SETUP, global catalog window only |
+++| database-fixture-loader / password | db.loader, 1108 | FIXTURE_SETUP, A/B loader window only |
+++| database-fixture-trigger / password | db.trigger, 1109 | TEST, PG15/16 trigger-proof variant only |
+++| database-role-verifier / fixture_catalog | db.provision, 1103 | PROVISION, initialize catalog LOGIN |
+++| database-role-verifier / fixture_loader | db.provision, 1103 | PROVISION, initialize tenant-loader LOGIN |
+++| database-role-verifier / fixture_trigger | db.provision, 1103 | PROVISION, trigger-proof variant only |
+++| database-bootstrap / password | db.provision, 1103 | SEAL_SETUP, revoke setup rights, terminate orphan sessions and verify the final ACL only |
+++
+++The superset has 16 socket tuples and the original three native lease tuples. A variant that does not exercise trigger behavior excludes its two corresponding tuples, object generation, HBA rule, process and DB role. Each verifier is a distinct request. The complete trigger variant uses seven exchanges in PROVISION (one bootstrap password and six verifiers). SEAL_SETUP and TEARDOWN each require a fresh permitted bootstrap resolution. The original 64-exchange ceiling, single persistent authenticated channel per harness, immutable absolute 1,800-second lifetime, original UID bindings and TLS-before-client-release requirement still apply. Derive the extra HBA tuples from the exact run-specific LOGINS and database. Each uses hostssl/SCRAM and the verified endpoint. Reject all other combinations. The three new harnesses inherit the original in-process, least-capability, non-forking client profile with independently pinned binaries. A caller cannot select a profile, case, window or identity.
+++
+++**Database grant and proof boundary.** Propose run-specific LOGIN suffixes catalog, loader and trigger on the existing lp_<run_id> prefix. Each is a distinct, non-owner, nonadministrative role. None can SET ROLE to a privileged group, create roles/databases/schema objects, bypass RLS, replicate, disable triggers, create temporary objects, or use another role's credentials. Keep app_rw and app_ro as isolated NOLOGIN grant groups for the reviewed migrations. The SQL owner must freeze exact membership and defaults for the selected PostgreSQL version. Give each harness only its own CONNECT, schema USAGE and the following case-scoped operations. Account for identity sequence and INSERT RETURNING rights against the actual migrations. Capture catalog evidence of effective and inherited rights before and after revocation. Restrict who can start each pinned harness and prevent direct arbitrary SQL traffic under these credentials.
+++
+++- Catalog harness may provision the synthetic enabled ETB/2 row and its truthful, authorized SaaS-scoped audit in one transaction. Existing incompatible values fail closed. A distinct approval must supply the global actor, authority, event contract and source of provenance. A database role alone cannot supply business authorization.
+++- Tenant loader may read the ETB prerequisite, insert the two fresh tenant rows, read their generated identifiers and insert their creation audit rows. The first query inside its sole write transaction verifies the effective and session identities and the disposable database. Existing data, catalog writes, global actions, duplicate references or a failed audit cannot silently pass. Revoke all setup rights including CONNECT; actual grant state and independent rollback observations are mandatory.
+++- Trigger harness operates only on seeded disposable rows in a separate case variant. Grant only required predicate reads and the bounded UPDATE/DELETE rights for the exact probe/audit/state/outbox tables under test. Preserve the immutability backstops and app_rw denial. Positive outbox metadata transition and purge observations are case-specific; no delivery, release, provider operation, owner rights, TRUNCATE, or live financial capability follows. Revoke test grants and verify cleanup independently.
+++- For every new binding, cover wrong consumer/UID, wrong profile, phase or subwindow, wrong run, wrong role/database, malformed reference, replay and interruption. Capture no material. Repeat protected-store, sender, TLS, rights, audit, teardown and reconciliation tests for the extended matrix. A success on the four-principal FX profile cannot qualify the extra three principals.
+++
+++**Cross-section construction and teardown.** Under §9.1 the broker generates each additional authorized credential and verifier in INITDB, with a fresh reserved nonce and the same authenticated run/reference/class/version/expiry/contract binding. The TLS object count remains two. Admit and encrypt zero objects for omitted consumers. Before sealing a setup role, obtain a durable pre-revocation observation and make the harness ineligible for further resolution. The exact pinned provisioning operation in SEAL_SETUP revokes role-specific grants and CONNECT, disables LOGIN and verifies zero remaining sessions and no effective inherited privileges. Audit both the start and final disposition. Fail closed to cleanup on ambiguous revocation, missing observation or durable sink failure. Never grant the TEST harness additional setup rights. Discard all extra encrypted objects, verifiers, authenticated channels, DB sessions, roles and their parent cluster on teardown under §11; preserve only approved sanitized receipts. Negative validation must include every new tuple, role substitution across windows and independent observation of revocation.
+diff --git a/r3/CHANGELOG.md b/review/CHANGELOG.md
+index 914c436..b3f60b5 100644
+--- a/r3/CHANGELOG.md
++++ b/review/CHANGELOG.md
+@@ -2,7 +2,7 @@
+ doc_id: CHANGELOG
+ doc_version: 3.0.0
+ status: AUDIT
+-changed_on: 2026-09-09
++changed_on: 2026-11-28
+ change_ref: CHG-0009
+ supersedes: 2.1.0
+ ---
+@@ -15,6 +15,9 @@ Format per `implementation/08`. Each release lists changed documents with the bu
+ 
+ ## 3.0.0 — 2026-09-09 — CHG-0009 — Candidate DB credentials and fixture TLS custody
+ 
++Within the unreleased library 3.0.0 and security/09 2.0.0, §14 proposes an optional application fixture. Seven extra run-bound socket bindings cover separate catalog and loader windows, a trigger-only case variant and the provisioning harness at setup revocation. Six live documents are affected against active 2.1.0. Source adoption, FX01–13, PG01–18 and qualified decisions remain open. Prior release entries retain their historical scope.
++
++
+ **CANDIDATE / NOT ADOPTED / NO PROVISIONING AUTHORITY.** The highest change is MAJOR: security/09 changes a closed registry from prohibiting absent database/TLS classes to a precisely bounded proposed authorization after qualified gates. Preserve all eight existing rows; add PostgreSQL credentials (including mandatory derived SCRAM verifier custody), local/CI server/issuer TLS keys and an explicit broker-only root encryption-key class, a single audited broker/resolver, role/run namespaces, protected volatile leases, bootstrap/TLS sequencing and expiry/interruption/cleanup. The lease/authentication-catalog clarification in §1 is an explicit part of the MAJOR diff, not a hidden wording exception. Actual execution remains blocked.
+ 
+ Annotated spec-conformant: security/09 implements Spec §29.7 separated environments and §37.3 scoped secret management/rotation. No business decision, payment semantics, public permission, feature key, API error, ledger/state string or wire contract changes. No errata/spec or98 modification is proposed; any identified deviation requires same-batch errata before adoption. The author assessment is not a qualified owner approval. Required quorum: at least two distinct qualified reviewers collectively including architecture owner and security engineer, affected DB-owner involvement, exact artifact identities and decision scope (implementation/08 §§4/7/11). All are PENDING. Agent reviews remain agent reviews. SUP-G004-A/B/C all OPEN; only A can authorize the exact bounded run producing B; C is separately hosted.
+diff --git a/r3/FIXTURE-CONTRACT.json b/review/FIXTURE-CONTRACT.json
+index 534b9dd..916b7ca 100644
+--- a/r3/FIXTURE-CONTRACT.json
++++ b/review/FIXTURE-CONTRACT.json
+@@ -1,7 +1,7 @@
+ {
+   "artifact_kind": "candidate contract projection, not runtime policy",
+-  "owner": "security/09 sections7-13",
+-  "owner_sha256": "f93a72344cb6e1f51a39379e73e273cb74552ef81d1df46d113519da1273a43e",
++  "owner": "security/09 sections7-14",
++  "owner_sha256": "f67a5232e960767f2ce089f282329a1cad34fb17a6aadad9af32949b45123ac7",
+   "status": "NOT_ADOPTED",
+   "library_release": "3.0.0",
+   "security_version": "2.0.0",
+@@ -157,7 +157,7 @@
+     "FX12": "BLOCKED/NOT_RUN",
+     "FX13": "BLOCKED/NOT_RUN"
+   },
+-  "candidate_revision": "r3",
++  "candidate_revision": "application-profile-review-delta",
+   "request_protocol": {
+     "version": 1,
+     "max_packet_bytes": 4096,
+@@ -259,5 +259,81 @@
+     "lease_launch_identity_failure": "remove lease and terminate native tree; fixture teardown",
+     "root_lease": false,
+     "runtime_status": "BLOCKED/NOT_RUN"
++  },
++  "application_qualification_profile": {
++    "status": "NOT_ADOPTED",
++    "default_enabled": false,
++    "source": "security/09 §14",
++    "additional_phases_between_provision_and_test": [
++      "FIXTURE_SETUP",
++      "SEAL_SETUP"
++    ],
++    "setup_windows": [
++      "catalog",
++      "loader"
++    ],
++    "required_run_authority": "separate bounded application qualification decision after applicable FX qualification",
++    "extra_bindings": [
++      {
++        "namespace": "database-fixture-catalog",
++        "item": "password",
++        "consumer": "db.catalog",
++        "uid": 1107,
++        "phase": "FIXTURE_SETUP",
++        "window_or_variant": "catalog"
++      },
++      {
++        "namespace": "database-fixture-loader",
++        "item": "password",
++        "consumer": "db.loader",
++        "uid": 1108,
++        "phase": "FIXTURE_SETUP",
++        "window_or_variant": "loader"
++      },
++      {
++        "namespace": "database-fixture-trigger",
++        "item": "password",
++        "consumer": "db.trigger",
++        "uid": 1109,
++        "phase": "TEST",
++        "window_or_variant": "trigger-variant"
++      },
++      {
++        "namespace": "database-role-verifier",
++        "item": "fixture_catalog",
++        "consumer": "db.provision",
++        "uid": 1103,
++        "phase": "PROVISION",
++        "window_or_variant": "all-application"
++      },
++      {
++        "namespace": "database-role-verifier",
++        "item": "fixture_loader",
++        "consumer": "db.provision",
++        "uid": 1103,
++        "phase": "PROVISION",
++        "window_or_variant": "all-application"
++      },
++      {
++        "namespace": "database-role-verifier",
++        "item": "fixture_trigger",
++        "consumer": "db.provision",
++        "uid": 1103,
++        "phase": "PROVISION",
++        "window_or_variant": "trigger-variant"
++      },
++      {
++        "namespace": "database-bootstrap",
++        "item": "password",
++        "consumer": "db.provision",
++        "uid": 1103,
++        "phase": "SEAL_SETUP",
++        "window_or_variant": "revoke-and-inspect"
++      }
++    ],
++    "maximum_socket_tuples": 16,
++    "unchanged_native_lease_tuples": 3,
++    "provision_exchanges_with_trigger": 7,
++    "source_runtime_evidence": "NOT_RUN"
+   }
+ }
+diff --git a/r3/PACKAGE-CONTENTS-SHA256.csv b/review/PACKAGE-CONTENTS-SHA256.csv
+index d60c0a6..e0a7991 100644
+--- a/r3/PACKAGE-CONTENTS-SHA256.csv
++++ b/review/PACKAGE-CONTENTS-SHA256.csv
+@@ -1,12 +1,21 @@
+ path,bytes,sha256
++CANDIDATE-APPLICATION-DIFF.patch,17297,8c410715f4fec12f1be91702b345dd83ed597d6bb7868f328b351b7995caf0d0
+ CANDIDATE-R2-DIFF.patch,44009,a4065db25c3c31bdb2062862288617da19c49aae93fd2012f49f2075ceb49413
+ CANDIDATE-R3-DIFF.patch,28613,4d1336ad64e35058678a5abaa18d7c214fe4b663706de4eda8858eb7ca7707ba
+-CHANGELOG.md,46585,d0a77bef9903ce9ac3d445f89a6c6ac71d8b591adef88fe38e18380c7f6f67cb
+-docs-engineering/00-README-DOCUMENTATION-INDEX.md,32681,7f7672dc8985b8d9c90e902e11938966c0c9f47fd6c80bd3561bd0cb7840272b
++CHANGELOG.md,47034,b020eba05c6d454a6de7b291fd7116290d57c7b87071584d6b3657e64e362f33
++FIXTURE-CONTRACT.json,9989,75e06c58a42c732e39e6152844f1f030f00454659b5a8f18dbab2e31fdd38964
++LITERAL-PROBE-PROVENANCE.json,605,986314ab54940e789eb76b9f7f0c22127b8d5793074f4509ee5a8fb9ff0f5a7c
++OWNER-DIFF.patch,382855,43a2adbe10508e46049de2d7866c26fcc5c076e1b6a8099a72862be48d660895
++PREDECESSOR-SHA256.json,21699,e383f49ff4fa196156755c0e2abafb8d5055d8df286a532d874d65b03c24b008
++RELEASE-REVIEW.md,1609,361a0aaade84cd4d1b2c3bf92ee157ca3e2b4ab638a6fcf7fb64ccb4ecf764cb
++SECTION-MAP-REVIEW.json,12921,9c7a2b686b22d7a0b99941d20efca1de6ae3c448454b295ae4696484e2920248
++START-HERE.md,521,856f2d52c814c4026ae6e8a6df5ddca3742d09995ca909185a8fd9703bc296ea
++VERIFICATION-RESULTS.json,1612,ce6153b8735ba55e06f15101994c522a729ae24df1bc3593a46a2f39874b50f6
++docs-engineering/00-README-DOCUMENTATION-INDEX.md,32983,5bf9404f3c8ce69c50ce25464e758d345fbd45912d6219ae95010a1df00009a5
+ docs-engineering/01-PRODUCT-DOMAIN-OVERVIEW.md,8550,254fd7267250aabdbe1c1a58876cddc15f3c177896739cf90a94ebb2c5f3f91f
+-docs-engineering/97-CONSISTENCY-MATRIX.md,22978,44c1a37300fc7fc174348ab3fcefed2322a31c7e3d45e4b99e9f70e48cc68da3
++docs-engineering/97-CONSISTENCY-MATRIX.md,23682,77aac7982fa3e78dc904999cdf49f825c98d60034ea8bc0886966f0094c39ad2
+ docs-engineering/98-OPEN-DECISION-REGISTER.md,22272,6c33e26d62dedfbdbf646a3914a4138f7469408eb83e23ce1c211ef4ae6b9ef1
+-docs-engineering/99-DOCUMENTATION-CONSISTENCY-AUDIT.md,44215,e1e26524837b4e3b5b406655b89f9d13e779fc9324c411cc0117b198fa2bc594
++docs-engineering/99-DOCUMENTATION-CONSISTENCY-AUDIT.md,44618,6f886022b57d36bbd4684827caf576cdb1e976e1d128b8111c82cca63007dabc
+ docs-engineering/api/01-API-ARCHITECTURE.md,4726,3a3d61ff76832a066904039ccbcf3e45f68c3c8f65f0f8d1655dfc71e1a342bb
+ docs-engineering/api/02-PROVIDER-PUBLIC-API.md,23248,3fc0ab0b2fb103033d8ec43c3f3fc94caeab1b580f29fe834fa4057b57170163
+ docs-engineering/api/03-INTERNAL-API.md,6792,e92fc9634463925ddc444e5dc4d1a0fbb8d42afe04ab36833be8f607edb06b9b
+@@ -18,8 +27,8 @@ docs-engineering/api/08-IDEMPOTENCY-STANDARD.md,11543,b5e4644a16ed65599ee4d43b41
+ docs-engineering/api/09-ERROR-CATALOG.md,8032,a42c1ce2b9e943f4794ec365a60476b689711afa9aa5fa0aae33ed67c5380557
+ docs-engineering/api/10-API-VERSIONING.md,5458,f43515504c05af87489c291f1b86648ac9b38d93d1281745dce2bdfca346255d
+ docs-engineering/archive/23-EMERGENCY-CONTROLS-1.1.0.md,4463,dc17a88bece8d1fd10b154a830c1d7fa79d0608c0e77c0991a3ba09fd1537967
+-docs-engineering/archive/docs-manifest.json,36980,97326731eb66ea5ff818c02791dbf8884251e0bf20e670dfc4b33b6bf93b13f6
+ docs-engineering/archive/LIBRARY-ADDENDA-1.5.0.md,14663,a76ad6b26342656656da42b545e65d2606133ee0aeae5461fb7e9c691626a2d9
++docs-engineering/archive/docs-manifest.json,36980,97326731eb66ea5ff818c02791dbf8884251e0bf20e670dfc4b33b6bf93b13f6
+ docs-engineering/backend/01-BACKEND-ARCHITECTURE.md,10203,68b607d69fe583f33af0692bea02b244aab7e23c30585b1b08bf3570e4863b4a
+ docs-engineering/backend/02-LARAVEL-MODULE-STRUCTURE.md,9071,de44e99b1edb71ea9aea5cd381bcf78b5ef950f5d11a0cfa5d245f722be5b781
+ docs-engineering/backend/03-DOMAIN-SERVICES-AND-COMMANDS.md,12184,d6dcff1334628f9a86d44073a7f60a39d147d3144debe6fa835280373c9ef628
+@@ -31,7 +40,7 @@ docs-engineering/backend/08-AUTHENTICATION-AUTHORIZATION.md,6186,e9c6989c0fdf3e0
+ docs-engineering/backend/09-FILE-STORAGE.md,11405,5e3155ac61c54b218cf76bae83db65d1b73597ed55ec949c6996d43cfd31c1af
+ docs-engineering/backend/10-ERROR-HANDLING.md,11045,903375040fcfd925bd776ff9596bc651f475b83a8bbed92244bb87de499ebaf2
+ docs-engineering/backend/11-MONEY-SCALE-AND-ROUNDING.md,9432,97ef70687ac5af1cad5d3bebb1ebcad1efdb35a23c4c1cad2c26e99ee954c3e9
+-docs-engineering/database/01-POSTGRESQL-ARCHITECTURE.md,18792,5b811a51aba52f22a039f011abc141f6bdafdf6ad03c3803657f077af73eed08
++docs-engineering/database/01-POSTGRESQL-ARCHITECTURE.md,19038,646ac4a766ece35b45fc70b0a0e7542dc972691d1c4eaae877bc043ba450c4f3
+ docs-engineering/database/02-FULL-DATABASE-SCHEMA.md,108871,b97fedfad41385770098b8e80602b547bd4644b3872c133503ff1a1a07a6f35d
+ docs-engineering/database/03-FINANCIAL-LEDGER-SCHEMA.md,26507,d02f5ee1ff1ed4f9cfecc435a4a5814ed61c4246d8660479d53d9f1138c40ea3
+ docs-engineering/database/04-DEPOSIT-SCHEMA.md,13145,0a91b75da83559117ef6c7a6d5d60b8d7f4ca2f2cc20e44bc58a1846d9ea0764
+@@ -134,15 +143,15 @@ docs-engineering/security/05-FINANCIAL-SECURITY.md,14373,e32a17105ebfca248a8ccec
+ docs-engineering/security/06-API-WEBHOOK-SECURITY.md,5406,9ad343d280d6208eff14205710885ee1db5ebd7773fdc4080e9ef495253059fc
+ docs-engineering/security/07-IFRAME-BROWSER-SECURITY.md,4035,8fa9c489c01f5df454a29b27f6ab6bb28ef28dc51a725517ffa445e320eb070e
+ docs-engineering/security/08-FILE-AND-PII-SECURITY.md,4086,f6f00eba9cbf94c610049763b2bba95bd9905268bc9bc63667fefd22e9a11f95
+-docs-engineering/security/09-SECRETS-KEY-MANAGEMENT.md,53339,f93a72344cb6e1f51a39379e73e273cb74552ef81d1df46d113519da1273a43e
++docs-engineering/security/09-SECRETS-KEY-MANAGEMENT.md,61364,f67a5232e960767f2ce089f282329a1cad34fb17a6aadad9af32949b45123ac7
+ docs-engineering/security/10-SECURITY-TESTING-PENTEST.md,4003,842f4fd4cc85b15d969a9c510b5c3dd1a8f49cdc47307e91c9ea9a1a64e3c844
+ docs-engineering/security/11-INCIDENT-RESPONSE.md,4062,56479659cb6a140ea783e58ecfa92a39bc72c9115ebbb1613e636c58f39c2a5b
+ docs-engineering/security/12-SECURE-SDLC.md,3955,39416375cf3ff3904bbef2d9f7c75700046b3c64e796cb77bf2bad9a3a192462
+ docs-engineering/security/13-DEFAULT-ROLE-TEMPLATES.md,22638,675743724578d8753b150a38a0a3cc4e61c01b74b21a985d0667f631e9454cc3
+-docs-engineering/spec/agent_payment_platform_authoritative_v4_4_Final.md,166882,8e0fb04cf37f82dd162fec7af227d3d42d266353ed4eca4024839c40e36f9a54
+ docs-engineering/spec/ERRATA-V4.4.md,10912,91c22d6165415c17a5fae8c2a7af5b5536b0fb8fa19c7093e6b71a9186dbd078
+ docs-engineering/spec/LALAPAY-AUDIT-RECHECK-3.md,867,8f84bfdc643510da09463baf164ede89fd32fe50ddf89dd46f0978ab8a6abfc1
+ docs-engineering/spec/LALAPAY-DOCUMENTATION-AUDIT-REPORT.md,127789,61c422b4796fdf68154dee4f6dd624c8e1e198eea587da707150702099736cdf
++docs-engineering/spec/agent_payment_platform_authoritative_v4_4_Final.md,166882,8e0fb04cf37f82dd162fec7af227d3d42d266353ed4eca4024839c40e36f9a54
+ docs-external/00-EXTERNAL-DOCS-INDEX.md,6331,5002eeaae189540f26cde490608ca03fc3964130060a30c3af48f4fbc828d490
+ docs-external/agent/10-AGENT-HANDBOOK.md,10911,cd4917c2090ed494884ddb3cabb91684902c338d62574c0ba816398210f0acb3
+ docs-external/business/96-BUSINESS-READINESS.md,9709,12a69f90967ca6e7d34302b12e7f3826018b819c575e15cae261e6532f591f07
+@@ -164,19 +173,12 @@ docs-external/tenant/09-SALES-ONE-PAGER.md,3353,4bf9f33b1f2fea65e5ea3dab1c946e06
+ docs-external/tenant/15-PRODUCT-DECK-OUTLINE.md,4578,995546c006c994ad7ff8ef2a3de2ab01cd69a5ccd3323d554af272b00636a065
+ docs-external/tenant/16-SLA-AND-INCIDENT-COMMUNICATIONS.md,6757,be72a0f2ba9febf28d1e6a4c9738f7299e8728e46b9dce61bd3098bc5266dde9
+ docs-external/web/11-WEBSITE-COPY.md,6511,61646a83a880985d21abfa662686d6a49f17a1dedc86d2b6022fb63faad348d5
+-docs-manifest.json,56910,ddcf9fad09293a14b2568bef7f984134e0cd1bd82f518c317bf7927a80657742
+-FIXTURE-CONTRACT.json,7763,f14adfb6c3a0786f3c52ff77ba4d30f885254b4ec8cc93384d7bfa29cdc878b5
+-LITERAL-PROBE-PROVENANCE.json,605,986314ab54940e789eb76b9f7f0c22127b8d5793074f4509ee5a8fb9ff0f5a7c
+-OWNER-DIFF.patch,76039,c3246b38ae330f64fc7e573b46a8388ec539a543b96cb85368c36787a9ea03d8
+-PREDECESSOR-SHA256.json,21699,e383f49ff4fa196156755c0e2abafb8d5055d8df286a532d874d65b03c24b008
+-RELEASE-REVIEW.md,5222,1d5a47a9362b19e89fb3d06bca41052c4e0b98ed19b5b848485834ed1fe4c596
++docs-manifest.json,56940,205594ae0085b530a1ea9fe2c57ccf0f05fd4505cacc975b1a8f121027d4ca53
+ scripts/README.md,9890,631a1b8f0a2faa4a0d77f1a6e7bb628f48386df097190360e6a35be49ae83b7b
+ scripts/requirements-docs.txt,53,4f8eb04b07552922802adcb91f4a4a8726044fd8dbb06d5ba1d767a4dde12a49
++scripts/test_application_projection.py,3273,991b9ebe728dcc7a6be7cc1cbb58a2a2086799d3fcd00a68c48dbc6df093d804
+ scripts/test_candidate_contract.py,11428,611cbbfa6d0531b40831d9045f07d6f02bdb213a61551db3a8caee063b3e08f4
+ scripts/test_candidate_literal_acceptance.py,9550,c015e81e9e459522106cf793e4ca8e7c68dced74575938d24f641230a2827774
+ scripts/test_verify_documentation.py,17226,da17cb91b1b265440575e1612e6268500c2055f5c0fe6418155bde3d5dd33e96
+-scripts/verify_candidate_contract.py,12630,f81d5c419929b96ef9f6b45a51168626fa4bd228887465569ae9db8bc074b59e
++scripts/verify_candidate_contract.py,15045,f9995ed0edfa088acce5d4bc9b6c7991018c7260d8d8ea322fdcdc6a37cb433a
+ scripts/verify_documentation.py,33182,95e61626107f8eb2f418e1461030444d9835b726f4cbe82f0e3c5b9bd1d5c5d1
+-SECTION-MAP-REVIEW.json,12398,767fefa29878d75565669efe92058c8f12395a700713d67b6d6524524be2d2c1
+-START-HERE.md,1533,c3eb0998d963e508d82460d27817874bbc4aed5dd80c65ff66bb631cc1035dc4
+-VERIFICATION-RESULTS.json,1069,fc2739afbaeed34837cd5d854d7a8a7ca9626b5c483a7563aa7ca9e60dd3a9f2
+diff --git a/r3/RELEASE-REVIEW.md b/review/RELEASE-REVIEW.md
+index 2b8cd24..2eebd22 100644
+--- a/r3/RELEASE-REVIEW.md
++++ b/review/RELEASE-REVIEW.md
+@@ -1,26 +1,7 @@
+-# Candidate3.0.0 release review
++# LalaPay 3.0.0 optional application qualification candidate
+ 
+-Status: NOT ADOPTED. Source2.1.0 remains active and byte-for-byte unchanged. security/09 1.0.0→2.0.0 is MAJOR; library2.1.0→3.0.0 follows the highest bump. CHG-0009 was absent from the complete supplied CHANGELOG. Six live files change;160 live files remain. Full owner diffs and per-file predecessor/current identities are included. No external projection, source spec/errata/business decision or application/policy pointer changes.
++Revision `application-profile-review-delta` under unreleased CHG-0009. Active documentation remains 2.1.0. This private review archive preserves the r3 owner and contract delta exactly as submitted at 97544af82fa5b16d4d9ec8a2fe97c8891f74f178. No qualified reviewer has approved or adopted this candidate. No operational authority follows from it.
+ 
+-The closed secret registry omitted PostgreSQL credentials although database/01 requires them. The candidate adds their precise role/plane scope, plus the separate server and issuer TLS keys needed for a self-contained local/CI fixture. It expressly accounts for sensitive SCRAM authentication verifiers and protected volatile operational leases in the same MAJOR owner diff. Read security/09 §§7–13 for the complete proposed broker, consumer, audit, TLS, session and interruption/cleanup contract. No implementation, host identity or successful runtime is presumed.
++Read security/09 §14 together with §§7–13, database/01 §§4/12, the M46 mapping, the projection in FIXTURE-CONTRACT.json and VERIFICATION-RESULTS.json. Base FX scope has 9 socket and 3 native grants. The ordinary application profile has 14 socket and 3 native grants. The trigger variant has 16 socket and 3 native grants. Catalog and loader run in distinct setup windows; SEAL_SETUP gives the provisioning harness a fresh credential resolution on its original authenticated channel. No provisioning database session survives into TEST. Trigger credentials, roles, HBA rows and objects must be absent from the ordinary variant.
+ 
+-Source conformance is the author's documented assessment of actual Spec §29.7 and §37.3; qualified review may require further changes/errata. The exact supplied2.1.0 directory is the comparative baseline. Historical2.0.0/1.5.1 checks are not recast as new results. The frozen verifier runs outside the package and writes outside it; final integrity/version/mechanical/negative evidence is packaged as a separate immutable review input, with pre-final summary inside this package. No circular self-hash claim.
+-
+-Qualified review record (all PENDING): at least two distinct actual reviewers collectively cover architecture owner (MAJOR) and security engineer (security-normative), with separately identified affected database-owner involvement and documented role overlap if any. Each must record actual identity/qualification, source+contract+code/runtime hashes, decision/time and authorized scope. No named person or approval is supplied. Agent review is separate and cannot satisfy these roles. Full authoring/delivery is permitted under implementation/08 §11 while these gates remain pending.
+-
+-SUP-G004-A OPEN: exact amendment adoption plus qualified review/authorization of the bounded qualification implementation and runner precedes operational material generation. B OPEN: that authorized run produces actual FX01–12 evidence and independent acceptance, TLS verified before credential-bearing connections. C OPEN: hosted identities/stores/rotation/pooling/deployment require separate evidence. A draft or agent PASS closes none of these. No stage/application/financial acceptance is requested. No new operational secret, key, certificate, service or database has been created.
+-
+-Consumers: E0.03 inventory/connector/readiness, E0.04 actual migration/roles, E0.05 database audit/outbox and E0.06 integration CI retain the dependency. Other independent work may continue. Current live handoffs and all review/evidence history remain outside this proposed source package and are preserved. Later adoption must regenerate derived references with reconciliation; never install initial templates over live state.
+-
+-
+-Candidate revision r2 corrects S1B-SRC-011-F01 with exact per-message sender authentication and descriptor/response custody in security/09 §9, corresponding FX02 and static fault cases. Preserve the full first candidate and REQ-011; no source version is adopted. This r2 archive has a distinct filename/hash. Finding status is FIXED_PENDING_AGENT_RETEST, qualified reviews and all G004 phases remain OPEN.
+-
+-
+-### Candidate r2 encrypted-store correction — SUP-010 / S1B-SRC-011-Q01
+-
+-No volatile-store exemption from Spec37.3 is inferred. security/09 now proposes authenticated encrypted child objects and a separately registered broker-only root encryption-key class, direct AES-256-GCM rather than an invented wrapping hierarchy. §§9.1–9.2 define bounded exact frame/AAD/reference/run/version/deadline binding, serialized non-reused nonce reservation, no-export root bootstrap/audit without recursion, limited plaintext use and verified object/root cleanup. FX13 and static metadata fault cases extend the pending qualification contract. This is additional proposed normative scope within the same unreleased MAJOR CHG-0009, not material issuance, KMS/host-compromise parity or qualified conformance. The first unencrypted candidate/REQ011 remains retained unchanged; its rationale is superseded for authoring. Current3.0.0 r2 and security09 2.0.0 remain NOT ADOPTED; all G004 phases and qualified decisions remain OPEN/PENDING.
+-
+-
+-## Candidate r3 review checkpoint
+-
+-Revision r2 is retained unchanged. This revision repairs S1B-SRC-014-F01: one persistent channel supports repeated independently authorized exchanges, while three native lease consumers use sealed internal launch grants and separate compatible process profiles. See security/09 §9.3, the updated contract projection and CANDIDATE-R3-DIFF.patch. The complete baseline-to-r3 owner diff remains OWNER-DIFF.patch. All source adoption, qualified review and actual runtime gates remain OPEN. Earlier revision notes describe preserved history; current identities are in this package inventory.
++Architecture, security and database owners must decide whether §14 supplies acceptable role isolation, revocation, grants, business authority for global catalog provisioning and approval scope. Exact SQL privilege/ownership and global audit actor/provenance require named decisions and execution evidence. Operational FX and PG results remain unavailable. Historical verification of the separate r3 candidate stays with its sealed archive. The final review record must identify this exact package, its code/runner dependencies, scope, date and qualified signers.
+diff --git a/r3/SECTION-MAP-REVIEW.json b/review/SECTION-MAP-REVIEW.json
+index 4190289..298bfa6 100644
+--- a/r3/SECTION-MAP-REVIEW.json
++++ b/review/SECTION-MAP-REVIEW.json
+@@ -7,7 +7,7 @@
+       "path": "docs-engineering/security/09-SECRETS-KEY-MANAGEMENT.md",
+       "line": 20,
+       "actual_heading": "## 1. The refs-only axiom (normative)",
+-      "sha256": "f93a72344cb6e1f51a39379e73e273cb74552ef81d1df46d113519da1273a43e",
++      "sha256": "f67a5232e960767f2ce089f282329a1cad34fb17a6aadad9af32949b45123ac7",
+       "disposition": "ACTUAL_HEADING_AND_BODY_REVIEWED",
+       "content_basis": "Exact owner section read for candidate binding; full original/new body present in package"
+     },
+@@ -17,7 +17,7 @@
+       "path": "docs-engineering/security/09-SECRETS-KEY-MANAGEMENT.md",
+       "line": 24,
+       "actual_heading": "## 2. Secret inventory (normative registry)",
+-      "sha256": "f93a72344cb6e1f51a39379e73e273cb74552ef81d1df46d113519da1273a43e",
++      "sha256": "f67a5232e960767f2ce089f282329a1cad34fb17a6aadad9af32949b45123ac7",
+       "disposition": "ACTUAL_HEADING_AND_BODY_REVIEWED",
+       "content_basis": "Exact owner section read for candidate binding; full original/new body present in package"
+     },
+@@ -27,7 +27,7 @@
+       "path": "docs-engineering/security/09-SECRETS-KEY-MANAGEMENT.md",
+       "line": 42,
+       "actual_heading": "## 3. Access model",
+-      "sha256": "f93a72344cb6e1f51a39379e73e273cb74552ef81d1df46d113519da1273a43e",
++      "sha256": "f67a5232e960767f2ce089f282329a1cad34fb17a6aadad9af32949b45123ac7",
+       "disposition": "ACTUAL_HEADING_AND_BODY_REVIEWED",
+       "content_basis": "Exact owner section read for candidate binding; full original/new body present in package"
+     },
+@@ -37,7 +37,7 @@
+       "path": "docs-engineering/security/09-SECRETS-KEY-MANAGEMENT.md",
+       "line": 46,
+       "actual_heading": "## 4. Rotation discipline",
+-      "sha256": "f93a72344cb6e1f51a39379e73e273cb74552ef81d1df46d113519da1273a43e",
++      "sha256": "f67a5232e960767f2ce089f282329a1cad34fb17a6aadad9af32949b45123ac7",
+       "disposition": "ACTUAL_HEADING_AND_BODY_REVIEWED",
+       "content_basis": "Exact owner section read for candidate binding; full original/new body present in package"
+     },
+@@ -47,7 +47,7 @@
+       "path": "docs-engineering/security/09-SECRETS-KEY-MANAGEMENT.md",
+       "line": 50,
+       "actual_heading": "## 5. Tests / acceptance criteria",
+-      "sha256": "f93a72344cb6e1f51a39379e73e273cb74552ef81d1df46d113519da1273a43e",
++      "sha256": "f67a5232e960767f2ce089f282329a1cad34fb17a6aadad9af32949b45123ac7",
+       "disposition": "ACTUAL_HEADING_AND_BODY_REVIEWED",
+       "content_basis": "Exact owner section read for candidate binding; full original/new body present in package"
+     },
+@@ -57,7 +57,7 @@
+       "path": "docs-engineering/security/09-SECRETS-KEY-MANAGEMENT.md",
+       "line": 54,
+       "actual_heading": "## 6. Dependencies",
+-      "sha256": "f93a72344cb6e1f51a39379e73e273cb74552ef81d1df46d113519da1273a43e",
++      "sha256": "f67a5232e960767f2ce089f282329a1cad34fb17a6aadad9af32949b45123ac7",
+       "disposition": "ACTUAL_HEADING_AND_BODY_REVIEWED",
+       "content_basis": "Exact owner section read for candidate binding; full original/new body present in package"
+     },
+@@ -67,7 +67,7 @@
+       "path": "docs-engineering/security/09-SECRETS-KEY-MANAGEMENT.md",
+       "line": 58,
+       "actual_heading": "## 7. Bounded local/CI PostgreSQL fixture contract (CHG-0009)",
+-      "sha256": "f93a72344cb6e1f51a39379e73e273cb74552ef81d1df46d113519da1273a43e",
++      "sha256": "f67a5232e960767f2ce089f282329a1cad34fb17a6aadad9af32949b45123ac7",
+       "disposition": "ACTUAL_HEADING_AND_BODY_REVIEWED",
+       "content_basis": "Exact owner section read for candidate binding; full original/new body present in package"
+     },
+@@ -77,7 +77,7 @@
+       "path": "docs-engineering/security/09-SECRETS-KEY-MANAGEMENT.md",
+       "line": 68,
+       "actual_heading": "## 8. Exact inventory-to-consumer bindings",
+-      "sha256": "f93a72344cb6e1f51a39379e73e273cb74552ef81d1df46d113519da1273a43e",
++      "sha256": "f67a5232e960767f2ce089f282329a1cad34fb17a6aadad9af32949b45123ac7",
+       "disposition": "ACTUAL_HEADING_AND_BODY_REVIEWED",
+       "content_basis": "Exact owner section read for candidate binding; full original/new body present in package"
+     },
+@@ -87,7 +87,7 @@
+       "path": "docs-engineering/security/09-SECRETS-KEY-MANAGEMENT.md",
+       "line": 87,
+       "actual_heading": "## 9. Store, transport, audit and private lease custody",
+-      "sha256": "f93a72344cb6e1f51a39379e73e273cb74552ef81d1df46d113519da1273a43e",
++      "sha256": "f67a5232e960767f2ce089f282329a1cad34fb17a6aadad9af32949b45123ac7",
+       "disposition": "ACTUAL_HEADING_AND_BODY_REVIEWED",
+       "content_basis": "Exact owner section read for candidate binding; full original/new body present in package"
+     },
+@@ -97,7 +97,7 @@
+       "path": "docs-engineering/security/09-SECRETS-KEY-MANAGEMENT.md",
+       "line": 157,
+       "actual_heading": "## 10. Bootstrap, TLS and role separation",
+-      "sha256": "f93a72344cb6e1f51a39379e73e273cb74552ef81d1df46d113519da1273a43e",
++      "sha256": "f67a5232e960767f2ce089f282329a1cad34fb17a6aadad9af32949b45123ac7",
+       "disposition": "ACTUAL_HEADING_AND_BODY_REVIEWED",
+       "content_basis": "Exact owner section read for candidate binding; full original/new body present in package"
+     },
+@@ -107,7 +107,7 @@
+       "path": "docs-engineering/security/09-SECRETS-KEY-MANAGEMENT.md",
+       "line": 173,
+       "actual_heading": "## 11. Expiry, interruption and cleanup",
+-      "sha256": "f93a72344cb6e1f51a39379e73e273cb74552ef81d1df46d113519da1273a43e",
++      "sha256": "f67a5232e960767f2ce089f282329a1cad34fb17a6aadad9af32949b45123ac7",
+       "disposition": "ACTUAL_HEADING_AND_BODY_REVIEWED",
+       "content_basis": "Exact owner section read for candidate binding; full original/new body present in package"
+     },
+@@ -117,7 +117,7 @@
+       "path": "docs-engineering/security/09-SECRETS-KEY-MANAGEMENT.md",
+       "line": 181,
+       "actual_heading": "## 12. Qualification phases and required evidence",
+-      "sha256": "f93a72344cb6e1f51a39379e73e273cb74552ef81d1df46d113519da1273a43e",
++      "sha256": "f67a5232e960767f2ce089f282329a1cad34fb17a6aadad9af32949b45123ac7",
+       "disposition": "ACTUAL_HEADING_AND_BODY_REVIEWED",
+       "content_basis": "Exact owner section read for candidate binding; full original/new body present in package"
+     },
+@@ -127,7 +127,7 @@
+       "path": "docs-engineering/security/09-SECRETS-KEY-MANAGEMENT.md",
+       "line": 205,
+       "actual_heading": "## 13. Source and runtime reference disposition",
+-      "sha256": "f93a72344cb6e1f51a39379e73e273cb74552ef81d1df46d113519da1273a43e",
++      "sha256": "f67a5232e960767f2ce089f282329a1cad34fb17a6aadad9af32949b45123ac7",
+       "disposition": "ACTUAL_HEADING_AND_BODY_REVIEWED",
+       "content_basis": "Exact owner section read for candidate binding; full original/new body present in package"
+     },
+@@ -137,7 +137,7 @@
+       "path": "docs-engineering/database/01-POSTGRESQL-ARCHITECTURE.md",
+       "line": 34,
+       "actual_heading": "## 4. Database roles",
+-      "sha256": "5b811a51aba52f22a039f011abc141f6bdafdf6ad03c3803657f077af73eed08",
++      "sha256": "646ac4a766ece35b45fc70b0a0e7542dc972691d1c4eaae877bc043ba450c4f3",
+       "disposition": "ACTUAL_HEADING_AND_BODY_REVIEWED",
+       "content_basis": "Exact owner section read for candidate binding; full original/new body present in package"
+     },
+@@ -147,7 +147,7 @@
+       "path": "docs-engineering/database/01-POSTGRESQL-ARCHITECTURE.md",
+       "line": 108,
+       "actual_heading": "## 12. Security",
+-      "sha256": "5b811a51aba52f22a039f011abc141f6bdafdf6ad03c3803657f077af73eed08",
++      "sha256": "646ac4a766ece35b45fc70b0a0e7542dc972691d1c4eaae877bc043ba450c4f3",
+       "disposition": "ACTUAL_HEADING_AND_BODY_REVIEWED",
+       "content_basis": "Exact owner section read for candidate binding; full original/new body present in package"
+     },
+@@ -187,7 +187,7 @@
+       "path": "docs-engineering/97-CONSISTENCY-MATRIX.md",
+       "line": 111,
+       "actual_heading": "## 9. Candidate credential and fixture TLS custody (CHG-0009)",
+-      "sha256": "44c1a37300fc7fc174348ab3fcefed2322a31c7e3d45e4b99e9f70e48cc68da3",
++      "sha256": "77aac7982fa3e78dc904999cdf49f825c98d60034ea8bc0886966f0094c39ad2",
+       "disposition": "ACTUAL_HEADING_AND_BODY_REVIEWED",
+       "content_basis": "Exact owner section read for candidate binding; full original/new body present in package"
+     },
+@@ -197,7 +197,7 @@
+       "path": "docs-engineering/00-README-DOCUMENTATION-INDEX.md",
+       "line": 220,
+       "actual_heading": "## 9. Generation tracker",
+-      "sha256": "7f7672dc8985b8d9c90e902e11938966c0c9f47fd6c80bd3561bd0cb7840272b",
++      "sha256": "5bf9404f3c8ce69c50ce25464e758d345fbd45912d6219ae95010a1df00009a5",
+       "disposition": "ACTUAL_HEADING_AND_BODY_REVIEWED",
+       "content_basis": "Exact owner section read for candidate binding; full original/new body present in package"
+     },
+@@ -227,7 +227,7 @@
+       "path": "docs-engineering/security/09-SECRETS-KEY-MANAGEMENT.md",
+       "line": 107,
+       "actual_heading": "### 9.1 Encrypted fixture objects and authenticated binding",
+-      "sha256": "f93a72344cb6e1f51a39379e73e273cb74552ef81d1df46d113519da1273a43e",
++      "sha256": "f67a5232e960767f2ce089f282329a1cad34fb17a6aadad9af32949b45123ac7",
+       "disposition": "ACTUAL_HEADING_AND_BODY_REVIEWED",
+       "content_basis": "SUP-010 explicit encrypted-object/root-key custody; no exemption or qualified/runtime approval inferred"
+     },
+@@ -237,7 +237,7 @@
+       "path": "docs-engineering/security/09-SECRETS-KEY-MANAGEMENT.md",
+       "line": 123,
+       "actual_heading": "### 9.2 Root bootstrap, audit and plaintext lifetime",
+-      "sha256": "f93a72344cb6e1f51a39379e73e273cb74552ef81d1df46d113519da1273a43e",
++      "sha256": "f67a5232e960767f2ce089f282329a1cad34fb17a6aadad9af32949b45123ac7",
+       "disposition": "ACTUAL_HEADING_AND_BODY_REVIEWED",
+       "content_basis": "SUP-010 explicit encrypted-object/root-key custody; no exemption or qualified/runtime approval inferred"
+     },
+@@ -247,9 +247,19 @@
+       "path": "docs-engineering/security/09-SECRETS-KEY-MANAGEMENT.md",
+       "line": 140,
+       "actual_heading": "### 9.3 Repeat resolution and distinct consumer launch profiles",
+-      "sha256": "f93a72344cb6e1f51a39379e73e273cb74552ef81d1df46d113519da1273a43e",
++      "sha256": "f67a5232e960767f2ce089f282329a1cad34fb17a6aadad9af32949b45123ac7",
+       "disposition": "ACTUAL_HEADING_AND_BODY_REVIEWED",
+       "content_basis": "S1B-SRC-014-F01 repeat resolution and disjoint native lease launch/profile repair; no runtime or qualified approval inferred"
++    },
++    {
++      "doc_id": "security/09",
++      "section": "14",
++      "path": "docs-engineering/security/09-SECRETS-KEY-MANAGEMENT.md",
++      "line": 217,
++      "actual_heading": "## 14. Optional application qualification profile (unadopted review delta)",
++      "sha256": "f67a5232e960767f2ce089f282329a1cad34fb17a6aadad9af32949b45123ac7",
++      "disposition": "PROPOSED_OWNER_SECTION_REVIEW_REQUIRED",
++      "content_basis": "Exact optional bindings, roles, variant controls and setup windows. No qualified decision."
+     }
+   ]
+ }
+diff --git a/r3/START-HERE.md b/review/START-HERE.md
+index 934c10c..c7a96ce 100644
+--- a/r3/START-HERE.md
++++ b/review/START-HERE.md
+@@ -1,10 +1,3 @@
+-# LalaPay3.0.0 candidate revision r2 — NOT ADOPTED
++# Review-only application qualification profile
+ 
+-Read RELEASE-REVIEW.md and security/09 §§1–2/7–13. This complete candidate package is derived from the supplied2.1.0 source, which remains unchanged and active. Playbook and Stage Kit1.0.1 are unaffected. No credential/key issuance or test-execution approval is granted by this package.
+-
+-Root docs-manifest.json is the160-live-file candidate inventory. PACKAGE-CONTENTS-SHA256.csv independently covers every package member except itself. Archive files retain exact historical bytes. OWNER-DIFF.patch, PREDECESSOR-SHA256.json, SECTION-MAP-REVIEW.json and FIXTURE-CONTRACT.json are review companions, excluded from the live count. VERIFICATION-RESULTS.json names actual checks and pending gates; the external final report binds final package hashes. Qualified review/adoption, actual fixture tests and hosted qualification remain separately pending.
+-
+-
+-## Candidate r3 review checkpoint
+-
+-Revision r2 is retained unchanged. This revision repairs S1B-SRC-014-F01: one persistent channel supports repeated independently authorized exchanges, while three native lease consumers use sealed internal launch grants and separate compatible process profiles. See security/09 §9.3, the updated contract projection and CANDIDATE-R3-DIFF.patch. The complete baseline-to-r3 owner diff remains OWNER-DIFF.patch. All source adoption, qualified review and actual runtime gates remain OPEN. Earlier revision notes describe preserved history; current identities are in this package inventory.
++Use RELEASE-REVIEW.md for the scope, the two application variants and decisions still required. Source release 2.1.0 is active. The live inventory contains 160 documents. PACKAGE-CONTENTS-SHA256.csv covers every other package member. OWNER-DIFF.patch compares live files to 2.1.0. CANDIDATE-APPLICATION-DIFF.patch compares the updated live files to r3. Earlier r2/r3 diffs and the literal probe provenance are historical. Read VERIFICATION-RESULTS.json for this revision.
+diff --git a/r3/VERIFICATION-RESULTS.json b/review/VERIFICATION-RESULTS.json
+index d2b3136..30e78c9 100644
+--- a/r3/VERIFICATION-RESULTS.json
++++ b/review/VERIFICATION-RESULTS.json
+@@ -1,23 +1,37 @@
+ {
++  "candidate_revision": "application-profile-review-delta",
+   "result": "PASS_DOCUMENTARY_PRE_FINAL_CHECKPOINT",
+-  "candidate": "3.0.0-r3",
+-  "baseline": "actual2.1.0",
++  "baseline_release": "2.1.0",
++  "baseline_zip_sha256": "5b7430e6c7599673643349d0431d8e63a09deaf36301935d10d16afe0fedf552",
++  "r3_zip_sha256": "796fbc4107d51d48add2505294234b494e97bad93b5ef215293ecea931dddc75",
+   "focused_checks": 21,
+   "focused_skips": 0,
+-  "original_regressions": 23,
+-  "adapted_literal_probes": 3,
+-  "static_contract_tests": 18,
+-  "actual_section_mappings": 25,
+-  "changed_live": 6,
++  "tests": {
++    "original-regressions": 23,
++    "adapted-literal": 3,
++    "base-contract": 18,
++    "optional-profile": 4
++  },
++  "actual_section_mappings": 26,
++  "changed_live_doc_ids": [
++    "CHANGELOG",
++    "00-README",
++    "97",
++    "99",
++    "database/01",
++    "security/09"
++  ],
+   "unchanged_live": 154,
+-  "S1B-SRC-011-F01": "CLOSED_SCOPED_DOCUMENTARY_RETEST_R14",
+-  "S1B-SRC-014-F01": "FIXED_PENDING_AGENT_RETEST",
+-  "Q01": "SUP-010 encrypted-store/root proposal independently reviewed in r14; qualified conformance pending",
++  "qualified_approvals": [],
+   "source_adoption": "NOT_ADOPTED",
+-  "G004_A_B_C": "OPEN",
++  "SUP-G004-A/B/C": "OPEN",
+   "FX01-FX13": "BLOCKED/NOT_RUN",
+-  "qualified_reviews": "PENDING",
+-  "first_candidate_zip_preserved_sha256": "d3d08de09f96996dbd72a709dff4afd078774e2e4dbb354b72e85d13b21f568d",
+-  "failure_history": "Original literal-version failure, r1/r2 immutable candidates and r14 lifecycle finding retained; no operational material introduced",
+-  "final_report": "Outside package at evidence/source-candidate-3.0.0/r3; final hash check follows this companion update"
++  "PG01-PG18": "BLOCKED/NOT_RUN",
++  "limitations": [
++    "Documentary checks used the supplied 2.1.0 release. Older baselines and unavailable B050 evidence were not inputs.",
++    "The standalone literal suite includes an intentional omitted-baseline case.",
++    "An initial environment lacked jsonschema, and the first installation requested hashes missing in the repository version-only lock. The subsequent sealed wheel installation and all results above are fresh.",
++    "An earlier private archive failed a byte-exact active-to-candidate diff application on CRLF files. Both internal ownership patches on this revision are checked forward and reverse against all 160 live documents.",
++    "The final ZIP and its byte-identical extracted contents have a separate external verification receipt."
++  ]
+ }
+diff --git a/r3/docs-engineering/00-README-DOCUMENTATION-INDEX.md b/review/docs-engineering/00-README-DOCUMENTATION-INDEX.md
+index f893724..4010612 100644
+--- a/r3/docs-engineering/00-README-DOCUMENTATION-INDEX.md
++++ b/review/docs-engineering/00-README-DOCUMENTATION-INDEX.md
+@@ -2,7 +2,7 @@
+ doc_id: 00-README
+ doc_version: 2.1.1
+ status: NORMATIVE
+-changed_on: 2026-09-09
++changed_on: 2026-11-28
+ change_ref: CHG-0009
+ supersedes: 2.1.0
+ ---
+@@ -316,3 +316,8 @@ No new live document was added and no prior tracker row was reset. security/09 o
+ ### Candidate r2 encrypted-store correction — SUP-010 / S1B-SRC-011-Q01
+ 
+ No volatile-store exemption from Spec37.3 is inferred. security/09 now proposes authenticated encrypted child objects and a separately registered broker-only root encryption-key class, direct AES-256-GCM rather than an invented wrapping hierarchy. §§9.1–9.2 define bounded exact frame/AAD/reference/run/version/deadline binding, serialized non-reused nonce reservation, no-export root bootstrap/audit without recursion, limited plaintext use and verified object/root cleanup. FX13 and static metadata fault cases extend the pending qualification contract. This is additional proposed normative scope within the same unreleased MAJOR CHG-0009, not material issuance, KMS/host-compromise parity or qualified conformance. The first unencrypted candidate/REQ011 remains retained unchanged; its rationale is superseded for authoring. Current3.0.0 r2 and security09 2.0.0 remain NOT ADOPTED; all G004 phases and qualified decisions remain OPEN/PENDING.
++
++
++### 2026-11-28 application qualification review candidate (CHG-0009)
++
++For the optional application fixture, use security/09 §14, database/01 §12 and 97 §9. Reviewers must distinguish both the base FX-only profile and the longer application qualification profile. No profile is enabled by default.
+diff --git a/r3/docs-engineering/97-CONSISTENCY-MATRIX.md b/review/docs-engineering/97-CONSISTENCY-MATRIX.md
+index 2ddcffd..4b85cf5 100644
+--- a/r3/docs-engineering/97-CONSISTENCY-MATRIX.md
++++ b/review/docs-engineering/97-CONSISTENCY-MATRIX.md
+@@ -2,7 +2,7 @@
+ doc_id: 97
+ doc_version: 2.2.0
+ status: NORMATIVE
+-changed_on: 2026-09-09
++changed_on: 2026-11-28
+ change_ref: CHG-0009
+ supersedes: 2.1.0
+ ---
+@@ -125,6 +125,12 @@ Candidate r2 M42/M43 clarification: security/09 §9 and FX02 own per-request ker
+ | Additional r2 rule | Owner | Consumers | Verification / disposition |
+ |---|---|---|---|
+ | M45 Explicit local/CI root encryption-key registry and encrypted-store contract; no volatile exemption from Spec37.3 | security/09 §§2/8/9.1/9.2 | Broker internal store.crypto; E0.03/04, inherited E0.05/06; no external/hosted root namespace | FX13 plus FX01–05/09–12; static model only, actual GCM/nonce/root/audit/custody BLOCKED; SUP-010, qualified conformance PENDING |
++| M46 Optional application fixture qualification | security/09 §14 | database/01 §12 | Separate catalog, tenant-loader, trigger variant and provisioning revocation tuples; local/CI only; source and run approvals pending |
+ 
+ 
+ Candidate r3 CHG-0009 clarification: security/09 §9.3 repairs S1B-SRC-014-F01 with repeat resolution on one persistent broker channel and disjoint native lease launch profiles. The earlier single-use socket design was incompatible with provisioning/reconnect and remains preserved in candidate r2. This is an unreleased candidate correction; actual qualification and source adoption remain pending.
++
++
++### 2026-11-28 application qualification review candidate (CHG-0009)
++
++The optional application qualification extension is owned by security/09 §14 and consumed by database/01 §12. Trace separate catalog and loader FIXTURE_SETUP windows, SEAL_SETUP revocation and the trigger-only TEST variant to the seven exact optional bindings in FIXTURE-CONTRACT.json. FX and PG verification must establish each applicable grant, denial, session revocation and rollback before acceptance.
+diff --git a/r3/docs-engineering/99-DOCUMENTATION-CONSISTENCY-AUDIT.md b/review/docs-engineering/99-DOCUMENTATION-CONSISTENCY-AUDIT.md
+index d0fef37..fb0948e 100644
+--- a/r3/docs-engineering/99-DOCUMENTATION-CONSISTENCY-AUDIT.md
++++ b/review/docs-engineering/99-DOCUMENTATION-CONSISTENCY-AUDIT.md
+@@ -2,7 +2,7 @@
+ doc_id: 99
+ doc_version: 1.8.1
+ status: AUDIT
+-changed_on: 2026-09-09
++changed_on: 2026-11-28
+ change_ref: CHG-0009
+ supersedes: 1.8.0
+ ---
+@@ -263,3 +263,8 @@ No volatile-store exemption from Spec37.3 is inferred. security/09 now proposes
+ 
+ 
+ Candidate r3 CHG-0009 clarification: security/09 §9.3 repairs S1B-SRC-014-F01 with repeat resolution on one persistent broker channel and disjoint native lease launch profiles. The earlier single-use socket design was incompatible with provisioning/reconnect and remains preserved in candidate r2. This is an unreleased candidate correction; actual qualification and source adoption remain pending.
++
++
++### 2026-11-28 application qualification review candidate (CHG-0009)
++
++For this review package the comparative baseline is the supplied 2.1.0 archive. The optional §14 application projection is checked separately from the r3 base grants. Read VERIFICATION-RESULTS.json for the current evidence and RELEASE-REVIEW.md for outstanding decisions. No historical pass is credited to the optional extension.
+diff --git a/r3/docs-engineering/database/01-POSTGRESQL-ARCHITECTURE.md b/review/docs-engineering/database/01-POSTGRESQL-ARCHITECTURE.md
+index af5d6dc..1d582da 100644
+--- a/r3/docs-engineering/database/01-POSTGRESQL-ARCHITECTURE.md
++++ b/review/docs-engineering/database/01-POSTGRESQL-ARCHITECTURE.md
+@@ -2,7 +2,7 @@
+ doc_id: database/01
+ doc_version: 2.1.1
+ status: NORMATIVE
+-changed_on: 2026-09-09
++changed_on: 2026-11-28
+ change_ref: CHG-0009
+ supersedes: 2.1.0
+ ---
+@@ -109,6 +109,8 @@ The admission gate precedes the canonical locks of `backend/04 §5`; the order w
+ 
+ Least-privilege roles (§4); TLS-only connections; no database superuser in application configuration; SQL injection posture per Spec §37A.5 is application-owned (parameterized queries, DS-B17) — the database contributes least privilege so a hypothetical injection in a read path cannot mutate financial tables. Secrets for DB credentials live in the platform secret store (`security/09`). The bounded local/CI fixture uses only the explicitly scoped candidate test-store/lease and authentication-verifier custody in security/09 §§7–12, subject to source adoption and qualified test-execution authority; it does not establish platform-store parity. Role separation and TLS are mandatory in that fixture, including bootstrap administration. Hosted issuance remains gated. The candidate itself is NOT ADOPTED and grants no credential or key issuance.
+ 
++For an explicitly authorized application qualification variant, security/09 §14 additionally bounds the catalog, tenant-loader and trigger principals. Its role, transaction and revocation observations require qualified SQL and security review.
++
+ ## 13. Observability
+ 
+ `pg_stat_statements` scraped into the metrics pipeline; alerts on: lock-wait spikes on `agent_float_accounts`, transaction age > financial budget, connection-pool saturation per fleet, replication lag (if replica), bloat/vacuum health on high-churn tables (`database/10 §7`). Every financial closure carries the correlation ID in `application_name` for lock-forensics joinability where practical. Capture telemetry additionally records writer admission wait, closer acquisition wait, exclusive hold through release, captured rows/bytes, retries/coalescing, deadline cancellation outcome and per-scope backlog; alerts and proposed p99/deadline thresholds follow `infrastructure/12 §11`. Metrics and largest-scope load tests must demonstrate the target before enabling that tier; documentation values are not benchmark results.
+diff --git a/r3/docs-engineering/security/09-SECRETS-KEY-MANAGEMENT.md b/review/docs-engineering/security/09-SECRETS-KEY-MANAGEMENT.md
+index 4c7e00e..39c4106 100644
+--- a/r3/docs-engineering/security/09-SECRETS-KEY-MANAGEMENT.md
++++ b/review/docs-engineering/security/09-SECRETS-KEY-MANAGEMENT.md
+@@ -2,7 +2,7 @@
+ doc_id: security/09
+ doc_version: 2.0.0
+ status: NORMATIVE
+-changed_on: 2026-09-09
++changed_on: 2026-11-28
+ change_ref: CHG-0009
+ supersedes: 1.0.0
+ ---
+@@ -213,3 +213,32 @@ Candidate r2 Q01 disposition: SUP-010 rejects the first candidate's inferred vol
+ 
+ 
+ Candidate r3 lifecycle repair: S1B-SRC-014-F01 is addressed by §9.3 and corresponding §9 protocol/profile corrections. Revision r2 and its failed compatibility review are preserved. This is still unreleased CHG-0009, not a new adopted release or qualified approval.
++
++## 14. Optional application qualification profile (unadopted review delta)
++
++The counts, exact consumers, object counts, HBA roles and phase transitions in §§7–13 specify the base FX-only profile. Apply the following specific extensions only to an independently authorized application profile. Default profile selection, absent adoption or absent a bounded decision, cannot enable either profile. Keep all unmodified security controls and FX01–13 obligations.
++
++**Profile selection and phase authority.** Freeze the profile, cases, binaries, expected role/grant matrix and image into the signed run request before PRECHECK. The r3 FX-only profile retains its four clients, nine socket grants and three native grants. In the proposed application profile, add two sequential phases between PROVISION and TEST. FIXTURE_SETUP admits the global catalog writer and then the tenant loader, in disjoint windows. SEAL_SETUP admits only the existing provisioning harness for revocation and inspection. A broker-owned transition closes the one-shot catalog or loader channel, terminates and reaps that client, and verifies that its DB sessions are gone before opening the next window. The separate db.provision harness retains its original launch-bound broker channel across PROVISION, SEAL_SETUP and TEARDOWN. It closes its database sessions at each phase boundary and resolves a fresh bootstrap credential only in an expressly granted phase. Loss of its broker channel aborts the run to supervised cleanup. Never replace its FD or reset its sequence. A failed, ambiguous or interrupted transition aborts to teardown. Never return to an earlier phase. No bootstrap connection survives into TEST. Negative-certificate runs cannot enter PROVISION or any subsequent material-bearing application phase.
++
++**Extension to security/09 §8.** The following seven additional tuples are exhaustive. A tuple grants only the indicated run, same-plane reference, launcher identity and phase. The three role passwords use the registered PostgreSQL connection-credential class. Each has a separately generated SCRAM verifier and a separate encrypted child object. The existing §9 transport, per-request kernel identity, nonce reservation, authenticated binding and fsync-before-release controls apply to every tuple. No new native lease or externally readable root is proposed.
++
++| Namespace / item | Harness and UID | Permitted phase and purpose |
++|---|---|---|
++| database-fixture-catalog / password | db.catalog, 1107 | FIXTURE_SETUP, global catalog window only |
++| database-fixture-loader / password | db.loader, 1108 | FIXTURE_SETUP, A/B loader window only |
++| database-fixture-trigger / password | db.trigger, 1109 | TEST, PG15/16 trigger-proof variant only |
++| database-role-verifier / fixture_catalog | db.provision, 1103 | PROVISION, initialize catalog LOGIN |
++| database-role-verifier / fixture_loader | db.provision, 1103 | PROVISION, initialize tenant-loader LOGIN |
++| database-role-verifier / fixture_trigger | db.provision, 1103 | PROVISION, trigger-proof variant only |
++| database-bootstrap / password | db.provision, 1103 | SEAL_SETUP, revoke setup rights, terminate orphan sessions and verify the final ACL only |
++
++The superset has 16 socket tuples and the original three native lease tuples. A variant that does not exercise trigger behavior excludes its two corresponding tuples, object generation, HBA rule, process and DB role. Each verifier is a distinct request. The complete trigger variant uses seven exchanges in PROVISION (one bootstrap password and six verifiers). SEAL_SETUP and TEARDOWN each require a fresh permitted bootstrap resolution. The original 64-exchange ceiling, single persistent authenticated channel per harness, immutable absolute 1,800-second lifetime, original UID bindings and TLS-before-client-release requirement still apply. Derive the extra HBA tuples from the exact run-specific LOGINS and database. Each uses hostssl/SCRAM and the verified endpoint. Reject all other combinations. The three new harnesses inherit the original in-process, least-capability, non-forking client profile with independently pinned binaries. A caller cannot select a profile, case, window or identity.
++
++**Database grant and proof boundary.** Propose run-specific LOGIN suffixes catalog, loader and trigger on the existing lp_<run_id> prefix. Each is a distinct, non-owner, nonadministrative role. None can SET ROLE to a privileged group, create roles/databases/schema objects, bypass RLS, replicate, disable triggers, create temporary objects, or use another role's credentials. Keep app_rw and app_ro as isolated NOLOGIN grant groups for the reviewed migrations. The SQL owner must freeze exact membership and defaults for the selected PostgreSQL version. Give each harness only its own CONNECT, schema USAGE and the following case-scoped operations. Account for identity sequence and INSERT RETURNING rights against the actual migrations. Capture catalog evidence of effective and inherited rights before and after revocation. Restrict who can start each pinned harness and prevent direct arbitrary SQL traffic under these credentials.
++
++- Catalog harness may provision the synthetic enabled ETB/2 row and its truthful, authorized SaaS-scoped audit in one transaction. Existing incompatible values fail closed. A distinct approval must supply the global actor, authority, event contract and source of provenance. A database role alone cannot supply business authorization.
++- Tenant loader may read the ETB prerequisite, insert the two fresh tenant rows, read their generated identifiers and insert their creation audit rows. The first query inside its sole write transaction verifies the effective and session identities and the disposable database. Existing data, catalog writes, global actions, duplicate references or a failed audit cannot silently pass. Revoke all setup rights including CONNECT; actual grant state and independent rollback observations are mandatory.
++- Trigger harness operates only on seeded disposable rows in a separate case variant. Grant only required predicate reads and the bounded UPDATE/DELETE rights for the exact probe/audit/state/outbox tables under test. Preserve the immutability backstops and app_rw denial. Positive outbox metadata transition and purge observations are case-specific; no delivery, release, provider operation, owner rights, TRUNCATE, or live financial capability follows. Revoke test grants and verify cleanup independently.
++- For every new binding, cover wrong consumer/UID, wrong profile, phase or subwindow, wrong run, wrong role/database, malformed reference, replay and interruption. Capture no material. Repeat protected-store, sender, TLS, rights, audit, teardown and reconciliation tests for the extended matrix. A success on the four-principal FX profile cannot qualify the extra three principals.
++
++**Cross-section construction and teardown.** Under §9.1 the broker generates each additional authorized credential and verifier in INITDB, with a fresh reserved nonce and the same authenticated run/reference/class/version/expiry/contract binding. The TLS object count remains two. Admit and encrypt zero objects for omitted consumers. Before sealing a setup role, obtain a durable pre-revocation observation and make the harness ineligible for further resolution. The exact pinned provisioning operation in SEAL_SETUP revokes role-specific grants and CONNECT, disables LOGIN and verifies zero remaining sessions and no effective inherited privileges. Audit both the start and final disposition. Fail closed to cleanup on ambiguous revocation, missing observation or durable sink failure. Never grant the TEST harness additional setup rights. Discard all extra encrypted objects, verifiers, authenticated channels, DB sessions, roles and their parent cluster on teardown under §11; preserve only approved sanitized receipts. Negative validation must include every new tuple, role substitution across windows and independent observation of revocation.
+diff --git a/r3/docs-manifest.json b/review/docs-manifest.json
+index e0838a9..7e4ebac 100644
+--- a/r3/docs-manifest.json
++++ b/review/docs-manifest.json
+@@ -1,7 +1,7 @@
+ {
+   "library_release": "3.0.0",
+   "change_ref": "CHG-0009",
+-  "generated_on": "2026-09-09",
++  "generated_on": "2026-11-28",
+   "count": 160,
+   "excluded": [
+     "docs-engineering/archive/*",
+@@ -15,20 +15,20 @@
+       "doc_id": "CHANGELOG",
+       "doc_version": "3.0.0",
+       "status": "AUDIT",
+-      "changed_on": "2026-09-09",
++      "changed_on": "2026-11-28",
+       "change_ref": "CHG-0009",
+       "supersedes": "2.1.0",
+-      "sha256": "d0a77bef9903ce9ac3d445f89a6c6ac71d8b591adef88fe38e18380c7f6f67cb"
++      "sha256": "b020eba05c6d454a6de7b291fd7116290d57c7b87071584d6b3657e64e362f33"
+     },
+     {
+       "path": "docs-engineering/00-README-DOCUMENTATION-INDEX.md",
+       "doc_id": "00-README",
+       "doc_version": "2.1.1",
+       "status": "NORMATIVE",
+-      "changed_on": "2026-09-09",
++      "changed_on": "2026-11-28",
+       "change_ref": "CHG-0009",
+       "supersedes": "2.1.0",
+-      "sha256": "7f7672dc8985b8d9c90e902e11938966c0c9f47fd6c80bd3561bd0cb7840272b"
++      "sha256": "5bf9404f3c8ce69c50ce25464e758d345fbd45912d6219ae95010a1df00009a5"
+     },
+     {
+       "path": "docs-engineering/01-PRODUCT-DOMAIN-OVERVIEW.md",
+@@ -45,10 +45,10 @@
+       "doc_id": "97",
+       "doc_version": "2.2.0",
+       "status": "NORMATIVE",
+-      "changed_on": "2026-09-09",
++      "changed_on": "2026-11-28",
+       "change_ref": "CHG-0009",
+       "supersedes": "2.1.0",
+-      "sha256": "44c1a37300fc7fc174348ab3fcefed2322a31c7e3d45e4b99e9f70e48cc68da3"
++      "sha256": "77aac7982fa3e78dc904999cdf49f825c98d60034ea8bc0886966f0094c39ad2"
+     },
+     {
+       "path": "docs-engineering/98-OPEN-DECISION-REGISTER.md",
+@@ -65,10 +65,10 @@
+       "doc_id": "99",
+       "doc_version": "1.8.1",
+       "status": "AUDIT",
+-      "changed_on": "2026-09-09",
++      "changed_on": "2026-11-28",
+       "change_ref": "CHG-0009",
+       "supersedes": "1.8.0",
+-      "sha256": "e1e26524837b4e3b5b406655b89f9d13e779fc9324c411cc0117b198fa2bc594"
++      "sha256": "6f886022b57d36bbd4684827caf576cdb1e976e1d128b8111c82cca63007dabc"
+     },
+     {
+       "path": "docs-engineering/api/01-API-ARCHITECTURE.md",
+@@ -282,10 +282,10 @@
+       "doc_id": "database/01",
+       "doc_version": "2.1.1",
+       "status": "NORMATIVE",
+-      "changed_on": "2026-09-09",
++      "changed_on": "2026-11-28",
+       "change_ref": "CHG-0009",
+       "supersedes": "2.1.0",
+-      "sha256": "5b811a51aba52f22a039f011abc141f6bdafdf6ad03c3803657f077af73eed08"
++      "sha256": "646ac4a766ece35b45fc70b0a0e7542dc972691d1c4eaae877bc043ba450c4f3"
+     },
+     {
+       "path": "docs-engineering/database/02-FULL-DATABASE-SCHEMA.md",
+@@ -1300,9 +1300,9 @@
+       "doc_id": "security/09",
+       "doc_version": "2.0.0",
+       "status": "NORMATIVE",
+-      "changed_on": "2026-09-09",
++      "changed_on": "2026-11-28",
+       "change_ref": "CHG-0009",
+-      "sha256": "f93a72344cb6e1f51a39379e73e273cb74552ef81d1df46d113519da1273a43e",
++      "sha256": "f67a5232e960767f2ce089f282329a1cad34fb17a6aadad9af32949b45123ac7",
+       "supersedes": "1.0.0"
+     },
+     {
+@@ -1591,5 +1591,5 @@
+     }
+   ],
+   "candidate_status": "NOT_ADOPTED",
+-  "candidate_revision": "r2"
++  "candidate_revision": "application-profile-review-delta"
+ }
+diff --git a/review/scripts/test_application_projection.py b/review/scripts/test_application_projection.py
+new file mode 100644
+index 0000000..d546c9c
+--- /dev/null
++++ b/review/scripts/test_application_projection.py
+@@ -0,0 +1,62 @@
++"""Closed documentary projection checks for unadopted security/09 section 14."""
++import copy
++import json
++from pathlib import Path
++import unittest
++
++from verify_candidate_contract import validate_contract
++
++
++class OptionalProfileTests(unittest.TestCase):
++    def setUp(self):
++        self.contract = json.loads((Path(__file__).resolve().parents[1] / 'FIXTURE-CONTRACT.json').read_text())
++
++    def test_returning_the_base_or_no_trigger_subset_preserves_closed_counts(self):
++        validate_contract(self.contract)
++        profile = self.contract['application_qualification_profile']
++        base = self.contract['binding_tuples']
++        self.assertEqual(len(base), 12)
++        socket = [t for t in base if t['consumer'] in self.contract['consumer_profiles']['socket_consumers']]
++        self.assertEqual(len(socket), 9)
++        extras = profile['extra_bindings']
++        ordinary = [row for row in extras if row['window_or_variant'] != 'trigger-variant']
++        self.assertEqual(len(socket + ordinary), 14)
++        self.assertTrue(all('trigger' not in (r['item'] + r['consumer']) for r in ordinary))
++        self.assertEqual(len(socket + extras), 16)
++        self.assertEqual(len([r for r in socket + extras if r['phase']=='PROVISION' and r['consumer']=='db.provision']), 7)
++
++    def test_wrong_field_value_fails_for_every_optional_tuple(self):
++        for i in range(7):
++            for field, value in [('namespace', 'database-invalid'), ('item', 'invalid'), ('consumer', 'db.invalid'),
++                                 ('uid', 1000), ('phase', 'TEARDOWN'), ('window_or_variant', 'unbounded')]:
++                changed = copy.deepcopy(self.contract)
++                changed['application_qualification_profile']['extra_bindings'][i][field] = value
++                with self.subTest(row=i, field=field), self.assertRaises(ValueError):
++                    validate_contract(changed)
++
++    def test_omissions_duplicates_or_extra_fields_deny(self):
++        for mutation in ('missing', 'duplicate', 'ambiguous'):
++            changed = copy.deepcopy(self.contract)
++            rows = changed['application_qualification_profile']['extra_bindings']
++            if mutation == 'missing':
++                rows.pop()
++            elif mutation == 'duplicate':
++                rows[-1] = rows[0]
++            else:
++                rows[0]['default'] = True
++            with self.subTest(mutation=mutation), self.assertRaises(ValueError):
++                validate_contract(changed)
++
++    def test_profile_selection_order_and_authority_are_closed(self):
++        for key, value in [('default_enabled', True), ('status', 'ADOPTED'), ('source_runtime_evidence', 'PASS'),
++                           ('setup_windows', ['loader', 'catalog']), ('additional_phases_between_provision_and_test', []),
++                           ('maximum_socket_tuples', 17), ('unchanged_native_lease_tuples', 4),
++                           ('provision_exchanges_with_trigger', 6), ('required_run_authority', 'implicit')]:
++            changed = copy.deepcopy(self.contract)
++            changed['application_qualification_profile'][key] = value
++            with self.subTest(key=key), self.assertRaises(ValueError):
++                validate_contract(changed)
++
++
++if __name__ == '__main__':
++    unittest.main(verbosity=2)
+diff --git a/r3/scripts/verify_candidate_contract.py b/review/scripts/verify_candidate_contract.py
+index 7de3b1c..babe46c 100644
+--- a/r3/scripts/verify_candidate_contract.py
++++ b/review/scripts/verify_candidate_contract.py
+@@ -21,7 +21,43 @@ FIELDS=('namespace','item','consumer','uid','phase')
+ def require(condition,message):
+  if not condition:raise ValueError(message)
+ 
++# Offline projection of security/09 section 14. No authorization or runtime resolver.
++APPLICATION_FIELDS = (*FIELDS, 'window_or_variant')
++APPLICATION_BINDINGS = {
++    ('database-fixture-catalog', 'password', 'db.catalog', 1107, 'FIXTURE_SETUP', 'catalog'),
++    ('database-fixture-loader', 'password', 'db.loader', 1108, 'FIXTURE_SETUP', 'loader'),
++    ('database-fixture-trigger', 'password', 'db.trigger', 1109, 'TEST', 'trigger-variant'),
++    ('database-role-verifier', 'fixture_catalog', 'db.provision', 1103, 'PROVISION', 'all-application'),
++    ('database-role-verifier', 'fixture_loader', 'db.provision', 1103, 'PROVISION', 'all-application'),
++    ('database-role-verifier', 'fixture_trigger', 'db.provision', 1103, 'PROVISION', 'trigger-variant'),
++    ('database-bootstrap', 'password', 'db.provision', 1103, 'SEAL_SETUP', 'revoke-and-inspect'),
++}
++
++
++def validate_application_projection(contract):
++    profile = contract['application_qualification_profile']
++    expected = {
++        'status': 'NOT_ADOPTED', 'source': 'security/09 §14',
++        'required_run_authority': 'separate bounded application qualification decision after applicable FX qualification',
++        'additional_phases_between_provision_and_test': ['FIXTURE_SETUP', 'SEAL_SETUP'],
++        'setup_windows': ['catalog', 'loader'], 'source_runtime_evidence': 'NOT_RUN',
++        'maximum_socket_tuples': 16, 'unchanged_native_lease_tuples': 3, 'provision_exchanges_with_trigger': 7,
++    }
++    require(set(profile) == set(expected) | {'default_enabled', 'extra_bindings'}, 'unexpected optional profile field')
++    require(profile['default_enabled'] is False, 'optional profile default')
++    for key, value in expected.items():
++        require(type(profile[key]) is type(value) and profile[key] == value, f'optional profile {key}')
++    bindings = profile['extra_bindings']
++    require(isinstance(bindings, list) and len(bindings) == len(APPLICATION_BINDINGS), 'optional tuple count')
++    for binding in bindings:
++        require(set(binding) == set(APPLICATION_FIELDS) and type(binding['uid']) is int, 'optional tuple shape')
++        require(tuple(binding[key] for key in APPLICATION_FIELDS) in APPLICATION_BINDINGS, 'unlisted optional tuple')
++    require({tuple(row[k] for k in APPLICATION_FIELDS) for row in bindings} == APPLICATION_BINDINGS,
++            'missing or duplicate optional tuple')
++
++
+ def validate_contract(c):
++ validate_application_projection(c)
+  require(c['status']=='NOT_ADOPTED','candidate adoption')
+  require(c['planes']==['local','ci'],'fixture plane scope')
+  require(c['max_run_seconds']==1800 and c['renewal'] is False,'lifetime')
+@@ -98,7 +134,7 @@ def package_review(root,baseline):
+    'error_codes':'api/09 and all API/external artifacts unchanged; FX identifiers are test IDs, no public codes',
+    'ODR_and_permissions':'98 and security/13 unchanged; no business decision or permission moved',
+    'feature_keys':'domains/28 unchanged; no capability enablement',
+-   'owner_mappings':'25 actual section headings/hashes; security/09 §§1-13 including9.1-9.3 and database/01 §§4/12 bodies reviewed',
++   'owner_mappings':'26 actual section headings/hashes; security/09 §§1-14 including9.1-9.3 and database/01 §§4/12 bodies reviewed',
+    'refs_and_separation':'Closed exact tuple set, no staging/production key namespaces, config reference-only, all activation gates open'}})
+  return result
+ 
+@@ -145,4 +181,4 @@ def model_native_lease(c,reference,plane,run_id,consumer,uid,phase,conditions):
+ if __name__=='__main__':
+  import argparse
+  p=argparse.ArgumentParser();p.add_argument('--root',type=Path,required=True);p.add_argument('--baseline',type=Path,required=True);p.add_argument('--json',type=Path,required=True);a=p.parse_args()
+- r=package_review(a.root,a.baseline);a.json.write_bytes((json.dumps(r,indent=2)+'\n').encode());print(r['result'],r['actual_section_mappings'],'actual mappings,6 changed/154 unchanged live files, closed12 resolver grants:9 socket/3 native lease plus internal root contract; documentary only')
++ r=package_review(a.root,a.baseline);a.json.write_bytes((json.dumps(r,indent=2)+'\n').encode());print(r['result'],r['actual_section_mappings'],'actual mappings,6 changed/154 unchanged live files, base 9 socket/3 native plus internal root; optional application 14 or 16 socket/3 native; documentary only')
