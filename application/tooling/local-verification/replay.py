@@ -83,6 +83,8 @@ def run(args):
                    GIT_CONFIG_NOSYSTEM="1", PIP_CONFIG_FILE=os.devnull, PYTHONNOUSERSITE="1")
         if command(["git", "clone", "--no-local", "--no-checkout", repo, src], job, env):
             raise RuntimeError("Full local clone failed")
+        if command(["git", "fetch", "--no-tags", "origin", args.commit], src, env):
+            raise RuntimeError("Fetching exact object failed")
         if command(["git", "checkout", "--detach", args.commit], src, env):
             raise RuntimeError("Checkout failed")
         workflow = src / workflows / name
