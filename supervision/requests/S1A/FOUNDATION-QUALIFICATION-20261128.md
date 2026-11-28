@@ -58,3 +58,30 @@ These SHA-256 digests identify retained command, environment and result records.
 1. Authorize or defer integration of PR #1 at the exact reviewed SHA. Advance active workspaces to the merged instructions only after integration.
 2. Select or revise the proposed isolated r3 fixture design for completion. Nominate the architecture owner, qualified security engineer, database and infrastructure owners, synthetic host and evidence custodian. Identify the N−1 artifact owner, formal E0/E1/E2 scope and deployment authority. The [SUP-G004-A decision draft](../../source-amendments/SUP-G004-A-QUALIFICATION-DECISION-DRAFT.md) details decisions on database role mappings and missing loader/trigger bindings, TLS, credential management, audit, expiry, cleanup and acceptance. It was independently reviewed for submission. Two distinct qualified reviewers, exact source adoption and subsequent bounded execution authority remain outstanding. The isolated PostgreSQL 17.12 image was staged without starting a database. FX01–13 and PG01–18 are unexecuted.
 3. Have the managed-environment administrator enable access to the Composer advisory endpoint on packagist.org for the mandatory full audit. The current instance rejected the settings update. api.github.com access is also needed for the default cold Composer distribution path. Keep all applicable gates in force.
+
+## After the owner-authorized documentation merge
+
+GitHub merged 59e05d9b7545da73b1c52d2bbd0d0b7891ac0f96 into main at 4572fbf848b22715c2ecae764a19a7ad8e0cb467 after verification. The merge has the approved tree. All three hosted workflows passed at the head and on the merge. Eight existing named workspaces retained their prior history and local evidence. Seven distinct synchronized revisions passed the 41 local workflow commands in both implementation and independent review; each active revision was indexed with SQLite. The limited historical predecessor comparison remains open.
+
+| Work package | Exact outcome |
+|---|---|
+| Live Composer audit | Two hosted jobs on different runners in [run 46184309100](https://github.com/tekleabkidus-commits/lalapay/actions/runs/46184309100) at f0180ba9 returned 0 for the repaired lock and 1 for the historical lock, with the same 17 findings across seven packages. The repaired lock had zero advisories, ignored groups or abandoned packages. Both seeded-control checks detected their intended findings. Local full audit remained blocked by registry access. |
+| Fixed Foundation at 999b083 | Both isolated runs exited 1. Five commands passed, including 376 tests with 3,945 assertions, architecture, PHPStan and four-migration lint. The mandatory dependency and secret scanner lanes failed. Actual PostgreSQL, tenant/security and deployment rehearsals remained blocked. The corresponding ten lane statuses matched. |
+| PostgreSQL implementation preparation | The exact run-specific loader identity, r3 TLS/HBA client/server configuration and the kernel-control inspection were independently reviewed. The combined candidate suite at df8646a ran 411 tests, with 408 passes and three platform-specific skips. Offline PostgreSQL 17.12 parsed 24 settings. libpq 17.12 and 19.0 each parsed 12 connection options. The host profile's exit 2 records three mismatched cgroup settings. No database initialization, credential, key, connection or authenticated transaction took place. |
+| Candidate source | The [qualified reviewer packet](../../source-amendments/SUP-G004-A-QUALIFICATION-DECISION-DRAFT.md) identifies the ready-to-review 184-member source candidate, exact proposed grants and source-owner, security, database, infrastructure and run decisions. Both full candidate and predecessor scans reported 14 findings. The optional extension and its operational runtime remain unapproved. |
+| History | The unresolved historical predecessor comparison, 163 B050 contents and the frozen039 inputs retain their earlier dispositions. Fresh evidence is recorded separately. |
+
+Private evidence SHA-256 identities:
+
+| Record | SHA-256 |
+|---|---|
+| Eight-workspace integration independent manifest | 022dcb0fa36a6a73e3ed2172fa237945c410a41f8c4c97a00e4b9697c5230c00 |
+| Repaired lock hosted audit implementation archive | dd8919277ef0b17917abc1b7c6b16a4cb81210282ee2fbc76bc4e586062d4199 |
+| Repaired lock independent hosted audit archive | b211a314ad432fd60eb5a8f0239c9cdc73f1085f0c1b62d08cf6bd844f86951a |
+| Fixed Foundation implementation run.json at 999b083 | bd2a6a72ba920b9d6df67634178e7b62962f5646df6fc1c77522314564fd4ae3 |
+| Fixed Foundation independent run.json at 999b083 | 5b13687891f2ef14c6038029cc2f3285d879c4515943ca0dd201c0e013d6c06a |
+| Fixed Foundation independent manifest at 999b083 | d2511826584f2f0a5a4e515bbc811d85da111309d8e6cae5bc6d1f12df6385fd |
+| SQL/session and exact source delta independent review | 1eea73ae7e78227676aac54e06b673f1c883d05177c16e8028e3496afb974fda |
+| HBA/TLS base profile independent review | f8f1a4bded71b5f081b1b12e3283471c2929070e5cd140bda4f0795d10c65e5f |
+| Host-control implementation archive | d9edc3d0b48dc73a545e3331b8ef4ac5f850a1edfa93578c9272ba5ff3c48dfb |
+| Host-control independent archive | a4dec67a40f87056a2d01462dafd2740f332a92b20599ed5273b483f00d29ac6 |
