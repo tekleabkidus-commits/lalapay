@@ -76,7 +76,7 @@ Security adjudication is outstanding. Full scans of both r3 and the expanded can
 
 ### Installation on a fresh, designated host
 
-1. The owner selects an empty dedicated disk and confirms the separate audit volume and retention owner. Use official Debian 13 amd64 netinst media. On a trusted staging machine, verify the signed `SHA512SUMS` with `gpgv --keyring "$DEBIAN_CD_KEYRING" SHA512SUMS.sign SHA512SUMS` using an independently authenticated Debian CD signing keyring. Require the selected ISO filename and SHA-512 to match the signed entry. Record the ISO URL, digest, signing fingerprint, actual point release and architecture. Select **standard system utilities**, local console, no desktop, remote-access server, database packages or swap. Use the signed Debian stable and security repositories. An existing shared host or occupied disk requires a separate owner decision. [Debian media verification](https://www.debian.org/CD/verify)
+1. The owner selects an empty dedicated disk and confirms the separate audit volume and retention owner. Select Debian 13.8.0 amd64 netinst (`debian-13.8.0-amd64-netinst.iso`) from the official Debian media channel. On a trusted staging machine, verify the signed `SHA512SUMS` with `gpgv --keyring "$DEBIAN_CD_KEYRING" SHA512SUMS.sign SHA512SUMS` using an independently authenticated Debian CD signing keyring. Require the selected ISO filename and SHA-512 to match the signed entry. Record the ISO URL, digest, signing fingerprint, actual point release and architecture. Select **standard system utilities**, local console, no desktop, remote-access server, database packages or swap. Use the signed Debian stable and security repositories. An existing shared host or occupied disk requires a separate owner decision. [Debian media verification](https://www.debian.org/CD/verify)
 2. In a maintenance window on that dedicated system, stage the packages and pinned container while network access is available. The following commands require the authorized local administrator. The signed repository package set is captured below. Retain the selected signed package versions, repository snapshot/release identities and installation media in the private reproducibility record. An unavailable package or digest blocks this profile until reviewed. A distro CLI sometimes lives in `docker-cli`, separately from `docker.io`.
 
 ```sh
@@ -90,6 +90,8 @@ sudo docker --host=unix:///var/run/docker.sock pull --platform=linux/amd64 "$ima
 sudo docker --host=unix:///var/run/docker.sock image inspect "$image" --format '{{.Os}}/{{.Architecture}} {{.Id}} {{json .RepoDigests}}'
 ```
 
+   An isolated APT solver with empty package status and Debian-signed trixie main and security indexes resolved this exact package list. It selected `linux-image-amd64` 6.12.118-1 (6.12.118+deb13-amd64), `docker.io` and `docker-cli` 26.1.5+dfsg1-9+deb13u1+b1, containerd 1.7.24~ds1-6+deb13u1 and runc 1.1.15+ds1-2+deb13u1. This was a simulation. Before installation, verify the currently approved signed snapshot and record any version drift for review. The media server returned HTTP 403 to this workspace, so the actual ISO digest verification and installation belong to host setup.
+
    Require `linux/amd64`, the selected repo digest and config ID `sha256:850a2f036953dbe09006295666ee46737e4a15f9ede370bf3bf5718ec0a9e087`. The digest check establishes artifact identity. Supply image publisher/signature, software inventory, vulnerability findings and qualified disposition separately. Do not start the image's normal entrypoint. Configure the daemon for the local Unix socket only, the systemd cgroup driver, private cgroup namespace and seccomp. Make sure no general user, fixture UID or fixture container can reach the socket or host admin APIs. Verify effective service and socket ACLs and listeners. Disconnect external networking under the host owner's control after staging. Future trusted audit export is an offline custodian operation; fixture clients receive only the private loopback namespace.
 
 3. Boot the Debian-supported security-updated `linux-image-amd64` kernel with unified cgroup v2, memory/swap accounting, PIDs controller, namespaces, seccomp, tmpfs, pidfds and Yama. Record the **exact** kernel build/config and boot, Docker client/daemon, containerd/runc, LSM profile and package versions. Configure `/etc/default/grub` to preserve site-required arguments and add `nohibernate`, remove resume and crash-dump boot configuration, run `sudo update-grub`, and reboot at the operator's console. Create no swap partition, swapfile, encrypted swap or zram swap; remove automatic swap activation from the approved build. Mask `sleep.target`, `suspend.target`, `hibernate.target`, `hybrid-sleep.target` and `suspend-then-hibernate.target` with `systemctl mask` on this dedicated machine. Enforce `kernel.yama.ptrace_scope=3`, `fs.suid_dumpable=0` and a non-piped `kernel.core_pattern=/dev/null` in a reviewed `/etc/sysctl.d/` file. Load it with `sysctl -p <that-file>`. Scope 3 prevents ptrace attachment until reboot. Apply zero hard/soft core limits to every fixture unit and process. Disable kernel/firmware/remote crash dumps and untrusted BPF/perf/debug or privileged observers. Verify effective controls after the reboot. Sleeping targets or empty guest swap alone do not establish physical-host guarantees.
@@ -98,18 +100,35 @@ sudo docker --host=unix:///var/run/docker.sock image inspect "$image" --format '
 
 ### Pre-material preflight and evidence
 
-Run the following as the trusted host administrator on the selected physical machine. The initial block is read-only. An unavailable field or an unexpected exit stops the procedure. Use the actual delegated unit/scope paths to inspect controller propagation throughout the workload hierarchy. The Docker daemon can delegate OCI workloads into sibling systemd scopes. The process-level test below is necessary even when daemon configuration appears correct.
+Run the following as the trusted host administrator on the selected physical machine. The initial block reads host controls and writes only its private evidence under `/var/tmp`. Transfer that sealed record to the custodian after verifying the audit mount. An unavailable field or an unexpected exit stops the procedure. Use the actual delegated unit/scope paths to inspect controller propagation throughout the workload hierarchy. The Docker daemon can delegate OCI workloads into sibling systemd scopes. The process-level test below is necessary even when daemon configuration appears correct.
 
 ```sh
 set -eu
+umask 077
+capture=$(mktemp -d /var/tmp/lalapay-host-checks.XXXXXXXX)
+printf 'Host-check receipt %s\n' "$capture"
+exec > "$capture/checks.log" 2>&1
+finish_host_checks() {
+    rc=$?
+    trap - 0
+    set +x
+    printf '%s\n' "$rc" > "$capture/exit"
+    (cd "$capture" && sha256sum checks.log exit > SHA256SUMS)
+    exit "$rc"
+}
+trap finish_host_checks 0
+set -x
 test "$(id -u)" = 0
 test "$(dpkg --print-architecture)" = amd64
-test "$(systemd-detect-virt || :)" = none
+virt_rc=0
+virt=$(systemd-detect-virt) || virt_rc=$?
+test "$virt_rc" = 1
+test "$virt" = none
 test "$(stat -fc %T /sys/fs/cgroup)" = cgroup2fs
 for controller in memory pids; do grep -qw "$controller" /sys/fs/cgroup/cgroup.controllers; done
 test "$(docker --host=unix:///var/run/docker.sock info --format '{{.CgroupDriver}} {{.CgroupVersion}}')" = 'systemd 2'
 awk 'NR==1 && $1=="Filename" {header=1} END {exit !(header && NR==1)}' /proc/swaps
-grep -qw nohibernate /proc/cmdline
+awk '{for (i=1;i<=NF;i++) if ($i=="nohibernate") found=1} END {exit !found}' /proc/cmdline
 test "$(cat /proc/sys/kernel/yama/ptrace_scope)" = 3
 test "$(cat /proc/sys/fs/suid_dumpable)" = 0
 test "$(cat /proc/sys/kernel/core_pattern)" = /dev/null
@@ -139,17 +158,18 @@ umask 077
 repo=/opt/lalapay-fixture
 rev=fa6dca343b1abc84e0a26edfedd393442a51dc52
 test "$(git -C "$repo" rev-parse HEAD)" = "$rev"
-test -z "$(git -C "$repo" status --porcelain)"
+working_state=$(git -C "$repo" status --porcelain=v1 --untracked-files=all)
+test -z "$working_state"
 proof=$(mktemp -d /srv/lalapay-audit/preflight.XXXXXXXX)
 mkdir -m 700 "$proof/client"
 seal_capture() {
     status=$?
-    trap - EXIT
+    trap - 0
     printf '%s\n' "$status" > "$proof/assessment.exit"
     (cd "$proof" && find . -type f ! -name SHA256SUMS -print0 | LC_ALL=C sort -z | xargs -0 -r sha256sum > SHA256SUMS)
     exit "$status"
 }
-trap seal_capture EXIT
+trap seal_capture 0
 cd "$repo"
 printf '%s\n' "$rev" > "$proof/commit.txt"
 uname -srvmo > "$proof/kernel.txt"
