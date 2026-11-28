@@ -22,3 +22,5 @@ This is a non-normative compact reconciliation, not a supervisor acceptance reco
 ## Integrated worktree checkpoint
 
 This branch includes approved main merge 4572fbf848b22715c2ecae764a19a7ad8e0cb467. PR #1 documents the accepted documentation-only historical comparison limitation. The predecessor archive remains outstanding. Independent Foundation runs on 54912b0 returned 1. Five lanes passed, two failed and three were blocked. The owner selected the PostgreSQL 17.12 design for preparation. Qualified adoption and run approvals remain open. [Branch evidence](../supervision/requests/S1A/FOUNDATION-QUALIFICATION-20261128.md)
+
+The latest fixed Foundation replay at 999b083 returned exit 1 in both environments, with five lanes passed, two failed and three blocked. Separate live hosted Composer attempts passed for the exact repaired lock. The integrated PostgreSQL precheck found three unenforced process/cgroup limits. [Stage history](../delivery/engineering/E00/EXECUTION.md) and [qualified review request](../supervision/source-amendments/SUP-G004-A-QUALIFICATION-DECISION-DRAFT.md).
