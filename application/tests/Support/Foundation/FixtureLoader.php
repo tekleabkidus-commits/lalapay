@@ -24,12 +24,13 @@ final readonly class FixtureLoader
         if ($this->context->currentOrNull() !== null || $this->db->transactionLevel() !== 0) {
             throw new \LogicException('Fixture load must start in a clean top-level execution.');
         }
-        $identity = $this->db->selectOne('SELECT current_database() AS database, current_user AS role, session_user AS session_role', [], false);
-        if (!is_object($identity) || ($identity->database ?? null) !== $expectedDisposableDatabase
-            || ($identity->role ?? null) !== $qualifiedLoaderRole || ($identity->session_role ?? null) !== $qualifiedLoaderRole) {
-            throw new \LogicException('Fixture connection identity differs from the qualified execution plan.');
-        }
-        return $this->db->transaction(function () use ($references): array {
+        return $this->db->transaction(function () use ($expectedDisposableDatabase, $qualifiedLoaderRole, $references): array {
+            // Verify the session that actually owns this transaction, including after a reconnect at BEGIN.
+            $identity = $this->db->selectOne('SELECT current_database() AS database, current_user AS role, session_user AS session_role', [], false);
+            if (!is_object($identity) || ($identity->database ?? null) !== $expectedDisposableDatabase
+                || ($identity->role ?? null) !== $qualifiedLoaderRole || ($identity->session_role ?? null) !== $qualifiedLoaderRole) {
+                throw new \LogicException('Fixture connection identity differs from the qualified execution plan.');
+            }
             // Catalog setup belongs to qualified global provisioning, with its own
             // truthful SaaS-scope audit. This loader cannot silently create/alter it.
             $currency = $this->db->selectOne("SELECT code, minor_units FROM public.currencies WHERE code = 'ETB' AND minor_units = 2 AND enabled = TRUE", [], false);

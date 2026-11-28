@@ -164,6 +164,30 @@ final class FoundationProofTest extends TestCase
         }
     }
 
+    public function test_loader_validates_write_session_inside_transaction_before_catalog_or_tenant_work(): void
+    {
+        $context = new TenantContext();
+        $began = false;
+        $db = $this->createMock(ConnectionInterface::class);
+        $db->method('transactionLevel')->willReturn(0);
+        $db->expects(self::once())->method('transaction')->with(self::isCallable(), 1)
+            ->willReturnCallback(static function ($operation) use (&$began) {
+                $began = true;
+                return $operation();
+            });
+        $db->expects(self::once())->method('selectOne')->willReturnCallback(
+            static function ($sql, $bindings, $useReadPdo) use (&$began) {
+                self::assertTrue($began);
+                self::assertStringContainsString('session_user', $sql);
+                self::assertFalse($useReadPdo);
+                return (object) ['database' => 'synthetic_disposable', 'role' => 'fixture_loader', 'session_role' => 'other_role'];
+            }
+        );
+        $db->expects(self::never())->method('insert');
+        $this->expectExceptionMessage('Fixture connection identity differs from the qualified execution plan.');
+        (new FixtureLoader($db, $context))->load('synthetic_disposable', 'fixture_loader', $this->command());
+    }
+
     public function test_fresh_fixture_loader_creates_only_tenants_with_truthful_creation_audits_and_clears_context(): void
     {
         $context = new TenantContext(); $command = $this->command(); $selects = 0; $audits = 0;
