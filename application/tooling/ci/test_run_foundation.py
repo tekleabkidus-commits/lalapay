@@ -66,7 +66,7 @@ class FoundationRunnerTests(unittest.TestCase):
         directory = self.out / 'scans' / 'synthetic'; directory.mkdir(parents=True)
         path = directory / 'run.json'
         lane = next(l for l in plan(self.root, self.out) if l.name == 'dependency_audit')
-        names = ['composer-lock-validation', 'composer-install', 'npm-ci', 'composer-audit', 'npm-audit', 'seeded-dependency-enforcement']
+        names = ['composer-lock-validation', 'composer-install', 'npm-ci', 'composer-audit', 'npm-audit', 'seeded-dependency-enforcement', 'frozen-frontend-comparison']
         for status, code in [('COMMAND_PASSED', 0), ('BLOCKED', 2), ('FAIL', 1)]:
             report = {'lane': lane.name, 'status': status, 'acceptance': 'NOT_GRANTED',
                       'results': [{'name': n, 'status': status} for n in names]}
@@ -78,6 +78,11 @@ class FoundationRunnerTests(unittest.TestCase):
         path.write_text(json.dumps(report))
         pointer = json.dumps({'lane': lane.name, 'status': 'COMMAND_PASSED', 'report': str(path)}).encode()
         self.assertEqual('FAIL', read_scan_result(lane, pointer, 0, self.out)['status'])
+        incomplete = {'lane': lane.name, 'status': 'COMMAND_PASSED', 'acceptance': 'NOT_GRANTED',
+                      'results': [{'name': n, 'status': 'COMMAND_PASSED'} for n in names if n != 'frozen-frontend-comparison']}
+        path.write_text(json.dumps(incomplete))
+        clean_pointer = json.dumps({'lane': lane.name, 'status': 'COMMAND_PASSED', 'report': str(path)}).encode()
+        self.assertEqual('FAIL', read_scan_result(lane, clean_pointer, 0, self.out)['status'])
         self.assertEqual('FAIL', read_scan_result(lane, b'not-json', 0, self.out)['status'])
         report['results'] *= 2; path.write_text(json.dumps(report))
         self.assertEqual('FAIL', read_scan_result(lane, pointer, 0, self.out)['status'])
