@@ -5,6 +5,8 @@ import json
 import os
 import platform
 import re
+import signal
+import time
 import shutil
 import sqlite3
 import subprocess
@@ -52,14 +54,29 @@ def run(args):
         entry["log"] = log.name
         save()
         with log.open("wb") as stream:
-            result = subprocess.run(argv, cwd=cwd, env=env, stdout=stream, stderr=subprocess.STDOUT)
-        entry.update(exit_code=result.returncode, sha256=digest(log))
+            remaining = deadline - time.monotonic()
+            if remaining <= 0:
+                entry.update(timed_out=True, started_process=False)
+                code = 124
+            else:
+                with subprocess.Popen(argv, cwd=cwd, env=env, stdout=stream,
+                                      stderr=subprocess.STDOUT, start_new_session=True) as child:
+                    try:
+                        code = child.wait(timeout=remaining)
+                    except subprocess.TimeoutExpired:
+                        os.killpg(child.pid, signal.SIGKILL)
+                        entry.update(timed_out=True, child_returncode=child.wait())
+                        code = 124
+        entry.update(exit_code=code, sha256=digest(log))
         save()
-        return result.returncode
+        return code
 
     save()
     if sys.version_info[:3] != (3, 14, 3) or not re.fullmatch("[a-f0-9]{40}", args.commit):
         raise ValueError("Use Python 3.14.3 and a full commit ID")
+    if subprocess.check_output(["git", "-C", repo, "rev-parse", "--is-shallow-repository"],
+                               text=True).strip() != "false":
+        raise ValueError("Full repository history is required")
     workflows = Path(".github/workflows")
     names = subprocess.check_output(["git", "-C", repo, "ls-tree", "--name-only",
                                      args.commit + ":.github/workflows"], text=True).splitlines()
@@ -73,6 +90,11 @@ def run(args):
             raise ValueError("Mandatory review workflow removed")
     passed = True
     for name in sorted(names):
+        blob = subprocess.check_output(["git", "-C", repo, "show", f"{args.commit}:{workflows}/{name}"])
+        if hashlib.sha256(blob).hexdigest() != PINS[name]:
+            raise ValueError(f"Unreviewed workflow bytes: {name}")
+        job_spec, = yaml.safe_load(blob)["jobs"].values()
+        deadline = time.monotonic() + job_spec["timeout-minutes"] * 60
         job = out / Path(name).stem
         job.mkdir()
         home, tmp, src, venv = (job / n for n in ("home", "temp", "src", "venv"))
@@ -87,6 +109,9 @@ def run(args):
             raise RuntimeError("Fetching exact object failed")
         if command(["git", "checkout", "--detach", args.commit], src, env):
             raise RuntimeError("Checkout failed")
+        if subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=src, env=env,
+                                   text=True).strip() != args.commit:
+            raise RuntimeError("Checkout identity mismatch")
         workflow = src / workflows / name
         if digest(workflow) != PINS[name]:
             raise ValueError(f"Unreviewed workflow bytes: {name}")
@@ -94,7 +119,7 @@ def run(args):
             raise RuntimeError("venv setup failed")
         env["PATH"] = str(venv / "bin") + ":" + os.defpath
         (job / "environment.json").write_text(json.dumps(env, indent=2))
-        job_spec, = yaml.safe_load(workflow.read_bytes())["jobs"].values()
+        report.setdefault("workflows", {})[name] = PINS[name]
         for argv in (["git", "show", "-s", "--format=%H %T %P", "HEAD"], ["git", "--version"],
                      ["bash", "--version"], ["python", "-VV"], ["python", "-m", "pip", "--version"]):
             if command(argv, src, env):
