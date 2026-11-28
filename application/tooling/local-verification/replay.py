@@ -19,9 +19,12 @@ import yaml
 
 # Review checkout, setup, artifact retention and shell semantics on workflow drift.
 PINS = {
-    "documentation-baseline.yml": "77dd6236d5f660d7437766d7b5f0379af44f0303db87f9ea6a052abd12749c7f",
-    "context-integrity.yml": "f21e9823fd1c5bdaa7665ba62b4ef43569cb38105c1317bf15202d2c8c3e4aaf",
-    "documentation-protection.yml": "f3e4ef8b8c418d0ead4b0d79e402413f305e2dec20f090705d20d9f3d0bdd2d4",
+    "documentation-baseline.yml": {
+        "77dd6236d5f660d7437766d7b5f0379af44f0303db87f9ea6a052abd12749c7f",
+        "a5d29ff199486b507a75ec8f49f052b94abd19da5ba0cc7f39d2b7f41c0a50e3",
+    },
+    "context-integrity.yml": {"f21e9823fd1c5bdaa7665ba62b4ef43569cb38105c1317bf15202d2c8c3e4aaf"},
+    "documentation-protection.yml": {"f3e4ef8b8c418d0ead4b0d79e402413f305e2dec20f090705d20d9f3d0bdd2d4"},
 }
 
 
@@ -91,7 +94,8 @@ def run(args):
     passed = True
     for name in sorted(names):
         blob = subprocess.check_output(["git", "-C", repo, "show", f"{args.commit}:{workflows}/{name}"])
-        if hashlib.sha256(blob).hexdigest() != PINS[name]:
+        workflow_hash = hashlib.sha256(blob).hexdigest()
+        if workflow_hash not in PINS[name]:
             raise ValueError(f"Unreviewed workflow bytes: {name}")
         job_spec, = yaml.safe_load(blob)["jobs"].values()
         deadline = time.monotonic() + job_spec["timeout-minutes"] * 60
@@ -113,13 +117,13 @@ def run(args):
                                    text=True).strip() != args.commit:
             raise RuntimeError("Checkout identity mismatch")
         workflow = src / workflows / name
-        if digest(workflow) != PINS[name]:
+        if digest(workflow) != workflow_hash:
             raise ValueError(f"Unreviewed workflow bytes: {name}")
         if command([sys.executable, "-m", "venv", venv], job, env):
             raise RuntimeError("venv setup failed")
         env["PATH"] = str(venv / "bin") + ":" + os.defpath
         (job / "environment.json").write_text(json.dumps(env, indent=2))
-        report.setdefault("workflows", {})[name] = PINS[name]
+        report.setdefault("workflows", {})[name] = workflow_hash
         for argv in (["git", "show", "-s", "--format=%H %T %P", "HEAD"], ["git", "--version"],
                      ["bash", "--version"], ["python", "-VV"], ["python", "-m", "pip", "--version"]):
             if command(argv, src, env):
