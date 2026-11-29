@@ -1,14 +1,14 @@
 # Current observed state
 
-Index prepared 2026-11-29 from software `a1ecffa` and combined UI review `f214744`. Prior `d0fba51` covers SaaS portfolios and synchronous tenant reads. [Development PR #39](https://github.com/tekleabkidus-commits/lalapay/pull/39).
+Index prepared 2026-11-29 from software `1e7abfc` and combined UI review `c09c0cd`. Prior `1fb8885` covers SaaS Attention and file maintenance responses. [Development PR #40](https://github.com/tekleabkidus-commits/lalapay/pull/40).
 
-E0.05 delivers a correlated 503 envelope during bootable file-driver maintenance. True startup failures retain the native prerender boundary. The checked-in PHP suite passed 538 tests. [Application handoff](../delivery/engineering/E00/E0.05/EXECUTION.md).
+E0.02 stages publication by the Laravel module generator so failed or competing operations preserve the destination. The PHP suite passed 548 tests. [Engineering handoff](../delivery/engineering/E00/E0.02/EXECUTION.md).
 
-U0.03 adds a SaaS Attention tab with scoped last-request histories and separately authorized aggregate circuit health. The existing four apps remain on port 4350. [UI handoff](../delivery/ui/U00/U0.03/EXECUTION.md) · [Attention dashboard](../delivery/ui/U00/U0.03/saas-attention-lifecycle.png).
+U0.03 projects saved SaaS withdrawal reporting revisions and separates provider-finalized principal from confirmed exceptions. Tenant Backoffice verifies the consistency of individual statement rows and verified-zero snapshots. [UI handoff](../delivery/ui/U00/U0.03/EXECUTION.md) · [SaaS revision screen](../delivery/ui/U00/U0.03/saas-withdrawal-statement-revisions.png).
 
 Earlier Foundation work covers HTTP correlation, queue callbacks and unsigned artifact evidence. Manual failure from a still-bound job retains its documented deletion/overlap limitation. [Previous integration checkpoint](../supervision/monitoring/FOUNDATION-WITHDRAWAL-FOLLOWUP-20261129.md). E0 and U0 remain in progress. G004 retains the dedicated-host candidate and the proposed service path. After qualification, real PostgreSQL tests require separate authorization. [Provider metadata](https://github.com/tekleabkidus-commits/lalapay/blob/b3ace8bae2969cf9f036d273b9c07bc40150c10a/supervision/source-amendments/g004-service-reviews/available-provider-metadata.md) · [Service proposal](https://github.com/tekleabkidus-commits/lalapay/pull/30).
 
-Next U0 candidate under domains/20 §8 is a corrected reporting revision that separates provider-finalized withdrawals from unfinalized exceptions. Use independently supplied aggregate totals, source and reporting period. Keep unrelated tenant and portfolio captures separate and omit tenant transaction rows.
+Next U0 candidate under frontend/02 §§2–3 and domains/05 §3 is an Agent Portal float snapshot for one authorized agent, tenant, currency and revision. Display the owner-supplied Balance, Reserved for assigned deposits, Locked pending confirmation and Available now amounts. Cover stale, unavailable and identity changes. Client financial calculation, posting, funding and transactions remain outside this candidate.
 
 | Area | Observed state |
 | --- | --- |

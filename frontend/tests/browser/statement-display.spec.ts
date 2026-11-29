@@ -124,3 +124,70 @@ test('historical time rejects inconsistent late pages and admits a matching retr
  await expect(section.getByRole('row',{name:/WD-LOCAL-04/})).toBeVisible();
  await expect(value(section,statementCopy.zone)).toHaveText('Africa/Addis_Ababa');
 });
+
+test('withdrawal rows and whole totals reject contradictory supplied outcomes and money',async({page})=>{
+ const section=await open(page,'unavailable');
+ const root=statementFixtures.final.pages[0],confirmed=root.rows[0],cancelled=statementFixtures.final.pages[1].rows[1];
+ const invalid=[
+  {rows:[{...confirmed,providerFinality:null}]},
+  {rows:[{...cancelled,providerFinality:'FINALIZED'}]},
+  {rows:[{...cancelled,providerFinality:'NONE'}]},
+  {rows:[{...confirmed,confirmed:'1999.99'}]},
+  {rows:[{...cancelled,confirmed:'0.01'}]},
+  {rows:[{...confirmed,requested:'2000.0',confirmed:'2000.0'}]},
+  {rows:[{...confirmed,requested:'00000000000002000.00',confirmed:'00000000000002000.00'}]},
+  {totals:{...root.totals,providerFinalized:'6000.000'}},
+  {totals:{...root.totals,confirmed:'0.00'}},
+  {totals:{...root.totals,providerFinalized:'0.00'}},
+  {totals:{...root.totals,providerUnfinalized:'00.00'}},
+  {totals:{...root.totals,providerUnfinalized:'8000.00'}},
+  {totals:{...root.totals,cancelled:'-2000.00'}}
+ ];
+ for(const [index,changes] of invalid.entries()){
+  const heading='Invalid withdrawal statement '+index;
+  await update(page,{case:'final',patch:{lineage:'bad-withdrawal-'+index,pages:[{...root,...changes}]},copy:{heading}});
+  await expect(section.getByRole('heading',{name:heading})).toBeVisible();
+  await expect(section.getByText(statementCopy.noPreview,{exact:true})).toBeVisible();
+  await expect(section.locator('.statement-totals,table,time')).toHaveCount(0);
+  await update(page,{case:'open',patch:{preview:{...statementFixtures.open.preview,...changes}}});
+  await expect(section.getByText(statementCopy.openState,{exact:true})).toBeVisible();
+  await expect(section.getByText(statementCopy.noPreview,{exact:true})).toBeVisible();
+  await expect(section.locator('.statement-totals,table')).toHaveCount(0);
+ }
+ await update(page,{case:'final',patch:{currency:'USD',lineage:'not-enabled-for-v1'}});
+ await expect(section.getByText(statementCopy.unavailableState,{exact:true}).first()).toBeVisible();
+ await expect(section.locator('.statement-totals,table')).toHaveCount(0);
+});
+
+test('zero activity requires every supplied whole amount to be zero',async({page})=>{
+ const section=await open(page,'unavailable'),empty=statementFixtures.zero.pages[0];
+ for(const field of ['requested','confirmed','cancelled','providerFinalized','providerUnfinalized']){
+  const bad={...empty,totals:{...empty.totals,[field]:'0.01'}};
+  await update(page,{case:'zero',patch:{lineage:'contradictory-zero-'+field,pages:[bad]},copy:{heading:field}});
+  await expect(section.getByRole('heading',{name:field,exact:true})).toBeVisible();
+  await expect(section.getByText(statementCopy.noPreview,{exact:true})).toBeVisible();
+  await expect(section.getByText(statementCopy.noActivity,{exact:true})).toHaveCount(0);
+  await update(page,{case:'closing',patch:{preview:bad}});
+  await expect(section.getByText(statementCopy.closingBody,{exact:true})).toBeVisible();
+  await expect(section.locator('.statement-totals,table')).toHaveCount(0);
+ }
+ await update(page,{case:'zero',patch:{pages:[{...empty,totals:{...empty.totals,providerUnfinalized:'000.00'}}]}});
+ await expect(section.getByText(statementCopy.noActivity,{exact:true})).toBeVisible();
+ await expect(value(section,statementCopy.unfinalized)).toHaveText('0.00 ETB');
+});
+
+test('valid padded withdrawal amounts survive a contradictory continuation and admit its valid retry',async({page})=>{
+ const section=await open(page,'missingPage'),continuation=statementFixtures.final.pages[1];
+ await next(section).click();
+ await update(page,{patch:{pages:[{...continuation,rows:[{...continuation.rows[1],providerFinality:'FINALIZED'}]}]}});
+ await expect(section.getByText(statementCopy.pageUnavailable,{exact:true})).toBeVisible();
+ await expect(section.getByRole('table')).toHaveCount(0);
+ await expect(value(section,statementCopy.confirmed)).toHaveText('8,000.00 ETB');
+ await update(page,{patch:{pages:[{...continuation,rows:[
+  {...continuation.rows[0],requested:'0000000000002000.00'},
+  {...continuation.rows[1],confirmed:'000.00'}
+ ]}]}});
+ await expect(section.getByRole('row',{name:/WD-LOCAL-04/})).toContainText('Not finalized');
+ await expect(section.getByRole('row',{name:/WD-LOCAL-05/})).toContainText('Not applicable');
+ await expect(section.getByRole('row',{name:/WD-LOCAL-04/})).toContainText('2,000.00 ETB');
+});

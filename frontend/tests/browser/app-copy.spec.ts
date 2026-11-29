@@ -22,6 +22,12 @@ for(const app of ['backoffice','saas-admin','iframe-checkout'])for(const width o
   const portfolio=page.getByRole('region',{name:doubled('Business performance'),exact:true});
   await expect(portfolio.getByRole('combobox',{name:doubled('Portfolio example')})).toBeVisible();
   await expect(portfolio.getByRole('heading',{name:doubled('Onboarded tenants'),exact:true})).toBeVisible();
+  const example=portfolio.getByRole('combobox',{name:doubled('Portfolio example')});
+  await example.selectOption('statementCorrected');
+  await expect(portfolio.getByRole('heading',{name:doubled('Withdrawal statement revisions')})).toBeVisible();
+  await portfolio.getByRole('combobox',{name:doubled('Statement revision')}).selectOption('1');
+  await expect(portfolio.getByText(doubled('Historical publication'),{exact:true})).toBeVisible();
+  await example.selectOption('current');
   await portfolio.getByRole('tab',{name:doubled('Attention'),exact:true}).click();
   await expect(portfolio.getByRole('heading',{name:doubled('Last production request'),exact:true})).toBeVisible();
   await portfolio.getByRole('tab',{name:doubled('Commercial performance')}).click();
