@@ -17,7 +17,10 @@ export function formatReceiptAmounts(deposit: ConfirmedDeposit) {
   return {requested: formatMoney(requested, currency), credited: formatMoney(credited, currency)};
 }
 
-const statusTitle = {submitted: 'submittedTitle', confirming: 'confirmingTitle', confirmed: 'confirmedTitle'} as const;
+const statusTitle = {
+  submitted: 'submittedTitle', confirming: 'confirmingTitle', confirmed: 'confirmedTitle',
+  paymentNotFound: 'paymentNotFoundTitle', paymentWindowExpired: 'paymentWindowExpiredTitle',
+} as const;
 export function DepositStatus({deposit, stale, t}: {deposit: DepositPreview; stale: boolean; t: Translate}) {
   const amounts = deposit.status === 'confirmed' ? formatReceiptAmounts(deposit) : null;
   const unavailable = deposit.status === 'confirmed' && !amounts;
@@ -28,6 +31,15 @@ export function DepositStatus({deposit, stale, t}: {deposit: DepositPreview; sta
       <p>{t('submittedAt')} <time dateTime={deposit.submittedAt}>{formatTimestamp(deposit.submittedAt, 'UTC')} UTC</time></p>
     </>}
     {deposit.status === 'confirming' && <p>{t(stale ? 'lastKnownConfirming' : 'confirmingDescription')}</p>}
+    {deposit.status === 'paymentNotFound' && <>
+      <p>{t(stale ? 'lastKnownNotFound' : 'paymentNotFoundDescription')}</p>
+      <p>{t('paymentNotFoundHelp')}</p>
+    </>}
+    {deposit.status === 'paymentWindowExpired' && <>
+      <p>{t(stale ? 'lastKnownWindowExpired' : 'paymentWindowExpiredDescription')}</p>
+      <p>{t('paidAfterWindowHelp')}</p>
+      <p>{t('unpaidAfterWindowHelp')}</p>
+    </>}
     {unavailable && <p>{t('receiptAmountsUnavailable')}</p>}
     {deposit.status === 'confirmed' && amounts && <>
       {stale && <p>{t('lastKnownConfirmed')}</p>}

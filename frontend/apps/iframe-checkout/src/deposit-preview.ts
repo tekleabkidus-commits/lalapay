@@ -1,7 +1,7 @@
 // App-owned synthetic player projections. They are neither wire DTOs nor instructions to move money.
 export type DepositPreview =
   | {status: 'submitted'; observedAt: string; submittedAt: string}
-  | {status: 'confirming'; observedAt: string}
+  | {status: 'confirming' | 'paymentNotFound' | 'paymentWindowExpired'; observedAt: string}
   | {status: 'confirmed'; observedAt: string; requested: string | null; credited: string | null; currency: string; method: string};
 
 const confirmed = {
@@ -16,4 +16,6 @@ export const depositPreviews = {
   confirmedDownward: {...confirmed, credited: '500.00'},
   confirmedUpward: {...confirmed, credited: '1500.00'},
   missingReceipt: {...confirmed, credited: null},
+  paymentNotFound: {status: 'paymentNotFound', observedAt: '2026-09-10T10:06:00Z'},
+  paymentWindowExpired: {status: 'paymentWindowExpired', observedAt: '2026-09-10T10:15:00Z'},
 } as const satisfies Record<string, DepositPreview>;
