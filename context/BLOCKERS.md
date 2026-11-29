@@ -5,7 +5,7 @@ The owner accepted the unavailable predecessor comparison for documentation inte
 | Gate | Owner / required closure |
 | --- | --- |
 | Repository integration and provenance | Supervisor/qualified owners: documentation integration and accessible workspaces verified at 4572fbf; signed operational provenance and target environment ownership still require evidence. |
-| Environment and database | Engineering + qualified infrastructure owner: selected isolated PostgreSQL 17.12 design; qualified source approval, effective no-swap/hibernation and tracing controls, TLS, credential storage, role mapping and bounded run authority outstanding. All 18 database cases remain unrun. |
+| Environment and database | PostgreSQL 17.12 is selected for isolated development. Signed G004-A authorities and an attested Debian host are unavailable. The private host decision package consolidates the physical/KVM alternatives, independent audit custody and exact pre-material checks. FX01–13 and all PG01–18 remain unrun. |
 | E0/E1/E2 scope | Supervisor/normative owners: explicit decision; no unauthorized E1 dispatch or security gate bypass. |
 | Foundation CI/artifacts | Engineering + runner owner: actual repository/diff/history and current frontend/backend release artifacts, required security integration checks and target runtime compatibility. |
 | Deployment and health | Qualified owner: authorized non-production deployment, readiness/failure behavior, rollback and N−1 evidence. |
