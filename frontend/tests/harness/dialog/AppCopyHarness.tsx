@@ -1,5 +1,7 @@
 import {ERROR_CATALOG,STATE_FIXTURES,problemFallbackCopy,type ProblemCopyPack,type StateCopyPack} from '@lalapay/api-client';
 import {App as Agent} from '../../../apps/agent-portal/src/App';
+import {agentFloatExamples, type AgentFloatView} from '../../../apps/agent-portal/src/agent-float';
+import {floatCopy} from '../../../apps/agent-portal/src/FloatOverview';
 import {appCopy as agentCopy} from '../../../apps/agent-portal/src/app-copy';
 import {interactionCopy} from '../../../apps/agent-portal/src/interaction-copy';
 import {useEffect,useState} from 'react';
@@ -20,8 +22,18 @@ const expandedStates:StateCopyPack=Object.fromEntries(STATE_FIXTURES.map(f=>[f.i
 /** Test-only prop replacement; no tenant-language/runtime pack provider is asserted. */
 export function AppCopyHarness(){
  const params=new URLSearchParams(location.search),[expanded,setExpanded]=useState(params.has('expanded'));
+ const [floatView,setFloatView]=useState<AgentFloatView|null|undefined>(()=>params.has('floatReads')?agentFloatExamples.current:undefined);
+ useEffect(()=>{
+   if(!params.has('floatReads')) return;
+   const read=(event:Event)=>{
+     const update=(event as CustomEvent<{example:keyof typeof agentFloatExamples;patch?:Partial<AgentFloatView>}>).detail;
+     setFloatView(update ? {...agentFloatExamples[update.example],...update.patch} : null);
+   };
+   window.addEventListener('fixture-float-read',read);
+   return ()=>window.removeEventListener('fixture-float-read',read);
+ },[params.has('floatReads')]);
  const [title,setTitle]=useState<string|undefined>();const pack=(copy:Record<string,string>)=>({...expanded?expand(copy):{},...title===undefined?{}:{documentTitle:title}});
  useEffect(()=>{const update=(event:Event)=>setTitle((event as CustomEvent<{title?:string}>).detail.title);window.addEventListener('fixture-title-update',update);return()=>window.removeEventListener('fixture-title-update',update);},[]);
  useEffect(()=>{const toggle=()=>setExpanded(value=>!value);window.addEventListener('fixture-copy-toggle',toggle);return()=>window.removeEventListener('fixture-copy-toggle',toggle);},[]);
- return <DesignSystemCopyProvider pack={expanded?expand(componentCopy):{}}>{params.get('appcopy')==='agent-portal'?<Agent copyPack={pack(agentCopy)} interactionCopyPack={expanded?expand(interactionCopy):{}} problemCopy={expanded?expandedProblems:{}} stateCopy={expanded?expandedStates:{}}/>:params.get('appcopy')==='backoffice'?<Backoffice copyPack={pack(backofficeCopy)} supportCopyPack={expanded?expand(recoveryLookupCopy):{}}/>:params.get('appcopy')==='saas-admin'?<Administration copyPack={pack(adminCopy)} portfolioCopyPack={expanded?expand(portfolioText):{}}/>:<Checkout copyPack={pack(checkoutCopy)}/>}</DesignSystemCopyProvider>;
+ return <DesignSystemCopyProvider pack={expanded?expand(componentCopy):{}}>{params.get('appcopy')==='agent-portal'?<Agent copyPack={pack(agentCopy)} floatView={floatView} floatCopyPack={expanded?expand(floatCopy):{}} interactionCopyPack={expanded?expand(interactionCopy):{}} problemCopy={expanded?expandedProblems:{}} stateCopy={expanded?expandedStates:{}}/>:params.get('appcopy')==='backoffice'?<Backoffice copyPack={pack(backofficeCopy)} supportCopyPack={expanded?expand(recoveryLookupCopy):{}}/>:params.get('appcopy')==='saas-admin'?<Administration copyPack={pack(adminCopy)} portfolioCopyPack={expanded?expand(portfolioText):{}}/>:<Checkout copyPack={pack(checkoutCopy)}/>}</DesignSystemCopyProvider>;
 }
