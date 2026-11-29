@@ -77,7 +77,7 @@ test('checkout sample cutoff closes at equality and accepted references do not e
   await instructions.getByRole('combobox',{name:'Sample transaction reference'}).selectOption('first');
   await page.clock.fastForward(300000); await expect(instructions.getByRole('timer')).toHaveText('00:00');
   await expect(submit).toHaveCount(0); await expect(instructions).toContainText('Reference entry is closed');
-  await instructions.getByRole('button',{name:'View separate expired example'}).click();
+  await instructions.getByRole('button',{name:'View recorded expiry example'}).click();
   await expect(page.getByRole('heading',{name:'Payment window expired'})).toBeVisible();
   await state.selectOption('depositInstructions'); await enter.click();
   await instructions.getByRole('combobox',{name:'Sample transaction reference'}).selectOption('second');

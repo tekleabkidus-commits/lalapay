@@ -1,6 +1,6 @@
 import {compareUtcTimestamps, formatMoney, tryFormatTimestamp} from '@lalapay/shared-utils';
 
-export type DepositState = 'AWAITING_PAYMENT' | 'PAYMENT_SUBMITTED' | 'CONFIRMED';
+export type DepositState = 'AWAITING_PAYMENT' | 'PAYMENT_SUBMITTED' | 'CONFIRMED' | 'EXPIRED' | 'PAYMENT_NOT_FOUND';
 interface Receipt {
   tenant:string;
   reference:string;
@@ -23,6 +23,13 @@ export interface StaffDeposit {
   submittedAt?:string;
   deadline?:string;
   receipt?:Receipt;
+  closure?:{
+    tenant:string;
+    reference:string;
+    state:'EXPIRED'|'PAYMENT_NOT_FOUND';
+    at:string;
+    paymentDeadline?:string;
+  };
 }
 export interface DepositWindow {
   realm:'tenant'|'saas';
@@ -65,6 +72,16 @@ function validObservation(row:StaffDeposit, view:DepositWindow) {
     || row.currency!=='ETB' || !amount(row.requested) || !utc(row.assignedAt)
     || compareUtcTimestamps(row.assignedAt,view.observedAt)>0) return false;
 
+  if (row.state==='EXPIRED' || row.state==='PAYMENT_NOT_FOUND') {
+    const event=row.closure;
+    if (!event || event.tenant!==row.tenant || event.reference!==row.reference || event.state!==row.state
+      || row.receipt!==undefined || row.deadline!==undefined || !occursBetween(event.at,row.assignedAt,view.observedAt)) return false;
+    if (row.state==='EXPIRED') return view.grants.includes('deposits.view_expired') && row.submittedAt===undefined
+      && occursBetween(event.paymentDeadline,row.assignedAt,event.at);
+    return view.grants.includes('deposits.view_payment_not_found') && event.paymentDeadline===undefined
+      && occursBetween(row.submittedAt,row.assignedAt,event.at);
+  }
+  if (row.closure!==undefined) return false;
   if (row.state==='CONFIRMED') {
     const receipt=row.receipt;
     return view.grants.includes('deposits.view_confirmed') && row.deadline===undefined
