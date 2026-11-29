@@ -14,7 +14,7 @@ describe('tenant Agent administration profiles', () => {
   it.each([current, zero])('binds selection to its own staff-read observation', context => {
     const child = vi.fn(() => 'selected detail');
     const html = renderToStaticMarkup(createElement(AgentAdminProfiles, {context, children: child}));
-    expect(child).toHaveBeenCalledExactlyOnceWith(context);
+    expect(child).toHaveBeenCalledExactlyOnceWith(context, context === current ? first : second);
     expect(html).toContain(context === current ? first.maskedIdentity : second.maskedIdentity);
     expect(html).not.toContain(context === current ? second.maskedIdentity : first.maskedIdentity);
     expect(html).not.toContain(context.agent);
