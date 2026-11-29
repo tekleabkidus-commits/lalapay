@@ -4,6 +4,11 @@ import {interactiveTargets,undersizedTargets} from './target-audit';
 const doubled=(text:string)=>`${text} ${text}`;
 for(const app of ['backoffice','saas-admin','iframe-checkout'])for(const width of [390,800,1280])test(`existing ${app} copy ${width}px: real 2x packs preserve states and controls`,async({page},testInfo)=>{
  await page.setViewportSize({width:1280,height:900});await page.emulateMedia({reducedMotion:'reduce'});await page.goto(`http://127.0.0.1:4320/?appcopy=${app}&expanded`);
+ if(app==='backoffice'){
+  await expect(page.getByRole('button',{name:'Next saved page',exact:true})).toBeVisible();
+  await expect(page.getByRole('textbox',{name:doubled('Deposit reference'),exact:true})).toBeVisible();
+  await expect(page.getByRole('combobox',{name:doubled('Support lookup example'),exact:true})).toBeVisible();
+ }
  const controls=()=>page.locator(interactiveTargets).evaluateAll(nodes=>nodes.map(n=>n.getAttribute('aria-label')||n.textContent));
  const desktop=await controls();await page.setViewportSize({width,height:900});expect(await controls()).toEqual(desktop);
  const title=app==='backoffice'?'Consequences before confirmation':app==='saas-admin'?'Availability is part of the number':'Your payment, clearly explained';await expect(page.getByRole('heading',{level:1})).toHaveText(doubled(title));
