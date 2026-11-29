@@ -14,9 +14,44 @@ export function formatMoney(amount: string | null, currency: string, locale = 'e
   const fractional = fraction === undefined ? '' : separator + [...fraction].map(d => digits.format(Number(d))).join('');
   return `${negative ? '−' : ''}${formatter.format(BigInt(whole))}${fractional} ${currency}`;
 }
+export function isCalendarDate(day: string): boolean {
+  if (typeof day !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(day)) return false;
+  const date = new Date(day + 'T00:00:00Z');
+  return Number.isFinite(date.getTime()) && date.toISOString().slice(0, 10) === day;
+}
+
+function parseUtcTimestamp(utc: string) {
+  const match = typeof utc === 'string' &&
+    /^(\d{4}-\d{2}-\d{2})T(\d{2}):([0-5]\d)(?::([0-5]\d)(?:\.(\d+))?)?(?:Z|\+00:00)$/.exec(utc);
+  if (!match || !isCalendarDate(match[1])) throw new Error('UTC timestamp required');
+  const [, day, hour, minute, second = '00', fraction = ''] = match;
+  if (hour === '24' && (minute !== '00' || second !== '00' || /[1-9]/.test(fraction))) {
+    throw new Error('Invalid end of day');
+  }
+  const wholeSecondMs = Date.parse(day + 'T' + hour + ':' + minute + ':' + second + 'Z');
+  if (!Number.isFinite(wholeSecondMs)) throw new Error('UTC timestamp required');
+  return {wholeSecondMs, fraction: fraction.replace(/0+$/, '')};
+}
+
+/** Compare UTC instants without rounding away a supplied fractional second. */
+export function compareUtcTimestamps(left: string, right: string): number {
+  const a = parseUtcTimestamp(left), b = parseUtcTimestamp(right);
+  if (a.wholeSecondMs !== b.wholeSecondMs) return a.wholeSecondMs - b.wholeSecondMs;
+  return a.fraction < b.fraction ? -1 : a.fraction > b.fraction ? 1 : 0;
+}
+
 export function formatTimestamp(utc: string, timeZone: string, locale = 'en-ET'): string {
-  if (!/Z$/.test(utc) || Number.isNaN(Date.parse(utc))) throw new Error('UTC timestamp required');
-  return new Intl.DateTimeFormat(locale, {timeZone, dateStyle:'medium',timeStyle:'short'}).format(new Date(utc));
+  if (typeof timeZone !== 'string' || !timeZone || /^[+-]/.test(timeZone)) {
+    throw new Error('Named timezone required');
+  }
+  const {wholeSecondMs} = parseUtcTimestamp(utc);
+  return new Intl.DateTimeFormat(locale, {timeZone, dateStyle:'medium',timeStyle:'short'}).format(wholeSecondMs);
+}
+/** A missing or malformed server time has no local substitute. */
+export function tryFormatTimestamp(utc: string | undefined, timeZone: string, locale = 'en-ET'): string | null {
+  if (utc === undefined) return null;
+  try { return formatTimestamp(utc, timeZone, locale); }
+  catch { return null; }
 }
 export function safeExternalUrl(value: string): string | null {
   try { const url = new URL(value); return ['https:', 'tel:', 'mailto:'].includes(url.protocol) ? url.href : null; } catch { return null; }

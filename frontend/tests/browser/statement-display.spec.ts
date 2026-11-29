@@ -62,3 +62,65 @@ for(const width of [390,800,1280])test(`statement expanded copy at ${width} keep
  await page.setViewportSize({width,height:900});await page.emulateMedia({reducedMotion:'reduce'});await page.goto(`${url}/?statement=corrected&expanded`);const section=page.locator('#statement-display-examples'),second=section.getByRole('button',{name:'View revision 2 View revision 2',exact:true});await second.focus();await page.keyboard.press('Enter');await expect(section.getByRole('status')).toHaveText('Page 1 of 2 Page 1 of 2');const nextPage=section.getByRole('button',{name:`${statementCopy.next} ${statementCopy.next}`,exact:true});await nextPage.focus();await page.keyboard.press('Enter');await expect(section.getByRole('status')).toHaveText('Page 2 of 2 Page 2 of 2');const previousPage=section.getByRole('button',{name:`${statementCopy.previous} ${statementCopy.previous}`,exact:true});await previousPage.focus();await page.keyboard.press('Enter');await expect(section.getByRole('status')).toHaveText('Page 1 of 2 Page 1 of 2');
  expect(await undersizedTargets(page)).toEqual([]);expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);const result=await new AxeBuilder({page}).include('#statement-display-examples').withTags(['wcag2a','wcag2aa','wcag21aa']).analyze();expect(result.violations.filter(v=>['serious','critical'].includes(v.impact??''))).toEqual([]);await section.screenshot({path:info.outputPath(`statement-${width}.png`)});
 });
+test('historical time rejects invalid Final periods and publication dates',async({page})=>{
+ const section=await open(page,'unavailable');
+ for(const [index,patch] of [
+  {day:'2026-02-30'},
+  {windowTo:statementFixtures.final.windowFrom},
+  {windowFrom:'2026-09-08T20:59:59.000009Z',windowTo:'2026-09-08T20:59:59.000008Z'},
+  {timeZone:'+03:00'},
+  {windowTo:'2026-09-09T00:15:00.000001Z'},
+  {pages:statementFixtures.final.pages.map(p=>({...p,publishedAt:'2026-02-30T00:00:00Z'}))}
+ ].entries()){
+  await update(page,{case:'final',patch:{...patch,lineage:'invalid-period-'+index}});
+  await expect(section.getByText(statementCopy.unavailableState,{exact:true}).first()).toBeVisible();
+  await expect(section.getByText(statementCopy.noPreview,{exact:true})).toBeVisible();
+  await expect(section.locator('.statement-totals,table,time')).toHaveCount(0);
+ }
+});
+test('historical time preserves supplied short long and submillisecond periods',async({page})=>{
+ const section=await open(page,'unavailable');
+ for(const [day,from,to] of [
+  ['2026-03-08','2026-03-08T05:00:00Z','2026-03-09T04:00:00Z'],
+  ['2026-11-01','2026-11-01T04:00:00Z','2026-11-02T05:00:00Z'],
+  ['2026-11-02','2026-11-02T05:00:00.000008Z','2026-11-02T05:00:00.000009Z']
+ ]){
+  const publishedAt=to;
+  await update(page,{case:'final',patch:{day,timeZone:'America/New_York',windowFrom:from,windowTo:to,pages:statementFixtures.final.pages.map(p=>({...p,publishedAt}))}});
+  await expect(value(section,statementCopy.window)).toHaveText(from+' → '+to);
+  await expect(section.locator('time')).toHaveAttribute('datetime',publishedAt);
+  await expect(value(section,statementCopy.confirmed)).toHaveText('8,000.00 ETB');
+ }
+});
+test('historical time gates provisional data and contradictory publication states',async({page})=>{
+ const section=await open(page,'unavailable');
+ for(const publication of ['OPEN','CLOSING','UNAVAILABLE']){
+  await update(page,{case:'final',patch:{publication,timeZone:'',preview:statementFixtures.open.preview,lineage:'contradiction-'+publication}});
+  await expect(section.getByText(statementCopy.noPreview,{exact:true})).toBeVisible();
+  await expect(value(section,statementCopy.zone)).toHaveCount(0);
+  await expect(section.locator('.statement-totals,table,time')).toHaveCount(0);
+  await update(page,{patch:{timeZone:'UTC'}});
+  await expect(value(section,statementCopy.zone)).toHaveText('UTC');
+  await expect(section.locator('time')).toHaveCount(0);
+  await expect(section.getByText(statementCopy.finalState,{exact:true})).toHaveCount(0);
+  if(publication!=='UNAVAILABLE')await expect(section.getByText(statementCopy.provisional,{exact:true})).toBeVisible();
+ }
+});
+test('historical time rejects inconsistent late pages and admits a matching retry',async({page})=>{
+ const section=await open(page,'missingPage');
+ await next(section).click();
+ const continuation=statementFixtures.final.pages[1];
+ for(const [index,patch] of [
+  {timeZone:'UTC'}, {windowFrom:'2026-09-07T21:00:00.000001Z'},
+  {pages:[{...continuation,publishedAt:'2026-09-09T00:15:00.000001Z'}]}
+ ].entries()){
+  const heading='Historical statement '+index;
+  await update(page,{case:'final',patch:{pages:[continuation],...patch},copy:{heading}});
+  await expect(section.getByRole('heading',{name:heading})).toBeVisible();
+  await expect(section.getByText(statementCopy.pageUnavailable,{exact:true})).toBeVisible();
+  await expect(section.getByRole('table')).toHaveCount(0);
+ }
+ await update(page,{case:'final',patch:{pages:[{...continuation,publishedAt:'2026-09-09T00:15:00.000000Z'}]}});
+ await expect(section.getByRole('row',{name:/WD-LOCAL-04/})).toBeVisible();
+ await expect(value(section,statementCopy.zone)).toHaveText('Africa/Addis_Ababa');
+});

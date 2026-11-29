@@ -17,7 +17,7 @@ export const depositCopy={
  verifiedExact:'I verified this exact amount arrived in my account.',verifiedCustom:'I verified this received amount arrived in my account.',verifiedPnf:'I verified that no matching payment arrived.',
  audit:'This local review sends no command or audit event. A live action requires current authorization and an audit record.',cancel:'Cancel',confirm:'Complete local deposit review',
  result:'The {reference} interaction was reviewed locally. No deposit confirmation or financial action was submitted.',resultLabel:'Deposit review result',
- available:'Supplied Available',limit:'Supplied limit',bound:'Supplied bound',resets:'Resets at {time}',
+ available:'Supplied Available',limit:'Supplied limit',bound:'Supplied bound',resets:'Resets at {time}',resetUnavailable:'Reset time unavailable',
  cashFacts:'Use exact, different-amount or payment-not-found actions only when they match verified cash facts.',
  rejectedReserve:'The original reserved amount remains unchanged in this rejected example.',
  support:'If the higher amount was received, contact support with evidence. Do not confirm a false smaller amount, claim no payment, or split the same receipt to evade the cap.',

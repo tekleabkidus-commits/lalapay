@@ -3,6 +3,7 @@ from __future__ import annotations
 import argparse,hashlib,json,os,re,shutil,stat,subprocess,sys,uuid
 from pathlib import Path
 from datetime import datetime,timezone
+from install_gitleaks import scanner_profile
 from scan_policy import InvalidReport,composer_result,npm_result,gitleaks_result,aggregate
 
 HERE=Path(__file__).resolve().parent
@@ -127,9 +128,10 @@ def dependency_audit(workspace,out):
     return rows
 
 def gitleaks_tool(workspace,out):
-    path=workspace/PIN['gitleaks']['current_local_path']
-    if os.name!='nt' or not path.is_file():raise InvalidReport('Pinned scanner executable unavailable for this runtime profile')
-    if sha(path.read_bytes())!=PIN['gitleaks']['windows_executable_sha256']:raise InvalidReport('Scanner identity differs')
+    _, relative, _, expected = scanner_profile(PIN['gitleaks'])
+    path=workspace/relative
+    if not path.is_file():raise InvalidReport('Pinned scanner executable unavailable for this runtime profile')
+    if sha(path.read_bytes())!=expected:raise InvalidReport('Scanner identity differs')
     code,raw,_=run_command([str(path),'version'],out,out,'gitleaks-version')
     if code!=0 or raw.decode().strip()!=PIN['gitleaks']['version']:raise InvalidReport('Scanner version differs')
     return path
@@ -189,22 +191,23 @@ def scan_git_scopes(workspace,out,executable,diff_base):
     head=raw.decode().strip()
     # Read only path metadata before allowing a repository-wide scan. Rejected
     # task inputs must never enter a scanner just because a future Git tree exists.
-    code,paths,_=run_command([git,'log','--all','--format=','--name-only','-z'],workspace,out,'git-history-paths',private=True)
+    code,paths,_=run_command([git,'log','--all','--format=','--no-renames','--name-only','-z'],workspace,out,'git-history-paths',private=True)
     forbidden=('interactive-demo/','work/lalapay-demo.tar.gz')
-    if code!=0 or any(line.lstrip('\n').replace('\\','/').lower().startswith(forbidden) for line in paths.decode('utf-8',errors='strict').split('\0')):
-        return [{'name':name,'status':'BLOCKED','reason':'Repository scope is unavailable or includes explicitly rejected inputs'} for name in ('repository-history','diff')]
     rows=[]
-    result=guarded_secret_command(executable,['git',str(workspace),'--log-opts=--all'],workspace,[workspace],out,'repository-history')
-    rows.append({'name':'repository-history','head':head,**result});save(out/'repository-history.result.json',result)
+    if code!=0 or any(line.lstrip('\n').replace('\\','/').lower().startswith(forbidden) for line in paths.decode('utf-8',errors='strict').split('\0')):
+        rows.append({'name':'repository-history','status':'BLOCKED','reason':'Repository scope is unavailable or includes explicitly rejected inputs'})
+    else:
+        result=guarded_secret_command(executable,['git',str(workspace),'--log-opts=--all'],workspace,[workspace],out,'repository-history')
+        rows.append({'name':'repository-history','head':head,**result});save(out/'repository-history.result.json',result)
     if not diff_base or not re.fullmatch(r'[0-9a-f]{40}|[0-9a-f]{64}',diff_base):
         rows.append({'name':'diff','status':'BLOCKED','reason':'Exact existing diff-base commit identity has not been supplied'});return rows
     code,base_raw,_=run_command([git,'rev-parse','--verify',diff_base+'^{commit}'],workspace,out,'git-diff-base')
     if code!=0 or base_raw.decode().strip()!=diff_base:
         rows.append({'name':'diff','status':'BLOCKED','reason':'Provided diff-base commit is unavailable'});return rows
-    code,paths,_=run_command([git,'diff','--no-ext-diff','--no-textconv','--name-only','-z',diff_base,'--'],workspace,out,'git-diff-paths',private=True)
+    code,paths,_=run_command([git,'diff','--no-ext-diff','--no-textconv','--no-renames','--name-only','-z',diff_base,'--'],workspace,out,'git-diff-paths',private=True)
     if code!=0 or any(path.replace('\\','/').lower().startswith(forbidden) for path in paths.decode('utf-8',errors='strict').split('\0')):
         rows.append({'name':'diff','status':'BLOCKED','reason':'Diff scope is unavailable or includes explicitly rejected inputs'});return rows
-    code,patch,_=run_command([git,'diff','--no-ext-diff','--no-textconv',diff_base,'--'],workspace,out,'git-diff-input',private=True)
+    code,patch,_=run_command([git,'diff','--no-ext-diff','--no-textconv','--no-renames',diff_base,'--'],workspace,out,'git-diff-input',private=True)
     if code!=0:rows.append({'name':'diff','status':'FAIL','reason':'Actual Git diff generation failed'});return rows
     try:checked_ignore_state(out,[workspace])
     except (OSError,InvalidReport):
@@ -287,8 +290,17 @@ def files_in(target):
         result.extend(Path(directory)/name for name in files)
     return sorted(result)
 def secret_scan(workspace,out,diff_base=None):
-    executable=gitleaks_tool(workspace,out);front,front_rows=frontend_reference(workspace,out);rows=[]
-    targets=source_partitions(workspace/'application')+[front]
+    executable=gitleaks_tool(workspace,out)
+    rows=[]
+    targets=source_partitions(workspace/'application')
+    try:
+        front,_=frontend_reference(workspace,out)
+    except (InvalidReport, OSError):
+        front=None
+        rows.append({'name':'frozen-frontend-reference','status':'FAIL',
+                     'reason':'Required frozen frontend manifest or bytes unavailable or inconsistent'})
+    else:
+        targets.append(front)
     ci=workspace/'.github'
     if ci.is_dir():targets.append(ci)
     else:rows.append({'name':'ci-source','status':'BLOCKED','reason':'Required CI source scope absent'})
@@ -299,9 +311,9 @@ def secret_scan(workspace,out,diff_base=None):
             rows.append({'name':'empty-source-partition-'+str(index),'status':'BLOCKED','reason':'Empty required source partition'});continue
         before.extend(item(p,workspace) for p in files)
         rows.append(scan_target(executable,target,out,'source-'+str(index)))
-    artifacts=[front/'apps'/name/'dist' for name in ('agent-portal','backoffice','saas-admin','iframe-checkout')]
-    for index,target in enumerate(artifacts):
-        if not (target/'index.html').is_file():rows.append({'name':'artifact-'+str(index),'status':'BLOCKED','reason':'Required frontend artifact absent'});continue
+    for index,name in enumerate(('agent-portal','backoffice','saas-admin','iframe-checkout')):
+        target=front/'apps'/name/'dist' if front is not None else None
+        if target is None or not (target/'index.html').is_file():rows.append({'name':'artifact-'+str(index),'status':'BLOCKED','reason':'Required frontend artifact absent'});continue
         rows.append(scan_target(executable,target,out,'artifact-'+str(index)))
     rows.extend(scan_git_scopes(workspace,out,executable,diff_base))
     rows += [{'name':'current-frontend-build','status':'BLOCKED','reason':'Owner is changing041;039 snapshot scan does not establish current build/provenance'},

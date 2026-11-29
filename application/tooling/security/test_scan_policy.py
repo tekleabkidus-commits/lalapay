@@ -3,7 +3,8 @@ import copy,json,tempfile,unittest
 from pathlib import Path
 from unittest.mock import patch
 from scan_policy import InvalidReport,composer_result,npm_result,gitleaks_result,aggregate
-from scan_gates import source_partitions,files_in,run_command,scan_target,scan_git_scopes,expected_secret_detection
+from install_gitleaks import scanner_profile
+from scan_gates import PIN, secret_scan, source_partitions,files_in,run_command,scan_target,scan_git_scopes,expected_secret_detection
 
 def npm_clean():
     return {'auditReportVersion':2,'vulnerabilities':{},'metadata':{'dependencies':{'total':2},
@@ -17,6 +18,60 @@ def secret_finding():
         'Secret':'never-issued-sensitive-value','Match':'never-issued-sensitive-value','CommitMessage':'raw-context'}
 
 class ScanPolicyTests(unittest.TestCase):
+    def test_scanner_profile_preserves_windows_and_pins_linux_x64(self):
+        for system, name in [('Windows','windows_x64.zip'), ('Linux','linux_x64.tar.gz')]:
+            with self.subTest(system=system), patch('platform.system',return_value=system), patch('platform.machine',return_value='AMD64'):
+                suffix,path,archive,executable=scanner_profile(PIN['gitleaks'])
+                self.assertEqual(suffix,name)
+                self.assertTrue(path.startswith('work/scans/tools/'))
+                self.assertRegex(archive,r'^[a-f0-9]{64}$')
+                self.assertRegex(executable,r'^[a-f0-9]{64}$')
+        with patch('platform.machine',return_value='aarch64'), self.assertRaises(ValueError):
+            scanner_profile(PIN['gitleaks'])
+
+    def test_missing_frozen_reference_fails_and_retains_other_scopes(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root=Path(directory)
+            app=root/'application'
+            app.mkdir()
+            (app/'example.txt').write_text('public fixture')
+            out=root/'evidence'
+            out.mkdir()
+            with (patch('scan_gates.gitleaks_tool',return_value=root/'unused'),
+                  patch('scan_gates.scan_target',return_value={'name':'source-0','status':'COMMAND_PASSED'}) as target,
+                  patch('scan_gates.scan_git_scopes',return_value=[]),
+                  patch('scan_gates.secret_negative_control',return_value={'name':'seeded-secret-enforcement','status':'COMMAND_PASSED'})):
+                rows=secret_scan(root,out)
+            target.assert_called_once()
+            status={row['name']:row['status'] for row in rows}
+            self.assertEqual(status['frozen-frontend-reference'],'FAIL')
+            for index in range(4):
+                self.assertEqual(status[f'artifact-{index}'],'BLOCKED')
+            self.assertEqual(aggregate(rows),'FAIL')
+
+    def test_rejected_history_keeps_independently_scoped_diff(self):
+        base='a'*40
+        head='b'*40
+        for name, expected in [('application/README.md','COMMAND_PASSED'), ('interactive-demo/README.md','BLOCKED')]:
+            with self.subTest(name=name), tempfile.TemporaryDirectory() as directory:
+                root=Path(directory);out=root/'out';out.mkdir()
+                replies=[(0,head.encode(),{}),(0,b'interactive-demo/README.md\0',{}),
+                         (0,base.encode(),{}),(0,name.encode()+b'\0',{}),(0,b'sample diff',{})]
+                with (patch('scan_gates.shutil.which',return_value='git'),
+                      patch('scan_gates.run_command',side_effect=replies) as invoke,
+                      patch('scan_gates.guarded_secret_command',return_value={'status':'COMMAND_PASSED'}) as scan):
+                    rows=scan_git_scopes(root,out,root/'unused',base)
+                self.assertEqual([(r['name'],r['status']) for r in rows],
+                                 [('repository-history','BLOCKED'),('diff',expected)])
+                self.assertIn('--no-renames',invoke.call_args_list[3].args[0])
+                if expected=='BLOCKED':
+                    scan.assert_not_called()
+                    self.assertEqual(invoke.call_count,4)
+                else:
+                    scan.assert_called_once()
+                    self.assertEqual(scan.call_args.args[1],['stdin'])
+                    self.assertEqual(scan.call_args.kwargs['input_bytes'],b'sample diff')
+
     def test_valid_actual_schemas_can_pass(self):
         self.assertEqual('COMMAND_PASSED',composer_result({'advisories':[],'abandoned':[]},0)['status'])
         self.assertEqual('COMMAND_PASSED',npm_result(npm_clean(),0)['status'])
