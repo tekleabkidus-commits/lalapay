@@ -31,7 +31,7 @@ function ReviewDetails({sample, t, change, confirm}: {sample: Sample; t: Transla
   </>;
 }
 
-export function DestinationReview({t, showProcessing}: {t: Translate; showProcessing: () => void}) {
+export function DestinationReview({t, showProcessing, showHold}: {t: Translate; showProcessing: () => void; showHold: () => void}) {
   const [step, setStep] = useState<Step>({screen: 'choose', sample: null});
   const heading = useRef<HTMLHeadingElement>(null);
   const previousScreen = useRef(step.screen);
@@ -42,7 +42,7 @@ export function DestinationReview({t, showProcessing}: {t: Translate; showProces
 
   const title = step.screen === 'choose' ? 'chooseDestination' : step.screen === 'review' ? 'reviewDestination' : 'sampleReviewComplete';
   return <section className="destination-review" aria-label={t('destinationPreview')}>
-    <h2 ref={heading} tabIndex={-1}>{t(title)}</h2>
+    <h2 ref={heading} tabIndex={-1} data-journey-heading>{t(title)}</h2>
     {step.screen === 'choose' && <>
       <p>{t('chooseFictionalDetails')}</p>
       <ChoiceField label={t('sampleDestination')} value={step.sample ?? ''}
@@ -62,6 +62,7 @@ export function DestinationReview({t, showProcessing}: {t: Translate; showProces
     {step.screen === 'receipt' && <>
       <p>{t('localReviewReceipt')}</p>
       <dl className="withdrawal-times"><div><dt>{t('sampleEnding')}</dt><dd>{samples[step.sample].ending}</dd></div></dl>
+      <Button onClick={showHold}>{t('openHoldSample')}</Button>
       <Button onClick={showProcessing}>{t('openProcessingExample')}</Button>
     </>}
   </section>;

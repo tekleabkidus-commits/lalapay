@@ -202,3 +202,18 @@
 
 .checkout-preview .sample-copy-actions { display: flex; flex-wrap: wrap; gap: 0 8px; }
 .checkout-preview .sample-copy-actions button { flex: 1 1 175px; }
+
+.checkout-preview .hold-spinner {
+  display: inline-block;
+  vertical-align: -.12em;
+  width: 1em;
+  height: 1em;
+  margin-inline-end: .6em;
+  border: 2px solid currentColor;
+  border-inline-end-color: transparent;
+  border-radius: 50%;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .checkout-preview .hold-spinner { animation: checkout-hold-spin 1.2s linear infinite; }
+}
+@keyframes checkout-hold-spin { to { transform: rotate(1turn); } }

@@ -5,6 +5,7 @@ import tarfile
 from tempfile import TemporaryDirectory
 from pathlib import Path, PurePosixPath
 from datetime import datetime,timezone
+import frontend_candidate
 from install_gitleaks import scanner_profile
 from scan_policy import InvalidReport,composer_result,npm_result,gitleaks_result,aggregate
 
@@ -470,6 +471,63 @@ def scan_backend_candidate(workspace, out, executable):
     save(out/'backend-built-artifact.result.json', result)
     return result
 
+def scan_frontend_candidate(workspace, out, executable):
+    tools_dir = workspace/'work/scans/tools/frontend-build'
+    release = {'status': 'BLOCKED', 'reason': 'Intended frontend release and signed build provenance unavailable'}
+    local = {'status': 'BLOCKED', 'reason': 'Pinned offline Node distribution and npm cache required', 'apps': []}
+
+    def command(label, argv, stdin=None):
+        code, raw, _ = run_command(argv, workspace, out, 'frontend-candidate-' + label,
+                                   input_bytes=stdin, private=True, timeout=600)
+        if label == 'offline-build':
+            # Only the fixed wrapper may emit rows. Never retain arbitrary output from build scripts.
+            steps = []
+            for line in raw.splitlines():
+                match = re.fullmatch(rb'(npm-ci|agent-portal|backoffice|saas-admin|iframe-checkout) (\d+) ([0-9a-f]{64})', line)
+                if match:
+                    name, exit_code, log_hash = match.groups()
+                    steps.append({'name': name.decode('ascii'), 'exit_code': int(exit_code),
+                                  'log_sha256': log_hash.decode('ascii')})
+            save(out/'frontend-candidate-steps.json', steps)
+        if code != 0:
+            raise InvalidReport('Candidate command failed: ' + label)
+        return raw
+
+    try:
+        if tools_dir.resolve() != tools_dir or (tools_dir/frontend_candidate.NODE_ARCHIVE).is_symlink() or (tools_dir/'npm-cache').is_symlink():
+            raise InvalidReport('Linked frontend tool input')
+        if sys.platform.startswith('linux') and (tools_dir/frontend_candidate.NODE_ARCHIVE).exists() and (tools_dir/'npm-cache').exists():
+            with TemporaryDirectory(dir=out) as tmp:
+                front, identity = frontend_candidate.build(workspace, Path(tmp), tools_dir, PIN, command,
+                                                          verify_workspace_layout)
+                local['build'] = identity
+                for app in frontend_candidate.APPS:
+                    label = 'frontend-local-' + app
+                    dist = front/'apps'/app/'dist'
+                    try:
+                        files = frontend_candidate.artifact_files(dist)
+                        scan = scan_target(executable, dist, out, label)
+                        scan['files'] = files
+                        scan['files_sha256'] = sha(json.dumps(files, sort_keys=True, separators=(',', ':')).encode())
+                        if frontend_candidate.artifact_files(dist) != files:
+                            scan.update(status='FAIL', reason='Built files changed during scan')
+                    except (OSError, ValueError, KeyError, TypeError):
+                        scan = {'name': label, 'status': 'FAIL', 'reason': 'Incomplete or unscannable current build'}
+                    local['apps'].append(scan)
+                head = command('final-revision', ['git', '--no-replace-objects', 'rev-parse', '--verify', 'HEAD^{commit}'])
+                if head.strip().decode('ascii') != identity['revision']:
+                    raise InvalidReport('Workspace revision changed during candidate verification')
+                local['status'] = aggregate(local['apps'])
+                del local['reason']
+    except (OSError, ValueError, KeyError, TypeError, AttributeError) as error:
+        local.update(status='FAIL', reason=str(error) if isinstance(error, InvalidReport)
+                     else 'Frontend build or artifact verification failed', error_type=type(error).__name__)
+    result = {'name': 'current-frontend-build', 'status': aggregate([local, release]),
+              'local_candidate': local, 'intended_release': release}
+    save(out/'current-frontend-build.result.json', result)
+    return result
+
+
 def secret_scan(workspace,out,diff_base=None):
     executable=gitleaks_tool(workspace,out)
     rows=[]
@@ -497,13 +555,12 @@ def secret_scan(workspace,out,diff_base=None):
         if target is None or not (target/'index.html').is_file():rows.append({'name':'artifact-'+str(index),'status':'BLOCKED','reason':'Required frontend artifact absent'});continue
         rows.append(scan_target(executable,target,out,'artifact-'+str(index)))
     rows.extend(scan_git_scopes(workspace,out,executable,diff_base))
-    rows += [{'name':'current-frontend-build','status':'BLOCKED','reason':'Owner is changing041;039 snapshot scan does not establish current build/provenance'},
-             scan_backend_candidate(workspace,out,executable)]
+    rows += [scan_frontend_candidate(workspace,out,executable), scan_backend_candidate(workspace,out,executable)]
     for row in before:
         path=workspace/row['path']
         if not path.is_file() or sha(path.read_bytes())!=row['sha256']:rows.append({'name':'source-preservation','status':'FAIL','reason':'Scanned input changed during execution'});break
     save(out/'secret-inputs.json',{'files':before,'excluded_application_roots':['vendor','storage','.phpstan-cache','.phpunit.cache','.git','node_modules','bootstrap/cache'],
-        'scope':'Backend source partitions including environment files if present; identified frozen frontend source/dist; CI files. This manifest covers source inputs. Backend package scan and intended release identity are recorded in backend-built-artifact.result.json.'})
+        'scope':'Backend source partitions including environment files if present; identified frozen frontend source/dist; CI files. This manifest covers source inputs. Current local builds and separate release holds are recorded in current-frontend-build.result.json and backend-built-artifact.result.json.'})
     rows.append(secret_negative_control(workspace,out,executable))
     return rows
 
