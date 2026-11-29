@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Providers;
 
 use App\Kernel\Correlation\CorrelationId;
+use App\Kernel\Correlation\RequestCorrelationScope;
 use App\Kernel\Secrets\EnvironmentPlane;
 use App\Kernel\Secrets\ReferenceEncrypter;
 use App\Kernel\Secrets\SecretAccessAuditor;
@@ -16,7 +17,6 @@ use App\Kernel\Secrets\UnavailableSecretAccessAuditor;
 use App\Kernel\Secrets\UnavailableSecretStore;
 use Illuminate\Contracts\Foundation\Application;
 use Illuminate\Contracts\Config\Repository;
-use Illuminate\Http\Request;
 use Illuminate\Support\ServiceProvider;
 use Illuminate\Support\Str;
 
@@ -36,12 +36,12 @@ final class SecretsServiceProvider extends ServiceProvider
                 $app->make(SecretResolver::class), $config->get('secrets.app_key_reference'),
                 $config->get('secrets.previous_key_references', []),
                 static function () use ($app): SecretAccessContext {
-                    $request = $app->bound('request') ? $app->make('request') : null;
-                    $tracking = $request instanceof Request ? $request->attributes->get(CorrelationId::class) : null;
+                    $request = RequestCorrelationScope::activeRequest($app);
+                    $tracking = $request?->attributes->get(CorrelationId::class);
                     if ($tracking instanceof CorrelationId) {
                         return new SecretAccessContext('framework.encryption', $tracking);
                     }
-                    $id = $request instanceof Request ? $request->attributes->get('correlation_id') : null;
+                    $id = $request?->attributes->get('correlation_id');
                     $correlation = is_string($id) && CorrelationId::accepts($id) ? $id : (string) Str::uuid();
                     return new SecretAccessContext('framework.encryption', $correlation);
                 },

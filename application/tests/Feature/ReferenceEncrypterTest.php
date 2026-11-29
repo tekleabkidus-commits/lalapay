@@ -15,7 +15,12 @@ use App\Kernel\Secrets\SecretValue;
 use Illuminate\Contracts\Encryption\DecryptException;
 use Illuminate\Contracts\Encryption\Encrypter;
 use Illuminate\Contracts\Encryption\StringEncrypter;
+use Illuminate\Contracts\Http\Kernel;
+use Illuminate\Foundation\Events\Terminating;
+use Illuminate\Foundation\Http\Events\RequestHandled;
+use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
+use Illuminate\Support\Str;
 use Tests\TestCase;
 
 final class ReferenceEncrypterTest extends TestCase
@@ -66,6 +71,56 @@ final class ReferenceEncrypterTest extends TestCase
             self::assertSame([], $auditor->records);
         }
         self::assertSame(5, $store->reads);
+    }
+
+    public function test_reused_encrypter_audits_only_active_http_work_under_its_request_id(): void
+    {
+        [, $auditor] = $this->fixtures();
+        $this->registerEncryptionProbe();
+        $encrypter = $this->app->make(StringEncrypter::class);
+        $this->app['events']->listen(Terminating::class, static fn () => $encrypter->encryptString('termination fixture'));
+        $kernel = $this->app->make(Kernel::class);
+        foreach (['corr-encryption-first', 'corr-encryption-second'] as $id) {
+            $request = Request::create('/__test/encryption', server: ['HTTP_X_CORRELATION_ID' => $id]);
+            $response = $kernel->handle($request);
+            self::assertSame(200, $response->getStatusCode());
+            $kernel->terminate($request, $response);
+            self::assertSame($request, $this->app->make('request'));
+            $ciphertext = $encrypter->encryptString('separate operation');
+            self::assertSame('separate operation', $encrypter->decryptString($ciphertext));
+            $ids = array_column($auditor->records, 'correlation_id');
+            self::assertCount(4, $ids);
+            self::assertSame([$id, $id], array_slice($ids, 0, 2));
+            self::assertTrue(Str::isUuid($ids[2]));
+            self::assertTrue(Str::isUuid($ids[3]));
+            self::assertNotSame($ids[2], $ids[3]);
+            $auditor->records = [];
+        }
+    }
+
+    public function test_unavailable_secret_audit_releases_the_id_when_request_handling_escapes(): void
+    {
+        [, $auditor] = $this->fixtures(false);
+        $this->registerEncryptionProbe();
+        $failure = new \RuntimeException('Synthetic request-handled failure.');
+        $this->app['events']->listen(RequestHandled::class, static fn () => throw $failure);
+        $id = '_corr-escaped-encryption';
+        $request = Request::create('/__test/encryption', server: ['HTTP_X_CORRELATION_ID' => $id]);
+        try {
+            $this->app->make(Kernel::class)->handle($request);
+            self::fail('The request listener must throw.');
+        } catch (\RuntimeException $caught) {
+            self::assertSame($failure, $caught);
+        }
+        try {
+            $this->app->make(StringEncrypter::class)->encryptString('separate failure');
+            self::fail('The unavailable store must deny encryption.');
+        } catch (SecretUnavailableException $caught) {
+            self::assertSame('Secret is unavailable.', $caught->getMessage());
+        }
+        self::assertSame(['UNAVAILABLE', 'UNAVAILABLE'], array_column($auditor->records, 'outcome'));
+        self::assertSame($id, $auditor->records[0]['correlation_id']);
+        self::assertTrue(Str::isUuid($auditor->records[1]['correlation_id']));
     }
 
     public function test_unavailable_store_records_the_request_id_even_when_it_starts_with_punctuation(): void
