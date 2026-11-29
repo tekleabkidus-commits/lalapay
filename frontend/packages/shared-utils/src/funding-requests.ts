@@ -42,13 +42,15 @@ export function displayFundingRequest(scope:FundingScope,row:FundingRequestRow) 
     rejection={reason:row.rejection.reason,resubmittable:row.rejection.resubmittable};
   } else if (row.rejection!==null) return null;
   const amount=formatMoney(row.amount.replace(/^0+(?=\d)/,''),scope.currency);
-  let execution=null;
+  let execution:{entryType:'ADMIN_TOPUP'|'ADMIN_DEDUCTION';amount:string;operationReference:string;executedAt:string}|null=null;
   if (row.status==='EXECUTED') {
     // This profile uses the documented interim cash-out dual threshold. Expiry returns the request to review.
     if (row.kind==='CASHOUT' && timeline.at(-2)?.status!=='APPROVED') return null;
     const receipt=row.execution,entry=receipt?.postedEntry;
     if (!receipt || !entry || receipt.entryId!==entry.id || receipt.requestReference!==row.reference
-      || receipt.operationReference!=='FFR-'+row.reference || receipt.executedAt!==timeline.at(-1)?.at || entry.postedAt!==receipt.executedAt
+      || receipt.operationReference!=='FFR-'+row.reference || !tryFormatTimestamp(receipt.executedAt,'UTC')
+      || !tryFormatTimestamp(entry.postedAt,'UTC') || compareUtcTimestamps(receipt.executedAt,timeline.at(-1)!.at)!==0
+      || compareUtcTimestamps(entry.postedAt,receipt.executedAt)!==0
       || entry.tenant!==scope.tenant || entry.agent!==scope.agent || entry.account!==scope.account || entry.currency!==scope.currency
       || entry.minorUnits!==scope.minorUnits || !tryFormatTimestamp(entry.asOf,'UTC') || compareUtcTimestamps(entry.asOf,scope.asOf)>0) return null;
     const posting=displayPostedLedgerRow(entry,entry);
