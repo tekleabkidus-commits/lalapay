@@ -43,6 +43,35 @@ final class TenantJobTest extends TestCase
         self::assertNull($this->app->make(TenantContext::class)->currentOrNull());
     }
 
+    public function test_jobs_keep_the_selected_record_when_an_owner_reuses_its_cursor(): void
+    {
+        $record = 12;
+        $reference = 'invoice-A';
+        $ids = ['record_id' => &$record, 'reference_id' => &$reference];
+        $first = new RecordedJob(31, $ids);
+        $record = 13;
+        $reference = 'invoice-B';
+        $second = new RecordedJob(31, $ids);
+
+        $this->message($first)->fire();
+        $this->message($second)->fire();
+        self::assertSame([
+            [31, ['record_id' => 12, 'reference_id' => 'invoice-A']],
+            [31, ['record_id' => 13, 'reference_id' => 'invoice-B']],
+        ], JobRecorder::$handled);
+        self::assertNull($this->app->make(TenantContext::class)->currentOrNull());
+    }
+
+    public function test_reconstructed_job_owns_its_validated_scalar_values(): void
+    {
+        $id = 12;
+        $wire = ['tenant_id' => 31, 'schema_version' => 2, 'reference_id' => 'invoice-A', 'record_id' => &$id];
+        $job = (new \ReflectionClass(RecordedJob::class))->newInstanceWithoutConstructor();
+        $job->__unserialize($wire);
+        $id = 13;
+        self::assertSame(12, $job->__serialize()['record_id']);
+    }
+
     public function test_exception_clears_scope_and_next_legitimate_command_can_run(): void
     {
         $context = $this->app->make(TenantContext::class);
