@@ -130,6 +130,42 @@ final class LogEventBoundaryTest extends TestCase
         }
     }
 
+    public static function correlationHeaders(): iterable
+    {
+        yield 'missing' => [null];
+        yield 'invalid' => ['short'];
+        yield 'accepted' => ['corr-early-copy-fixture'];
+    }
+
+    #[DataProvider('correlationHeaders')]
+    public function test_early_request_copy_and_problem_response_share_the_edge_correlation(?string $incoming): void
+    {
+        $request = Request::create('/absent');
+        if ($incoming !== null) {
+            $request->headers->set('X-Correlation-Id', $incoming);
+        }
+        $earlyId = null;
+        $this->app->rebinding('request', static function ($app, Request $bound) use ($request, &$earlyId): void {
+            if ($bound === $request) {
+                $earlyId ??= CorrelationId::forRequest($bound->duplicate())->value;
+            }
+        });
+        $kernel = $this->app->make(Kernel::class);
+        $response = $kernel->handle($request);
+        $kernel->terminate($request, $response);
+
+        $edgeId = $response->headers->get('X-Correlation-Id');
+        self::assertTrue(CorrelationId::accepts($edgeId));
+        self::assertSame($edgeId, $earlyId);
+        self::assertSame($edgeId, $response->getData(true)['correlation_id']);
+        rewind($this->stream);
+        $diagnostic = json_decode(trim(stream_get_contents($this->stream)), true, flags: JSON_THROW_ON_ERROR);
+        self::assertSame($edgeId, $diagnostic['correlation_id']);
+        if ($incoming !== null && CorrelationId::accepts($incoming)) {
+            self::assertSame($incoming, $edgeId);
+        }
+    }
+
     public function test_bound_request_copy_finishes_with_its_owner_and_can_start_another_execution(): void
     {
         $ids = [];
