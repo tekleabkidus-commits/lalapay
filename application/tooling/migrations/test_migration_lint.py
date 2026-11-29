@@ -143,7 +143,8 @@ class MigrationRules(unittest.TestCase):
     def test_dynamic_unclassified_or_down_mutating_php_rejected(self):
         sql='CREATE TABLE IF NOT EXISTS audit_events (id BIGINT);';m=meta(sql)
         self.assertEqual([],ml.lint(sql,m,ml.php_wrapper(m['migration_id'])))
-        for php in [ml.php_wrapper(m['migration_id']).replace('DB::unprepared($sql);',"DB::unprepared(request('sql'));"),
+        for php in [ml.php_wrapper(m['migration_id']).replace('DB::unprepared($sql)', "DB::unprepared(request('sql'))"),
+                    ml.php_wrapper(m['migration_id']).replace("throw new RuntimeException('Migration SQL execution failed.');", "return;"),
                     ml.php_wrapper(m['migration_id']).replace("throw new LogicException('Forward-only migration; recover with a new reviewed migration.');", "DB::unprepared('DROP TABLE audit_events');")]:
             self.assertIn('MIG000',{e['rule'] for e in ml.lint(sql,m,php)})
         self.bad('DO $$ BEGIN EXECUTE dangerous_sql; END $$;','MIG000')

@@ -15,7 +15,9 @@ return new class extends Migration
         if ($sql === false) {
             throw new RuntimeException('Missing immutable migration SQL companion.');
         }
-        DB::unprepared($sql);
+        if (!DB::unprepared($sql)) {
+            throw new RuntimeException('Migration SQL execution failed.');
+        }
     }
 
     public function down(): void
