@@ -17,6 +17,7 @@ use Illuminate\Contracts\Foundation\MaintenanceMode;
 use Illuminate\Database\Eloquent\ModelNotFoundException;
 use Illuminate\Database\PostgresConnection;
 use Illuminate\Http\Exceptions\HttpResponseException;
+use Illuminate\Http\Exceptions\ThrottleRequestsException;
 use Illuminate\Routing\Middleware\SubstituteBindings;
 use Illuminate\Support\Facades\Gate;
 use Illuminate\Support\Facades\Route;
@@ -71,6 +72,17 @@ final class ErrorBoundaryTest extends TestCase
         yield 'secret access' => [new \App\Kernel\Secrets\SecretAccessDeniedException(self::SECRET), 500, 'INTERNAL_ERROR', false];
         yield 'no invented media code' => [new HttpException(415, self::SECRET), 500, 'INTERNAL_ERROR', false];
         yield 'rate limit' => [new HttpException(429, self::SECRET, null, ['Retry-After' => '60', 'X-Secret' => self::SECRET]), 429, 'RATE_LIMITED', true];
+        $throttled = new \Illuminate\Http\Response(self::SECRET, 429, ['Retry-After' => '60', 'X-Secret' => self::SECRET]);
+        yield 'rate limit from native header bag' => [
+            new ThrottleRequestsException(self::SECRET, null, $throttled->headers->all()), 429, 'RATE_LIMITED', true,
+        ];
+        yield 'rate limit from raw response' => [new HttpResponseException($throttled), 429, 'RATE_LIMITED', true];
+        yield 'multiple retry intervals' => [
+            new HttpException(429, self::SECRET, null, ['Retry-After' => ['60', '61']]), 500, 'INTERNAL_ERROR', false,
+        ];
+        yield 'zero throttle interval' => [
+            new HttpException(429, self::SECRET, null, ['Retry-After' => ['0']]), 500, 'INTERNAL_ERROR', false,
+        ];
         yield 'throttle does not accept date' => [new HttpException(429, self::SECRET, null, ['Retry-After' => 'Sun, 06 Nov 1994 08:49:37 GMT']), 500, 'INTERNAL_ERROR', false];
         yield 'ambiguous case-variant service hints' => [new HttpException(503, self::SECRET, null, ['Retry-After' => '30', 'retry-after' => '60']), 503, 'SERVICE_UNAVAILABLE', true];
         yield 'unrelated status ignores hint' => [new HttpException(403, self::SECRET, null, ['Retry-After' => '5']), 403, 'FORBIDDEN', false];

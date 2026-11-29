@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <link rel="icon" href="data:,">
+  <title>Staff transfer observation</title>
+</head>
+<body>
+  <div id="root"></div>
+  <script type="module">
+    import {createElement} from 'react';
+    import {createRoot} from 'react-dom/client';
+    import {App} from '../../../apps/backoffice/src/App';
+    import {staffTransferCopy} from '../../../apps/backoffice/src/StaffTransfers';
+    import {staffTransferExamples} from '../../../apps/backoffice/src/staff-transfer-fixtures';
+
+    const root = createRoot(document.getElementById('root'));
+    const expanded = Object.fromEntries(Object.entries(staffTransferCopy).map(([key, value]) => [key, value + ' ' + value]));
+    function render(example) {
+      root.render(createElement(App, {transferView:staffTransferExamples[example], staffTransferCopyPack:expanded}));
+    }
+    render('earlier');
+    window.addEventListener('staff-transfer-observation', event => render(event.detail));
+  </script>
+</body>
+</html>
