@@ -40,6 +40,54 @@ class FoundationRunnerTests(unittest.TestCase):
         self.assertIn('reason', adjudicate('BLOCKED', 'FAIL', 'BLOCKED'))
         self.assertIn('reason', adjudicate('FAIL', 'FAIL', 'COMMAND_PASSED'))
 
+    def test_backend_local_success_requires_scanner_receipt_and_retained_build(self):
+        lane = self.fake_lane('secret_scan', scan_report=True)
+        directory = self.out/'scans'
+        build_dir = directory/'backend-candidate/build'
+        build_dir.mkdir(parents=True)
+        report = directory/'run.json'
+        profile = json.loads((Path(__file__).resolve().parents[1]/'security/toolchain.json').read_bytes())['backend_candidate']
+        archive = build_dir/'backend-runtime.tar.gz'
+        archive.write_bytes(b'fixture archive')
+        build = {**profile, 'provenance': 'LOCAL_UNSIGNED', 'revision': '1'*40, 'application_tree': '2'*40,
+                 'artifact': archive.name, 'artifact_sha256': sha(archive.read_bytes()), 'production_packages': 1,
+                 'composer_lock_sha256': sha(b'fixture lock')}
+        (build_dir/'artifact.json').write_text(json.dumps(build))
+        scan = {'status': 'COMMAND_PASSED', 'scanner_started': True, 'scanner_exit_code': 0,
+                'finding_count': 0, 'findings': []}
+        scanner = directory/'backend-local-candidate.result.json'
+        scanner.write_text(json.dumps(scan))
+        for label, field in [('revision', 'revision'), ('final-revision', 'revision'), ('tree', 'application_tree')]:
+            (directory/f'backend-candidate-{label}.stdout').write_text(build[field] + '\n')
+        success = {'exit_code': 0, 'failure_type': None}
+        for label in ('backend-local-candidate', 'backend-candidate-build'):
+            (directory/f'{label}.command.json').write_text(json.dumps(success))
+        (directory/'backend-candidate-lock.command.json').write_text(json.dumps({
+            **success, 'stdout_sha256': build['composer_lock_sha256']}))
+        local = {**scan, 'name': 'backend-local-candidate', 'regular_files': 12, 'build': build}
+
+        def parse(candidate):
+            rows = [{'name': 'backend-built-artifact', 'status': 'BLOCKED', 'local_candidate': candidate,
+                     'intended_release': {'status': 'BLOCKED'}}, {'name': 'diff', 'status': 'FAIL'}]
+            report.write_text(json.dumps({'lane': lane.name, 'status': 'FAIL', 'acceptance': 'NOT_GRANTED', 'results': rows}))
+            pointer = json.dumps({'lane': lane.name, 'status': 'FAIL', 'report': str(report)}).encode()
+            return read_scan_result(lane, pointer, 1, self.out)
+
+        self.assertIn('scan_results', parse(local))
+        self.assertIn('reason', parse({'status': 'COMMAND_PASSED'}))
+        for key, value in [('scanner_started', False), ('scanner_exit_code', False), ('findings', ['fixture']),
+                           ('regular_files', 0), ('build', {**build, 'revision': '3'*40})]:
+            with self.subTest(key=key):
+                self.assertIn('reason', parse({**local, key: value}))
+        scanner.write_text(json.dumps({**scan, 'scanner_exit_code': 20}))
+        self.assertIn('reason', parse(local))
+        scanner.write_text(json.dumps(scan))
+        archive.write_bytes(b'different archive')
+        self.assertIn('reason', parse(local))
+        archive.write_bytes(b'fixture archive')
+        (directory/'backend-candidate-final-revision.stdout').write_text('4'*40)
+        self.assertIn('reason', parse(local))
+
     def test_frontend_local_success_requires_four_complete_builds_and_never_releases(self):
         lane = self.fake_lane('secret_scan', scan_report=True)
         path = self.out/'scans'/'run.json'
