@@ -31,8 +31,9 @@ The database, identity and network components can be placed separately only with
 ## First no-material decision
 
 1. Obtain existing **public configuration metadata** for the candidate CI plane. Record service/plan, region, instance and direct versus pool capabilities, CA/public issuer, private route or approved ingress, secret manager product, identity trust/audience and per-role namespace policy. Accept provider documentation as capability information only. Never retrieve secret values, create principals or connect a database for this step.
-2. Identify the separate provisioning/cleanup authority and the externally durable, access-controlled audit custodian. Determine which events are acknowledged before release, how an independent controller enforces run expiry after runner loss, which database/secret backups retain data, who may restore them, and whether a restore can recreate reusable access. A built-in job log or a job's final cleanup step cannot prove these postconditions.
-3. Compare exactly those metadata with the decision table. Prefer the already entitled combination with the smallest managed trust boundary that meets every row. Reject configurations with an attached administrator password, shared broad service identity, public unauthenticated network path or unverifiable audit/retention. Maintain the existing r3 route as a fallback. Return a specific entitlement or control decision only if the comparison reveals one. Do not repeatedly request the unavailable host or reviewers.
+2. Pin the trusted workflow, every executed action and all repository code to reviewed revisions. A sibling step with job-level OIDC can request the same assertion. Either demonstrate enforced process-level separation and denial, or explicitly define the entire job as one principal and keep custody/provisioning in a separate boundary. Reject untrusted checkout/PR code and prove its inability to mint or exchange material. Apply the same challenge to shared environment roles on Laravel Cloud.
+3. Identify the separate provisioning/cleanup authority and the externally durable, access-controlled audit custodian. Determine which events are acknowledged before release, how an independent controller enforces run expiry after runner loss, which database/secret backups retain data, who may restore them, and whether a restore can recreate reusable access, and the final deadline and independent observation for deleting retained ciphertext. A built-in job log or a job's final cleanup step cannot prove these postconditions.
+4. Compare exactly those metadata with the decision table. Prefer the already entitled combination with the smallest managed trust boundary that meets every row. Reject configurations with an attached administrator password, shared broad service identity, public unauthenticated network path or unverifiable audit/retention. Maintain the existing r3 route as a fallback. Return a specific entitlement or control decision only if the comparison reveals one. Do not repeatedly request the unavailable host or reviewers.
 
 ## Execution boundary and evidence
 
@@ -54,11 +55,11 @@ Separately authorize the Foundation schema and actual transaction test slice aft
 
 The alternative applies directly to the frozen 2.1.0 documentation at qualification commit `eb060d174937b2d55a15ac83608129baca6f298a`. It proposes library 3.0.0 / CHG-0009, security/09 2.0.0, database/01 and 00-README 2.1.1 and 97 2.2.0. This is a separate candidate for the same unreleased change as r3. Select one coherent adoption delta. The discriminator is its exact content, not the semver alone. No file under the active documentation root is changed by this proposal branch.
 
-In a disposable checkout at the named baseline, use the reviewed project verification interpreter and run the following with ORIGINAL pointing at a separate unchanged 2.1.0 documentation directory.
+In a disposable checkout at the named baseline, use the reviewed project verification interpreter, set PATCH to the absolute path of the candidate patch from this proposal, and set ORIGINAL to a separate unchanged 2.1.0 documentation directory.
 
 ```sh
-git apply --check SUP-G004-SERVICE-ALTERNATIVE.patch
-git apply SUP-G004-SERVICE-ALTERNATIVE.patch
+git apply --check "$PATCH"
+git apply "$PATCH"
 python -B documentation/scripts/verify_documentation.py --root documentation --baseline "$ORIGINAL"
 ```
 
@@ -73,3 +74,5 @@ The full patch includes CHANGELOG, 00-README, 97, database/01, security/09, cano
 | E0.06 full generated candidate retrieval packet | `af7377d298ae5eeca463724fc6f03fb9db2509a92f22cb8ef335aae0e2bb4e8e` |
 
 The retrieval inventories contain 5,394 and 6,901 candidate units respectively, with zero unallocated IDs. They support source navigation. Reverse dependencies on E0.04/E0.05 and later identity, ledger, tenant, provider, release and UI joins retain their existing gates. Prepare a new run sheet only for an actually selected service and versioned contract.
+
+The database and security AI reviewers independently approved the final patch within documentary scope. Security required correcting the protected-verifier exception and database-backup wording before issuing this disposition. The infrastructure AI reviewer confirmed the conditional wording and called for the same-job identity and retention checks above. Independent review of service contracts, host evidence and actual controls remains pending.
