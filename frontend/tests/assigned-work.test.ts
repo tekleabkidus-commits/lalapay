@@ -22,6 +22,8 @@ describe('assigned work admission',()=>{
       changes(withdrawal,{record:{...withdrawal.record,scope:'removed'}}),changes(withdrawal,{assignmentVersion:'2'}),
       changes(withdrawal,{record:{...withdrawal.record,maskedDestination:'Unmasked'}}),changes(withdrawal,{minutesAtObservation:-1})];
     expect(assignedRows({...current,rows})).toEqual([]);
+    expect(assignedRows({...current,rows:[withdrawal,changes(withdrawal,{record:{...withdrawal.record,scope:'removed'}})]})).toEqual([]);
+    expect(assignedRows({...current,rows:[deposit,changes(deposit,{tenantId:'other'})]})).toHaveLength(1);
     expect(assignedRows({...current,rows:[deposit,deposit,withdrawal]}).map(r=>r.reference)).toEqual(['WD-LOCAL-ASSIGNED']);
   });
   it('requires a current binding and a valid UTC observation, and admits no unknown rows',()=>{

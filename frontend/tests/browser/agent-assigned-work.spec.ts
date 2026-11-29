@@ -36,10 +36,10 @@ for (const width of [320,390,1280]) {
       await expect(work).toContainText('•••• 1234');await expect(work.getByRole('button')).toHaveCount(1);
       await back.click();await expect(open(ref)).toBeFocused();
     }
-    await source.selectOption('stale');await expect(work).toContainText('Last known assignments');await expect(open('DP-LOCAL-DOWN')).toBeDisabled();
+    await source.selectOption('stale');await expect(work).toContainText('Last known assignments');await expect(open('WD-LOCAL-PROCESSING')).toBeDisabled();
     await source.selectOption('empty');await expect(work).toContainText('No assignments match');await expect(work).not.toContainText('DP-LOCAL');
     for(const s of ['unbound','removed']){
-      await source.selectOption('current');await open('DP-LOCAL-DOWN').click();await source.selectOption(s);
+      await source.selectOption('current');await kind.selectOption('deposits');await open('DP-LOCAL-DOWN').click();await source.selectOption(s);
       await expect(work).toContainText('Assigned work unavailable');await expect(work).not.toContainText(/DP-LOCAL|WD-LOCAL|ETB|4321|1234/);
     }
     await source.selectOption('current');await expect(open('DP-LOCAL-DOWN')).toBeVisible();

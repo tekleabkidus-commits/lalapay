@@ -5,7 +5,7 @@ export const assignedWorkCopy = {
   allStatuses:'All active statuses', allMethods:'All methods', bank:'Bank transfer', wallet:'Mobile money',
   awaitingState:'Awaiting payment', submitted:'Payment submitted', assignedState:'Assigned', processingState:'Processing',
   claimedState:'Being finalized', frozenState:'Locked for review', assignedDeposits:'Assigned deposits', assignedWithdrawals:'Assigned withdrawals',
-  reference:'Reference', status:'Status', amount:'Amount', timing:'Timing at last check', details:'Details', open:'Open {reference}',
+  assignment:'Assignment', amountAndMethod:'Amount and method', openRow:'Open', reference:'Reference', amount:'Amount', timing:'Timing at last check', details:'Details', open:'Open {reference}',
   expiry:'Payment window remaining', sla:'Submission SLA remaining', age:'Assignment age', minutes:'{count} min', observed:'Observed at',
   staleRecord:'Last known', unavailable:'Assigned work unavailable', unavailableHelp:'A bound agent scope is required to show assignments.',
   staleHelp:'Last known assignments. Detail access requires a current observation.',

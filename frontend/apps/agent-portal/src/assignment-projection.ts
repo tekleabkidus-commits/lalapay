@@ -40,17 +40,19 @@ function admissible(row: WorkRow, owner: NonNullable<AssignedWorkFixture['owner'
 
 export function assignedRows(fixture: AssignedWorkFixture) {
   if (!boundWindow(fixture) || !fixture.owner) return [];
-  const rows = fixture.rows.flatMap(row => {
-    const view = admissible(row, fixture.owner!);
-    return view ? [view] : [];
-  });
-  // An ambiguous owned identity cannot select a unique detail in this supplied window.
+  // Check ambiguity across the entire owned window, including contradictory removed or malformed copies.
+  // Foreign records inhabit a different scope and cannot shadow an owned resource.
+  const owned = fixture.rows.filter(row=>row && row.tenantId===fixture.owner!.tenantId && row.agentId===fixture.owner!.agentId);
   const ids = new Set<string>(), refs = new Set<string>(), duplicates = new Set<string>();
-  for (const row of rows) {
-    const id = JSON.stringify([row.kind,row.id]);
+  for (const row of owned) {
+    const id = JSON.stringify([row.kind,typeof row.resourceId==='string' ? row.resourceId : null]);
     if (ids.has(id)) duplicates.add(id);
-    if (refs.has(row.reference)) duplicates.add(row.reference);
-    ids.add(id); refs.add(row.reference);
+    ids.add(id);
+    const ref = row.record?.reference;
+    if (typeof ref==='string') {if (refs.has(ref)) duplicates.add(ref);refs.add(ref);}
   }
-  return rows.filter(row => !duplicates.has(JSON.stringify([row.kind,row.id])) && !duplicates.has(row.reference));
+  return owned.flatMap(row=>{
+    const view=admissible(row,fixture.owner!);
+    return view && !duplicates.has(JSON.stringify([view.kind,view.id])) && !duplicates.has(view.reference) ? [view] : [];
+  });
 }

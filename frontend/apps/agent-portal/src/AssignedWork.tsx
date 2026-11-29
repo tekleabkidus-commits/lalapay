@@ -15,7 +15,7 @@ export function AssignedWork({fixture, copyPack, collectionPack}: {
   const [example,setExample]=useState<keyof typeof assignedWorkExamples>('current');
   const active=fixture === undefined ? assignedWorkExamples[example] : fixture;
   const observed=boundWindow(active);
-  const windowKey=active && observed ? JSON.stringify([example,active.owner!.tenantId,active.owner!.agentId,active.revision,active.fresh]) : '';
+  const windowKey=active && observed ? JSON.stringify([active.owner!.tenantId,active.owner!.agentId]) : '';
   return <section id="assigned-work" className="panel spaced-panel assigned-work" aria-label={t('heading')}>
     <h2>{t('heading')}</h2><p>{t('intro')}</p>
     {fixture === undefined && <ChoiceField label={t('example')} value={example}
@@ -32,13 +32,13 @@ function WorkBrowser({fixture, observed, t, collectionPack}: {
 }) {
   const [kind,setKind]=useState<WorkKind>('deposits');
   const [status,setStatus]=useState('all'), [method,setMethod]=useState('all');
-  const [selected,setSelected]=useState<string|null>(null);
+  const [selected,setSelected]=useState<{rowKey:string; revision:string}|null>(null);
   const root=useRef<HTMLDivElement>(null), heading=useRef<HTMLHeadingElement>(null), returnKey=useRef<string|null>(null);
   const listHeading=useRef<HTMLHeadingElement>(null), savedScroll=useRef(0);
   const c=createTranslator(collectionCopy,collectionPack);
   const rows=assignedRows(fixture).filter(row=>row.kind===kind && (kind==='withdrawals' ||
     ((status==='all'||row.status===status) && (method==='all'||row.method===method))));
-  const detail=fixture.fresh && selected!==null ? rows.find(row=>row.key===selected && row.fresh) : undefined;
+  const detail=fixture.fresh && selected?.revision===fixture.revision ? rows.find(row=>row.key===selected.rowKey && row.fresh) : undefined;
   useLayoutEffect(()=>{
     if (selected && !detail) {setSelected(null);return;}
     if (detail) {heading.current?.focus();return;}
@@ -72,12 +72,13 @@ function WorkBrowser({fixture, observed, t, collectionPack}: {
     {stamp}<p>{t('detailNote')}</p><Button onClick={()=>setSelected(null)}>{t('back')}</Button>
   </div>;
   const tableRows=rows.map(row=>({key:row.key,cells:[
-    <strong>{row.reference}</strong>, <StatusBadge label={t(statusKeys[row.status])}/>, row.amount, t(row.method),
+    <><strong>{row.reference}</strong><div><StatusBadge label={t(statusKeys[row.status])}/></div></>,
+    <><strong>{row.amount}</strong><div>{t(row.method)}</div></>,
     <>{t(kind==='withdrawals'?'age':row.status==='AWAITING_PAYMENT'?'expiry':'sla')} · {t('minutes',{count:String(row.minutes)})}</>,
-    <>{!row.fresh && <span>{t('staleRecord')} </span>}<Button data-work-reference={row.reference} disabled={!fixture.fresh || !row.fresh}
-      onClick={()=>{if (fixture.fresh && row.fresh) {returnKey.current=row.reference;savedScroll.current=root.current?.querySelector('.collection-viewport')?.scrollTop ?? 0;setSelected(row.key);}}}>{t('open',{reference:row.reference})}</Button></>,
+    <>{!row.fresh && <span>{t('staleRecord')} </span>}<Button data-work-reference={row.reference} aria-label={t('open',{reference:row.reference})} disabled={!fixture.fresh || !row.fresh}
+      onClick={()=>{if (fixture.fresh && row.fresh) {returnKey.current=row.reference;savedScroll.current=root.current?.querySelector('.collection-viewport')?.scrollTop ?? 0;setSelected({rowKey:row.key,revision:fixture.revision});}}}>{t('openRow')}</Button></>,
   ]}));
-  const columns=[t('reference'),t('status'),t('amount'),t('paymentMethod'),t('timing'),t('details')];
+  const columns=[t('assignment'),t('amountAndMethod'),t('timing'),t('details')];
   return <div ref={root}>{details}<div hidden={!!detail}>
     <h3 ref={listHeading} tabIndex={-1}>{t(kind==='deposits'?'assignedDeposits':'assignedWithdrawals')}</h3>
     <div className="grid">
