@@ -1,3 +1,4 @@
+import type {StatementFilter, WithdrawalStatementReport} from './withdrawal-statements';
 import type {ActivityReport, ActivityTenant, CircuitReport} from './attention';
 import {compareUtcTimestamps, formatMoney, tryFormatTimestamp} from '@lalapay/shared-utils';
 
@@ -47,6 +48,9 @@ export interface PortfolioView extends PortfolioScope {
   activityTenants?: readonly ActivityTenant[];
   activity?: ActivityReport;
   circuits?: CircuitReport;
+  statementFilter?: StatementFilter;
+  statementReceipt?: Pick<WithdrawalStatementReport,'audit'|'latest'|'availability'|'dataAsOf'|'correctionPending'|'state'>;
+  withdrawalStatements?: WithdrawalStatementReport | null;
 }
 const grants = {
   operational: ['saas.business_metrics.view','cross_tenant.health'],
@@ -72,7 +76,7 @@ export function hasPortfolioAccess(view: PortfolioView | null, family: Family): 
     && ['day','month'].includes(view.granularity) && validWindow(view)
     && Array.isArray(view.grants) && view.grants.every(text) && grants[family].every(grant => view.grants.includes(grant));
 }
-function amountMatchesScale(value: string | null, scale: number) {
+export function amountMatchesScale(value: string | null, scale: number) {
   if (typeof value !== 'string' || !/^[0-9]{1,16}(?:\.[0-9]{1,4})?$/.test(value)) return false;
   return (value.split('.')[1]?.length ?? 0) === scale;
 }
@@ -100,6 +104,14 @@ function validRow(row: PortfolioRow, family: Family, report: PortfolioObservatio
     && (row.availability !== 'STALE' || compareUtcTimestamps(row.dataAsOf, report.observedAt) < 0)
     && (unit === 'count' ? safeId(row.value, /^(?:0|[1-9][0-9]*)$/) : amountMatchesScale(row.value, scale!));
 }
+export function validScales(scales: PortfolioScope['scales']) {
+  return Array.isArray(scales) && [...scales].every(item => item && safeId(item.currency,/^[A-Z]{3}$/)
+    && Number.isInteger(item.minorUnits) && item.minorUnits >= 0 && item.minorUnits <= 4)
+    && new Set(scales.map(item => item.currency)).size === scales.length;
+}
+export function displayPortfolioAmount(amount:string, currency:string) {
+  return formatMoney(amount.replace(/^0+(?=\d)/, ''),currency);
+}
 const group = (row: PortfolioRow) => JSON.stringify([row.id, row.direction, row.currency]);
 export function portfolioReport(view: PortfolioView | null, family: Family) {
   if (!hasPortfolioAccess(view, family)) return null;
@@ -107,9 +119,7 @@ export function portfolioReport(view: PortfolioView | null, family: Family) {
   if (!report || report.family !== family || !safeId(report.audit, family === 'operational' ? /^DEMO-AUD-O-[0-9]{3}$/ : /^DEMO-AUD-C-[0-9]{3}$/)
     || !Array.isArray(report.sources) || !Array.isArray(report.rows) || !report.rows.length
     || !sameReportScope(view, report)) return null;
-  if (!Array.isArray(view.scales) || ![...view.scales].every(item => item && safeId(item.currency,/^[A-Z]{3}$/)
-    && Number.isInteger(item.minorUnits) && item.minorUnits >= 0 && item.minorUnits <= 4)
-    || new Set(view.scales.map(item => item.currency)).size !== view.scales.length) return null;
+  if (!validScales(view.scales)) return null;
   const groups = new Set<string>();
   for (const row of report.rows) {
     if (!validRow(row, family, report, view.scales) || groups.has(group(row))) return null;
@@ -120,5 +130,5 @@ export function portfolioReport(view: PortfolioView | null, family: Family) {
 export function displayValue(row: PortfolioRow) {
   if (row.value === null) return null;
   // The wire permits a padded integer part. Preserve the supplied fractional digits.
-  return row.currency ? formatMoney(row.value.replace(/^0+(?=\d)/, ''), row.currency) : new Intl.NumberFormat('en-ET').format(BigInt(row.value));
+  return row.currency ? displayPortfolioAmount(row.value,row.currency) : new Intl.NumberFormat('en-ET').format(BigInt(row.value));
 }

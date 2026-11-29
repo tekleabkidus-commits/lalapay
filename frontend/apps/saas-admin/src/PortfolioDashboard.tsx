@@ -1,11 +1,15 @@
 import React from 'react';
 import {ChoiceField, StatusBadge, Tabs} from '@lalapay/design-system';
 import {createTranslator} from '@lalapay/shared-utils';
+import {Instant} from './ReportTime';
+import {StatementRevisions, statementCopy} from './StatementRevisions';
+import {withdrawalStatements} from './withdrawal-statements';
 import {activityHistory, circuitObservation} from './attention';
 import {portfolioExamples} from './portfolio-fixtures';
 import {catalog, displayValue, hasPortfolioAccess, portfolioReport, type Family, type PortfolioObservation, type PortfolioView} from './portfolio';
 
 export const portfolioCopy = {
+  ...statementCopy,
   heading:'Business performance', sample:'Portfolio example', current:'Recorded portfolio', coverageGap:'Classification history missing',
   operationalOnly:'Operational access only', commercialOnly:'Commercial access only', denied:'Access removed',
   operational:'Operational performance', commercial:'Commercial performance', view:'Performance view', access:'Portfolio access unavailable.',
@@ -28,9 +32,6 @@ export const portfolioCopy = {
 export type PortfolioPack = Partial<Record<keyof typeof portfolioCopy, string>> & Partial<Record<string, string>>;
 type Translator = ReturnType<typeof createTranslator<typeof portfolioCopy>>;
 export type Example = keyof typeof portfolioExamples;
-function Instant({value}: {value: string}) {
-  return <time dateTime={value}>{value.replace('T',' ').replace(/Z$|\+00:00$/, ' UTC')}</time>;
-}
 function Report({report,t,pack}: {report:PortfolioObservation;t:Translator;pack:PortfolioPack}) {
   return <div className="portfolio-report">
     <p>{t('filters')} · {t('population')} · {t('mapping')} {report.mapping} · {t(report.granularity)} · {t('currencyExample')}</p>
@@ -102,6 +103,11 @@ export function PortfolioDashboard({view,example,onExample,copyPack={}}: {
   const t = createTranslator(portfolioCopy,copyPack);
   const families = (['operational','commercial'] as const).filter(family => hasPortfolioAccess(view,family));
   function panel(family: Family) {
+    if (family==='operational' && view && (view.statementFilter!==undefined || view.withdrawalStatements!==undefined)) {
+      const result=withdrawalStatements(view);
+      return result ? <StatementRevisions key={JSON.stringify([view.operator,view.revision,result.audit,result.latest])} report={result} copyPack={copyPack}/>
+        : <p>{t('missing')}</p>;
+    }
     const report = portfolioReport(view,family);
     return report ? <Report report={report} t={t} pack={copyPack}/> : <p>{t('missing')}</p>;
   }
