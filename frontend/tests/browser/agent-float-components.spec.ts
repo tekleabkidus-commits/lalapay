@@ -5,6 +5,8 @@ async function openDetails(region:Locator) {
     if (!await details.evaluate(e=>(e as HTMLDetailsElement).open)) await details.locator('summary').click();
 }
 for (const width of [320,1280]) test('Agent inspects own active float sources at '+width+'px',async({page})=>{
+  const keyErrors:string[]=[];
+  page.on('console',message=>{if (message.type()==='error' && /same key/.test(message.text())) keyErrors.push(message.text());});
   await page.setViewportSize({width,height:900});await page.goto('http://127.0.0.1:4310/');
   await page.getByRole('link',{name:'Float component details',exact:true}).click();
   const region=page.getByRole('region',{name:'Float component details',exact:true}),example=page.getByLabel('Float account example');
@@ -18,7 +20,7 @@ for (const width of [320,1280]) test('Agent inspects own active float sources at
   await expect(region.locator('time')).toHaveAttribute('datetime','2026-09-18T09:00:00Z');
   expect((await new AxeBuilder({page}).include('#float-components').analyze()).violations).toEqual([]);
   expect(await region.evaluate(el=>el.scrollWidth<=el.clientWidth+1)).toBe(true);
-  await example.selectOption('replacement');await openDetails(region);await expect(exposure.locator('tbody tr')).toHaveCount(1);
+  await example.selectOption('replacement');await expect(region).toHaveCount(1);await openDetails(region);await expect(exposure.locator('tbody tr')).toHaveCount(1);
   await expect(region).not.toContainText('DP-FLOAT-SECOND');await expect(region.locator('time')).toHaveAttribute('datetime','2026-09-18T09:12:00Z');
   await example.selectOption('missingHold');await openDetails(region);await expect(exposure.locator('tbody tr')).toHaveCount(2);
   await expect(region).toContainText('Verified details are unavailable.');await expect(hold).toHaveCount(0);
@@ -32,7 +34,7 @@ for (const width of [320,1280]) test('Agent inspects own active float sources at
   await expect(region.locator('time').last()).toHaveAttribute('datetime','2026-09-18T09:10:00Z');await expect(hold.locator('tbody tr')).toHaveCount(1);
   await example.selectOption('suspended');await openDetails(region);await expect(exposure.locator('tbody tr')).toHaveCount(2);
   for (const choice of ['switched','unavailable','revoked']) {await example.selectOption(choice);await expect(region.locator('details,time,table')).toHaveCount(0);}
-  await expect(page.getByRole('link',{name:'Float component details',exact:true})).toHaveCount(0);
+  await expect(page.getByRole('link',{name:'Float component details',exact:true})).toHaveCount(0);expect(keyErrors).toEqual([]);
 });
 test('mounted component disclosures reject overwritten same-revision rows, late versions and revoked access',async({page})=>{
   await page.goto('http://127.0.0.1:4320/?appcopy=agent-portal&floatReads');

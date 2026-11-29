@@ -53,7 +53,7 @@ export function App({componentRead,componentCopyPack,fundingRead,fundingCopyPack
   <Notice title={t('localComponentReview')}><p>{t('allRecordsAreContractOnlyFixturesNo')}</p></Notice>
   <p className="hint" role="status">{notice?t(notice):''}</p>
   <FloatOverview view={floatView} copyPack={floatCopyPack} example={floatExample} setExample={setFloatExample}/>
-  <FloatComponentDetails key={floatView===undefined?floatExample:undefined} view={accountView} read={components} copyPack={componentCopyPack}/>
+  <FloatComponentDetails key={floatView===undefined?'components-'+floatExample:undefined} view={accountView} read={components} copyPack={componentCopyPack}/>
   <PostedLedger key={floatView===undefined?floatExample:undefined} view={accountView} read={ledger} copyPack={ledgerCopyPack}/>
   <FundingHistory view={accountView} read={fundingRead} account={floatView===undefined?accountExample:undefined} copyPack={fundingCopyPack}/>
   <AssignedWork fixture={assignedWorkFixture} copyPack={assignedWorkCopyPack} collectionPack={collectionCopyPack}/>
