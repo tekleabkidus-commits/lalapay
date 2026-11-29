@@ -31,3 +31,5 @@ The 2026-11-29 [E0.05 handoff](../delivery/engineering/E00/E0.05/EXECUTION.md#20
 The [E0.05 missing-resource handoff](../delivery/engineering/E00/E0.05/EXECUTION.md#2026-11-29--uniform-http-response-for-missing-route-and-query-resources) records native HTTP and query-builder classification coverage. Database and timing qualification remain open.
 
 The [E0.05 model reload handoff](../delivery/engineering/E00/E0.05/EXECUTION.md#2026-11-29--tenant-scoped-model-reloads-and-locking-reads) records tenant-bound reload and locking-query contracts. Database row-lock behavior remains unqualified.
+
+The [HTTP tenant lifetime handoff](../delivery/engineering/E00/E0.05/EXECUTION.md#2026-11-29--http-tenant-context-lifetime) records retention through request diagnostics and cleanup at completion or failure. Credential-derived surface bindings remain gated.
