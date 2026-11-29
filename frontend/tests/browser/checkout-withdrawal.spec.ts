@@ -19,6 +19,7 @@ for (const width of [390, 800, 1280]) {
     const deposit = page.getByRole('region', {name: 'Example deposit status'});
     const refresh = page.getByRole('button', {name: 'Refresh preview status'});
     await expect(withdrawalTab).toBeVisible();
+    await expect(withdrawalTab).toBeDisabled();
     await expect(withdrawal).toHaveCount(0);
     await chooser.selectOption('confirmedDownward');
     await expect(deposit).toContainText('500.00 ETB');
@@ -60,6 +61,10 @@ for (const width of [390, 800, 1280]) {
     await expect(withdrawal).toContainText('At the last check, your withdrawal was being processed.');
     await expect(withdrawal).toContainText('5 minutes');
     await refresh.click(); await expect(withdrawal.locator('time')).toHaveAttribute('datetime','2026-09-10T11:05:00Z');
+    await expect(depositTab).toBeDisabled(); await expect(withdrawalTab).toBeDisabled();
+    await depositTab.evaluate(button => (button as HTMLButtonElement).click());
+    await expect(withdrawal).toContainText('At the last check');
+    await chooser.selectOption('withdrawalProcessing');
     await depositTab.click(); await expect(withdrawal).toHaveCount(0);
     await expect(deposit.getByRole('heading')).toHaveText('Payment submitted');
     await chooser.selectOption('offline'); await expect(deposit.getByRole('heading')).toHaveText('Last known payment status');
@@ -68,6 +73,9 @@ for (const width of [390, 800, 1280]) {
       await chooser.selectOption(boundary);
       await expect(withdrawal).toHaveCount(0); await expect(deposit).toHaveCount(0);
       await expect(page.locator('time')).toHaveCount(0);
+      await expect(depositTab).toBeDisabled(); await expect(withdrawalTab).toBeDisabled();
+      await withdrawalTab.evaluate(button => (button as HTMLButtonElement).click());
+      await expect(chooser).toHaveValue(boundary);
       await chooser.selectOption('offline'); await expect(withdrawal).toHaveCount(0);
     }
     expect(await page.evaluate(() => [localStorage.length, sessionStorage.length])).toEqual([0,0]);

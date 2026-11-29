@@ -83,6 +83,7 @@ export function Checkout({copyPack = {}}: {copyPack?: Partial<Record<keyof typeo
   const deposit = observation?.direction === 'deposit' ? observation.value : null;
   const withdrawal = observation?.direction === 'withdrawal' ? observation.value : null;
   const canRefresh = observation !== null || scenario === 'offline';
+  const canSwitchDirection = observation !== null && scenario !== 'offline';
   function refreshMessage() {
     if (scenario === 'offline') return t('offlineRefresh');
     if (withdrawal) return t(withdrawal.status === 'findingAgent' ? 'refreshFinding' : 'refreshProcessing');
@@ -113,8 +114,8 @@ export function Checkout({copyPack = {}}: {copyPack?: Partial<Record<keyof typeo
         <header className="checkout-topline">{t('paymentCheckout')}</header>
         <div className="checkout-card-body">
           <div className="payment-direction" role="group" aria-label={t('previewPaymentType')}>
-            <button type="button" aria-pressed={!!deposit} onClick={() => { if (!deposit) choose('submitted'); }}>{t('depositDirection')}</button>
-            <button type="button" aria-pressed={!!withdrawal} onClick={() => { if (!withdrawal) choose('withdrawalFindingAgent'); }}>{t('withdrawalDirection')}</button>
+            <button type="button" aria-pressed={!!deposit} disabled={!canSwitchDirection} onClick={() => { if (!deposit) choose('submitted'); }}>{t('depositDirection')}</button>
+            <button type="button" aria-pressed={!!withdrawal} disabled={!canSwitchDirection} onClick={() => { if (!withdrawal) choose('withdrawalFindingAgent'); }}>{t('withdrawalDirection')}</button>
           </div>
           <ChoiceField label={t('reviewSessionState')} value={scenario} onChange={choose}
             options={Object.entries(scenarios).map(([value, label]) => ({value, label: t(label)}))}/>
