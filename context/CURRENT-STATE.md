@@ -1,6 +1,6 @@
 # Current observed state
 
-Index prepared 2026-11-28 from the GitHub main snapshot recorded in [SOURCE-OF-TRUTH.json](SOURCE-OF-TRUTH.json). Main contains the integrated documentation system. Subsequent development and test results below refer to separate qualification branches. Production was outside this verification.
+Index prepared 2026-11-29 from the scoped development revision in [SOURCE-OF-TRUTH.json](SOURCE-OF-TRUTH.json). Main contains the integrated documentation system. The subsequent engineering and UI work below has separate development and qualification evidence.
 
 | Area | Observed state |
 | --- | --- |
@@ -29,3 +29,5 @@ This is a non-normative compact reconciliation, not a supervisor acceptance reco
 The 2026-11-29 [E0.05 handoff](../delivery/engineering/E00/E0.05/EXECUTION.md#2026-11-29--request-correlation-at-the-use-time-encryption-audit) adds local HTTP and secret-access audit continuity evidence. The database transaction and durable audit/outbox requirements remain open.
 
 The [E0.05 missing-resource handoff](../delivery/engineering/E00/E0.05/EXECUTION.md#2026-11-29--uniform-http-response-for-missing-route-and-query-resources) records native HTTP and query-builder classification coverage. Database and timing qualification remain open.
+
+The local development branch joined the reviewed candidate with the PR #10 resource-miss repair. The [E0.05](../delivery/engineering/E00/E0.05/EXECUTION.md) and [U0.04](../delivery/ui/U00/U0.04/EXECUTION.md) fixes at 2dc95c2 each passed independent regression verification and the full application suites. The operator confirmed that the signed G004-A authorities and attested Debian host are unavailable. Source 2.1.0 and the stage acceptance decisions remain in force.

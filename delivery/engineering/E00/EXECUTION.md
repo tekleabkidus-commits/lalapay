@@ -1191,3 +1191,9 @@ The [E0.05 handoff](E0.05/EXECUTION.md#2026-11-29--request-correlation-at-the-us
 ## 2026-11-29 — Missing-resource HTTP classification
 
 The [E0.05 handoff](E0.05/EXECUTION.md#2026-11-29--uniform-http-response-for-missing-route-and-query-resources) records three reproduced route/query misses and their scoped repair. Database and stage qualification remain open.
+
+## 2026-11-29 — Local E0.05 retry boundary
+
+At software commit 2dc95c25e86fc70a8f67a1ca86c56dbd7aebfc6f the HTTP boundary preserves a zero-second Retry-After from the framework. The [E0.05 record](E0.05/EXECUTION.md) traces AC01/AC03, the source units and the failing baseline. An independent reviewer reproduced both prior failures and verified the corrected 24-case HTTP group (505 assertions) and eight separately authored numeric controls. The independent receipt manifest hashes to e047d3f8887b268692476b3edbf592a692da97470657769960d2106b63ea24da.
+
+The complete synthetic PHPUnit suite passed 401 tests and 4,289 assertions. Composer validation and platform requirements, architecture, standards and PHPStan passed. The verified joint suite manifest is c995dacba67cff21cdf4e64cb103f001b15b4a2068181f88378ac80ade65ba9a. The development runtime uses Debian 13 userspace with the local Docker engine. Signed G004-A adoption and a qualified host remain absent. FX01–13, PG01–18, hosted services and deployment remain open.
