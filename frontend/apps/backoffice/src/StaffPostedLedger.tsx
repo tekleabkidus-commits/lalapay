@@ -3,6 +3,7 @@ import {Button,ChoiceField,Notice,ResponsiveTable} from '@lalapay/design-system'
 import {createTranslator,formatTimestamp,ledgerTypeLabels} from '@lalapay/shared-utils';
 import {canReadLedger,ledgerCapture,linkedReversal,readLedger,type LedgerCapture,type LedgerReading,type PostedStaffRow,type StaffLedgerView} from './staff-ledger';
 import {staffLedgerExamples} from './staff-ledger-fixtures';
+import './staff-posted-ledger.css';
 
 export const staffLedgerCopy={...ledgerTypeLabels,
  heading:'Posted ledger',example:'Staff ledger example',current:'Recorded entries',updated:'Later account observation',emptyAccount:'Account with no posted entries',missing:'Missing history page',balanceOnly:'Balance access only',
@@ -25,7 +26,7 @@ export function StaffPostedLedger({view,copyPack}:{view?:StaffLedgerView|null;co
  const source=view===undefined?staffLedgerExamples[example]:view;
  const scope=canReadLedger(source)?source.selected:null,capture=ledgerCapture(source);
  const key=scope&&JSON.stringify([scope.tenant,scope.staff,scope.session,scope.agent,scope.account,scope.currency,scope.minorUnits,view===undefined?example:null]);
- return <section id="staff-posted-ledger" className="panel spaced-panel staff-agent-float" aria-labelledby={heading}>
+ return <section id="staff-posted-ledger" className="panel spaced-panel staff-agent-float staff-posted-ledger" aria-labelledby={heading}>
   <h2 id={heading}>{t('heading')}</h2>
   {view===undefined&&<ChoiceField label={t('example')} value={example} onChange={value=>choose(value as keyof typeof staffLedgerExamples)}
    options={(Object.keys(staffLedgerExamples) as (keyof typeof staffLedgerExamples)[]).map(value=>({value,label:t(value)}))}/>}
@@ -66,17 +67,17 @@ function LedgerPages({reading,t}:{reading:LedgerReading;t:T}){
 function Posting({item,other,open,close,t}:{item:PostedStaffRow;other:PostedStaffRow|null;open:(row:PostedStaffRow)=>void;close:()=>void;t:T}){
  const id=useId(),heading=useRef<HTMLHeadingElement>(null),[showEvidence,setEvidence]=useState(false),note=item.note;
  useEffect(()=>{heading.current?.focus();},[]);
- return <section aria-label={t('note')}><h4 ref={heading} tabIndex={-1}>{t(item.row.entryType)}</h4>
+ return <section className="posting-detail" aria-label={t('note')}><h4 ref={heading} tabIndex={-1}>{t(item.row.entryType)}</h4>
   {note?<><dl className="reason-facts">
    <div><dt>{t('actor')}</dt><dd>{note.actor==='System'?t('system'):note.actor==='Agent'?t('agent'):note.actor}</dd></div>
    <div><dt>{t('reason')}</dt><dd>{note.reason?t(note.reason):t('none')}</dd></div>
    <div><dt>{t('correlation')}</dt><dd>{note.correlation}</dd></div>
-   {note.evidence&&<div><dt>{t('evidence')}</dt><dd><a href={'#'+id} onClick={()=>setEvidence(true)}>{note.evidence.reference}</a></dd></div>}
+   {note.evidence&&<div><dt>{t('evidence')}</dt><dd><a className="posting-evidence-link" href={'#'+id} onClick={()=>setEvidence(true)}>{note.evidence.reference}</a></dd></div>}
    {note.corrects&&<div><dt>{t('corrects')}</dt><dd>{note.corrects}</dd></div>}
   </dl>
   {note.evidence&&showEvidence&&<section id={id} aria-label={t('evidenceNote')}><h5>{t('evidenceNote')}</h5><p>{t(note.evidence.summary)}</p></section>}
-  {note.reversal&&(other?<Button onClick={()=>open(other)}>{t(item.row.entryType==='REVERSAL'?'original':'compensating')}</Button>:<p>{t('linkUnavailable')}</p>)}
   </>:<Notice title={t('privateUnavailable')}/>}
-  <Button onClick={close}>{t('close')}</Button>
+  <div className="inline">{note?.reversal&&(other?<Button onClick={()=>open(other)}>{t(item.row.entryType==='REVERSAL'?'original':'compensating')}</Button>:<p>{t('linkUnavailable')}</p>)}
+   <Button onClick={close}>{t('close')}</Button></div>
  </section>;
 }

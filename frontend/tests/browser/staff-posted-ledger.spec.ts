@@ -20,6 +20,7 @@ for(const width of [390,1280])test(`staff inspects posted evidence, reversals an
  await detail.getByRole('link',{name:'EV-LOCAL-REVERSAL'}).click();
  await expect(detail.getByText('Review recorded for the full compensating entry.')).toBeVisible();
  await expect(region).not.toContainText(/staff-ledger-demo|session-ledger-demo|account-float-demo|local-post-|provider_operation_id/);
+ expect(await undersizedTargets(page)).toEqual([]);
  await region.screenshot({path:info.outputPath('staff-posted-ledger-'+width+'.png')});
  await detail.getByRole('button',{name:'Inspect original posting'}).click();
  await expect(detail.getByRole('heading',{name:'Adjustment credit',exact:true})).toBeFocused();
