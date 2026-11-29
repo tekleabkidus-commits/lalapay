@@ -1,0 +1,9 @@
+# Independent combined SaaS Attention review
+
+**Decision** PASS_SCOPED for the read-only attention and aggregate health presentation on `a1ecffa5e1d22193359c0165acf19a16a7756cde`. Its complete frontend tree `0ce91b41482b5d990e892e4a0a2d4b0ac7fd1bcb` matches reviewed software `1e104e9`, and the frozen documentation tree matches the PR base. The full U0.03 developer handoff and independent evidence `9fa7d2cdbe5cababb0b9b492124b7cfe2241dbce` are present. The six files outside the approved UI branch cover the separately reviewed E0.05 maintenance handling, tests and records.
+
+On the combined software, all 144 repository unit cases, four builds, import and artifact checks passed. All 16 built files matched the approved checksums. Seventeen Chromium 156 cases covered Attention, prior portfolio and commercial views, the supplied-view harness, scoped role changes, keyboard and expanded-copy accessibility. The independent exact-revision workflow replay completed 41 commands with LOCAL_COMMANDS_PASSED.
+
+At 390 pixels, an independent browser followed the existing chooser to SaaS administration. The HTML, JavaScript and stylesheet served through each of its four app links matched the independent build, twelve files in total. The normal Attention tab retained the pre-window production request, current complete empty state and failed classification diagnostic. Two current P2 circuits, complete zero without a grade, a saved P2 observation and unavailable health source remained distinct. Removing the health grant removed that section while retaining the allowed activity. Commercial-only rights removed the Attention tab. The browser observed zero writes.
+
+This evidence covers the synthetic local dashboard and retained frontend behavior. Live feeds, SaaSContext and durable receipts, platform alert delivery, broader health coverage and physical-device assessment remain open.
