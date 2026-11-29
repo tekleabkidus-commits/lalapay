@@ -12,11 +12,13 @@ use LogicException;
 /** Tenant ownership for deferred row reads and Eloquent mutations. */
 final class TenantQueryBuilder extends Builder
 {
+    use ReadsTenantChunks;
+
     private ?TenantId $readOwner = null;
     private ?TenantId $paginationOwner = null;
 
     /**
-     * Laravel can skip both reads or derive the count and items from separate query clones.
+     * Laravel can skip reads, retrieve successive chunks or count and fetch on separate clones.
      * Keep their common execution separate from the predicate applied by TenantScope.
      * @template TResult
      * @param \Closure(): TResult $paginate
@@ -34,6 +36,16 @@ final class TenantQueryBuilder extends Builder
         } finally {
             $this->paginationOwner = $previous;
         }
+    }
+
+    private function paginationQuery(): self
+    {
+        // toBase() has applied the model scope. getQuery() alone has no tenant predicate.
+        if (!$this->hasTenantConstraint()) {
+            app(TenantContext::class)->current();
+            throw new LogicException('Tenant chunk reads require an applied model scope.');
+        }
+        return $this;
     }
 
     public function newQuery(): self
