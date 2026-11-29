@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Tests\Feature;
 
+use App\Kernel\Jobs\HandlesTenantJobFailure;
 use App\Kernel\Jobs\PlatformJob;
 use App\Kernel\Tenancy\TenantContext;
 use Illuminate\Queue\CallQueuedHandler;
@@ -21,11 +22,12 @@ final class TenantJobTest extends TestCase
         parent::setUp();
         JobRecorder::$handled = [];
         JobRecorder::$failure = null;
+        JobRecorder::$terminalFailures = [];
     }
 
     private function message(PlatformJob $job): SyncJob
     {
-        $payload = ['job' => CallQueuedHandler::class.'@call', 'data' => ['command' => serialize($job)]];
+        $payload = ['uuid' => '00000000-0000-4000-8000-000000000031', 'job' => CallQueuedHandler::class.'@call', 'data' => ['command' => serialize($job)]];
         return new SyncJob($this->app, json_encode($payload, JSON_THROW_ON_ERROR), 'disabled', 'fixture');
     }
 
@@ -109,6 +111,54 @@ final class TenantJobTest extends TestCase
         }
     }
 
+    public function test_reconstructed_terminal_callbacks_receive_their_own_tenant_and_optional_cause(): void
+    {
+        $context = $this->app->make(TenantContext::class);
+        $message = $this->message(new FailureAwareJob(31, ['record_id' => 12]));
+        try {
+            $message->fire();
+            self::fail('Expected fixture handler failure.');
+        } catch (RuntimeException $cause) {
+            self::assertSame('Synthetic handler failure.', $cause->getMessage());
+        }
+        self::assertNull($context->currentOrNull());
+        $message->fail($cause);
+        self::assertNull($context->currentOrNull());
+        $this->message(new FailureAwareJob(47, ['record_id' => 22]))->fail();
+        self::assertSame([[31, 12, $cause], [47, 22, null]], JobRecorder::$terminalFailures);
+        self::assertNull($context->currentOrNull());
+    }
+
+    public function test_throwing_terminal_callback_releases_its_execution_unit(): void
+    {
+        $error = JobRecorder::$failure = new RuntimeException('Synthetic cleanup failure.');
+        try {
+            $this->message(new FailureAwareJob(31, ['record_id' => 12]))->fail();
+            self::fail('Expected the callback exception.');
+        } catch (RuntimeException $caught) {
+            self::assertSame($error, $caught);
+        }
+        self::assertNull($this->app->make(TenantContext::class)->currentOrNull());
+    }
+
+    public function test_terminal_callback_preserves_an_existing_unit_even_for_the_same_tenant(): void
+    {
+        $context = $this->app->make(TenantContext::class);
+        $owner = $context->bind(31);
+        try {
+            $this->message(new FailureAwareJob(31, ['record_id' => 12]))->fail();
+            self::fail('Expected overlapping callback rejection.');
+        } catch (LogicException) {
+            self::assertSame($owner, $context->current());
+            self::assertSame([], JobRecorder::$terminalFailures);
+            // A job without a terminal callback does not start another unit.
+            $this->message(new RecordedJob(31, ['record_id' => 12, 'reference_id' => 'invoice-A']))->fail();
+            self::assertSame($owner, $context->current());
+        } finally {
+            $context->clear();
+        }
+    }
+
     public function test_invalid_owner_declarations_cannot_emit_an_envelope(): void
     {
         foreach ([
@@ -159,6 +209,7 @@ final class TenantJobTest extends TestCase
 final class JobRecorder
 {
     public static array $handled = [];
+    public static array $terminalFailures = [];
     public static ?RuntimeException $failure = null;
 }
 
@@ -174,6 +225,24 @@ final readonly class RecordedJob extends PlatformJob
     }
 }
 
+
+final readonly class FailureAwareJob extends PlatformJob implements HandlesTenantJobFailure
+{
+    protected const int SCHEMA_VERSION = 1;
+    protected const array IDENTIFIER_TYPES = ['record_id' => 'int'];
+
+    public function handle(): never
+    {
+        throw new RuntimeException('Synthetic handler failure.');
+    }
+
+    public function handleTenantFailure(?\Throwable $exception): void
+    {
+        JobRecorder::$terminalFailures[] = [app(TenantContext::class)->current()->value,
+            $this->identifiers['record_id'], $exception];
+        if (JobRecorder::$failure !== null) { throw JobRecorder::$failure; }
+    }
+}
 
 final readonly class UnversionedJob extends PlatformJob {}
 final readonly class NumericFieldJob extends PlatformJob

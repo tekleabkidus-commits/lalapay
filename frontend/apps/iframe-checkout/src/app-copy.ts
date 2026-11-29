@@ -92,6 +92,7 @@ export const appCopy={
   lastKnownWithdrawal: "Last known withdrawal status",
   lastFindingAgent: "At the last check, an agent was being sought for your withdrawal.",
   lastProcessing: "At the last check, your withdrawal was being processed.",
+  processingElapsed: "Time in processing at last check",
   elapsedWithdrawal: "Time elapsed at last check",
   refreshFinding: "Preview checked. Still finding an agent for your withdrawal.",
   refreshProcessing: "Preview checked. Your withdrawal is being processed.",

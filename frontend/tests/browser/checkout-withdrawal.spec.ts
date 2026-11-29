@@ -39,8 +39,8 @@ for (const width of [390, 800, 1280]) {
     await expect(page.getByRole('status')).toContainText('Still finding an agent');
     await chooser.selectOption('withdrawalProcessing');
     await expect(withdrawal.getByRole('heading')).toHaveText('Your withdrawal is being processed');
-    await expect(withdrawal).toContainText('5 minutes');
-    await expect(withdrawal.locator('time')).toHaveAttribute('datetime', '2026-09-10T11:05:00Z');
+    await expect(withdrawal).toContainText('4 minutes');
+    await expect(withdrawal.locator('time')).toHaveAttribute('datetime', '2026-09-10T09:00:00Z');
     await withdrawalTab.click();
     await expect(chooser).toHaveValue('withdrawalProcessing');
     await expect(withdrawal).not.toContainText(/frozen|recovery|review|agent name|cancell|paid|credited|released|ETB|99999/iu);
@@ -63,8 +63,8 @@ for (const width of [390, 800, 1280]) {
     await chooser.selectOption('offline');
     await expect(withdrawal.getByRole('heading')).toHaveText('Last known withdrawal status');
     await expect(withdrawal).toContainText('At the last check, your withdrawal was being processed.');
-    await expect(withdrawal).toContainText('5 minutes');
-    await refresh.click(); await expect(withdrawal.locator('time')).toHaveAttribute('datetime','2026-09-10T11:05:00Z');
+    await expect(withdrawal).toContainText('4 minutes');
+    await refresh.click(); await expect(withdrawal.locator('time')).toHaveAttribute('datetime','2026-09-10T09:00:00Z');
     await expect(depositTab).toBeDisabled(); await expect(withdrawalTab).toBeDisabled();
     await depositTab.evaluate(button => (button as HTMLButtonElement).click());
     await expect(withdrawal).toContainText('At the last check');

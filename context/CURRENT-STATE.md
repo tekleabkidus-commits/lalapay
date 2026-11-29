@@ -1,6 +1,10 @@
 # Current observed state
 
-Index prepared 2026-11-28 from the GitHub main snapshot recorded in [SOURCE-OF-TRUTH.json](SOURCE-OF-TRUTH.json). Main contains the integrated documentation system. Subsequent development and test results below refer to separate qualification branches. Production was outside this verification.
+Index prepared 2026-11-29 from development candidate `7768e53` recorded in [SOURCE-OF-TRUTH.json](SOURCE-OF-TRUTH.json). GitHub main was `22c59c6`. The merged software candidate and its scope-specific reviews are on [draft PR #29](https://github.com/tekleabkidus-commits/lalapay/pull/29).
+
+The E0.05 terminal failure callback binds the reconstructed job's tenant. Laravel can delete a manually failed job before its callback is denied inside an active tenant handler. E0.06 validates Git receipts for unsigned backend scans. U0.03 and U0.04 reconcile synthetic staff claims and player processing observations across applications. U0.02 repairs the browser checks for the Review topic listbox. All four built applications remain available through the local demo chooser.
+
+The combined Foundation run, browser results, scan coverage, evidence hashes, open gates and next action are in the [integration checkpoint](../supervision/monitoring/FOUNDATION-WITHDRAWAL-FOLLOWUP-20261129.md). E0 and U0 remain in progress.
 
 | Area | Observed state |
 | --- | --- |

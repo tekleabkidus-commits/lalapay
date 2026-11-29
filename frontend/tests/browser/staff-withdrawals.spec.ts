@@ -15,7 +15,7 @@ for(const width of [320,390,1280])test(`staff withdrawal worklist opens bound ti
   await open('WD-LOCAL-PROCESSING').click();await expect(region).toContainText('2,500.00 ETB');await expect(region).toContainText('•••• 1234');await expect(region).toContainText('AG-LOCAL-32');await expect(region).not.toContainText(/agent-demo|staff-observation-agent-/);
   await expect(region).not.toContainText(/TX-LOCAL|AGENT_UNABLE_TO_PROCESS/);await back.click();
   await family.selectOption('claims');await open('WD-LOCAL-CLAIMED-33').click();
-  await expect(region).toContainText('TX-LOCAL-CLAIM-33');await expect(region).toContainText('awaiting provider finality');
+  await expect(region).toContainText('TX-LOCAL-CLAIM-33');await expect(region).toContainText('The agent reported this payout.');await expect(region).toContainText('awaiting provider finality');
   await back.click();await family.selectOption('frozen');await open('WD-LOCAL-FROZEN-20').click();
   await expect(region).toContainText('No payment or release outcome is established.');await expect(region.getByRole('button')).toHaveCount(1);
   expect(await region.evaluate(el=>el.scrollWidth<=el.clientWidth)).toBe(true);
@@ -24,5 +24,12 @@ for(const width of [320,390,1280])test(`staff withdrawal worklist opens bound ti
   await example.selectOption('stale');await expect(open('WD-LOCAL-FROZEN-20')).toBeDisabled();await expect(region).not.toContainText('••••');
   await example.selectOption('empty');await expect(region).toContainText('No withdrawals in this selection');
   await example.selectOption('denied');await expect(region).toContainText('Withdrawal worklist unavailable');await expect(region).not.toContainText(/WD-LOCAL|TX-LOCAL|ETB|••••/);
+  await example.selectOption('staffRecorded');await open('WD-LOCAL-STAFF-CLAIM-34').click();
+  await expect(region).toContainText('TX-LOCAL-STAFF-34');
+  await expect(region).toContainText('Staff recorded this payout on behalf of the agent after a verified-paid review.');
+  await expect(region).toContainText('awaiting provider finality');
+  await example.selectOption('denied');await expect(region).not.toContainText(/WD-LOCAL|TX-LOCAL|ETB|••••/);
+  await example.selectOption('staffRecorded');await expect(open('WD-LOCAL-STAFF-CLAIM-34')).toBeVisible();
+  await expect(region).not.toContainText('TX-LOCAL-STAFF-34');
   expect(errors).toEqual([]);expect(calls).toEqual([]);expect(await page.evaluate(()=>[localStorage.length,sessionStorage.length])).toEqual([0,0]);
 });

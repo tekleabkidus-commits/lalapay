@@ -106,6 +106,61 @@ def aggregate(results: list[dict], input_changes: list[str]) -> str:
     return 'COMMANDS_PASSED'
 
 
+def check_backend_candidate(local, directory):
+    """Reconcile a claimed clean scan with the files retained by this invocation."""
+    if local['status'] != 'COMMAND_PASSED':
+        return
+
+    def evidence(relative):
+        path = directory / relative
+        if not path.is_file() or path.resolve(strict=True) != path:
+            raise ValueError('Expected regular backend candidate evidence')
+        return path
+
+    def receipt(relative):
+        return json.loads(evidence(relative).read_bytes())
+
+    def successful_command(label):
+        record = receipt(label + '.command.json')
+        if type(record['exit_code']) is not int or record['exit_code'] != 0 or record['failure_type'] is not None:
+            raise ValueError('Missing successful backend candidate command')
+        return record
+
+    successful_command('backend-candidate-build')
+    successful_command('backend-local-candidate')
+    scan = receipt('backend-local-candidate.result.json')
+    clean = {'status': 'COMMAND_PASSED', 'scanner_started': True, 'scanner_exit_code': 0,
+             'finding_count': 0, 'findings': []}
+    for key, expected in clean.items():
+        for record in (local, scan):
+            if type(record[key]) is not type(expected) or record[key] != expected:
+                raise ValueError('Missing clean backend scan')
+    if local['name'] != 'backend-local-candidate':
+        raise ValueError('Unexpected backend scanner receipt')
+    build = receipt('backend-candidate/build/artifact.json')
+    profile = json.loads((Path(__file__).resolve().parents[1] / 'security/toolchain.json').read_bytes())['backend_candidate']
+    if (build != local['build'] or build['artifact'] != 'backend-runtime.tar.gz'
+            or build['provenance'] != 'LOCAL_UNSIGNED' or build['image'] != profile['image']
+            or build['distribution_provenance_sha256'] != profile['distribution_provenance_sha256']
+            or type(build['production_packages']) is not int or build['production_packages'] < 1
+            or type(local['regular_files']) is not int or local['regular_files'] < 1
+            or not all(re.fullmatch('[0-9a-f]{40}', build[key]) for key in ('revision', 'application_tree'))
+            or not re.fullmatch('[0-9a-f]{64}', build['composer_lock_sha256'])):
+        raise ValueError('Invalid backend candidate build identity')
+    for label, field in [('revision', 'revision'), ('final-revision', 'revision'), ('tree', 'application_tree')]:
+        command_label = 'backend-candidate-' + label
+        output = evidence(command_label + '.stdout').read_bytes()
+        if (successful_command(command_label)['stdout_sha256'] != sha(output)
+                or output.strip() != build[field].encode('ascii')):
+            raise ValueError('Backend candidate differs from observed Git inputs')
+    # The private Git lock command retains a digest of its exact output bytes.
+    if successful_command('backend-candidate-lock')['stdout_sha256'] != build['composer_lock_sha256']:
+        raise ValueError('Backend candidate differs from observed Composer lock')
+    with evidence('backend-candidate/build/backend-runtime.tar.gz').open('rb') as archive:
+        if hashlib.file_digest(archive, 'sha256').hexdigest() != build['artifact_sha256']:
+            raise ValueError('Retained backend artifact differs from scanned candidate')
+
+
 def check_frontend_candidate(local):
     apps = ('agent-portal', 'backoffice', 'saas-admin', 'iframe-checkout')
     rows = local['apps']
@@ -181,6 +236,8 @@ def read_scan_result(lane: Lane, log: bytes, code: int, run_dir: Path) -> dict:
                     raise ValueError('Artifact summary masks a required outcome')
                 if artifact['name'] == 'current-frontend-build':
                     check_frontend_candidate(artifact['local_candidate'])
+                else:
+                    check_backend_candidate(artifact['local_candidate'], report_path.parent)
         # Failed infrastructure may terminate early, but cannot become a complete clean lane.
         if status != 'FAIL':
             required = {'composer-lock-validation', 'composer-install', 'npm-ci', 'composer-audit', 'npm-audit', 'seeded-dependency-enforcement', 'frozen-frontend-comparison'} if lane.name == 'dependency_audit' else {

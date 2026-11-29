@@ -1,0 +1,40 @@
+# Foundation and withdrawal integration checkpoint
+
+The supervisor combined four independently reviewed development packages from baseline `c934f59f0dcd4f836004452b83708b5c98b4faa9` into `488e9604e6d866a3543547ac1d996cfdfefe980e` on the PR #29 integration branch. [Independent integration review](../reviews/LEAD/FOUNDATION-FOLLOWUP-INTEGRATION-20261129.md).
+
+| Package | Code | Handoff | Verified boundary |
+| --- | --- | --- | --- |
+| E0.05 | `5cf8180` | `3e3a78f` | Reconstructed Laravel jobs bind the validated tenant for terminal callbacks and release the context on return or exception. A synchronous manual failure from a handler with an active binding can delete the job before the callback is denied. |
+| E0.06 | `fd4e6f3` | `0ac7f62` | Foundation checks successful Git command receipts and local unsigned backend scan evidence. |
+| U0.03 | `b3fca93` | `234d527` | Staff can distinguish agent-reported and staff-recorded payout claims in read-only synthetic history. |
+| U0.04 | `96d23d4` | `4e685fc` | Player, agent and staff samples share the supplied processing observation. Player detail keeps protected references private. |
+
+## Combined verification
+
+- The fixed Foundation runner used `--diff-base c934f59f0dcd4f836004452b83708b5c98b4faa9`. Documentation, strict PHPUnit (432 tests, 4,371 assertions), architecture, PHPStan and lint of the four migrations passed. CI and scanner tooling tests passed 18 and 41 cases. PHP 8.4.27 and the offline Composer lock were used for local PHP tests.
+- The fixed runner returned exit 1. The dependency lane detected a mismatch with its pinned PHP 8.3.30 profile. The secret lane failed the historical frozen frontend input requirement, while its explicit-base Git diff passed. Release artifacts, repository-wide history scope and canonical image inputs remain outstanding. The PostgreSQL, authenticated tenant/security and nonproduction rehearsal lanes reported BLOCKED. The original run outside the permitted scan evidence directory was retained. Corrected run SHA-256 `59c5b1c6ef73b662a62c35a05166871fdb5947a23a11f2678db58dbbfdc36a32` in workspace-local `work/scans/batch-488e960/20261129T130339-2934aa16/run.json`.
+- All 41 local workflow commands passed for the combined code on Python 3.14.3. The historical predecessor comparison retains PASS_WITH_SKIPS. The verified replay manifest SHA-256 is `b6e70be1f6497fc71c335a66c663eac174c888ae6c7f272e8dbf1fea814d99b6`.
+- The offline frontend lock install and `npm run verify` passed with Node 24.14.1 and npm 11.11.0. The 99 unit cases, type and import checks, four production builds and artifact verification passed. The reviewer independently matched all 16 built file hashes. The browser replay used Playwright's complete default suite with a temporary executable override for Debian Chromium 156 after the pinned Chromium 153 download returned HTTP 403. Physical devices, assistive technologies, deployed sessions and provider execution remain open.
+- A separate run of pinned Gitleaks 8.30.1 found zero matches in 188 frontend source files, 847 application files, three CI files and 16 local built files. The known-match control produced one finding and exit 20, the clean control passed and the unauthorized ignore control was denied. Summary SHA-256 `c084d6bdf0d8f6fd9892c662a90a673f3026b228326e7f0977f5bf521c1d2580`. An npm audit of identical lock and manifests on `6fba77c` found zero advisories across 99 dependencies. Its seeded vulnerable dependency was detected. The initial network request failed before the successful replay. Summary SHA-256 `8a570bf3b43c036679b39dcd4794099508ac992b43731411110dfd9b9d77f0b2`.
+
+The existing development chooser serves all four compiled applications with synthetic data. Run `node tools/serve-artifacts.mjs --demo 4350` from the built frontend workspace and open port 4350 on its loopback interface. Actual worker activation, database qualification (G004), release signing, staging and acceptance require their owners.
+
+## Browser repair and verified candidate
+
+The complete default Chromium run on the original software tree passed 311 of 318 cases. Seven failed on ambiguous global locators for options shared by the Work type select and Review topic listbox. All seven failures and traces are retained in the integration workspace. The log SHA-256 is `79b6663a9903d0b1836c9d4740c4b360e73296290806f2a0d0298c8a12700990`.
+
+U0.02 code `3b15008` scoped those interactions to the named listbox. The handoff and independent review are `f623989` and `a2383fb`. On merged candidate `7768e53e7320dde6fca1f7a15c993e500826e4cc`, all 12 default Chromium cases in the two changed files passed. The other 306 cases had passed on identical test, fixture, harness and runtime source blobs. A separate reviewer ran 24 desktop/mobile cases and two independent assertions. All 318 case identities therefore have a passing observation across the full run and the two-file replay. The revised log SHA-256 is `3a147cac0998aed6af7740a1332986801e967e7a8c2c82e29d2dc085be4e4039`. [Independent repair review](../reviews/S2B/U0.02-COMBOBOX-REGRESSION-20261129.md).
+
+A fresh offline build of the final candidate passed 99 unit tests and matched all 16 earlier output files byte for byte. The final scan again passed the seven source and output scopes and all controls, with summary SHA-256 `ae98ba72d4b6f177bddba01709a76a23ac9d0b2331af9219238882b6cf781eee`. All 41 mandatory workflow commands also passed on this exact revision. Its verified replay manifest SHA-256 is `96199cc84d2b93b5f4e4b2ac7270064b460ea0d43a497b95bcd4735c37748130`.
+
+## Dependency qualification
+
+The reviewed qualification workflow at `afe2429` checked out software revision `7768e53` on two hosted workers. Jobs 141358202163 and 141358202197 each passed Composer lock validation, the Composer install, npm ci, the Composer and npm advisory audits and the seeded dependency enforcement check. Each job returned failure on the required historical frozen frontend comparison. The overall hosted gate remains failed. [Hosted qualification run 46266600525](https://github.com/tekleabkidus-commits/lalapay/actions/runs/46266600525).
+
+The local exact-profile replay used PHP 8.3.30, Composer 2.9.5, Node 24.14.1 and npm 11.11.0. A separate offline Composer verification matched all 102 locked packages and passed all 21 platform checks. A fresh direct Composer advisory request in this environment returned HTTP 403 and produced no advisory counts.
+
+On final candidate `7768e53`, the fixed runner under those exact versions passed documentation, strict PHPUnit (432 tests and 4,371 assertions), architecture, PHPStan and migration lint. It recorded no changed application inputs. Its aggregate returned FAIL/1. Clean online installation timed out for Composer and failed for npm. Local registry access also prevented both advisory checks and the seeded dependency control from passing. The required frozen dependency comparison failed. The secret lane failed the frozen frontend reference, passed the explicit-base Git diff, and retained blockers on historical artifacts, repository history and canonical local builds. PostgreSQL, tenant/security and nonproduction rehearsal remained BLOCKED. The final local report is `work/scans/batch-7768e53/20261129T131241-7b87a8d2/run.json`, SHA-256 `f736acf5b9f0f38194d346988c6f4a44b94226d3e353aaad636b1e1ea0581b93`. Raw logs and the pinned scanner remain in workspace-local evidence storage.
+
+## Next action
+
+Retain PR #29 for supervisor disposition on its verified development scope. For Foundation qualification, obtain the exact missing frozen039 input from its owner and rerun the comparison with those bytes. The qualified PostgreSQL host, TLS, role and fixture approvals govern the first disposable database run. For backend development, verify the allowed recovery path for terminal jobs against the owning requirements before assigning a concrete financial or provider job. The manual in-handler deletion and overlap case remains an open recovery limitation. The existing four-app demo can continue to use the independently verified synthetic workflow while those gates are open.
