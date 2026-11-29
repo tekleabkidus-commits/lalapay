@@ -1,14 +1,14 @@
 # Current observed state
 
-Index prepared 2026-11-29 from software `dd04caf` and joined review `ad98c9b`. Prior `41974ac` covers posted ledger history and current encryption reference writes. [Development PR #43](https://github.com/tekleabkidus-commits/lalapay/pull/43).
+Index prepared 2026-11-29 from software `db7bb5e` and joined review `6251297`. The preceding `84d816c` checkpoint records the two funding-request histories and tenant-bound pagination. [Development PR #44](https://github.com/tekleabkidus-commits/lalapay/pull/44).
 
-E0.05 checks the originating tenant execution across Laravel length-aware pagination, including its totals and result callbacks. The PHP suite passed 568 tests. [Engineering handoff](../delivery/engineering/E00/E0.05/EXECUTION.md).
+E0.05 captures the tenant and correlation when the registered Laravel logger issues a record. Delayed Monolog formatting preserves that attribution. The complete PHP suite passed 571 tests. [Engineering handoff](../delivery/engineering/E00/E0.05/EXECUTION.md).
 
-U0.03 shows read-only Agent and Backoffice funding-request history and the owner-supplied posting reference on executed requests. The staff queue has its own authorization and review data. [UI handoff](../delivery/ui/U00/U0.03/EXECUTION.md) · [Funding history](../delivery/ui/U00/U0.03/agent-funding-history.png).
+U0.03 shows an agent the active deposit reservations and holds behind their own float snapshot. The previously released Backoffice view independently agreed on the supplied rows. [UI handoff](../delivery/ui/U00/U0.03/EXECUTION.md) · [Agent component detail](../delivery/ui/U00/U0.03/agent-float-components.png).
 
 Earlier Foundation work covers HTTP correlation, queue callbacks and unsigned artifact evidence. Manual failure from a still-bound job retains its documented deletion/overlap limitation. [Previous integration checkpoint](../supervision/monitoring/FOUNDATION-WITHDRAWAL-FOLLOWUP-20261129.md). E0 and U0 remain in progress. G004 retains the dedicated-host candidate and the proposed service path. After qualification, real PostgreSQL tests require separate authorization. [Provider metadata](https://github.com/tekleabkidus-commits/lalapay/blob/b3ace8bae2969cf9f036d273b9c07bc40150c10a/supervision/source-amendments/g004-service-reviews/available-provider-metadata.md) · [Service proposal](https://github.com/tekleabkidus-commits/lalapay/pull/30).
 
-Next U0 candidate is the Agent Portal Digital Float/Ledger drill-down for active exposures per deposit and active holds per source under frontend/02 §3 and domains/05 §3. The existing Agent panel displays four supplied amounts. Cross-check the already implemented separate staff component projection. Verify the own-account authority and permitted receipt references before dispatch, preserve verified empty and missing evidence, and keep posting and financial arithmetic outside this read.
+Next U0 candidate is own incoming/outgoing float-transfer history (frontend/02 §§3,6B, domains/31, api/04 §8). Show the party’s own posted leg, gross, time and masked counterparty. The sender sees a safe recovery indicator. Exact recovery requires a recipient-authorized source. The +100.00 ETB local FT ledger alias needs explicit evidence to link a canonical receipt. Initiation, confirmation and correction remain gated.
 
 | Area | Observed state |
 | --- | --- |
