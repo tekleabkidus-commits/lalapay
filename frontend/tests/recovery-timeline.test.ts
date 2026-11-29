@@ -94,3 +94,46 @@ describe('payment-not-found support history', () => {
     expect(recoveryTimeline(linked,pnf.reference)).toEqual(recoveryTimeline(linked,md));
   });
 });
+
+const down = recoveryWindows.downward.routed;
+const up = recoveryWindows.upward.routed;
+describe('confirmed routed support receipts', () => {
+  it('separates the requested amount at assignment from the supplied amount on terminal confirmation', () => {
+    for (const [record, amount, masked] of [[down,'500.00 ETB','DP-••••-42'],[up,'1,500.00 ETB','DP-••••-43']] as const) {
+      const rows = recoveryTimeline(recoveryWindows.current, record.reference);
+      expect(rows).toEqual([
+        {label:'assigned', at:record.assignedAt, maskedReference:masked, requestedAmount:'1,000.00 ETB'},
+        {label:'submitted', at:record.submittedAt, maskedReference:masked},
+        {label:'routedConfirmation', at:record.receipt.at, maskedReference:masked, creditedAmount:amount, customization:record.receipt.customization},
+      ]);
+    }
+    const exact = recoveryTimeline(recoveryWindows.current, 'DP-LOCAL-STAFF-EXACT-41');
+    expect(exact[0].requestedAmount).toBe('225.50 ETB');
+    expect(exact[2]).toMatchObject({creditedAmount:'225.50 ETB',customization:'NONE'});
+  });
+  it('accepts only an owned, ordered terminal receipt for the original request', () => {
+    const receipts = [{state:'PROVIDER_CREDIT_PENDING'},{staff:'other'},{tenant:'other'},{reference:up.reference},{player:up.player},
+      {observedAt:down.submittedAt},{revision:'past'},{currency:'USD'},{requested:'99.99'},{amount:'0.00'},
+      {customization:'UPWARD'},{customization:'NONE'},{customization:'UNKNOWN'},
+      {at:'2026-09-10T09:59:59.9999999Z'},{at:'2026-09-10T10:40:00.0000001Z'}];
+    const badRows = [
+      ...receipts.map(fields=>({...down,receipt:{...down.receipt,...fields}})),
+      ...[{receipt:null},{submittedAt:undefined},{currency:'USD'},{requested:'900'},{closure:{}},{decision:{}},{deadline:down.assignedAt},
+        {state:'PROVIDER_CREDIT_PENDING'},{state:'RECOVERY_PENDING'},{state:'FAILED_PROVIDER'}].map(fields=>({...down,...fields})),
+    ];
+    for (const row of badRows) expect(recoveryTimeline({...recoveryWindows.downward,routed:row} as RecoveryWindow,down.reference)).toEqual([]);
+    expect(recoveryTimeline({...recoveryWindows.current,routed:[down,down,up]},down.reference)).toEqual([]);
+    expect(recoveryTimeline({...recoveryWindows.current,routed:[down,down,up]},up.reference)).toHaveLength(3);
+  });
+  it('evaluates a one-cent adjustment exactly at the database decimal limit', () => {
+    const row = {...down, requested:'9999999999999999.99',receipt:{...down.receipt, requested:'9999999999999999.99',amount:'9999999999999999.98'}};
+    expect(recoveryTimeline({...recoveryWindows.downward,routed:row},row.reference)[2].creditedAmount).toBe('9,999,999,999,999,999.98 ETB');
+    expect(recoveryTimeline({...recoveryWindows.downward,routed:{...row,receipt:{...row.receipt,customization:'UPWARD'}}},row.reference)).toEqual([]);
+  });
+  it('keeps confirmed routed and manual subjects independent even when a supplied relation names a confirmed deposit', () => {
+    const view = {...recoveryWindows.downward, manual:{...current.manual, player:down.player, relatedDeposit:down.reference}};
+    expect(recoveryTimeline(view,down.reference).map(entry=>entry.label)).toEqual(['assigned','submitted','routedConfirmation']);
+    expect(recoveryTimeline(view,md).map(entry=>entry.label)).toEqual(['drafted','held','pending','confirmed']);
+    expect(recoveryTimeline({...view,grants:['customized_deposits.view','customized_deposits.view_details']},down.reference)).toEqual([]);
+  });
+});
