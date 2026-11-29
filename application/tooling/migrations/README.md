@@ -17,7 +17,9 @@ The `fixtures/` directory demonstrates the complete file contract. Its minimal a
 
 Each flat `database/migrations/<stem>.php` must have exactly `sql/<stem>.sql` and `metadata/<stem>.json`. The stem is `YYYY_MM_DD_HHMMSS_<phase>_<logical_name>`, with lowercase phase EXPAND/TOLERATE/ENABLE/CONTRACT. SQL bytes are UTF-8 LF without BOM; metadata SHA256 binds those exact bytes. The CLI rejects missing/unclassified files and orphaned companions.
 
-Generate the only accepted PHP shape with `migration_lint.php_wrapper(stem, transactional)`. It reads one literal relative SQL companion, rejects a missing read, executes through DB::unprepared, and raises in down(). It does not run environment-selected SQL, arbitrary callbacks, application backfills or dynamic schema builders. Any changed wrapper must fail until specifically reviewed support is added. The PHP transactional flag must match metadata. This exact wrapper does not itself implement referenced retry/preflight protocols; the integrating runner and real PostgreSQL tests must establish them.
+Generate the PHP wrapper with `migration_lint.php_wrapper(stem, transactional, sql)`, passing the companion's exact UTF-8 LF text. The two-argument call still supports SQL-bearing phases and an empty metadata-only companion. Every wrapper reads one literal companion, rejects a missing read and raises in `down()`. For EXPAND and CONTRACT, `up()` sends the SQL through `DB::unprepared`. For TOLERATE and ENABLE, `up()` checks the reviewed companion's SHA-256 and returns without dispatching a query. Comments, whitespace and empty statements are allowed. Regenerate any previously generated TOLERATE or ENABLE wrapper before release. The four repository migrations are EXPAND. Normal Laravel migration recording and transaction handling are separate from this wrapper check.
+
+The PHP transactional flag must match metadata. Rollout evidence, retry/preflight procedures and qualification of the PostgreSQL runner retain their existing review gates.
 
 ## Metadata contract
 
