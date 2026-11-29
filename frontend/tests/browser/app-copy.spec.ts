@@ -6,7 +6,7 @@ for(const app of ['backoffice','saas-admin','iframe-checkout'])for(const width o
  await page.setViewportSize({width:1280,height:900});await page.emulateMedia({reducedMotion:'reduce'});await page.goto(`http://127.0.0.1:4320/?appcopy=${app}&expanded`);
  if(app==='backoffice'){
   await expect(page.getByRole('button',{name:'Next saved page',exact:true})).toBeVisible();
-  await expect(page.getByRole('textbox',{name:doubled('Deposit reference'),exact:true})).toBeVisible();
+  await expect(page.getByRole('textbox',{name:doubled('Transaction reference'),exact:true})).toBeVisible();
   await expect(page.getByRole('combobox',{name:doubled('Support lookup example'),exact:true})).toBeVisible();
  }
  const controls=()=>page.locator(interactiveTargets).evaluateAll(nodes=>nodes.map(n=>n.getAttribute('aria-label')||n.textContent));

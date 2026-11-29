@@ -14,6 +14,18 @@ test('staff, agent and player see their scoped view of the same processing obser
   if (!observedAt) throw new Error('Staff observation timestamp missing');
   expect(observedAt).toBe('2026-09-10T09:00:00Z');
 
+  await page.getByRole('link', {name:'Support lookup', exact:true}).click();
+  const support = page.getByRole('region', {name:'Support lookup', exact:true});
+  const query = support.getByRole('textbox', {name:'Transaction reference'});
+  await query.fill(reference);
+  await query.press('Enter');
+  await expect(support.getByRole('listitem').first()).toContainText('Withdrawal amount · 2,500.00 ETB');
+  await expect(support.getByRole('listitem').last()).toContainText('Withdrawal processing · WD-••••');
+  await expect(support.locator('time').first()).toHaveAttribute('datetime', observedAt);
+  expect(await support.getByRole('list').locator('time').evaluateAll(items => items.map(i => i.getAttribute('datetime'))))
+    .toEqual(['2026-09-10T08:54:00Z','2026-09-10T08:56:00Z']);
+  await expect(support.getByRole('list')).not.toContainText(/WD-LOCAL|AG-LOCAL|1234|claim|settled|completed/i);
+
   await page.goto('http://127.0.0.1:4310/');
   const agent = page.getByRole('region', {name:'Assigned work', exact:true});
   await agent.getByRole('combobox', {name:'Work type'}).selectOption('withdrawals');
