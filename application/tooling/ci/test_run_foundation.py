@@ -37,7 +37,8 @@ class FoundationRunnerTests(unittest.TestCase):
         self.assertEqual('FAIL', aggregate(rows, ['changed.php']))
 
     def test_fixed_plan_uses_actual_migrations_and_no_success_placeholders(self):
-        lanes = plan(self.root, self.out)
+        with patch('run_foundation.shutil.which', return_value='php'):
+            lanes = plan(self.root, self.out)
         self.assertEqual(REQUIRED, tuple(l.name for l in lanes))
         migration = next(l for l in lanes if l.name == 'migration_lint')
         self.assertIn(str(self.app / 'database/migrations'), migration.argv)
@@ -52,6 +53,14 @@ class FoundationRunnerTests(unittest.TestCase):
             lane = next(l for l in lanes if l.name == name)
             self.assertIn('scan_gates.py', ' '.join(lane.argv))
             self.assertTrue(lane.scan_report)
+
+    def test_missing_php_blocks_every_php_lane(self):
+        with patch('run_foundation.shutil.which', return_value=None):
+            lanes = plan(self.root, self.out)
+        for name in ('unit_feature', 'architecture', 'static_analysis'):
+            lane = next(lane for lane in lanes if lane.name == name)
+            self.assertIsNone(lane.argv)
+            self.assertIn('PHP executable unavailable', lane.blocked_reason)
 
     def test_nested_scanner_blocks_propagate_and_incomplete_reports_fail(self):
         directory = self.out / 'scans' / 'synthetic'; directory.mkdir(parents=True)
