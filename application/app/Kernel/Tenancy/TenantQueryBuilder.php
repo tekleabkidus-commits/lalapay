@@ -16,8 +16,54 @@ final class TenantQueryBuilder extends Builder
 
     public function constrainToTenant(string $column, TenantId $tenant): void
     {
+        $this->assertReadOwner();
         $this->where($column, $tenant->value);
         $this->readOwner = $tenant;
+    }
+
+    public function hasTenantConstraint(): bool { return $this->readOwner !== null; }
+
+    private function assertReadOwner(): void
+    {
+        if ($this->readOwner !== null) {
+            app(TenantContext::class)->assertBinding($this->readOwner);
+        }
+    }
+
+    /** @return array<mixed> */
+    protected function runSelect()
+    {
+        $this->assertReadOwner();
+        return $this->selectRows($this->toSql(), $this->fetchUsing);
+    }
+
+    public function exists()
+    {
+        $this->assertReadOwner();
+        $this->applyBeforeQueryCallbacks();
+        $rows = $this->selectRows($this->grammar->compileExists($this), []);
+        return isset($rows[0]) && (bool) ((array) $rows[0])['exists'];
+    }
+
+    /**
+     * SQL compilation can run user-supplied before-query callbacks.
+     * @param array<mixed> $fetch
+     * @return array<mixed>
+     */
+    private function selectRows(string $sql, array $fetch): array
+    {
+        $this->assertReadOwner();
+        $rows = $this->connection->select($sql, $this->getBindings(), !$this->useWritePdo, $fetch);
+        $this->assertReadOwner();
+        return $rows;
+    }
+
+    public function applyAfterQueryCallbacks($result)
+    {
+        $this->assertReadOwner();
+        $result = parent::applyAfterQueryCallbacks($result);
+        $this->assertReadOwner();
+        return $result;
     }
 
     /** @return LazyCollection<int, \stdClass> */
