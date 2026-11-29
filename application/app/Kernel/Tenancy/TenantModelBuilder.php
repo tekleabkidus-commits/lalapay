@@ -47,6 +47,16 @@ class TenantModelBuilder extends Builder
         return parent::getModels($columns);
     }
 
+    /** @param string|array<mixed> $columns */
+    final public function paginate($perPage = null, $columns = ['*'], $pageName = 'page', $page = null, $total = null)
+    {
+        $query = $this->getQuery();
+        if (!$query instanceof TenantQueryBuilder) {
+            throw new \LogicException('Tenant pagination requires a tenant-aware query.');
+        }
+        return $query->duringPagination(fn () => parent::paginate($perPage, $columns, $pageName, $page, $total));
+    }
+
     final public function pluck($column, $key = null)
     {
         return $this->readInCurrentExecution(fn () => parent::pluck($column, $key));
