@@ -50,3 +50,33 @@ for (const width of [320,390,1280]) {
     expect(errors).toEqual([]);expect(writes).toEqual([]);
   });
 }
+
+for (const mode of ['scrolling','paged']) {
+  test(`agent assigned work restores the exact deep keyboard opener in ${mode} mode`,async({page})=>{
+    await page.setViewportSize({width:1280,height:900});
+    await page.goto('http://127.0.0.1:4320/?agent-work-window');
+    const work=page.getByRole('region',{name:'Assigned work',exact:true});
+    if(mode==='paged') await work.getByRole('radio',{name:'Paged view'}).check();
+    await work.getByRole('textbox',{name:'Row in retained window'}).fill('64');
+    await work.getByRole('button',{name:'Go to row'}).click();
+    const opener=work.getByRole('button',{name:'Open DP-LOCAL-063',exact:true});
+    const target=work.locator('[data-index="63"]');
+    await expect(target).toBeFocused();
+    await opener.focus();
+    const position=()=>target.evaluate(row=>row.getBoundingClientRect().top-row.closest('.collection-viewport')!.getBoundingClientRect().top);
+    const before=await position();
+    await page.keyboard.press('Enter');await expect(work.getByRole('heading',{name:'Deposit details · DP-LOCAL-063'})).toBeFocused();
+    await expect(work.getByRole('table')).toHaveCount(0);
+    await work.getByRole('button',{name:'Back to assignments'}).focus();await page.keyboard.press('Enter');
+    await expect(opener).toBeFocused();
+    expect(Math.abs(await position()-before)).toBeLessThanOrEqual(3);
+    await page.keyboard.press('Enter');
+    await page.getByRole('button',{name:'Remove selected member'}).click();
+    await expect(work.getByRole('heading',{name:'Assigned deposits'})).toBeFocused();
+    await expect(opener).toHaveCount(0);
+    await page.getByRole('button',{name:'Revoke the window'}).click();
+    await expect(work).toContainText('Assigned work unavailable');
+    await expect(work.getByRole('table')).toHaveCount(0);
+    await expect(work).not.toContainText(/DP-LOCAL|4321|ETB/);
+  });
+}

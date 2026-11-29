@@ -18,12 +18,14 @@ export interface VirtualizedTableProps {
  totalRows:number|null;
  /** Zero-based absolute position of the first row in this supplied contiguous window. */
  startIndex?:number;
+ /** A caller-owned open detail may need its original row to remain measurable for return navigation. */
+ retainedRowKey?:string;
  state:'ready'|'loading'|'error'|'stale';
  text:VirtualizedTableText; onRetry:()=>void;
 }
 
 /** Presentation of one caller-owned retained window. No fetching, filtering, sorting or authority inference. */
-export function VirtualizedTable({caption,columns,rows,windowKey,totalRows,startIndex=0,state,text,onRetry}:VirtualizedTableProps){
+export function VirtualizedTable({caption,columns,rows,windowKey,totalRows,startIndex=0,retainedRowKey,state,text,onRetry}:VirtualizedTableProps){
  const id=useId(),viewport=useRef<HTMLDivElement>(null),rowElements=useRef(new Map<string,HTMLDivElement>()),jumpOrigin=useRef<Element|null>(null);
  const [mode,setMode]=useState<'scrolling'|'pages'>('scrolling'),[page,setPage]=useState(0),[jump,setJump]=useState(''),[jumpError,setJumpError]=useState(false);
  const [jumpFailed,setJumpFailed]=useState(false);
@@ -31,8 +33,9 @@ export function VirtualizedTable({caption,columns,rows,windowKey,totalRows,start
  const visibleRows=state==='loading'||state==='error'?[]:rows;
  const count=visibleRows.length,pageSize=25,pageCount=Math.max(1,Math.ceil(count/pageSize)),currentPage=Math.min(page,pageCount-1);
  const focusedIndex=visibleRows.findIndex(row=>row.key===focusedKey),targetIndex=visibleRows.findIndex(row=>row.key===target);
+ const retainedIndex=retainedRowKey===undefined?-1:visibleRows.findIndex(row=>row.key===retainedRowKey);
  const getItemKey=useCallback((index:number)=>visibleRows[index].key,[visibleRows]);
- const rangeExtractor=useCallback((range:Range)=>Array.from(new Set([...defaultRangeExtractor(range),...([focusedIndex,targetIndex].filter(index=>index>=0))])).sort((a,b)=>a-b),[focusedIndex,targetIndex]);
+ const rangeExtractor=useCallback((range:Range)=>Array.from(new Set([...defaultRangeExtractor(range),...([focusedIndex,targetIndex,retainedIndex].filter(index=>index>=0))])).sort((a,b)=>a-b),[focusedIndex,targetIndex,retainedIndex]);
  const virtualizer=useVirtualizer({count,getScrollElement:()=>viewport.current,estimateSize:()=>240,overscan:3,getItemKey,rangeExtractor,enabled:mode==='scrolling'&&count>0});
  const items=virtualizer.getVirtualItems();
  // A replaced retained window must not accumulate measurements or detached element references.

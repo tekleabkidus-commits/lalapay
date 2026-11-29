@@ -6,6 +6,7 @@ import {assignedWorkCopy} from './assigned-work-copy';
 import {assignedRows, boundWindow, statusKeys} from './assignment-projection';
 import {assignedWorkExamples, type AssignedWorkFixture, type WorkKind} from './assignment-fixtures';
 import {collectionCopy} from './collection-copy';
+import './assigned-work.css';
 
 type Translate = (key:keyof typeof assignedWorkCopy, values?:Record<string,string>)=>string;
 export function AssignedWork({fixture, copyPack, collectionPack}: {
@@ -33,34 +34,45 @@ function WorkBrowser({fixture, observed, t, collectionPack}: {
   const [kind,setKind]=useState<WorkKind>('deposits');
   const [status,setStatus]=useState('all'), [method,setMethod]=useState('all');
   const [selected,setSelected]=useState<{rowKey:string; revision:string}|null>(null);
-  const root=useRef<HTMLDivElement>(null), heading=useRef<HTMLHeadingElement>(null), returnKey=useRef<string|null>(null);
-  const listHeading=useRef<HTMLHeadingElement>(null), savedScroll=useRef(0);
+  const root=useRef<HTMLDivElement>(null), heading=useRef<HTMLHeadingElement>(null), returnRow=useRef<{key:string;reference:string;scrollTop:number;offset:number}|null>(null);
+  const listHeading=useRef<HTMLHeadingElement>(null);
   const c=createTranslator(collectionCopy,collectionPack);
   const rows=assignedRows(fixture).filter(row=>row.kind===kind && (kind==='withdrawals' ||
     ((status==='all'||row.status===status) && (method==='all'||row.method===method))));
   const detail=fixture.fresh && selected?.revision===fixture.revision ? rows.find(row=>row.key===selected.rowKey && row.fresh) : undefined;
+  const returnMember=rows.find(row=>row.key===returnRow.current?.key && row.fresh)?.key;
   useLayoutEffect(()=>{
     if (selected && !detail) {setSelected(null);return;}
     if (detail) {heading.current?.focus();return;}
-    const reference=returnKey.current;
-    if (!reference || !root.current) return;
-    const viewport=root.current.querySelector('.collection-viewport');
-    if (viewport) viewport.scrollTop=savedScroll.current;
-    function focusOpener() {
-      const button=[...root.current!.querySelectorAll<HTMLButtonElement>('button[data-work-reference]')]
-        .find(item=>item.dataset.workReference===reference && !item.disabled && item.getClientRects().length);
-      if (!button) return false;
-      button.focus();returnKey.current=null;return true;
+    const target=returnRow.current;
+    if (!target || !root.current) return;
+    const fallback=listHeading.current;
+    fallback?.focus({preventScroll:true});
+    if (returnMember!==target.key || !fixture.fresh) {returnRow.current=null;return;}
+    const viewport=root.current.querySelector<HTMLElement>('.collection-viewport--scrolling');
+    if (viewport) viewport.scrollTop=target.scrollTop;
+    let frame=0, stableFrames=0;
+    function restore() {
+      if (document.activeElement!==fallback) {returnRow.current=null;return;}
+      const opener=[...root.current!.querySelectorAll<HTMLButtonElement>('button[data-work-reference]')]
+        .find(button=>button.dataset.workReference===target!.reference && !button.disabled && button.getClientRects().length);
+      if (opener) {
+        const virtualRow=opener.closest<HTMLElement>('[data-row-key]');
+        if (viewport && virtualRow) {
+          const drift=virtualRow.getBoundingClientRect().top-viewport.getBoundingClientRect().top-target!.offset;
+          const before=viewport.scrollTop;
+          if (Math.abs(drift)>2) viewport.scrollTop+=drift;
+          stableFrames=Math.abs(viewport.scrollTop-before)<=2?stableFrames+1:0;
+        }
+        if (!viewport || stableFrames>=2) {
+          opener.focus({preventScroll:true});returnRow.current=null;return;
+        }
+      }
+      frame=requestAnimationFrame(restore);
     }
-    if (focusOpener()) return;
-    listHeading.current?.focus();
-    if (!rows.some(row=>row.reference===reference && row.fresh)) {returnKey.current=null;return;}
-    const observer=new MutationObserver(()=>{
-      if (document.activeElement!==listHeading.current || focusOpener()) observer.disconnect();
-    });
-    observer.observe(root.current,{childList:true,subtree:true});
-    return ()=>observer.disconnect();
-  },[selected,detail?.key]);
+    restore();
+    return ()=>cancelAnimationFrame(frame);
+  },[selected,detail?.key,returnMember,fixture.fresh]);
   const stamp=<p>{t('observed')} <time dateTime={fixture.observedAt}>{observed} UTC</time></p>;
   const details=detail && <div>
     <h3 ref={heading} tabIndex={-1}>{t(kind==='deposits'?'depositDetail':'withdrawalDetail')} · {detail.reference}</h3>
@@ -76,10 +88,18 @@ function WorkBrowser({fixture, observed, t, collectionPack}: {
     <><strong>{row.amount}</strong><div>{t(row.method)}</div></>,
     <>{t(kind==='withdrawals'?'age':row.status==='AWAITING_PAYMENT'?'expiry':'sla')} · {t('minutes',{count:String(row.minutes)})}</>,
     <>{!row.fresh && <span>{t('staleRecord')} </span>}<Button data-work-reference={row.reference} aria-label={t('open',{reference:row.reference})} disabled={!fixture.fresh || !row.fresh}
-      onClick={()=>{if (fixture.fresh && row.fresh) {returnKey.current=row.reference;savedScroll.current=root.current?.querySelector('.collection-viewport')?.scrollTop ?? 0;setSelected({rowKey:row.key,revision:fixture.revision});}}}>{t('openRow')}</Button></>,
+      onClick={event=>{
+        if (!fixture.fresh || !row.fresh) return;
+        const viewport=event.currentTarget.closest<HTMLElement>('.collection-viewport--scrolling');
+        const virtualRow=event.currentTarget.closest<HTMLElement>('[data-row-key]');
+        returnRow.current={key:row.key,reference:row.reference,scrollTop:viewport?.scrollTop??0,
+          offset:viewport && virtualRow ? virtualRow.getBoundingClientRect().top-viewport.getBoundingClientRect().top : 0};
+        setSelected({rowKey:row.key,revision:fixture.revision});
+      }}>{t('openRow')}</Button></>,
   ]}));
   const columns=[t('assignment'),t('amountAndMethod'),t('timing'),t('details')];
-  return <div ref={root}>{details}<div hidden={!!detail}>
+  return <div ref={root} className="assigned-work-view">{details}
+    <div className={detail?'assigned-work-background':undefined} inert={!!detail} aria-hidden={detail?true:undefined}>
     <h3 ref={listHeading} tabIndex={-1}>{t(kind==='deposits'?'assignedDeposits':'assignedWithdrawals')}</h3>
     <div className="grid">
       <ChoiceField label={t('workType')} value={kind} options={(['deposits','withdrawals'] as const).map(value=>({value,label:t(value)}))}
@@ -94,7 +114,7 @@ function WorkBrowser({fixture, observed, t, collectionPack}: {
     {stamp}{!fixture.fresh && <Notice title={t('stale')} tone="warning">{t('staleHelp')}</Notice>}
     {tableRows.length===0 ? <p role="status">{t('noRows')}</p>
       : tableRows.length<=25 ? <ResponsiveTable caption={t(kind)} columns={columns} rows={tableRows}/>
-      : <VirtualizedTable caption={t(kind)} columns={columns}
+      : <VirtualizedTable caption={t(kind)} columns={columns} retainedRowKey={returnRow.current?.key}
       rows={tableRows} totalRows={tableRows.length} windowKey={JSON.stringify([kind,status,method,fixture.revision])}
       state="ready" onRetry={()=>{}} text={{
         viewMode:c('viewMode'), scrolling:c('scrolling'), pages:c('pages'), previous:c('previous'), next:c('next'),
