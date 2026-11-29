@@ -13,6 +13,58 @@ use Illuminate\Database\Eloquent\Model;
  */
 class TenantModelBuilder extends Builder
 {
+    /** @param string|array<mixed> $columns */
+    final public function get($columns = ['*'])
+    {
+        return $this->readInCurrentExecution(fn () => parent::get($columns));
+    }
+
+    /** @param string|array<mixed> $columns */
+    final public function getModels($columns = ['*'])
+    {
+        return $this->readInCurrentExecution(function () use ($columns) {
+            // get() already applied scopes; Laravel's public getModels() can also be called directly.
+            $builder = $this->hasTenantConstraint() ? $this : $this->applyScopes();
+            return $builder->hydrateScopedModels($columns);
+        });
+    }
+
+    private function hasTenantConstraint(): bool
+    {
+        $query = $this->getQuery();
+        return $query instanceof TenantQueryBuilder && $query->hasTenantConstraint();
+    }
+
+    /**
+     * @param string|array<mixed> $columns
+     * @return array<int, TModel>
+     */
+    private function hydrateScopedModels($columns): array
+    {
+        if (!$this->hasTenantConstraint()) {
+            throw new \LogicException('Tenant model hydration requires an applied tenant scope.');
+        }
+        return parent::getModels($columns);
+    }
+
+    final public function pluck($column, $key = null)
+    {
+        return $this->readInCurrentExecution(fn () => parent::pluck($column, $key));
+    }
+
+    /**
+     * @template TResult
+     * @param callable(): TResult $read
+     * @return TResult
+     */
+    private function readInCurrentExecution(callable $read): mixed
+    {
+        $owner = app(TenantContext::class)->current();
+        $result = $read();
+        app(TenantContext::class)->assertBinding($owner);
+        return $result;
+    }
+
     final public function lazy($chunkSize = 1000)
     {
         return new TenantCursor(parent::lazy($chunkSize));

@@ -1,14 +1,14 @@
 # Current observed state
 
-Index prepared 2026-11-29 from software `7bbbf81` and combined UI review `7360df8`. Prior `e4f055f` covers confirmed deposits and audit attribution. [Development PR #37](https://github.com/tekleabkidus-commits/lalapay/pull/37).
+Index prepared 2026-11-29 from software `cd4c91f` and combined UI review `2603571`. Prior `48e12a8` covers withdrawal support and environment admission. [Development PR #38](https://github.com/tekleabkidus-commits/lalapay/pull/38).
 
-E0.03 checks agreement between cached, uncached and process environment selectors. E0.04 validates metadata-only TOLERATE/ENABLE wrappers and rejects CONTRACT without a schema operation. The four EXPAND migrations retained their bytes. [Environment handoff](../delivery/engineering/E00/E0.03/EXECUTION.md) · [Migration handoff](../delivery/engineering/E00/E0.04/EXECUTION.md).
+E0.05 ties synchronous scoped SELECTs and their returned results to the original tenant execution. Locked PHP passed 535 tests. Real PostgreSQL isolation remains open. [Application handoff](../delivery/engineering/E00/E0.05/EXECUTION.md).
 
-U0.03 provides masked staff withdrawal timelines. Payout claims retain their recorder and await provider finality. Four apps share the port 4350 chooser. [UI handoff](../delivery/ui/U00/U0.03/EXECUTION.md) · [Staff-recorded claim](../delivery/ui/U00/U0.03/staff-withdrawal-claim-timeline.png).
+U0.03 exposes synthetic SaaS operational and commercial portfolios under separate grant pairs. The four-app chooser at port 4350 retains the earlier availability link. [UI handoff](../delivery/ui/U00/U0.03/EXECUTION.md) · [Operational dashboard](../delivery/ui/U00/U0.03/saas-operational-portfolio.png).
 
 Earlier Foundation work covers HTTP correlation, queue callbacks and unsigned artifact evidence. Manual failure from a still-bound job retains its documented deletion/overlap limitation. [Previous integration checkpoint](../supervision/monitoring/FOUNDATION-WITHDRAWAL-FOLLOWUP-20261129.md). E0 and U0 remain in progress. G004 retains the dedicated-host candidate and the proposed service path. After qualification, real PostgreSQL tests require separate authorization. [Provider metadata](https://github.com/tekleabkidus-commits/lalapay/blob/b3ace8bae2969cf9f036d273b9c07bc40150c10a/supervision/source-amendments/g004-service-reviews/available-provider-metadata.md) · [Service proposal](https://github.com/tekleabkidus-commits/lalapay/pull/30).
 
-The next U0 candidate under domains/20 §8 and frontend/04 §2A covers synthetic read-only SaaS metrics scoped by separate grants, source, window, currency and observation time. Distinguish complete zero, stale, unavailable and unconfigured commercial metrics. Omit tenant transaction details, client financial arithmetic and billing.
+The next U0 candidate is a read-only SaaS Attention/lifecycle view under domains/20 §8 and frontend/04 §2A. For `last_activity_at`, distinguish known inactivity from missing coverage. Apply existing aggregate health thresholds only where eligible. Health scores, churn inference and unrestricted tenant details remain outside this scope.
 
 | Area | Observed state |
 | --- | --- |
