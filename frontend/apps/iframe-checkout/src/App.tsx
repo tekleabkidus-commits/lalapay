@@ -14,6 +14,8 @@ const scenarios = {
   confirmedDownward: 'downwardPreview',
   confirmedUpward: 'upwardPreview',
   missingReceipt: 'missingReceiptPreview',
+  paymentNotFound: 'paymentNotFoundPreview',
+  paymentWindowExpired: 'paymentWindowExpiredPreview',
   expired: 'sessionEnded',
   revoked: 'accessRemoved',
   offline: 'connectionUnavailable',
@@ -27,7 +29,10 @@ type View = {scenario: Scenario; deposit: DepositPreview | null};
 function previewFor(scenario: Scenario): DepositPreview | null {
   return Object.hasOwn(depositPreviews, scenario) ? depositPreviews[scenario as keyof typeof depositPreviews] : null;
 }
-const refreshCopy = {submitted: 'submittedRefresh', confirming: 'confirmingRefresh', confirmed: 'confirmedRefresh'} as const;
+const refreshCopy = {
+  submitted: 'submittedRefresh', confirming: 'confirmingRefresh', confirmed: 'confirmedRefresh',
+  paymentNotFound: 'paymentNotFoundRefresh', paymentWindowExpired: 'paymentWindowExpiredRefresh',
+} as const;
 
 export function Checkout({copyPack = {}}: {copyPack?: Partial<Record<keyof typeof appCopy, string>>}) {
   const t = createTranslator(appCopy, copyPack);
