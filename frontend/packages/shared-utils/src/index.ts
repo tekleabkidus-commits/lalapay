@@ -87,3 +87,5 @@ export function displayFloatAccount(scope:FloatAccountScope, snapshot:FloatAccou
 }
 export {displayPostedLedgerRow, ledgerTypeLabels, postedLedgerExamples, sameLedgerAccount, validLedgerAccount,
   type LedgerEntryType, type PostedLedgerRow} from './posted-ledger';
+export {displayFundingRequest, fundingRequestExamples, fundingStatuses, sameFundingScope, validFundingScope,
+  type FundingEvent, type FundingRequestRow, type FundingScope, type FundingStatus} from './funding-requests';
