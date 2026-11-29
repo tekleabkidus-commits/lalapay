@@ -4,7 +4,7 @@ import {App} from '../apps/backoffice/src/App';
 import {describe, expect, it} from 'vitest';
 import {recoveryTimeline, recoveryWindows, type RecoveryWindow} from '../apps/backoffice/src/recovery-timeline';
 
-const current = recoveryWindows.current;
+const current = {...recoveryWindows.current, routed: recoveryWindows.current.routed[0]};
 const dp = current.routed.reference, md = current.manual.reference;
 describe('masked staff recovery history', () => {
   it('resolves either supplied public reference to the same chronology without exposing record identifiers', () => {
@@ -50,4 +50,47 @@ it('does not substitute demo access for an explicitly missing support projection
   expect(region).toContain('Support lookup unavailable.');
   expect(region).not.toContain('<form');
   expect(region).not.toContain('Open example timeline');
+});
+
+const pnfWindow = recoveryWindows.notFound;
+const pnf = pnfWindow.routed;
+describe('payment-not-found support history', () => {
+  it('matches the default and standalone windows, including an unchanged request amount', () => {
+    const full = recoveryTimeline(recoveryWindows.current, pnf.reference);
+    expect(full).toEqual(recoveryTimeline(pnfWindow, pnf.reference));
+    expect(full).toEqual([
+      {label:'assigned', at:'2026-09-10T09:50:00Z', maskedReference:'DP-••••-52', requestedAmount:'425.00 ETB'},
+      {label:'submitted', at:'2026-09-10T10:00:00Z', maskedReference:'DP-••••-52'},
+      {label:'notFoundDecision', at:'2026-09-10T10:06:00Z', maskedReference:'DP-••••-52'},
+    ]);
+    expect(recoveryTimeline(pnfWindow, md)).toEqual([]);
+  });
+  it('requires a scoped explicit decision and a valid chronology, with no credit, receipt or expiry data', () => {
+    const invalid = [
+      {decision: null}, {decision:{...pnf.decision, at: 'bad'}}, {submittedAt:undefined},
+      {submittedAt:'2026-09-10T10:06:00.0000001Z'}, {assignedAt:pnf.decision.at},
+      {decision:{...pnf.decision, at:'2026-09-10T10:40:00.0000001Z'}},
+      ...['staff','tenant','revision','player','reference','state','observedAt','paymentDeadline'].map(key => ({decision:{...pnf.decision, [key]:'other'}})),
+      {requested:'425.001'}, {currency:'USD'}, {requested:'0.00'}, {receipt:{}}, {deadline:pnf.assignedAt}, {expiredAt:pnf.decision.at},
+    ];
+    for (const fields of invalid) expect(recoveryTimeline({...pnfWindow,routed:{...pnf,...fields}} as RecoveryWindow, pnf.reference)).toEqual([]);
+    for (const ref of ['52','DP-••••-52','DP-LOCAL-CLOSED-5']) expect(recoveryTimeline(pnfWindow, ref)).toEqual([]);
+  });
+  it('isolates duplicate exact references without disturbing independent source subjects', () => {
+    const duplicate = {...pnf,player:'another-player'};
+    const ambiguous = {...recoveryWindows.current,routed:[current.routed,pnf,duplicate]};
+    expect(recoveryTimeline(ambiguous,pnf.reference)).toEqual([]);
+    expect(recoveryTimeline(ambiguous,dp)).toEqual(recoveryTimeline(current,md));
+    const foreign = {...ambiguous,routed:[current.routed,pnf,{...duplicate, tenant:'other'}]};
+    expect(recoveryTimeline(foreign,pnf.reference)).toEqual(recoveryTimeline(pnfWindow,pnf.reference));
+  });
+  it('can show a supplied later manual link only with the same player and selected past disposition', () => {
+    const manual = {...current.manual, relatedDeposit:pnf.reference};
+    const crossPlayer = {...pnfWindow,manual};
+    expect(recoveryTimeline(crossPlayer,pnf.reference)).toHaveLength(3);
+    expect(recoveryTimeline(crossPlayer,md)).toHaveLength(4);
+    const linked = {...pnfWindow,manual:{...manual,player:pnf.player}};
+    expect(recoveryTimeline(linked,pnf.reference).map(row=>row.label)).toEqual(['assigned','submitted','notFoundDecision','drafted','held','pending','confirmed']);
+    expect(recoveryTimeline(linked,pnf.reference)).toEqual(recoveryTimeline(linked,md));
+  });
 });

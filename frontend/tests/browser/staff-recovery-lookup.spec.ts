@@ -31,3 +31,25 @@ for (const width of [320, 1280]) test(`staff reads later linked recovery at ${wi
   await expect(lookup).toContainText('Support lookup unavailable.');
   await expect(entries).toHaveCount(0); await expect(input).toHaveCount(0);
 });
+
+for (const width of [320, 1280]) test(`exact staff lookup of payment-not-found at ${width}px`, async ({page,baseURL}) => {
+  await page.setViewportSize({width,height:900});
+  await page.goto(baseURL ?? 'http://127.0.0.1:4311/');
+  await page.getByRole('link',{name:'Support lookup',exact:true}).click();
+  const lookup = page.getByRole('region',{name:'Support lookup',exact:true});
+  const query = lookup.getByRole('textbox',{name:'Deposit reference'});
+  await query.fill('DP-LOCAL-CLOSED-52'); await query.press('Enter');
+  const history = lookup.getByRole('listitem');
+  await expect(history).toHaveCount(3);
+  await expect(history.nth(0)).toContainText('Requested amount · 425.00 ETB');
+  await expect(history.nth(1)).toContainText('Payment submitted · DP-••••-52');
+  await expect(history.nth(2)).toContainText('Payment not found recorded · DP-••••-52');
+  const times = await history.locator('time').evaluateAll(nodes => nodes.map(el => el.getAttribute('datetime')));
+  expect(times).toEqual(['2026-09-10T09:50:00Z','2026-09-10T10:00:00Z','2026-09-10T10:06:00Z']);
+  await expect(lookup).not.toContainText(/DP-LOCAL-|MD-••••|manual deposit|credited|payment window ended/i);
+  const sample = lookup.getByRole('combobox',{name:'Support lookup example'});
+  await sample.selectOption('notFound'); await expect(history).toHaveCount(0);
+  await lookup.getByRole('button',{name:'Open example timeline'}).click(); await expect(history).toHaveCount(3);
+  await query.fill('MD-LOCAL-RECOVERY-81'); await query.press('Enter'); await expect(lookup).toContainText('No matching timeline.');
+  await sample.selectOption('denied'); await expect(query).toHaveCount(0); await expect(history).toHaveCount(0);
+});
