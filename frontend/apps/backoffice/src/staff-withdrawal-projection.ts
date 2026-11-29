@@ -1,11 +1,11 @@
-import {compareUtcTimestamps,formatMoney,tryFormatTimestamp} from '@lalapay/shared-utils';
+import {compareUtcTimestamps,formatMoney,protectedDefinition,tryFormatTimestamp} from '@lalapay/shared-utils';
 
 export const staffStates=['AGENT_ASSIGNED','PROCESSING','PAYOUT_CLAIMED','FROZEN_FOR_REVIEW'] as const;
 export type StaffState=typeof staffStates[number];
 type Binding={tenant:string;reference:string};
 export interface AssignmentEvent extends Binding {state:StaffState;version:number;agent:string;at:string}
 export interface ClaimObservation extends Binding {version:number;payoutReference:string}
-export interface ReasonSnapshot extends Binding {assignmentVersion:number;reasonVersion:number;code:string;label:string;category:string;action:'REDIRECT';impact:'NONE'|'NEGATIVE'}
+export interface ReasonSnapshot extends Binding {assignmentVersion:number;reasonVersion:number;code:string;label:string;category:string;action:'REDIRECT';impact:'NONE'|'NEGATIVE';agentConfirmedUnpaid?:boolean}
 export interface StaffWithdrawal extends Binding {
   state:StaffState;amount:string;currency:string;method:'bank'|'wallet';agent:string;version:number;redirects:number;
   maskedDestination:string;at:string;events:readonly AssignmentEvent[];claim?:ClaimObservation;reasonSnapshots?:readonly ReasonSnapshot[];
@@ -23,7 +23,7 @@ export function scoped(view:StaffWindow|null|undefined):view is StaffWindow {
 }
 export function withdrawalSummary(row:StaffWithdrawal,observedAt:string) {
   if(!row||!matches(/^WD-LOCAL-[A-Z0-9-]+$/,row.reference)||!known(row.state)||!version(row.version)||
-    !Number.isSafeInteger(row.redirects)||row.redirects<0||!agent(row.agent)||!['bank','wallet'].includes(row.method)||
+    !Number.isSafeInteger(row.redirects)||row.redirects<0||row.version-1!==row.redirects||!agent(row.agent)||!['bank','wallet'].includes(row.method)||
     row.currency!=='ETB'||!matches(/^(?:0|[1-9][0-9]{0,15})\.[0-9]{2}$/,row.amount)||row.amount==='0.00'||
     !matches(/^•••• [0-9]{4}$/,row.maskedDestination)||!stamp(row.at)||!stamp(observedAt)||compareUtcTimestamps(row.at,observedAt)>0)return null;
   let age=Math.floor((Date.parse(observedAt)-Date.parse(row.at))/60000);
@@ -45,7 +45,7 @@ export function withdrawals(view:StaffWindow) {
 }
 /** A partial assignment timeline is shown only as an ordered, scoped observation ending in the displayed assignment state. */
 export function assignmentHistory(row:StaffWithdrawal) {
-  if(!Array.isArray(row.events)||!row.events.length)return null;
+  if(!row||!stamp(row.at)||!Array.isArray(row.events)||!row.events.length)return null;
   let previous:AssignmentEvent|undefined;
   const spent=new Set<string>();
   for(const event of row.events) {
@@ -70,10 +70,16 @@ export function claimReference(row:StaffWithdrawal) {
 }
 
 export function redirectSnapshot(row:StaffWithdrawal,prior:AssignmentEvent):ReasonSnapshot|null {
-  if(!Array.isArray(row.reasonSnapshots)||prior.reference!==row.reference||prior.tenant!==row.tenant)return null;
+  if(!row||!prior||!Array.isArray(row.reasonSnapshots)||prior.reference!==row.reference||prior.tenant!==row.tenant)return null;
+  const history=assignmentHistory(row);
+  if(!history?.some((e,i)=>e.version===prior.version&&e.state===prior.state&&e.at===prior.at&&e.agent===prior.agent&&
+    history[i+1]?.version===prior.version+1))return null;
   const hits=row.reasonSnapshots.filter(s=>s?.tenant===row.tenant&&s.reference===row.reference&&s.assignmentVersion===prior.version);
   if(hits.length!==1)return null;
-  const s=hits[0];
+  const s=hits[0],fixed=protectedDefinition(s.code);
+  if(fixed&&(fixed.action!==s.action||fixed.category!==s.category||s.impact!=='NONE'))return null;
+  if(prior.state==='PROCESSING'&&(s.agentConfirmedUnpaid!==true||fixed?.actor==='systemOrStaffExit'))return null;
+  if(prior.state==='FROZEN_FOR_REVIEW'&&s.code!=='AGENT_UNAVAILABLE_SYSTEM')return null;
   return version(s.reasonVersion)&&matches(/^[A-Z][A-Z0-9_]*$/,s.code)&&text(s.label)&&text(s.category)&&
     s.action==='REDIRECT'&&['NONE','NEGATIVE'].includes(s.impact)?s:null;
 }
