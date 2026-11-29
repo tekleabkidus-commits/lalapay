@@ -1,22 +1,36 @@
 import React from 'react';
-import {playerWithdrawalOutcome, terminalWithdrawals, type TerminalWithdrawal} from './withdrawal-outcomes';
+import {Button} from '@lalapay/design-system';
+import {holdPreviews, playerWithdrawalOutcome, terminalWithdrawals, type TerminalWithdrawal} from './withdrawal-outcomes';
 import {appCopy} from './app-copy';
 
 // Only player-visible observations enter the checkout. No internal workflow reason or financial outcome is supplied.
 export const withdrawalPreviews = {
   ...terminalWithdrawals,
+  ...holdPreviews,
   withdrawalFindingAgent: {status: 'findingAgent', observedAt: '2026-09-10T11:02:00Z', elapsedMinutes: 2},
   withdrawalProcessing: {status: 'processing', observedAt: '2026-09-10T11:05:00Z', elapsedMinutes: 5},
 } as const;
-export type WithdrawalPreview = typeof withdrawalPreviews['withdrawalFindingAgent' | 'withdrawalProcessing'] | TerminalWithdrawal;
+export type WithdrawalPreview = typeof withdrawalPreviews['withdrawalFindingAgent' | 'withdrawalProcessing'] | TerminalWithdrawal | typeof holdPreviews[keyof typeof holdPreviews];
 
-export function WithdrawalStatus({withdrawal, stale, t}: {
+export function WithdrawalStatus({withdrawal, stale, newSample, t}: {
   withdrawal: WithdrawalPreview;
   stale: boolean;
+  newSample: () => void;
   t: (key: keyof typeof appCopy, values?: Record<string, string>) => string;
 }) {
   const outcome = playerWithdrawalOutcome(withdrawal);
   if (outcome.status === 'unavailable') return <section aria-label={t('boundWithdrawalPreview')}><h2>{t('withdrawalOutcomeUnavailable')}</h2></section>;
+  if (outcome.status === 'holdPending' || outcome.status === 'holdFailed') {
+    const pending = outcome.status === 'holdPending';
+    const title = stale ? 'lastKnownWithdrawal' : pending ? 'holdPendingTitle' : 'holdFailedTitle';
+    return <section className="withdrawal-observation" aria-label={t('boundWithdrawalPreview')}>
+      <h2 tabIndex={-1} data-journey-heading>{t(title)}</h2>
+      {pending ? <p><span aria-hidden="true" className={stale ? undefined : 'hold-spinner'}/>{t(stale ? 'lastHoldPending' : 'holdPendingMessage')}</p>
+        : <p>{t(outcome.failureClass === 'balance' ? 'holdBalanceMessage' : 'holdProviderMessage')}</p>}
+      <p>{t('observedAt')} <time dateTime={outcome.observedAt}>{outcome.formattedTime} UTC</time></p>
+      {!pending && !stale && <Button kind="primary" onClick={newSample}>{t('newSampleWithdrawal')}</Button>}
+    </section>;
+  }
   if (outcome.status === 'confirmed' || outcome.status === 'cancelled') {
     const title = stale ? 'lastKnownWithdrawal' : outcome.status === 'confirmed' ? 'withdrawalPaid' : 'withdrawalCancelled';
     return <section className="withdrawal-observation" aria-label={t('boundWithdrawalPreview')}>
