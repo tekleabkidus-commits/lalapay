@@ -42,17 +42,21 @@ async function checkBuiltEntry(app) {
   }
 }
 
-function chooser(origins) {
+function chooserPage(origins) {
   const links = origins.map(([app, url]) => `<a href="${url}">${labels[app]}</a>`).join('\n');
-  const html = `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>LalaPay demo</title><link rel="stylesheet" href="/demo.css"></head>
+  return `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>LalaPay demo</title><link rel="stylesheet" href="/demo.css"></head>
 <body><main><h1>LalaPay</h1><p>Choose a workspace to explore with synthetic data.</p><nav aria-label="Demo workspaces">${links}</nav></main></body></html>`;
+}
+
+function chooser(origins) {
   return http.createServer((req, res) => {
     res.setHeader('Content-Security-Policy', "default-src 'none'; style-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'");
     res.setHeader('X-Frame-Options', 'DENY');
     res.setHeader('Referrer-Policy', 'no-referrer');
     res.setHeader('X-Content-Type-Options', 'nosniff');
     res.setHeader('Cache-Control', 'no-store');
-    if (req.url === '/') res.writeHead(200, {'Content-Type':'text/html; charset=utf-8'}).end(html);
+    if (origins.length !== Object.keys(labels).length) res.writeHead(503).end();
+    else if (req.url === '/') res.writeHead(200, {'Content-Type':'text/html; charset=utf-8'}).end(chooserPage(origins));
     else if (req.url === '/demo.css') res.writeHead(200, {'Content-Type':'text/css; charset=utf-8'}).end(css);
     else res.writeHead(404).end();
   });
@@ -73,8 +77,8 @@ export async function serveDemo(apps, createArtifactServer, requestedPort = '0')
   }
   try {
     const origins = [];
-    for (const app of apps) origins.push([app, await listen(createArtifactServer(app), 0)]);
     const url = await listen(chooser(origins), port);
+    for (const app of apps) origins.push([app, await listen(createArtifactServer(app), 0)]);
     console.log(`LalaPay demo: ${url}`);
   } catch (error) {
     for (const server of servers) if (server.listening) server.close();
