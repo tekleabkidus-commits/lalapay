@@ -4,10 +4,14 @@ import {createTranslator} from '@lalapay/shared-utils';
 import {appCopy} from './app-copy';
 import {depositPreviews, type DepositPreview} from './deposit-preview';
 import {DepositStatus, formatReceiptAmounts} from './DepositStatus';
+import {WithdrawalStatus, withdrawalPreviews, type WithdrawalPreview} from './WithdrawalStatus';
 import '@lalapay/design-system/styles.css';
+import './checkout.css';
 
 const scenarios = {
   loading: 'loadingSession',
+  withdrawalFindingAgent: 'findingAgentPreview',
+  withdrawalProcessing: 'processingPreview',
   submitted: 'submittedPreview',
   confirming: 'confirmingPreview',
   confirmedExact: 'exactPreview',
@@ -24,10 +28,19 @@ const scenarios = {
 
 type Scenario = keyof typeof scenarios;
 
-type View = {scenario: Scenario; deposit: DepositPreview | null};
+type BoundObservation =
+  | {direction: 'deposit'; value: DepositPreview}
+  | {direction: 'withdrawal'; value: WithdrawalPreview};
+type View = {scenario: Scenario; observation: BoundObservation | null};
 
-function previewFor(scenario: Scenario): DepositPreview | null {
-  return Object.hasOwn(depositPreviews, scenario) ? depositPreviews[scenario as keyof typeof depositPreviews] : null;
+function previewFor(scenario: Scenario): BoundObservation | null {
+  if (scenario === 'withdrawalFindingAgent' || scenario === 'withdrawalProcessing') {
+    return {direction: 'withdrawal', value: withdrawalPreviews[scenario]};
+  }
+  if (Object.hasOwn(depositPreviews, scenario)) {
+    return {direction: 'deposit', value: depositPreviews[scenario as keyof typeof depositPreviews]};
+  }
+  return null;
 }
 const refreshCopy = {
   submitted: 'submittedRefresh', confirming: 'confirmingRefresh', confirmed: 'confirmedRefresh',
@@ -36,13 +49,13 @@ const refreshCopy = {
 
 export function Checkout({copyPack = {}}: {copyPack?: Partial<Record<keyof typeof appCopy, string>>}) {
   const t = createTranslator(appCopy, copyPack);
-  const [view, setView] = useState<View>({scenario: 'loading', deposit: null});
+  const [view, setView] = useState<View>({scenario: 'loading', observation: null});
   const [refreshCount, setRefreshCount] = useState(0);
 
   useEffect(() => {
     // A restored preview has no freshly authorized bootstrap. Discard its prior observation.
     function clear() {
-      setView({scenario: 'loading', deposit: null});
+      setView({scenario: 'loading', observation: null});
       setRefreshCount(0);
     }
     function hide() { if (document.visibilityState === 'hidden') clear(); }
@@ -61,48 +74,66 @@ export function Checkout({copyPack = {}}: {copyPack?: Partial<Record<keyof typeo
     const scenario = Object.hasOwn(scenarios, value) ? value as Scenario : 'notfound';
     setView(previous => ({
       scenario,
-      deposit: scenario === 'offline' ? previous.deposit : previewFor(scenario),
+      observation: scenario === 'offline' ? previous.observation : previewFor(scenario),
     }));
     setRefreshCount(0);
   }
 
-  const {scenario, deposit} = view;
-  const canRefresh = deposit !== null || scenario === 'offline';
+  const {scenario, observation} = view;
+  const deposit = observation?.direction === 'deposit' ? observation.value : null;
+  const withdrawal = observation?.direction === 'withdrawal' ? observation.value : null;
+  const canRefresh = observation !== null || scenario === 'offline';
+  const canSwitchDirection = observation !== null && scenario !== 'offline';
+  function refreshMessage() {
+    if (scenario === 'offline') return t('offlineRefresh');
+    if (withdrawal) return t(withdrawal.status === 'findingAgent' ? 'refreshFinding' : 'refreshProcessing');
+    if (deposit?.status === 'confirmed' && !formatReceiptAmounts(deposit)) return t('receiptAmountsUnavailable');
+    return deposit ? t(refreshCopy[deposit.status]) : '';
+  }
   function refresh() {
     if (!canRefresh) return;
-    if (scenario !== 'offline') setView({scenario, deposit: previewFor(scenario)});
+    if (scenario !== 'offline') setView({scenario, observation: previewFor(scenario)});
     setRefreshCount(count => count + 1);
   }
 
-  return <div className="checkout-page">
+  return <div className="checkout-page checkout-preview">
     <DocumentTitle title={t('documentTitle')}/>
     <a className="skip-link" href="#main">{t('skipToContent')}</a>
-    <header className="checkout-header">
-      <span className="brand"><span className="brand-symbol" aria-hidden="true">{t('l')}</span>{t('lalapay')}</span>
+    <header className="checkout-rail"><div className="rail-inner">
+      <span className="checkout-wordmark">{t('lalapay')}<svg aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M4 20 20 4M7 4h13v13" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round"/></svg></span>
       <StatusBadge label={t('checkoutPreview')}/>
-    </header>
-    <main id="main" tabIndex={-1}>
-      <p className="eyebrow">{t('checkoutFoundationReview')}</p>
-      <h1>{t('yourPaymentClearlyExplained')}</h1>
-      <p className="lead">{t('thisIsolatedShellWaitsForAValid')}</p>
-      <Notice title={t('contractOnlyReview')}>{t('noCheckoutCredentialPaymentOrParentPage')}</Notice>
-      <section className="panel">
-        <ChoiceField label={t('reviewSessionState')} value={scenario} onChange={choose}
-          options={Object.entries(scenarios).map(([value, label]) => ({value, label: t(label)}))}/>
-        {scenario === 'loading' && <Skeleton label={t('loadingCheckoutSession')}/>}
-        {scenario === 'expired' && <Notice title={t('thisCheckoutSessionHasEnded')}>{t('returnToTheSiteToStartA')}</Notice>}
-        {scenario === 'offline' && <Notice title={t('connectionUnavailable')} tone="warning">{t('reconnectToCheckTheLatestStatusNo')}</Notice>}
-        {(scenario === 'revoked' || scenario === 'notfound') &&
-          <Notice title={t('thisRecordIsUnavailable')}>{t('returnToTheSiteForHelpWith')}</Notice>}
-        {deposit && <DepositStatus deposit={deposit} stale={scenario === 'offline'} t={t}/>}
-        {canRefresh && <Button onClick={refresh}>{t('refreshPreview')}</Button>}
-        {canRefresh && <div role="status">{refreshCount > 0 &&
-          <span key={refreshCount}>{t(scenario === 'offline' || !deposit ? 'offlineRefresh' :
-            deposit.status === 'confirmed' && !formatReceiptAmounts(deposit) ? 'receiptAmountsUnavailable' : refreshCopy[deposit.status])}</span>}</div>}
-        <Button disabled>{t('continue')}</Button>
+    </div></header>
+    <main id="main" tabIndex={-1} className="checkout-layout">
+      <section className="checkout-guide">
+        <p className="eyebrow">{t('checkoutFoundationReview')}</p>
+        <h1>{t('yourPaymentClearlyExplained')}</h1>
+        <p className="lead">{t('chooseSampleStatus')}</p>
+        <Notice title={t('contractOnlyReview')}>{t('noCheckoutCredentialPaymentOrParentPage')}</Notice>
       </section>
-      <p className="hint">{t('paymentDetailsAndAllowedActionsComeFrom')}</p>
+      <section className="checkout-card" aria-label={t('paymentCheckout')}>
+        <header className="checkout-topline">{t('paymentCheckout')}</header>
+        <div className="checkout-card-body">
+          <div className="payment-direction" role="group" aria-label={t('previewPaymentType')}>
+            <button type="button" aria-pressed={!!deposit} disabled={!canSwitchDirection} onClick={() => { if (!deposit) choose('submitted'); }}>{t('depositDirection')}</button>
+            <button type="button" aria-pressed={!!withdrawal} disabled={!canSwitchDirection} onClick={() => { if (!withdrawal) choose('withdrawalFindingAgent'); }}>{t('withdrawalDirection')}</button>
+          </div>
+          <ChoiceField label={t('reviewSessionState')} value={scenario} onChange={choose}
+            options={Object.entries(scenarios).map(([value, label]) => ({value, label: t(label)}))}/>
+          {scenario === 'loading' && <Skeleton label={t('loadingCheckoutSession')}/>}
+          {scenario === 'expired' && <Notice title={t('thisCheckoutSessionHasEnded')}>{t('returnToTheSiteToStartA')}</Notice>}
+          {scenario === 'offline' && <Notice title={t('connectionUnavailable')} tone="warning">{t('reconnectToCheckTheLatestStatusNo')}</Notice>}
+          {(scenario === 'revoked' || scenario === 'notfound') &&
+            <Notice title={t('thisRecordIsUnavailable')}>{t('returnToTheSiteForHelpWith')}</Notice>}
+          {deposit && <DepositStatus deposit={deposit} stale={scenario === 'offline'} t={t}/>}
+          {withdrawal && <WithdrawalStatus withdrawal={withdrawal} stale={scenario === 'offline'} t={t}/>}
+          {canRefresh && <Button kind="primary" onClick={refresh}>{t('refreshPreview')}</Button>}
+          {canRefresh && <div role="status">{refreshCount > 0 &&
+            <span key={refreshCount}>{refreshMessage()}</span>}</div>}
+          <Button disabled>{t('continue')}</Button>
+        </div>
+        <footer className="checkout-bottom">{t('paymentDetailsAndAllowedActionsComeFrom')}</footer>
+      </section>
     </main>
-    <footer className="micro">{t('u0IsolatedCheckoutArtifact')}</footer>
+    <footer className="checkout-version">{t('u0IsolatedCheckoutArtifact')}</footer>
   </div>;
 }
