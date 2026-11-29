@@ -9,7 +9,7 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Scope;
 
 /**
- * Resolve the current container scope on each query; never retain a prior unit's binding.
+ * Resolve the current tenant when applying the model scope.
  * @implements Scope<Model>
  */
 final class TenantScope implements Scope
@@ -18,6 +18,12 @@ final class TenantScope implements Scope
     public function apply(Builder $builder, Model $model): void
     {
         $tenant = app(TenantContext::class)->current();
-        $builder->where($model->qualifyColumn('tenant_id'), $tenant->value);
+        $column = $model->qualifyColumn('tenant_id');
+        $query = $builder->getQuery();
+        if ($query instanceof TenantQueryBuilder) {
+            $query->constrainToTenant($column, $tenant);
+        } else {
+            $builder->where($column, $tenant->value);
+        }
     }
 }

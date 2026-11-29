@@ -31,6 +31,12 @@ final class TenantContext implements JsonSerializable
         if ($this->current()->value !== $tenant->value) { throw new TenantMismatchException(); }
     }
 
+    public function assertBinding(TenantId $owner): void
+    {
+        $this->assertMatches($owner);
+        if ($this->tenant !== $owner) { throw new LogicException('Tenant execution unit has ended.'); }
+    }
+
     public function clear(): void { $this->tenant = null; }
 
     /**

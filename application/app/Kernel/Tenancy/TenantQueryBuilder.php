@@ -5,10 +5,39 @@ declare(strict_types=1);
 namespace App\Kernel\Tenancy;
 
 use Illuminate\Database\Query\Builder;
+use Illuminate\Support\Collection;
+use Illuminate\Support\LazyCollection;
+use LogicException;
 
-/** Eloquent's underlying mutation boundary, including passthrough and eventless APIs. */
+/** Tenant ownership for deferred row reads and Eloquent mutations. */
 final class TenantQueryBuilder extends Builder
 {
+    private ?TenantId $readOwner = null;
+
+    public function constrainToTenant(string $column, TenantId $tenant): void
+    {
+        $this->where($column, $tenant->value);
+        $this->readOwner = $tenant;
+    }
+
+    /** @return LazyCollection<int, \stdClass> */
+    public function cursor(): LazyCollection
+    {
+        // Eloquent applies TenantScope before handing the lazy cursor to its caller.
+        // Keep the binding that supplied the SQL predicate until iteration finishes.
+        $owner = $this->readOwner ?? throw new LogicException('Tenant cursor requires an applied model scope.');
+        app(TenantContext::class)->assertBinding($owner);
+        $this->columns ??= ['*'];
+        $rows = new TenantCursor(function () use ($owner) {
+            $sql = $this->toSql();
+            // A before-query callback can run during SQL compilation.
+            app(TenantContext::class)->assertBinding($owner);
+            yield from $this->connection->cursor($sql, $this->getBindings(), !$this->useWritePdo, $this->fetchUsing);
+        });
+        return $rows->map(fn ($row) => $this->applyAfterQueryCallbacks(new Collection([$row]))->first())
+            ->reject(static fn ($row) => $row === null);
+    }
+
     /** @param array<array-key,mixed> $values */
     public function insert(array $values)
     {
