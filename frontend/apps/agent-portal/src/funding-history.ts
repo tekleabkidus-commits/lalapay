@@ -53,8 +53,9 @@ export function continuesFundingHistory(previous:History,next:History):boolean {
     const row=indexed.get(prior.reference);
     return !!row && row.kind===prior.kind && row.amount===prior.amount
       && (next.version!==previous.version || row.timeline.length===prior.timeline.length)
-      && prior.timeline.every((event,i)=>row.timeline[i]?.status===event.status && row.timeline[i]?.at===event.at)
-      && (!prior.execution || JSON.stringify(prior.execution)===JSON.stringify(row.execution))
+      && prior.timeline.every((event,i)=>row.timeline[i]?.status===event.status && compareUtcTimestamps(row.timeline[i].at,event.at)===0)
+      && (!prior.execution || (row.execution?.entryType===prior.execution.entryType && row.execution.amount===prior.execution.amount
+        && row.execution.operationReference===prior.execution.operationReference && compareUtcTimestamps(row.execution.executedAt,prior.execution.executedAt)===0))
       && (!prior.rejection || JSON.stringify(prior.rejection)===JSON.stringify(row.rejection));
   });
 }
@@ -65,7 +66,7 @@ export function fundingPostingBindings(read:AgentFundingRead) {
   for (const row of read.response!.rows) {
     if (row.execution) {
       const entry=row.execution.postedEntry;
-      result.set(row.reference,JSON.stringify([entry.id,entry.sequence,entry.balanceAfter.replace(/^0+(?=\d)/,''),entry.postedAt]));
+      result.set(row.reference,JSON.stringify([entry.id,entry.sequence,entry.balanceAfter.replace(/^0+(?=\d)/,'')]));
     }
   }
   return result;

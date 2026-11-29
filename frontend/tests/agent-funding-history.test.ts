@@ -54,6 +54,12 @@ describe('own funding request history',()=>{
       mutate(r=>{r.response!.rows[1].timeline[1].at='2026-09-19T07:11:00Z';}),mutate(r=>{r.response!.rows[2].rejection!.reason='Different reason';})]) {
       expect(continuesFundingHistory(now,ownFundingHistory(view,changed)!)).toBe(false);
     }
+    const equivalent=mutate(r=>{
+      const row=r.response!.rows[6];row.timeline.at(-1)!.at='2026-09-17T12:00:00.000Z';
+      row.execution!.executedAt='2026-09-17T12:00:00+00:00';row.execution!.postedEntry.postedAt='2026-09-17T12:00:00.0Z';
+    });
+    expect(continuesFundingHistory(now,ownFundingHistory(view,equivalent)!)).toBe(true);
+    expect(fundingPostingBindings(read)).toEqual(fundingPostingBindings(equivalent));
     const changed=mutate(r=>{r.response!.rows[6].execution!.entryId='substitute';r.response!.rows[6].execution!.postedEntry.id='substitute';});
     expect(fundingPostingBindings(changed)).not.toEqual(fundingPostingBindings(read));
   });
