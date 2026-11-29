@@ -16,6 +16,7 @@ use Illuminate\Contracts\Debug\ExceptionHandler;
 use Illuminate\Database\Eloquent\ModelNotFoundException;
 use Illuminate\Database\PostgresConnection;
 use Illuminate\Http\Exceptions\HttpResponseException;
+use Illuminate\Http\Exceptions\ThrottleRequestsException;
 use Illuminate\Routing\Middleware\SubstituteBindings;
 use Illuminate\Support\Facades\Gate;
 use Illuminate\Support\Facades\Route;
@@ -49,7 +50,7 @@ final class ErrorBoundaryTest extends TestCase
         if (is_resource($this->stream)) { fclose($this->stream); }
     }
 
-    /** @return iterable<string, array{Throwable, int, string, bool}> */
+    /** @return iterable<string, array{0: Throwable, 1: int, 2: string, 3: bool, 4?: string}> */
     public static function failures(): iterable
     {
         yield 'authentication' => [new AuthenticationException(self::SECRET), 401, 'UNAUTHENTICATED', false];
@@ -69,14 +70,17 @@ final class ErrorBoundaryTest extends TestCase
         yield 'secret unavailable' => [new \App\Kernel\Secrets\SecretUnavailableException(self::SECRET), 500, 'INTERNAL_ERROR', false];
         yield 'secret access' => [new \App\Kernel\Secrets\SecretAccessDeniedException(self::SECRET), 500, 'INTERNAL_ERROR', false];
         yield 'no invented media code' => [new HttpException(415, self::SECRET), 500, 'INTERNAL_ERROR', false];
-        yield 'rate limit' => [new HttpException(429, self::SECRET, null, ['Retry-After' => '60', 'X-Secret' => self::SECRET]), 429, 'RATE_LIMITED', true];
+        yield 'rate limit' => [new HttpException(429, self::SECRET, null, ['Retry-After' => '60', 'X-Secret' => self::SECRET]), 429, 'RATE_LIMITED', true, '60'];
+        yield 'elapsed throttle window' => [new ThrottleRequestsException(self::SECRET, null, ['Retry-After' => 0]), 429, 'RATE_LIMITED', true, '0'];
+        yield 'elapsed custom throttle response' => [new HttpResponseException(new \Illuminate\Http\Response(self::SECRET, 429, ['Retry-After' => '0'])), 429, 'RATE_LIMITED', true, '0'];
+        yield 'negative throttle delay' => [new ThrottleRequestsException(self::SECRET, null, ['Retry-After' => -1]), 500, 'INTERNAL_ERROR', false];
         yield 'rate metadata absent' => [new HttpException(429, self::SECRET), 500, 'INTERNAL_ERROR', false];
         yield 'rate metadata unsafe' => [new HttpException(429, self::SECRET, null, ['Retry-After' => self::SECRET]), 500, 'INTERNAL_ERROR', false];
         yield 'response exception cannot bypass' => [new HttpResponseException(new \Illuminate\Http\Response(self::SECRET, 200)), 500, 'INTERNAL_ERROR', false];
     }
 
     #[DataProvider('failures')]
-    public function test_actual_http_pipeline_maps_and_redacts(Throwable $error, int $status, string $code, bool $retryable): void
+    public function test_actual_http_pipeline_maps_and_redacts(Throwable $error, int $status, string $code, bool $retryable, ?string $retryAfter = null): void
     {
         Route::get('/__test/failure', static function () use ($error): never { throw $error; });
         $response = $this->withHeader('X-Correlation-Id', self::ID)->getJson('/__test/failure');
@@ -92,7 +96,7 @@ final class ErrorBoundaryTest extends TestCase
         }
         self::assertSame($keys, array_keys($body));
         self::assertFalse($response->headers->has('X-Secret'));
-        self::assertSame($code === 'RATE_LIMITED' ? '60' : null, $response->headers->get('Retry-After'));
+        self::assertSame($retryAfter, $response->headers->get('Retry-After'));
         self::assertStringNotContainsString(self::SECRET, $response->getContent());
         $logs = $this->logs();
         self::assertNotEmpty($logs);

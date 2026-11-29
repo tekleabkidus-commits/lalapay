@@ -48,7 +48,14 @@ export class ImmutableStatementCache {
   }
 
   getNotice(scope: StatementScope): Readonly<RevisionNotice> | undefined {
-    return !this.#disposed && scope.tenant === this.#store.identity?.tenant ? this.#notices.get(scopeKey(scope)) : undefined;
+    if (this.#disposed || scope.tenant !== this.#store.identity?.tenant) return undefined;
+    const key = scopeKey(scope);
+    const notice = this.#notices.get(key);
+    if (notice !== undefined) {
+      this.#notices.delete(key);
+      this.#notices.set(key, notice);
+    }
+    return notice;
   }
 
   invalidateNotice(scope: StatementScope): void { this.#notices.delete(scopeKey(scope)); }

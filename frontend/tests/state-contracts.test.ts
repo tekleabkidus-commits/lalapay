@@ -160,6 +160,26 @@ describe('U0.04-AC03 immutable statements and unavailable values', () => {
     expect(cache.getArtifact({ ...pinned, lineage: 'foreign' })).toBeUndefined();
   });
 
+  it('keeps the recently read correction notice when a new statement scope reaches capacity', () => {
+    const store = new AuthorityStore('backoffice', 2);
+    store.switchAuthority(identity);
+    const cache = new ImmutableStatementCache(store);
+    const ticket = store.beginRead();
+    const second = { ...pinned, lineage: 'fixture-second' };
+    const third = { ...pinned, lineage: 'fixture-third' };
+    const notice = { noticeReference: 'fixture-correction', revision: 2, correctionNotice: 'Updated' };
+
+    expect(cache.acceptNotice(ticket, pinned, notice)).toBe(true);
+    expect(cache.acceptNotice(ticket, second, notice)).toBe(true);
+    const viewed = cache.getNotice(pinned);
+    expect(viewed).toEqual(notice);
+    expect(cache.acceptNotice(ticket, third, notice)).toBe(true);
+
+    expect(cache.getNotice(pinned)).toBe(viewed);
+    expect(cache.getNotice(second)).toBeUndefined();
+    expect(cache.getNotice(third)).toEqual(notice);
+  });
+
   it('clears artifacts/notices on authority change and rejects old arrivals even when the same tenant logs in again', () => {
     const { store } = setup();
     const cache = new ImmutableStatementCache(store);

@@ -79,7 +79,7 @@ final class ProblemMapper
         // Closed delta-seconds format. Never forward arbitrary exception headers/cookies.
         foreach ($error->getHeaders() as $key => $value) {
             if (strtolower($key) === 'retry-after' && (is_string($value) || is_int($value))
-                && preg_match('/\A[1-9][0-9]{0,7}\z/D', (string) $value) === 1) {
+                && preg_match('/\A(?:0|[1-9][0-9]{0,7})\z/D', (string) $value) === 1) {
                 return (string) $value;
             }
         }
