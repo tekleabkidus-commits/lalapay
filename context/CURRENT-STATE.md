@@ -1,14 +1,14 @@
 # Current observed state
 
-Index prepared 2026-11-29 from software `63a8cdc` and joined review `460b716`. Prior `9d94af4` covers float snapshots and request-copy ownership. [Development PR #42](https://github.com/tekleabkidus-commits/lalapay/pull/42).
+Index prepared 2026-11-29 from software `dd04caf` and joined review `ad98c9b`. Prior `41974ac` covers posted ledger history and current encryption reference writes. [Development PR #43](https://github.com/tekleabkidus-commits/lalapay/pull/43).
 
-E0.03 resolves the current key reference for new Laravel encryption. Existing ciphertext reads retain the historical-key path. The PHP suite passed 557 tests. [Engineering handoff](../delivery/engineering/E00/E0.03/EXECUTION.md).
+E0.05 checks the originating tenant execution across Laravel length-aware pagination, including its totals and result callbacks. The PHP suite passed 568 tests. [Engineering handoff](../delivery/engineering/E00/E0.05/EXECUTION.md).
 
-U0.03 adds read-only posted ledger history in Agent Portal and separate authorized inspection in Tenant Backoffice. Each view displays supplied signed amounts and balances after posting across scoped pages. [UI handoff](../delivery/ui/U00/U0.03/EXECUTION.md) · [Ledger history](../delivery/ui/U00/U0.03/agent-posted-ledger.png).
+U0.03 shows read-only Agent and Backoffice funding-request history and the owner-supplied posting reference on executed requests. The staff queue has its own authorization and review data. [UI handoff](../delivery/ui/U00/U0.03/EXECUTION.md) · [Funding history](../delivery/ui/U00/U0.03/agent-funding-history.png).
 
 Earlier Foundation work covers HTTP correlation, queue callbacks and unsigned artifact evidence. Manual failure from a still-bound job retains its documented deletion/overlap limitation. [Previous integration checkpoint](../supervision/monitoring/FOUNDATION-WITHDRAWAL-FOLLOWUP-20261129.md). E0 and U0 remain in progress. G004 retains the dedicated-host candidate and the proposed service path. After qualification, real PostgreSQL tests require separate authorization. [Provider metadata](https://github.com/tekleabkidus-commits/lalapay/blob/b3ace8bae2969cf9f036d273b9c07bc40150c10a/supervision/source-amendments/g004-service-reviews/available-provider-metadata.md) · [Service proposal](https://github.com/tekleabkidus-commits/lalapay/pull/30).
 
-Next U0 candidate under domains/29 §§3–5, api/04 and frontend/02 is read-only agent funding-request history with a separately authorized staff observation. Distinguish submitted, under review, approved and executed states. Show a supplied Flow 17/18 posting reference only for an executed request, and verified terminal rejection or withdrawal when supplied. Submission, review decisions, proof access and fund movement require separate authority.
+Next U0 candidate is the Agent Portal Digital Float/Ledger drill-down for active exposures per deposit and active holds per source under frontend/02 §3 and domains/05 §3. The existing Agent panel displays four supplied amounts. Cross-check the already implemented separate staff component projection. Verify the own-account authority and permitted receipt references before dispatch, preserve verified empty and missing evidence, and keep posting and financial arithmetic outside this read.
 
 | Area | Observed state |
 | --- | --- |
