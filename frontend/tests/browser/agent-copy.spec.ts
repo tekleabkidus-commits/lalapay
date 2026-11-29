@@ -5,6 +5,10 @@ const twice=(value:string)=>`${value} ${value}`;
 for(const width of [390,800,1280])test(`agent root/gallery copy ${width}px: doubled packs preserve keyboard, state and exact values`,async({page},testInfo)=>{
  await page.setViewportSize({width:1280,height:900});await page.emulateMedia({reducedMotion:'reduce'});await page.goto('http://127.0.0.1:4320/?appcopy=agent-portal&expanded');
  await page.locator('#large-collection').getByRole('radio',{name:'Paged view',exact:true}).check();const controls=()=>page.locator(interactiveTargets).evaluateAll(nodes=>nodes.map(n=>n.getAttribute('aria-label')||n.textContent));const desktop=await controls();await page.setViewportSize({width,height:900});expect(await controls()).toEqual(desktop);
+ const details=page.getByRole('region',{name:twice('Float component details'),exact:true});
+ await details.locator('summary').filter({hasText:twice('Reserved deposits')}).click();
+ await expect(details.getByRole('table',{name:twice('Active routing exposures'),exact:true})).toBeVisible();
+ await expect(details.getByRole('cell',{name:'DP-FLOAT-ASSIGNED',exact:true})).toBeVisible();
  const funding=page.getByRole('region',{name:twice('Funding request history'),exact:true});
  await funding.getByLabel(twice('Funding request'),{exact:true}).selectOption('FR-01M2QJ2WP00000000000000001');
  await expect(funding.getByRole('heading',{name:twice('Ledger posting'),exact:true})).toBeVisible();await expect(funding.getByText('FFR-FR-01M2QJ2WP00000000000000001',{exact:true})).toBeVisible();
