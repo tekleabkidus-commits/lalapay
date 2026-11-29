@@ -27,6 +27,9 @@ describe('authorized posted ledger inspection',()=>{
   const shifted=patched({rows:[{...first.rows[0],postedAt:slot.from},first.rows[1],{...first.rows[2],postedAt:slot.to}]});
   expect(visible(shifted)).toHaveLength(3);
   expect(loadLedgerPage(patched({rows:[first.rows[0],{...first.rows[1],balanceAfter:'12499.00'},first.rows[2]]}),slot)).toBeNull();
+  for(const amount of ['-12575.75','-12575.76']){
+   expect(loadLedgerPage(patched({rows:[{...first.rows[0],amount},...first.rows.slice(1)]}),slot)).toBeNull();
+  }
   const dup={...full,pages:[first,{...full.pages[1],rows:full.pages[1].rows.map((r,i)=>i===0?{...r,id:first.rows[0].id}:r)},full.pages[2]]};
   expect(readLedger(dup).pages.size).toBe(1);
  });

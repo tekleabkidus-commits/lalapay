@@ -86,7 +86,8 @@ export function loadLedgerPage(capture:LedgerCapture,slot:LedgerSlot):PostedStaf
   const prior=BigInt(before.replace('.','')),after=BigInt(record.balanceAfter.replace('.',''));
   const debit=record.amount.startsWith('-'),magnitude=BigInt(record.amount.replace('-','').replace('.',''));
   if(debit?after>=prior:after<=prior)return null;
-  if((prior===0n&&after!==magnitude)||(after===0n&&prior!==magnitude))return null;
+  const larger=debit?prior:after,smaller=debit?after:prior;
+  if(magnitude>larger||(magnitude===larger)!==(smaller===0n))return null;
   const notes=page.notes.filter(note=>note?.entry===row.id);
   result.push({row,note:notes.length===1?staffNote(scope,record,notes[0]):null,signed:record.amount});
   seen.add(row.id);
