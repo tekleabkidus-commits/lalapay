@@ -1,0 +1,8 @@
+.float-overview { margin-block: 1.25rem; overflow-wrap: anywhere; }
+.float-overview .field { max-width: 26rem; }
+.float-overview .field select { min-height: 44px; width: 100%; }
+.float-amounts { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,12rem),1fr)); gap: 1rem; }
+.float-amounts dt { font-weight: 600; }
+.float-amounts dd { margin: .25rem 0 0; font-size: 1.25rem; font-variant-numeric: tabular-nums; }
+.float-headline { grid-column: 1 / -1; border-bottom: 1px solid var(--line); padding-bottom: 1rem; }
+.float-headline dd { font-size: clamp(1.65rem,4vw,2.5rem); font-weight: 650; }
