@@ -1187,3 +1187,7 @@ Source 2.1.0 and corrected Playbook/Stage Kit 1.0.1 remain unchanged. Candidate 
 ## 2026-11-29 — HTTP-to-audit correlation repair
 
 The [E0.05 handoff](E0.05/EXECUTION.md#2026-11-29--request-correlation-at-the-use-time-encryption-audit) records a tested repair at the E0.03 reference-encryption boundary. E0 remains in progress.
+
+## 2026-11-29 — Missing-resource HTTP classification
+
+The [E0.05 handoff](E0.05/EXECUTION.md#2026-11-29--uniform-http-response-for-missing-route-and-query-resources) records three reproduced route/query misses and their scoped repair. Database and stage qualification remain open.
