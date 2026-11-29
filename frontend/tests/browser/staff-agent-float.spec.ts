@@ -1,5 +1,6 @@
 import {expect,test} from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
+import {undersizedTargets} from './target-audit';
 
 for(const width of [390,1280])test(`staff reads bound float and active deposit components at ${width}px`,async({page},info)=>{
  const origin='http://127.0.0.1:4311',calls:string[]=[],errors:string[]=[];
@@ -21,6 +22,7 @@ for(const width of [390,1280])test(`staff reads bound float and active deposit c
  await expect(region.getByRole('row',{name:/DP-FLOAT-SECOND/})).toContainText('500.00 ETB');
  await holds.click();await expect(region.getByRole('row',{name:/DP-FLOAT-CREDIT/})).toContainText('700.50 ETB');
  await region.screenshot({path:info.outputPath('agent-float-staff-'+width+'.png')});
+ expect(await undersizedTargets(page)).toEqual([]);
  expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
  const scan=await new AxeBuilder({page}).include('#staff-agent-float').withTags(['wcag2a','wcag2aa','wcag21aa']).analyze();
  expect(scan.violations.filter(v=>v.impact==='serious'||v.impact==='critical')).toEqual([]);
