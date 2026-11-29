@@ -18,3 +18,5 @@ Index prepared 2026-11-28 from the GitHub main snapshot recorded in [SOURCE-OF-T
 - [Live control](../supervision/CONTROL.json) retains both workstreams in progress and records the integration prerequisite. [Older progress summary](../supervision/PROGRESS.md) is not sufficient to resume by itself.
 
 This is a non-normative compact reconciliation, not a supervisor acceptance record. When a new checkpoint changes any anchored record, update the affected compact files with the actual disposition, evidence and date; keep historical records intact.
+
+The 2026-11-29 [E0.05 handoff](../delivery/engineering/E00/E0.05/EXECUTION.md#2026-11-29--request-correlation-at-the-use-time-encryption-audit) adds local HTTP and secret-access audit continuity evidence. The database transaction and durable audit/outbox requirements remain open.

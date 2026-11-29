@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Providers;
 
+use App\Kernel\Correlation\CorrelationId;
 use App\Kernel\Secrets\EnvironmentPlane;
 use App\Kernel\Secrets\ReferenceEncrypter;
 use App\Kernel\Secrets\SecretAccessAuditor;
@@ -36,8 +37,12 @@ final class SecretsServiceProvider extends ServiceProvider
                 $config->get('secrets.previous_key_references', []),
                 static function () use ($app): SecretAccessContext {
                     $request = $app->bound('request') ? $app->make('request') : null;
+                    $tracking = $request instanceof Request ? $request->attributes->get(CorrelationId::class) : null;
+                    if ($tracking instanceof CorrelationId) {
+                        return new SecretAccessContext('framework.encryption', $tracking);
+                    }
                     $id = $request instanceof Request ? $request->attributes->get('correlation_id') : null;
-                    $correlation = is_string($id) && preg_match('/\A[A-Za-z0-9_-]{16,64}\z/D', $id) === 1 ? $id : (string) Str::uuid();
+                    $correlation = is_string($id) && CorrelationId::accepts($id) ? $id : (string) Str::uuid();
                     return new SecretAccessContext('framework.encryption', $correlation);
                 },
                 (string) $config->get('app.cipher'),

@@ -102,6 +102,8 @@ final class SecretResolverTest extends TestCase
             ['', 'corr-test-1'],
             ["consumer\nforged", 'corr-test-1'],
             ['framework', ''],
+            ['framework', '_service-fixture-01'],
+            ['framework', '-service-fixture-01'],
             ['framework', "corr\r\nforged"],
             ['framework', "corr\0forged"],
         ] as [$consumer, $correlationId]) {
