@@ -25,17 +25,24 @@ async function checkBuiltEntry(app) {
     const html = await readFile(path.join(root, 'index.html'), 'utf8');
     const manifest = JSON.parse(await readFile(path.join(root, '.vite', 'manifest.json'), 'utf8'));
     const entry = manifest['index.html'];
-    const scripts = [...html.matchAll(/<script\b[^>]*\bsrc=["']([^"']+)["'][^>]*>/gi)].map(match => match[1]);
-    const styles = [...html.matchAll(/<link\b(?=[^>]*\brel=["']stylesheet["'])[^>]*\bhref=["']([^"']+)["'][^>]*>/gi)].map(match => match[1]);
-    if (!entry?.isEntry || !scripts.includes('/' + entry.file) ||
-        (entry.css ?? []).some(file => !styles.includes('/' + file))) throw new Error('entry mismatch');
+    function localMember(match) {
+      const address = new URL(match[1], 'http://127.0.0.1/');
+      if (address.origin !== 'http://127.0.0.1') throw new Error('external build resource');
+      return decodeURIComponent(address.pathname).slice(1);
+    }
+    const scripts = [...html.matchAll(/<script\b[^>]*\bsrc=["']([^"']+)["'][^>]*>/gi)].map(localMember);
+    const styles = [...html.matchAll(/<link\b(?=[^>]*\brel=["']stylesheet["'])[^>]*\bhref=["']([^"']+)["'][^>]*>/gi)].map(localMember);
+    if (!entry?.isEntry || !scripts.includes(entry.file) ||
+        (entry.css ?? []).some(file => !styles.includes(file))) throw new Error('entry mismatch');
+    const members = new Set([...scripts, ...styles]);
     for (const resource of Object.values(manifest)) {
-      for (const member of [resource.file, ...(resource.css ?? []), ...(resource.assets ?? [])]) {
-        const file = path.resolve(root, member);
-        if (!file.startsWith(root + path.sep)) throw new Error('invalid asset path');
-        const info = await stat(file);
-        if (!info.isFile() || info.size === 0) throw new Error('absent asset');
-      }
+      for (const member of [resource.file, ...(resource.css ?? []), ...(resource.assets ?? [])]) members.add(member);
+    }
+    for (const member of members) {
+      const file = path.resolve(root, member);
+      if (!file.startsWith(root + path.sep)) throw new Error('invalid asset path');
+      const info = await stat(file);
+      if (!info.isFile() || info.size === 0) throw new Error('absent asset');
     }
   } catch (error) {
     throw new Error(`The ${labels[app]} build is missing or incomplete. Run npm run build from frontend. (${error.message})`);
