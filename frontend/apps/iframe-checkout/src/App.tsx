@@ -100,14 +100,14 @@ export function Checkout({copyPack = {}}: {copyPack?: Partial<Record<keyof typeo
     <DocumentTitle title={t('documentTitle')}/>
     <a className="skip-link" href="#main">{t('skipToContent')}</a>
     <header className="checkout-rail"><div className="rail-inner">
-      <span className="checkout-wordmark">{t('lalapay')}<span aria-hidden="true">↗</span></span>
+      <span className="checkout-wordmark">{t('lalapay')}<svg aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M4 20 20 4M7 4h13v13" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round"/></svg></span>
       <StatusBadge label={t('checkoutPreview')}/>
     </div></header>
     <main id="main" tabIndex={-1} className="checkout-layout">
       <section className="checkout-guide">
         <p className="eyebrow">{t('checkoutFoundationReview')}</p>
         <h1>{t('yourPaymentClearlyExplained')}</h1>
-        <p className="lead">{t('thisIsolatedShellWaitsForAValid')}</p>
+        <p className="lead">{t('chooseSampleStatus')}</p>
         <Notice title={t('contractOnlyReview')}>{t('noCheckoutCredentialPaymentOrParentPage')}</Notice>
       </section>
       <section className="checkout-card" aria-label={t('paymentCheckout')}>

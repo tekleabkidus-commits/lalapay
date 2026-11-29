@@ -7,7 +7,7 @@ export const appCopy={
   "checkoutPreview": "Checkout preview",
   "checkoutFoundationReview": "Checkout foundation review",
   "yourPaymentClearlyExplained": "Your payment, clearly explained",
-  "thisIsolatedShellWaitsForAValid": "This isolated shell waits for a valid checkout session before displaying payment details.",
+  chooseSampleStatus: "Choose a deposit or withdrawal example to explore its status with sample data.",
   "contractOnlyReview": "Contract-only review",
   "noCheckoutCredentialPaymentOrParentPage": "No checkout credential, payment or parent-page connection is active.",
   paymentCheckout: "Payment checkout",

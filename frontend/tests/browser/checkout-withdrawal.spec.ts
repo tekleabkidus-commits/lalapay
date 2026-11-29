@@ -18,6 +18,10 @@ for (const width of [390, 800, 1280]) {
     const withdrawal = page.getByRole('region', {name: 'Example withdrawal status'});
     const deposit = page.getByRole('region', {name: 'Example deposit status'});
     const refresh = page.getByRole('button', {name: 'Refresh preview status'});
+    await expect(page.getByText('Choose a deposit or withdrawal example to explore its status with sample data.')).toBeVisible();
+    const mark = page.locator('.checkout-wordmark svg[aria-hidden="true"]');
+    await expect(mark).toBeVisible();
+    expect(await mark.locator('path').evaluate(path => (path as SVGPathElement).getTotalLength())).toBeGreaterThan(40);
     await expect(withdrawalTab).toBeVisible();
     await expect(withdrawalTab).toBeDisabled();
     await expect(withdrawal).toHaveCount(0);
