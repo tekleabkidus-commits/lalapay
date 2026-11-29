@@ -58,10 +58,10 @@ final readonly class FixtureLoader
             foreach (['A' => $references->probeRef, 'B' => $references->eventId] as $label => $ref) {
                 $row = $this->db->selectOne("INSERT INTO public.tenants (public_ref, name, operating_currency, timezone) VALUES (?, ?, 'ETB', 'Africa/Addis_Ababa') RETURNING id",
                     [$ref, 'E0 synthetic tenant '.$label], false);
-                if (!is_object($row) || !isset($row->id) || filter_var($row->id, FILTER_VALIDATE_INT, ['options' => ['min_range' => 1]]) === false) {
-                    throw new \LogicException('Fixture tenant insertion did not return an identity.');
+                $id = ReturnedIdentity::parse($row->id ?? null);
+                if ($id === null || in_array($id, $ids, true)) {
+                    throw new \LogicException('Fixture tenant insertion did not return a distinct positive identity.');
                 }
-                $id = (int) $row->id;
                 $this->context->run($id, function () use ($id, $ref, $references): void {
                     if (!$this->db->insert("INSERT INTO public.audit_events (tenant_id, actor_type, actor_id, action, entity_type, entity_id, after_value, reason, correlation_id) VALUES (?, 'SYSTEM', NULL, 'e0.fixture.tenant.created', 'TENANT', ?, ?::jsonb, 'Fresh synthetic fixture creation', ?)",
                         [$this->context->current()->value, $id, json_encode(['public_ref' => $ref, 'operating_currency' => 'ETB', 'timezone' => 'Africa/Addis_Ababa'], JSON_THROW_ON_ERROR), $references->correlationId->value])) {
