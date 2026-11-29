@@ -60,3 +60,4 @@ export function createTranslator<T extends Record<string, string>>(base: T, pack
   return (key: keyof T, values: Record<string,string> = {}): string =>
     (pack[key] ?? base[key]).replace(/\{(\w+)\}/g, (token, name: string) => values[name] ?? token);
 }
+export {protectedReasons,protectedDefinition,seededReasons,validReason,type ReasonRow} from './withdrawal-reasons';
