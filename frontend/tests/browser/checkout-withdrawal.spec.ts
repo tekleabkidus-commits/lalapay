@@ -92,6 +92,21 @@ for (const width of [320, 390]) {
     await page.setViewportSize({width, height: 844});
     await page.goto('http://127.0.0.1:4313/');
     const chooser = page.getByRole('combobox', {name: 'Review session state'});
+    await chooser.selectOption('withdrawalFindingAgent');
+    for (const label of ['Deposit', 'Withdrawal']) {
+      const tab = page.getByRole('button', {name: label, exact: true});
+      await tab.focus();
+      await expect(tab).toBeFocused();
+      const geometry = await tab.evaluate(button => {
+        const range = document.createRange();
+        range.selectNodeContents(button);
+        const rects = [...range.getClientRects()];
+        const bounds = button.getBoundingClientRect();
+        return {lines: rects.length, fits: rects.every(rect => rect.left >= bounds.left && rect.right <= bounds.right),
+          target: bounds.width >= 44 && bounds.height >= 44};
+      });
+      expect(geometry).toEqual({lines: 1, fits: true, target: true});
+    }
     for (const label of ['Finding an agent', 'Withdrawal processing']) {
       await chooser.selectOption({label});
       const fits = await chooser.evaluate(select => {
