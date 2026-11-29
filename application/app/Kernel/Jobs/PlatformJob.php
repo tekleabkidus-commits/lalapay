@@ -22,22 +22,25 @@ abstract readonly class PlatformJob implements ShouldQueueAfterCommit
     /** @var array<string, int|string> */
     public array $identifiers;
 
-    /** @param array<string, mixed> $identifiers */
+    /** @param array<array-key, mixed> $identifiers */
     final public function __construct(int $tenantId, array $identifiers = [])
     {
         if (static::SCHEMA_VERSION < 1 || count($identifiers) !== count(static::IDENTIFIER_TYPES)) {
             throw new InvalidArgumentException('Invalid tenant job payload.');
         }
-        foreach (static::IDENTIFIER_TYPES as $name => $type) {
-            $value = $identifiers[$name] ?? null;
+        $captured = [];
+        foreach ($identifiers as $name => $value) {
+            $type = static::IDENTIFIER_TYPES[$name] ?? null;
             if (! is_string($name) || $name === '' || $name === 'tenant_id' || $name === 'schema_version' ||
                 ! match ($type) { 'int' => is_int($value), 'string' => is_string($value), default => false }) {
                 throw new InvalidArgumentException('Invalid tenant job identifier.');
             }
+            // An input array can hold references to a producer's changing cursor.
+            $captured[$name] = $value;
         }
         $this->tenantId = TenantId::fromInt($tenantId)->value;
-        /** @var array<string, int|string> $identifiers */
-        $this->identifiers = $identifiers;
+        /** @var array<string, int|string> $captured */
+        $this->identifiers = $captured;
     }
 
     /** @return array<string, int|string> */
