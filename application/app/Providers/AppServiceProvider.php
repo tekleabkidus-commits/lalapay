@@ -19,7 +19,12 @@ final class AppServiceProvider extends ServiceProvider
     public function register(): void
     {
         $this->app->bind(Clock::class, SystemClock::class);
-        $this->app->scoped(TenantContext::class, static fn (): TenantContext => new TenantContext());
+        $this->app->scoped(TenantContext::class, static function (Application $app): TenantContext {
+            $request = $app->bound('request') ? $app->make('request') : null;
+            return $request instanceof Request
+                ? RequestTenantScope::context($request) ?? new TenantContext()
+                : new TenantContext();
+        });
     }
     public function boot(): void { Gate::define('view-system-health', [HealthPolicy::class, 'view']); }
 }
