@@ -2,7 +2,7 @@
 export const depositCopy={
  heading:'Deposit dialog states',intro:'Supplied local examples show deposit consequences and recovery states. Review controls send no request and move no money.',
  scenario:'Supplied example',downward:'Downward confirmation',upward:'Upward confirmation',insufficient:'Insufficient available float',cap:'Rejected increase',awaiting:'Awaiting payment',expired:'Expired detail',
- reference:'Deposit reference',requested:'Requested amount',player:'Masked player',method:'Payment method',bankTransfer:'Bank transfer',
+ reference:'Deposit reference',requested:'Requested amount',player:'Masked player',method:'Payment method',bankTransfer:'Bank transfer',mobileMoney:'Mobile money',
  submitted:'Payment submitted',awaitingState:'Awaiting payment',expiredState:'Expired',pnfState:'Payment not found',
  snapshot:'Payment belongs to the account shown at assignment.',
  exactAction:'Review exact confirmation',customAction:'Review different amount',pnfAction:'Review payment not found',

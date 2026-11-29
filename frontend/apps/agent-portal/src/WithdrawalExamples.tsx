@@ -1,3 +1,4 @@
+import {AssignmentFacts} from './AssignmentFacts';
 import {useEffect,useId,useRef,useState} from 'react';
 import {Button,ChoiceField,DangerousDialog,ErrorSummary,Field,MaskedValue,Notice,StatusBadge} from '@lalapay/design-system';
 import {mapProblem,type ProblemCopyPack} from '@lalapay/api-client';
@@ -24,7 +25,7 @@ export function WithdrawalExamples({copyPack,fixture,problemCopy}:{copyPack?:Par
  const ownerContext=JSON.stringify([record,kind,t('bank'),t('cancelConsequence'),t('redirectConsequence'),t('selectReason'),t('unpaidWarning'),t('claimConsequence'),affirmation,...record.reasons.map(value=>[value.id,value.label??t(value.labelKey),t(value.categoryKey)])]);
  return <section id="withdrawal-dialog-examples" className="panel spaced-panel"><h2 ref={heading} tabIndex={-1}>{t('heading')}</h2>
   {!scoped?<Notice title={t('removedTitle')}>{t('removedBody')}</Notice>:<><p>{t('intro')}</p>{!fixture&&<ChoiceField label={t('scenario')} value={choice} onChange={value=>setChoice(value as keyof typeof withdrawalFixtures)} options={(Object.keys(withdrawalFixtures) as (keyof typeof withdrawalFixtures)[]).map(value=>({value,label:t(value)}))}/>}
-   <StatusBadge label={stateLabel}/><dl><dt>{t('reference')}</dt><dd>{record.reference}</dd><dt>{t('amount')}</dt><dd>{formatMoney(record.amount,record.currency)}</dd><dt>{t('method')}</dt><dd>{t('bank')}</dd></dl>
+   <AssignmentFacts status={stateLabel} fields={[[t('reference'),record.reference],[t('amount'),formatMoney(record.amount,record.currency)],[t('method'),t('bank')]]}/>
    {actions.length>0&&<><p>{t('destination')}</p><MaskedValue masked={record.maskedDestination} label={t('reveal')}/><p className="hint">{t('revealGate')}</p></>}
    {!record.fresh&&<Notice title={t('staleTitle')} tone="warning">{t('staleBody')}</Notice>}
    {actions.length>0?<div className="inline">{actions.map(action=><Button key={action} disabled={!record.fresh} onClick={()=>{if(action==='start'){if(scoped&&record.fresh&&actions.includes('start'))complete('start');}else setKind(action);}}>{t(`${action}Action`)}</Button>)}</div>:<Notice title={stateLabel}>{t('lockedBody')}</Notice>}
