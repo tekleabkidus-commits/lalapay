@@ -3,7 +3,7 @@ import {Button, ChoiceField, DocumentTitle, Notice, Skeleton, StatusBadge} from 
 import {createTranslator} from '@lalapay/shared-utils';
 import {appCopy} from './app-copy';
 import {depositPreviews, type DepositPreview} from './deposit-preview';
-import {DepositStatus, formatReceiptAmounts} from './DepositStatus';
+import {DepositStatus, depositObservationTimes, formatReceiptAmounts} from './DepositStatus';
 import {DepositInstructions} from './DepositInstructions';
 import {DestinationReview} from './DestinationReview';
 import {playerWithdrawalOutcome} from './withdrawal-outcomes';
@@ -27,6 +27,7 @@ const scenarios = {
   confirmedExact: 'exactPreview',
   confirmedDownward: 'downwardPreview',
   confirmedUpward: 'upwardPreview',
+  missingObservation: 'missingObservationPreview',
   missingReceipt: 'missingReceiptPreview',
   paymentNotFound: 'paymentNotFoundPreview',
   paymentWindowExpired: 'paymentWindowExpiredPreview',
@@ -116,6 +117,7 @@ export function Checkout({copyPack = {}}: {copyPack?: Partial<Record<keyof typeo
       if (outcome.status === 'confirmed' || outcome.status === 'cancelled') return t('terminalPreviewChecked');
       return t(outcome.status === 'findingAgent' ? 'refreshFinding' : 'refreshProcessing');
     }
+    if (deposit && !depositObservationTimes(deposit)) return t('depositStatusUnavailable');
     if (deposit?.status === 'confirmed' && !formatReceiptAmounts(deposit)) return t('receiptAmountsUnavailable');
     return deposit ? t(refreshCopy[deposit.status]) : '';
   }

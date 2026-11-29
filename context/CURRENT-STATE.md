@@ -1,6 +1,8 @@
 # Current observed state
 
-Index prepared 2026-11-29 from development candidate `7768e53` recorded in [SOURCE-OF-TRUTH.json](SOURCE-OF-TRUTH.json). GitHub main was `22c59c6`. The merged software candidate and its scope-specific reviews are on [draft PR #29](https://github.com/tekleabkidus-commits/lalapay/pull/29).
+Index prepared 2026-11-29 from development candidate `028c430` recorded in [SOURCE-OF-TRUTH.json](SOURCE-OF-TRUTH.json). GitHub main was `22c59c6`. The preceding Foundation and withdrawal checkpoint is on [draft PR #29](https://github.com/tekleabkidus-commits/lalapay/pull/29).
+
+The latest U0.04 candidate withholds checkout deposit status when the supplied observation is invalid, including submission later than its observation by a fraction of a millisecond. The continuing local chooser at port 4350 serves this reviewed synthetic flow. All 101 unit and 14 combined Chromium cases passed. See the [U0.04 integration handoff](../delivery/ui/U00/U0.04/EXECUTION.md) and [independent review](../supervision/reviews/S2B/U0.04-DEPOSIT-OBSERVATION-20261129.md).
 
 The E0.05 terminal failure callback binds the reconstructed job's tenant. Laravel can delete a manually failed job before its callback is denied inside an active tenant handler. E0.06 validates Git receipts for unsigned backend scans. U0.03 and U0.04 reconcile synthetic staff claims and player processing observations across applications. U0.02 repairs the browser checks for the Review topic listbox. All four built applications remain available through the local demo chooser.
 

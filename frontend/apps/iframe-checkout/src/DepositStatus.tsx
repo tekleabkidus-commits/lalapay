@@ -1,5 +1,5 @@
 import React from 'react';
-import {formatMoney, formatTimestamp} from '@lalapay/shared-utils';
+import {compareUtcTimestamps, formatMoney, tryFormatTimestamp} from '@lalapay/shared-utils';
 import {appCopy} from './app-copy';
 import type {DepositPreview} from './deposit-preview';
 
@@ -17,18 +17,31 @@ export function formatReceiptAmounts(deposit: ConfirmedDeposit) {
   return {requested: formatMoney(requested, currency), credited: formatMoney(credited, currency)};
 }
 
+export function depositObservationTimes(deposit: DepositPreview) {
+  const observed = tryFormatTimestamp(deposit.observedAt, 'UTC');
+  if (!observed) return null;
+  if (deposit.status !== 'submitted') return {observed};
+
+  const submitted = tryFormatTimestamp(deposit.submittedAt, 'UTC');
+  if (!submitted || compareUtcTimestamps(deposit.submittedAt, deposit.observedAt) > 0) return null;
+  const elapsedMinutes = (Date.parse(deposit.observedAt) - Date.parse(deposit.submittedAt)) / 60_000;
+  return {observed, submitted, elapsedMinutes};
+}
+
 const statusTitle = {
   submitted: 'submittedTitle', confirming: 'confirmingTitle', confirmed: 'confirmedTitle',
   paymentNotFound: 'paymentNotFoundTitle', paymentWindowExpired: 'paymentWindowExpiredTitle',
 } as const;
 export function DepositStatus({deposit, stale, t}: {deposit: DepositPreview; stale: boolean; t: Translate}) {
+  const times = depositObservationTimes(deposit);
+  if (!times) return <section aria-label={t('boundDepositPreview')}><h2>{t('depositStatusUnavailable')}</h2></section>;
   const amounts = deposit.status === 'confirmed' ? formatReceiptAmounts(deposit) : null;
   const unavailable = deposit.status === 'confirmed' && !amounts;
   return <section aria-label={t('boundDepositPreview')}>
     <h2>{t(unavailable ? 'receiptUnavailable' : stale ? 'lastKnownStatus' : statusTitle[deposit.status])}</h2>
     {deposit.status === 'submitted' && <>
       <p>{t(stale ? 'lastKnownSubmitted' : 'waitingForConfirmation')}</p>
-      <p>{t('submittedAt')} <time dateTime={deposit.submittedAt}>{formatTimestamp(deposit.submittedAt, 'UTC')} UTC</time></p>
+      <p>{t('submittedAt')} <time dateTime={deposit.submittedAt}>{times.submitted} UTC</time></p>
     </>}
     {deposit.status === 'confirming' && <p>{t(stale ? 'lastKnownConfirming' : 'confirmingDescription')}</p>}
     {deposit.status === 'paymentNotFound' && <>
@@ -49,10 +62,10 @@ export function DepositStatus({deposit, stale, t}: {deposit: DepositPreview; sta
       </dl>
       <p>{t('paymentMethod', {method: deposit.method})}</p>
     </>}
-    <p>{t('observedAt')} <time dateTime={deposit.observedAt}>{formatTimestamp(deposit.observedAt, 'UTC')} UTC</time></p>
-    {deposit.status === 'submitted' && <p>{t('elapsedAtObservation', {
+    <p>{t('observedAt')} <time dateTime={deposit.observedAt}>{times.observed} UTC</time></p>
+    {times.elapsedMinutes !== undefined && <p>{t('elapsedAtObservation', {
       elapsed: new Intl.NumberFormat('en-ET', {style: 'unit', unit: 'minute', unitDisplay: 'long'})
-        .format((Date.parse(deposit.observedAt) - Date.parse(deposit.submittedAt)) / 60000),
+        .format(times.elapsedMinutes),
     })}</p>}
   </section>;
 }
