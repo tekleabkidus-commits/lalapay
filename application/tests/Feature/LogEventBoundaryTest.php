@@ -6,6 +6,10 @@ namespace Tests\Feature;
 
 use App\Kernel\Correlation\CorrelationId;
 use App\Kernel\Diagnostics\DiagnosticContext;
+use Illuminate\Contracts\Debug\ExceptionHandler;
+use Illuminate\Contracts\Http\Kernel;
+use Illuminate\Foundation\Events\Terminating;
+use Illuminate\Foundation\Http\Events\RequestHandled;
 use Illuminate\Http\Request;
 use Illuminate\Log\Events\MessageLogged;
 use Illuminate\Support\Facades\Context;
@@ -88,6 +92,96 @@ final class LogEventBoundaryTest extends TestCase
         self::assertSame('health.query.completed', $lines[array_key_last($lines)]['event']);
         self::assertSame($id->value, $lines[array_key_last($lines)]['correlation_id']);
         self::assertSame('diagnostic.redacted', $lines[count($lines) - 2]['event']);
+    }
+
+    public function test_request_correlation_ends_after_termination_for_plain_logs_and_error_reports(): void
+    {
+        $kernel = $this->app->make(Kernel::class);
+        $logger = $this->app->make('log');
+        $events = [];
+        $this->app['events']->listen(MessageLogged::class, static function (MessageLogged $event) use (&$events): void {
+            $events[] = $event->context['correlation_id'];
+        });
+        // Both callbacks are inside the HTTP execution.
+        $this->app['events']->listen(RequestHandled::class, static fn () => $logger->info('handled'));
+        $this->app['events']->listen(Terminating::class, static fn () => $logger->info('terminating'));
+        $explicit = DiagnosticContext::health(CorrelationId::mint());
+        foreach (['corr-lifetime-request-A', 'corr-lifetime-request-B'] as $incoming) {
+            $request = Request::create('/absent', server: ['HTTP_X_CORRELATION_ID' => $incoming]);
+            $response = $kernel->handle($request);
+            self::assertSame($incoming, $response->headers->get('X-Correlation-Id'));
+            $logger->info('explicit', ['diagnostic' => $explicit]);
+            $kernel->terminate($request, $response);
+            self::assertSame($request, $this->app->make('request'));
+
+            $logger->info('separate operation');
+            $this->app->make(ExceptionHandler::class)->report(new \RuntimeException('separate error'));
+            $reportId = end($events);
+            self::assertNotSame($incoming, $reportId);
+            self::assertTrue(CorrelationId::accepts($reportId));
+            self::assertSame([$incoming, $explicit->correlationId->value, $incoming, null, $reportId],
+                array_slice($events, -5));
+
+            rewind($this->stream);
+            $records = array_map(static fn ($line) => json_decode($line, true, flags: JSON_THROW_ON_ERROR),
+                explode("\n", trim(stream_get_contents($this->stream))));
+            self::assertSame($events, array_column($records, 'correlation_id'));
+        }
+    }
+
+    public function test_bound_request_copy_finishes_with_its_owner_and_can_start_another_execution(): void
+    {
+        $ids = [];
+        $this->app['events']->listen(MessageLogged::class, static function ($event) use (&$ids): void {
+            $ids[] = $event->context['correlation_id'];
+        });
+        $this->app['events']->listen(RequestHandled::class, function (RequestHandled $event): void {
+            $this->app->instance('request', $event->request->duplicate());
+        });
+        $kernel = $this->app->make(Kernel::class);
+        $first = Request::create('/absent', server: ['HTTP_X_CORRELATION_ID' => 'corr-first-execution']);
+        $response = $kernel->handle($first);
+        $copy = $this->app->make('request');
+        self::assertNotSame($first, $copy);
+        $kernel->terminate($first, $response);
+        $this->app->make('log')->info('between executions');
+        self::assertNull(end($ids));
+        $copy->headers->set('X-Correlation-Id', 'corr-second-execution');
+        $next = $kernel->handle($copy);
+        self::assertSame('corr-second-execution', $next->headers->get('X-Correlation-Id'));
+        $kernel->terminate($copy, $next);
+    }
+
+    public static function escapingLifecycleEvents(): iterable
+    {
+        yield 'handle escapes without a response' => [RequestHandled::class];
+        yield 'termination listener escapes' => [Terminating::class];
+    }
+
+    #[DataProvider('escapingLifecycleEvents')]
+    public function test_failed_lifecycle_callbacks_end_request_correlation(string $event): void
+    {
+        $logger = $this->app->make('log');
+        $ids = [];
+        $this->app['events']->listen(MessageLogged::class, static function ($event) use (&$ids): void {
+            $ids[] = $event->context['correlation_id'];
+        });
+        $failure = new \RuntimeException('synthetic lifecycle failure');
+        $this->app['events']->listen($event, static function () use ($failure, $logger): never {
+            $logger->info('inside callback');
+            throw $failure;
+        });
+        $kernel = $this->app->make(Kernel::class);
+        $request = Request::create('/absent', server: ['HTTP_X_CORRELATION_ID' => 'corr-lifetime-escaped']);
+        try {
+            $response = $kernel->handle($request);
+            $kernel->terminate($request, $response);
+            self::fail('Expected lifecycle exception.');
+        } catch (\RuntimeException $caught) {
+            self::assertSame($failure, $caught);
+        }
+        $logger->info('after callback');
+        self::assertSame(['corr-lifetime-escaped', null], array_slice($ids, -2));
     }
 
     public function test_unstructured_log_event_correlation_is_current_request_and_not_shared_context(): void

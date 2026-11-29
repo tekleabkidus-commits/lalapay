@@ -4,10 +4,9 @@ declare(strict_types=1);
 
 namespace App\Kernel\Diagnostics;
 
-use App\Kernel\Correlation\CorrelationId;
+use App\Kernel\Correlation\RequestCorrelationScope;
 use Illuminate\Contracts\Container\Container;
 use Illuminate\Contracts\Events\Dispatcher;
-use Illuminate\Http\Request;
 use Illuminate\Log\Logger;
 use InvalidArgumentException;
 use Psr\Log\LoggerInterface;
@@ -37,11 +36,7 @@ final class SafeLogger extends Logger
         // contain raw data or an earlier execution's tracking ID and is not merged.
         $diagnostic = $context['diagnostic'] ?? null;
         $diagnostic = $diagnostic instanceof DiagnosticContext ? $diagnostic : null;
-        $id = $diagnostic?->correlationId;
-        if ($id === null && $this->container->bound('request')) {
-            $request = $this->container->make('request');
-            $id = $request instanceof Request ? CorrelationId::forRequest($request) : null;
-        }
+        $id = $diagnostic?->correlationId ?? RequestCorrelationScope::current($this->container);
         $safeMessage = $diagnostic?->event->value ?? 'diagnostic.redacted';
         $safeContext = ['correlation_id' => $id?->value];
         if ($diagnostic !== null) {

@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Kernel\Http;
 
+use App\Kernel\Correlation\RequestCorrelationScope;
 use Illuminate\Foundation\Http\Kernel;
 use Throwable;
 
@@ -11,10 +12,12 @@ final class TenantHttpKernel extends Kernel
 {
     public function handle($request)
     {
+        RequestCorrelationScope::begin($request);
         try {
             return parent::handle($request);
         } catch (Throwable $error) {
             // A failed handler or RequestHandled listener can leave no response to terminate.
+            RequestCorrelationScope::finish($request);
             RequestTenantScope::release($request);
             throw $error;
         }
@@ -26,6 +29,7 @@ final class TenantHttpKernel extends Kernel
             parent::terminate($request, $response);
         } finally {
             // Keep attribution through terminable middleware and lifecycle observers.
+            RequestCorrelationScope::finish($request);
             RequestTenantScope::release($request);
         }
     }
