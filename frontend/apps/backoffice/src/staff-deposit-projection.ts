@@ -7,7 +7,8 @@ interface Receipt {
   at:string;
   amount:string;
   currency:string;
-  customization:'NONE';
+  customization:'NONE'|'DOWNWARD'|'UPWARD';
+  requested?:string;
 }
 export interface StaffDeposit {
   tenant:string;
@@ -47,6 +48,17 @@ export function canReadDeposits(view:DepositWindow|null|undefined):view is Depos
 function occursBetween(at:string|undefined, start:string, end:string):at is string {
   return at!==undefined && !!utc(at) && compareUtcTimestamps(at,start)>=0 && compareUtcTimestamps(at,end)<=0;
 }
+/** Compare only validated V1 ETB decimals. The direction itself must come from the receipt. */
+function validReceiptAmounts(receipt:Receipt, requested:string, grants:readonly string[]) {
+  if (receipt.requested!==undefined && receipt.requested!==requested) return false;
+  if (receipt.customization==='NONE') return receipt.amount===requested;
+  if (!grants.includes('customized_deposits.view') || receipt.requested!==requested || !amount(receipt.amount)) return false;
+  const originalMinor=BigInt(requested.replace('.',''));
+  const confirmedMinor=BigInt(receipt.amount.replace('.',''));
+  return (receipt.customization==='DOWNWARD' && confirmedMinor<originalMinor)
+    || (receipt.customization==='UPWARD' && confirmedMinor>originalMinor);
+}
+
 function validObservation(row:StaffDeposit, view:DepositWindow) {
   if (!matches(/^DP-LOCAL-[A-Z0-9-]+$/,row.reference) || !matches(/^AG-LOCAL-[A-Z0-9-]+$/,row.agentRef)
     || !matches(/^•••• [0-9]{4}$/,row.maskedPlayer) || !['bank','wallet'].includes(row.method)
@@ -59,7 +71,7 @@ function validObservation(row:StaffDeposit, view:DepositWindow) {
       && occursBetween(row.submittedAt,row.assignedAt,view.observedAt)
       && !!receipt && receipt.tenant===row.tenant && receipt.reference===row.reference
       && occursBetween(receipt.at,row.submittedAt,view.observedAt)
-      && receipt.currency===row.currency && receipt.customization==='NONE' && receipt.amount===row.requested;
+      && receipt.currency===row.currency && validReceiptAmounts(receipt,row.requested,view.grants);
   }
   if (!view.grants.includes('deposits.view_pending') || row.receipt!==undefined || row.deadline===undefined || !utc(row.deadline)) return false;
   if (row.state==='AWAITING_PAYMENT') return row.submittedAt===undefined && compareUtcTimestamps(row.deadline,row.assignedAt)>=0;
@@ -73,7 +85,9 @@ export function depositRows(view:DepositWindow) {
   const counts=new Map<string,number>();
   for (const row of owned) counts.set(row.reference,(counts.get(row.reference)??0)+1);
   return owned.filter(row=>counts.get(row.reference)===1 && validObservation(row,view)).map(row=>({
-    row, requested:formatMoney(row.requested,row.currency),
+    row, detailsAvailable:view.fresh && view.grants.includes('deposits.view_details')
+      && (!row.receipt || row.receipt.customization==='NONE' || view.grants.includes('customized_deposits.view_details')),
+    requested:formatMoney(row.requested,row.currency),
     confirmed:row.receipt ? formatMoney(row.receipt.amount,row.receipt.currency) : null,
   }));
 }

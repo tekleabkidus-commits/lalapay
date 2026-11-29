@@ -44,3 +44,38 @@ it('requires exact, record-bound terminal observations and valid scoped history'
     expect(visible(sample as StaffDeposit)).toEqual([]);
   expect(visible({...down,requested:'9007199254740993.01'})[0].requested).toBe('9,007,199,254,740,993.01 ETB');
 });
+
+it('matches a supplied adjustment to the original request at full posted-money precision',()=>{
+  const history=depositWindows.history;
+  const [,lower,higher]=history.rows;
+  const observe=(row:StaffDeposit)=>depositRows({...history,rows:[row]});
+  expect(observe(lower)[0].confirmed).toBe('500.00 ETB');
+  expect(observe(higher)[0].confirmed).toBe('1,500.00 ETB');
+  const large='9999999999999999.98';
+  const amended={...higher,requested:large,receipt:{...higher.receipt!,requested:large,amount:'9999999999999999.99'}};
+  expect(observe(amended)[0].confirmed).toBe('9,999,999,999,999,999.99 ETB');
+  expect(observe({...amended,receipt:{...amended.receipt,customization:'DOWNWARD'}})).toEqual([]);
+  for(const invalid of [
+    {...higher.receipt,customization:'DOWNWARD'}, {...higher.receipt,customization:'NONE'},
+    {...higher.receipt,customization:'UNKNOWN'}, {...higher.receipt,amount:'1000.00'}, {...higher.receipt,requested:undefined},
+    {...higher.receipt,requested:'999.99'}, {...higher.receipt,amount:'0.00'}, {...higher.receipt,amount:'1500.000'},
+    {...higher.receipt,amount:1500}, {...higher.receipt,amount:'10000000000000000.00'},
+    {...higher.receipt,reference:lower.reference}, {...higher.receipt,tenant:'other'},{...higher.receipt,currency:'USD'},
+  ]) expect(observe({...higher,receipt:invalid} as StaffDeposit)).toEqual([]);
+  expect(observe({...higher,requested:'999.99'})).toEqual([]);
+  expect(observe({...lower,state:'PAYMENT_SUBMITTED'})).toEqual([]);
+});
+
+it('checks both deposit and customized read grants for list and detail',()=>{
+  const history=depositWindows.history;
+  const custom=(grants:readonly string[])=>depositRows({...history,grants}).filter(item=>item.row.receipt?.customization!=='NONE');
+  for(const missing of ['deposits.view','deposits.view_confirmed','customized_deposits.view'])
+    expect(custom(history.grants.filter(g=>g!==missing))).toEqual([]);
+  for(const missing of ['deposits.view_details','customized_deposits.view_details']){
+    const rows=custom(history.grants.filter(g=>g!==missing));
+    expect(rows).toHaveLength(2);expect(rows.every(r=>!r.detailsAvailable)).toBe(true);
+  }
+  expect(custom(history.grants).every(r=>r.detailsAvailable)).toBe(true);
+  expect(depositRows(depositWindows.historyStale).every(r=>!r.detailsAvailable)).toBe(true);
+  expect(depositRows(depositWindows.historyOrdinary).map(r=>r.row.reference)).toEqual([exact.reference]);
+});
