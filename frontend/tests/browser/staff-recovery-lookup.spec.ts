@@ -1,0 +1,31 @@
+import {expect,test} from '@playwright/test';
+import AxeBuilder from '@axe-core/playwright';
+
+for (const width of [320, 1280]) test(`staff reads later linked recovery at ${width}px`, async ({page,baseURL}) => {
+  await page.setViewportSize({width,height:900});
+  await page.goto(baseURL ?? 'http://127.0.0.1:4311/');
+  await page.getByRole('link',{name:'Support lookup',exact:true}).click();
+  const lookup = page.getByRole('region',{name:'Support lookup'});
+  const input = lookup.getByRole('textbox',{name:'Deposit reference'});
+  await input.fill('DP-LOCAL-CLOSED-51'); await input.press('Enter');
+  const entries = lookup.getByRole('listitem');
+  await expect(entries).toHaveCount(7);
+  await expect(entries.nth(2)).toContainText('Routed deposit expired · DP-••••-51');
+  await expect(entries.nth(2).locator('time')).toHaveAttribute('datetime','2026-09-10T10:15:00Z');
+  await expect(entries.last()).toContainText('Manual deposit confirmed · MD-••••-81');
+  await expect(entries.last().locator('time')).toHaveAttribute('datetime','2026-09-10T10:35:00Z');
+  await expect(input).toHaveValue('');
+  await expect(lookup).not.toContainText(/DP-LOCAL-|MD-LOCAL-|sample-player-51/);
+  expect((await new AxeBuilder({page}).include('#support-lookup').analyze()).violations).toEqual([]);
+  expect(await lookup.evaluate(el => el.scrollWidth <= el.clientWidth + 1)).toBe(true);
+  const sample = lookup.getByRole('combobox',{name:'Support lookup example'});
+  await sample.selectOption('restricted');
+  await expect(entries).toHaveCount(0);
+  await input.fill('MD-LOCAL-RECOVERY-81'); await input.press('Enter');
+  await expect(lookup).toContainText('No matching timeline.');
+  await lookup.getByRole('button',{name:'Open example timeline'}).click();
+  await expect(entries).toHaveCount(3);
+  await sample.selectOption('denied');
+  await expect(lookup).toContainText('Support lookup unavailable.');
+  await expect(entries).toHaveCount(0); await expect(input).toHaveCount(0);
+});
