@@ -33,3 +33,5 @@ The [E0.05 missing-resource handoff](../delivery/engineering/E00/E0.05/EXECUTION
 The [E0.05 model reload handoff](../delivery/engineering/E00/E0.05/EXECUTION.md#2026-11-29--tenant-scoped-model-reloads-and-locking-reads) records tenant-bound reload and locking-query contracts. Database row-lock behavior remains unqualified.
 
 The [HTTP tenant lifetime handoff](../delivery/engineering/E00/E0.05/EXECUTION.md#2026-11-29--http-tenant-context-lifetime) records retention through request diagnostics and cleanup at completion or failure. Credential-derived surface bindings remain gated.
+
+The [E0.05 aggregate projection handoff](../delivery/engineering/E00/E0.05/EXECUTION.md#2026-11-29--tenant-scoped-relationship-aggregate-projections) records owned model and collection reads. PostgreSQL and financial qualification remain open.

@@ -1199,3 +1199,7 @@ The [E0.05 handoff](E0.05/EXECUTION.md#2026-11-29--tenant-scoped-model-reloads-a
 ## 2026-11-29 — Per-request tenant lifetime
 
 The [E0.05 HTTP lifetime handoff](E0.05/EXECUTION.md#2026-11-29--http-tenant-context-lifetime) records synthetic HTTP lifecycle and diagnostic coverage. Tenant derivation and E0 acceptance remain open.
+
+## 2026-11-29 — Scoped aggregate projections
+
+The [E0.05 relationship aggregate handoff](E0.05/EXECUTION.md#2026-11-29--tenant-scoped-relationship-aggregate-projections) records the parent model predicate and owned projection behavior. Database and Foundation qualification remain open.
