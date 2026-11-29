@@ -122,6 +122,8 @@ export const appCopy={
   requestedAmount: "Requested amount",
   creditedAmount: "Credited amount",
   paymentMethod: "Payment method: {method}",
+  missingObservationPreview: "Missing observation time (preview)",
+  depositStatusUnavailable: "Deposit status unavailable",
   missingReceiptPreview: "Incomplete receipt (preview)",
   receiptUnavailable: "Receipt unavailable",
   receiptAmountsUnavailable: "Receipt amounts are unavailable.",

@@ -15,6 +15,7 @@ export const depositPreviews = {
   confirmedExact: {...confirmed, credited: '1000.00'},
   confirmedDownward: {...confirmed, credited: '500.00'},
   confirmedUpward: {...confirmed, credited: '1500.00'},
+  missingObservation: {...confirmed, credited: '1000.00', observedAt: ''},
   missingReceipt: {...confirmed, credited: null},
   paymentNotFound: {status: 'paymentNotFound', observedAt: '2026-09-10T10:06:00Z'},
   paymentWindowExpired: {status: 'paymentWindowExpired', observedAt: '2026-09-10T10:15:00Z'},
