@@ -160,8 +160,8 @@ def lint(sql: str, metadata: dict, php: str | None = None) -> list[dict]:
     except ValueError as exc: reject('MIG000',str(exc)); return errors
     if phase in ('TOLERATE','ENABLE') and statements:
         reject('MIG000','This linter supports TOLERATE/ENABLE as metadata-only rollout gates, not SQL migrations')
-    if phase == 'EXPAND' and not statements:
-        reject('MIG000','EXPAND must contain a supported additive SQL statement')
+    if phase in ('EXPAND', 'CONTRACT') and not statements:
+        reject('MIG000', f'{phase} must contain a supported schema change')
     if phase == 'ENABLE' and not marker(metadata.get('tolerate_fleet_evidence')):
         reject('MIG010','ENABLE needs fleet-wide web/worker TOLERATE evidence reference')
     tables = metadata.get('tables', {})

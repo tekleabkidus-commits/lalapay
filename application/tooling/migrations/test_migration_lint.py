@@ -200,6 +200,13 @@ class MigrationRules(unittest.TestCase):
         m=meta('','TOLERATE');self.good('',m)
         m=meta('','ENABLE');m['tolerate_fleet_evidence']='fixture:every web and worker';self.good('',m)
 
+    def test_contract_requires_schema_cleanup_even_with_complete_release_evidence(self):
+        for sql in ('', ' \n', '-- deferred cleanup\n', '; /* no schema change */ ;'):
+            with self.subTest(sql=sql):
+                self.bad(sql, 'MIG000', meta(sql, 'CONTRACT'))
+        sql = 'ALTER TABLE agents DROP COLUMN IF EXISTS previous_name;'
+        self.good(sql, meta(sql, 'CONTRACT'))
+
     def test_metadata_only_wrappers_bind_the_reviewed_bytes_and_phase(self):
         for phase in ('TOLERATE', 'ENABLE'):
             sql = '-- staged release gate\n/* no schema changes */ ;\n'
