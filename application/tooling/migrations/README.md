@@ -25,7 +25,7 @@ The fixture JSON is the exact starting shape. Required fields: schema_version1, 
 
 Every touched table needs tables[name].size (new/small/large) and size_evidence. New table declarations correspond to CREATE TABLE; unknown size is rejected. Do not label an existing large table small without actual reviewed evidence. database/10 owns operational sizing; this implementation invents no threshold.
 
-Indexes need indexes[name].table and consumer_query. A large-table index requires CONCURRENTLY and IF NOT EXISTS; all concurrent indexes require transactional=false, retry_safe and invalid_index_recovery identifying the runner's catalog-check/recovery protocol. IF NOT EXISTS alone does not fix a prior INVALID index.
+Indexes need indexes[name].table and consumer_query. A large-table index requires CONCURRENTLY and IF NOT EXISTS; all concurrent indexes require transactional=false, retry_safe and invalid_index_recovery identifying the runner's catalog-check/recovery protocol. IF NOT EXISTS alone does not fix a prior INVALID index. A concurrent index must be the only statement in its SQL companion. The wrapper sends one query string through PDO, and PostgreSQL treats multiple statements in that string as an implicit transaction even when Laravel disables its migration transaction.
 
 CONTRACT needs increasing integer enabled_release_sequence < fully_deployed_release_sequence < current_release_sequence, fully_deployed_evidence, zero_old_shape_reads_writes=true and telemetry_evidence. These declare the gate and its evidence references; linter PASS is not verification that the referenced rollout happened.
 

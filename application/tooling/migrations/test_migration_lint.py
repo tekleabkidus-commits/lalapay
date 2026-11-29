@@ -79,6 +79,22 @@ class MigrationRules(unittest.TestCase):
         m['indexes']={'ix_agents_display':{'table':'agents','consumer_query':'fixture:agent roster','invalid_index_recovery':'fixture:catalog check and same-index drop/retry'}}
         self.good(sql,m)
 
+    def test_concurrent_index_is_the_only_statement_sent_by_the_wrapper(self):
+        concurrent = 'CREATE UNIQUE INDEX CONCURRENTLY IF NOT EXISTS ix_agents_ref ON agents (external_ref);'
+        add_column = 'ALTER TABLE agents ADD COLUMN IF NOT EXISTS note TEXT;'
+        index_metadata = {'table': 'agents', 'consumer_query': 'fixture:public lookup',
+                          'invalid_index_recovery': 'fixture:index inspection before retry'}
+        for sql in (add_column + concurrent, concurrent + add_column, concurrent + concurrent):
+            with self.subTest(sql=sql):
+                declaration = meta(sql)
+                declaration.update(transactional=False, indexes={'ix_agents_ref': index_metadata})
+                self.bad(sql, 'MIG004', declaration)
+
+        sql = '-- a comment; contains no command\n' + concurrent + ' /* trailing; comment */ ;'
+        declaration = meta(sql)
+        declaration.update(transactional=False, indexes={'ix_agents_ref': index_metadata})
+        self.good(sql, declaration)
+
     def test_rule05_contract_without_lag_or_telemetry_rejected(self):
         sql='ALTER TABLE agents DROP COLUMN IF EXISTS old_display;'
         m=meta(sql,'CONTRACT');m['contract']['enabled_release_sequence']=3
