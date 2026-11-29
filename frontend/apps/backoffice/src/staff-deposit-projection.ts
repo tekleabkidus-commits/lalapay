@@ -45,7 +45,7 @@ export interface DepositWindow {
 export const utc = (value:string|undefined) => tryFormatTimestamp(value,'UTC');
 const text = (value:unknown) => typeof value === 'string' && value.trim().length > 0;
 const matches = (pattern:RegExp,value:unknown) => typeof value === 'string' && pattern.test(value);
-const amount = (value:unknown) => matches(/^(?:0|[1-9][0-9]{0,15})\.[0-9]{2}$/,value) && value !== '0.00';
+export const validDepositAmount = (value:unknown) => matches(/^(?:0|[1-9][0-9]{0,15})\.[0-9]{2}$/,value) && value !== '0.00';
 
 export function canReadDeposits(view:DepositWindow|null|undefined):view is DepositWindow {
   return !!view && view.realm === 'tenant' && text(view.tenant) && text(view.staff) && text(view.revision)
@@ -59,7 +59,7 @@ function occursBetween(at:string|undefined, start:string, end:string):at is stri
 function validReceiptAmounts(receipt:Receipt, requested:string, grants:readonly string[]) {
   if (receipt.requested!==undefined && receipt.requested!==requested) return false;
   if (receipt.customization==='NONE') return receipt.amount===requested;
-  if (!grants.includes('customized_deposits.view') || receipt.requested!==requested || !amount(receipt.amount)) return false;
+  if (!grants.includes('customized_deposits.view') || receipt.requested!==requested || !validDepositAmount(receipt.amount)) return false;
   const originalMinor=BigInt(requested.replace('.',''));
   const confirmedMinor=BigInt(receipt.amount.replace('.',''));
   return (receipt.customization==='DOWNWARD' && confirmedMinor<originalMinor)
@@ -69,7 +69,7 @@ function validReceiptAmounts(receipt:Receipt, requested:string, grants:readonly 
 function validObservation(row:StaffDeposit, view:DepositWindow) {
   if (!matches(/^DP-LOCAL-[A-Z0-9-]+$/,row.reference) || !matches(/^AG-LOCAL-[A-Z0-9-]+$/,row.agentRef)
     || !matches(/^•••• [0-9]{4}$/,row.maskedPlayer) || !['bank','wallet'].includes(row.method)
-    || row.currency!=='ETB' || !amount(row.requested) || !utc(row.assignedAt)
+    || row.currency!=='ETB' || !validDepositAmount(row.requested) || !utc(row.assignedAt)
     || compareUtcTimestamps(row.assignedAt,view.observedAt)>0) return false;
 
   if (row.state==='EXPIRED' || row.state==='PAYMENT_NOT_FOUND') {

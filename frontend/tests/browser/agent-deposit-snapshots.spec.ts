@@ -28,6 +28,16 @@ for(const width of [320,1280])test(`agent assigned windows reconcile with staff 
     await expect(staff).toContainText('Closed without a confirmed credit');
     const at=await staff.getByRole('list').locator('time').last().getAttribute('datetime');
     if(!at)throw new Error('Staff closure time missing');
+    if(staffState === 'PAYMENT_NOT_FOUND') {
+      await page.getByRole('link',{name:'Support lookup',exact:true}).click();
+      const lookup=page.getByRole('region',{name:'Support lookup',exact:true});
+      const input=lookup.getByRole('textbox',{name:'Deposit reference'});
+      await input.fill(ref); await input.press('Enter');
+      const events=lookup.getByRole('listitem');
+      await expect(events).toHaveCount(3); await expect(events.first()).toContainText(amount);
+      await expect(events.last()).toContainText('Payment not found recorded');
+      await expect(events.last().locator('time')).toHaveAttribute('datetime',at);
+    }
     await page.goto('http://127.0.0.1:4313/');
     await page.getByRole('combobox',{name:'Review session state'}).selectOption(playerScenario);
     const player=page.getByRole('region',{name:'Example deposit status'});
