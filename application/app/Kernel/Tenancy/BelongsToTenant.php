@@ -18,6 +18,19 @@ trait BelongsToTenant
         return new TenantQueryBuilder($connection, $connection->getQueryGrammar(), $connection->getPostProcessor());
     }
 
+    /**
+     * Laravel reloads existing models without global scopes, including locked reads
+     * and refreshing database-generated columns after a save.
+     * @param \Illuminate\Database\Eloquent\Builder<static> $query
+     * @return \Illuminate\Database\Eloquent\Builder<static>
+     */
+    protected function setKeysForSelectQuery($query)
+    {
+        $query = parent::setKeysForSelectQuery($query);
+        (new TenantScope())->apply($query, $this);
+        return $query;
+    }
+
     /** @param array<string,mixed> $options */
     public function save(array $options = [])
     {
