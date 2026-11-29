@@ -5,10 +5,53 @@ declare(strict_types=1);
 namespace App\Kernel\Tenancy;
 
 use Illuminate\Database\Query\Builder;
+use Illuminate\Support\Collection;
+use Illuminate\Support\LazyCollection;
+use LogicException;
 
-/** Eloquent's underlying mutation boundary, including passthrough and eventless APIs. */
+/** Tenant ownership for deferred row reads and Eloquent mutations. */
 final class TenantQueryBuilder extends Builder
 {
+    private ?TenantId $readOwner = null;
+
+    public function constrainToTenant(string $column, TenantId $tenant): void
+    {
+        $this->where($column, $tenant->value);
+        $this->readOwner = $tenant;
+    }
+
+    /** @return LazyCollection<int, \stdClass> */
+    public function cursor(): LazyCollection
+    {
+        // Eloquent applies TenantScope before handing the lazy cursor to its caller.
+        // Keep the binding that supplied the SQL predicate until iteration finishes.
+        $owner = $this->readOwner ?? throw new LogicException('Tenant cursor requires an applied model scope.');
+        $this->columns ??= ['*'];
+        return new LazyCollection(function () use ($owner) {
+            $this->assertCursorOwner($owner);
+            $sql = $this->toSql();
+            $this->assertCursorOwner($owner);
+            $rows = $this->connection->cursor($sql, $this->getBindings(), !$this->useWritePdo, $this->fetchUsing);
+            foreach ($rows as $key => $row) {
+                $this->assertCursorOwner($owner);
+                $value = $this->applyAfterQueryCallbacks(new Collection([$row]))->first();
+                if ($value !== null) {
+                    $this->assertCursorOwner($owner);
+                    yield $key => $value;
+                }
+                // Also runs for a row filtered out by an after-query callback.
+                $this->assertCursorOwner($owner);
+            }
+        });
+    }
+
+    private function assertCursorOwner(TenantId $owner): void
+    {
+        $current = app(TenantContext::class)->current();
+        if ($current->value !== $owner->value) { throw new TenantMismatchException(); }
+        if ($current !== $owner) { throw new LogicException('Tenant cursor execution unit has ended.'); }
+    }
+
     /** @param array<array-key,mixed> $values */
     public function insert(array $values)
     {
