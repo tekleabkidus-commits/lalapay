@@ -4,13 +4,18 @@ import {createTranslator} from '@lalapay/shared-utils';
 import {appCopy} from './app-copy';
 import {depositPreviews, type DepositPreview} from './deposit-preview';
 import {DepositStatus, formatReceiptAmounts} from './DepositStatus';
+import {DepositInstructions} from './DepositInstructions';
 import {DestinationReview} from './DestinationReview';
+import {playerWithdrawalOutcome} from './withdrawal-outcomes';
 import {WithdrawalStatus, withdrawalPreviews, type WithdrawalPreview} from './WithdrawalStatus';
 import '@lalapay/design-system/styles.css';
 import './checkout.css';
 
 const scenarios = {
   loading: 'loadingSession',
+  depositInstructions: 'depositInstructionsTitle',
+  withdrawalConfirmed: 'withdrawalPaid',
+  withdrawalCancelled: 'withdrawalCancelled',
   withdrawalDestination: 'reviewDestinationPreview',
   withdrawalFindingAgent: 'findingAgentPreview',
   withdrawalProcessing: 'processingPreview',
@@ -36,8 +41,8 @@ type BoundObservation =
 type View = {scenario: Scenario; observation: BoundObservation | null};
 
 function previewFor(scenario: Scenario): BoundObservation | null {
-  if (scenario === 'withdrawalFindingAgent' || scenario === 'withdrawalProcessing') {
-    return {direction: 'withdrawal', value: withdrawalPreviews[scenario]};
+  if (Object.hasOwn(withdrawalPreviews, scenario)) {
+    return {direction: 'withdrawal', value: withdrawalPreviews[scenario as keyof typeof withdrawalPreviews]};
   }
   if (Object.hasOwn(depositPreviews, scenario)) {
     return {direction: 'deposit', value: depositPreviews[scenario as keyof typeof depositPreviews]};
@@ -86,10 +91,16 @@ export function Checkout({copyPack = {}}: {copyPack?: Partial<Record<keyof typeo
   const withdrawal = observation?.direction === 'withdrawal' ? observation.value : null;
   const canRefresh = observation !== null || scenario === 'offline';
   const reviewingDestination = scenario === 'withdrawalDestination';
-  const canSwitchDirection = reviewingDestination || (observation !== null && scenario !== 'offline');
+  const showingInstructions = scenario === 'depositInstructions';
+  const canSwitchDirection = showingInstructions || reviewingDestination || (observation !== null && scenario !== 'offline');
   function refreshMessage() {
     if (scenario === 'offline') return t('offlineRefresh');
-    if (withdrawal) return t(withdrawal.status === 'findingAgent' ? 'refreshFinding' : 'refreshProcessing');
+    if (withdrawal) {
+      const outcome = playerWithdrawalOutcome(withdrawal);
+      if (outcome.status === 'unavailable') return t('withdrawalOutcomeUnavailable');
+      if (outcome.status === 'confirmed' || outcome.status === 'cancelled') return t('terminalPreviewChecked');
+      return t(outcome.status === 'findingAgent' ? 'refreshFinding' : 'refreshProcessing');
+    }
     if (deposit?.status === 'confirmed' && !formatReceiptAmounts(deposit)) return t('receiptAmountsUnavailable');
     return deposit ? t(refreshCopy[deposit.status]) : '';
   }
@@ -117,7 +128,7 @@ export function Checkout({copyPack = {}}: {copyPack?: Partial<Record<keyof typeo
         <header className="checkout-topline">{t('paymentCheckout')}</header>
         <div className="checkout-card-body">
           <div className="payment-direction" role="group" aria-label={t('previewPaymentType')}>
-            <button type="button" aria-pressed={!!deposit} disabled={!canSwitchDirection} onClick={() => { if (!deposit) choose('submitted'); }}>{t('depositDirection')}</button>
+            <button type="button" aria-pressed={showingInstructions || !!deposit} disabled={!canSwitchDirection} onClick={() => { if (!showingInstructions && !deposit) choose('submitted'); }}>{t('depositDirection')}</button>
             <button type="button" aria-pressed={reviewingDestination || !!withdrawal} disabled={!canSwitchDirection} onClick={() => { if (!reviewingDestination && !withdrawal) choose('withdrawalFindingAgent'); }}>{t('withdrawalDirection')}</button>
           </div>
           <ChoiceField label={t('reviewSessionState')} value={scenario} onChange={choose}
@@ -127,13 +138,14 @@ export function Checkout({copyPack = {}}: {copyPack?: Partial<Record<keyof typeo
           {scenario === 'offline' && <Notice title={t('connectionUnavailable')} tone="warning">{t('reconnectToCheckTheLatestStatusNo')}</Notice>}
           {(scenario === 'revoked' || scenario === 'notfound') &&
             <Notice title={t('thisRecordIsUnavailable')}>{t('returnToTheSiteForHelpWith')}</Notice>}
-          {reviewingDestination && <DestinationReview t={t}/>}
+          {showingInstructions && <DepositInstructions t={t} showSubmitted={() => choose('submitted')} showExpired={() => choose('paymentWindowExpired')}/>}
+          {reviewingDestination && <DestinationReview t={t} showProcessing={() => choose('withdrawalProcessing')}/>}
           {deposit && <DepositStatus deposit={deposit} stale={scenario === 'offline'} t={t}/>}
           {withdrawal && <WithdrawalStatus withdrawal={withdrawal} stale={scenario === 'offline'} t={t}/>}
           {canRefresh && <Button kind="primary" onClick={refresh}>{t('refreshPreview')}</Button>}
           {canRefresh && <div role="status">{refreshCount > 0 &&
             <span key={refreshCount}>{refreshMessage()}</span>}</div>}
-          {!reviewingDestination && <Button disabled>{t('continue')}</Button>}
+          {!reviewingDestination && !showingInstructions && <Button disabled>{t('continue')}</Button>}
         </div>
         <footer className="checkout-bottom">{t('paymentDetailsAndAllowedActionsComeFrom')}</footer>
       </section>
