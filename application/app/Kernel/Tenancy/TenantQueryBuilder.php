@@ -13,6 +13,44 @@ use LogicException;
 final class TenantQueryBuilder extends Builder
 {
     private ?TenantId $readOwner = null;
+    private ?TenantId $paginationOwner = null;
+
+    /**
+     * Laravel can skip both reads or derive the count and items from separate query clones.
+     * Keep their common execution separate from the predicate applied by TenantScope.
+     * @template TResult
+     * @param \Closure(): TResult $paginate
+     * @return TResult
+     */
+    public function duringPagination(\Closure $paginate): mixed
+    {
+        $this->assertReadOwner();
+        $previous = $this->paginationOwner;
+        $this->paginationOwner = app(TenantContext::class)->current();
+        try {
+            $result = $paginate();
+            $this->assertReadOwner();
+            return $result;
+        } finally {
+            $this->paginationOwner = $previous;
+        }
+    }
+
+    public function newQuery(): self
+    {
+        $query = new self($this->connection, $this->grammar, $this->processor);
+        // A grouped pagination count wraps the scoped SQL in a fresh aggregate query.
+        $query->paginationOwner = $this->paginationOwner;
+        return $query;
+    }
+
+    public function getCountForPagination($columns = ['*'])
+    {
+        if ($this->paginationOwner !== null && !$this->hasTenantConstraint()) {
+            throw new LogicException('Tenant pagination count requires an applied tenant scope.');
+        }
+        return parent::getCountForPagination($columns);
+    }
 
     public function constrainToTenant(string $column, TenantId $tenant): void
     {
@@ -25,6 +63,9 @@ final class TenantQueryBuilder extends Builder
 
     private function assertReadOwner(): void
     {
+        if ($this->paginationOwner !== null) {
+            app(TenantContext::class)->assertBinding($this->paginationOwner);
+        }
         if ($this->readOwner !== null) {
             app(TenantContext::class)->assertBinding($this->readOwner);
         }
