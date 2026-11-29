@@ -1,5 +1,6 @@
 /** Existing English presentation copy; callers provide reviewed overrides. */
 export const appCopy={
+ deposits:"Deposits",
  withdrawals:"Withdrawals",
  withdrawalReasons:"Withdrawal reasons",
  documentTitle:"LalaPay · Tenant backoffice",
