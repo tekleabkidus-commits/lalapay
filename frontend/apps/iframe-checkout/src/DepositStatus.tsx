@@ -53,6 +53,9 @@ export function DepositStatus({deposit, stale, t}: {deposit: DepositPreview; sta
       <p>{t('paidAfterWindowHelp')}</p>
       <p>{t('unpaidAfterWindowHelp')}</p>
     </>}
+    {(deposit.status==='paymentNotFound' || deposit.status==='paymentWindowExpired')
+      && typeof deposit.publicReference==='string' && /^DP-LOCAL-[A-Z0-9-]+$/.test(deposit.publicReference)
+      && <p>{t('publicDepositReference')} <strong>{deposit.publicReference}</strong></p>}
     {unavailable && <p>{t('receiptAmountsUnavailable')}</p>}
     {deposit.status === 'confirmed' && amounts && <>
       {stale && <p>{t('lastKnownConfirmed')}</p>}

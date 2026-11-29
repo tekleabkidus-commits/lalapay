@@ -79,3 +79,27 @@ it('checks both deposit and customized read grants for list and detail',()=>{
   expect(depositRows(depositWindows.historyStale).every(r=>!r.detailsAvailable)).toBe(true);
   expect(depositRows(depositWindows.historyOrdinary).map(r=>r.row.reference)).toEqual([exact.reference]);
 });
+
+it('requires a bound recorded closure and its state-specific history and grant',()=>{
+  const closed=depositWindows.closed,[expired,notFound]=closed.rows;
+  const result=(row:StaffDeposit)=>depositRows({...closed,rows:[row]});
+  expect(result(expired)[0].confirmed).toBeNull();
+  expect(result(notFound)[0].confirmed).toBeNull();
+  expect(depositRows(depositWindows.expiredOnly).map(r=>r.row.reference)).toEqual([expired.reference]);
+  expect(depositRows({...closed,grants:['deposits.view','deposits.view_payment_not_found']}).map(r=>r.row.reference)).toEqual([notFound.reference]);
+  expect(depositRows(depositWindows.closedListOnly).every(r=>!r.detailsAvailable)).toBe(true);
+  for(const row of [expired,notFound]){
+    for(const change of [{closure:undefined},{closure:{...row.closure,tenant:'another'}},
+      {closure:{...row.closure,reference:'DP-LOCAL-FOREIGN'}},{closure:{...row.closure,at:'2026-09-10T10:15:00.000001Z'}},
+      {deadline:closed.observedAt},{receipt:exact.receipt}]) expect(result({...row,...change} as StaffDeposit)).toEqual([]);
+  }
+  for(const row of [
+    {...expired,submittedAt:expired.assignedAt},
+    {...expired,closure:{...expired.closure!,state:'PAYMENT_NOT_FOUND'}},
+    {...expired,closure:{...expired.closure!,paymentDeadline:undefined}},
+    {...expired,closure:{...expired.closure!,paymentDeadline:'2026-09-10T10:15:00.00001Z'}},
+    {...notFound,submittedAt:undefined},{...notFound,submittedAt:'2026-09-10T10:06:00.00001Z'},
+    {...notFound,closure:{...notFound.closure!,paymentDeadline:closed.observedAt}},
+    {...exact,closure:expired.closure},{...down,closure:notFound.closure},
+  ]) expect(result(row as StaffDeposit)).toEqual([]);
+});

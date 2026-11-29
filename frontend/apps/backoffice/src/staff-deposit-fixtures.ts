@@ -24,7 +24,16 @@ const history:DepositWindow={...current,revision:'deposit-history-2',observedAt:
   grants:[...grants,'customized_deposits.view','customized_deposits.view_details'],
   rows:[exact,customized('DP-LOCAL-ADJUSTED-42','DOWNWARD','500.00','•••• 4242'),
     customized('DP-LOCAL-ADJUSTED-43','UPWARD','1500.00','•••• 4343')]};
+const expiredRef='DP-LOCAL-CLOSED-51',missingRef='DP-LOCAL-CLOSED-52';
+const expired:StaffDeposit={...common,reference:expiredRef,state:'EXPIRED',requested:'1250.00',assignedAt:stamp('09:59'),
+  closure:{tenant,reference:expiredRef,state:'EXPIRED',paymentDeadline:stamp('10:05'),at:stamp('10:15')}};
+const notFound:StaffDeposit={...common,reference:missingRef,state:'PAYMENT_NOT_FOUND',requested:'425.00',
+  assignedAt:stamp('09:50'),submittedAt:stamp('10:00'),closure:{tenant,reference:missingRef,state:'PAYMENT_NOT_FOUND',at:stamp('10:06')}};
+const closedGrants=['deposits.view','deposits.view_details','deposits.view_expired','deposits.view_payment_not_found'];
+const closed:DepositWindow={...current,revision:'deposit-closures-1',observedAt:stamp('10:15'),grants:closedGrants,rows:[expired,notFound]};
 export const depositWindows={
+  closed, expiredOnly:{...closed,grants:closedGrants.filter(grant=>grant!=='deposits.view_payment_not_found')},
+  closedListOnly:{...closed,grants:closedGrants.filter(grant=>grant!=='deposits.view_details')},closedStale:{...closed,fresh:false},
   history, historyListOnly:{...history,grants:[...grants,'customized_deposits.view']},
   historyOrdinary:{...history,grants}, historyStale:{...history,fresh:false},
   current, stale:{...current,fresh:false}, empty:{...current,rows:[]},
