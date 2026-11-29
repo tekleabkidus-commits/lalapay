@@ -1,14 +1,14 @@
 # Current observed state
 
-Index prepared 2026-11-29 from software `1e7abfc` and combined UI review `c09c0cd`. Prior `1fb8885` covers SaaS Attention and file maintenance responses. [Development PR #40](https://github.com/tekleabkidus-commits/lalapay/pull/40).
+Index prepared 2026-11-29 from software `6b987a3` and joined independent review `3ef7366`. Prior `9c856f6` covers withdrawal revisions and module publication. [Development PR #41](https://github.com/tekleabkidus-commits/lalapay/pull/41).
 
-E0.02 stages publication by the Laravel module generator so failed or competing operations preserve the destination. The PHP suite passed 548 tests. [Engineering handoff](../delivery/engineering/E00/E0.02/EXECUTION.md).
+E0.05 closes tenant ownership once when a Laravel request ends. A retained copy leaves a later request’s binding intact. The PHP suite passed 551 tests. [Engineering handoff](../delivery/engineering/E00/E0.05/EXECUTION.md).
 
-U0.03 projects saved SaaS withdrawal reporting revisions and separates provider-finalized principal from confirmed exceptions. Tenant Backoffice verifies the consistency of individual statement rows and verified-zero snapshots. [UI handoff](../delivery/ui/U00/U0.03/EXECUTION.md) · [SaaS revision screen](../delivery/ui/U00/U0.03/saas-withdrawal-statement-revisions.png).
+U0.03 displays four owner-supplied float amounts in Agent Portal and gives authorized Tenant Backoffice staff a scoped component inspection. [UI handoff](../delivery/ui/U00/U0.03/EXECUTION.md) · [Float account snapshot](../delivery/ui/U00/U0.03/agent-float-snapshot.png).
 
 Earlier Foundation work covers HTTP correlation, queue callbacks and unsigned artifact evidence. Manual failure from a still-bound job retains its documented deletion/overlap limitation. [Previous integration checkpoint](../supervision/monitoring/FOUNDATION-WITHDRAWAL-FOLLOWUP-20261129.md). E0 and U0 remain in progress. G004 retains the dedicated-host candidate and the proposed service path. After qualification, real PostgreSQL tests require separate authorization. [Provider metadata](https://github.com/tekleabkidus-commits/lalapay/blob/b3ace8bae2969cf9f036d273b9c07bc40150c10a/supervision/source-amendments/g004-service-reviews/available-provider-metadata.md) · [Service proposal](https://github.com/tekleabkidus-commits/lalapay/pull/30).
 
-Next U0 candidate under frontend/02 §§2–3 and domains/05 §3 is an Agent Portal float snapshot for one authorized agent, tenant, currency and revision. Display the owner-supplied Balance, Reserved for assigned deposits, Locked pending confirmation and Available now amounts. Cover stale, unavailable and identity changes. Client financial calculation, posting, funding and transactions remain outside this candidate.
+Next U0 candidate is a read-only Agent Portal ledger history under domains/05 §7 and frontend/02 Digital Float/Ledger. Show owner-supplied posted entries, direction and signed amount, balance after posting, allowed reference and observed time on scope-bound pages. Keep routing exposures and holds outside the entry list. Balance arithmetic, export and posting remain outside this candidate.
 
 | Area | Observed state |
 | --- | --- |
