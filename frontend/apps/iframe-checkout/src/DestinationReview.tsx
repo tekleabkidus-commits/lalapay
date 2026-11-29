@@ -31,7 +31,7 @@ function ReviewDetails({sample, t, change, confirm}: {sample: Sample; t: Transla
   </>;
 }
 
-export function DestinationReview({t}: {t: Translate}) {
+export function DestinationReview({t, showProcessing}: {t: Translate; showProcessing: () => void}) {
   const [step, setStep] = useState<Step>({screen: 'choose', sample: null});
   const heading = useRef<HTMLHeadingElement>(null);
   const previousScreen = useRef(step.screen);
@@ -62,6 +62,7 @@ export function DestinationReview({t}: {t: Translate}) {
     {step.screen === 'receipt' && <>
       <p>{t('localReviewReceipt')}</p>
       <dl className="withdrawal-times"><div><dt>{t('sampleEnding')}</dt><dd>{samples[step.sample].ending}</dd></div></dl>
+      <Button onClick={showProcessing}>{t('openProcessingExample')}</Button>
     </>}
   </section>;
 }
