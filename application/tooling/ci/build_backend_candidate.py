@@ -35,9 +35,12 @@ def stage_distributions(packages, cache, provenance, expected_hash, stage):
         row = approved[(name, package["version"], dist["reference"])]
         filename = hashlib.sha1(dist["url"].encode()).hexdigest() + ".zip"
         relative = Path("files") / name / filename
+        source = cache / relative
+        if source.resolve(strict=True) != source or not source.is_file():
+            raise ValueError("Expected a regular unlinked distribution file")
         target = stage / relative
         target.parent.mkdir(parents=True, exist_ok=True)
-        shutil.copyfile(cache / relative, target)
+        shutil.copyfile(source, target)
         if digest(target) != row["sha256"]:
             raise ValueError(f"Distribution checksum mismatch for {name}")
         with ZipFile(target) as archive:

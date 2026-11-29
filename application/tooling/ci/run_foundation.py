@@ -128,6 +128,17 @@ def read_scan_result(lane: Lane, log: bytes, code: int, run_dir: Path) -> dict:
             raise ValueError('Exit/summary/result mismatch')
         if report['acceptance'] != 'NOT_GRANTED':
             raise ValueError('Invalid acceptance claim')
+        if lane.name == 'secret_scan':
+            artifact = next((row for row in rows if row['name'] == 'backend-built-artifact'), None)
+            if artifact is not None and artifact['status'] == 'COMMAND_PASSED':
+                raise ValueError('Missing qualified release identity')
+            if artifact is not None and ('local_candidate' in artifact or 'intended_release' in artifact):
+                local = artifact['local_candidate']['status']
+                release = artifact['intended_release']['status']
+                if local not in ('COMMAND_PASSED', 'FAIL', 'BLOCKED') or release != 'BLOCKED':
+                    raise ValueError('Invalid candidate scan or release identity state')
+                if artifact['status'] != ('FAIL' if local == 'FAIL' else 'BLOCKED'):
+                    raise ValueError('Backend artifact summary masks a required outcome')
         # Failed infrastructure may terminate early, but cannot become a complete clean lane.
         if status != 'FAIL':
             required = {'composer-lock-validation', 'composer-install', 'npm-ci', 'composer-audit', 'npm-audit', 'seeded-dependency-enforcement', 'frozen-frontend-comparison'} if lane.name == 'dependency_audit' else {
