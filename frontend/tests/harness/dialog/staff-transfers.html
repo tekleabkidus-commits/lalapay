@@ -15,10 +15,17 @@
     import {staffTransferCopy} from '../../../apps/backoffice/src/StaffTransfers';
     import {staffTransferExamples} from '../../../apps/backoffice/src/staff-transfer-fixtures';
 
+    import {staffUnpostedExample} from '../../../apps/backoffice/src/staff-unposted-transfer-fixtures';
+
     const root = createRoot(document.getElementById('root'));
     const expanded = Object.fromEntries(Object.entries(staffTransferCopy).map(([key, value]) => [key, value + ' ' + value]));
     function render(example) {
-      root.render(createElement(App, {transferView:staffTransferExamples[example], staffTransferCopyPack:expanded}));
+      const view = staffTransferExamples[example];
+      root.render(createElement(App, {
+        transferView: view,
+        transferUnpostedRead: staffUnpostedExample(view),
+        staffTransferCopyPack: expanded,
+      }));
     }
     render('earlier');
     window.addEventListener('staff-transfer-observation', event => render(event.detail));

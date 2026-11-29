@@ -129,3 +129,6 @@ export function staffTransferRows(view:StaffTransferView|null|undefined):PostedT
   }
   return [...rows.values()].sort((a,b)=>compareUtcTimestamps(b.at,a.at)||a.reference.localeCompare(b.reference));
 }
+
+export {same as sameTransferScope, ref as transferReference, actorId as staffActor, party as transferParty,
+  version as transferVersion, bound as transferAmount, normalized as normalizeTransferAmount, utc as transferTime};
