@@ -19,6 +19,11 @@ for(const app of ['backoffice','saas-admin','iframe-checkout'])for(const width o
   expect(await dialog.evaluate(el=>el.scrollWidth<=el.clientWidth)).toBe(true);const dialogAxe=await new AxeBuilder({page}).withTags(['wcag2a','wcag2aa','wcag21aa']).analyze();expect(dialogAxe.violations.filter(v=>v.impact==='serious'||v.impact==='critical')).toEqual([]);await dialog.screenshot({path:testInfo.outputPath(`backoffice-expanded-dialog-${width}.png`)});
   await page.keyboard.press('Escape');await expect(opener).toBeFocused();
  }else if(app==='saas-admin'){
+  const portfolio=page.getByRole('region',{name:doubled('Business performance'),exact:true});
+  await expect(portfolio.getByRole('combobox',{name:doubled('Portfolio example')})).toBeVisible();
+  await expect(portfolio.getByRole('heading',{name:doubled('Onboarded tenants'),exact:true})).toBeVisible();
+  await portfolio.getByRole('tab',{name:doubled('Commercial performance')}).click();
+  await expect(portfolio.getByRole('heading',{name:doubled('Monthly recurring revenue'),exact:true})).toBeVisible();
   await page.getByRole('button',{name:doubled('Refresh fixture'),exact:true}).click();await expect(page.getByRole('status')).toHaveText(doubled('Fixture reviewed. No data source was queried.'));
   await expect(page.locator('.metric-value').nth(0)).toHaveText(doubled('Not configured'));await expect(page.locator('.metric-value').nth(1)).toHaveText('0.00 ETB');await expect(page.locator('.metric-value').nth(2)).toHaveText('1,000.00 ETB');
  }else{
