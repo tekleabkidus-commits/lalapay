@@ -1,7 +1,9 @@
 """Fixed local security commands with explicit missing-scope and infrastructure failures."""
 from __future__ import annotations
 import argparse,hashlib,json,os,re,shutil,stat,subprocess,sys,uuid
-from pathlib import Path
+import tarfile
+from tempfile import TemporaryDirectory
+from pathlib import Path, PurePosixPath
 from datetime import datetime,timezone
 from install_gitleaks import scanner_profile
 from scan_policy import InvalidReport,composer_result,npm_result,gitleaks_result,aggregate
@@ -393,6 +395,81 @@ def files_in(target):
             if (Path(directory)/name).is_symlink():raise InvalidReport('Unreviewed symlink in scan input')
         result.extend(Path(directory)/name for name in files)
     return sorted(result)
+def scan_backend_candidate(workspace, out, executable):
+    """Only the archive made by this invocation can enter the artifact scan."""
+    profile = PIN['backend_candidate']
+    cache = workspace/'work/scans/tools/backend-dist'
+    provenance = cache/'provenance.json'
+    release = {'status': 'BLOCKED', 'reason': 'Intended release and signed build provenance unavailable'}
+    local = {'status': 'BLOCKED', 'scanner_started': False,
+             'reason': 'Pinned offline backend build inputs unavailable'}
+    directory = out/'backend-candidate'
+    directory.mkdir(mode=0o700)
+    try:
+        if provenance.resolve() != provenance:
+            raise InvalidReport('Linked build input')
+        if provenance.exists():
+            if not provenance.is_file() or sha(provenance.read_bytes()) != profile['distribution_provenance_sha256']:
+                raise InvalidReport('Distribution provenance mismatch')
+            code, raw, _ = run_command([require_tool('git'), 'rev-parse', '--verify', 'HEAD^{commit}'],
+                                       workspace, out, 'backend-candidate-revision')
+            if code != 0 or not re.fullmatch(rb'[0-9a-f]{40}', raw.strip()):
+                raise InvalidReport('Unavailable backend revision')
+            revision = raw.strip().decode('ascii')
+            code, tree, _ = run_command([require_tool('git'), 'rev-parse', revision + ':application'],
+                                        workspace, out, 'backend-candidate-tree')
+            if code != 0 or not re.fullmatch(rb'[0-9a-f]{40}', tree.strip()):
+                raise InvalidReport('Unavailable Git application tree')
+            code, lock, _ = run_command([require_tool('git'), 'cat-file', 'blob', revision + ':application/composer.lock'],
+                                        workspace, out, 'backend-candidate-lock', private=True)
+            if code != 0:
+                raise InvalidReport('Unavailable Git production lock')
+            build = directory/'build'
+            command = [sys.executable, '-B', str(HERE.parent/'ci/build_backend_candidate.py'),
+                       '--repo', str(workspace), '--revision', revision, '--image', profile['image'],
+                       '--composer-cache', str(cache), '--dist-provenance', str(provenance),
+                       '--dist-provenance-sha256', profile['distribution_provenance_sha256'],
+                       '--output', str(build)]
+            code, _, _ = run_command(command, workspace, out, 'backend-candidate-build', private=True, timeout=600)
+            if code != 0:
+                raise InvalidReport('Canonical offline build failed')
+            identity = json.loads((build/'artifact.json').read_bytes())
+            artifact = build/'backend-runtime.tar.gz'
+            if (identity['revision'] != revision or identity['provenance'] != 'LOCAL_UNSIGNED'
+                    or identity['artifact'] != artifact.name or identity['image'] != profile['image']
+                    or identity['distribution_provenance_sha256'] != profile['distribution_provenance_sha256']
+                    or identity['application_tree'] != tree.strip().decode('ascii')
+                    or identity['composer_lock_sha256'] != sha(lock)
+                    or identity['production_packages'] <= 0):
+                raise InvalidReport('Invalid backend build identity')
+            with TemporaryDirectory(dir=directory) as temp, artifact.open('rb') as stream:
+                if hashlib.file_digest(stream, 'sha256').hexdigest() != identity['artifact_sha256']:
+                    raise InvalidReport('Backend archive differs from canonical build')
+                stream.seek(0)
+                with tarfile.open(fileobj=stream, mode='r:gz') as archive:
+                    members = archive.getmembers()
+                    if any(not (m.isdir() or m.isfile()) or not m.name or PurePosixPath(m.name).is_absolute()
+                           or '..' in PurePosixPath(m.name).parts or '\\' in m.name for m in members):
+                        raise InvalidReport('Unexpected archive member')
+                    archive.extractall(temp, members=members, filter='data')
+                target = Path(temp)
+                if not (target/'vendor/composer/installed.json').is_file() or sha((target/'composer.lock').read_bytes()) != identity['composer_lock_sha256']:
+                    raise InvalidReport('Incomplete locked backend archive')
+                local = scan_target(executable, target, out, 'backend-local-candidate')
+                local['build'] = identity
+                local['regular_files'] = sum(m.isfile() for m in members)
+            code, head, _ = run_command([require_tool('git'), 'rev-parse', '--verify', 'HEAD^{commit}'],
+                                        workspace, out, 'backend-candidate-final-revision')
+            if code != 0 or head.strip() != revision.encode('ascii'):
+                local.update(status='FAIL', reason='Workspace HEAD changed during candidate verification')
+    except (OSError, ValueError, KeyError, TypeError, tarfile.TarError) as error:
+        local = {'status': 'FAIL', 'scanner_started': False,
+                 'reason': 'Offline build or archive verification failed', 'error_type': type(error).__name__}
+    result = {'name': 'backend-built-artifact', 'status': aggregate([local, release]),
+              'local_candidate': local, 'intended_release': release}
+    save(out/'backend-built-artifact.result.json', result)
+    return result
+
 def secret_scan(workspace,out,diff_base=None):
     executable=gitleaks_tool(workspace,out)
     rows=[]
@@ -421,12 +498,12 @@ def secret_scan(workspace,out,diff_base=None):
         rows.append(scan_target(executable,target,out,'artifact-'+str(index)))
     rows.extend(scan_git_scopes(workspace,out,executable,diff_base))
     rows += [{'name':'current-frontend-build','status':'BLOCKED','reason':'Owner is changing041;039 snapshot scan does not establish current build/provenance'},
-             {'name':'backend-built-artifact','status':'BLOCKED','reason':'No identified intended backend release artifact exists; source/install is not a deployed build'}]
+             scan_backend_candidate(workspace,out,executable)]
     for row in before:
         path=workspace/row['path']
         if not path.is_file() or sha(path.read_bytes())!=row['sha256']:rows.append({'name':'source-preservation','status':'FAIL','reason':'Scanned input changed during execution'});break
     save(out/'secret-inputs.json',{'files':before,'excluded_application_roots':['vendor','storage','.phpstan-cache','.phpunit.cache','.git','node_modules','bootstrap/cache'],
-        'scope':'Backend source partitions including environment files if present; identified frozen frontend source/dist; CI files. Not complete workspace/Git history, rejected demo, unrelated directories or backend build coverage.'})
+        'scope':'Backend source partitions including environment files if present; identified frozen frontend source/dist; CI files. This manifest covers source inputs. Backend package scan and intended release identity are recorded in backend-built-artifact.result.json.'})
     rows.append(secret_negative_control(workspace,out,executable))
     return rows
 

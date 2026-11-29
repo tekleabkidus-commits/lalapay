@@ -25,6 +25,21 @@ class FoundationRunnerTests(unittest.TestCase):
     def fake_lane(self, name, code='pass', **kwargs):
         return Lane(name, (sys.executable, '-c', code), self.app, 'Synthetic orchestration control.', **kwargs)
 
+    def test_nested_artifact_cannot_hide_local_finding_or_grant_release(self):
+        lane = self.fake_lane('secret_scan', scan_report=True)
+        path = self.out/'scans'/'run.json'
+        path.parent.mkdir()
+        def adjudicate(outer, local, release):
+            row = {'name': 'backend-built-artifact', 'status': outer,
+                   'local_candidate': {'status': local}, 'intended_release': {'status': release}}
+            path.write_text(json.dumps({'lane': 'secret_scan', 'status': outer,
+                                        'results': [row], 'acceptance': 'NOT_GRANTED'}))
+            pointer = json.dumps({'lane': 'secret_scan', 'status': outer, 'report': str(path)}).encode()
+            return read_scan_result(lane, pointer, {'FAIL': 1, 'BLOCKED': 2}[outer], self.out)
+        self.assertIn('scan_results', adjudicate('FAIL', 'FAIL', 'BLOCKED'))
+        self.assertIn('reason', adjudicate('BLOCKED', 'FAIL', 'BLOCKED'))
+        self.assertIn('reason', adjudicate('FAIL', 'FAIL', 'COMMAND_PASSED'))
+
     def test_success_does_not_conceal_failed_or_missing_postgres_lane(self):
         rows = [{'name': name, 'status': 'COMMAND_PASSED'} for name in REQUIRED]
         self.assertEqual('COMMANDS_PASSED', aggregate(rows, []))
