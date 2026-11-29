@@ -8,10 +8,13 @@ import {App as Backoffice} from '../../../apps/backoffice/src/App';
 import {recoveryLookupCopy} from '../../../apps/backoffice/src/RecoveryLookup';
 import {appCopy as backofficeCopy} from '../../../apps/backoffice/src/app-copy';
 import {App as Administration} from '../../../apps/saas-admin/src/App';
+import {portfolioCopy} from '../../../apps/saas-admin/src/PortfolioDashboard';
+import {catalog} from '../../../apps/saas-admin/src/portfolio';
 import {appCopy as adminCopy} from '../../../apps/saas-admin/src/app-copy';
 import {Checkout} from '../../../apps/iframe-checkout/src/App';
 import {appCopy as checkoutCopy} from '../../../apps/iframe-checkout/src/app-copy';
 const expand=(copy:Record<string,string>)=>Object.fromEntries(Object.entries(copy).map(([key,value])=>[key,`${value} ${value}`]));
+const portfolioText={...portfolioCopy,...Object.fromEntries(Object.entries(catalog).flatMap(([id,m])=>[[id,m.title],[id+'Definition',m.definition],[id+'Source',m.source]]))};
 const expandedProblems:ProblemCopyPack={catalog:{...Object.fromEntries(Object.entries(ERROR_CATALOG).flatMap(([code,rule])=>rule.channel==='http'?[[code,{title:`${rule.title} ${rule.title}`,guidance:`${rule.guidance} ${rule.guidance}`}]]:[])),UNKNOWN:{title:`${problemFallbackCopy.title} ${problemFallbackCopy.title}`,guidance:`${problemFallbackCopy.guidance} ${problemFallbackCopy.guidance}`}},fieldError:`${problemFallbackCopy.fieldError} ${problemFallbackCopy.fieldError}`};
 const expandedStates:StateCopyPack=Object.fromEntries(STATE_FIXTURES.map(f=>[f.id,{title:`${f.title} ${f.title}`,detail:`${f.detail} ${f.detail}`} ]));
 /** Test-only prop replacement; no tenant-language/runtime pack provider is asserted. */
@@ -20,5 +23,5 @@ export function AppCopyHarness(){
  const [title,setTitle]=useState<string|undefined>();const pack=(copy:Record<string,string>)=>({...expanded?expand(copy):{},...title===undefined?{}:{documentTitle:title}});
  useEffect(()=>{const update=(event:Event)=>setTitle((event as CustomEvent<{title?:string}>).detail.title);window.addEventListener('fixture-title-update',update);return()=>window.removeEventListener('fixture-title-update',update);},[]);
  useEffect(()=>{const toggle=()=>setExpanded(value=>!value);window.addEventListener('fixture-copy-toggle',toggle);return()=>window.removeEventListener('fixture-copy-toggle',toggle);},[]);
- return <DesignSystemCopyProvider pack={expanded?expand(componentCopy):{}}>{params.get('appcopy')==='agent-portal'?<Agent copyPack={pack(agentCopy)} interactionCopyPack={expanded?expand(interactionCopy):{}} problemCopy={expanded?expandedProblems:{}} stateCopy={expanded?expandedStates:{}}/>:params.get('appcopy')==='backoffice'?<Backoffice copyPack={pack(backofficeCopy)} supportCopyPack={expanded?expand(recoveryLookupCopy):{}}/>:params.get('appcopy')==='saas-admin'?<Administration copyPack={pack(adminCopy)}/>:<Checkout copyPack={pack(checkoutCopy)}/>}</DesignSystemCopyProvider>;
+ return <DesignSystemCopyProvider pack={expanded?expand(componentCopy):{}}>{params.get('appcopy')==='agent-portal'?<Agent copyPack={pack(agentCopy)} interactionCopyPack={expanded?expand(interactionCopy):{}} problemCopy={expanded?expandedProblems:{}} stateCopy={expanded?expandedStates:{}}/>:params.get('appcopy')==='backoffice'?<Backoffice copyPack={pack(backofficeCopy)} supportCopyPack={expanded?expand(recoveryLookupCopy):{}}/>:params.get('appcopy')==='saas-admin'?<Administration copyPack={pack(adminCopy)} portfolioCopyPack={expanded?expand(portfolioText):{}}/>:<Checkout copyPack={pack(checkoutCopy)}/>}</DesignSystemCopyProvider>;
 }

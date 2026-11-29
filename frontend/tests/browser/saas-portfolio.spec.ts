@@ -1,0 +1,38 @@
+import {test, expect} from '@playwright/test';
+import AxeBuilder from '@axe-core/playwright';
+
+for (const width of [320,1280]) test(`SaaS portfolio keeps source, availability and permitted families at ${width}px`, async ({page}) => {
+  await page.setViewportSize({width,height:900});
+  await page.goto('http://127.0.0.1:4312/');
+  await page.getByRole('link',{name:'Business performance'}).click();
+  const dashboard = page.getByRole('region',{name:'Business performance'}), example = dashboard.getByLabel('Portfolio example');
+  const op = dashboard.getByRole('tab',{name:'Operational performance'}), billing = dashboard.getByRole('tab',{name:'Commercial performance'});
+  const panel = dashboard.getByRole('tabpanel'), card = (name:string) => panel.getByRole('article',{name,exact:true});
+  await expect(op).toHaveAttribute('aria-selected','true');
+  await expect(card('Onboarded tenants').locator('strong')).toHaveText('4');
+  await expect(card('Active tenants').locator('strong')).toHaveText('1');
+  await expect(card('Created requests · Withdrawals').locator('strong')).toHaveText('0');
+  await expect(card('Provider-finalized withdrawals · Withdrawals').locator('strong')).toHaveText('4');
+  await expect(card('Requested amount · Withdrawals · ETB')).toContainText('0.00 ETB');
+  await expect(card('Requested amount · Deposits · ETB')).toContainText('100,000.00 ETB');
+  await expect(card('Requested amount · Deposits · USD')).toContainText('70.25 USD');
+  await expect(card('Requested amount · Deposits · USD')).toContainText('Stale');
+  await expect(card('Requested amount · Deposits · USD').locator('time').last()).toHaveAttribute('datetime','2026-09-09T06:10:00Z');
+  await expect(card('Provider-finalized withdrawal amount · Withdrawals · ETB')).toContainText('8,000.00 ETB');
+  await expect(panel).toContainText('EXCLUSIONS-1'); await expect(panel).toContainText('DEMO-AUD-O-001');
+  await expect(panel).not.toContainText('DEMO-AUD-C-001');
+  await op.focus(); await page.keyboard.press('ArrowRight'); await expect(billing).toBeFocused();
+  await expect(card('Monthly recurring revenue · ETB')).toContainText('Usage, one-time fees and tax are excluded.');
+  await expect(panel.getByText('Not configured',{exact:true})).toHaveCount(5);
+  await expect(panel).toContainText('DEMO-AUD-C-001'); await expect(panel.locator('.portfolio-value')).toHaveCount(0);
+  await example.selectOption('operationalOnly'); await expect(billing).toHaveCount(0);
+  await example.selectOption('commercialOnly'); await expect(op).toHaveCount(0);
+  await example.selectOption('coverageGap'); await expect(card('Active tenants')).toContainText('Unavailable');
+  await expect(card('Active tenants')).toContainText('DEMO-DIAG-013'); await expect(panel.locator('.portfolio-value')).toHaveCount(0);
+  expect((await new AxeBuilder({page}).include('#business-performance').analyze()).violations).toEqual([]);
+  expect(await dashboard.evaluate(el=>el.scrollWidth<=el.clientWidth+1)).toBe(true);
+  await example.selectOption('denied'); await expect(panel).toHaveCount(0); await expect(dashboard.getByRole('article')).toHaveCount(0);
+  await expect(dashboard).toContainText('Portfolio access unavailable.');
+  await expect(page.locator('#availability .metric-value')).toHaveCount(0);
+  await page.getByRole('link',{name:'Metric availability'}).click(); await expect(page).toHaveURL(/#availability$/);
+});
