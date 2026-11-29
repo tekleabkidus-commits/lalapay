@@ -11,6 +11,6 @@ The owner accepted the unavailable predecessor comparison for documentation inte
 | Deployment and health | Qualified owner: authorized non-production deployment, readiness/failure behavior, rollback and N−1 evidence. |
 | UI U0 | UI + owning backend streams: semantic coverage, routes/DTO/permissions, Auth/Files/MFA/provider/financial behavior, AT/device/locale, runtime and deployment qualification. |
 | Source candidate | Source 2.1.0 remains authoritative. The self-hosted 3.0.0-r3 and service-backed CHG-0009 proposals await owner adoption. The security amendment requires at least two distinct qualified humans covering architecture and security. The affected database contract owner participates in that change and its grant review. |
-| Repository visibility | Repository owner: decide whether the public repository is intentional, review exposed historical data and revoke/rotate exposed credentials if any. No secret audit or visibility change performed. |
+| Repository visibility | The repository-wide historical exposure assessment and the owner's visibility decision remain open. Review any historical exposure and revoke or rotate affected credentials if found. |
 
 Engineering evidence: [r2](../work/FOUNDATION-EXIT-ASSESSMENT-r2.md), [B051](../supervision/reviews/S1B/r51/S1B-REV-051.md). UI evidence: [B048](../supervision/reviews/S2B/review-048/S2B-U0-048.md). Control: [CONTROL.json](../supervision/CONTROL.json).

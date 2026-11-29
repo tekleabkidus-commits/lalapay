@@ -9,8 +9,8 @@ These are conditional actions from the saved handoffs, not new authorization or 
 - Preserve the bounded source baseline; do not adopt candidates or dispatch E1 on the basis of documentation alone.
 
 ## Engineering E0
-- Preserve the PostgreSQL 17.12 dedicated-host candidate and the [proposed service-backed alternative](https://github.com/tekleabkidus-commits/lalapay/blob/b3ace8bae2969cf9f036d273b9c07bc40150c10a/supervision/source-amendments/SUP-G004-SERVICE-ALTERNATIVE.md). Apply the controls for the selected execution environment. Both paths require qualified source review and adoption, role separation, verified TLS, credential custody, audit, revocation, cleanup and explicit bounded run authority before credential-bearing execution.
-- Once authorized, perform one minimal application-to-disposable-PostgreSQL slice using existing contracts: fresh/repeated foundation migrations, role restrictions, transaction commit/rollback, correlated state/audit/outbox evidence; preserve exact environment and review evidence.
+- Preserve the PostgreSQL 17.12 dedicated-host candidate and the [proposed service-backed alternative](https://github.com/tekleabkidus-commits/lalapay/blob/b3ace8bae2969cf9f036d273b9c07bc40150c10a/supervision/source-amendments/SUP-G004-SERVICE-ALTERNATIVE.md). G004-A covers adoption, exact profile review and authority for a bounded fixture qualification run. Hosted material also requires the applicable G004-C authority.
+- Within an authorized G004-B run, verify TLS before credential-bearing connections and collect independent evidence of role isolation, custody, audit, revocation and cleanup. After B passes and the application database slice receives separate authorization, exercise fresh and repeated migrations, role restrictions, and correlated state, audit and outbox commit/rollback. [Gate sequence](../supervision/SUP-008-DB-FIXTURE-SECRET-SCOPE.md)
 - Later, separately authorize target-compatible health/deployment and N−1 rehearsal. See [r2 assessment](../work/FOUNDATION-EXIT-ASSESSMENT-r2.md).
 
 ## UI U0
