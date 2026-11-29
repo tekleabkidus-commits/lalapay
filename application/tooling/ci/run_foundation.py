@@ -6,6 +6,7 @@ from dataclasses import dataclass
 from datetime import datetime, timezone
 import hashlib
 import json
+import re
 import os
 from pathlib import Path
 import platform
@@ -105,6 +106,44 @@ def aggregate(results: list[dict], input_changes: list[str]) -> str:
     return 'COMMANDS_PASSED'
 
 
+def check_frontend_candidate(local):
+    apps = ('agent-portal', 'backoffice', 'saas-admin', 'iframe-checkout')
+    rows = local['apps']
+    if not isinstance(rows, list) or any(row['status'] == 'FAIL' for row in rows) and local['status'] != 'FAIL':
+        raise ValueError('Frontend candidate masks a failed app')
+    if local['status'] != 'COMMAND_PASSED':
+        return
+    build = local['build']
+    if (build['provenance'] != 'LOCAL_UNSIGNED'
+            or not all(re.fullmatch('[0-9a-f]{40}', build[key]) for key in ('revision', 'frontend_tree'))
+            or not all(re.fullmatch('[0-9a-f]{64}', build[key]) for key in ('lock_sha256', 'node_archive_sha256'))
+            or not re.fullmatch('sha256:[0-9a-f]{64}', build['image']) or build['tracked_files'] <= 0
+            or not build['npm_content_sha512'] or not all(re.fullmatch('[0-9a-f]{128}', value)
+                                                          for value in build['npm_content_sha512'])):
+        raise ValueError('Missing frontend candidate build identity')
+    steps = build['steps']
+    if ([s['name'] for s in steps] != ['npm-ci', *apps] or
+            any(s['exit_code'] != 0 or not re.fullmatch('[0-9a-f]{64}', s['log_sha256']) for s in steps)):
+        raise ValueError('Missing successful offline build steps')
+    if [row['name'] for row in rows] != ['frontend-local-' + app for app in apps]:
+        raise ValueError('Incomplete frontend candidate application population')
+    for row in rows:
+        files = row['files']
+        names = [member['path'] for member in files]
+        if (row['status'] != 'COMMAND_PASSED' or row['scanner_started'] is not True
+                or row['scanner_exit_code'] != 0 or row['finding_count'] != 0 or row['findings'] != []
+                or sha(json.dumps(files, sort_keys=True, separators=(',', ':')).encode()) != row['files_sha256']
+                or len(set(names)) != len(names) or not {'index.html', '.vite/manifest.json'}.issubset(names)
+                or not any(name.startswith('assets/') and name.endswith('.js') for name in names)):
+            raise ValueError('Missing clean scan or sealed frontend build members')
+        for member in files:
+            path = Path(member['path'])
+            if (path.is_absolute() or '..' in path.parts or '\\' in member['path'] or not path.name
+                    or type(member['bytes']) is not int or member['bytes'] < 0
+                    or not re.fullmatch('[0-9a-f]{64}', member['sha256'])):
+                raise ValueError('Invalid frontend candidate member identity')
+
+
 def read_scan_result(lane: Lane, log: bytes, code: int, run_dir: Path) -> dict:
     """Validate the fixed scanner's nested result; exit zero alone is insufficient."""
     try:
@@ -129,16 +168,19 @@ def read_scan_result(lane: Lane, log: bytes, code: int, run_dir: Path) -> dict:
         if report['acceptance'] != 'NOT_GRANTED':
             raise ValueError('Invalid acceptance claim')
         if lane.name == 'secret_scan':
-            artifact = next((row for row in rows if row['name'] == 'backend-built-artifact'), None)
-            if artifact is not None and artifact['status'] == 'COMMAND_PASSED':
-                raise ValueError('Missing qualified release identity')
-            if artifact is not None and ('local_candidate' in artifact or 'intended_release' in artifact):
+            for artifact in (row for row in rows if row['name'] in ('backend-built-artifact', 'current-frontend-build')):
+                if artifact['status'] == 'COMMAND_PASSED':
+                    raise ValueError('Missing qualified release identity')
+                if not ('local_candidate' in artifact or 'intended_release' in artifact):
+                    continue  # Pre-candidate receipts retain their original blocked status.
                 local = artifact['local_candidate']['status']
                 release = artifact['intended_release']['status']
                 if local not in ('COMMAND_PASSED', 'FAIL', 'BLOCKED') or release != 'BLOCKED':
                     raise ValueError('Invalid candidate scan or release identity state')
                 if artifact['status'] != ('FAIL' if local == 'FAIL' else 'BLOCKED'):
-                    raise ValueError('Backend artifact summary masks a required outcome')
+                    raise ValueError('Artifact summary masks a required outcome')
+                if artifact['name'] == 'current-frontend-build':
+                    check_frontend_candidate(artifact['local_candidate'])
         # Failed infrastructure may terminate early, but cannot become a complete clean lane.
         if status != 'FAIL':
             required = {'composer-lock-validation', 'composer-install', 'npm-ci', 'composer-audit', 'npm-audit', 'seeded-dependency-enforcement', 'frozen-frontend-comparison'} if lane.name == 'dependency_audit' else {

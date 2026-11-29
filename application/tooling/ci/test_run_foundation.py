@@ -40,6 +40,39 @@ class FoundationRunnerTests(unittest.TestCase):
         self.assertIn('reason', adjudicate('BLOCKED', 'FAIL', 'BLOCKED'))
         self.assertIn('reason', adjudicate('FAIL', 'FAIL', 'COMMAND_PASSED'))
 
+    def test_frontend_local_success_requires_four_complete_builds_and_never_releases(self):
+        lane = self.fake_lane('secret_scan', scan_report=True)
+        path = self.out/'scans'/'run.json'
+        path.parent.mkdir()
+        apps = ('agent-portal', 'backoffice', 'saas-admin', 'iframe-checkout')
+        files = [{'path': name, 'bytes': 1, 'sha256': 'a'*64} for name in ('index.html', '.vite/manifest.json', 'assets/a.js')]
+        seal = sha(json.dumps(files, sort_keys=True, separators=(',', ':')).encode())
+        local = {'status': 'COMMAND_PASSED',
+                 'build': {'provenance': 'LOCAL_UNSIGNED', 'revision': '0'*40, 'frontend_tree': '1'*40,
+                           'lock_sha256': '2'*64, 'node_archive_sha256': '3'*64, 'image': 'sha256:'+'4'*64,
+                           'tracked_files': 1, 'npm_content_sha512': ['5'*128],
+                           'steps': [{'name': app, 'exit_code': 0, 'log_sha256': '6'*64} for app in ('npm-ci', *apps)]},
+                 'apps': [{'name': 'frontend-local-'+app, 'status': 'COMMAND_PASSED', 'scanner_started': True,
+                           'scanner_exit_code': 0, 'finding_count': 0, 'findings': [], 'files': files,
+                           'files_sha256': seal} for app in apps]}
+        def parse(candidate, release='BLOCKED'):
+            artifact = {'name': 'current-frontend-build', 'status': 'BLOCKED', 'local_candidate': candidate,
+                        'intended_release': {'status': release}}
+            rows = [artifact, {'name': 'other-existing-failure', 'status': 'FAIL'}]
+            path.write_text(json.dumps({'lane': lane.name, 'status': 'FAIL', 'acceptance': 'NOT_GRANTED', 'results': rows}))
+            pointer = json.dumps({'lane': lane.name, 'status': 'FAIL', 'report': str(path)}).encode()
+            return read_scan_result(lane, pointer, 1, self.out)
+        self.assertIn('scan_results', parse(local))
+        self.assertIn('reason', parse(local, 'COMMAND_PASSED'))
+        for key in ('build', 'apps'):
+            changed = copy.deepcopy(local)
+            del changed[key]
+            self.assertIn('reason', parse(changed))
+        for field, value in [('status', 'FAIL'), ('files', []), ('finding_count', 1), ('files_sha256', 'f'*64)]:
+            changed = copy.deepcopy(local)
+            changed['apps'][0][field] = value
+            self.assertIn('reason', parse(changed))
+
     def test_success_does_not_conceal_failed_or_missing_postgres_lane(self):
         rows = [{'name': name, 'status': 'COMMAND_PASSED'} for name in REQUIRED]
         self.assertEqual('COMMANDS_PASSED', aggregate(rows, []))
