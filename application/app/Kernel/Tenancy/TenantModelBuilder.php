@@ -57,6 +57,22 @@ class TenantModelBuilder extends Builder
         return $query->duringPagination(fn () => parent::paginate($perPage, $columns, $pageName, $page, $total));
     }
 
+    /** @param string|array<mixed> $columns */
+    final public function simplePaginate($perPage = null, $columns = ['*'], $pageName = 'page', $page = null)
+    {
+        return $this->paginationQuery()->duringPagination(
+            fn () => parent::simplePaginate($perPage, $columns, $pageName, $page)
+        );
+    }
+
+    /** @param string|array<mixed> $columns */
+    final public function cursorPaginate($perPage = null, $columns = ['*'], $cursorName = 'cursor', $cursor = null)
+    {
+        return $this->paginationQuery()->duringPagination(
+            fn () => parent::cursorPaginate($perPage, $columns, $cursorName, $cursor)
+        );
+    }
+
     /**
      * @param \Illuminate\Support\Collection<int, TModel> $items
      * @param array<string, mixed> $options
@@ -67,6 +83,30 @@ class TenantModelBuilder extends Builder
         // The path resolver runs after get() and before Laravel calls its paginator factory.
         return $this->paginationQuery()->duringPagination(
             fn () => parent::paginator($items, $total, $perPage, $currentPage, $options)
+        );
+    }
+
+    /**
+     * @param \Illuminate\Support\Collection<int, TModel> $items
+     * @param array<string, mixed> $options
+     * @return \Illuminate\Pagination\Paginator<int, TModel>
+     */
+    protected function simplePaginator($items, $perPage, $currentPage, $options)
+    {
+        return $this->paginationQuery()->duringPagination(
+            fn () => parent::simplePaginator($items, $perPage, $currentPage, $options)
+        );
+    }
+
+    /**
+     * @param \Illuminate\Support\Collection<int, TModel> $items
+     * @param array<string, mixed> $options
+     * @return \Illuminate\Pagination\CursorPaginator<int, TModel>
+     */
+    protected function cursorPaginator($items, $perPage, $cursor, $options)
+    {
+        return $this->paginationQuery()->duringPagination(
+            fn () => parent::cursorPaginator($items, $perPage, $cursor, $options)
         );
     }
 

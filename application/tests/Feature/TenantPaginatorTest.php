@@ -10,11 +10,14 @@ use App\Kernel\Tenancy\TenantMismatchException;
 use App\Kernel\Tenancy\TenantScope;
 use Illuminate\Database\ConnectionResolver;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Pagination\Cursor;
+use Illuminate\Pagination\CursorPaginator;
 use Illuminate\Pagination\LengthAwarePaginator;
 use Illuminate\Pagination\PaginationState;
 use Illuminate\Pagination\Paginator;
 use Illuminate\Database\PostgresConnection;
 use LogicException;
+use PHPUnit\Framework\Attributes\DataProvider;
 use Tests\Support\Foundation\ProbeModel;
 use Tests\TestCase;
 
@@ -168,6 +171,114 @@ final class TenantPaginatorTest extends TestCase
         self::assertSame('/records?records_page=3', $page->nextPageUrl());
         self::assertInstanceOf(ProbeModel::class, $page->items()[0]);
         self::assertSame(8, $page->items()[0]->getKey());
+    }
+
+    public function test_simple_page_uses_one_scoped_offset_read_and_keeps_native_links(): void
+    {
+        $this->context->bind(17);
+        Paginator::currentPageResolver(static fn (string $name): int => $name === 'records_page' ? 2 : 1);
+        Paginator::currentPathResolver(static fn () => '/records');
+        $this->db->expects(self::once())->method('select')->willReturnCallback(
+            static function ($sql, $bindings): array {
+                self::assertSame(['open', 17], $bindings);
+                self::assertStringContainsString('select "id"', $sql);
+                self::assertStringContainsString('order by "id" asc limit 3 offset 2', $sql);
+                return [(object) ['id' => 3], (object) ['id' => 4], (object) ['id' => 5]];
+            }
+        );
+        $page = ProbeModel::query()->where('status', 'open')->orderBy('id')
+            ->simplePaginate(2, ['id'], 'records_page');
+        self::assertSame([3, 4], $page->getCollection()->modelKeys());
+        self::assertSame('/records?records_page=1', $page->previousPageUrl());
+        self::assertSame('/records?records_page=3', $page->nextPageUrl());
+    }
+
+    public function test_cursor_page_uses_one_scoped_keyset_read_and_keeps_native_cursors(): void
+    {
+        $this->context->bind(17);
+        CursorPaginator::currentCursorResolver(static function (string $name): Cursor {
+            self::assertSame('records_cursor', $name);
+            return new Cursor(['id' => 2]);
+        });
+        Paginator::currentPathResolver(static fn () => '/records');
+        $this->db->expects(self::once())->method('select')->willReturnCallback(
+            static function ($sql, $bindings): array {
+                self::assertSame([2, 17], $bindings);
+                self::assertStringContainsString('select "id"', $sql);
+                self::assertStringContainsString('"id" > ?', $sql);
+                self::assertStringContainsString('order by "id" asc limit 3', $sql);
+                return [(object) ['id' => 3], (object) ['id' => 4], (object) ['id' => 5]];
+            }
+        );
+        $page = ProbeModel::query()->orderBy('id')->cursorPaginate(2, ['id'], 'records_cursor');
+        self::assertSame([3, 4], $page->getCollection()->modelKeys());
+        self::assertSame(3, $page->previousCursor()->parameter('id'));
+        self::assertSame(4, $page->nextCursor()->parameter('id'));
+        self::assertSame('/records?records_cursor='.$page->nextCursor()->encode(), $page->nextPageUrl());
+    }
+
+    public static function countFreePaginators(): array
+    {
+        return [
+            'offset' => ['simplePaginate', Paginator::class],
+            'cursor' => ['cursorPaginate', CursorPaginator::class],
+        ];
+    }
+
+    #[DataProvider('countFreePaginators')]
+    public function test_count_free_pagination_requires_context_at_entry(string $method, string $factory): void
+    {
+        $positionResolver = $factory === Paginator::class ? 'currentPageResolver' : 'currentCursorResolver';
+        $factory::$positionResolver(static fn () => self::fail('Expected context before resolving a position.'));
+        $this->db->expects(self::never())->method('select');
+        $this->expectException(MissingTenantContextException::class);
+        ProbeModel::query()->orderBy('id')->$method(2);
+    }
+
+    #[DataProvider('countFreePaginators')]
+    public function test_position_resolution_and_read_share_an_execution_and_release_the_builder(string $method, string $factory): void
+    {
+        $this->context->bind(17);
+        $query = ProbeModel::query()->orderBy('id');
+        $positionResolver = $factory === Paginator::class ? 'currentPageResolver' : 'currentCursorResolver';
+        $factory::$positionResolver(function () use ($factory) {
+            $this->context->clear();
+            $this->context->bind(17);
+            return $factory === Paginator::class ? 1 : null;
+        });
+        // Only the later, independently started operation may reach the connection.
+        $this->db->expects(self::once())->method('select')->willReturnCallback(
+            static function ($sql, $bindings): array {
+                self::assertSame([23], $bindings);
+                return [];
+            }
+        );
+        try {
+            $query->$method(2);
+            self::fail('Expected the ended execution to stop before the read.');
+        } catch (LogicException $e) {
+            self::assertSame('Tenant execution unit has ended.', $e->getMessage());
+        }
+        PaginationState::resolveUsing($this->app);
+        $this->context->clear();
+        $this->context->bind(23);
+        self::assertSame([], $query->$method(2)->items());
+    }
+
+    #[DataProvider('countFreePaginators')]
+    public function test_count_free_page_stays_in_its_execution_until_construction(string $method, string $factory): void
+    {
+        $this->context->bind(17);
+        $this->db->expects(self::once())->method('select')->willReturn([]);
+        Paginator::currentPathResolver(function (): string {
+            $this->context->clear();
+            $this->context->bind(17);
+            return '/records';
+        });
+        $this->app->bind($factory, static fn () => self::fail('The completed execution no longer owns this page.'));
+        $this->expectException(LogicException::class);
+        $this->expectExceptionMessage('Tenant execution unit has ended.');
+        ProbeModel::query()->orderBy('id')->$method(2);
     }
 
     public function test_empty_supplied_total_shares_native_callbacks_and_releases_builder_after_error(): void
