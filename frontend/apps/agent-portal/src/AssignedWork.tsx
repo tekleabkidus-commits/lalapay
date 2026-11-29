@@ -1,5 +1,5 @@
 import React, {useLayoutEffect, useRef, useState} from 'react';
-import {Button, ChoiceField, Notice, StatusBadge, VirtualizedTable} from '@lalapay/design-system';
+import {Button, ChoiceField, Notice, ResponsiveTable, StatusBadge, VirtualizedTable} from '@lalapay/design-system';
 import {createTranslator} from '@lalapay/shared-utils';
 import {AssignmentFacts} from './AssignmentFacts';
 import {assignedWorkCopy} from './assigned-work-copy';
@@ -15,7 +15,7 @@ export function AssignedWork({fixture, copyPack, collectionPack}: {
   const [example,setExample]=useState<keyof typeof assignedWorkExamples>('current');
   const active=fixture === undefined ? assignedWorkExamples[example] : fixture;
   const observed=boundWindow(active);
-  const windowKey=JSON.stringify([example,active?.scope,active?.owner?.tenantId,active?.owner?.agentId,active?.revision,active?.fresh]);
+  const windowKey=active && observed ? JSON.stringify([example,active.owner!.tenantId,active.owner!.agentId,active.revision,active.fresh]) : '';
   return <section id="assigned-work" className="panel spaced-panel assigned-work" aria-label={t('heading')}>
     <h2>{t('heading')}</h2><p>{t('intro')}</p>
     {fixture === undefined && <ChoiceField label={t('example')} value={example}
@@ -34,6 +34,7 @@ function WorkBrowser({fixture, observed, t, collectionPack}: {
   const [status,setStatus]=useState('all'), [method,setMethod]=useState('all');
   const [selected,setSelected]=useState<string|null>(null);
   const root=useRef<HTMLDivElement>(null), heading=useRef<HTMLHeadingElement>(null), returnKey=useRef<string|null>(null);
+  const listHeading=useRef<HTMLHeadingElement>(null), savedScroll=useRef(0);
   const c=createTranslator(collectionCopy,collectionPack);
   const rows=assignedRows(fixture).filter(row=>row.kind===kind && (kind==='withdrawals' ||
     ((status==='all'||row.status===status) && (method==='all'||row.method===method))));
@@ -41,15 +42,27 @@ function WorkBrowser({fixture, observed, t, collectionPack}: {
   useLayoutEffect(()=>{
     if (selected && !detail) {setSelected(null);return;}
     if (detail) {heading.current?.focus();return;}
-    if (returnKey.current) {
+    const reference=returnKey.current;
+    if (!reference || !root.current) return;
+    const viewport=root.current.querySelector('.collection-viewport');
+    if (viewport) viewport.scrollTop=savedScroll.current;
+    function focusOpener() {
       const button=[...root.current!.querySelectorAll<HTMLButtonElement>('button[data-work-reference]')]
-        .find(item=>item.dataset.workReference===returnKey.current && !item.disabled);
-      if (button) button.focus(); else heading.current?.focus();
-      returnKey.current=null;
+        .find(item=>item.dataset.workReference===reference && !item.disabled && item.getClientRects().length);
+      if (!button) return false;
+      button.focus();returnKey.current=null;return true;
     }
+    if (focusOpener()) return;
+    listHeading.current?.focus();
+    if (!rows.some(row=>row.reference===reference && row.fresh)) {returnKey.current=null;return;}
+    const observer=new MutationObserver(()=>{
+      if (document.activeElement!==listHeading.current || focusOpener()) observer.disconnect();
+    });
+    observer.observe(root.current,{childList:true,subtree:true});
+    return ()=>observer.disconnect();
   },[selected,detail?.key]);
   const stamp=<p>{t('observed')} <time dateTime={fixture.observedAt}>{observed} UTC</time></p>;
-  if (detail) return <div ref={root}>
+  const details=detail && <div>
     <h3 ref={heading} tabIndex={-1}>{t(kind==='deposits'?'depositDetail':'withdrawalDetail')} · {detail.reference}</h3>
     <AssignmentFacts status={t(statusKeys[detail.status])} fields={[
       [t('reference'),detail.reference],[t('amount'),detail.amount],[t('paymentMethod'),t(detail.method)],
@@ -62,10 +75,11 @@ function WorkBrowser({fixture, observed, t, collectionPack}: {
     <strong>{row.reference}</strong>, <StatusBadge label={t(statusKeys[row.status])}/>, row.amount, t(row.method),
     <>{t(kind==='withdrawals'?'age':row.status==='AWAITING_PAYMENT'?'expiry':'sla')} · {t('minutes',{count:String(row.minutes)})}</>,
     <>{!row.fresh && <span>{t('staleRecord')} </span>}<Button data-work-reference={row.reference} disabled={!fixture.fresh || !row.fresh}
-      onClick={()=>{if (fixture.fresh && row.fresh) {returnKey.current=row.reference;setSelected(row.key);}}}>{t('open',{reference:row.reference})}</Button></>,
+      onClick={()=>{if (fixture.fresh && row.fresh) {returnKey.current=row.reference;savedScroll.current=root.current?.querySelector('.collection-viewport')?.scrollTop ?? 0;setSelected(row.key);}}}>{t('open',{reference:row.reference})}</Button></>,
   ]}));
-  return <div ref={root}>
-    <h3 ref={heading} tabIndex={-1}>{t(kind==='deposits'?'assignedDeposits':'assignedWithdrawals')}</h3>
+  const columns=[t('reference'),t('status'),t('amount'),t('paymentMethod'),t('timing'),t('details')];
+  return <div ref={root}>{details}<div hidden={!!detail}>
+    <h3 ref={listHeading} tabIndex={-1}>{t(kind==='deposits'?'assignedDeposits':'assignedWithdrawals')}</h3>
     <div className="grid">
       <ChoiceField label={t('workType')} value={kind} options={(['deposits','withdrawals'] as const).map(value=>({value,label:t(value)}))}
         onChange={value=>{if(value==='deposits'||value==='withdrawals')setKind(value);}}/>
@@ -73,11 +87,13 @@ function WorkBrowser({fixture, observed, t, collectionPack}: {
         <ChoiceField label={t('depositStatus')} value={status} onChange={setStatus}
           options={[{value:'all',label:t('allStatuses')},...(['AWAITING_PAYMENT','PAYMENT_SUBMITTED'] as const).map(value=>({value,label:t(statusKeys[value])}))]}/>
         <ChoiceField label={t('paymentMethod')} value={method} onChange={setMethod}
-          options={[{value:'all',label:t('allMethods')},{value:'bank',label:t('bank')}]}/>
+          options={[{value:'all',label:t('allMethods')},{value:'bank',label:t('bank')},{value:'wallet',label:t('wallet')}]}/>
       </>}
     </div>
     {stamp}{!fixture.fresh && <Notice title={t('stale')} tone="warning">{t('staleHelp')}</Notice>}
-    <VirtualizedTable caption={t(kind)} columns={[t('reference'),t('status'),t('amount'),t('paymentMethod'),t('timing'),t('details')]}
+    {tableRows.length===0 ? <p role="status">{t('noRows')}</p>
+      : tableRows.length<=25 ? <ResponsiveTable caption={t(kind)} columns={columns} rows={tableRows}/>
+      : <VirtualizedTable caption={t(kind)} columns={columns}
       rows={tableRows} totalRows={tableRows.length} windowKey={JSON.stringify([kind,status,method,fixture.revision])}
       state="ready" onRetry={()=>{}} text={{
         viewMode:c('viewMode'), scrolling:c('scrolling'), pages:c('pages'), previous:c('previous'), next:c('next'),
@@ -85,6 +101,6 @@ function WorkBrowser({fixture, observed, t, collectionPack}: {
         invalidJumpTitle:c('invalidJumpTitle'), jumpFailure:c('jumpFailure'), loading:c('loading'), empty:t('noRows'),
         error:c('error'), stale:t('staleHelp'), retry:c('retry'),
         range:(first,last,total)=>c(total===null?'unknownRange':'range',{first:String(first),last:String(last),total:String(total)}),
-      }}/>
-  </div>;
+      }}/>}
+  </div></div>;
 }

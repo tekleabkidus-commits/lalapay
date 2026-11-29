@@ -1,9 +1,9 @@
-import {depositFixtures, type DepositReviewFixture} from './deposit-fixtures';
+import {depositFixtures, walletAssignmentFixture, type DepositReviewFixture} from './deposit-fixtures';
 import {withdrawalFixtures, type WithdrawalReviewFixture} from './withdrawal-fixtures';
 
 export type WorkKind = 'deposits' | 'withdrawals';
 type Owner = Readonly<{tenantId: string; agentId: string}>;
-type Envelope = Owner & Readonly<{resourceId: string; assignmentVersion: string; method: 'bank'; minutesAtObservation: number}>;
+type Envelope = Owner & Readonly<{resourceId: string; assignmentVersion: string; method: 'bank' | 'wallet'; minutesAtObservation: number}>;
 export type WorkRow =
   | (Envelope & {kind: 'deposits'; record: DepositReviewFixture})
   | (Envelope & {kind: 'withdrawals'; record: WithdrawalReviewFixture});
@@ -25,6 +25,7 @@ const current: AssignedWorkFixture = {
   rows:[
     {...binding, kind:'deposits', resourceId:'downward', record:depositFixtures.downward, minutesAtObservation:3},
     {...binding, kind:'deposits', resourceId:'awaiting', record:depositFixtures.awaiting, minutesAtObservation:8},
+    {...binding, kind:'deposits', resourceId:'wallet-awaiting', method:'wallet', record:walletAssignmentFixture, minutesAtObservation:5},
     {...binding, kind:'withdrawals', resourceId:'assigned', record:withdrawalFixtures.assigned, minutesAtObservation:2},
     {...binding, kind:'withdrawals', resourceId:'processing', record:withdrawalFixtures.processing, minutesAtObservation:6},
   ],

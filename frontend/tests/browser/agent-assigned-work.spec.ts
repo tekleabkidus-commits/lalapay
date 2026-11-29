@@ -22,7 +22,12 @@ for (const width of [320,390,1280]) {
     await expect(work).toContainText('•••• 4321');await expect(work).toContainText('8 min');
     await expect(work.getByRole('button')).toHaveCount(1);
     await back.click();await expect(open('DP-LOCAL-AWAITING')).toBeFocused();await expect(filter).toHaveValue('AWAITING_PAYMENT');
-    await filter.selectOption('all');await open('DP-LOCAL-DOWN').click();await expect(work).toContainText('Submission SLA');
+    const method=work.getByRole('combobox',{name:'Payment method'});
+    await expect(open('DP-LOCAL-WALLET')).toHaveCount(0);
+    await method.selectOption('wallet');await expect(open('DP-LOCAL-AWAITING')).toHaveCount(0);await open('DP-LOCAL-WALLET').click();
+    await expect(work).toContainText('350.00 ETB');await expect(work).toContainText('Mobile money');await expect(work).toContainText('•••• 8765');
+    await back.click();await expect(open('DP-LOCAL-WALLET')).toBeFocused();await expect(method).toHaveValue('wallet');
+    await method.selectOption('bank');await filter.selectOption('all');await open('DP-LOCAL-DOWN').click();await expect(work).toContainText('Submission SLA');
     await expect(work).toContainText('3 min');await back.click();
     await kind.selectOption('withdrawals');await expect(filter).toHaveCount(0);await expect(work.getByRole('combobox',{name:'Payment method'})).toHaveCount(0);
     for(const [ref,status,minutes] of [['WD-LOCAL-ASSIGNED','Assigned','2 min'],['WD-LOCAL-PROCESSING','Processing','6 min']]){

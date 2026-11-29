@@ -16,13 +16,13 @@ export function boundWindow(fixture: AssignedWorkFixture | null) {
 function admissible(row: WorkRow, owner: NonNullable<AssignedWorkFixture['owner']>) {
   if (!row || row.tenantId !== owner.tenantId || row.agentId !== owner.agentId ||
     !row.record || row.resourceId !== row.record.id || typeof row.resourceId !== 'string' || !row.resourceId.trim() ||
-    typeof row.assignmentVersion !== 'string' || !row.assignmentVersion.trim() || row.method !== 'bank' ||
+    typeof row.assignmentVersion !== 'string' || !row.assignmentVersion.trim() || (row.method !== 'bank' && row.method !== 'wallet') ||
     !Number.isSafeInteger(row.minutesAtObservation) || row.minutesAtObservation < 0 ||
     typeof row.record.fresh !== 'boolean' || row.record.currency !== 'ETB' || typeof row.record.reference !== 'string') return null;
   const deposit = row.kind === 'deposits';
   if (deposit && ((row.record.status !== 'AWAITING_PAYMENT' && row.record.status !== 'PAYMENT_SUBMITTED') ||
-    typeof row.record.version !== 'string' || !row.record.version.trim() || !/^DP-LOCAL-[A-Z0-9-]+$/.test(row.record.reference))) return null;
-  if (!deposit && (row.kind !== 'withdrawals' || row.record.scope !== 'available' ||
+    row.method !== (row.record.method === undefined ? 'bank' : row.record.method) || typeof row.record.version !== 'string' || !row.record.version.trim() || !/^DP-LOCAL-[A-Z0-9-]+$/.test(row.record.reference))) return null;
+  if (!deposit && (row.kind !== 'withdrawals' || row.method !== 'bank' || row.record.scope !== 'available' ||
     row.assignmentVersion !== row.record.assignmentVersion || typeof row.record.resourceVersion !== 'string' ||
     !row.record.resourceVersion.trim() || !/^WD-LOCAL-[A-Z0-9-]+$/.test(row.record.reference) ||
     !['AGENT_ASSIGNED','PROCESSING','PAYOUT_CLAIMED','FROZEN_FOR_REVIEW'].includes(row.record.status))) return null;
