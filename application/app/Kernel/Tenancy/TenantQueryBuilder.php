@@ -26,30 +26,16 @@ final class TenantQueryBuilder extends Builder
         // Eloquent applies TenantScope before handing the lazy cursor to its caller.
         // Keep the binding that supplied the SQL predicate until iteration finishes.
         $owner = $this->readOwner ?? throw new LogicException('Tenant cursor requires an applied model scope.');
+        app(TenantContext::class)->assertBinding($owner);
         $this->columns ??= ['*'];
-        return new LazyCollection(function () use ($owner) {
-            $this->assertCursorOwner($owner);
+        $rows = new TenantCursor(function () use ($owner) {
             $sql = $this->toSql();
-            $this->assertCursorOwner($owner);
-            $rows = $this->connection->cursor($sql, $this->getBindings(), !$this->useWritePdo, $this->fetchUsing);
-            foreach ($rows as $key => $row) {
-                $this->assertCursorOwner($owner);
-                $value = $this->applyAfterQueryCallbacks(new Collection([$row]))->first();
-                if ($value !== null) {
-                    $this->assertCursorOwner($owner);
-                    yield $key => $value;
-                }
-                // Also runs for a row filtered out by an after-query callback.
-                $this->assertCursorOwner($owner);
-            }
+            // A before-query callback can run during SQL compilation.
+            app(TenantContext::class)->assertBinding($owner);
+            yield from $this->connection->cursor($sql, $this->getBindings(), !$this->useWritePdo, $this->fetchUsing);
         });
-    }
-
-    private function assertCursorOwner(TenantId $owner): void
-    {
-        $current = app(TenantContext::class)->current();
-        if ($current->value !== $owner->value) { throw new TenantMismatchException(); }
-        if ($current !== $owner) { throw new LogicException('Tenant cursor execution unit has ended.'); }
+        return $rows->map(fn ($row) => $this->applyAfterQueryCallbacks(new Collection([$row]))->first())
+            ->reject(static fn ($row) => $row === null);
     }
 
     /** @param array<array-key,mixed> $values */

@@ -113,6 +113,20 @@ final class TenantCursorTest extends TestCase
         }
     }
 
+    public function test_model_projection_cannot_publish_after_releasing_its_execution(): void
+    {
+        $this->db->expects(self::once())->method('cursor')->willReturnCallback(static function () {
+            yield (object) ['id' => 3, 'tenant_id' => 17];
+        });
+        $query = ProbeModel::query()->afterQuery(function (Collection $models): Collection {
+            self::assertInstanceOf(ProbeModel::class, $models->first());
+            $this->context->clear();
+            return $models;
+        });
+        $this->expectException(MissingTenantContextException::class);
+        $query->cursor()->first();
+    }
+
     public function test_projection_preserves_order_hydration_filtering_and_read_preference(): void
     {
         $sql = 'select "id", "tenant_id" from "e0_test"."probe_records" where "e0_test"."probe_records"."tenant_id" = ? order by "id" asc';
