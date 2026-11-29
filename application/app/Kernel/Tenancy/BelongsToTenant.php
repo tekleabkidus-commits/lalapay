@@ -18,6 +18,16 @@ trait BelongsToTenant
         return new TenantQueryBuilder($connection, $connection->getQueryGrammar(), $connection->getPostProcessor());
     }
 
+    /**
+     * Eloquent starts instance reloads and relationship aggregate projections at
+     * this builder, before ordinary global scopes are registered.
+     * @return \Illuminate\Database\Eloquent\Builder<static>
+     */
+    public function newModelQuery()
+    {
+        return parent::newModelQuery()->withGlobalScope(TenantScope::class, new TenantScope());
+    }
+
     /** @param array<string,mixed> $options */
     public function save(array $options = [])
     {
