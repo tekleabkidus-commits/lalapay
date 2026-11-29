@@ -16,11 +16,17 @@ use Illuminate\Contracts\Encryption\DecryptException;
 use Illuminate\Contracts\Encryption\Encrypter;
 use Illuminate\Contracts\Encryption\StringEncrypter;
 use Illuminate\Contracts\Http\Kernel;
+use Illuminate\Cookie\CookieValuePrefix;
+use Illuminate\Cookie\Middleware\EncryptCookies;
+use Illuminate\Encryption\Encrypter as LaravelEncrypter;
 use Illuminate\Foundation\Events\Terminating;
 use Illuminate\Foundation\Http\Events\RequestHandled;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 use Illuminate\Support\Str;
+use PHPUnit\Framework\Attributes\DataProvider;
+use Symfony\Component\HttpFoundation\Cookie;
+use Symfony\Component\HttpFoundation\Response;
 use Tests\TestCase;
 
 final class ReferenceEncrypterTest extends TestCase
@@ -146,6 +152,67 @@ final class ReferenceEncrypterTest extends TestCase
         });
     }
 
+    public static function ciphers(): iterable
+    {
+        yield ['AES-256-CBC'];
+        yield ['AES-256-GCM'];
+    }
+
+    #[DataProvider('ciphers')]
+    public function test_outgoing_encryption_and_cookie_prefix_use_only_current_material(string $cipher): void
+    {
+        [$store, $auditor] = $this->fixtures();
+        $this->app['config']->set('app.cipher', $cipher);
+        $this->app['config']->set('secrets.previous_key_references', [self::PREVIOUS]);
+        $service = $this->app->make(Encrypter::class);
+        $key = random_bytes(32);
+        $store->values[self::CURRENT] = new SecretValue('base64:'.base64_encode($key));
+        $native = new LaravelEncrypter($key, $cipher);
+
+        self::assertTrue(hash_equals($key, $service->getKey()));
+        self::assertSame(['sample' => 1], $native->decrypt($service->encrypt(['sample' => 1])));
+        self::assertSame('local text', $native->decryptString($service->encryptString('local text')));
+
+        $response = new Response();
+        $response->headers->setCookie(Cookie::create('sample', 'local value'));
+        $outgoing = (new EncryptCookies($service))->handle(Request::create('/'), static fn () => $response);
+        $cookie = $outgoing->headers->getCookies()[0];
+        self::assertSame(CookieValuePrefix::create('sample', $key).'local value', $native->decryptString($cookie->getValue()));
+        self::assertSame(5, $store->reads);
+        self::assertSame(array_fill(0, 5, hash('sha256', self::CURRENT)), array_column($auditor->records, 'reference_sha256'));
+        self::assertSame(array_fill(0, 5, 'RESOLVED'), array_column($auditor->records, 'outcome'));
+    }
+
+    public static function historicalOperations(): iterable
+    {
+        yield ['decrypt'];
+        yield ['decryptString'];
+        yield ['getAllKeys'];
+        yield ['getPreviousKeys'];
+    }
+
+    #[DataProvider('historicalOperations')]
+    public function test_historical_operations_still_require_all_configured_material(string $operation): void
+    {
+        [$store, $auditor] = $this->fixtures();
+        $this->app['config']->set('secrets.previous_key_references', [self::PREVIOUS]);
+        $service = $this->app->make(Encrypter::class);
+        try {
+            if (str_starts_with($operation, 'decrypt')) {
+                $service->{$operation}('inert ciphertext');
+            } else {
+                $service->{$operation}();
+            }
+            self::fail('The missing configured history must deny this operation.');
+        } catch (SecretUnavailableException $error) {
+            self::assertSame('Secret is unavailable.', $error->getMessage());
+        }
+        self::assertSame(2, $store->reads);
+        self::assertSame([hash('sha256', self::CURRENT), hash('sha256', self::PREVIOUS)], array_column($auditor->records, 'reference_sha256'));
+        self::assertSame(['RESOLVED', 'UNAVAILABLE'], array_column($auditor->records, 'outcome'));
+        self::assertSame($auditor->records[0]['correlation_id'], $auditor->records[1]['correlation_id']);
+    }
+
     public function test_same_binding_resolves_new_material_each_operation_and_decrypts_through_previous_reference(): void
     {
         [$store, $auditor] = $this->fixtures();
@@ -159,8 +226,10 @@ final class ReferenceEncrypterTest extends TestCase
         self::assertSame('before rotation', $service->decryptString($oldCiphertext));
         $newCiphertext = $service->encryptString('after rotation');
         self::assertSame('after rotation', $service->decryptString($newCiphertext));
-        self::assertSame(8, $store->reads);
-        self::assertCount(8, $auditor->records);
+        self::assertSame(6, $store->reads);
+        $current = hash('sha256', self::CURRENT);
+        $previous = hash('sha256', self::PREVIOUS);
+        self::assertSame([$current, $current, $previous, $current, $current, $previous], array_column($auditor->records, 'reference_sha256'));
         foreach ($auditor->records as $metadata) {
             self::assertArrayNotHasKey('value', $metadata);
             self::assertArrayNotHasKey('reference', $metadata);
