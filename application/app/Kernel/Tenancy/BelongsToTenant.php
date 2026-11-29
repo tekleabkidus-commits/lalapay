@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Kernel\Tenancy;
 
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
 
 /**
@@ -12,6 +13,14 @@ use Illuminate\Database\Eloquent\Model;
  */
 trait BelongsToTenant
 {
+    public function newEloquentBuilder($query)
+    {
+        if (static::$builder === Builder::class && !$this->resolveCustomBuilderClass()) {
+            return new TenantModelBuilder($query);
+        }
+        return parent::newEloquentBuilder($query);
+    }
+
     protected function newBaseQueryBuilder(): TenantQueryBuilder
     {
         $connection = $this->getConnection();
