@@ -56,6 +56,6 @@ final class SafeLogManager extends LogManager
 
     protected function formatter(): FormatterInterface
     {
-        return new SafeJsonFormatter($this->app);
+        return new SafeJsonFormatter();
     }
 }
