@@ -16,13 +16,16 @@ final readonly class RecordFoundationProofHandler
 
     public function handle(RecordFoundationProof $command): ProofResult
     {
-        $this->context->current();
+        $owner = $this->context->current();
         if ($this->db->transactionLevel() !== 0) { throw new \LogicException('Proof requires a top-level transaction.'); }
         $records = new ProbeRepository($this->db, $this->context);
-        $result = $this->db->transaction(function () use ($command, $records): ProofResult {
+        $result = $this->db->transaction(function () use ($command, $records, $owner): ProofResult {
+            $this->context->assertBinding($owner);
             $record = $records->insert($command);
             (new ProofAuditWriter($this->db, $records))->record($record);
+            $this->context->assertBinding($owner);
             (new ProofOutboxWriter($this->db, $records))->record($record, $command->eventId);
+            $this->context->assertBinding($owner);
             return new ProofResult($record, $command->eventId);
         }, 1);
         try {

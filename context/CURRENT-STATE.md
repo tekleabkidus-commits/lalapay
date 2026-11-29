@@ -1,10 +1,10 @@
 # Current observed state
 
-Index prepared 2026-11-29 from independently reviewed development software `ef5fb03`. The previous checkpoint `5cc8c2d` covers tenant read lifetimes and three-app deposit outcomes. Source 2.1.0 remains authoritative.
+Index prepared 2026-11-29 from independently reviewed development software `4ff0b9e` and combined review `d4b6011`. Previous checkpoint `58a843f` covers masked late-payment support, migration lint and HTTP retry timing. Source 2.1.0 remains authoritative.
 
-E0.04 detects concurrent index commands bundled with other statements in a Laravel SQL companion. E0.05 preserves a valid supplied HTTP 503 retry indication. The combined backend passed 477 PHPUnit cases on PHP 8.3.30. PostgreSQL sessions, roles and rollout qualification remain open. [Migration handoff](../delivery/engineering/E00/E0.04/EXECUTION.md) · [Error response handoff](../delivery/engineering/E00/E0.05/EXECUTION.md).
+E0.03 normalizes the supplied health clock instant to UTC. E0.05 binds returned probe identities and audit/outbox ownership in the test-only Foundation writer. Combined PHP 8.3.30 passed 495 cases. Real dependency readiness, PostgreSQL roles, rollback and delivery remain open. [Health handoff](../delivery/engineering/E00/E0.03/EXECUTION.md) · [Foundation proof handoff](../delivery/engineering/E00/E0.05/EXECUTION.md).
 
-U0.03 adds a masked identity confirmation before agent review of a closed deposit. A later Backoffice lookup shows separate routed and manual timelines when a supplied relationship permits both. The player view retains only the routed closure. The four built applications remain on port 4350. [Combined UI handoff](../delivery/ui/U00/U0.03/EXECUTION.md) · [Agent preview](../delivery/ui/U00/U0.03/agent-late-payment-preview.png) · [Staff timeline](../delivery/ui/U00/U0.03/staff-late-payment-timeline.png).
+U0.03 shows a masked three-event payment-not-found timeline in Tenant Backoffice. The earlier agent submission and later player closure reconcile to the same example. The separate supplied late-payment recovery remains available. The built applications remain on the port 4350 chooser. [UI handoff](../delivery/ui/U00/U0.03/EXECUTION.md) · [Payment-not-found screenshot](../delivery/ui/U00/U0.03/staff-payment-not-found-timeline.png).
 
 Earlier Foundation work covers HTTP correlation, queue callbacks and unsigned artifact evidence. Manual failure from a still-bound job retains its documented deletion/overlap limitation. [Previous integration checkpoint](../supervision/monitoring/FOUNDATION-WITHDRAWAL-FOLLOWUP-20261129.md). E0 and U0 remain in progress.
 

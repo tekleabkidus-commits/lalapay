@@ -1,0 +1,15 @@
+# E0.05 proof transaction receipt and ownership review
+
+Implementation 72b8a2b66a2f2c6198eadd5b26e3b5a8d8f41e44 passed scoped review against 58a843f1c00ff0b4a0c30070ed32a3f50e8575a8. Handoff 2e7c2704dcfe1bc7d489b14983974272b3dda380 changes only the E0.05 execution record.
+
+The adopted DBP-01 through DBP-03 decisions and the Foundation proof worksheet restrict the probe command, state and e0.probe.recorded event to explicit test support. They bind the audit/outbox entries to a resource actually inserted in the current tenant execution. Normal boot has no probe route, command, publisher or configured DB connection. This package repairs the existing proof handler/loader within that boundary. The production application, schema, domain registry and ledger receive no writer from this change.
+
+The review inspected the binding captured before transaction entry, row projection at each intermediate read, revalidation before the final callback return, single attempt and existing post-commit diagnostic handling. Canonical positive BIGINT integers and decimal strings round-trip without coercing floats, booleans, signed or padded strings. The loader rejects duplicate returned identities for the two synthetic tenants. The writer uses the existing stable probe/event references, truthful SYSTEM/null actor, exact resource ID and approved audit/outbox tables.
+
+Three independent tests drove the existing RecordFoundationProofHandler via Laravel PostgresConnection::transaction. A disconnected PDO subclass recorded begin, commit and rollback. A row adapter supplied inert return values. A maximum signed integer received as a canonical string followed the success path; the two writer calls shared that identity and a single commit. A malformed identity stopped before either writer. Ending the tenant execution during the final outbox call caused the callback to fail before returning. Both failures reached the framework rollback path without a success log. Three tests passed with 42 assertions. All 494 PHPUnit tests passed with 4,813 assertions on PHP 8.3.30. PHPStan, architecture and source standards passed.
+
+The tests establish the PHP callback and framework control flow through the explicitly constructed proof harness. PostgreSQL commit/rollback, durability, constraints, grants, recovery and financial posting require separate authorization and runtime evidence.
+
+All 41 local workflow commands passed on the E0.05 handoff. The historical archive comparison retained its skip. Verified command-log manifest SHA-256 af04d0ed58c26862462498897a18b6c7a5c5c9f5bb99d23f122a38ae45490e72.
+
+Combined backend 574509b94a7406ef10264cf0f69b3ee5d893d1e8 retains the reviewed proof files and health handler. Its application tree was 6c7c7fd3bbcd3f2101eb9a37b2ee09ea31b59e4f. In an isolated checkout with a fresh locked installation, all 495 PHPUnit tests passed with 4,814 assertions. The additional transaction and timestamp probes together passed five tests with 54 assertions. No database or external service operated during this qualification.
