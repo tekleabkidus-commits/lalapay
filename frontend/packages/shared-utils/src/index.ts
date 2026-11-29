@@ -61,3 +61,27 @@ export function createTranslator<T extends Record<string, string>>(base: T, pack
     (pack[key] ?? base[key]).replace(/\{(\w+)\}/g, (token, name: string) => values[name] ?? token);
 }
 export {protectedReasons,protectedDefinition,seededReasons,validReason,type ReasonRow} from './withdrawal-reasons';
+
+import {floatFields, type FloatAccountAmounts, type FloatAccountScope, type FloatAccountSnapshot} from './float-account';
+export {floatAccountExamples, floatFields, type FloatAccountAmounts, type FloatAccountScope, type FloatAccountSnapshot} from './float-account';
+
+/** Both callers establish their own realm and entitlement before projecting a complete account observation. */
+export function displayFloatAccount(scope:FloatAccountScope, snapshot:FloatAccountSnapshot|null):FloatAccountAmounts|null {
+  if (!scope || !snapshot || ![scope.tenant,scope.agent,scope.account].every(key=>typeof key==='string' && !!key.trim())
+    || typeof scope.currency!=='string' || !/^[A-Z]{3}$/.test(scope.currency) || !Number.isInteger(scope.minorUnits)
+    || scope.minorUnits<0 || scope.minorUnits>4 || !Number.isSafeInteger(scope.revision) || scope.revision<0
+    || !tryFormatTimestamp(scope.asOf,'UTC')
+    || (['tenant','agent','account','currency','minorUnits','revision','asOf'] as const).some(key=>scope[key]!==snapshot[key])) return null;
+  for (const field of floatFields) {
+    const amount=snapshot[field];
+    if (typeof amount!=='string' || !/^[0-9]{1,16}(?:\.[0-9]{1,4})?$/.test(amount) || (amount.split('.')[1]?.length ?? 0)!==scope.minorUnits) return null;
+  }
+  // Direct comparisons guard impossible component bounds. The amounts themselves are never calculated here.
+  const book=BigInt(snapshot.ledger_balance.replace('.',''));
+  const components=[snapshot.routing_exposure,snapshot.hard_hold,snapshot.available_float].map(v=>BigInt(v.replace('.','')));
+  if (components.some(v=>v>book) || (components.includes(book) && components.filter(v=>v>0n).length>1)
+    || (components.filter(v=>v>0n).length<2 && !components.includes(book))) return null;
+  const display=(field:keyof FloatAccountAmounts)=>formatMoney(snapshot[field].replace(/^0+(?=\d)/,''),scope.currency);
+  return {ledger_balance:display('ledger_balance'),routing_exposure:display('routing_exposure'),
+    hard_hold:display('hard_hold'),available_float:display('available_float')};
+}
