@@ -31,7 +31,7 @@ for(const width of [320,1280])test(`agent assigned windows reconcile with staff 
     if(staffState === 'PAYMENT_NOT_FOUND') {
       await page.getByRole('link',{name:'Support lookup',exact:true}).click();
       const lookup=page.getByRole('region',{name:'Support lookup',exact:true});
-      const input=lookup.getByRole('textbox',{name:'Deposit reference'});
+      const input=lookup.getByRole('textbox',{name:'Transaction reference'});
       await input.fill(ref); await input.press('Enter');
       const events=lookup.getByRole('listitem');
       await expect(events).toHaveCount(3); await expect(events.first()).toContainText(amount);

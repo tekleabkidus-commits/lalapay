@@ -6,7 +6,7 @@ for (const width of [320, 1280]) test(`staff reads later linked recovery at ${wi
   await page.goto(baseURL ?? 'http://127.0.0.1:4311/');
   await page.getByRole('link',{name:'Support lookup',exact:true}).click();
   const lookup = page.getByRole('region',{name:'Support lookup'});
-  const input = lookup.getByRole('textbox',{name:'Deposit reference'});
+  const input = lookup.getByRole('textbox',{name:'Transaction reference'});
   await input.fill('DP-LOCAL-CLOSED-51'); await input.press('Enter');
   const entries = lookup.getByRole('listitem');
   await expect(entries).toHaveCount(7);
@@ -37,7 +37,7 @@ for (const width of [320, 1280]) test(`exact staff lookup of payment-not-found a
   await page.goto(baseURL ?? 'http://127.0.0.1:4311/');
   await page.getByRole('link',{name:'Support lookup',exact:true}).click();
   const lookup = page.getByRole('region',{name:'Support lookup',exact:true});
-  const query = lookup.getByRole('textbox',{name:'Deposit reference'});
+  const query = lookup.getByRole('textbox',{name:'Transaction reference'});
   await query.fill('DP-LOCAL-CLOSED-52'); await query.press('Enter');
   const history = lookup.getByRole('listitem');
   await expect(history).toHaveCount(3);

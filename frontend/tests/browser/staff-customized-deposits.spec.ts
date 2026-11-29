@@ -45,7 +45,7 @@ test('staff confirmed amounts match the player’s credited examples at the shar
     if(!observed)throw new Error('Missing staff observation time');
     await page.getByRole('link',{name:'Support lookup',exact:true}).click();
     const lookup=page.getByRole('region',{name:'Support lookup',exact:true});
-    const input=lookup.getByRole('textbox',{name:'Deposit reference'});
+    const input=lookup.getByRole('textbox',{name:'Transaction reference'});
     await input.fill(ref); await input.press('Enter');
     const events=lookup.getByRole('listitem');
     await expect(events).toHaveCount(3);
