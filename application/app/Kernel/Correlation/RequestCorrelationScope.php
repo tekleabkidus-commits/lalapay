@@ -32,10 +32,16 @@ final class RequestCorrelationScope
 
     public static function current(Container $container): ?CorrelationId
     {
+        $request = self::activeRequest($container);
+        return $request === null ? null : CorrelationId::forRequest($request);
+    }
+
+    public static function activeRequest(Container $container): ?Request
+    {
         $request = $container->bound('request') ? $container->make('request') : null;
         if (!$request instanceof Request) { return null; }
         $scope = $request->attributes->get(self::class);
         if ($scope instanceof self && $scope->finished) { return null; }
-        return CorrelationId::forRequest($request);
+        return $request;
     }
 }
