@@ -36,7 +36,7 @@ final class SafeLogger extends Logger
         // contain raw data or an earlier execution's tracking ID and is not merged.
         $diagnostic = $context['diagnostic'] ?? null;
         $diagnostic = $diagnostic instanceof DiagnosticContext ? $diagnostic : null;
-        $id = $diagnostic?->correlationId ?? RequestCorrelationScope::current($this->container);
+        $id = $diagnostic->correlationId ?? RequestCorrelationScope::current($this->container);
         $safeMessage = $diagnostic?->event->value ?? 'diagnostic.redacted';
         $safeContext = ['correlation_id' => $id?->value];
         if ($diagnostic !== null) {

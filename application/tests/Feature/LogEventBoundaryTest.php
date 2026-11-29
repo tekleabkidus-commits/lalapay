@@ -14,6 +14,7 @@ use Illuminate\Http\Request;
 use Illuminate\Log\Events\MessageLogged;
 use Illuminate\Support\Facades\Context;
 use PHPUnit\Framework\Attributes\DataProvider;
+use Symfony\Component\Process\Process;
 use Tests\TestCase;
 
 final class LogEventBoundaryTest extends TestCase
@@ -150,6 +151,28 @@ final class LogEventBoundaryTest extends TestCase
         $next = $kernel->handle($copy);
         self::assertSame('corr-second-execution', $next->headers->get('X-Correlation-Id'));
         $kernel->terminate($copy, $next);
+    }
+
+    public function test_public_entry_releases_correlation_when_sending_the_response_throws(): void
+    {
+        $process = new Process([PHP_BINARY, '-r', <<<'ENTRY'
+            $_SERVER['REQUEST_URI'] = '/absent';
+            $_SERVER['REQUEST_METHOD'] = 'GET';
+            $_SERVER['HTTP_X_CORRELATION_ID'] = 'corr-synthetic-send-issue';
+            $failure = new RuntimeException('Fixture send failure.');
+            ob_start(static function () use ($failure) { throw $failure; }, 1);
+            try {
+                require 'public/index.php';
+                exit(1);
+            } catch (RuntimeException $caught) {
+                if ($caught !== $failure) { throw $caught; }
+            }
+            $app['log']->info('after send failure');
+            ENTRY], dirname(__DIR__, 2), ['APP_ENV' => 'ci']);
+        $process->mustRun();
+        $records = array_map(static fn ($line) => json_decode($line, true, flags: JSON_THROW_ON_ERROR),
+            explode("\n", trim($process->getErrorOutput())));
+        self::assertSame(['corr-synthetic-send-issue', null], array_column($records, 'correlation_id'));
     }
 
     public static function escapingLifecycleEvents(): iterable

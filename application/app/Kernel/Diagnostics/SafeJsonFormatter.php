@@ -18,7 +18,7 @@ final readonly class SafeJsonFormatter implements FormatterInterface
     {
         $diagnostic = $record->context['diagnostic'] ?? null;
         $diagnostic = $diagnostic instanceof DiagnosticContext ? $diagnostic : null;
-        $id = $diagnostic?->correlationId ?? RequestCorrelationScope::current($this->container);
+        $id = $diagnostic->correlationId ?? RequestCorrelationScope::current($this->container);
         $code = $diagnostic?->errorCode;
         return json_encode([
             'timestamp' => $record->datetime->setTimezone(new \DateTimeZone('UTC'))->format(DATE_ATOM),
