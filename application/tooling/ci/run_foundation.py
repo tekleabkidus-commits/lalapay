@@ -148,8 +148,10 @@ def check_backend_candidate(local, directory):
             or not re.fullmatch('[0-9a-f]{64}', build['composer_lock_sha256'])):
         raise ValueError('Invalid backend candidate build identity')
     for label, field in [('revision', 'revision'), ('final-revision', 'revision'), ('tree', 'application_tree')]:
-        value = evidence('backend-candidate-' + label + '.stdout').read_bytes().strip()
-        if value != build[field].encode('ascii'):
+        command_label = 'backend-candidate-' + label
+        output = evidence(command_label + '.stdout').read_bytes()
+        if (successful_command(command_label)['stdout_sha256'] != sha(output)
+                or output.strip() != build[field].encode('ascii')):
             raise ValueError('Backend candidate differs from observed Git inputs')
     # The private Git lock command retains a digest of its exact output bytes.
     if successful_command('backend-candidate-lock')['stdout_sha256'] != build['composer_lock_sha256']:

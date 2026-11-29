@@ -57,9 +57,12 @@ class FoundationRunnerTests(unittest.TestCase):
                 'finding_count': 0, 'findings': []}
         scanner = directory/'backend-local-candidate.result.json'
         scanner.write_text(json.dumps(scan))
-        for label, field in [('revision', 'revision'), ('final-revision', 'revision'), ('tree', 'application_tree')]:
-            (directory/f'backend-candidate-{label}.stdout').write_text(build[field] + '\n')
         success = {'exit_code': 0, 'failure_type': None}
+        for label, field in [('revision', 'revision'), ('final-revision', 'revision'), ('tree', 'application_tree')]:
+            output = (build[field] + '\n').encode()
+            (directory/f'backend-candidate-{label}.stdout').write_bytes(output)
+            (directory/f'backend-candidate-{label}.command.json').write_text(json.dumps({
+                **success, 'stdout_sha256': sha(output)}))
         for label in ('backend-local-candidate', 'backend-candidate-build'):
             (directory/f'{label}.command.json').write_text(json.dumps(success))
         (directory/'backend-candidate-lock.command.json').write_text(json.dumps({
@@ -85,6 +88,14 @@ class FoundationRunnerTests(unittest.TestCase):
         archive.write_bytes(b'different archive')
         self.assertIn('reason', parse(local))
         archive.write_bytes(b'fixture archive')
+        for label in ('revision', 'final-revision', 'tree'):
+            command = directory/f'backend-candidate-{label}.command.json'
+            original = json.loads(command.read_bytes())
+            for field, value in [('exit_code', 1), ('stdout_sha256', 'a'*64)]:
+                with self.subTest(command=label, field=field):
+                    command.write_text(json.dumps({**original, field: value}))
+                    self.assertIn('reason', parse(local))
+            command.write_text(json.dumps(original))
         (directory/'backend-candidate-final-revision.stdout').write_text('4'*40)
         self.assertIn('reason', parse(local))
 
