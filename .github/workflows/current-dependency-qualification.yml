@@ -1,0 +1,116 @@
+name: E0.06 current dependency qualification
+on:
+  push:
+    branches: [qualification/foundation-followup-dependencies]
+
+permissions:
+  contents: read
+
+jobs:
+  runtime:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - name: Assemble and identify the isolated qualification image
+        shell: bash
+        working-directory: ${{ runner.temp }}
+        run: |
+          set -euo pipefail
+          mkdir build
+          cd build
+          curl --fail --silent --show-error --location --proto '=https' https://github.com/composer/composer/releases/download/2.9.5/composer.phar -o composer.phar
+          echo 'c86ce603fe836bf0861a38c93ac566c8f1e69ac44b2445d9b7a6a17ea2e9972a  composer.phar' | sha256sum -c -
+          curl --fail --silent --show-error --location --proto '=https' https://nodejs.org/dist/v24.14.1/node-v24.14.1-linux-x64.tar.xz -o node.tar.xz
+          echo '84d38715d449447117d05c3e71acd78daa49d5b1bfa8aacf610303920c3322be  node.tar.xz' | sha256sum -c -
+          cat > Dockerfile <<'EOF'
+          FROM php:8.3.30-cli@sha256:92ff31bbd049fd199bf3700719374e4594b2baa7324eefc459bda26d622c3ea9
+          RUN apt-get update && apt-get install -y --no-install-recommends libpq-dev libicu-dev unzip git python3 ca-certificates && docker-php-ext-install -j4 bcmath intl pdo_pgsql && rm -rf /var/lib/apt/lists/*
+          COPY composer.phar /usr/local/bin/composer
+          ADD node.tar.xz /opt/
+          ENV PATH=/opt/node-v24.14.1-linux-x64/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+          RUN chmod 0755 /usr/local/bin/composer && php --version && composer --version && node --version && npm --version
+          EOF
+          docker build -t lalapay-current-audit:qualified .
+          mkdir ../runtime
+          docker image inspect --format '{{.Id}}' lalapay-current-audit:qualified > ../runtime/image-id
+          docker image save lalapay-current-audit:qualified -o ../runtime/runtime.tar
+          cd ../runtime
+          sha256sum image-id runtime.tar > SHA256SUMS
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: e006-runtime-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/runtime
+          if-no-files-found: error
+          retention-days: 30
+
+  dependency-audit:
+    needs: runtime
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        execution: [implementation, independent]
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: 7768e53e7320dde6fca1f7a15c993e500826e4cc
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: e006-runtime-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/runtime
+      - name: Verify checkout, toolchain and unchanged lock inputs
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir "$RUNNER_TEMP/scans" "$RUNNER_TEMP/receipt"
+          cd "$RUNNER_TEMP/runtime"
+          sha256sum -c SHA256SUMS
+          docker image load -i runtime.tar
+          test "$(docker image inspect --format '{{.Id}}' lalapay-current-audit:qualified)" = "$(cat image-id)"
+          cp image-id SHA256SUMS "$RUNNER_TEMP/receipt/"
+          docker run --rm --network=none --read-only lalapay-current-audit:qualified dpkg-query -W > "$RUNNER_TEMP/receipt/debian-packages.txt"
+          cd "$GITHUB_WORKSPACE"
+          test "$(git rev-parse HEAD)" = '7768e53e7320dde6fca1f7a15c993e500826e4cc'
+          git show -s --format='%H %T %P' > "$RUNNER_TEMP/receipt/source.txt"
+          printf '%s\n' "$GITHUB_SHA" > "$RUNNER_TEMP/receipt/workflow-sha.txt"
+          printf '%s\n' 'f3a2331bd26a7a343902140c424cc54187397a9c544321e02a2722692b0e5785  application/composer.lock' 'd78c9c5398677a639e7c265530a7c57087e0ce678df72dd8e25d49be4742c4a3  frontend/package-lock.json' | sha256sum -c -
+      - name: Execute canonical current and historical gate
+        shell: bash
+        run: |
+          set -eu
+          set +e
+          docker run --rm --read-only --cap-drop=ALL --security-opt=no-new-privileges --user "$(id -u):$(id -g)" \
+            --tmpfs /tmp:rw,nosuid,nodev,size=768m --mount "type=bind,src=$GITHUB_WORKSPACE,dst=/src,readonly" \
+            --mount "type=bind,src=$RUNNER_TEMP/scans,dst=/src/work/scans" -w /src \
+            "$(cat "$RUNNER_TEMP/runtime/image-id")" python3 -B application/tooling/security/scan_gates.py dependency_audit \
+            --workspace-root /src --evidence-root /src/work/scans > "$RUNNER_TEMP/receipt/entrypoint.log" 2>&1
+          result=$?
+          printf '%s\n' "$result" > "$RUNNER_TEMP/receipt/entrypoint.exit"
+          exit "$result"
+      - name: Collect bounded receipts after every attempted gate
+        if: always()
+        shell: bash
+        run: |
+          set -euo pipefail
+          shopt -s nullglob
+          runs=("$RUNNER_TEMP"/scans/*-dependency_audit-*)
+          test "${#runs[@]}" -eq 1
+          find "${runs[0]}" -maxdepth 1 -type f \( -name '*.json' -o -name '*.stdout' -o -name '*.stderr' \) -exec cp -t "$RUNNER_TEMP/receipt" -- {} +
+          cd "$RUNNER_TEMP/receipt"
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+          report = json.loads(Path('run.json').read_bytes())
+          assert report['lane'] == 'dependency_audit' and report['acceptance'] == 'NOT_GRANTED'
+          print([(row['name'], row['status']) for row in report['results']])
+          PY
+          sha256sum *.json *.stdout *.stderr *.txt *.exit *.log SHA256SUMS image-id > evidence.sha256
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: current-audit-${{ matrix.execution }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/receipt
+          if-no-files-found: error
