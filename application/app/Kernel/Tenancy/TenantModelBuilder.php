@@ -13,15 +13,18 @@ use Illuminate\Database\Eloquent\Model;
  */
 class TenantModelBuilder extends Builder
 {
-    public function lazy($chunkSize = 1000)
+    final public function lazy($chunkSize = 1000)
     {
         return new TenantCursor(parent::lazy($chunkSize));
     }
 
-    /** @return TenantCursor<int, TModel> */
-    protected function orderedLazyById($chunkSize = 1000, $column = null, $alias = null, $descending = false)
+    final public function lazyById($chunkSize = 1000, $column = null, $alias = null)
     {
-        // Laravel routes both ascending and descending keyset pagination here.
-        return new TenantCursor(parent::orderedLazyById($chunkSize, $column, $alias, $descending));
+        return new TenantCursor(parent::orderedLazyById($chunkSize, $column, $alias));
+    }
+
+    final public function lazyByIdDesc($chunkSize = 1000, $column = null, $alias = null)
+    {
+        return new TenantCursor(parent::orderedLazyById($chunkSize, $column, $alias, \SortDirection::Descending));
     }
 }

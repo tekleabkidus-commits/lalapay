@@ -6,6 +6,7 @@ namespace App\Kernel\Tenancy;
 
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
+use LogicException;
 
 /**
  * @mixin Model
@@ -15,10 +16,14 @@ trait BelongsToTenant
 {
     public function newEloquentBuilder($query)
     {
-        if (static::$builder === Builder::class && !$this->resolveCustomBuilderClass()) {
-            return new TenantModelBuilder($query);
+        // Match Laravel's attribute precedence, then validate the selected class before construction.
+        $attribute = $this->resolveCustomBuilderClass();
+        $builder = $attribute && is_subclass_of($attribute, Builder::class) ? $attribute : static::$builder;
+        if ($builder === Builder::class) { $builder = TenantModelBuilder::class; }
+        if (!is_a($builder, TenantModelBuilder::class, true)) {
+            throw new LogicException('Tenant models require a tenant-aware Eloquent builder.');
         }
-        return parent::newEloquentBuilder($query);
+        return new $builder($query);
     }
 
     protected function newBaseQueryBuilder(): TenantQueryBuilder

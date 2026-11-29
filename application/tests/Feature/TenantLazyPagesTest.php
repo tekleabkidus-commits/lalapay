@@ -7,7 +7,10 @@ namespace Tests\Feature;
 use App\Kernel\Errors\MissingTenantContextException;
 use App\Kernel\Tenancy\TenantContext;
 use App\Kernel\Tenancy\TenantMismatchException;
+use App\Kernel\Tenancy\TenantModelBuilder;
 use Illuminate\Database\ConnectionResolver;
+use Illuminate\Database\Eloquent\Attributes\UseEloquentBuilder;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\PostgresConnection;
 use InvalidArgumentException;
@@ -41,6 +44,33 @@ final class TenantLazyPagesTest extends TestCase
         Model::unsetConnectionResolver();
         Model::unsetEventDispatcher();
         parent::tearDown();
+    }
+
+    public static function incompatibleSelections(): iterable
+    {
+        yield 'attribute' => [IncompatibleAttributeProbe::class];
+        yield 'property' => [IncompatiblePropertyProbe::class];
+    }
+
+    #[DataProvider('incompatibleSelections')]
+    public function test_unadapted_custom_builder_cannot_read_a_tenant_model(string $model): void
+    {
+        $this->db->expects(self::never())->method('select');
+        $this->expectException(LogicException::class);
+        $this->expectExceptionMessage('Tenant models require a tenant-aware Eloquent builder.');
+        $model::query();
+    }
+
+    public function test_compatible_custom_builder_keeps_its_methods_and_guards_its_pages(): void
+    {
+        $this->db->expects(self::once())->method('select')->willReturn([(object) ['id' => 3, 'tenant_id' => 17]]);
+        $query = CompatibleAttributeProbe::query()->forRecord(3);
+        self::assertInstanceOf(AdaptedPageBuilder::class, $query);
+        self::assertSame(3, $query->first()->getKey());
+        $rows = $query->lazyById();
+        $this->context->clear();
+        $this->expectException(MissingTenantContextException::class);
+        $rows->first();
     }
 
     public static function paginators(): iterable
@@ -131,3 +161,22 @@ final class TenantLazyPagesTest extends TestCase
         }
     }
 }
+
+final class UnadaptedPageBuilder extends Builder {}
+
+#[UseEloquentBuilder(UnadaptedPageBuilder::class)]
+final class IncompatibleAttributeProbe extends ProbeModel {}
+
+class IncompatiblePropertyProbe extends ProbeModel
+{
+    protected static string $builder = UnadaptedPageBuilder::class;
+}
+
+final class AdaptedPageBuilder extends TenantModelBuilder
+{
+    public function forRecord(int $id): static { return $this->whereKey($id); }
+}
+
+// The native attribute takes precedence over the inherited static builder property.
+#[UseEloquentBuilder(AdaptedPageBuilder::class)]
+final class CompatibleAttributeProbe extends IncompatiblePropertyProbe {}
