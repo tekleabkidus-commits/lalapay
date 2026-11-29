@@ -24,8 +24,9 @@ final class CorrelationMiddleware
         // Router::run catches HttpResponseException before the exception handler.
         // Only the owned DTO success and central problem contracts cross this edge.
         if (!($response instanceof SuccessResponse) && !($response instanceof ProblemResponse)) {
+            $retryAfter = $response->headers->all('Retry-After');
             $error = new HttpException($response->getStatusCode(), '', null,
-                ['Retry-After' => $response->headers->get('Retry-After') ?? '']);
+                count($retryAfter) === 1 ? ['Retry-After' => $retryAfter[0]] : []);
             $this->exceptions->report($error);
             $response = (new ProblemMapper())->render($request, $error);
         }
