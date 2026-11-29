@@ -4,6 +4,8 @@ declare(strict_types=1);
 
 namespace Tests\Feature;
 
+use App\Kernel\Http\ResponseData;
+use App\Kernel\Http\SuccessResponse;
 use App\Kernel\Secrets\ReferenceEncrypter;
 use App\Kernel\Secrets\SecretAccessAuditor;
 use App\Kernel\Secrets\SecretReference;
@@ -13,6 +15,7 @@ use App\Kernel\Secrets\SecretValue;
 use Illuminate\Contracts\Encryption\DecryptException;
 use Illuminate\Contracts\Encryption\Encrypter;
 use Illuminate\Contracts\Encryption\StringEncrypter;
+use Illuminate\Support\Facades\Route;
 use Tests\TestCase;
 
 final class ReferenceEncrypterTest extends TestCase
@@ -40,6 +43,52 @@ final class ReferenceEncrypterTest extends TestCase
         self::assertNull($this->app->make('config')->get('app.key'));
         self::assertSame([], $this->app->make('config')->get('app.previous_keys'));
         self::assertSame(self::CURRENT, $this->app->make('config')->get('secrets.app_key_reference'));
+    }
+
+    public function test_http_tracking_id_reaches_encryption_audit_and_response(): void
+    {
+        [$store, $auditor] = $this->fixtures();
+        $this->registerEncryptionProbe();
+        foreach (['-'.str_repeat('a', 15), '_'.str_repeat('b', 63), 'corr-fixture-123456789', 'too-short', null] as $input) {
+            $server = $input === null ? [] : ['HTTP_X_CORRELATION_ID' => $input];
+            $response = $this->call('GET', '/__test/encryption', [], [], [], $server);
+            $response->assertOk()->assertExactJson(['ok' => true]);
+            $id = $response->headers->get('X-Correlation-Id');
+            if ($input === null || $input === 'too-short') {
+                self::assertMatchesRegularExpression('/^[0-9a-f-]{36}$/D', $id);
+            } else {
+                self::assertSame($input, $id);
+            }
+            $record = array_pop($auditor->records);
+            self::assertSame($id, $record['correlation_id']);
+            self::assertSame('RESOLVED', $record['outcome']);
+            self::assertSame('framework.encryption', $record['consumer']);
+            self::assertSame([], $auditor->records);
+        }
+        self::assertSame(5, $store->reads);
+    }
+
+    public function test_unavailable_store_records_the_request_id_even_when_it_starts_with_punctuation(): void
+    {
+        [, $auditor] = $this->fixtures(false);
+        $this->registerEncryptionProbe();
+        $id = '-fixture-unavailable';
+        $this->withHeader('X-Correlation-Id', $id)->getJson('/__test/encryption')
+            ->assertStatus(500)->assertJsonPath('code', 'INTERNAL_ERROR')
+            ->assertHeader('X-Correlation-Id', $id)->assertJsonPath('correlation_id', $id);
+        self::assertCount(1, $auditor->records);
+        self::assertSame($id, $auditor->records[0]['correlation_id']);
+        self::assertSame('UNAVAILABLE', $auditor->records[0]['outcome']);
+    }
+
+    private function registerEncryptionProbe(): void
+    {
+        Route::get('/__test/encryption', static function (StringEncrypter $encrypter): SuccessResponse {
+            $encrypter->encryptString('synthetic payload');
+            return new SuccessResponse(new class implements ResponseData {
+                public function toResponseData(): array { return ['ok' => true]; }
+            });
+        });
     }
 
     public function test_same_binding_resolves_new_material_each_operation_and_decrypts_through_previous_reference(): void
