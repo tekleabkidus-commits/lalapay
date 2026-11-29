@@ -5,6 +5,7 @@ export const appCopy={
  withdrawals:"Withdrawals",
  withdrawalReasons:"Withdrawal reasons",
  documentTitle:"LalaPay · Tenant backoffice",
+  "fundingRequests": "Funding requests",
   "postedLedger": "Posted ledger",
   "agentFloat": "Agent float",
   "tenantBackoffice": "Tenant backoffice",
