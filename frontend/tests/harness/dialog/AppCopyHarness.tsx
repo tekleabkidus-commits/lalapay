@@ -1,3 +1,5 @@
+import {componentCopy as floatComponentCopy} from '../../../apps/agent-portal/src/FloatComponentDetails';
+import {agentComponentExamples,type AgentComponents} from '../../../apps/agent-portal/src/float-components';
 import {fundingHistoryCopy} from '../../../apps/agent-portal/src/FundingHistory';
 import {exampleFundingRead,type AgentFundingRead} from '../../../apps/agent-portal/src/funding-history';
 import {ledgerCopy} from '../../../apps/agent-portal/src/PostedLedger';
@@ -27,6 +29,20 @@ const expandedStates:StateCopyPack=Object.fromEntries(STATE_FIXTURES.map(f=>[f.i
 export function AppCopyHarness(){
  const params=new URLSearchParams(location.search),[expanded,setExpanded]=useState(params.has('expanded'));
  const useReads=params.has('floatReads');
+ const [componentRead,setComponentRead]=useState<AgentComponents|null|undefined>(()=>useReads?agentComponentExamples.current:undefined);
+ useEffect(()=>{
+   if (!useReads) return;
+   const update=(event:Event)=>{
+     const detail=(event as CustomEvent<{example:keyof typeof agentComponentExamples;reference?:string;swap?:boolean}|null>).detail;
+     const read=structuredClone(detail?agentComponentExamples[detail.example]??null:null);
+     if (detail?.reference && read?.routing_exposure?.rows[0]) read.routing_exposure.rows[0].reference=detail.reference;
+     if (detail?.swap && read?.routing_exposure?.rows.length===2) {
+       const [first,second]=read.routing_exposure.rows;[first.amount,second.amount]=[second.amount,first.amount];
+     }
+     setComponentRead(read);
+   };
+   window.addEventListener('fixture-component-read',update);return ()=>window.removeEventListener('fixture-component-read',update);
+ },[useReads]);
  const [fundingRead,setFundingRead]=useState<AgentFundingRead|null|undefined>(()=>useReads?exampleFundingRead('current','earlier'):undefined);
  useEffect(()=>{
    if (!useReads) return;
@@ -62,5 +78,5 @@ export function AppCopyHarness(){
  const [title,setTitle]=useState<string|undefined>();const pack=(copy:Record<string,string>)=>({...expanded?expand(copy):{},...title===undefined?{}:{documentTitle:title}});
  useEffect(()=>{const update=(event:Event)=>setTitle((event as CustomEvent<{title?:string}>).detail.title);window.addEventListener('fixture-title-update',update);return()=>window.removeEventListener('fixture-title-update',update);},[]);
  useEffect(()=>{const toggle=()=>setExpanded(value=>!value);window.addEventListener('fixture-copy-toggle',toggle);return()=>window.removeEventListener('fixture-copy-toggle',toggle);},[]);
- return <DesignSystemCopyProvider pack={expanded?expand(componentCopy):{}}>{params.get('appcopy')==='agent-portal'?<Agent fundingRead={fundingRead} fundingCopyPack={expanded?expand(fundingHistoryCopy):{}} copyPack={pack(agentCopy)} floatView={floatView} ledgerRead={ledgerRead} ledgerCopyPack={expanded?expand(ledgerCopy):{}} floatCopyPack={expanded?expand(floatCopy):{}} interactionCopyPack={expanded?expand(interactionCopy):{}} problemCopy={expanded?expandedProblems:{}} stateCopy={expanded?expandedStates:{}}/>:params.get('appcopy')==='backoffice'?<Backoffice copyPack={pack(backofficeCopy)} supportCopyPack={expanded?expand(recoveryLookupCopy):{}}/>:params.get('appcopy')==='saas-admin'?<Administration copyPack={pack(adminCopy)} portfolioCopyPack={expanded?expand(portfolioText):{}}/>:<Checkout copyPack={pack(checkoutCopy)}/>}</DesignSystemCopyProvider>;
+ return <DesignSystemCopyProvider pack={expanded?expand(componentCopy):{}}>{params.get('appcopy')==='agent-portal'?<Agent componentRead={componentRead} componentCopyPack={expanded?expand(floatComponentCopy):{}} fundingRead={fundingRead} fundingCopyPack={expanded?expand(fundingHistoryCopy):{}} copyPack={pack(agentCopy)} floatView={floatView} ledgerRead={ledgerRead} ledgerCopyPack={expanded?expand(ledgerCopy):{}} floatCopyPack={expanded?expand(floatCopy):{}} interactionCopyPack={expanded?expand(interactionCopy):{}} problemCopy={expanded?expandedProblems:{}} stateCopy={expanded?expandedStates:{}}/>:params.get('appcopy')==='backoffice'?<Backoffice copyPack={pack(backofficeCopy)} supportCopyPack={expanded?expand(recoveryLookupCopy):{}}/>:params.get('appcopy')==='saas-admin'?<Administration copyPack={pack(adminCopy)} portfolioCopyPack={expanded?expand(portfolioText):{}}/>:<Checkout copyPack={pack(checkoutCopy)}/>}</DesignSystemCopyProvider>;
 }
