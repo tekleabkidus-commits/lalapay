@@ -1,14 +1,14 @@
 # Current observed state
 
-Index prepared 2026-11-29 from software `6b987a3` and joined independent review `3ef7366`. Prior `9c856f6` covers withdrawal revisions and module publication. [Development PR #41](https://github.com/tekleabkidus-commits/lalapay/pull/41).
+Index prepared 2026-11-29 from software `63a8cdc` and joined review `460b716`. Prior `9d94af4` covers float snapshots and request-copy ownership. [Development PR #42](https://github.com/tekleabkidus-commits/lalapay/pull/42).
 
-E0.05 closes tenant ownership once when a Laravel request ends. A retained copy leaves a later request’s binding intact. The PHP suite passed 551 tests. [Engineering handoff](../delivery/engineering/E00/E0.05/EXECUTION.md).
+E0.03 resolves the current key reference for new Laravel encryption. Existing ciphertext reads retain the historical-key path. The PHP suite passed 557 tests. [Engineering handoff](../delivery/engineering/E00/E0.03/EXECUTION.md).
 
-U0.03 displays four owner-supplied float amounts in Agent Portal and gives authorized Tenant Backoffice staff a scoped component inspection. [UI handoff](../delivery/ui/U00/U0.03/EXECUTION.md) · [Float account snapshot](../delivery/ui/U00/U0.03/agent-float-snapshot.png).
+U0.03 adds read-only posted ledger history in Agent Portal and separate authorized inspection in Tenant Backoffice. Each view displays supplied signed amounts and balances after posting across scoped pages. [UI handoff](../delivery/ui/U00/U0.03/EXECUTION.md) · [Ledger history](../delivery/ui/U00/U0.03/agent-posted-ledger.png).
 
 Earlier Foundation work covers HTTP correlation, queue callbacks and unsigned artifact evidence. Manual failure from a still-bound job retains its documented deletion/overlap limitation. [Previous integration checkpoint](../supervision/monitoring/FOUNDATION-WITHDRAWAL-FOLLOWUP-20261129.md). E0 and U0 remain in progress. G004 retains the dedicated-host candidate and the proposed service path. After qualification, real PostgreSQL tests require separate authorization. [Provider metadata](https://github.com/tekleabkidus-commits/lalapay/blob/b3ace8bae2969cf9f036d273b9c07bc40150c10a/supervision/source-amendments/g004-service-reviews/available-provider-metadata.md) · [Service proposal](https://github.com/tekleabkidus-commits/lalapay/pull/30).
 
-Next U0 candidate is a read-only Agent Portal ledger history under domains/05 §7 and frontend/02 Digital Float/Ledger. Show owner-supplied posted entries, direction and signed amount, balance after posting, allowed reference and observed time on scope-bound pages. Keep routing exposures and holds outside the entry list. Balance arithmetic, export and posting remain outside this candidate.
+Next U0 candidate under domains/29 §§3–5, api/04 and frontend/02 is read-only agent funding-request history with a separately authorized staff observation. Distinguish submitted, under review, approved and executed states. Show a supplied Flow 17/18 posting reference only for an executed request, and verified terminal rejection or withdrawal when supplied. Submission, review decisions, proof access and fund movement require separate authority.
 
 | Area | Observed state |
 | --- | --- |
