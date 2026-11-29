@@ -27,10 +27,10 @@ describe('read-only withdrawal reason catalogs',()=>{
     expect(seedStatus('sample',seed,'INVENTED')).toBe('unknown');
   });
   it('hides both catalogs across realms and excludes foreign or ambiguous tenant records',()=>{
-    for(const view of [null,{...staff,realm:'saas' as const},{...staff,grants:['saas.protected_reasons.manage']}]) {
+    for(const view of [null,{...staff,revision:'   '},{...staff,realm:'saas' as const},{...staff,grants:['saas.protected_reasons.manage']}]) {
       expect(renderToString(createElement(WithdrawalReasons,{view}))).not.toContain('INVALID_ACCOUNT_NUMBER');
     }
-    for(const view of [null,{...platform,realm:'tenant' as const},{...platform,grants:['withdrawal_reasons.view']}]) {
+    for(const view of [null,{...platform,revision:'   '},{...platform,realm:'tenant' as const},{...platform,grants:['withdrawal_reasons.view']}]) {
       expect(renderToString(createElement(ProtectedReasons,{view}))).not.toContain('INVALID_ACCOUNT_NUMBER');
     }
     const html=renderToString(createElement(WithdrawalReasons,{view:{...staff,rows:[...rows,rows[0],{...rows[2],tenant:'foreign',label:'Foreign label'}]}}));

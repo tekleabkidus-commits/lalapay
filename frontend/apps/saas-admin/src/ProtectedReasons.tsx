@@ -32,7 +32,7 @@ export function ProtectedReasons({view,copyPack}:{view?:OperatorView|null;copyPa
   const t=createTranslator(protectedCopy,copyPack),[example,setExample]=useState('current');
   const current=view===undefined?(example==='current'?normal:null):view;
   const allowed=current?.realm==='saas'&& typeof current.operator==='string'&&!!current.operator.trim()&&
-    typeof current.revision==='string'&&!!current.revision&&Array.isArray(current.grants)&&current.grants.includes('saas.protected_reasons.manage')&&Array.isArray(current.targets);
+    typeof current.revision==='string'&&!!current.revision.trim()&&Array.isArray(current.grants)&&current.grants.includes('saas.protected_reasons.manage')&&Array.isArray(current.targets);
   return <section id="protected-reasons" aria-label={t('heading')} className="panel spaced-panel reason-catalog"><h2>{t('heading')}</h2><p>{t('intro')}</p>
     {view===undefined&&<ChoiceField label={t('example')} value={example} options={['current','denied'].map(k=>({value:k,label:t(k as 'current'|'denied')}))} onChange={setExample}/>}
     {allowed?<PlatformCatalog key={JSON.stringify([current.operator,current.revision])} view={current} t={t}/>:<Notice title={t('scope')}>{t('scopeHelp')}</Notice>}</section>;
@@ -51,7 +51,7 @@ function PlatformCatalog({view,t}:{view:OperatorView;t:ReturnType<typeof createT
   const verified=protectedReasons.filter(r=>status(r.code)==='present').length;
   return <div ref={root}><ChoiceField label={t('seedTenant')} value={target?.id??''} options={[...(!target?[{value:'',label:t('missing')}]:[]),...targets.map(item=>({value:item.id,label:item.label}))]}
     onChange={value=>{source.current='';setId(value);setCode('');}}/>
-    <p role="status">{protectedReasons.every(r=>status(r.code)==='unknown')?t('noProjection'):t('coverage',{count:String(verified),total:String(protectedReasons.length)})}</p>
+    <p aria-live="polite" aria-atomic="true">{protectedReasons.every(r=>status(r.code)==='unknown')?t('noProjection'):t('coverage',{count:String(verified),total:String(protectedReasons.length)})}</p>
     {selected?<><h3 ref={heading} tabIndex={-1}>{selected.label}</h3><dl className="reason-facts">{[
       [t('code'),selected.code],[t('category'),selected.category],[t('action'),t(selected.action==='CANCEL'?'cancel':'redirect')],
       [t('impact'),t('none')],[t('eligible'),t(selected.actor)],[t('seed'),t(status(selected.code))],

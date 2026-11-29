@@ -24,7 +24,7 @@ export function WithdrawalReasons({view,copyPack}:{view?:ReasonView|null;copyPac
   const [example,setExample]=useState<keyof typeof scenarios>('current');
   const current=view===undefined?scenarios[example]:view;
   const usable=current?.realm==='tenant' && typeof current.tenant==='string' && !!current.tenant.trim() &&
-    typeof current.revision==='string' && !!current.revision && Array.isArray(current.grants) &&
+    typeof current.revision==='string' && !!current.revision.trim() && Array.isArray(current.grants) &&
     current.grants.includes('withdrawal_reasons.view') && Array.isArray(current.rows);
   return <section id="withdrawal-reasons" aria-label={t('heading')} className="panel spaced-panel reason-catalog">
     <h2>{t('heading')}</h2><p>{t('intro')}</p>
