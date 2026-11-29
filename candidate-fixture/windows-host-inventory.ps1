@@ -40,29 +40,10 @@ function Test-FixedLocalPath([string]$Path) {
 }
 
 function Get-DockerSelection {
-    if (-not $env:DOCKER_CONTEXT -and $env:DOCKER_HOST) {
-        return @{ source = 'DOCKER_HOST'; transport = Get-EndpointClass $env:DOCKER_HOST }
-    }
-    # Never use arbitrary PATH executables or a redirected client configuration.
-    if ($env:DOCKER_CONFIG) { return @{ source = 'custom_config'; transport = 'unverified' } }
-    $cli = [IO.Path]::Combine($env:ProgramFiles, 'Docker\Docker\resources\bin\docker.exe')
-    $config = [IO.Path]::Combine($env:USERPROFILE, '.docker')
-    if (-not (Test-FixedLocalPath $cli) -or -not (Test-FixedLocalPath $config)) { throw 'unavailable' }
-    $configFile = [IO.Path]::Combine($config, 'config.json')
-    if (-not (Test-FixedLocalPath $configFile)) { throw 'unavailable' }
-    $name = & $cli context show 2>$null
-    if ($LASTEXITCODE -ne 0 -or $name -isnot [string] -or $name -notmatch '^[a-z0-9][a-z0-9_.-]{0,127}$') { throw 'unavailable' }
-    if ($name -ne 'default') {
-        $sha = [Security.Cryptography.SHA256]::Create()
-        try { $hash = [BitConverter]::ToString($sha.ComputeHash([Text.Encoding]::UTF8.GetBytes($name))).Replace('-','').ToLowerInvariant() } finally { $sha.Dispose() }
-        $meta = [IO.Path]::Combine($config, "contexts\meta\$hash\meta.json")
-        if (-not (Test-FixedLocalPath $meta)) { throw 'unavailable' }
-    }
-    # Both commands inspect local CLI metadata. Never query a Docker daemon.
-    $endpoint = & $cli context inspect --format '{{(index .Endpoints "docker").Host}}' $name 2>$null
-    if ($LASTEXITCODE -ne 0 -or $endpoint -isnot [string]) { throw 'unavailable' }
-    $source = if ($env:DOCKER_CONTEXT) { 'DOCKER_CONTEXT' } else { 'selected_client_context' }
-    return @{ source = $source; transport = Get-EndpointClass $endpoint }
+    if ($env:DOCKER_CONTEXT) { return @{ source = 'DOCKER_CONTEXT'; transport = 'unverified' } }
+    if ($env:DOCKER_HOST) { return @{ source = 'DOCKER_HOST'; transport = Get-EndpointClass $env:DOCKER_HOST } }
+    # Context names, endpoint metadata, TLS files and client config stay unread.
+    return @{ source = 'client_default_or_selected_context'; transport = 'unverified' }
 }
 
 function Get-RegistryNumber([string]$Key, [string]$Name) {
