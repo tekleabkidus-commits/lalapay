@@ -1,5 +1,5 @@
 import {compareUtcTimestamps, tryFormatTimestamp} from '@lalapay/shared-utils';
-import {hasPortfolioAccess, sameReportScope, type PortfolioView, type ReportScope} from './portfolio';
+import {hasPortfolioAccess, sameReportScope, withinDuration, type PortfolioView, type ReportScope} from './portfolio';
 
 export interface ActivityTenant {ref:string; alias:string}
 export interface ActivityEvidence {
@@ -17,17 +17,12 @@ export interface ActivityReport extends ReportScope {
 }
 export interface CircuitReport extends ReportScope {
   metric:'tenant_health'; audit:string;
-  capture:{audit:string; source:'provider-circuit-state'; revision:string; dataAsOf:string; coverage:'complete';
-    dimension:'open-provider-circuits'; count:string; grade:'P2'};
+  evidence:{revision:string; dataAsOf:string; source:'provider-circuit-state'; audit:string} | null;
+  capture:{audit:string; revision:string|null; dataAsOf:string|null; coverage:'complete'|'incomplete';
+    availability:'AVAILABLE'|'STALE'|'UNAVAILABLE'; dimension:'open-provider-circuits'; count:string|null; grade:'P2'|null; diagnostic?:string};
 }
 const stamp = (value: unknown): value is string => typeof value==='string' && !!tryFormatTimestamp(value,'UTC');
 const matches = (value: unknown, pattern: RegExp) => typeof value==='string' && pattern.test(value);
-function withinActivityRefresh(dataAsOf: string, observedAt: string) {
-  const whole = (s:string) => Date.parse(s.replace(/\.\d+/, ''));
-  const fraction = (s:string) => (s.match(/\.(\d+)/)?.[1] ?? '').replace(/0+$/, '');
-  const elapsed = whole(observedAt)-whole(dataAsOf);
-  return elapsed < 15*60*1000 || (elapsed === 15*60*1000 && fraction(observedAt) <= fraction(dataAsOf));
-}
 function verifiedRow(report: ActivityReport, row: ActivityRow) {
   if (row.audit !== report.audit) return false;
   if (row.availability === 'UNAVAILABLE') {
@@ -37,7 +32,7 @@ function verifiedRow(report: ActivityReport, row: ActivityRow) {
   if ((row.availability !== 'AVAILABLE' && row.availability !== 'STALE') || row.diagnostic !== undefined
     || !stamp(row.dataAsOf) || compareUtcTimestamps(row.dataAsOf,report.observedAt)>0
     || !matches(row.revision,/^DEMO-SOURCE-[0-9]{3}$/)) return false;
-  if (row.availability === 'AVAILABLE' && (!withinActivityRefresh(row.dataAsOf,report.observedAt)
+  if (row.availability === 'AVAILABLE' && (!withinDuration(row.dataAsOf,report.observedAt,15*60000)
     || compareUtcTimestamps(row.dataAsOf,report.to)<0)) return false;
   if (row.availability === 'STALE' && compareUtcTimestamps(row.dataAsOf,report.observedAt)>=0) return false;
   const sources = report.sources.filter(source => source?.tenant === row.tenant && source.revision === row.revision);
@@ -75,8 +70,15 @@ export function circuitObservation(view: PortfolioView | null) {
   const report = view.circuits;
   if (!report || !sameReportScope(view,report) || report.metric !== 'tenant_health' || !matches(report.audit,/^DEMO-AUD-H-[0-9]{3}$/)) return null;
   const capture = report.capture;
-  return capture?.audit === report.audit && capture.source === 'provider-circuit-state' && matches(capture.revision,/^DEMO-SOURCE-[0-9]{3}$/)
-    && stamp(capture.dataAsOf) && compareUtcTimestamps(capture.dataAsOf,report.observedAt)<=0
-    && capture.coverage === 'complete' && capture.dimension === 'open-provider-circuits' && matches(capture.count,/^[1-9][0-9]*$/)
-    && capture.grade === 'P2' ? capture : null;
+  if (!capture || capture.audit !== report.audit || capture.dimension !== 'open-provider-circuits') return null;
+  if (capture.availability === 'UNAVAILABLE') return capture.coverage === 'incomplete' && capture.count === null && capture.grade === null
+    && capture.revision === null && capture.dataAsOf === null && report.evidence === null
+    && matches(capture.diagnostic,/^DEMO-DIAG-[0-9]{3}$/) ? capture : null;
+  const source = report.evidence;
+  if (!source || source.audit !== report.audit || source.source !== 'provider-circuit-state' || source.revision !== capture.revision
+    || source.dataAsOf !== capture.dataAsOf || !matches(capture.revision,/^DEMO-SOURCE-[0-9]{3}$/)
+    || !stamp(capture.dataAsOf) || compareUtcTimestamps(capture.dataAsOf,report.observedAt)>0 || capture.coverage !== 'complete'
+    || capture.diagnostic !== undefined || !matches(capture.count,/^(?:0|[1-9][0-9]*)$/)) return null;
+  if (capture.availability !== 'AVAILABLE' && !(capture.availability === 'STALE' && compareUtcTimestamps(capture.dataAsOf,report.observedAt)<0)) return null;
+  return (capture.count === '0' ? capture.grade === null : capture.grade === 'P2') ? capture : null;
 }

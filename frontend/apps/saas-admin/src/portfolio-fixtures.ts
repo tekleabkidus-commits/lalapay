@@ -35,5 +35,7 @@ export const portfolioExamples = {
   current, operationalOnly:{...current, grants:ops}, commercialOnly:{...current, grants:billing},
   coverageGap:{...current, activity:attention.coverageGap, operational:{...operational, sources:[], rows:operational.rows.map(row => ({...row, availability:'UNAVAILABLE' as const,
     value:null, dataAsOf:null, source:null, coverage:'incomplete' as const, reason:'classification' as const, diagnostic:'DEMO-DIAG-013'}))}},
-  denied:{...current, grants:[]},
+  quietCircuits:{...current,circuits:attention.quiet}, savedCircuits:{...current,circuits:attention.saved},
+  unavailableCircuits:{...current,circuits:attention.missing}, denied:{...current, grants:[]},
+
 } satisfies Record<string, PortfolioView>;

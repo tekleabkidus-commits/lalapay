@@ -25,6 +25,12 @@ for (const width of [320,1280]) test(`SaaS Attention distinguishes request histo
   await expect(panel).not.toContainText(/DEMO-TENANT-|churn|suspend|revenue/i);
   expect((await new AxeBuilder({page}).include('#business-performance').analyze()).violations).toEqual([]);
   expect(await panel.evaluate(el=>el.scrollWidth<=el.clientWidth+1)).toBe(true);
+  await example.selectOption('quietCircuits');
+  await expect(health).toContainText('Open provider circuits · 0'); await expect(health).not.toContainText('P2');
+  await example.selectOption('savedCircuits'); await expect(health).toContainText('Stale');
+  await expect(health.locator('time').first()).toHaveAttribute('datetime','2026-09-09T05:15:00Z');
+  await example.selectOption('unavailableCircuits'); await expect(health).toContainText('Unavailable');
+  await expect(health).toContainText('DEMO-DIAG-015'); await expect(health).not.toContainText(/Open provider circuits|P2/);
   await example.selectOption('coverageGap');
   await expect(card('A')).toContainText('Unavailable');
   await expect(card('A')).toContainText('DEMO-DIAG-014');

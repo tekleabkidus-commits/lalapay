@@ -20,8 +20,17 @@ export function attentionExamples(scope:ReportScope) {
   const activity:ActivityReport = {...scope, metric:'last_activity_at',audit,rows,sources:evidence};
   const coverageGap:ActivityReport = {...activity,sources:[],rows:tenants.map(tenant=>({tenant:tenant.ref, audit, revision:null,
     dataAsOf:null, availability:'UNAVAILABLE', value:null, reason:'MISSING_CLASSIFICATION', diagnostic:'DEMO-DIAG-014'}))};
-  const circuits:CircuitReport = {...scope,metric:'tenant_health',audit:'DEMO-AUD-H-001',
-    capture:{audit:'DEMO-AUD-H-001', source:'provider-circuit-state', revision:'DEMO-SOURCE-014',dataAsOf:'2026-09-09T08:58:00Z',
+  const healthAudit = 'DEMO-AUD-H-001';
+  const evidenceNow = {audit:healthAudit,source:'provider-circuit-state',revision:'DEMO-SOURCE-014',dataAsOf:'2026-09-09T08:58:00Z'} as const;
+  const circuits:CircuitReport = {...scope,metric:'tenant_health',audit:healthAudit,evidence:evidenceNow,
+    capture:{audit:healthAudit, revision:evidenceNow.revision,dataAsOf:evidenceNow.dataAsOf,availability:'AVAILABLE',
       coverage:'complete',dimension:'open-provider-circuits',count:'2',grade:'P2'}};
-  return {tenants,activity,coverageGap,circuits};
+  const quietSource = {...evidenceNow,revision:'DEMO-SOURCE-015'};
+  const quiet:CircuitReport = {...circuits,evidence:quietSource,capture:{...circuits.capture,revision:quietSource.revision,count:'0',grade:null}};
+  const savedSource = {...evidenceNow,revision:'DEMO-SOURCE-016',dataAsOf:'2026-09-09T05:15:00Z'};
+  const saved:CircuitReport = {...circuits,evidence:savedSource,capture:{...circuits.capture,revision:savedSource.revision,
+    dataAsOf:savedSource.dataAsOf,availability:'STALE'}};
+  const missing:CircuitReport = {...circuits,evidence:null,capture:{...circuits.capture,availability:'UNAVAILABLE',coverage:'incomplete',
+    revision:null,dataAsOf:null,count:null,grade:null,diagnostic:'DEMO-DIAG-015'}};
+  return {tenants,activity,coverageGap,circuits,quiet,saved,missing};
 }

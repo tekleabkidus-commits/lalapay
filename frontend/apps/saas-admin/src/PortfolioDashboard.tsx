@@ -12,6 +12,7 @@ export const portfolioCopy = {
   missing:'The requested portfolio observation is unavailable.', population:'Certified production integrations · sandbox excluded',
   mapping:'Exclusion mapping', filters:'Filters', basis:'Basis', source:'Source', data:'Last verified', audit:'Example audit reference',
   coverage:'Source coverage', complete:'Complete', incomplete:'Incomplete', unconfiguredCoverage:'Source unconfigured',
+  quietCircuits:'No open provider circuits', savedCircuits:'Saved provider circuit alert', unavailableCircuits:'Health feed incomplete',
   attention:'Attention', lastActivity:'Last production request', noActivity:'No qualifying requests through the verified cutoff',
   lastActivityBasis:'Latest creation of a production player deposit or withdrawal for each permitted tenant, through the UTC cutoff. Earlier requests can precede the displayed interval.',
   activitySource:'Production player-request history', noActivityPartial:'The last verified history contained no qualifying request.',
@@ -82,12 +83,16 @@ function AttentionPanel({view,t}: {view:PortfolioView;t:Translator}) {
         </article>)}</div>
     </> : <p>{t('missing')}</p>}
     {showHealth && <section aria-label={t('circuitTitle')}><h3>{t('circuitTitle')}</h3>
-      {circuit ? <>
-        <p>{t('openCircuits')} · {circuit.count} · {t('circuitGrade')}</p>
+      {!circuit ? <p>{t('circuitMissing')}</p> : circuit.availability === 'UNAVAILABLE' ? <>
+        <StatusBadge label={t('unavailable')} tone="warning"/><p>{t('circuitMissing')}</p>
+        <p>{t('diagnostic')} {circuit.diagnostic}</p>
+      </> : <>
+        <StatusBadge label={t(circuit.availability === 'STALE' ? 'stale' : 'available')} tone={circuit.availability === 'STALE' ? 'warning' : 'neutral'}/>
+        <p>{t('openCircuits')} · {circuit.count}{circuit.grade && <> · {t('circuitGrade')}</>}</p>
         <p>{t('filters')} · {t('population')} · {t('mapping')} {view.mapping}</p>
         <p>{t('source')} · {t('circuitSource')} · {circuit.revision} · {t('audit')} {circuit.audit}</p>
-        <p>{t('data')} <Instant value={circuit.dataAsOf}/> · {t('observed')} <Instant value={view.observedAt}/></p>
-      </> : <p>{t('circuitMissing')}</p>}
+        <p>{t('data')} <Instant value={circuit.dataAsOf!}/> · {t('observed')} <Instant value={view.observedAt}/></p>
+      </>}
     </section>}
   </>;
 }

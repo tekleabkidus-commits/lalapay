@@ -59,6 +59,11 @@ describe('SaaS Attention observations', () => {
   });
   it('renders only source-reported aggregate circuit observations with their P2 grade', () => {
     expect(circuitObservation(view)).toEqual(health.capture);
+    expect(circuitObservation(portfolioExamples.quietCircuits)).toMatchObject({count:'0',grade:null,availability:'AVAILABLE'});
+    expect(circuitObservation(portfolioExamples.savedCircuits)).toMatchObject({count:'2',grade:'P2',availability:'STALE',dataAsOf:'2026-09-09T05:15:00Z'});
+    expect(circuitObservation(portfolioExamples.unavailableCircuits)).toMatchObject({count:null,grade:null,availability:'UNAVAILABLE'});
+    expect(circuitObservation({...view,circuits:{...health,evidence:null}})).toBeNull();
+    expect(circuitObservation({...view,circuits:{...health,evidence:{...health.evidence!,dataAsOf:view.observedAt}}})).toBeNull();
     for (const capture of [{...health.capture,count:'0'},{...health.capture,grade:'P1'},{...health.capture,dimension:'score'},
       {...health.capture,coverage:'incomplete'},{...health.capture,audit:activity.audit},{...health.capture,dataAsOf:'private'},
       {...health.capture,dataAsOf:'2026-09-09T09:00:00.000001Z'}]) {

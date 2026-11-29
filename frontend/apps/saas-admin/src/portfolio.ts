@@ -55,14 +55,16 @@ const grants = {
 const stamp = (value: string | null): value is string => Boolean(value && tryFormatTimestamp(value, 'UTC'));
 const safeId = (value: unknown, pattern: RegExp) => typeof value === 'string' && pattern.test(value);
 const text = (value: unknown): value is string => typeof value === 'string' && !!value.trim();
+// Both instants must be validated UTC strings. Preserve fractions beyond Date's millisecond resolution.
+export function withinDuration(from:string, to:string, maxMilliseconds:number) {
+  const whole = (s:string) => Date.parse(s.replace(/\.\d+/, ''));
+  const fraction = (s:string) => (s.match(/\.(\d+)/)?.[1] ?? '').replace(/0+$/, '');
+  const span = whole(to)-whole(from);
+  return span < maxMilliseconds || (span === maxMilliseconds && fraction(to) <= fraction(from));
+}
 function validWindow(view: PortfolioView) {
-  if (!stamp(view.from) || !stamp(view.to) || !stamp(view.observedAt)
-    || compareUtcTimestamps(view.from, view.to) >= 0 || compareUtcTimestamps(view.to, view.observedAt) > 0) return false;
-  // Compare whole seconds first, retaining source fractions at the 366-day boundary.
-  const whole = (stamp: string) => Date.parse(stamp.replace(/\.\d+/, ''));
-  const fraction = (stamp: string) => (stamp.match(/\.(\d+)/)?.[1] ?? '').replace(/0+$/, '');
-  const span = whole(view.to) - whole(view.from), max = 366 * 86400000;
-  return span < max || (span === max && fraction(view.to) <= fraction(view.from));
+  return stamp(view.from) && stamp(view.to) && stamp(view.observedAt) && compareUtcTimestamps(view.from, view.to)<0
+    && compareUtcTimestamps(view.to, view.observedAt)<=0 && withinDuration(view.from,view.to,366*86400000);
 }
 export function hasPortfolioAccess(view: PortfolioView | null, family: Family): view is PortfolioView {
   return !!view && view.realm === 'saas' && view.fresh === true && text(view.operator) && text(view.revision)
