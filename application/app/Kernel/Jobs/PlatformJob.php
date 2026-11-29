@@ -14,7 +14,7 @@ abstract readonly class PlatformJob implements ShouldQueueAfterCommit
 {
     protected const int SCHEMA_VERSION = 0;
 
-    /** @var array<string, string> Map each owner-declared identifier to int or string. */
+    /** @var array<array-key, string> Map each owner-declared identifier to int or string. */
     protected const array IDENTIFIER_TYPES = [];
 
     public int $tenantId;
@@ -30,7 +30,7 @@ abstract readonly class PlatformJob implements ShouldQueueAfterCommit
         }
         foreach (static::IDENTIFIER_TYPES as $name => $type) {
             $value = $identifiers[$name] ?? null;
-            if ($name === 'tenant_id' || $name === 'schema_version' ||
+            if (! is_string($name) || $name === '' || $name === 'tenant_id' || $name === 'schema_version' ||
                 ! match ($type) { 'int' => is_int($value), 'string' => is_string($value), default => false }) {
                 throw new InvalidArgumentException('Invalid tenant job identifier.');
             }

@@ -80,6 +80,21 @@ final class TenantJobTest extends TestCase
         }
     }
 
+    public function test_invalid_owner_declarations_cannot_emit_an_envelope(): void
+    {
+        foreach ([
+            [UnversionedJob::class, []], [NumericFieldJob::class, [0 => 12]],
+            [EmptyFieldJob::class, ['' => 12]], [ReservedFieldJob::class, ['tenant_id' => 31]],
+        ] as [$job, $ids]) {
+            try {
+                new $job(31, $ids);
+                self::fail('Expected invalid owner declaration.');
+            } catch (InvalidArgumentException) {
+                self::assertSame([], JobRecorder::$handled);
+            }
+        }
+    }
+
     /** @return iterable<string, array{array<string,mixed>}> */
     public static function invalidPayloads(): iterable
     {
@@ -128,4 +143,22 @@ final readonly class RecordedJob extends PlatformJob
         JobRecorder::$handled[] = [$context->current()->value, $this->identifiers];
         if (JobRecorder::$failure !== null) { throw JobRecorder::$failure; }
     }
+}
+
+
+final readonly class UnversionedJob extends PlatformJob {}
+final readonly class NumericFieldJob extends PlatformJob
+{
+    protected const int SCHEMA_VERSION = 1;
+    protected const array IDENTIFIER_TYPES = ['int'];
+}
+final readonly class EmptyFieldJob extends PlatformJob
+{
+    protected const int SCHEMA_VERSION = 1;
+    protected const array IDENTIFIER_TYPES = ['' => 'int'];
+}
+final readonly class ReservedFieldJob extends PlatformJob
+{
+    protected const int SCHEMA_VERSION = 1;
+    protected const array IDENTIFIER_TYPES = ['tenant_id' => 'int'];
 }
