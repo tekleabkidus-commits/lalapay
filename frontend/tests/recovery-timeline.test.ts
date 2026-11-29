@@ -14,19 +14,25 @@ describe('masked staff recovery history', () => {
     expect(rows.map(row => row.maskedReference)).toEqual([...Array(3).fill('DP-••••-51'),...Array(4).fill('MD-••••-81')]);
     for (const ref of [dp, md, current.routed.player, current.staff, current.tenant]) expect(JSON.stringify(rows)).not.toContain(ref);
   });
-  it('requires both manual grants, an explicit related record, matching tenant/player and ordered closure evidence', () => {
+  it('requires an explicit scoped related record, matching tenant/player and ordered closure evidence', () => {
     const cases: RecoveryWindow[] = [
       {...current, manual: null} as unknown as RecoveryWindow,
-      {...current, grants: ['support_lookup.view','manual_deposits.view']},
-      {...current, grants: ['support_lookup.view','manual_deposits.view_related_transaction']},
+      recoveryWindows.restricted,
+      {...recoveryWindows.restricted, grants:['support_lookup.view','manual_deposits.view','manual_deposits.view_related_transaction']},
       ...[{revision:'old-revision'}, {staff:'different-staff'}, {observedAt:current.routed.assignedAt}, {relatedDeposit:'DP-LOCAL-CLOSED-52'}, {tenant:'other'}, {player:'different-player'},
         {reason:'OTHER'}, {state:'DRAFT'}, {draftedAt:current.routed.assignedAt}, {confirmedAt:'bad'},
         {confirmedAt:'2026-09-10T10:40:00.0000001Z'}].map(update => ({...current, manual:{...current.manual,...update}} as RecoveryWindow)),
     ];
     for (const view of cases) {
       expect(recoveryTimeline(view, dp).map(event => event.label)).toEqual(['assigned','deadline','expired']);
-      expect(recoveryTimeline(view, md)).toEqual([]);
+      expect(recoveryTimeline(view, md).some(entry => entry.maskedReference.startsWith('DP-'))).toBe(false);
     }
+  });
+  it('resolves a directly searched masked manual subject without a supplied relation or routed evidence', () => {
+    for (const view of [recoveryWindows.restricted, {...current, routed: null}, {...current, manual: {...current.manual,relatedDeposit:'other'}}] as RecoveryWindow[]) {
+      expect(recoveryTimeline(view, md).map(row => row.label)).toEqual(['drafted','held','pending','confirmed']);
+    }
+    expect(recoveryTimeline({...current, manual:{...current.manual, tenant:'other'}}, md)).toEqual([]);
   });
   it('withholds all details when the staff scope, fresh observation, or routed subject is missing', () => {
     for (const view of [null, {...current, grants: 'support_lookup.view'}, {...current, grants: null}, {...current, grants:[42,'support_lookup.view']},

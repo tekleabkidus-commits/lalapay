@@ -17,7 +17,7 @@ export interface RecoveryWindow {
   observedAt: string;
   grants: readonly string[];
   routed: Subject & {state: 'EXPIRED'; assignedAt: string; deadline: string; expiredAt: string};
-  manual: Subject & {state: 'CONFIRMED'; relatedDeposit: string; reason: 'LATE_PAYMENT';
+  manual: Subject & {state: 'CONFIRMED'; relatedDeposit?: string; reason: 'LATE_PAYMENT';
     draftedAt: string; heldAt: string; pendingAt: string; confirmedAt: string};
 }
 
@@ -26,7 +26,7 @@ const at = (time: string) => `2026-09-10T${time}:00Z`;
 const identity = {tenant, staff: 'staff-local-31', revision: 'support-recovery-1', observedAt: at('10:40')};
 const observed: RecoveryWindow = {
   realm: 'tenant', ...identity, fresh: true,
-  grants: ['support_lookup.view','manual_deposits.view','manual_deposits.view_related_transaction'],
+  grants: ['support_lookup.view'],
   routed: {...identity, player, reference: 'DP-LOCAL-CLOSED-51', state: 'EXPIRED', assignedAt: at('09:59'),
     deadline: at('10:05'), expiredAt: at('10:15')},
   manual: {...identity, player, reference: 'MD-LOCAL-RECOVERY-81', state: 'CONFIRMED', relatedDeposit: 'DP-LOCAL-CLOSED-51',
@@ -34,7 +34,7 @@ const observed: RecoveryWindow = {
 };
 export const recoveryWindows = {
   current: observed,
-  restricted: {...observed, grants: ['support_lookup.view']},
+  restricted: {...observed, manual: {...observed.manual, relatedDeposit: undefined}},
   stale: {...observed, fresh: false},
   denied: {...observed, grants: []},
 };
@@ -60,34 +60,33 @@ interface Entry {
   maskedReference: string;
 }
 
-/** Only the supplied recovery association can add a second transaction to the routed timeline. */
+/** The masked subject can be read independently. Only an authorized explicit link joins the two timelines. */
 export function recoveryTimeline(view: RecoveryWindow | null, query: string): Entry[] {
   if (!canSearchRecovery(view) || !text(query)) return [];
   const {routed, manual} = view;
   const reference = query.trim();
-  if (!routed || !sameObservation(routed, view) || !text(routed.reference)) return [];
-  const routedSuffix = /^DP-LOCAL-[A-Z0-9-]+-(\d{2})$/.exec(routed.reference)?.[1];
-  if (!routedSuffix || !text(routed.player) || routed.state !== 'EXPIRED'
-    || !ordered([routed.assignedAt, routed.deadline, routed.expiredAt, view.observedAt])) return [];
-  const manualAccess = view.grants.includes('manual_deposits.view') && view.grants.includes('manual_deposits.view_related_transaction');
-  const manualSuffix = manualAccess && manual && sameObservation(manual, view) && text(manual.reference)
-    ? /^MD-LOCAL-[A-Z0-9-]+-(\d{2})$/.exec(manual.reference)?.[1] : undefined;
-  const linked = manualSuffix && manual.relatedDeposit === routed.reference && manual.player === routed.player
+  const dp = routed && sameObservation(routed, view) && text(routed.player) && text(routed.reference)
+    && routed.state === 'EXPIRED' && ordered([routed.assignedAt, routed.deadline, routed.expiredAt, view.observedAt])
+    ? /^DP-LOCAL-[A-Z0-9-]+-(\d{2})$/.exec(routed.reference)?.[1] : undefined;
+  const md = manual && sameObservation(manual, view) && text(manual.player) && text(manual.reference)
     && manual.reason === 'LATE_PAYMENT' && manual.state === 'CONFIRMED'
-    && ordered([routed.expiredAt, manual.draftedAt, manual.heldAt, manual.pendingAt, manual.confirmedAt, view.observedAt]);
-  if (reference !== routed.reference && !(linked && reference === manual.reference)) return [];
-  const dp = `DP-••••-${routedSuffix}`;
-  const result: Entry[] = [
-    {label: 'assigned', at: routed.assignedAt, maskedReference: dp},
-    {label: 'deadline', at: routed.deadline, maskedReference: dp},
-    {label: 'expired', at: routed.expiredAt, maskedReference: dp},
-  ];
-  if (linked) {
-    const md = `MD-••••-${manualSuffix}`;
-    result.push({label: 'drafted', at: manual.draftedAt, maskedReference: md},
-      {label: 'held', at: manual.heldAt, maskedReference: md},
-      {label: 'pending', at: manual.pendingAt, maskedReference: md},
-      {label: 'confirmed', at: manual.confirmedAt, maskedReference: md});
+    && ordered([manual.draftedAt, manual.heldAt, manual.pendingAt, manual.confirmedAt, view.observedAt])
+    ? /^MD-LOCAL-[A-Z0-9-]+-(\d{2})$/.exec(manual.reference)?.[1] : undefined;
+  const routedHit = dp && reference === routed.reference;
+  const manualHit = md && reference === manual.reference;
+  if (!routedHit && !manualHit) return [];
+  const linked = dp && md && manual.relatedDeposit === routed.reference && manual.player === routed.player
+    && compareUtcTimestamps(routed.expiredAt, manual.draftedAt) <= 0;
+  const result: Entry[] = [];
+  if (routedHit || linked) {
+    const maskedReference = `DP-••••-${dp}`;
+    result.push({label: 'assigned', at: routed.assignedAt, maskedReference},
+      {label: 'deadline', at: routed.deadline, maskedReference}, {label: 'expired', at: routed.expiredAt, maskedReference});
+  }
+  if (manualHit || linked) {
+    const maskedReference = `MD-••••-${md}`;
+    result.push({label: 'drafted', at: manual.draftedAt, maskedReference}, {label: 'held', at: manual.heldAt, maskedReference},
+      {label: 'pending', at: manual.pendingAt, maskedReference}, {label: 'confirmed', at: manual.confirmedAt, maskedReference});
   }
   return result;
 }

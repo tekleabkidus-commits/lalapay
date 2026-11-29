@@ -22,7 +22,9 @@ for (const width of [320, 1280]) test(`staff reads later linked recovery at ${wi
   await sample.selectOption('restricted');
   await expect(entries).toHaveCount(0);
   await input.fill('MD-LOCAL-RECOVERY-81'); await input.press('Enter');
-  await expect(lookup).toContainText('No matching timeline.');
+  await expect(entries).toHaveCount(4);
+  await expect(entries.first()).toContainText('MD-••••-81');
+  await expect(lookup).not.toContainText('DP-••••-51');
   await lookup.getByRole('button',{name:'Open example timeline'}).click();
   await expect(entries).toHaveCount(3);
   await sample.selectOption('denied');

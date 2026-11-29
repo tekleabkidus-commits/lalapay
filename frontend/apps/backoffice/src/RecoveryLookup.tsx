@@ -5,11 +5,11 @@ import {canSearchRecovery, recoveryTimeline, recoveryWindows, type RecoveryWindo
 
 const copy = {
   title: 'Support lookup', example: 'Support lookup example', current: 'Recorded late-payment recovery',
-  restricted: 'Routed record access only', stale: 'Stale observation', denied: 'Support access removed',
+  restricted: 'Masked subject only', stale: 'Stale observation', denied: 'Support access removed',
   query: 'Deposit reference', search: 'Find timeline', sample: 'Open example timeline', unavailable: 'Support lookup unavailable.',
   empty: 'No matching timeline.', timeline: 'Recorded payment timeline', observed: 'Observed at',
   assigned: 'Routed deposit assigned', deadline: 'Payment window ended', expired: 'Routed deposit expired',
-  drafted: 'Related manual deposit drafted for late payment', held: 'Manual deposit hold recorded',
+  drafted: 'Manual deposit drafted for late payment', held: 'Manual deposit hold recorded',
   pending: 'Manual deposit awaiting provider credit',
   confirmed: 'Manual deposit confirmed',
 };
