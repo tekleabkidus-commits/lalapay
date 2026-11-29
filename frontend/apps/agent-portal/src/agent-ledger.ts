@@ -69,7 +69,10 @@ export function ownLedgerPage(view:AgentFloatView|null,read:AgentLedgerRead|null
         if (!adjacent && date===null) return null;
         if (adjacent) {
           const newerBalance=BigInt(newer.balanceAfter.replace('.','')),olderBalance=BigInt(source.balanceAfter.replace('.',''));
-          if (newer.amount.startsWith('-') ? newerBalance>=olderBalance : newerBalance<=olderBalance) return null;
+          const debit=newer.amount.startsWith('-');
+          const larger=debit?olderBalance:newerBalance,smaller=debit?newerBalance:olderBalance;
+          const magnitude=BigInt(newer.amount.replace(/^-/,'').replace('.',''));
+          if (larger<=smaller || magnitude>larger || (magnitude===larger)!==(smaller===0n)) return null;
         }
       }
       previousSequence=sequence; newer=source; seen.add(row.id); rows.push(row);

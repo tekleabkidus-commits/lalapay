@@ -38,6 +38,8 @@ describe('posted agent ledger',()=>{
       (r:AgentLedgerRead)=>{r.pages[0].rows[0].sequence='6';},(r:AgentLedgerRead)=>{r.pages[0].rows[1].id=r.pages[0].rows[0].id;},
       (r:AgentLedgerRead)=>{r.pages[0].rows[1].balanceAfter='12499.75';},(r:AgentLedgerRead)=>{r.pages[0].rows[0].balanceAfter='12501.75';},
     ]) expect(all(mutate(apply))).toBeNull();
+    expect(all(mutate(r=>{r.pages[0].rows[0].amount='-12575.76';}))).toBeNull();
+    expect(all(mutate(r=>{r.pages[0].rows[1].amount='12575.75';}))).toBeNull();
     expect(all(read,[null,'saved-day-b'])).toBeNull();
     expect(all(mutate(r=>{r.pages[1].nextCursor='saved-all-b';}),[null,'saved-all-b'])).toBeNull();
     expect(all(mutate(r=>{r.pages[1].rows[0].sequence='3';}),[null,'saved-all-b'])).toBeNull();
