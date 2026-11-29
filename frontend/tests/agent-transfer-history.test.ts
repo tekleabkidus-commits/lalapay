@@ -66,6 +66,13 @@ describe('own posted transfer receipts',()=>{
     const partial=ownTransfers(view,later,complete.bindings)!;
     expect(continuesTransfers(complete,partial)).toBe(true);
     expect(continuesTransfers(partial,ownTransfers(view,capture(),partial.bindings)!)).toBe(true);
+    const withdrawnPage=capture();
+    withdrawnPage.pages.pop();
+    const recent=withdrawnPage.pages[0];
+    recent.next=null;
+    withdrawnPage.revision=recent.revision=recent.rows[0].revision=recent.rows[0].leg.revision=complete.revision+1;
+    const retained=new Map([...complete.bindings,...partial.bindings]);
+    expect(ownTransfers(view,withdrawnPage,retained)).toBeNull();
     const changed=capture();
     changed.pages[1].rows[0].maskedParty='•••• 0044';
     expect(ownTransfers(view,changed,complete.bindings)?.pages).toEqual([complete.pages[0]]);

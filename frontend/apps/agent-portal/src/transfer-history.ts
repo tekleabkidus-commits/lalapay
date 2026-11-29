@@ -92,6 +92,8 @@ export function ownTransfers(view:AgentFloatView|null, read:AgentTransferRead|nu
       rows.push(row);
     }
     if (rows.length!==page.rows.length) break;
+    // A terminal cursor certifies this whole pinned window, including receipts seen before a temporarily missing page.
+    if (page.next===null && [...retained.keys()].some(key=>key.startsWith('FT-') && !refs.has(key))) break;
     pageBindings.set(JSON.stringify([read.revision,cursor]),JSON.stringify([page.next,rows.map(row=>row.reference)]));
     if ([...pageBindings].some(([key,value])=>retained.has(key) && retained.get(key)!==value)) break;
     for (const [key,value] of pageBindings) bindings.set(key,value);
