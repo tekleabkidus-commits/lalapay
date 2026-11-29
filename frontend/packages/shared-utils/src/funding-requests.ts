@@ -61,10 +61,9 @@ export function fundingRequestExamples(cut:'current'|'earlier'='current'):Fundin
   const scope={...owner,asOf:cut==='current'?'2026-09-19T10:00:00Z':'2026-09-19T08:05:00Z'};
   const time=(day:number,clock:string)=>'2026-09-'+day+'T'+clock+':00Z';
   const row=(reference:string,kind:FundingRequestRow['kind'],amount:string,day:number,events:[FundingStatus,string][],
-    rejection:FundingRequestRow['rejection']=null,entry?:PostedLedgerRow):FundingRequestRow=>{
+    rejection:FundingRequestRow['rejection']=null,execution:FundingRequestRow['execution']=null):FundingRequestRow=>{
     const timeline=events.map(([status,clock])=>({status,at:time(day,clock)}));
-    return {...scope,reference,kind,amount,status:timeline.at(-1)!.status,timeline,rejection,execution:entry?
-      {entryId:entry.id,requestReference:reference,operationReference:'FFR-'+reference,executedAt:entry.postedAt,postedEntry:entry}:null};
+    return {...scope,reference,kind,amount,status:timeline.at(-1)!.status,timeline,rejection,execution};
   };
   const topup=postedLedgerExamples().find(entry=>entry.id==='local-post-11')!;
   const cashout:PostedLedgerRow={...owner,id:'local-funding-post-08',sequence:'8',revision:9,asOf:time(18,'12:30'),
@@ -77,7 +76,11 @@ export function fundingRequestExamples(cut:'current'|'earlier'='current'):Fundin
     row('FR-01M2TGG4C00000000000000004','CASHOUT','200.00',18,[['SUBMITTED','15:00'],['WITHDRAWN','15:10']]),
     row('FR-01M2TD28R00000000000000003','TOPUP','450.00',18,[['SUBMITTED','14:00'],['UNDER_REVIEW','14:10'],['REJECTED','14:20']],
       {reason:'The transfer is not yet visible.',resubmittable:true}),
-    row('FR-01M2T66HG00000000000000002','CASHOUT','350.00',18,[['SUBMITTED','12:00'],['UNDER_REVIEW','12:10'],['APPROVED','12:20'],['EXECUTED','12:30']],null,cashout),
-    row('FR-01M2QJ2WP00000000000000001','TOPUP','10000.00',17,[['SUBMITTED','11:30'],['UNDER_REVIEW','11:40'],['EXECUTED','12:00']],null,topup),
+    row('FR-01M2T66HG00000000000000002','CASHOUT','350.00',18,[['SUBMITTED','12:00'],['UNDER_REVIEW','12:10'],['APPROVED','12:20'],['EXECUTED','12:30']],null,
+      {entryId:'local-funding-post-08',requestReference:'FR-01M2T66HG00000000000000002',operationReference:'FFR-FR-01M2T66HG00000000000000002',
+        executedAt:time(18,'12:30'),postedEntry:cashout}),
+    row('FR-01M2QJ2WP00000000000000001','TOPUP','10000.00',17,[['SUBMITTED','11:30'],['UNDER_REVIEW','11:40'],['EXECUTED','12:00']],null,
+      {entryId:'local-post-11',requestReference:'FR-01M2QJ2WP00000000000000001',operationReference:'FFR-FR-01M2QJ2WP00000000000000001',
+        executedAt:time(17,'12:00'),postedEntry:topup}),
   ];
 }
