@@ -1,0 +1,11 @@
+# Independent combined withdrawal reporting review
+
+**Decision** PASS_SCOPED for the two read-only synthetic frontend changes on integrated revision `1e7abfcc0972ffbbb125071fba24d51eb371c8f6`. Its complete frontend tree `50e3cb1e36743eb2e0e63f437e48c88e8566172f` equals the independently computed merge of Backoffice evidence `99cb318` and SaaS evidence `23c5703`. Their reviewed changes, developer records and original source documents are present. The backend tree matches the separately reviewed E0.02 module-publication implementation.
+
+The Backoffice report retained its September 8 captured day and the 6,000.00 ETB and 8,000.00 ETB provider-finalized subtotals on revisions 1 and 2. Tests withheld contradictory outcome/finality, unverified zero and malformed amounts on saved and provisional paths. The separate September 15 SaaS portfolio kept 6,300.00 ETB confirmed while provider-finalized principal moved from 3,600.00 to 5,600.00 ETB. The pending, latest, historical, saved and closing cases preserved each supplied observation and original half-open period. The two applications use their own scoped captures, figures and rights.
+
+All 153 repository units, four builds, import and artifact checks passed on the merge. All sixteen build files matched the independently reviewed applications. Forty-two Chromium 156 cases reproduced the statement, portfolio, historical revision, availability, privacy and access-change behaviors. The exact-commit local workflow replay completed all 41 commands with LOCAL_COMMANDS_PASSED.
+
+An independent mobile browser followed both original app links from the existing chooser. All twelve served HTML, JavaScript and stylesheet files matched the merged build. The SaaS and Backoffice revision selectors, corresponding historical figures, verified zero, correction-pending and missing states were exercised. Prior portfolio and Attention results remained available under their original grants. The browser observed zero writes.
+
+Financial reconciliation of shipped captures was verified with offline integer minor-unit checks. Runtime display uses supplied amounts. The local evidence does not qualify live source ownership, production authorization, settlement, signed exports or deployment.
