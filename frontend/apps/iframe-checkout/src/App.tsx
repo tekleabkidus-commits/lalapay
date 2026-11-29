@@ -4,12 +4,14 @@ import {createTranslator} from '@lalapay/shared-utils';
 import {appCopy} from './app-copy';
 import {depositPreviews, type DepositPreview} from './deposit-preview';
 import {DepositStatus, formatReceiptAmounts} from './DepositStatus';
+import {DestinationReview} from './DestinationReview';
 import {WithdrawalStatus, withdrawalPreviews, type WithdrawalPreview} from './WithdrawalStatus';
 import '@lalapay/design-system/styles.css';
 import './checkout.css';
 
 const scenarios = {
   loading: 'loadingSession',
+  withdrawalDestination: 'reviewDestinationPreview',
   withdrawalFindingAgent: 'findingAgentPreview',
   withdrawalProcessing: 'processingPreview',
   submitted: 'submittedPreview',
@@ -83,7 +85,8 @@ export function Checkout({copyPack = {}}: {copyPack?: Partial<Record<keyof typeo
   const deposit = observation?.direction === 'deposit' ? observation.value : null;
   const withdrawal = observation?.direction === 'withdrawal' ? observation.value : null;
   const canRefresh = observation !== null || scenario === 'offline';
-  const canSwitchDirection = observation !== null && scenario !== 'offline';
+  const reviewingDestination = scenario === 'withdrawalDestination';
+  const canSwitchDirection = reviewingDestination || (observation !== null && scenario !== 'offline');
   function refreshMessage() {
     if (scenario === 'offline') return t('offlineRefresh');
     if (withdrawal) return t(withdrawal.status === 'findingAgent' ? 'refreshFinding' : 'refreshProcessing');
@@ -115,7 +118,7 @@ export function Checkout({copyPack = {}}: {copyPack?: Partial<Record<keyof typeo
         <div className="checkout-card-body">
           <div className="payment-direction" role="group" aria-label={t('previewPaymentType')}>
             <button type="button" aria-pressed={!!deposit} disabled={!canSwitchDirection} onClick={() => { if (!deposit) choose('submitted'); }}>{t('depositDirection')}</button>
-            <button type="button" aria-pressed={!!withdrawal} disabled={!canSwitchDirection} onClick={() => { if (!withdrawal) choose('withdrawalFindingAgent'); }}>{t('withdrawalDirection')}</button>
+            <button type="button" aria-pressed={reviewingDestination || !!withdrawal} disabled={!canSwitchDirection} onClick={() => { if (!reviewingDestination && !withdrawal) choose('withdrawalFindingAgent'); }}>{t('withdrawalDirection')}</button>
           </div>
           <ChoiceField label={t('reviewSessionState')} value={scenario} onChange={choose}
             options={Object.entries(scenarios).map(([value, label]) => ({value, label: t(label)}))}/>
@@ -124,12 +127,13 @@ export function Checkout({copyPack = {}}: {copyPack?: Partial<Record<keyof typeo
           {scenario === 'offline' && <Notice title={t('connectionUnavailable')} tone="warning">{t('reconnectToCheckTheLatestStatusNo')}</Notice>}
           {(scenario === 'revoked' || scenario === 'notfound') &&
             <Notice title={t('thisRecordIsUnavailable')}>{t('returnToTheSiteForHelpWith')}</Notice>}
+          {reviewingDestination && <DestinationReview t={t}/>}
           {deposit && <DepositStatus deposit={deposit} stale={scenario === 'offline'} t={t}/>}
           {withdrawal && <WithdrawalStatus withdrawal={withdrawal} stale={scenario === 'offline'} t={t}/>}
           {canRefresh && <Button kind="primary" onClick={refresh}>{t('refreshPreview')}</Button>}
           {canRefresh && <div role="status">{refreshCount > 0 &&
             <span key={refreshCount}>{refreshMessage()}</span>}</div>}
-          <Button disabled>{t('continue')}</Button>
+          {!reviewingDestination && <Button disabled>{t('continue')}</Button>}
         </div>
         <footer className="checkout-bottom">{t('paymentDetailsAndAllowedActionsComeFrom')}</footer>
       </section>
