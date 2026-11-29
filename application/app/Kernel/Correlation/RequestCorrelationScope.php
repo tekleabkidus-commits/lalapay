@@ -20,6 +20,8 @@ final class RequestCorrelationScope
             $request->attributes->remove('correlation_id');
         }
         $request->attributes->set(self::class, new self());
+        // Laravel can duplicate the request as soon as it rebinds it in the container.
+        CorrelationId::forRequest($request);
     }
 
     public static function finish(Request $request): void
