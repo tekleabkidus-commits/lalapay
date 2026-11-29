@@ -1,9 +1,9 @@
-import React, {useState} from 'react';
-import {Button} from '@lalapay/design-system';
+import React, {useId, useState} from 'react';
+import {Button, Field} from '@lalapay/design-system';
 import {createTranslator, formatTimestamp} from '@lalapay/shared-utils';
 import {canSearchRecovery, recoveryTimeline, recoveryWindows, type RecoveryWindow} from './recovery-timeline';
 
-const copy = {
+export const recoveryLookupCopy = {
   title: 'Support lookup', example: 'Support lookup example', current: 'Recorded late-payment recovery',
   restricted: 'Masked subject only', stale: 'Stale observation', denied: 'Support access removed',
   query: 'Deposit reference', search: 'Find timeline', sample: 'Open example timeline', unavailable: 'Support lookup unavailable.',
@@ -13,10 +13,10 @@ const copy = {
   pending: 'Manual deposit awaiting provider credit',
   confirmed: 'Manual deposit confirmed',
 };
-type Pack = Partial<Record<keyof typeof copy, string>>;
+type Pack = Partial<Record<keyof typeof recoveryLookupCopy, string>>;
 
 function LookupForm({view, pack, example}: {view: RecoveryWindow | null; pack: Pack; example: boolean}) {
-  const t = createTranslator(copy, pack);
+  const t = createTranslator(recoveryLookupCopy, pack);
   const [input, setInput] = useState('');
   const [query, setQuery] = useState<string | null>(null);
   if (!canSearchRecovery(view)) return <p role="status">{t('unavailable')}</p>;
@@ -24,7 +24,7 @@ function LookupForm({view, pack, example}: {view: RecoveryWindow | null; pack: P
   const search = (reference: string) => {setQuery(reference); setInput('');};
   return <>
     <form onSubmit={event => {event.preventDefault(); search(input);}}>
-      <label>{t('query')} <input value={input} autoComplete="off" onChange={event => setInput(event.target.value)}/></label>
+      <Field label={t('query')} value={input} autoComplete="off" onChange={event => setInput(event.target.value)}/>
       <Button type="submit">{t('search')}</Button>
       {example && <Button type="button" onClick={() => search(recoveryWindows.current.routed.reference)}>{t('sample')}</Button>}
     </form>
@@ -38,16 +38,18 @@ function LookupForm({view, pack, example}: {view: RecoveryWindow | null; pack: P
 }
 
 export function RecoveryLookup({view, copyPack = {}}: {view?: RecoveryWindow | null; copyPack?: Pack}) {
+  const sampleId = useId();
   const [sample, setSample] = useState<keyof typeof recoveryWindows>('current');
-  const t = createTranslator(copy, copyPack);
+  const t = createTranslator(recoveryLookupCopy, copyPack);
   const window = view === undefined ? recoveryWindows[sample] : view;
   const identity = window && canSearchRecovery(window) ? JSON.stringify([sample, window.realm, window.tenant, window.staff, window.revision,
     window.fresh, window.observedAt, window.grants]) : 'unavailable';
   return <section id="support-lookup" className="panel" aria-labelledby="support-lookup-heading">
     <h2 id="support-lookup-heading">{t('title')}</h2>
-    {view === undefined && <label>{t('example')} <select value={sample} onChange={event => setSample(event.target.value as keyof typeof recoveryWindows)}>
+    {view === undefined && <div className="field"><label htmlFor={sampleId}>{t('example')}</label>
+      <select id={sampleId} value={sample} onChange={event => setSample(event.target.value as keyof typeof recoveryWindows)}>
       {(Object.keys(recoveryWindows) as (keyof typeof recoveryWindows)[]).map(key => <option key={key} value={key}>{t(key)}</option>)}
-    </select></label>}
+    </select></div>}
     <LookupForm key={identity} view={window} pack={copyPack} example={view === undefined}/>
   </section>;
 }
