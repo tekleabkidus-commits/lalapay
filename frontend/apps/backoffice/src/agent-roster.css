@@ -1,0 +1,15 @@
+.agent-roster-controls {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr));
+  gap: 0 1rem;
+}
+.agent-roster-table { container-type: inline-size; margin-block-end: 1.5rem; }
+.agent-roster-table :is(th, td) { overflow-wrap: anywhere; padding-inline: .65rem; }
+.agent-roster-table .agent-work-link { justify-content: center; }
+@container (max-width: 50rem) {
+  .agent-roster-table :is(table, caption, tbody, tr, td) { display: block; }
+  .agent-roster-table thead { position: absolute; clip-path: inset(50%); width: 1px; height: 1px; overflow: hidden; }
+  .agent-roster-table tr { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 10rem), 1fr)); padding: .75rem; border-block-start: 1px solid var(--line); }
+  .agent-roster-table td { border: 0; padding: .375rem; }
+  .agent-roster-table .card-label { display: block; font-size: .75rem; color: var(--muted); font-weight: 650; }
+}

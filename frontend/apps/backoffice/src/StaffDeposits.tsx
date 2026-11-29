@@ -30,7 +30,7 @@ function Timestamp({at}:{at:string}) {
   return <time dateTime={at}>{utc(at)} UTC</time>;
 }
 
-export function StaffDeposits({view,copyPack}:{view?:DepositWindow|null;copyPack?:Partial<typeof copy>}) {
+export function StaffDeposits({view,copyPack,listOnly=false}:{view?:DepositWindow|null;listOnly?:boolean;copyPack?:Partial<typeof copy>}) {
   const [scenario,setScenario]=useState<Scenario>('current');
   const current=view===undefined ? depositWindows[scenario] : view;
   const t=createTranslator(copy,copyPack);
@@ -40,12 +40,12 @@ export function StaffDeposits({view,copyPack}:{view?:DepositWindow|null;copyPack
       options={(Object.keys(depositWindows) as Scenario[]).map(key=>({value:key,label:t(key)}))}
       onChange={key=>setScenario(Object.hasOwn(depositWindows,key)? key as Scenario : 'denied')}/>}
     {canReadDeposits(current)
-      ? <Worklist view={current} t={t} key={JSON.stringify([current.tenant,current.staff,current.revision])}/>
+      ? <Worklist view={current} t={t} listOnly={listOnly} key={JSON.stringify([current.tenant,current.staff,current.revision])}/>
       : <Notice title={t('unavailable')}>{t('needAccess')}</Notice>}
   </section>;
 }
 
-function Worklist({view,t}:{view:DepositWindow;t:Translate}) {
+function Worklist({view,t,listOnly}:{view:DepositWindow;t:Translate;listOnly:boolean}) {
   const [filter,setFilter]=useState('all');
   const [adjustment,setAdjustment]=useState('allTypes');
   const [selected,setSelected]=useState<string|null>(null);
@@ -53,8 +53,8 @@ function Worklist({view,t}:{view:DepositWindow;t:Translate}) {
   const showAdjustments=view.grants.includes('customized_deposits.view');
   const rows=depositRows(view).filter(({row})=>(filter==='all'||row.state===filter)
     && (!showAdjustments||adjustment==='allTypes'||row.receipt?.customization===adjustment));
-  const canOpen=view.fresh&&view.grants.includes('deposits.view_details');
-  const detail=rows.find(({row,detailsAvailable})=>detailsAvailable&&row.reference===selected);
+  const canOpen=!listOnly&&view.fresh&&view.grants.includes('deposits.view_details');
+  const detail=canOpen?rows.find(({row,detailsAvailable})=>detailsAvailable&&row.reference===selected):undefined;
   useLayoutEffect(()=>{
     if(selected&&!detail){setSelected(null);return;}
     if(detail){heading.current?.focus();return;}
@@ -98,16 +98,16 @@ function Worklist({view,t}:{view:DepositWindow;t:Translate}) {
       options={(['allTypes','NONE','DOWNWARD','UPWARD'] as const).map(key=>({value:key,label:t(key)}))}/>}
     {canOpen&&rows.some(item=>!item.detailsAvailable)&&<p>{t('customDetailsRestricted')}</p>}
     {!view.fresh&&<p>{t('staleHelp')}</p>}
-    {view.fresh&&!canOpen&&<p>{t('detailsRestricted')}</p>}
+    {!listOnly&&view.fresh&&!canOpen&&<p>{t('detailsRestricted')}</p>}
     {rows.length===0 ? <p>{t('emptySelection')}</p> :
-      <ResponsiveTable caption={t('list')} columns={[t('reference'),t('requested'),t('confirmed'),t('agent'),t('timing'),t('details')]}
+      <ResponsiveTable caption={t('list')} columns={[t('reference'),t('requested'),t('confirmed'),t('agent'),t('timing'),...(listOnly?[]:[t('details')])]}
         rows={rows.map(({row,requested,confirmed,detailsAvailable})=>({key:row.reference,cells:[
           <><strong>{row.reference}</strong><div><StatusBadge label={t(row.state)}/></div></>,
           <>{requested}<div>{t(row.method)}</div></>,<>{confirmed??t(row.closure?'noCredit':'notConfirmed')}{row.receipt&&<div>{t(row.receipt.customization)}</div>}</>,
           <>{row.agentRef}<div>{row.maskedPlayer}</div></>,
           row.deadline ? <>{t(row.state==='AWAITING_PAYMENT'?'paymentDeadline':'submissionDeadline')}<div><Timestamp at={row.deadline}/></div></> : t('noTimer'),
-          <Button data-deposit={row.reference} disabled={!detailsAvailable} aria-label={t('inspectRef',{ref:row.reference})}
-            onClick={()=>{opener.current=row.reference;setSelected(row.reference);}}>{t('inspect')}</Button>
+          ...(listOnly?[]:[<Button data-deposit={row.reference} disabled={!detailsAvailable} aria-label={t('inspectRef',{ref:row.reference})}
+            onClick={()=>{opener.current=row.reference;setSelected(row.reference);}}>{t('inspect')}</Button>])
         ]}))}/>}
   </div>;
 }

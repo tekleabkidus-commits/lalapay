@@ -18,12 +18,22 @@
     import {agentLifecycleCopy} from '../../../apps/backoffice/src/agent-lifecycle-copy';
     import {paymentAccountCopy} from '../../../apps/backoffice/src/AgentPaymentAccounts';
 
+    import {agentOpsPresenceCopy} from '../../../apps/backoffice/src/agent-ops-presence';
+    import {agentOpsWorkCopy} from '../../../apps/backoffice/src/agent-ops-work-panel';
+    import {agentOpsRankingCopy} from '../../../apps/backoffice/src/agent-ops-ranking-panel';
+
     const root = createRoot(document.getElementById('root'));
     const current = agentAdminContexts.current;
     const observations = {
       current,
       pending: agentAdminContexts.zero,
       profileOnly: {...current, grants: ['agents.view']},
+      presenceOnly: {...current, grants: ['agents.view', 'presence.view']},
+      depositsOnly: {...current, grants: ['agents.view', 'deposits.view', 'deposits.view_pending']},
+      withdrawalsOnly: {...current, grants: ['agents.view', 'withdrawals.view', 'withdrawals.view_pending']},
+      listOnly: {...current, grants: ['agents.view', 'deposits.view', 'withdrawals.view']},
+      rankOnly: {...current, grants: ['agents.view', 'ranking.view']},
+      performanceOnly: {...current, grants: ['agents.view', 'ranking.view', 'agents.view_performance']},
       noCase: {...current, grants: current.grants.filter(grant => grant !== 'withdrawals.view')},
       noAccountHistory: {...current, grants: ['agents.view', 'agent_payment_accounts.view']},
       denied: {...current, grants: []},
@@ -33,7 +43,8 @@
       saas: {...current, realm: 'saas'}
     };
     const packs = {profiles: agentAdminProfileCopy, capabilities: agentCapabilityCopy, hierarchy: agentHierarchyCopy,
-      lifecycle: agentLifecycleCopy, accounts: paymentAccountCopy};
+      lifecycle: agentLifecycleCopy, accounts: paymentAccountCopy, presence: agentOpsPresenceCopy,
+      work: agentOpsWorkCopy, ranking: agentOpsRankingCopy};
     const doubled = table => Object.fromEntries(Object.entries(table).map(([key, value]) => [key, value + ' ' + value]));
     const agentAdminCopy = location.search === '?expanded'
       ? Object.fromEntries(Object.entries(packs).map(([key, pack]) => [key, doubled(pack)])) : undefined;

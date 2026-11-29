@@ -45,7 +45,9 @@ function fixtureContext(scope: AgentAdminScope): AgentAdminContext {
   const {tenant, staff, session, agent, revision, asOf} = scope;
   return {
     tenant, staff, session, agent, revision, asOf, realm: 'tenant', current: true,
-    grants: ['agents.view', 'agents.view_balance', 'audit.view_operational', 'withdrawals.view', 'agent_payment_accounts.view',
+    grants: ['agents.view', 'agents.view_balance', 'audit.view_operational', 'presence.view', 'agents.view_activity', 'deposits.view', 'deposits.view_pending',
+      'withdrawals.view', 'withdrawals.view_pending', 'ranking.view', 'agents.view_performance', 'ranking.view_scores',
+      'ranking.view_history', 'agent_payment_accounts.view',
       'agent_payment_accounts.view_history', 'agent_payment_accounts.approve']
   };
 }

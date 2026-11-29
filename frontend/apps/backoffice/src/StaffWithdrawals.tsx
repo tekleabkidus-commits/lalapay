@@ -18,19 +18,19 @@ export const staffWithdrawalCopy={
   staleTitle:'Last known withdrawals',staleHelp:'These rows are retained from the displayed observation. A current scoped view is required for details.',
 };
 const family=(s:StaffState)=>s==='PAYOUT_CLAIMED'?'claims':s==='FROZEN_FOR_REVIEW'?'frozen':'active';
-export function StaffWithdrawals({view,copyPack}:{view?:StaffWindow|null;copyPack?:Partial<typeof staffWithdrawalCopy>}) {
+export function StaffWithdrawals({view,copyPack,listOnly=false}:{view?:StaffWindow|null;listOnly?:boolean;copyPack?:Partial<typeof staffWithdrawalCopy>}) {
   const t=createTranslator(staffWithdrawalCopy,copyPack),[key,setKey]=useState<keyof typeof staffWithdrawalWindows>('current');
   const current=view===undefined?staffWithdrawalWindows[key]:view;
   return <section id="staff-withdrawals" aria-label={t('title')} className="panel spaced-panel reason-catalog"><h2>{t('title')}</h2><p>{t('intro')}</p>
     {view===undefined&&<ChoiceField label={t('example')} value={key} options={Object.keys(staffWithdrawalWindows).map(k=>({value:k,label:t(k as keyof typeof staffWithdrawalWindows)}))} onChange={k=>setKey(Object.hasOwn(staffWithdrawalWindows,k)?k as keyof typeof staffWithdrawalWindows:'denied')}/>}
-    {scoped(current)?<Worklist key={JSON.stringify([current.tenant,current.staff,current.revision])} view={current} t={t}/>:<Notice title={t('unavailable')}>{t('deniedHelp')}</Notice>}</section>;
+    {scoped(current)?<Worklist key={JSON.stringify([current.tenant,current.staff,current.revision])} view={current} t={t} listOnly={listOnly}/>:<Notice title={t('unavailable')}>{t('deniedHelp')}</Notice>}</section>;
 }
-function Worklist({view,t}:{view:StaffWindow;t:ReturnType<typeof createTranslator<typeof staffWithdrawalCopy>>}) {
+function Worklist({view,t,listOnly}:{view:StaffWindow;listOnly:boolean;t:ReturnType<typeof createTranslator<typeof staffWithdrawalCopy>>}) {
   const [filter,setFilter]=useState('all'),[selected,setSelected]=useState<string|null>(null);
   const root=useRef<HTMLDivElement>(null),header=useRef<HTMLHeadingElement>(null),origin=useRef<string|null>(null);
   const rows=withdrawals(view).filter(({row})=>filter==='all'||filter===family(row.state));
   const subject=(r:typeof rows[number]['row'])=>JSON.stringify([r.reference,r.version,r.state,r.agent,r.agentRef]);
-  const detail=view.fresh&&selected?rows.find(({row})=>subject(row)===selected):undefined;
+  const detail=!listOnly&&view.fresh&&selected?rows.find(({row})=>subject(row)===selected):undefined;
   useLayoutEffect(()=>{
     if(selected&&!detail){setSelected(null);return;}
     if(detail){header.current?.focus();return;}
@@ -58,8 +58,8 @@ function Worklist({view,t}:{view:StaffWindow;t:ReturnType<typeof createTranslato
   return <div ref={root}><h3 ref={header} tabIndex={-1}>{t('list')}</h3>{observation}
     <ChoiceField label={t('filter')} value={filter} onChange={setFilter} options={(['all','active','claims','frozen'] as const).map(k=>({value:k,label:t(k)}))}/>
     {!view.fresh&&<Notice title={t('staleTitle')}>{t('staleHelp')}</Notice>}
-    {rows.length?<ResponsiveTable caption={t('list')} columns={[t('ref'),t('money'),t('assignee'),t('details')]} rows={rows.map(({row,amount,age})=>({
+    {rows.length?<ResponsiveTable caption={t('list')} columns={[t('ref'),t('money'),t('assignee'),...(listOnly?[]:[t('details')])]} rows={rows.map(({row,amount,age})=>({
       key:row.reference,cells:[<><strong>{row.reference}</strong><div><StatusBadge label={t(row.state)}/></div></>,
         <><strong>{amount}</strong><div>{t(row.method)}</div></>,<>{row.agentRef}<div>{t('version')} {row.version} · {t('redirects')} {row.redirects}</div><div>{t('stateAge')} · {t('minutes',{count:String(age)})}</div></>,
-        <Button data-withdrawal={row.reference} disabled={!view.fresh} aria-label={t('inspectRef',{ref:row.reference})} onClick={()=>{origin.current=row.reference;setSelected(subject(row));}}>{t('inspect')}</Button>]}))}/>:<p>{t('noRows')}</p>}</div>;
+        ...(listOnly?[]:[<Button data-withdrawal={row.reference} disabled={!view.fresh} aria-label={t('inspectRef',{ref:row.reference})} onClick={()=>{origin.current=row.reference;setSelected(subject(row));}}>{t('inspect')}</Button>])]}))}/>:<p>{t('noRows')}</p>}</div>;
 }
