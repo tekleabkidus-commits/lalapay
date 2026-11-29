@@ -2,3 +2,12 @@
 .staff-posted-ledger .posting-evidence-link { display: inline-flex; align-items: center; min-block-size: var(--target); min-inline-size: var(--target); }
 .staff-posted-ledger td button { overflow-wrap: normal; }
 .staff-posted-ledger td:nth-child(3), .staff-posted-ledger td:nth-child(4) { white-space: nowrap; }
+
+/* The tablet sidebar leaves too little room for six full ledger columns and expanded copy. */
+@media (min-width: 640px) and (max-width: 1023px) {
+  .staff-posted-ledger .table-frame :is(table, tbody, tr, td, caption, .card-label) { display: block; }
+  .staff-posted-ledger .table-frame thead { position: absolute; inline-size: 1px; block-size: 1px; clip-path: inset(50%); overflow: hidden; }
+  .staff-posted-ledger .table-frame tr { padding: .75rem 1rem; border-block-start: 1px solid var(--line); }
+  .staff-posted-ledger .table-frame td { padding: .375rem 0; border: 0; white-space: normal; }
+  .staff-posted-ledger .card-label { margin-block-end: .15rem; color: var(--muted); font-size: .75rem; font-weight: 650; }
+}

@@ -47,3 +47,16 @@ for(const width of [390,1280])test(`staff inspects posted evidence, reversals an
  expect(scan.violations.filter(v=>v.impact==='serious'||v.impact==='critical')).toEqual([]);
  expect(errors).toEqual([]);expect(calls).toEqual([]);
 });
+
+test('tablet staff ledger retains every field and open evidence with doubled copy',async({page})=>{
+ await page.setViewportSize({width:800,height:900});
+ await page.goto('http://127.0.0.1:4320/staff-posted-ledger.html');
+ const region=page.locator('#staff-posted-ledger');
+ await region.getByRole('button',{name:/Inspect Reversal/}).click();
+ await region.getByRole('link',{name:'EV-LOCAL-REVERSAL'}).click();
+ await expect(region.getByRole('heading',{name:'Supplied evidence metadata Supplied evidence metadata'})).toBeVisible();
+ await expect(region.getByText('Book balance after posting Book balance after posting',{exact:true}).last()).toBeVisible();
+ await expect(region.getByRole('button',{name:/Inspect original posting/})).toBeVisible();
+ expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
+ expect(await undersizedTargets(page)).toEqual([]);
+});
