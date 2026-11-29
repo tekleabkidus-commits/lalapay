@@ -10,6 +10,7 @@ use App\Kernel\Tenancy\TenantMismatchException;
 use App\Kernel\Tenancy\TenantScope;
 use Illuminate\Database\ConnectionResolver;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Pagination\LengthAwarePaginator;
 use Illuminate\Pagination\PaginationState;
 use Illuminate\Pagination\Paginator;
 use Illuminate\Database\PostgresConnection;
@@ -99,6 +100,29 @@ final class TenantPaginatorTest extends TestCase
         ProbeModel::query()->paginate();
     }
 
+    public function test_total_callback_is_withheld_if_page_resolution_ends_the_execution(): void
+    {
+        $this->context->bind(17);
+        $this->db->expects(self::never())->method('select');
+        Paginator::currentPageResolver(function (): int {
+            $this->context->clear();
+            return 1;
+        });
+        $this->expectException(MissingTenantContextException::class);
+        ProbeModel::query()->paginate(total: static fn () => self::fail('Total callback must be withheld.'));
+    }
+
+    public function test_size_callback_is_withheld_if_total_resolution_ends_the_execution(): void
+    {
+        $this->context->bind(17);
+        $this->db->expects(self::never())->method('select');
+        $this->expectException(MissingTenantContextException::class);
+        ProbeModel::query()->paginate(static fn () => self::fail('Size callback must be withheld.'), total: function (): int {
+            $this->context->clear();
+            return 0;
+        });
+    }
+
     public function test_grouped_count_requires_ownership_after_the_inner_query_compiles(): void
     {
         $this->context->bind(17);
@@ -118,6 +142,7 @@ final class TenantPaginatorTest extends TestCase
             $this->context->bind(17);
             return '/records';
         });
+        $this->app->bind(LengthAwarePaginator::class, static fn () => self::fail('Paginator factory must be withheld.'));
         $this->expectException(LogicException::class);
         $this->expectExceptionMessage('Tenant execution unit has ended.');
         ProbeModel::query()->paginate(total: 1);

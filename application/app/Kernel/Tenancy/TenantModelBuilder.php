@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Kernel\Tenancy;
 
+use Closure;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
 
@@ -50,11 +51,38 @@ class TenantModelBuilder extends Builder
     /** @param string|array<mixed> $columns */
     final public function paginate($perPage = null, $columns = ['*'], $pageName = 'page', $page = null, $total = null)
     {
+        $query = $this->paginationQuery();
+        $perPage = $this->guardPaginationCallback($query, $perPage);
+        $total = $this->guardPaginationCallback($query, $total);
+        return $query->duringPagination(fn () => parent::paginate($perPage, $columns, $pageName, $page, $total));
+    }
+
+    /**
+     * @param \Illuminate\Support\Collection<int, TModel> $items
+     * @param array<string, mixed> $options
+     * @return \Illuminate\Pagination\LengthAwarePaginator<int, TModel>
+     */
+    protected function paginator($items, $total, $perPage, $currentPage, $options)
+    {
+        // The path resolver runs after get() and before Laravel calls its paginator factory.
+        return $this->paginationQuery()->duringPagination(
+            fn () => parent::paginator($items, $total, $perPage, $currentPage, $options)
+        );
+    }
+
+    private function paginationQuery(): TenantQueryBuilder
+    {
         $query = $this->getQuery();
         if (!$query instanceof TenantQueryBuilder) {
             throw new \LogicException('Tenant pagination requires a tenant-aware query.');
         }
-        return $query->duringPagination(fn () => parent::paginate($perPage, $columns, $pageName, $page, $total));
+        return $query;
+    }
+
+    private function guardPaginationCallback(TenantQueryBuilder $query, mixed $option): mixed
+    {
+        if (!$option instanceof Closure) { return $option; }
+        return static fn (...$args) => $query->duringPagination(static fn () => $option(...$args));
     }
 
     final public function pluck($column, $key = null)
