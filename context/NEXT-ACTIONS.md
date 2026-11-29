@@ -3,12 +3,12 @@
 These are conditional actions from the saved handoffs, not new authorization or a claim that the original sessions are running.
 
 ## Supervisor
-- Verify actual local HEAD, remote and integration with the now-visible GitHub main; identify accepted baseline, actual owner/reviewer handles, target runner, provenance and branch/check policy. Record the evidence in the existing control workflow.
+- Use documentation merge 4572fbf as an ancestor, rebuild the SQLite index for the active clean commit, and read the affected workstream handoff. Obtain qualified architecture/security, database and infrastructure ownership and the target host evidence.
 - Resolve the source-owned E0 versus E1/E2 gate scope and record concrete PostgreSQL/TLS/store/role and environment choices before authorizing an actual database slice.
 - Preserve the bounded source baseline; do not adopt candidates or dispatch E1 on the basis of documentation alone.
 
 ## Engineering E0
-- Until external facts exist, only focused local checks or source-consistent preparations with direct E0 payoff. Avoid broad reruns, generic infrastructure and recapture of immutable packages.
+- Continue scoped role separation, TLS/store and lifecycle preparations for the selected PostgreSQL 17.12 fixture, retaining the denial of material-bearing execution until qualified approval. Avoid broad reruns, generic infrastructure and recapture of immutable packages.
 - Once authorized, perform one minimal application-to-disposable-PostgreSQL slice using existing contracts: fresh/repeated foundation migrations, role restrictions, transaction commit/rollback, correlated state/audit/outbox evidence; preserve exact environment and review evidence.
 - Later, separately authorize target-compatible health/deployment and N−1 rehearsal. See [r2 assessment](../work/FOUNDATION-EXIT-ASSESSMENT-r2.md).
 
