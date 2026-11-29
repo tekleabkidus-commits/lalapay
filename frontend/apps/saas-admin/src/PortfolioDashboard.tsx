@@ -1,6 +1,7 @@
 import React from 'react';
 import {ChoiceField, StatusBadge, Tabs} from '@lalapay/design-system';
 import {createTranslator} from '@lalapay/shared-utils';
+import {activityHistory, circuitObservation} from './attention';
 import {portfolioExamples} from './portfolio-fixtures';
 import {catalog, displayValue, hasPortfolioAccess, portfolioReport, type Family, type PortfolioObservation, type PortfolioView} from './portfolio';
 
@@ -11,6 +12,11 @@ export const portfolioCopy = {
   missing:'The requested portfolio observation is unavailable.', population:'Certified production integrations · sandbox excluded',
   mapping:'Exclusion mapping', filters:'Filters', basis:'Basis', source:'Source', data:'Last verified', audit:'Example audit reference',
   coverage:'Source coverage', complete:'Complete', incomplete:'Incomplete', unconfiguredCoverage:'Source unconfigured',
+  attention:'Attention', lastActivity:'Last production request', noActivity:'No qualifying requests through the verified cutoff',
+  lastActivityBasis:'Latest creation of a production player deposit or withdrawal for each permitted tenant, through the UTC cutoff. Earlier requests can precede the displayed interval.',
+  activitySource:'Production player-request history', noActivityPartial:'The last verified history contained no qualifying request.',
+  sourceMissing:'Activity feed unavailable.', circuitTitle:'Aggregate provider health', openCircuits:'Open provider circuits',
+  circuitSource:'Health Center provider circuit observation', circuitGrade:'P2 · Urgent during business hours', circuitMissing:'Aggregate circuit observation unavailable.',
   expectedSource:'Expected source', currencyExample:'Local currency-group examples. V1 enables ETB.',
   observed:'Observed', period:'UTC interval (start included, end excluded)', instant:'UTC cutoff', day:'Daily grouping', month:'Monthly grouping',
   available:'Available', stale:'Stale', unavailable:'Unavailable', unconfigured:'Not configured', noTimestamp:'No verified timestamp',
@@ -48,6 +54,43 @@ function Report({report,t,pack}: {report:PortfolioObservation;t:Translator;pack:
     })}</div>
   </div>;
 }
+function AttentionPanel({view,t}: {view:PortfolioView;t:Translator}) {
+  const activity = activityHistory(view);
+  const showHealth = view.grants.includes('saas.health.view');
+  const circuit = circuitObservation(view);
+  return <>
+    <h3>{t('lastActivity')}</h3><p>{t('lastActivityBasis')}</p>
+    {activity ? <>
+      <p>{t('filters')} · {t('population')} · {t('mapping')} {activity.report.mapping} · {t(activity.report.granularity)}</p>
+      <p>{t('period')} <Instant value={activity.report.from}/> – <Instant value={activity.report.to}/></p>
+      <p>{t('instant')} <Instant value={activity.report.to}/> · {t('observed')} <Instant value={activity.report.observedAt}/>
+        {' · '}{t('audit')} {activity.report.audit}</p>
+      <div className="portfolio-grid">{activity.results.map(({alias,row}) =>
+        <article key={alias} className="portfolio-card" aria-label={alias}>
+          <h4>{alias}</h4>
+          {!row ? <p>{t('sourceMissing')}</p> : row.availability === 'UNAVAILABLE' ? <>
+            <StatusBadge label={t('unavailable')} tone="warning"/>
+            <p>{t(row.reason === 'MISSING_CLASSIFICATION' ? 'classification' : 'sourceMissing')}</p>
+            <p>{t('diagnostic')} {row.diagnostic}</p>
+          </> : <>
+            <StatusBadge label={t(row.availability === 'STALE' ? 'stale' : 'available')} tone={row.availability === 'STALE' ? 'warning' : 'neutral'}/>
+            <p>{row.value !== null ? <Instant value={row.value}/> : t(row.availability === 'STALE' ? 'noActivityPartial' : 'noActivity')}</p>
+            <p>{t('coverage')} · {t('complete')}</p>
+            <p>{t('source')} · {t('activitySource')} · {row.revision}</p>
+            <p>{t('data')} <Instant value={row.dataAsOf!}/></p>
+          </>}
+        </article>)}</div>
+    </> : <p>{t('missing')}</p>}
+    {showHealth && <section aria-label={t('circuitTitle')}><h3>{t('circuitTitle')}</h3>
+      {circuit ? <>
+        <p>{t('openCircuits')} · {circuit.count} · {t('circuitGrade')}</p>
+        <p>{t('filters')} · {t('population')} · {t('mapping')} {view.mapping}</p>
+        <p>{t('source')} · {t('circuitSource')} · {circuit.revision} · {t('audit')} {circuit.audit}</p>
+        <p>{t('data')} <Instant value={circuit.dataAsOf}/> · {t('observed')} <Instant value={view.observedAt}/></p>
+      </> : <p>{t('circuitMissing')}</p>}
+    </section>}
+  </>;
+}
 export function PortfolioDashboard({view,example,onExample,copyPack={}}: {
   view:PortfolioView|null; example?:Example; onExample:(value:Example)=>void; copyPack?:PortfolioPack;
 }) {
@@ -62,6 +105,7 @@ export function PortfolioDashboard({view,example,onExample,copyPack={}}: {
     {example && <ChoiceField label={t('sample')} value={example} onChange={v => onExample(v as Example)}
       options={(Object.keys(portfolioExamples) as Example[]).map(key=>({value:key,label:t(key)}))}/>}
     {families.length ? <Tabs key={JSON.stringify([view?.operator,view?.revision,view?.from,view?.to,families])} label={t('view')}
-      items={families.map(family => ({id:family, label:t(family), content:panel(family)}))}/> : <p>{t('access')}</p>}
+      items={[...families.map(family => ({id:family, label:t(family), content:panel(family)})),
+        ...(hasPortfolioAccess(view,'operational') ? [{id:'attention',label:t('attention'),content:<AttentionPanel view={view} t={t}/>}] : [])]}/> : <p>{t('access')}</p>}
   </section>;
 }

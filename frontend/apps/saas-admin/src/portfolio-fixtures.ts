@@ -1,3 +1,4 @@
+import {attentionExamples} from './attention-fixtures';
 import {catalog, type MetricId, type PortfolioObservation, type PortfolioRow, type PortfolioView} from './portfolio';
 
 const scope = {operator:'sample-portfolio-operator', revision:'portfolio-1', observedAt:'2026-09-09T09:00:00Z',
@@ -27,10 +28,12 @@ const commercial: PortfolioObservation = {...scope, family:'commercial', audit:c
 };
 const ops = ['saas.business_metrics.view','cross_tenant.health'];
 const billing = ['saas.commercial_metrics.view','cross_tenant.business_metrics'];
-const current: PortfolioView = {...scope, realm:'saas', fresh:true, scales:[{currency:'ETB',minorUnits:2},{currency:'USD',minorUnits:2}], grants:[...ops,...billing], operational, commercial};
+const attention = attentionExamples(scope);
+const current: PortfolioView = {...scope, realm:'saas', fresh:true, scales:[{currency:'ETB',minorUnits:2},{currency:'USD',minorUnits:2}], grants:[...ops,...billing,'saas.health.view'], operational, commercial,
+  activityTenants:attention.tenants, activity:attention.activity, circuits:attention.circuits};
 export const portfolioExamples = {
   current, operationalOnly:{...current, grants:ops}, commercialOnly:{...current, grants:billing},
-  coverageGap:{...current, operational:{...operational, sources:[], rows:operational.rows.map(row => ({...row, availability:'UNAVAILABLE' as const,
+  coverageGap:{...current, activity:attention.coverageGap, operational:{...operational, sources:[], rows:operational.rows.map(row => ({...row, availability:'UNAVAILABLE' as const,
     value:null, dataAsOf:null, source:null, coverage:'incomplete' as const, reason:'classification' as const, diagnostic:'DEMO-DIAG-013'}))}},
   denied:{...current, grants:[]},
 } satisfies Record<string, PortfolioView>;

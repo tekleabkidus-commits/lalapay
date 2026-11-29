@@ -22,6 +22,8 @@ for(const app of ['backoffice','saas-admin','iframe-checkout'])for(const width o
   const portfolio=page.getByRole('region',{name:doubled('Business performance'),exact:true});
   await expect(portfolio.getByRole('combobox',{name:doubled('Portfolio example')})).toBeVisible();
   await expect(portfolio.getByRole('heading',{name:doubled('Onboarded tenants'),exact:true})).toBeVisible();
+  await portfolio.getByRole('tab',{name:doubled('Attention'),exact:true}).click();
+  await expect(portfolio.getByRole('heading',{name:doubled('Last production request'),exact:true})).toBeVisible();
   await portfolio.getByRole('tab',{name:doubled('Commercial performance')}).click();
   await expect(portfolio.getByRole('heading',{name:doubled('Monthly recurring revenue'),exact:true})).toBeVisible();
   await page.getByRole('button',{name:doubled('Refresh fixture'),exact:true}).click();await expect(page.getByRole('status')).toHaveText(doubled('Fixture reviewed. No data source was queried.'));

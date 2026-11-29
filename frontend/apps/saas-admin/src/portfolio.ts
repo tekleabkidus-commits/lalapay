@@ -1,3 +1,4 @@
+import type {ActivityReport, ActivityTenant, CircuitReport} from './attention';
 import {compareUtcTimestamps, formatMoney, tryFormatTimestamp} from '@lalapay/shared-utils';
 
 export type Family = 'operational' | 'commercial';
@@ -33,10 +34,20 @@ export interface PortfolioRow {
   source: {name:string; revision:string} | null;
   reason?: 'classification' | 'billing'; diagnostic?: string;
 }
-export interface PortfolioObservation extends Pick<PortfolioScope,'operator'|'revision'|'observedAt'|'population'|'mapping'|'from'|'to'|'granularity'> {
+export type ReportScope = Pick<PortfolioScope,'operator'|'revision'|'observedAt'|'population'|'mapping'|'from'|'to'|'granularity'>;
+export function sameReportScope(view: PortfolioScope, report: ReportScope) {
+  return (['operator','revision','observedAt','from','to','granularity','population','mapping'] as const).every(key => report[key] === view[key]);
+}
+export interface PortfolioObservation extends ReportScope {
   family: Family; audit: string; sources: readonly {name:string; revision:string; dataAsOf:string}[]; rows: readonly PortfolioRow[];
 }
-export interface PortfolioView extends PortfolioScope {operational?: PortfolioObservation; commercial?: PortfolioObservation}
+export interface PortfolioView extends PortfolioScope {
+  operational?: PortfolioObservation;
+  commercial?: PortfolioObservation;
+  activityTenants?: readonly ActivityTenant[];
+  activity?: ActivityReport;
+  circuits?: CircuitReport;
+}
 const grants = {
   operational: ['saas.business_metrics.view','cross_tenant.health'],
   commercial: ['saas.commercial_metrics.view','cross_tenant.business_metrics'],
@@ -93,7 +104,7 @@ export function portfolioReport(view: PortfolioView | null, family: Family) {
   const report = view[family];
   if (!report || report.family !== family || !safeId(report.audit, family === 'operational' ? /^DEMO-AUD-O-[0-9]{3}$/ : /^DEMO-AUD-C-[0-9]{3}$/)
     || !Array.isArray(report.sources) || !Array.isArray(report.rows) || !report.rows.length
-    || (['operator','revision','observedAt','from','to','granularity','population','mapping'] as const).some(key => report[key] !== view[key])) return null;
+    || !sameReportScope(view, report)) return null;
   if (!Array.isArray(view.scales) || ![...view.scales].every(item => item && safeId(item.currency,/^[A-Z]{3}$/)
     && Number.isInteger(item.minorUnits) && item.minorUnits >= 0 && item.minorUnits <= 4)
     || new Set(view.scales.map(item => item.currency)).size !== view.scales.length) return null;
