@@ -86,3 +86,26 @@ for (const width of [390, 800, 1280]) {
     expect({errors, requests}).toEqual({errors: [], requests: []});
   });
 }
+
+for (const width of [320, 390]) {
+  test(`checkout withdrawal options fit the native control at ${width}px`, async ({page}) => {
+    await page.setViewportSize({width, height: 844});
+    await page.goto('http://127.0.0.1:4313/');
+    const chooser = page.getByRole('combobox', {name: 'Review session state'});
+    for (const label of ['Finding an agent', 'Withdrawal processing']) {
+      await chooser.selectOption({label});
+      const fits = await chooser.evaluate(select => {
+        const control = select as HTMLSelectElement;
+        const styles = getComputedStyle(control);
+        const canvas = document.createElement('canvas').getContext('2d')!;
+        canvas.font = styles.font;
+        const textWidth = canvas.measureText(control.selectedOptions[0].text).width;
+        // Keep room for the native dropdown arrow in addition to the computed padding.
+        const availableWidth = control.clientWidth - parseFloat(styles.paddingLeft) - parseFloat(styles.paddingRight) - 24;
+        return textWidth <= availableWidth;
+      });
+      expect(fits).toBe(true);
+      await expect(page.getByRole('heading', {name: label === 'Finding an agent' ? label : 'Your withdrawal is being processed'})).toBeVisible();
+    }
+  });
+}
