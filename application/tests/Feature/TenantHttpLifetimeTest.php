@@ -4,14 +4,17 @@ declare(strict_types=1);
 
 namespace Tests\Feature;
 
+use App\Kernel\Http\RequestTenantScope;
 use App\Kernel\Http\ResponseData;
 use App\Kernel\Http\SuccessResponse;
+use App\Kernel\Http\TenantHttpKernel;
 use App\Kernel\Tenancy\TenantContext;
 use Illuminate\Contracts\Http\Kernel;
 use Illuminate\Foundation\Events\Terminating;
 use Illuminate\Foundation\Http\Events\RequestHandled;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
+use PHPUnit\Framework\Attributes\DataProvider;
 use Tests\TestCase;
 
 final class TenantHttpLifetimeTest extends TestCase
@@ -77,6 +80,64 @@ final class TenantHttpLifetimeTest extends TestCase
         self::assertNotSame($owner, $this->app->make(TenantContext::class));
     }
 
+    public static function cleanupOrders(): iterable
+    {
+        yield 'terminate the original' => [false];
+        yield 'terminate the copy' => [true];
+    }
+
+    #[DataProvider('cleanupOrders')]
+    public function test_termination_closes_all_copies_and_the_retained_container_request(bool $terminateCopy): void
+    {
+        $kernel = $this->app->make(Kernel::class);
+        $request = Request::create('/internal/health');
+        $response = $kernel->handle($request);
+        self::assertSame(403, $response->getStatusCode());
+        $copy = $request->duplicate();
+        $retained = $copy->duplicate();
+        $context = $this->app->make(TenantContext::class);
+        $bound = $context->bind(17);
+        $this->app->instance('request', $retained);
+        $this->app['events']->listen(Terminating::class, function () use ($retained, $context, $bound): void {
+            $this->app->forgetScopedInstances();
+            self::assertSame($context, $this->app->make(TenantContext::class));
+            self::assertSame($bound, RequestTenantScope::context($retained)->current());
+        });
+        $kernel->terminate($terminateCopy ? $copy : $request, $response);
+        self::assertNull($context->currentOrNull());
+        foreach ([$request, $copy, $retained] as $alias) {
+            self::assertNull(RequestTenantScope::context($alias));
+        }
+        $this->app->forgetScopedInstances();
+        $fresh = $this->app->make(TenantContext::class);
+        self::assertNotSame($context, $fresh);
+        self::assertNull($fresh->currentOrNull());
+    }
+
+    public function test_late_cleanup_of_a_sibling_preserves_the_binding_of_a_reused_request(): void
+    {
+        // A retained middleware object must still install a fresh scope per invocation.
+        $this->app->instance(RequestTenantScope::class, $this->app->make(RequestTenantScope::class));
+        $kernel = $this->app->make(Kernel::class);
+        $request = Request::create('/internal/health');
+        $response = $kernel->handle($request);
+        $reused = $request->duplicate();
+        $sibling = $request->duplicate();
+        $context = $this->app->make(TenantContext::class);
+        $first = $context->bind(17);
+        $kernel->terminate($request, $response);
+
+        $next = $kernel->handle($reused);
+        self::assertSame(403, $next->getStatusCode());
+        self::assertSame($context, RequestTenantScope::context($reused));
+        $second = $context->bind(17);
+        self::assertNotSame($first, $second);
+        TenantHttpKernel::releaseRequestScope($sibling);
+        self::assertSame($second, $context->currentOrNull());
+        $kernel->terminate($reused, $next);
+        self::assertNull($context->currentOrNull());
+    }
+
     public function test_escaped_handle_and_termination_errors_release_context(): void
     {
         $context = $this->app->make(TenantContext::class);
@@ -87,17 +148,22 @@ final class TenantHttpLifetimeTest extends TestCase
         });
         foreach ([RequestHandled::class, Terminating::class] as $event) {
             $error = new \RuntimeException('Synthetic lifecycle failure');
-            $this->app['events']->listen($event, static function () use ($error, $context): never {
+            $request = Request::create('/__test/lifetime');
+            $copy = null;
+            $this->app['events']->listen($event, static function () use ($error, $context, $request, &$copy): never {
+                $copy = $request->duplicate();
+                self::assertSame($context, RequestTenantScope::context($copy));
                 self::assertSame(17, $context->current()->value);
                 throw $error;
             });
-            $request = Request::create('/__test/lifetime');
             try {
                 $response = $kernel->handle($request);
                 $kernel->terminate($request, $response);
                 self::fail('Expected lifecycle failure');
             } catch (\RuntimeException $thrown) { self::assertSame($error, $thrown); }
             self::assertNull($context->currentOrNull());
+            self::assertInstanceOf(Request::class, $copy);
+            self::assertNull(RequestTenantScope::context($copy));
             $this->app['events']->forget($event);
         }
     }

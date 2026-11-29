@@ -10,13 +10,16 @@ use Illuminate\Http\Request;
 use Symfony\Component\HttpFoundation\Response;
 
 /** Holds the request's execution context through response sending and termination. */
-final readonly class RequestTenantScope
+final class RequestTenantScope
 {
-    public function __construct(private TenantContext $context) {}
+    private ?TenantContext $context;
+
+    public function __construct(TenantContext $context) { $this->context = $context; }
 
     public function handle(Request $request, Closure $next): Response
     {
-        $request->attributes->set(self::class, $this);
+        // Each invocation owns one marker. Laravel request copies share that marker.
+        $request->attributes->set(self::class, clone $this);
         return $next($request);
     }
 
@@ -28,7 +31,11 @@ final readonly class RequestTenantScope
 
     public static function release(Request $request): void
     {
-        self::context($request)?->clear();
+        $scope = $request->attributes->get(self::class);
+        if ($scope instanceof self) {
+            $scope->context?->clear();
+            $scope->context = null;
+        }
         $request->attributes->remove(self::class);
     }
 }
