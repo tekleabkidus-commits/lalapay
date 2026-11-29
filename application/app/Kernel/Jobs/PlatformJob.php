@@ -1,0 +1,65 @@
+<?php
+
+declare(strict_types=1);
+
+namespace App\Kernel\Jobs;
+
+use App\Kernel\Tenancy\TenantAwareJob;
+use App\Kernel\Tenancy\TenantId;
+use Illuminate\Contracts\Queue\ShouldQueueAfterCommit;
+use InvalidArgumentException;
+
+/** Tenant-scoped commands from an owning producer. Queue configuration and dispatch remain owner decisions. */
+abstract readonly class PlatformJob implements ShouldQueueAfterCommit
+{
+    protected const int SCHEMA_VERSION = 0;
+
+    /** @var array<string, string> Map each owner-declared identifier to int or string. */
+    protected const array IDENTIFIER_TYPES = [];
+
+    public int $tenantId;
+
+    /** @var array<string, int|string> */
+    public array $identifiers;
+
+    /** @param array<string, mixed> $identifiers */
+    final public function __construct(int $tenantId, array $identifiers = [])
+    {
+        if (static::SCHEMA_VERSION < 1 || count($identifiers) !== count(static::IDENTIFIER_TYPES)) {
+            throw new InvalidArgumentException('Invalid tenant job payload.');
+        }
+        foreach (static::IDENTIFIER_TYPES as $name => $type) {
+            $value = $identifiers[$name] ?? null;
+            if ($name === 'tenant_id' || $name === 'schema_version' ||
+                ! match ($type) { 'int' => is_int($value), 'string' => is_string($value), default => false }) {
+                throw new InvalidArgumentException('Invalid tenant job identifier.');
+            }
+        }
+        $this->tenantId = TenantId::fromInt($tenantId)->value;
+        /** @var array<string, int|string> $identifiers */
+        $this->identifiers = $identifiers;
+    }
+
+    /** @return array<string, int|string> */
+    final public function __serialize(): array
+    {
+        return ['tenant_id' => $this->tenantId, 'schema_version' => static::SCHEMA_VERSION, ...$this->identifiers];
+    }
+
+    /** @param array<string, mixed> $payload */
+    final public function __unserialize(array $payload): void
+    {
+        if (! is_int($payload['tenant_id'] ?? null) || ($payload['schema_version'] ?? null) !== static::SCHEMA_VERSION) {
+            throw new InvalidArgumentException('Invalid tenant job envelope.');
+        }
+        $tenantId = $payload['tenant_id'];
+        unset($payload['tenant_id'], $payload['schema_version']);
+        $this->__construct($tenantId, $payload);
+    }
+
+    /** @return list<class-string<TenantAwareJob>> */
+    final public function middleware(): array
+    {
+        return [TenantAwareJob::class];
+    }
+}
