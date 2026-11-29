@@ -1,0 +1,17 @@
+# E0.04 metadata-only migration wrapper review
+
+Implementation b63dba579f1737fbe93282ee66cb8b1a2d54d016 and follow-up b2a3dc97d47fa635b059ea39068ab6d52a5dee05 passed scoped independent review against e4f055faa984db35298cdfa752c94a5fa1c783f5. The final handoff is f2a2c119eddbfafb1c17400c8675b2360307b51f.
+
+Spec §29.15 and database/11 §§3 and 5 assign TOLERATE to reader compatibility, ENABLE to enabling writers after fleet-wide rollout, and CONTRACT to later schema cleanup when required. The existing E0.04 verifier supports metadata-only gates for the first two of those phases. A reference to fleet evidence is required for ENABLE. Checking that the reference is declared establishes only its presence.
+
+The baseline accepted empty TOLERATE SQL and emitted a native wrapper that passed it to Laravel Connection::unprepared. An independent test called the actual Migrator::runMethod through a test subclass, using the locked PostgresConnection and a disconnected PDO double. For the empty buffer the double called PHP 8.3.30's PDO::exec and observed ValueError. No connection was opened. The first revision's phase-specific wrappers removed that call, but the verifier continued to accept an empty CONTRACT despite its SQL-dispatching wrapper. This was also reproduced with a comments-and-delimiters-only CONTRACT. The follow-up rejects both with MIG000 and accepts ordinary, declared cleanup with its required release/telemetry evidence.
+
+At the final implementation, empty TOLERATE and a nested-comment/empty-statement ENABLE reached up() successfully without sending any buffer to PDO. Changed or missing companions stopped the wrapper; the CLI rejected a changed companion even when accompanied by an updated metadata hash and the original wrapper. It rejected SQL-bearing gate files and missing ENABLE fleet evidence. An independent dispatch of each of the four existing EXPAND wrappers passed one buffer of its original companion length to the recording PDO. Each generated or tracked wrapper retained the forward-only down() exception and Laravel restored the resolver's previous default after dispatch. There were 31 passing independent comparisons and 38 passing repository tooling tests on the final revision. The CLI accepted the four tracked migrations and the one checked-in example.
+
+The surrounding Laravel migrator can resolve a connection, transact and update its migration ledger. This evidence concerns the inspected wrapper methods and classification only. Actual PostgreSQL execution, fleet rollout, recovery, AC05, G004 and stage acceptance remain open.
+
+## Combined backend
+
+Combined revision b588041098816b10376a9fe431f99b54c069881c has application tree 5cfc8d0c14578c4978222624578945ae0bb0d3d9. The reviewed migration tooling matches the E0.04 handoff, and the application's database/migrations tree remains 40300d57b6e53c0425cab7f568a004eb930b438b from the baseline. The E0.03 PHP sources, boot configuration, new test and Composer lock matched their reviewed handoff. An isolated checkout passed all 506 PHPUnit tests with 4,911 assertions, all 38 migration unit tests, the 28-check actual HTTP/Artisan environment matrix and the 31-check migration dispatch/CLI matrix.
+
+All 41 pinned local workflow commands passed on final handoff f2a2c11. The historical archive comparison retained its skip. Verified command-log manifest SHA-256 5e4cfab854c679fa41515b333986b54b0bef6d0e077586aaf5999ef3ff52d782.
