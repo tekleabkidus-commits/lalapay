@@ -5,9 +5,12 @@ import {depositWindows} from './staff-deposit-fixtures';
 import {canReadDeposits,depositRows,utc,type DepositWindow} from './staff-deposit-projection';
 
 const copy={
-  title:'Deposits',description:'Review pending deposits and completed confirmations for the sample tenant.',
+  title:'Deposits',description:'Review pending and closed deposits for the sample tenant.',
   example:'Deposit worklist example',current:'Current sample',stale:'Last known sample',empty:'Empty worklist',
-  history:'Completed deposit history',timeline:'Recorded history',historyListOnly:'History with limited detail access',historyOrdinary:'History without customized deposit access',
+  closed:'Expired and payment-not-found history',expiredOnly:'Expired deposits only',closedListOnly:'Closed deposits with list access only',
+  closedStale:'Last known closed deposits',EXPIRED:'Expired',PAYMENT_NOT_FOUND:'Payment not found',noCredit:'Closed without a confirmed credit',
+  expiredHelp:'The payment window ended before a submission was accepted.',missingHelp:'A payment-not-found decision was recorded after submission.',
+  windowEnded:'Payment window ended',history:'Completed deposit history',timeline:'Recorded history',historyListOnly:'History with limited detail access',historyOrdinary:'History without customized deposit access',
   historyStale:'Last known history',customDetailsRestricted:'Customized deposit detail access is required for adjusted receipts.',
   adjustment:'Confirmation type',allTypes:'All confirmation types',NONE:'Exact',DOWNWARD:'Downward adjustment',UPWARD:'Upward adjustment',
   listOnly:'List access only',denied:'Access removed',unavailable:'Deposit worklist unavailable',
@@ -22,7 +25,7 @@ const copy={
 };
 type Translate=ReturnType<typeof createTranslator<typeof copy>>;
 type Scenario=keyof typeof depositWindows;
-const states=['all','AWAITING_PAYMENT','PAYMENT_SUBMITTED','CONFIRMED'] as const;
+const states=['all','AWAITING_PAYMENT','PAYMENT_SUBMITTED','CONFIRMED','EXPIRED','PAYMENT_NOT_FOUND'] as const;
 function Timestamp({at}:{at:string}) {
   return <time dateTime={at}>{utc(at)} UTC</time>;
 }
@@ -70,7 +73,7 @@ function Worklist({view,t}:{view:DepositWindow;t:Translate}) {
       <StatusBadge label={t(row.state)}/>{observation}
       <dl className="reason-facts">
         <div><dt>{t('requested')}</dt><dd>{requested}</dd></div>
-        <div><dt>{t('confirmed')}</dt><dd>{confirmed??t('notConfirmed')}</dd></div>
+        <div><dt>{t('confirmed')}</dt><dd>{confirmed??t(row.closure?'noCredit':'notConfirmed')}</dd></div>
         {row.receipt&&<div><dt>{t('adjustment')}</dt><dd>{t(row.receipt.customization)}</dd></div>}
         <div><dt>{t('method')}</dt><dd>{t(row.method)}</dd></div>
         <div><dt>{t('agent')}</dt><dd>{row.agentRef}</dd></div>
@@ -78,9 +81,12 @@ function Worklist({view,t}:{view:DepositWindow;t:Translate}) {
         {row.deadline&&<div><dt>{t(row.state==='AWAITING_PAYMENT'?'paymentDeadline':'submissionDeadline')}</dt>
           <dd><Timestamp at={row.deadline}/></dd></div>}
       </dl>
+      {row.closure&&<p>{t(row.state==='EXPIRED'?'expiredHelp':'missingHelp')}</p>}
       <h4>{t('timeline')}</h4><ol>
         <li>{t('assigned')} · <Timestamp at={row.assignedAt}/></li>
         {row.submittedAt&&<li>{t('submitted')} · <Timestamp at={row.submittedAt}/></li>}
+        {row.closure?.paymentDeadline&&<li>{t('windowEnded')} · <Timestamp at={row.closure.paymentDeadline}/></li>}
+        {row.closure&&<li>{t(row.closure.state)} · <Timestamp at={row.closure.at}/></li>}
         {row.receipt&&<li>{t('final')} · <Timestamp at={row.receipt.at}/></li>}
       </ol>
       <Button onClick={()=>setSelected(null)}>{t('back')}</Button>
@@ -97,7 +103,7 @@ function Worklist({view,t}:{view:DepositWindow;t:Translate}) {
       <ResponsiveTable caption={t('list')} columns={[t('reference'),t('requested'),t('confirmed'),t('agent'),t('timing'),t('details')]}
         rows={rows.map(({row,requested,confirmed,detailsAvailable})=>({key:row.reference,cells:[
           <><strong>{row.reference}</strong><div><StatusBadge label={t(row.state)}/></div></>,
-          <>{requested}<div>{t(row.method)}</div></>,<>{confirmed??t('notConfirmed')}{row.receipt&&<div>{t(row.receipt.customization)}</div>}</>,
+          <>{requested}<div>{t(row.method)}</div></>,<>{confirmed??t(row.closure?'noCredit':'notConfirmed')}{row.receipt&&<div>{t(row.receipt.customization)}</div>}</>,
           <>{row.agentRef}<div>{row.maskedPlayer}</div></>,
           row.deadline ? <>{t(row.state==='AWAITING_PAYMENT'?'paymentDeadline':'submissionDeadline')}<div><Timestamp at={row.deadline}/></div></> : t('noTimer'),
           <Button data-deposit={row.reference} disabled={!detailsAvailable} aria-label={t('inspectRef',{ref:row.reference})}

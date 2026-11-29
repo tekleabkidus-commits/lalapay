@@ -1,6 +1,7 @@
 import React, {useEffect, useRef, useState} from 'react';
 import {Button, ChoiceField} from '@lalapay/design-system';
 import {formatMoney, formatTimestamp} from '@lalapay/shared-utils';
+import {instructionsPublicReference} from './deposit-preview';
 import {appCopy} from './app-copy';
 
 const snapshot = {
@@ -71,6 +72,7 @@ export function DepositInstructions({t, showSubmitted, showExpired}: {
     </> : <>
       <p>{t('sampleInstructionsNotice')}</p>
       <dl className="withdrawal-times">
+        <div><dt>{t('publicDepositReference')}</dt><dd>{instructionsPublicReference}</dd></div>
         <div><dt>{t('depositMethodLabel')}</dt><dd>{snapshot.method}</dd></div>
         <div><dt>{t('instructionAmount')}</dt><dd>{formatMoney(snapshot.amount, snapshot.currency)}</dd></div>
         <div><dt>{t('sampleHolder')}</dt><dd>{snapshot.holder}</dd></div>

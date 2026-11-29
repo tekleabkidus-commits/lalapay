@@ -1,0 +1,13 @@
+# E0.05 deferred tenant cursor review
+
+Scoped implementation PASS at 8798ba3df486b76163bd0180fedcb98b14726b64. Handoff 207281739cbaa6b0be9479c6ae17920dd76412e2 changes only E0.05 execution evidence. Baseline fe1ccd7c2701e15996f7adbed3956a5de241e265.
+
+Backend/07 §§3–4, 6 and 15 tie model reads to the current tenant execution. An equal tenant number rebound in a new execution has a distinct lifetime. The reviewer checked the scope placement against the locked Eloquent and query builder implementations and the E0.05 candidate packet with SHA-256 00c8011019f1e0558db9b4609e1aabd18e2e0639703c61135d055d68fb94fd23.
+
+At a4547a9 the raw query checked the binding before fetching or returning a row, but the Eloquent builder subsequently hydrates the model and applies a separate afterQuery projection. The reviewer identified a gap when the binding ended inside that transformation. The revised lazy collection checks ownership on iteration and publication through the native Eloquent map/filter chain. The developer's regression covers the Eloquent afterQuery callback. The reviewer separately verified that ending the binding in the native retrieved event prevents the first model from being returned. A further test made two successful traversals of one cursor, combining raw and model filters and the primary connection preference, checking hydrated model keys, dirty state and tenant SQL bindings.
+
+In a dedicated worktree with freshly installed locked dependencies on PHP 8.3.30, all 445 PHPUnit tests passed with 4,415 assertions. Focused cursor tests passed eight cases and 24 assertions. Two reviewer tests passed 15 assertions. PHPStan, the architecture checker and source standards passed. All cursor tests used an instrumented connection with inert rows. Database execution, server-side cursor/transaction isolation, physical locks, tenant database qualification and financial effects remain unverified. This disposition covers the native model cursor and its scoped base query. A previously authorized materialized result is outside the lazy-read guard.
+
+All 41 local workflow commands passed on the final handoff. The historical baseline comparison retained its skip. Verified command-log manifest SHA-256 d4e2d17a7b2cceec0b6305facaf240ca3d3c8be199c1021ce9631198e3c25df9.
+
+The merged backend tree at 2cb0e9da175b042045f2d3e51767a156cd4ed1b2 was e0de6b68826a5dfd6d4c6063fc3a6d2a401f341c, identical to the reviewed code. A separate installation repeated the full suite (445 tests, 4,415 assertions) and separate projection and retrieved event probes (two tests, 15 assertions). The combined review covered the backend.

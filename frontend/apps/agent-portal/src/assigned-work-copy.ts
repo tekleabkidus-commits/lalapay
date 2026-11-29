@@ -1,5 +1,6 @@
 export const assignedWorkCopy = {
   heading:'Assigned work', intro:'Review synthetic assignments for the current example agent.', example:'Queue example',
+  firstWindow:'Deposit assignments at 10:01 UTC',laterWindow:'Deposit assignments at 10:15 UTC',
   current:'Current assignments', empty:'Empty assignments', stale:'Last known assignments', unbound:'Unbound agent', removed:'Access removed',
   workType:'Work type', deposits:'Deposits', withdrawals:'Withdrawals', depositStatus:'Deposit status', paymentMethod:'Payment method',
   allStatuses:'All active statuses', allMethods:'All methods', bank:'Bank transfer', wallet:'Mobile money',
