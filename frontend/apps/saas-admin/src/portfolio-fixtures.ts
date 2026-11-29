@@ -15,7 +15,7 @@ const operational: PortfolioObservation = {...scope, family:'operational', audit
   observed('onboarded_tenant_count',lifecycle,'4'), observed('active_tenant_count',requests,'1'),
   observed('transaction_count',requests,'2','deposit'), observed('transaction_count',requests,'0','withdrawal'),
   observed('requested_amount',requests,'100000.00','deposit','ETB'),
-  {...observed('requested_amount',savedRequests,'70.25','deposit','USD'), availability:'STALE'},
+  {...observed('requested_amount',savedRequests,'00070.25','deposit','USD'), availability:'STALE'},
   observed('requested_amount',requests,'0.00','withdrawal','ETB'), observed('finalized_count',statements,'4','withdrawal'),
   observed('confirmed_amount',statements,'8000.00','withdrawal','ETB'),
 ]};

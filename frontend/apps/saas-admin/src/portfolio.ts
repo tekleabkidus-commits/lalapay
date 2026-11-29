@@ -60,8 +60,8 @@ export function hasPortfolioAccess(view: PortfolioView | null, family: Family): 
     && Array.isArray(view.grants) && view.grants.every(text) && grants[family].every(grant => view.grants.includes(grant));
 }
 function amountMatchesScale(value: string | null, scale: number) {
-  if (!safeId(value, /^(?:0|[1-9][0-9]{0,15})(?:\.[0-9]{1,4})?$/)) return false;
-  return (value!.split('.')[1]?.length ?? 0) === scale;
+  if (typeof value !== 'string' || !/^[0-9]{1,16}(?:\.[0-9]{1,4})?$/.test(value)) return false;
+  return (value.split('.')[1]?.length ?? 0) === scale;
 }
 function validRow(row: PortfolioRow, family: Family, report: PortfolioObservation, scales: PortfolioScope['scales']) {
   if (!row || typeof row.id !== 'string' || !Object.hasOwn(catalog, row.id) || catalog[row.id].family !== family || row.audit !== report.audit) return false;
@@ -106,5 +106,6 @@ export function portfolioReport(view: PortfolioView | null, family: Family) {
 }
 export function displayValue(row: PortfolioRow) {
   if (row.value === null) return null;
-  return row.currency ? formatMoney(row.value, row.currency) : new Intl.NumberFormat('en-ET').format(BigInt(row.value));
+  // The wire permits a padded integer part. Preserve the supplied fractional digits.
+  return row.currency ? formatMoney(row.value.replace(/^0+(?=\d)/, ''), row.currency) : new Intl.NumberFormat('en-ET').format(BigInt(row.value));
 }

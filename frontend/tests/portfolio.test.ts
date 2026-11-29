@@ -54,10 +54,17 @@ describe('source-bound SaaS portfolio', () => {
     expect(portfolioReport({...view,scales:[{currency:'KWD',minorUnits:3}],operational:{...old,rows:[kwd]}},'operational')).toBeTruthy();
     expect(read([kwd])).toBeNull();
     expect(read([{...amount,value:'12345678901234567.01'}])).toBeNull();
+    for (const [wire, expected] of [['01.00','1.00 USD'],['0000000000000000.01','0.01 USD'],['0000.00','0.00 USD'],
+      ['0900719925474099.01','900,719,925,474,099.01 USD'],['9007199254740993.01','9,007,199,254,740,993.01 USD']]) {
+      const padded = {...cash,value:wire};
+      expect(read([padded])).toBeTruthy();
+      expect(displayValue(padded)).toBe(expected);
+    }
+    expect(read([{...cash,value:'00000000000000000.01'}])).toBeNull();
     const zero = old.rows.find(row => row.value === '0.00')!;
     expect(displayValue(zero)).toBe('0.00 ETB');
     expect(read([cash,{...cash,currency:'ETB'}])).toBeTruthy();
-    for (const extra of [{value:null},{value:2},{value:'1e3'},{value:'01.00'},{value:'1.000'},{currency:null},{currency:'usd'},
+    for (const extra of [{value:null},{value:2},{value:'1e3'},{value:'1.000'},{currency:null},{currency:'usd'},
       {direction:'other'},{dataAsOf:'2026-09-09T09:00:00.000000001Z'}, {coverage:'incomplete'},
       {availability:'SETTLED'}, {id:'billed_fees'}, {id:'__proto__'}]) {
       expect(read([{...cash,...extra} as PortfolioRow])).toBeNull();
