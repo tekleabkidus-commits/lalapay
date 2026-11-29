@@ -1,12 +1,18 @@
 import React, {useEffect, useState} from 'react';
 import {Button, ChoiceField, DocumentTitle, Notice, Skeleton, StatusBadge} from '@lalapay/design-system';
-import {createTranslator, formatTimestamp} from '@lalapay/shared-utils';
+import {createTranslator} from '@lalapay/shared-utils';
 import {appCopy} from './app-copy';
+import {depositPreviews, type DepositPreview} from './deposit-preview';
+import {DepositStatus} from './DepositStatus';
 import '@lalapay/design-system/styles.css';
 
 const scenarios = {
   loading: 'loadingSession',
   submitted: 'submittedPreview',
+  confirming: 'confirmingPreview',
+  confirmedExact: 'exactPreview',
+  confirmedDownward: 'downwardPreview',
+  confirmedUpward: 'upwardPreview',
   expired: 'sessionEnded',
   revoked: 'accessRemoved',
   offline: 'connectionUnavailable',
@@ -15,14 +21,12 @@ const scenarios = {
 
 type Scenario = keyof typeof scenarios;
 
-// One consumed preview session has one bound deposit. Its observed times never advance on a local read.
-const submittedDeposit = {
-  submittedAt: '2026-09-10T10:00:00Z',
-  observedAt: '2026-09-10T10:02:00Z',
-} as const;
-const elapsedMinutes = new Intl.NumberFormat('en-ET', {style: 'unit', unit: 'minute', unitDisplay: 'long'})
-  .format((Date.parse(submittedDeposit.observedAt) - Date.parse(submittedDeposit.submittedAt)) / 60000);
-type View = {scenario: Scenario; deposit: typeof submittedDeposit | null};
+type View = {scenario: Scenario; deposit: DepositPreview | null};
+
+function previewFor(scenario: Scenario): DepositPreview | null {
+  return Object.hasOwn(depositPreviews, scenario) ? depositPreviews[scenario as keyof typeof depositPreviews] : null;
+}
+const refreshCopy = {submitted: 'submittedRefresh', confirming: 'confirmingRefresh', confirmed: 'confirmedRefresh'} as const;
 
 export function Checkout({copyPack = {}}: {copyPack?: Partial<Record<keyof typeof appCopy, string>>}) {
   const t = createTranslator(appCopy, copyPack);
@@ -51,16 +55,16 @@ export function Checkout({copyPack = {}}: {copyPack?: Partial<Record<keyof typeo
     const scenario = Object.hasOwn(scenarios, value) ? value as Scenario : 'notfound';
     setView(previous => ({
       scenario,
-      deposit: scenario === 'submitted' ? submittedDeposit : scenario === 'offline' ? previous.deposit : null,
+      deposit: scenario === 'offline' ? previous.deposit : previewFor(scenario),
     }));
     setRefreshCount(0);
   }
 
   const {scenario, deposit} = view;
-  const canRefresh = scenario === 'submitted' || scenario === 'offline';
+  const canRefresh = deposit !== null || scenario === 'offline';
   function refresh() {
     if (!canRefresh) return;
-    if (scenario === 'submitted') setView({scenario, deposit: submittedDeposit});
+    if (scenario !== 'offline') setView({scenario, deposit: previewFor(scenario)});
     setRefreshCount(count => count + 1);
   }
 
@@ -84,16 +88,10 @@ export function Checkout({copyPack = {}}: {copyPack?: Partial<Record<keyof typeo
         {scenario === 'offline' && <Notice title={t('connectionUnavailable')} tone="warning">{t('reconnectToCheckTheLatestStatusNo')}</Notice>}
         {(scenario === 'revoked' || scenario === 'notfound') &&
           <Notice title={t('thisRecordIsUnavailable')}>{t('returnToTheSiteForHelpWith')}</Notice>}
-        {deposit && <section aria-label={t('boundDepositPreview')}>
-          <h2>{t(scenario === 'offline' ? 'lastKnownStatus' : 'submittedTitle')}</h2>
-          <p>{t(scenario === 'offline' ? 'lastKnownSubmitted' : 'waitingForConfirmation')}</p>
-          <p>{t('submittedAt')} <time dateTime={deposit.submittedAt}>{formatTimestamp(deposit.submittedAt, 'UTC')} UTC</time></p>
-          <p>{t('observedAt')} <time dateTime={deposit.observedAt}>{formatTimestamp(deposit.observedAt, 'UTC')} UTC</time></p>
-          <p>{t('elapsedAtObservation', {elapsed: elapsedMinutes})}</p>
-        </section>}
+        {deposit && <DepositStatus deposit={deposit} stale={scenario === 'offline'} t={t}/>}
         {canRefresh && <Button onClick={refresh}>{t('refreshPreview')}</Button>}
         {canRefresh && <div role="status">{refreshCount > 0 &&
-          <span key={refreshCount}>{t(scenario === 'offline' ? 'offlineRefresh' : 'submittedRefresh')}</span>}</div>}
+          <span key={refreshCount}>{t(scenario === 'offline' || !deposit ? 'offlineRefresh' : refreshCopy[deposit.status])}</span>}</div>}
         <Button disabled>{t('continue')}</Button>
       </section>
       <p className="hint">{t('paymentDetailsAndAllowedActionsComeFrom')}</p>
