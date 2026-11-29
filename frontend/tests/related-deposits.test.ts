@@ -46,3 +46,14 @@ it('rejects ambiguous, active, malformed, manual and out-of-scope candidates',()
     expect(relatedCandidates({...view,rows:[row,other]},subject)).toEqual([]);
   expect(relatedCandidates({...view,rows:[row,{...row,tenant:'other'}]},subject)).toHaveLength(1);
 });
+
+it('recognizes supplied masked initials across scripts and rejects raw names',()=>{
+  for(const maskedName of ['ማ•••','ማ••• ተ•••','A\u0301•••','李•••','ማ••• A••• 李•••']){
+    const sample={...view,lookup:{...view.lookup!,maskedName}};
+    expect(suppliedPlayer(sample)?.maskedName).toBe(maskedName);
+    expect(relatedCandidates(sample,subject)).toHaveLength(1);
+  }
+  for(const maskedName of ['ማርያም','ማርያም•••','Raw Name','A••• Raw','•••','ማ•••<script>']){
+    expect(suppliedPlayer({...view,lookup:{...view.lookup!,maskedName}})).toBeNull();
+  }
+});

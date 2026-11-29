@@ -13,7 +13,7 @@ for (const width of [320,390,1280])test(`agent confirms the supplied identity be
   const chooser=region.getByRole('combobox',{name:'Related deposit',exact:true});
   for(const [key,ref,amount,status,mask] of [
     ['first','DP-LOCAL-CLOSED-51','1,250.00 ETB','Expired','A••• D•••'],
-    ['second','DP-LOCAL-CLOSED-52','425.00 ETB','Payment not found','B••• M•••'],
+    ['second','DP-LOCAL-CLOSED-52','425.00 ETB','Payment not found','ማ•••'],
   ]){
     await sample.selectOption(key);
     await expect(region).toContainText(mask);await expect(region).toContainText('•••• 4321');
@@ -57,6 +57,6 @@ test('sample late-payment candidates match recorded routed outcomes in tenant an
     await page.getByRole('combobox',{name:'Review session state'}).selectOption(playerCase);
     const player=page.getByRole('region',{name:'Example deposit status'});
     await expect(player).toContainText(ref);await expect(player.locator('time')).toHaveAttribute('datetime',at);
-    await expect(player).not.toContainText(/sample-player|provider-example|A••• D•••|B••• M•••/);
+    await expect(player).not.toContainText(/sample-player|provider-example|A••• D•••|ማ•••/);
   }
 });

@@ -12,6 +12,6 @@ const base:RelatedWindow={...scope,realm:'agent',lifecycle:'ACTIVE',featureEnabl
   lookup:{...scope,fresh:true,player:first,maskedId:'•••• 4321',maskedName:'A••• D•••',observedAt},rows:[expiry,missing]};
 export const relatedWindows={
   first:base,
-  second:{...base,requestedPlayer:second,lookup:{...scope,fresh:true,player:second,maskedId:'•••• 4321',maskedName:'B••• M•••',observedAt}},
+  second:{...base,requestedPlayer:second,lookup:{...scope,fresh:true,player:second,maskedId:'•••• 4321',maskedName:'ማ•••',observedAt}},
   empty:{...base,rows:[]}, stale:{...base,fresh:false}, unavailable:{...base,lookup:null},
 } satisfies Record<string,RelatedWindow>;
