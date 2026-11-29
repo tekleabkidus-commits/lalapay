@@ -4,9 +4,8 @@ declare(strict_types=1);
 
 namespace App\Kernel\Diagnostics;
 
-use App\Kernel\Correlation\CorrelationId;
+use App\Kernel\Correlation\RequestCorrelationScope;
 use Illuminate\Contracts\Container\Container;
-use Illuminate\Http\Request;
 use Monolog\Formatter\FormatterInterface;
 use Monolog\LogRecord;
 
@@ -19,11 +18,7 @@ final readonly class SafeJsonFormatter implements FormatterInterface
     {
         $diagnostic = $record->context['diagnostic'] ?? null;
         $diagnostic = $diagnostic instanceof DiagnosticContext ? $diagnostic : null;
-        $id = $diagnostic?->correlationId;
-        if ($id === null && $this->container->bound('request')) {
-            $request = $this->container->make('request');
-            $id = $request instanceof Request ? CorrelationId::forRequest($request) : null;
-        }
+        $id = $diagnostic->correlationId ?? RequestCorrelationScope::current($this->container);
         $code = $diagnostic?->errorCode;
         return json_encode([
             'timestamp' => $record->datetime->setTimezone(new \DateTimeZone('UTC'))->format(DATE_ATOM),

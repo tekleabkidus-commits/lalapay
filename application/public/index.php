@@ -24,5 +24,5 @@ try {
     $app->handleRequest($request);
 } finally {
     // Sending a response can throw before Laravel calls Kernel::terminate().
-    App\Kernel\Http\RequestTenantScope::release($request);
+    App\Kernel\Http\TenantHttpKernel::releaseRequestScope($request);
 }
