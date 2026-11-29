@@ -1,0 +1,15 @@
+# E0.05 synchronous tenant read review
+
+Code 5b5533824127ea02e6dff924c9abbf8f99f47f3c passed scoped review against 48e12a8e975218e7c21ca37de998971fad49f0a2. Handoff 0a94659882fd997883638f363ab47a696fa4c917 changes only the E0.05 execution record.
+
+Spec §29.13.2 and backend/07 §§3–4, 10 and 15 require scoped tenant models, an error on missing context and a fresh binding for each execution. A Laravel builder constructed before binding can acquire the current tenant when its model scope is applied. After that point its stored predicate belongs to the execution that supplied it. Rebinding the same numeric tenant creates a separate execution.
+
+The review traced the locked Laravel Eloquent and base-query builders. At the base, get and exists could reuse scoped projections across execution boundaries. A beforeQuery callback could end the current unit during compilation; result, model hydration and column callbacks could end it before publication. Returning a previously scoped Eloquent clone to get could reapply the scope under a replacement execution. A separate review finding concerned direct getModels, whose native implementation assumes its caller has already applied the model scopes. The final implementation applies the scopes on direct calls, verifies the resulting constraint and preserves normal get and eager-loading order.
+
+An independent 13-case suite against real Eloquent builders and a disconnected PostgresConnection observed 11 failures on the base. All 13 cases passed with 36 assertions on the reviewed revision. The fixtures confirmed no connection select for stale scoped projections or for a pre-query callback that replaced the binding; rejection after an in-connection change during exists; rejection after hydration or result transformation; and suppression of the subsequent eager relation query when parent hydration changed tenant. Controls verified a new builder created before binding, ordinary aggregate and column projection behavior, and a single scoped select for the direct model hydration entry. PHP 8.3.30 ran 535 PHPUnit tests with 4,993 assertions. PHPStan, architecture and source standards passed.
+
+Already-running connection code, callbacks or event listeners may perform side effects before a later check rejects the returned result. The review does not establish physical database isolation, multi-query consistency, cross-tenant authorization, or behavior of arbitrary raw access. No database, credential, provider or financial action was used.
+
+Integration revision fb73427eddc1fa9be4e40ca03b8d3b417366a791 has the same application tree as the handoff, 661453a2d8c356bfa65e390d6ec44e58e68548c3. A separate checkout verified the Composer lock offline and passed all 535 PHPUnit cases with 4,993 assertions plus the independent 13 cases with 36 assertions.
+
+All 41 pinned local workflow commands passed on the developer handoff. The historical archive comparison retained its skip. Verified command-log manifest SHA-256 7cda074c15ee3e2eb095916d372a49b13a84294fe01e36cac983b6a9f450c365.
