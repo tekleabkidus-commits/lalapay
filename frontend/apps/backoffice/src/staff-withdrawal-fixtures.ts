@@ -17,5 +17,12 @@ const review=fixture(frozen.reference,frozen.amount,'bank','•••• 2020',0
 const claimed=fixture('WD-LOCAL-CLAIMED-33','590.50','wallet','•••• 3303',0,[
   ['AGENT_ASSIGNED','staff-observation-agent-33','AG-LOCAL-33',1,'08:16'],['PROCESSING','staff-observation-agent-33','AG-LOCAL-33',1,'08:21'],['PAYOUT_CLAIMED','staff-observation-agent-33','AG-LOCAL-33',1,'08:38']]);
 const current:StaffWindow={tenant,staff:'staff-local-31',realm:'tenant',grants:['withdrawals.view'],revision:'withdrawals-1',fresh:true,
-  observedAt:time('09:00'),rows:[assigned,processing,review,{...claimed,claim:{tenant,reference:claimed.reference,version:1,payoutReference:'TX-LOCAL-CLAIM-33'}}]};
-export const staffWithdrawalWindows={current,stale:{...current,fresh:false},empty:{...current,rows:[]},denied:{...current,grants:[]}};
+  observedAt:time('09:00'),rows:[assigned,processing,review,{...claimed,claim:{tenant,reference:claimed.reference,version:1,payoutReference:'TX-LOCAL-CLAIM-33',resolvedByStaff:false}}]};
+const staffClaim=fixture('WD-LOCAL-STAFF-CLAIM-34','842.00','bank','•••• 3434',0,[
+  ['AGENT_ASSIGNED','staff-observation-agent-34','AG-LOCAL-34',1,'07:10'],
+  ['PROCESSING','staff-observation-agent-34','AG-LOCAL-34',1,'07:13'],
+  ['FROZEN_FOR_REVIEW','staff-observation-agent-34','AG-LOCAL-34',1,'07:28'],
+  ['PAYOUT_CLAIMED','staff-observation-agent-34','AG-LOCAL-34',1,'08:55']]);
+const staffRecorded:StaffWindow={...current,revision:'withdrawals-staff-claim-1',rows:[{...staffClaim,
+  claim:{tenant,reference:staffClaim.reference,version:1,payoutReference:'TX-LOCAL-STAFF-34',resolvedByStaff:true}}]};
+export const staffWithdrawalWindows={current,staffRecorded,stale:{...current,fresh:false},empty:{...current,rows:[]},denied:{...current,grants:[]}};
