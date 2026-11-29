@@ -8,7 +8,8 @@ export const withdrawalPreviews = {
   ...terminalWithdrawals,
   ...holdPreviews,
   withdrawalFindingAgent: {status: 'findingAgent', observedAt: '2026-09-10T11:02:00Z', elapsedMinutes: 2},
-  withdrawalProcessing: {status: 'processing', observedAt: '2026-09-10T11:05:00Z', elapsedMinutes: 5},
+  // At the shared 09:00 sample observation, the public processing status has lasted four minutes.
+  withdrawalProcessing: {status: 'processing', observedAt: '2026-09-10T09:00:00Z', elapsedMinutes: 4},
 } as const;
 export type WithdrawalPreview = typeof withdrawalPreviews['withdrawalFindingAgent' | 'withdrawalProcessing'] | TerminalWithdrawal | typeof holdPreviews[keyof typeof holdPreviews];
 
@@ -54,7 +55,7 @@ export function WithdrawalStatus({withdrawal, stale, newSample, t}: {
       ? finding ? 'lastFindingAgent' : 'lastProcessing'
       : finding ? 'findingAgentDetail' : 'processingDetail')}</p>
     <dl className="withdrawal-times">
-      <div><dt>{t('elapsedWithdrawal')}</dt><dd>{minutes}</dd></div>
+      <div><dt>{t(finding ? 'elapsedWithdrawal' : 'processingElapsed')}</dt><dd>{minutes}</dd></div>
       <div><dt>{t('observedAt')}</dt><dd><time dateTime={outcome.observedAt}>{outcome.formattedTime} UTC</time></dd></div>
     </dl>
   </section>;
