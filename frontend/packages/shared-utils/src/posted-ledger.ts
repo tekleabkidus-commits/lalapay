@@ -58,6 +58,7 @@ export function displayPostedLedgerRow(scope:FloatAccountScope,row:PostedLedgerR
     && (value.split('.')[1]?.length ?? 0)===scope.minorUnits;
   if (!validDecimal(row.amount) || !validDecimal(row.balanceAfter) || !/[1-9]/.test(row.amount) || row.balanceAfter.startsWith('-')) return null;
   const debit=row.amount.startsWith('-');
+  if (!debit && BigInt(row.amount.replace('.',''))>BigInt(row.balanceAfter.replace('.',''))) return null;
   if ((direction==='debit' && !debit) || (direction==='credit' && debit)) return null;
   const display=(value:string)=>formatMoney(value.replace(/^(-?)0+(?=\d)/,'$1'),scope.currency);
   return {id:row.id,sequence:row.sequence,postedAt:row.postedAt,entryType:row.entryType,amount:(debit?'':'+')+display(row.amount),
