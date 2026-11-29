@@ -14,6 +14,8 @@ use Illuminate\Database\Eloquent\Model;
  */
 class TenantModelBuilder extends Builder
 {
+    use ReadsTenantChunks;
+
     /** @param string|array<mixed> $columns */
     final public function get($columns = ['*'])
     {
@@ -52,8 +54,8 @@ class TenantModelBuilder extends Builder
     final public function paginate($perPage = null, $columns = ['*'], $pageName = 'page', $page = null, $total = null)
     {
         $query = $this->paginationQuery();
-        $perPage = $this->guardPaginationCallback($query, $perPage);
-        $total = $this->guardPaginationCallback($query, $total);
+        $perPage = $perPage instanceof Closure ? $this->guardPageCallback($perPage) : $perPage;
+        $total = $total instanceof Closure ? $this->guardPageCallback($total) : $total;
         return $query->duringPagination(fn () => parent::paginate($perPage, $columns, $pageName, $page, $total));
     }
 
@@ -117,12 +119,6 @@ class TenantModelBuilder extends Builder
             throw new \LogicException('Tenant pagination requires a tenant-aware query.');
         }
         return $query;
-    }
-
-    private function guardPaginationCallback(TenantQueryBuilder $query, mixed $option): mixed
-    {
-        if (!$option instanceof Closure) { return $option; }
-        return static fn (...$args) => $query->duringPagination(static fn () => $option(...$args));
     }
 
     final public function pluck($column, $key = null)
