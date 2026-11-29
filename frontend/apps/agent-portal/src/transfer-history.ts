@@ -63,7 +63,7 @@ function readReceipt(ticket:TransferTicket, source:OwnTransfer) {
     legId:leg.id,sequence:leg.sequence,evaluated,exact};
 }
 
-export function ownTransfers(view:AgentFloatView|null, read:AgentTransferRead|null) {
+export function ownTransfers(view:AgentFloatView|null, read:AgentTransferRead|null, retained:ReadonlyMap<string,string>=new Map()) {
   if (!canReadAgentFloat(view) || !read || !validLedgerAccount(read) || read.realm!=='agent'
     || (['session','lifecycle','tenant','agent','account','currency','minorUnits'] as const).some(key=>read[key]!==view[key])
     || !['CURRENT','STALE'].includes(read.state) || typeof read.creationEnabled!=='boolean'
@@ -72,24 +72,33 @@ export function ownTransfers(view:AgentFloatView|null, read:AgentTransferRead|nu
     || !Array.isArray(read.pages) || !read.pages.length) return null;
   const refs=new Set<string>(), ids=new Set<string>(), cursors=new Set<string|null>();
   let previousSequence:bigint|null=null;
-  const pages=[];
+  const pages=[], bindings=new Map<string,string>();
   let cursor:string|null=null;
-  for (const page of read.pages) {
-    if (!sameTicket(read,page) || page.complete!==true || page.cursor!==cursor || cursors.has(cursor)
-      || !Array.isArray(page.rows) || (!page.rows.length && read.pages.length!==1)
-      || (page.next!==null && (typeof page.next!=='string' || !page.next.trim()))) return null;
+  // Validate each loaded cursor independently. A failed older page must leave its verified predecessor readable.
+  do {
+    const matches:TransferPage[]=read.pages.filter(page=>page && page.cursor===cursor);
+    if (matches.length!==1) break;
+    const page=matches[0];
     cursors.add(cursor);
-    const rows=[];
+    if (!sameTicket(read,page) || page.complete!==true || !Array.isArray(page.rows)
+      || (!page.rows.length && (cursor!==null || page.next!==null))
+      || (page.next!==null && (typeof page.next!=='string' || !page.next.trim() || cursors.has(page.next)))) break;
+    const rows=[], pageBindings=new Map<string,string>();
     for (const source of page.rows) {
       const row=readReceipt(read,source);
-      if (!row || refs.has(row.reference) || ids.has(row.legId) || (previousSequence!==null && previousSequence<=BigInt(row.sequence))) return null;
+      if (!row || refs.has(row.reference) || ids.has(row.legId) || (previousSequence!==null && previousSequence<=BigInt(row.sequence))) break;
       refs.add(row.reference); ids.add(row.legId); previousSequence=BigInt(row.sequence);
+      pageBindings.set(row.reference,JSON.stringify(row));
       rows.push(row);
     }
+    if (rows.length!==page.rows.length) break;
+    pageBindings.set(JSON.stringify([read.revision,cursor]),JSON.stringify([page.next,rows.map(row=>row.reference)]));
+    if ([...pageBindings].some(([key,value])=>retained.has(key) && retained.get(key)!==value)) break;
+    for (const [key,value] of pageBindings) bindings.set(key,value);
     pages.push(rows);
     cursor=page.next;
-  }
-  return cursor===null?{pages,revision:read.revision,from:read.from,asOf:read.asOf,observedAt:read.observedAt,
+  } while (cursor!==null);
+  return pages.length?{pages,bindings,olderUnavailable:cursor!==null,revision:read.revision,from:read.from,asOf:read.asOf,observedAt:read.observedAt,
     stale:read.state==='STALE',creationEnabled:read.creationEnabled}:null;
 }
 
@@ -101,6 +110,7 @@ export function continuesTransfers(previous:TransferHistory|null, next:TransferH
   const rows=next.pages.flat();
   const byReference=new Map(rows.map(row=>[row.reference,JSON.stringify(row)]));
   const prior=previous.pages.flat();
-  return (next.revision!==previous.revision || (prior.length===rows.length && previous.creationEnabled===next.creationEnabled))
-    && prior.every(row=>byReference.get(row.reference)===JSON.stringify(row));
+  return (next.revision!==previous.revision || (previous.creationEnabled===next.creationEnabled
+    && (previous.olderUnavailable || next.olderUnavailable || prior.length===rows.length)))
+    && prior.every(row=>byReference.has(row.reference)?byReference.get(row.reference)===JSON.stringify(row):next.olderUnavailable);
 }

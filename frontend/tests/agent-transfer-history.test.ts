@@ -32,10 +32,7 @@ describe('own posted transfer receipts',()=>{
   });
   it('rejects foreign receipts, parties, cursors, operations, unposted transfers and unbound recovery',()=>{
     const edits:((read:ReturnType<typeof capture>)=>void)[]=[
-      read=>{read.pages[1].rows[0].tenant='elsewhere';},
-      read=>{read.pages[1].rows[0].leg.agent='other';},
       read=>{read.session='different';},
-      read=>{read.pages[1].session='different';},
       read=>{read.pages[0].rows[0].maskedParty='Full name';},
       read=>{read.pages[0].rows[0].leg.reference='FT-LOCAL-LEDGER-15';},
       read=>{read.pages[0].rows[0].leg.operationReference+='-IN';},
@@ -43,13 +40,38 @@ describe('own posted transfer receipts',()=>{
       read=>{Object.assign(read.pages[0].rows[0],{status:'DRAFT'});},
       read=>{read.pages[0].rows[0].recovery=read.pages[1].rows[0].recovery;},
       read=>{Object.assign(read.pages[0].rows[0].recovery,{detail:{amount:'999.00'}});},
+      read=>{read.pages[0].complete=false;},
+    ];
+    for (const edit of edits) {const read=capture();edit(read);expect(ownTransfers(view,read)).toBeNull();}
+  });
+  it('keeps the recent page while an older cursor is unavailable, invalid or arriving',()=>{
+    const edits:((read:ReturnType<typeof capture>)=>void)[]=[
+      read=>{read.pages.pop();},
+      read=>{read.pages[1].rows[0].tenant='elsewhere';},
+      read=>{read.pages[1].rows[0].leg.agent='other';},
+      read=>{read.pages[1].session='different';},
       read=>{const recovery=read.pages[1].rows[0].recovery;if(recovery.kind==='recipient') recovery.detail!.account='other';},
       read=>{const recovery=read.pages[1].rows[0].recovery;if(recovery.kind==='recipient') recovery.detail!.reference=read.pages[0].rows[0].reference;},
       read=>{read.pages[0].next='unknown';},
-      read=>{read.pages[0].complete=false;},
       read=>{read.pages[1].rows=[read.pages[0].rows[0]];},
     ];
-    for (const edit of edits) {const read=capture();edit(read);expect(ownTransfers(view,read)).toBeNull();}
+    const complete=ownTransfers(view,capture())!;
+    for (const edit of edits) {
+      const read=capture();edit(read);
+      const partial=ownTransfers(view,read)!;
+      expect(partial.pages).toEqual([complete.pages[0]]);
+      expect(partial.olderUnavailable).toBe(true);
+    }
+    const later=transferExample('replacement')!;
+    const partial=ownTransfers(view,later,complete.bindings)!;
+    expect(continuesTransfers(complete,partial)).toBe(true);
+    expect(continuesTransfers(partial,ownTransfers(view,capture(),partial.bindings)!)).toBe(true);
+    const changed=capture();
+    changed.pages[1].rows[0].maskedParty='•••• 0044';
+    expect(ownTransfers(view,changed,complete.bindings)?.pages).toEqual([complete.pages[0]]);
+    const empty=capture();
+    empty.pages[0].rows=[];
+    expect(ownTransfers(view,empty)).toBeNull();
   });
   it('preserves exact amounts with leading zeroes and permits recovery funded by existing balance',()=>{
     const read=capture(),received=read.pages[1].rows[0];

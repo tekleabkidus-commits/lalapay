@@ -20,5 +20,6 @@ export function transferExample(account:keyof typeof agentFloatExamples):AgentTr
     leg:{...ticket,id:'transfer-history-leg-9',sequence:'9',postedAt:atIn,entryType:'TRANSFER_IN',reference:incoming,
       operationReference:incoming+'-IN',amount:'500.00',balanceAfter:'12650.75',attribution:null},
     recovery:{kind:'recipient',detail:{...ticket,reference:incoming,amount:'125.00',balanceAfter:'12525.75'}}};
-  return {...ticket,pages:[page(null,'saved-older-transfers',[sent]),page('saved-older-transfers',null,[received])]};
+  const recent=page(null,'saved-older-transfers',[sent]);
+  return {...ticket,pages:account==='replacement'?[recent]:[recent,page('saved-older-transfers',null,[received])]};
 }

@@ -6,6 +6,7 @@ import {continuesTransfers,ownTransfers,type AgentTransferRead,type TransferHist
 
 export const transferCopy={
   title:'Float transfer history',denied:'Transfer history access unavailable.',missing:'A verified transfer history is unavailable.',
+  missingPage:'This transfer history page is unavailable.',
   empty:'No posted transfers in this period.',off:'New transfers are disabled. Your posted receipts remain available.',
   from:'From',verified:'Verified through',stale:'Stale',observed:'Observed',outgoing:'Outgoing',incoming:'Incoming',
   counterparty:'Counterparty',gross:'Gross transfer amount',posted:'Posted at',leg:'Your ledger entry',operation:'Posting reference',
@@ -26,20 +27,25 @@ export function TransferHistory({view,read,copyPack}:{view:AgentFloatView|null;r
 }
 function AccountTransfers({view,read,t}:{view:AgentFloatView;read:AgentTransferRead|null;t:Copy}) {
   const previous=useRef<History|null>(null);
-  const candidate=ownTransfers(view,read);
+  const retained=useRef(new Map<string,string>());
+  const candidate=ownTransfers(view,read,retained.current);
   const verified=candidate && continuesTransfers(previous.current,candidate)?candidate:null;
-  useLayoutEffect(()=>{if (verified) previous.current=verified;},[verified]);
+  useLayoutEffect(()=>{if (verified) {
+    previous.current=verified;
+    for (const [key,value] of verified.bindings) retained.current.set(key,value);
+  }},[verified]);
   if (!verified) return <p role="status">{t('missing')}</p>;
   return <HistoryPages key={JSON.stringify([verified.revision,verified.asOf,verified.observedAt])} history={verified} t={t}/>;
 }
 function HistoryPages({history,t}:{history:History;t:Copy}) {
   const [index,setIndex]=useState(0);
-  const page=history.pages[index]??history.pages[0];
+  const lastIndex=history.pages.length-1+(history.olderUnavailable?1:0);
+  const current=Math.min(index,lastIndex), page=history.pages[current];
   return <>
     <p className="hint">{history.stale && <StatusBadge tone="warning" label={t('stale')}/>} {t('from')} <At value={history.from}/>
       {' · '}{t('verified')} <At value={history.asOf}/>{history.stale && <> · {t('observed')} <At value={history.observedAt}/></>}</p>
     {!history.creationEnabled && <p>{t('off')}</p>}
-    <div aria-live="polite">{page.length?page.map(row=><article key={row.reference}>
+    <div aria-live="polite">{!page?<p>{t('missingPage')}</p>:page.length?page.map(row=><article key={row.reference}>
       <h3>{t(row.direction==='OUT'?'outgoing':'incoming')} · {row.reference}</h3>
       <dl className="funding-summary">
         <div><dt>{t('counterparty')}</dt><dd>{row.party}</dd></div>
@@ -53,9 +59,9 @@ function HistoryPages({history,t}:{history:History;t:Copy}) {
       </dl>
       {row.evaluated && <p>{t('evaluated')}</p>}
     </article>):<p>{t('empty')}</p>}</div>
-    {history.pages.length>1 && <div className="ledger-pages">
-      <Button disabled={index===0} onClick={()=>setIndex(index-1)}>{t('newer')}</Button>
-      <Button disabled={index>=history.pages.length-1} onClick={()=>setIndex(index+1)}>{t('older')}</Button>
+    {lastIndex>0 && <div className="ledger-pages">
+      <Button disabled={current===0} onClick={()=>setIndex(current-1)}>{t('newer')}</Button>
+      <Button disabled={current>=lastIndex} onClick={()=>setIndex(current+1)}>{t('older')}</Button>
     </div>}
   </>;
 }
