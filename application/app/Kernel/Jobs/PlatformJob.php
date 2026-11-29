@@ -5,9 +5,11 @@ declare(strict_types=1);
 namespace App\Kernel\Jobs;
 
 use App\Kernel\Tenancy\TenantAwareJob;
+use App\Kernel\Tenancy\TenantContext;
 use App\Kernel\Tenancy\TenantId;
 use Illuminate\Contracts\Queue\ShouldQueueAfterCommit;
 use InvalidArgumentException;
+use Throwable;
 
 /** Tenant-scoped commands from an owning producer. Queue configuration and dispatch remain owner decisions. */
 abstract readonly class PlatformJob implements ShouldQueueAfterCommit
@@ -58,6 +60,16 @@ abstract readonly class PlatformJob implements ShouldQueueAfterCommit
         $tenantId = $payload['tenant_id'];
         unset($payload['tenant_id'], $payload['schema_version']);
         $this->__construct($tenantId, $payload);
+    }
+
+    /** Laravel invokes terminal failure callbacks on a fresh command outside its middleware. */
+    final public function failed(?Throwable $exception): void
+    {
+        if ($this instanceof HandlesTenantJobFailure) {
+            app(TenantContext::class)->run($this->tenantId, function () use ($exception): void {
+                $this->handleTenantFailure($exception);
+            });
+        }
     }
 
     /** @return list<class-string<TenantAwareJob>> */
