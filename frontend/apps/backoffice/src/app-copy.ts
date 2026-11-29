@@ -1,5 +1,6 @@
 /** Existing English presentation copy; callers provide reviewed overrides. */
 export const appCopy={
+ withdrawalReasons:"Withdrawal reasons",
  documentTitle:"LalaPay · Tenant backoffice",
   "tenantBackoffice": "Tenant backoffice",
   "u0ContractFixtures": "U0 · Contract fixtures",

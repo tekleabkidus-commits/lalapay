@@ -1,5 +1,6 @@
 /** Existing English presentation copy; callers provide reviewed overrides. */
 export const appCopy={
+ protectedReasons:"Protected reasons",
  documentTitle:"LalaPay · SaaS administration",
   "saasAdministration": "SaaS administration",
   "u0ContractFixtures": "U0 · Contract fixtures",
