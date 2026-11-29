@@ -19,5 +19,8 @@ export function AppCopyHarness(){
  const [title,setTitle]=useState<string|undefined>();const pack=(copy:Record<string,string>)=>({...expanded?expand(copy):{},...title===undefined?{}:{documentTitle:title}});
  useEffect(()=>{const update=(event:Event)=>setTitle((event as CustomEvent<{title?:string}>).detail.title);window.addEventListener('fixture-title-update',update);return()=>window.removeEventListener('fixture-title-update',update);},[]);
  useEffect(()=>{const toggle=()=>setExpanded(value=>!value);window.addEventListener('fixture-copy-toggle',toggle);return()=>window.removeEventListener('fixture-copy-toggle',toggle);},[]);
- return <DesignSystemCopyProvider pack={expanded?expand(componentCopy):{}}>{params.get('appcopy')==='agent-portal'?<Agent copyPack={pack(agentCopy)} interactionCopyPack={expanded?expand(interactionCopy):{}} problemCopy={expanded?expandedProblems:{}} stateCopy={expanded?expandedStates:{}}/>:params.get('appcopy')==='backoffice'?<Backoffice copyPack={pack(backofficeCopy)}/>:params.get('appcopy')==='saas-admin'?<Administration copyPack={pack(adminCopy)}/>:<Checkout copyPack={pack(checkoutCopy)}/>}</DesignSystemCopyProvider>;
+ const checkoutPack = params.has('cancellation-copy') ? {
+  ...pack(checkoutCopy), player_cancelled:'Player cancellation from the session pack', provider_cancelled:'Provider cancellation from the session pack',
+ } : pack(checkoutCopy);
+ return <DesignSystemCopyProvider pack={expanded?expand(componentCopy):{}}>{params.get('appcopy')==='agent-portal'?<Agent copyPack={pack(agentCopy)} interactionCopyPack={expanded?expand(interactionCopy):{}} problemCopy={expanded?expandedProblems:{}} stateCopy={expanded?expandedStates:{}}/>:params.get('appcopy')==='backoffice'?<Backoffice copyPack={pack(backofficeCopy)}/>:params.get('appcopy')==='saas-admin'?<Administration copyPack={pack(adminCopy)}/>:<Checkout copyPack={checkoutPack}/>}</DesignSystemCopyProvider>;
 }

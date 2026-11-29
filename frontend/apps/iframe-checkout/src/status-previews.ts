@@ -29,8 +29,8 @@ export const statusPreviews = {
   withdrawalStartFailed: {...withdrawal, title: 'withdrawalStartFailedTitle', guidance: 'withdrawalStartFailedGuidance'},
   withdrawalPaid: {...withdrawal, title: 'withdrawalPaidTitle', maskedDestination: '•••• 4321'},
   withdrawalCancelPending: {...withdrawal, title: 'withdrawalCancelPendingTitle', guidance: 'withdrawalCancelPendingGuidance'},
-  withdrawalCancelledByPlayer: {...released, title: 'withdrawalCancelledByPlayerTitle'},
-  withdrawalCancelledByProvider: {...released, title: 'withdrawalCancelledByProviderTitle'},
+  withdrawalCancelledByPlayer: {...released, title: 'player_cancelled'},
+  withdrawalCancelledByProvider: {...released, title: 'provider_cancelled'},
   withdrawalDestinationIssue: {...released, title: 'withdrawalDestinationIssueTitle', guidance: 'withdrawalDestinationIssueGuidance'},
   withdrawalCancelled: {...released, title: 'withdrawalCancelledTitle'},
 } satisfies Record<string, StatusObservation>;

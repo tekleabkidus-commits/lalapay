@@ -178,3 +178,15 @@ for (const width of [390, 800, 1280]) {
     expect(await page.evaluate(() => [localStorage.length, sessionStorage.length])).toEqual([0, 0]);
   });
 }
+
+test('checkout renders the session copy pack for both projected cancellation categories', async ({page}) => {
+  await page.goto('http://127.0.0.1:4320/?appcopy=iframe-checkout&cancellation-copy');
+  const chooser = page.getByRole('combobox', {name:'Review session state'});
+  const status = page.getByRole('region', {name:'Example withdrawal status'});
+  await chooser.selectOption('withdrawalCancelledByPlayer');
+  await expect(status.getByRole('heading')).toHaveText('Player cancellation from the session pack');
+  await chooser.selectOption('withdrawalCancelledByProvider');
+  await expect(status.getByRole('heading')).toHaveText('Provider cancellation from the session pack');
+  await chooser.selectOption('offline');
+  await expect(status).toContainText('Provider cancellation from the session pack');
+});
