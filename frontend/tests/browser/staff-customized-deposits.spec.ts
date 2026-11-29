@@ -43,6 +43,17 @@ test('staff confirmed amounts match the player’s credited examples at the shar
     const amounts=await staff.locator('dl dd').allTextContents();
     const observed=await staff.locator('time').first().getAttribute('datetime');
     if(!observed)throw new Error('Missing staff observation time');
+    await page.getByRole('link',{name:'Support lookup',exact:true}).click();
+    const lookup=page.getByRole('region',{name:'Support lookup',exact:true});
+    const input=lookup.getByRole('textbox',{name:'Deposit reference'});
+    await input.fill(ref); await input.press('Enter');
+    const events=lookup.getByRole('listitem');
+    await expect(events).toHaveCount(3);
+    await expect(events.first()).toContainText(`Requested amount · ${amounts[0]}`);
+    await expect(events.nth(1)).toContainText('Payment submitted');
+    await expect(events.last()).toContainText(`Credited amount · ${amounts[1]}`);
+    await expect(events.last().locator('time')).toHaveAttribute('datetime',observed);
+    await expect(lookup).not.toContainText(/DP-LOCAL-|AG-LOCAL-|MD-••••|hold recorded/);
     await page.goto('http://127.0.0.1:4313/');
     await page.getByRole('combobox',{name:'Review session state'}).selectOption(option);
     const player=page.getByRole('region',{name:'Example deposit status'});

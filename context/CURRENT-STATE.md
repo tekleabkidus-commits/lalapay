@@ -1,12 +1,12 @@
 # Current observed state
 
-Index prepared 2026-11-29 from independently reviewed development software `4ff0b9e` and combined review `d4b6011`. Previous checkpoint `58a843f` covers masked late-payment support, migration lint and HTTP retry timing. Source 2.1.0 remains authoritative.
+Index prepared 2026-11-29 from reviewed development software `e804536` and combined review `e1676be`. Previous checkpoint `8854f9c` covers the health clock, test-only proof writers and the payment-not-found timeline. Source 2.1.0 remains authoritative.
 
-E0.03 normalizes the supplied health clock instant to UTC. E0.05 binds returned probe identities and audit/outbox ownership in the test-only Foundation writer. Combined PHP 8.3.30 passed 495 cases. Real dependency readiness, PostgreSQL roles, rollback and delivery remain open. [Health handoff](../delivery/engineering/E00/E0.03/EXECUTION.md) · [Foundation proof handoff](../delivery/engineering/E00/E0.05/EXECUTION.md).
+E0.05 now scopes reference-encrypter audit attribution to the active HTTP execution. Manual queue failure still deletes the transport message before callback admission. The combined PHP suite passed 497 tests. [Engineering handoff](../delivery/engineering/E00/E0.05/EXECUTION.md).
 
-U0.03 shows a masked three-event payment-not-found timeline in Tenant Backoffice. The earlier agent submission and later player closure reconcile to the same example. The separate supplied late-payment recovery remains available. The built applications remain on the port 4350 chooser. [UI handoff](../delivery/ui/U00/U0.03/EXECUTION.md) · [Payment-not-found screenshot](../delivery/ui/U00/U0.03/staff-payment-not-found-timeline.png).
+U0.03 displays exact, downward and upward confirmations in masked staff support timelines. Only the supplied adjusted amounts and observation times are comparable to public checkout examples. All four local apps remain on port 4350. [UI handoff](../delivery/ui/U00/U0.03/EXECUTION.md) · [Confirmed timeline](../delivery/ui/U00/U0.03/staff-adjusted-confirmation-timeline.png).
 
-Earlier Foundation work covers HTTP correlation, queue callbacks and unsigned artifact evidence. Manual failure from a still-bound job retains its documented deletion/overlap limitation. [Previous integration checkpoint](../supervision/monitoring/FOUNDATION-WITHDRAWAL-FOLLOWUP-20261129.md). E0 and U0 remain in progress.
+Earlier Foundation work covers HTTP correlation, queue callbacks and unsigned artifact evidence. Manual failure from a still-bound job retains its documented deletion/overlap limitation. [Previous integration checkpoint](../supervision/monitoring/FOUNDATION-WITHDRAWAL-FOLLOWUP-20261129.md). E0 and U0 remain in progress. G004 retains the dedicated-host candidate and the proposed service path. After qualification, real PostgreSQL tests require separate authorization. [Provider metadata](https://github.com/tekleabkidus-commits/lalapay/blob/b3ace8bae2969cf9f036d273b9c07bc40150c10a/supervision/source-amendments/g004-service-reviews/available-provider-metadata.md) · [Service proposal](https://github.com/tekleabkidus-commits/lalapay/pull/30).
 
 | Area | Observed state |
 | --- | --- |

@@ -5,6 +5,7 @@ import {canSearchRecovery, recoveryTimeline, recoveryWindows, type RecoveryWindo
 
 export const recoveryLookupCopy = {
   title: 'Support lookup', example: 'Support lookup example', current: 'Recorded late-payment recovery',
+  downward: 'Recorded downward confirmation', upward: 'Recorded upward confirmation',
   notFound: 'Recorded payment-not-found decision', restricted: 'Masked subject only', stale: 'Stale observation', denied: 'Support access removed',
   query: 'Deposit reference', search: 'Find timeline', sample: 'Open example timeline', unavailable: 'Support lookup unavailable.',
   empty: 'No matching timeline.', timeline: 'Recorded payment timeline', observed: 'Observed at',
@@ -12,7 +13,8 @@ export const recoveryLookupCopy = {
   assigned: 'Routed deposit assigned', deadline: 'Payment window ended', expired: 'Routed deposit expired',
   drafted: 'Manual deposit drafted for late payment', held: 'Manual deposit hold recorded',
   pending: 'Manual deposit awaiting provider credit',
-  confirmed: 'Manual deposit confirmed',
+  confirmed: 'Manual deposit confirmed', routedConfirmation: 'Routed deposit confirmed', credited: 'Credited amount',
+  NONE: 'Exact confirmation', DOWNWARD: 'Downward adjustment', UPWARD: 'Upward adjustment',
 };
 type Pack = Partial<Record<keyof typeof recoveryLookupCopy, string>>;
 
@@ -34,7 +36,8 @@ function LookupForm({view, pack, example}: {view: RecoveryWindow | null; pack: P
       <p>{t('observed')} <time dateTime={view.observedAt}>{formatTimestamp(view.observedAt,'UTC')} UTC</time></p>
       <ol>{rows.map(row => <li key={row.label}><strong>{t(row.label)}</strong> · {row.maskedReference} · {' '}
         <time dateTime={row.at}>{formatTimestamp(row.at,'UTC')} UTC</time>
-        {row.requestedAmount && <p>{t('requested')} · {row.requestedAmount}</p>}</li>)}</ol>
+        {row.requestedAmount && <p>{t('requested')} · {row.requestedAmount}</p>}
+        {row.creditedAmount && row.customization && <p>{t('credited')} · {row.creditedAmount} · {t(row.customization)}</p>}</li>)}</ol>
     </>}</div>}
   </>;
 }
@@ -46,7 +49,8 @@ export function RecoveryLookup({view, copyPack = {}}: {view?: RecoveryWindow | n
   const window = view === undefined ? recoveryWindows[sample] : view;
   const identity = window && canSearchRecovery(window) ? JSON.stringify([sample, window.realm, window.tenant, window.staff, window.revision,
     window.fresh, window.observedAt, window.grants]) : 'unavailable';
-  const exampleRef = sample === 'notFound' ? recoveryWindows.notFound.routed.reference : recoveryWindows.current.routed[0].reference;
+  const exampleRecords = recoveryWindows[sample].routed;
+  const exampleRef = Array.isArray(exampleRecords) ? exampleRecords[0].reference : exampleRecords.reference;
   return <section id="support-lookup" className="panel" aria-labelledby="support-lookup-heading">
     <h2 id="support-lookup-heading">{t('title')}</h2>
     {view === undefined && <div className="field"><label htmlFor={sampleId}>{t('example')}</label>
