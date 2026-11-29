@@ -188,3 +188,14 @@
 @media (max-width: 390px) {
   .checkout-preview .payment-direction button { padding-inline: 4px; }
 }
+
+.checkout-preview .destination-ack {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  min-block-size: 44px;
+  margin-block: 12px;
+  cursor: pointer;
+}
+.checkout-preview .destination-ack input { inline-size: 44px; block-size: 44px; flex: none; accent-color: var(--checkout-green); }
+.checkout-preview .destination-ack input:focus-visible { outline: 3px solid #225e47; outline-offset: 2px; }
