@@ -1,3 +1,5 @@
+import {ledgerCopy} from '../../../apps/agent-portal/src/PostedLedger';
+import {agentLedgerExamples,type AgentLedgerPage,type AgentLedgerRead} from '../../../apps/agent-portal/src/agent-ledger';
 import {ERROR_CATALOG,STATE_FIXTURES,problemFallbackCopy,type ProblemCopyPack,type StateCopyPack} from '@lalapay/api-client';
 import {App as Agent} from '../../../apps/agent-portal/src/App';
 import {agentFloatExamples, type AgentFloatView} from '../../../apps/agent-portal/src/agent-float';
@@ -22,6 +24,18 @@ const expandedStates:StateCopyPack=Object.fromEntries(STATE_FIXTURES.map(f=>[f.i
 /** Test-only prop replacement; no tenant-language/runtime pack provider is asserted. */
 export function AppCopyHarness(){
  const params=new URLSearchParams(location.search),[expanded,setExpanded]=useState(params.has('expanded'));
+ const useReads=params.has('floatReads');
+ const [ledgerRead,setLedgerRead]=useState<AgentLedgerRead|null|undefined>(()=>useReads?agentLedgerExamples.current:undefined);
+ useEffect(()=>{
+   if (!useReads) return;
+   const update=(event:Event)=>{
+     const patch=(event as CustomEvent<{page?:Partial<AgentLedgerPage>;row?:Partial<AgentLedgerPage['rows'][number]>}|null>).detail;
+     const read=structuredClone(agentLedgerExamples.current!);
+     if (patch) {Object.assign(read.pages[0].rows[0],patch.row);Object.assign(read.pages[0],patch.page);}
+     setLedgerRead(patch?read:null);
+   };
+   window.addEventListener('fixture-ledger-read',update);return ()=>window.removeEventListener('fixture-ledger-read',update);
+ },[useReads]);
  const [floatView,setFloatView]=useState<AgentFloatView|null|undefined>(()=>params.has('floatReads')?agentFloatExamples.current:undefined);
  useEffect(()=>{
    if(!params.has('floatReads')) return;
@@ -35,5 +49,5 @@ export function AppCopyHarness(){
  const [title,setTitle]=useState<string|undefined>();const pack=(copy:Record<string,string>)=>({...expanded?expand(copy):{},...title===undefined?{}:{documentTitle:title}});
  useEffect(()=>{const update=(event:Event)=>setTitle((event as CustomEvent<{title?:string}>).detail.title);window.addEventListener('fixture-title-update',update);return()=>window.removeEventListener('fixture-title-update',update);},[]);
  useEffect(()=>{const toggle=()=>setExpanded(value=>!value);window.addEventListener('fixture-copy-toggle',toggle);return()=>window.removeEventListener('fixture-copy-toggle',toggle);},[]);
- return <DesignSystemCopyProvider pack={expanded?expand(componentCopy):{}}>{params.get('appcopy')==='agent-portal'?<Agent copyPack={pack(agentCopy)} floatView={floatView} floatCopyPack={expanded?expand(floatCopy):{}} interactionCopyPack={expanded?expand(interactionCopy):{}} problemCopy={expanded?expandedProblems:{}} stateCopy={expanded?expandedStates:{}}/>:params.get('appcopy')==='backoffice'?<Backoffice copyPack={pack(backofficeCopy)} supportCopyPack={expanded?expand(recoveryLookupCopy):{}}/>:params.get('appcopy')==='saas-admin'?<Administration copyPack={pack(adminCopy)} portfolioCopyPack={expanded?expand(portfolioText):{}}/>:<Checkout copyPack={pack(checkoutCopy)}/>}</DesignSystemCopyProvider>;
+ return <DesignSystemCopyProvider pack={expanded?expand(componentCopy):{}}>{params.get('appcopy')==='agent-portal'?<Agent copyPack={pack(agentCopy)} floatView={floatView} ledgerRead={ledgerRead} ledgerCopyPack={expanded?expand(ledgerCopy):{}} floatCopyPack={expanded?expand(floatCopy):{}} interactionCopyPack={expanded?expand(interactionCopy):{}} problemCopy={expanded?expandedProblems:{}} stateCopy={expanded?expandedStates:{}}/>:params.get('appcopy')==='backoffice'?<Backoffice copyPack={pack(backofficeCopy)} supportCopyPack={expanded?expand(recoveryLookupCopy):{}}/>:params.get('appcopy')==='saas-admin'?<Administration copyPack={pack(adminCopy)} portfolioCopyPack={expanded?expand(portfolioText):{}}/>:<Checkout copyPack={pack(checkoutCopy)}/>}</DesignSystemCopyProvider>;
 }
