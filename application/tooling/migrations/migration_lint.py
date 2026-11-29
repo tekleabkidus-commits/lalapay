@@ -18,6 +18,7 @@ PROTECTED = frozenset({
     'report_capture_rows', 'statement_artifacts', 'statement_revision_notices',
 })
 PHASES = {'EXPAND', 'TOLERATE', 'ENABLE', 'CONTRACT'}
+MIGRATION_ID = re.compile(r'\d{4}_\d{2}_\d{2}_\d{6}_(expand|tolerate|enable|contract)_[a-z0-9_]+')
 IDENT = r'[a-z_][a-z0-9_]*'
 QNAME = IDENT + r'(?:\.' + IDENT + r')?'
 SCALAR_TYPE = (r'(?:bigint|integer|int|smallint|boolean|text|uuid|jsonb|date|timestamptz'
@@ -27,16 +28,26 @@ SCALAR_TYPE = (r'(?:bigint|integer|int|smallint|boolean|text|uuid|jsonb|date|tim
 CONSTANT = r'(?:<literal>|null|true|false|(?:- )?[0-9]+(?:\.[0-9]+)?)'
 
 
-def php_wrapper(stem: str, transactional: bool = True) -> str:
+def php_wrapper(stem: str, transactional: bool = True, sql: str = '') -> str:
     if not re.fullmatch(r'[a-z0-9_]+', stem):
         raise ValueError('Unsafe migration stem')
     boolean = 'true' if transactional else 'false'
+    migration = MIGRATION_ID.fullmatch(stem)
+    db_import = '\nuse Illuminate\\Support\\Facades\\DB;'
+    action = 'DB::unprepared($sql);'
+    if migration and migration[1] in ('tolerate', 'enable'):
+        if split_statements(lex(sql)):
+            raise ValueError('A metadata-only rollout gate cannot contain SQL statements')
+        digest = hashlib.sha256(sql.encode('utf-8')).hexdigest()
+        db_import = ''
+        action = f"""if (hash('sha256', $sql) !== '{digest}') {{
+            throw new RuntimeException('Metadata-only migration companion digest differs.');
+        }}"""
     return f'''<?php
 
 declare(strict_types=1);
 
-use Illuminate\\Database\\Migrations\\Migration;
-use Illuminate\\Support\\Facades\\DB;
+use Illuminate\\Database\\Migrations\\Migration;{db_import}
 
 return new class extends Migration
 {{
@@ -48,7 +59,7 @@ return new class extends Migration
         if ($sql === false) {{
             throw new RuntimeException('Missing immutable migration SQL companion.');
         }}
-        DB::unprepared($sql);
+        {action}
     }}
 
     public function down(): void
@@ -125,9 +136,9 @@ def lint(sql: str, metadata: dict, php: str | None = None) -> list[dict]:
         return [{'rule':'MIG000','detail':'Metadata policy, table and evidence groups must be objects'}]
     if any(not isinstance(row,dict) for group in ('tables','indexes','backfills','not_null_validation') for row in metadata.get(group,{}).values()):
         return [{'rule':'MIG000','detail':'Per-table/index/backfill validation records must be objects'}]
-    if type(metadata.get('schema_version')) is not int or metadata.get('schema_version') != 1 or not isinstance(phase,str) or phase not in PHASES or not isinstance(stem,str) or not re.fullmatch(r'\d{4}_\d{2}_\d{2}_\d{6}_(expand|tolerate|enable|contract)_[a-z0-9_]+', stem):
+    if type(metadata.get('schema_version')) is not int or metadata.get('schema_version') != 1 or not isinstance(phase,str) or phase not in PHASES or not isinstance(stem,str) or not (migration := MIGRATION_ID.fullmatch(stem)):
         reject('MIG000', 'Versioned metadata and a phase-named Laravel migration ID are mandatory')
-    elif re.fullmatch(r'\d{4}_\d{2}_\d{2}_\d{6}_(expand|tolerate|enable|contract)_[a-z0-9_]+', stem)[1] != phase.lower():
+    elif migration[1] != phase.lower():
         reject('MIG000', 'Filename phase and metadata phase differ')
     if metadata.get('sql_sha256') != hashlib.sha256(sql.encode('utf-8')).hexdigest(): reject('MIG000', 'SQL companion hash differs')
     if not marker(metadata.get('logical_change')): reject('MIG000','One named logical change is required')
@@ -142,14 +153,15 @@ def lint(sql: str, metadata: dict, php: str | None = None) -> list[dict]:
     if compatibility.get('queue_payloads') not in ('UNCHANGED','N_AND_N_MINUS_1'):
         reject('MIG010','Queue overlap compatibility must be explicit')
     if not marker(compatibility.get('old_reader_behavior')): reject('MIG010','Old readers must be explicitly accounted for')
-    if php is not None and (not isinstance(stem,str) or not re.fullmatch(r'[a-z0-9_]+', stem) or php.replace('\r\n','\n').strip() != php_wrapper(stem, transactional is True).strip()):
-        reject('MIG000','PHP must exactly match the thin literal-companion/forward-only wrapper; dynamic/unclassified execution rejected')
-    try: statements = split_statements(lex(sql))
+    try:
+        statements = split_statements(lex(sql))
+        if php is not None and (not isinstance(stem,str) or php.replace('\r\n','\n').strip() != php_wrapper(stem, transactional is True, sql).strip()):
+            reject('MIG000','PHP must exactly match the thin literal-companion/forward-only wrapper; dynamic/unclassified execution rejected')
     except ValueError as exc: reject('MIG000',str(exc)); return errors
     if phase in ('TOLERATE','ENABLE') and statements:
         reject('MIG000','This linter supports TOLERATE/ENABLE as metadata-only rollout gates, not SQL migrations')
-    if phase == 'EXPAND' and not statements:
-        reject('MIG000','EXPAND must contain a supported additive SQL statement')
+    if phase in ('EXPAND', 'CONTRACT') and not statements:
+        reject('MIG000', f'{phase} must contain a supported schema change')
     if phase == 'ENABLE' and not marker(metadata.get('tolerate_fleet_evidence')):
         reject('MIG010','ENABLE needs fleet-wide web/worker TOLERATE evidence reference')
     tables = metadata.get('tables', {})

@@ -1,5 +1,7 @@
 import {compareUtcTimestamps, formatMoney, tryFormatTimestamp} from '@lalapay/shared-utils';
 
+import {staffWithdrawalWindows} from './staff-withdrawal-fixtures';
+import type {SupportWithdrawalSource} from './support-history';
 import {confirmedDeposits, notFoundDeposit} from './staff-deposit-fixtures';
 import {validDepositAmount, validReceiptAmounts, type Receipt} from './staff-deposit-projection';
 
@@ -31,6 +33,7 @@ export interface RecoveryWindow {
   grants: readonly string[];
   routed: Routed | readonly Routed[] | null;
   manual?: Manual | null;
+  withdrawals?: SupportWithdrawalSource;
 }
 
 const tenant = 'tenant-demo', player = 'sample-player-51';
@@ -51,6 +54,11 @@ function confirmedSubject(source: typeof confirmedDeposits[keyof typeof confirme
 const exact = confirmedSubject(confirmedDeposits.exact, 'support-subject-a');
 const downward = confirmedSubject(confirmedDeposits.downward, 'support-subject-b');
 const upward = confirmedSubject(confirmedDeposits.upward, 'support-subject-c');
+const withdrawals: SupportWithdrawalSource = {...identity,
+  captures: [staffWithdrawalWindows.current, staffWithdrawalWindows.staffRecorded].map(window => ({
+    revision: window.revision, observedAt: window.observedAt, references: window.rows.map(row => row.reference), window,
+  })),
+};
 const observed = {
   realm: 'tenant', ...identity, fresh: true,
   grants: ['support_lookup.view'],
@@ -59,7 +67,10 @@ const observed = {
     reason: 'LATE_PAYMENT', draftedAt: at('10:25'), heldAt: at('10:30'), pendingAt: at('10:30'), confirmedAt: at('10:35')},
 } satisfies RecoveryWindow;
 export const recoveryWindows = {
-  current: observed,
+  current: {...observed, withdrawals},
+  withdrawalAssigned: {...observed, routed: [], manual: null, withdrawals, exampleReference: 'WD-LOCAL-ASSIGNED-31'},
+  withdrawalClaimed: {...observed, routed: [], manual: null, withdrawals, exampleReference: 'WD-LOCAL-CLAIMED-33'},
+  staffClaimed: {...observed, routed: [], manual: null, withdrawals, exampleReference: 'WD-LOCAL-STAFF-CLAIM-34'},
   notFound: {...observed, routed: notFound, manual: null},
   downward: {...observed, routed: downward, manual: null},
   upward: {...observed, routed: upward, manual: null},
@@ -83,12 +94,14 @@ export function canSearchRecovery(view: RecoveryWindow | null): view is Recovery
   return view?.realm === 'tenant' && text(view.tenant) && text(view.staff) && text(view.revision) && view.fresh === true
     && Array.isArray(view.grants) && view.grants.every(text) && view.grants.includes('support_lookup.view') && Boolean(tryFormatTimestamp(view.observedAt, 'UTC'));
 }
-interface Entry {
-  label: 'assigned' | 'deadline' | 'expired' | 'submitted' | 'notFoundDecision' | 'drafted' | 'held' | 'pending' | 'confirmed' | 'routedConfirmation';
+export interface Entry {
+  label: 'assigned' | 'deadline' | 'expired' | 'submitted' | 'notFoundDecision' | 'drafted' | 'held' | 'pending' | 'confirmed' | 'routedConfirmation'
+    | 'withdrawalAssigned' | 'withdrawalReassigned' | 'withdrawalProcessing' | 'withdrawalFrozen' | 'staffPayoutClaim' | 'agentPayoutClaim' | 'payoutClaim';
   at: string;
   maskedReference: string;
   requestedAmount?: string;
   creditedAmount?: string;
+  withdrawalAmount?: string;
   customization?: Receipt['customization'];
 }
 

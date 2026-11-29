@@ -1,13 +1,18 @@
 import React, {useId, useState} from 'react';
 import {Button, Field} from '@lalapay/design-system';
 import {createTranslator, formatTimestamp} from '@lalapay/shared-utils';
-import {canSearchRecovery, recoveryTimeline, recoveryWindows, type RecoveryWindow} from './recovery-timeline';
+import {canSearchRecovery, recoveryWindows, type RecoveryWindow} from './recovery-timeline';
+import {supportHistory} from './support-history';
 
 export const recoveryLookupCopy = {
   title: 'Support lookup', example: 'Support lookup example', current: 'Recorded late-payment recovery',
   downward: 'Recorded downward confirmation', upward: 'Recorded upward confirmation',
+  withdrawalAssigned: 'Withdrawal assignment', withdrawalReassigned: 'Withdrawal reassigned', withdrawalProcessing: 'Withdrawal processing',
+  withdrawalFrozen: 'Withdrawal frozen for review', withdrawalClaimed: 'Payout reported by agent', staffClaimed: 'Payout recorded by staff',
+  agentPayoutClaim: 'Agent reported payout', staffPayoutClaim: 'Staff recorded payout on behalf of the agent', payoutClaim: 'Payout claim recorded',
+  claimStatus: 'Provider finality outstanding', withdrawalAmount: 'Withdrawal amount',
   notFound: 'Recorded payment-not-found decision', restricted: 'Masked subject only', stale: 'Stale observation', denied: 'Support access removed',
-  query: 'Deposit reference', search: 'Find timeline', sample: 'Open example timeline', unavailable: 'Support lookup unavailable.',
+  query: 'Transaction reference', search: 'Find timeline', sample: 'Open example timeline', unavailable: 'Support lookup unavailable.',
   empty: 'No matching timeline.', timeline: 'Recorded payment timeline', observed: 'Observed at',
   requested: 'Requested amount', submitted: 'Payment submitted', notFoundDecision: 'Payment not found recorded',
   assigned: 'Routed deposit assigned', deadline: 'Payment window ended', expired: 'Routed deposit expired',
@@ -23,7 +28,7 @@ function LookupForm({view, pack, example}: {view: RecoveryWindow | null; pack: P
   const [input, setInput] = useState('');
   const [query, setQuery] = useState<string | null>(null);
   if (!canSearchRecovery(view)) return <p role="status">{t('unavailable')}</p>;
-  const rows = query === null ? [] : recoveryTimeline(view, query);
+  const result = query === null ? null : supportHistory(view, query);
   const search = (reference: string) => {setQuery(reference); setInput('');};
   return <>
     <form onSubmit={event => {event.preventDefault(); search(input);}}>
@@ -31,11 +36,13 @@ function LookupForm({view, pack, example}: {view: RecoveryWindow | null; pack: P
       <Button type="submit">{t('search')}</Button>
       {example && <Button type="button" onClick={() => search(example)}>{t('sample')}</Button>}
     </form>
-    {query !== null && <div aria-live="polite">{rows.length === 0 ? <p>{t('empty')}</p> : <>
+    {query !== null && <div aria-live="polite">{!result ? <p>{t('empty')}</p> : <>
       <h3>{t('timeline')}</h3>
-      <p>{t('observed')} <time dateTime={view.observedAt}>{formatTimestamp(view.observedAt,'UTC')} UTC</time></p>
-      <ol>{rows.map(row => <li key={row.label}><strong>{t(row.label)}</strong> · {row.maskedReference} · {' '}
+      <p>{t('observed')} <time dateTime={result.observedAt}>{formatTimestamp(result.observedAt,'UTC')} UTC</time></p>
+      <ol>{result.entries.map((row, i) => <li key={row.label + row.at + i}><strong>{t(row.label)}</strong> · {row.maskedReference} · {' '}
         <time dateTime={row.at}>{formatTimestamp(row.at,'UTC')} UTC</time>
+        {row.withdrawalAmount && <p>{t('withdrawalAmount')} · {row.withdrawalAmount}</p>}
+        {['agentPayoutClaim','staffPayoutClaim','payoutClaim'].includes(row.label) && <p>{t('claimStatus')}</p>}
         {row.requestedAmount && <p>{t('requested')} · {row.requestedAmount}</p>}
         {row.creditedAmount && row.customization && <p>{t('credited')} · {row.creditedAmount} · {t(row.customization)}</p>}</li>)}</ol>
     </>}</div>}
@@ -49,8 +56,9 @@ export function RecoveryLookup({view, copyPack = {}}: {view?: RecoveryWindow | n
   const window = view === undefined ? recoveryWindows[sample] : view;
   const identity = window && canSearchRecovery(window) ? JSON.stringify([sample, window.realm, window.tenant, window.staff, window.revision,
     window.fresh, window.observedAt, window.grants]) : 'unavailable';
-  const exampleRecords = recoveryWindows[sample].routed;
-  const exampleRef = Array.isArray(exampleRecords) ? exampleRecords[0].reference : exampleRecords.reference;
+  const selected = recoveryWindows[sample];
+  const exampleRef = 'exampleReference' in selected ? selected.exampleReference
+    : Array.isArray(selected.routed) ? selected.routed[0].reference : selected.routed.reference;
   return <section id="support-lookup" className="panel" aria-labelledby="support-lookup-heading">
     <h2 id="support-lookup-heading">{t('title')}</h2>
     {view === undefined && <div className="field"><label htmlFor={sampleId}>{t('example')}</label>
