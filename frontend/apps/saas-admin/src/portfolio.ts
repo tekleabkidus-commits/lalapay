@@ -64,7 +64,7 @@ function amountMatchesScale(value: string | null, scale: number) {
   return (value!.split('.')[1]?.length ?? 0) === scale;
 }
 function validRow(row: PortfolioRow, family: Family, report: PortfolioObservation, scales: PortfolioScope['scales']) {
-  if (!row || !Object.hasOwn(catalog, row.id) || catalog[row.id].family !== family || row.audit !== report.audit) return false;
+  if (!row || typeof row.id !== 'string' || !Object.hasOwn(catalog, row.id) || catalog[row.id].family !== family || row.audit !== report.audit) return false;
   const {unit} = catalog[row.id];
   const scale = scales.find(item => item.currency === row.currency)?.minorUnits;
   if (unit === 'money' ? scale === undefined : row.currency !== null) return false;
@@ -94,7 +94,7 @@ export function portfolioReport(view: PortfolioView | null, family: Family) {
   if (!report || report.family !== family || !safeId(report.audit, family === 'operational' ? /^DEMO-AUD-O-[0-9]{3}$/ : /^DEMO-AUD-C-[0-9]{3}$/)
     || !Array.isArray(report.sources) || !Array.isArray(report.rows) || !report.rows.length
     || (['operator','revision','observedAt','from','to','granularity','population','mapping'] as const).some(key => report[key] !== view[key])) return null;
-  if (!Array.isArray(view.scales) || !view.scales.every(item => item && safeId(item.currency,/^[A-Z]{3}$/)
+  if (!Array.isArray(view.scales) || ![...view.scales].every(item => item && safeId(item.currency,/^[A-Z]{3}$/)
     && Number.isInteger(item.minorUnits) && item.minorUnits >= 0 && item.minorUnits <= 4)
     || new Set(view.scales.map(item => item.currency)).size !== view.scales.length) return null;
   const groups = new Set<string>();

@@ -48,6 +48,8 @@ describe('source-bound SaaS portfolio', () => {
     expect(read([amount,hugeCount])).toBeTruthy();
     expect(displayValue(amount)).toBe('9,007,199,254,740,993.01 USD');
     expect(displayValue(hugeCount)).toBe('9,007,199,254,740,993');
+    expect(read([{...count,id:['onboarded_tenant_count']} as unknown as PortfolioRow])).toBeNull();
+    expect(portfolioReport({...view,scales:Array(1)},'operational')).toBeNull();
     const kwd = {...amount,currency:'KWD',value:'100.004'};
     expect(portfolioReport({...view,scales:[{currency:'KWD',minorUnits:3}],operational:{...old,rows:[kwd]}},'operational')).toBeTruthy();
     expect(read([kwd])).toBeNull();
