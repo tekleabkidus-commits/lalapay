@@ -5,3 +5,9 @@
 .funding-queue li { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%, 18rem),1fr)); gap: .5rem 1.5rem; padding-block: 1rem; border-block-start: 1px solid var(--line); }
 .funding-queue li p { margin: .5rem 0 0; }
 .funding-sla { color: var(--muted); }
+
+.staff-transfer-detail { border-block-start: 1px solid var(--line); }
+.staff-transfer-detail summary { min-block-size: 44px; padding-block: .75rem; cursor: pointer; }
+.staff-transfers .funding-filters { margin-block: 1rem; }
+.staff-transfers .funding-filters .field { min-inline-size: 0; }
+.staff-transfers .funding-filters input, .staff-transfers .funding-filters select { min-height: 44px; max-width: 100%; }

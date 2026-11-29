@@ -84,11 +84,10 @@ final class ProblemMapper
             && strcasecmp($name, 'Retry-After') === 0, ARRAY_FILTER_USE_KEY);
         if (count($headers) !== 1) { return null; }
         $value = reset($headers);
-        $unavailable = $error->getStatusCode() === 503;
-        if ($unavailable && is_array($value) && array_keys($value) === [0]) { $value = $value[0]; }
+        if (is_array($value) && array_keys($value) === [0]) { $value = $value[0]; }
         if (!is_string($value) && !is_int($value)) { return null; }
         $text = (string) $value;
-        if (!$unavailable) {
+        if ($error->getStatusCode() !== 503) {
             // Foundation's existing closed throttle profile.
             return preg_match('/\A[1-9][0-9]{0,7}\z/D', $text) === 1 ? $text : null;
         }
