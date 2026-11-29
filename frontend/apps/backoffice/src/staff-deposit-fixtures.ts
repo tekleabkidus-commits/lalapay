@@ -14,7 +14,19 @@ const exact:StaffDeposit={...common,reference,state:'CONFIRMED',requested:'225.5
 const grants=['deposits.view','deposits.view_pending','deposits.view_confirmed','deposits.view_details'];
 const current:DepositWindow={tenant,realm:'tenant',staff:'staff-local-31',revision:'deposit-list-1',observedAt:stamp('09:00'),
   fresh:true,grants,rows:[submitted,waiting,exact]};
+// Each completed observation has its own staff-visible identity. The player examples expose R and C.
+function customized(reference:string, direction:'DOWNWARD'|'UPWARD', confirmed:string, maskedPlayer:string):StaffDeposit {
+  return {...common,reference,state:'CONFIRMED',requested:'1000.00',maskedPlayer,
+    assignedAt:stamp('09:51'),submittedAt:stamp('10:00'),
+    receipt:{tenant,reference,currency:'ETB',requested:'1000.00',amount:confirmed,at:stamp('10:05'),customization:direction}};
+}
+const history:DepositWindow={...current,revision:'deposit-history-2',observedAt:stamp('10:05'),
+  grants:[...grants,'customized_deposits.view','customized_deposits.view_details'],
+  rows:[exact,customized('DP-LOCAL-ADJUSTED-42','DOWNWARD','500.00','•••• 4242'),
+    customized('DP-LOCAL-ADJUSTED-43','UPWARD','1500.00','•••• 4343')]};
 export const depositWindows={
+  history, historyListOnly:{...history,grants:[...grants,'customized_deposits.view']},
+  historyOrdinary:{...history,grants}, historyStale:{...history,fresh:false},
   current, stale:{...current,fresh:false}, empty:{...current,rows:[]},
   listOnly:{...current,grants:grants.filter(grant=>grant!=='deposits.view_details')}, denied:{...current,grants:[]},
 };
