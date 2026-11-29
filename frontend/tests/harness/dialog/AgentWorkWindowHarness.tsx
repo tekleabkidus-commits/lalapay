@@ -1,5 +1,5 @@
 import React, {useState} from 'react';
-import {AssignedWork} from '../../../apps/agent-portal/src/AssignedWork';
+import {App as AgentPortal} from '../../../apps/agent-portal/src/App';
 import {assignedWorkExamples, type AssignedWorkFixture} from '../../../apps/agent-portal/src/assignment-fixtures';
 
 const original = assignedWorkExamples.current;
@@ -10,9 +10,10 @@ const rows = Array.from({length:75}, (_,i)=>{
 });
 export function AgentWorkWindowHarness() {
   const [fixture,setFixture]=useState<AssignedWorkFixture>({...original,rows});
-  return <main>
+  return <>
+    <button onClick={()=>setFixture({...original,rows:[rows[63],...rows.filter(row=>row!==rows[63])]})}>Move selected member to the first row</button>
     <button onClick={()=>setFixture({...original,rows:rows.filter(row=>row.resourceId!=='work-63')})}>Remove selected member</button>
     <button onClick={()=>setFixture({...original,scope:'removed',owner:null,rows})}>Revoke the window</button>
-    <AssignedWork fixture={fixture}/>
-  </main>;
+    <AgentPortal assignedWorkFixture={fixture}/>
+  </>;
 }

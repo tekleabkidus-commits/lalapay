@@ -71,6 +71,11 @@ for (const mode of ['scrolling','paged']) {
     await expect(opener).toBeFocused();
     expect(Math.abs(await position()-before)).toBeLessThanOrEqual(3);
     await page.keyboard.press('Enter');
+    await page.getByRole('button',{name:'Move selected member to the first row'}).click();
+    await work.getByRole('button',{name:'Back to assignments'}).click();
+    await expect(opener).toBeFocused();
+    await expect(opener.locator('xpath=ancestor::*[@role="row"]')).toHaveAttribute('data-index','0');
+    await page.keyboard.press('Enter');
     await page.getByRole('button',{name:'Remove selected member'}).click();
     await expect(work.getByRole('heading',{name:'Assigned deposits'})).toBeFocused();
     await expect(opener).toHaveCount(0);

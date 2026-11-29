@@ -34,7 +34,7 @@ function WorkBrowser({fixture, observed, t, collectionPack}: {
   const [kind,setKind]=useState<WorkKind>('deposits');
   const [status,setStatus]=useState('all'), [method,setMethod]=useState('all');
   const [selected,setSelected]=useState<{rowKey:string; revision:string}|null>(null);
-  const root=useRef<HTMLDivElement>(null), heading=useRef<HTMLHeadingElement>(null), returnRow=useRef<{key:string;reference:string;scrollTop:number;offset:number}|null>(null);
+  const root=useRef<HTMLDivElement>(null), heading=useRef<HTMLHeadingElement>(null), returnRow=useRef<{key:string;revision:string;scrollTop:number;offset:number}|null>(null);
   const listHeading=useRef<HTMLHeadingElement>(null);
   const c=createTranslator(collectionCopy,collectionPack);
   const rows=assignedRows(fixture).filter(row=>row.kind===kind && (kind==='withdrawals' ||
@@ -48,14 +48,15 @@ function WorkBrowser({fixture, observed, t, collectionPack}: {
     if (!target || !root.current) return;
     const fallback=listHeading.current;
     fallback?.focus({preventScroll:true});
-    if (returnMember!==target.key || !fixture.fresh) {returnRow.current=null;return;}
+    if (returnMember!==target.key || target.revision!==fixture.revision || !fixture.fresh) {returnRow.current=null;return;}
     const viewport=root.current.querySelector<HTMLElement>('.collection-viewport--scrolling');
     if (viewport) viewport.scrollTop=target.scrollTop;
     let frame=0, stableFrames=0;
+    const deadline=performance.now()+5000;
     function restore() {
-      if (document.activeElement!==fallback) {returnRow.current=null;return;}
+      if (document.activeElement!==fallback || performance.now()>=deadline) {returnRow.current=null;return;}
       const opener=[...root.current!.querySelectorAll<HTMLButtonElement>('button[data-work-reference]')]
-        .find(button=>button.dataset.workReference===target!.reference && !button.disabled && button.getClientRects().length);
+        .find(button=>button.dataset.workKey===target!.key && !button.disabled && button.getClientRects().length);
       if (opener) {
         const virtualRow=opener.closest<HTMLElement>('[data-row-key]');
         if (viewport && virtualRow) {
@@ -72,7 +73,7 @@ function WorkBrowser({fixture, observed, t, collectionPack}: {
     }
     restore();
     return ()=>cancelAnimationFrame(frame);
-  },[selected,detail?.key,returnMember,fixture.fresh]);
+  },[selected,detail?.key,returnMember,fixture.fresh,fixture.revision]);
   const stamp=<p>{t('observed')} <time dateTime={fixture.observedAt}>{observed} UTC</time></p>;
   const details=detail && <div>
     <h3 ref={heading} tabIndex={-1}>{t(kind==='deposits'?'depositDetail':'withdrawalDetail')} · {detail.reference}</h3>
@@ -87,12 +88,12 @@ function WorkBrowser({fixture, observed, t, collectionPack}: {
     <><strong>{row.reference}</strong><div><StatusBadge label={t(statusKeys[row.status])}/></div></>,
     <><strong>{row.amount}</strong><div>{t(row.method)}</div></>,
     <>{t(kind==='withdrawals'?'age':row.status==='AWAITING_PAYMENT'?'expiry':'sla')} · {t('minutes',{count:String(row.minutes)})}</>,
-    <>{!row.fresh && <span>{t('staleRecord')} </span>}<Button data-work-reference={row.reference} aria-label={t('open',{reference:row.reference})} disabled={!fixture.fresh || !row.fresh}
+    <>{!row.fresh && <span>{t('staleRecord')} </span>}<Button data-work-key={row.key} data-work-reference={row.reference} aria-label={t('open',{reference:row.reference})} disabled={!fixture.fresh || !row.fresh}
       onClick={event=>{
         if (!fixture.fresh || !row.fresh) return;
         const viewport=event.currentTarget.closest<HTMLElement>('.collection-viewport--scrolling');
         const virtualRow=event.currentTarget.closest<HTMLElement>('[data-row-key]');
-        returnRow.current={key:row.key,reference:row.reference,scrollTop:viewport?.scrollTop??0,
+        returnRow.current={key:row.key,revision:fixture.revision,scrollTop:viewport?.scrollTop??0,
           offset:viewport && virtualRow ? virtualRow.getBoundingClientRect().top-viewport.getBoundingClientRect().top : 0};
         setSelected({rowKey:row.key,revision:fixture.revision});
       }}>{t('openRow')}</Button></>,

@@ -41,6 +41,10 @@ export function VirtualizedTable({caption,columns,rows,windowKey,totalRows,start
  // A replaced retained window must not accumulate measurements or detached element references.
  useLayoutEffect(()=>{virtualizer.measure();virtualizer.measureElement(null);virtualizer.scrollToOffset(0);setPage(0);setTarget(null);setJumpError(false);setJumpFailed(false);},[virtualizer,windowKey]);
  useLayoutEffect(()=>{virtualizer.measureElement(null);},[virtualizer,rows]);
+ // Keep a caller-owned detail on the correct page if its current ordinal changes.
+ useLayoutEffect(()=>{
+  if(mode==='pages'&&retainedIndex>=0)setPage(Math.floor(retainedIndex/pageSize));
+ },[mode,retainedIndex]);
  // Width changes invalidate off-screen estimates. Mounted row size changes are measured by ResizeObserver.
  useLayoutEffect(()=>{
   const element=viewport.current;if(!element)return;
