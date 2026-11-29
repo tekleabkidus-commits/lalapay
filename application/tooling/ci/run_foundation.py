@@ -130,7 +130,7 @@ def read_scan_result(lane: Lane, log: bytes, code: int, run_dir: Path) -> dict:
             raise ValueError('Invalid acceptance claim')
         # Failed infrastructure may terminate early, but cannot become a complete clean lane.
         if status != 'FAIL':
-            required = {'composer-lock-validation', 'composer-install', 'npm-ci', 'composer-audit', 'npm-audit', 'seeded-dependency-enforcement'} if lane.name == 'dependency_audit' else {
+            required = {'composer-lock-validation', 'composer-install', 'npm-ci', 'composer-audit', 'npm-audit', 'seeded-dependency-enforcement', 'frozen-frontend-comparison'} if lane.name == 'dependency_audit' else {
                 'repository-history', 'diff', 'current-frontend-build', 'backend-built-artifact', 'seeded-secret-enforcement',
                 'artifact-0', 'artifact-1', 'artifact-2', 'artifact-3'}
             if not required.issubset(names) or (lane.name == 'secret_scan' and not any(n.startswith('source-') for n in names)):

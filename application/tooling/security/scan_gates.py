@@ -62,39 +62,139 @@ def tools(out):
     save(out/'tool-identities.json',{'versions':versions,'files':[{'path':str(p),'bytes':p.stat().st_size,'sha256':sha(p.read_bytes())} for p in (php,composer,node,npm)],
         'limit':'Executable/entrypoint identity and observed versions; not a complete installed tool/dependency tree or signed runtime attestation.'})
     return commands
-def frontend_reference(workspace,out):
+def frontend_inventory(workspace):
     pin=PIN['frontend_reference'];manifest_path=workspace/pin['manifest']
-    if not manifest_path.is_file() or sha(manifest_path.read_bytes())!=pin['sha256']:raise InvalidReport('Required identified frontend snapshot absent/different')
-    manifest=json.loads(manifest_path.read_bytes());root=workspace/pin['root'];rows=[]
-    for row in manifest['files']:
-        if not row['path'].startswith('frontend/'):continue
+    if not manifest_path.is_file():raise InvalidReport('Required identified frontend manifest absent')
+    manifest_bytes=manifest_path.read_bytes()
+    if sha(manifest_bytes)!=pin['sha256']:raise InvalidReport('Required identified frontend manifest differs')
+    manifest=json.loads(manifest_bytes)
+    rows=[row for row in manifest['files'] if row['path'].startswith('frontend/')]
+    if len(rows)!=156:raise InvalidReport('Frontend source/artifact scope is incomplete')
+    return rows
+
+def frontend_reference(workspace,out,*,rows=None):
+    pin=PIN['frontend_reference'];root=workspace/pin['root']
+    if rows is None:rows=frontend_inventory(workspace)
+    for row in rows:
         rel=row['path'].removeprefix('frontend/');path=root/rel
         if path.is_symlink() or not path.is_file() or sha(path.read_bytes())!=row['sha256']:raise InvalidReport('Frozen frontend input changed/missing')
-        rows.append(row)
-    if len(rows)!=156:raise InvalidReport('Frontend source/artifact scope is incomplete')
     save(out/'frontend-reference.json',{'root':str(root),'manifest_sha256':pin['sha256'],'files':rows,'scope':pin['scope']})
     return root,rows
 def copy_file(source,target):
     target.parent.mkdir(parents=True,exist_ok=True)
     if target.exists():raise InvalidReport('Isolated input already exists')
     target.write_bytes(source.read_bytes())
+FRONTEND_WORKSPACE_ROOTS = ('apps', 'packages')
+
+
+def verify_workspace_layout(frontend, manifests):
+    patterns = json.loads((frontend/'package.json').read_bytes()).get('workspaces')
+    expected_patterns = [name + '/*' for name in FRONTEND_WORKSPACE_ROOTS]
+    if not isinstance(patterns, list) or len(patterns) != len(expected_patterns) or any(p not in patterns for p in expected_patterns):
+        raise InvalidReport('Unreviewed npm workspace patterns')
+    expected = {Path(name).parent.relative_to('frontend').as_posix()
+                for name in manifests if name.endswith('/package.json') and name != 'frontend/package.json'}
+    actual = set()
+    for root in FRONTEND_WORKSPACE_ROOTS:
+        directory = frontend/root
+        if directory.is_symlink():
+            raise InvalidReport('Linked npm workspace directory')
+        if directory.is_dir():
+            for child in directory.iterdir():
+                if child.is_symlink():
+                    raise InvalidReport('Linked npm workspace member')
+                package = child/'package.json'
+                if child.is_dir() and (package.is_file() or package.is_symlink()):
+                    actual.add(root + '/' + child.name)
+    if actual != expected:
+        raise InvalidReport('Unreviewed npm workspace package layout')
+    lock = json.loads((frontend/'package-lock.json').read_bytes())
+    for package in lock.get('packages', {}).values():
+        if package.get('link') and package.get('resolved') not in expected:
+            raise InvalidReport('Unreviewed npm lock workspace link')
+
+
+def current_dependency_inputs(workspace, out):
+    """Authenticate the inputs used by both installers and record the historical comparison separately."""
+    inventory = frontend_inventory(workspace)
+    historical = {row['path']: row['sha256'] for row in inventory
+                  if row['path'].endswith('/package.json') or row['path'] in ('frontend/.npmrc', 'frontend/package-lock.json')}
+    try:
+        frontend_reference(workspace, out, rows=inventory)
+        frozen_verified = True
+    except (InvalidReport, OSError):
+        frozen_verified = False
+
+    # npm gives a root shrinkwrap precedence over package-lock.json. Reject even
+    # an untracked file or dangling symlink before staging the reviewed lock.
+    shrinkwrap = workspace / 'frontend/npm-shrinkwrap.json'
+    if shrinkwrap.exists() or shrinkwrap.is_symlink():
+        raise InvalidReport('npm shrinkwrap overrides the reviewed package lock')
+    backend = {'application/composer.json', 'application/composer.lock'}
+    git = require_tool('git')
+    code, raw, _ = run_command([git, 'rev-parse', '--verify', 'HEAD^{commit}'], workspace, out, 'current-dependency-commit')
+    if code != 0 or not re.fullmatch(rb'(?:[0-9a-f]{40}|[0-9a-f]{64})', raw.strip()):
+        raise InvalidReport('Current dependency inputs require an identifiable commit')
+    revision = raw.strip().decode('ascii')
+    code, raw, _ = run_command([git, 'ls-tree', '-rz', revision, '--', *sorted(backend), 'frontend'],
+                               workspace, out, 'current-dependency-tree', private=True)
+    if code != 0:
+        raise InvalidReport('Current dependency tree is unavailable')
+    tracked = {}
+    for entry in raw.split(b'\0'):
+        if not entry:
+            continue
+        meta, filename = entry.split(b'\t', 1)
+        name = filename.decode()
+        mode, kind, oid = meta.split()
+        parts = name.split('/')
+        if (len(parts) in (2, 3) and parts[0] == 'frontend' and parts[1] in FRONTEND_WORKSPACE_ROOTS
+                and mode in (b'120000', b'160000')):
+            raise InvalidReport('Linked or submodule npm workspace member in commit')
+        if name in backend or name.endswith(('/package.json', '/package-lock.json', '/npm-shrinkwrap.json', '/.npmrc')):
+            if mode not in (b'100644', b'100755') or kind != b'blob':
+                raise InvalidReport('Non-regular dependency input in commit')
+            tracked[name] = oid.decode('ascii')
+    if set(tracked) != backend | set(historical):
+        raise InvalidReport('Current workspace inventory differs from the reviewed package layout')
+    current = []
+    changed = []
+    for index, (name, oid) in enumerate(sorted(tracked.items())):
+        path = workspace / name
+        if path.resolve() != path or not path.is_file():
+            raise InvalidReport('Current dependency input is missing or not a regular file')
+        code, blob, _ = run_command([git, 'cat-file', 'blob', oid], workspace, out,
+                                    f'current-dependency-blob-{index}', private=True)
+        if code != 0 or blob != path.read_bytes():
+            raise InvalidReport('Current dependency input differs from its committed blob')
+        identity = sha(blob)
+        if name in historical and historical[name] != identity:
+            changed.append(name)
+        current.append({'path': name, 'bytes': len(blob), 'sha256': identity, 'git_blob': oid})
+    verify_workspace_layout(workspace/'frontend', historical)
+    if 'frontend/.npmrc' in changed:
+        raise InvalidReport('npm policy differs from the pinned configuration')
+    comparison = {'name': 'frozen-frontend-comparison', 'snapshot_verified': frozen_verified,
+                  'status': 'COMMAND_PASSED' if frozen_verified and not changed else 'FAIL',
+                  'changed_dependency_paths': changed, 'current_revision': revision,
+                  'historical_manifest_sha256': PIN['frontend_reference']['sha256']}
+    save(out/'frozen-dependency-comparison.json', comparison)
+    return current, comparison
+
+
 def dependency_audit(workspace,out):
-    rows=[];commands=tools(out);front,front_rows=frontend_reference(workspace,out)
+    rows=[];commands=tools(out);inputs,comparison=current_dependency_inputs(workspace,out)
     backend=out/'install/backend';frontend=out/'install/frontend';backend.mkdir(parents=True);frontend.mkdir(parents=True)
-    inputs=[]
-    for name in ('composer.json','composer.lock'):
-        source=workspace/'application'/name
-        if not source.is_file():raise InvalidReport('Required backend lock/manifest absent')
-        copy_file(source,backend/name);inputs.append(item(source,workspace))
+    for row in inputs:
+        source=workspace/row['path']
+        target=backend/source.name if row['path'].startswith('application/') else frontend/row['path'].removeprefix('frontend/')
+        copy_file(source,target)
+        if sha(target.read_bytes()) != row['sha256']:
+            raise InvalidReport('Committed input changed during isolated staging')
     package=json.loads((backend/'composer.json').read_bytes());lock=json.loads((backend/'composer.lock').read_bytes())
     if package.get('repositories') or package.get('config',{}).get('audit') or not lock.get('packages'):
         raise InvalidReport('Unreviewed Composer repository/audit policy or empty lock')
-    manifests=[r for r in front_rows if r['path'].endswith('/package.json') or r['path'] in ('frontend/package-lock.json','frontend/.npmrc')]
-    for row in manifests:
-        rel=row['path'].removeprefix('frontend/');copy_file(front/rel,frontend/rel)
-        live=workspace/row['path']
-        if not live.is_file() or sha(live.read_bytes())!=row['sha256']:raise InvalidReport('Current frontend dependency inputs differ from identified snapshot')
-        inputs.append(item(live,workspace))
+    verify_workspace_layout(frontend, [row['path'] for row in inputs])
     npm_lock=json.loads((frontend/'package-lock.json').read_bytes())
     if npm_lock.get('lockfileVersion')!=3 or len(npm_lock.get('packages',{}))<2:raise InvalidReport('Missing supported nonempty npm lock')
     save(out/'dependency-inputs.json',inputs)
@@ -125,6 +225,10 @@ def dependency_audit(workspace,out):
     save(out/'install-provenance.json',{'input_hashes':inputs,'commands':rows[:3],
         'limit':'Actual script-disabled isolated installer outcomes. Not signed build/remote provenance; installed dependency payloads remain outside source snapshots.'})
     rows.append(dependency_negative_control(npm,out))
+    save(out/'current-dependency-result.json', {'revision': comparison['current_revision'],
+         'status': aggregate(rows), 'results': rows,
+         'scope': 'Current locked installs, audits and advisory enforcement. The frozen comparison is separately mandatory.'})
+    rows.append(comparison)
     return rows
 
 def gitleaks_tool(workspace,out):
