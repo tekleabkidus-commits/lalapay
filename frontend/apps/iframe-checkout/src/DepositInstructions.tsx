@@ -76,9 +76,9 @@ export function DepositInstructions({t, showSubmitted, showExpired}: {
         <div><dt>{t('sampleHolder')}</dt><dd>{snapshot.holder}</dd></div>
         <div><dt>{t('instructionIdentifier')}</dt><dd>{snapshot.identifier}</dd></div>
         <div><dt>{t('windowDeadline')}</dt><dd><time dateTime={snapshot.expiresAt}>{formatTimestamp(snapshot.expiresAt, 'UTC')} UTC</time></dd></div>
-        <div><dt>{t('sampleWindowRemaining')}</dt><dd role="timer" aria-label={t('sampleWindowRemaining')}>
+        <div><dt>{t('sampleWindowRemaining')}</dt><dd><span role="timer" aria-label={t('sampleWindowRemaining')}>
           {String(Math.floor(seconds / 60)).padStart(2,'0')}:{String(seconds % 60).padStart(2,'0')}
-        </dd></div>
+        </span></dd></div>
       </dl>
       {seconds === 0 ? <>
         <p role="status">{t('sampleWindowEnded')}</p>
