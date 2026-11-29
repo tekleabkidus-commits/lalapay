@@ -1,4 +1,4 @@
-import React, {useEffect, useState} from 'react';
+import React, {useEffect, useLayoutEffect, useRef, useState} from 'react';
 import {Button, ChoiceField, DocumentTitle, Notice, Skeleton, StatusBadge} from '@lalapay/design-system';
 import {createTranslator} from '@lalapay/shared-utils';
 import {appCopy} from './app-copy';
@@ -17,6 +17,9 @@ const scenarios = {
   withdrawalConfirmed: 'withdrawalPaid',
   withdrawalCancelled: 'withdrawalCancelled',
   withdrawalDestination: 'reviewDestinationPreview',
+  withdrawalHoldPending: 'holdPendingChoice',
+  withdrawalHoldBalance: 'holdBalanceChoice',
+  withdrawalHoldProvider: 'holdProviderChoice',
   withdrawalFindingAgent: 'findingAgentPreview',
   withdrawalProcessing: 'processingPreview',
   submitted: 'submittedPreview',
@@ -86,7 +89,17 @@ export function Checkout({copyPack = {}}: {copyPack?: Partial<Record<keyof typeo
     setRefreshCount(0);
   }
 
+  const card = useRef<HTMLDivElement>(null);
+  const focusNextHeading = useRef(false);
+  function openSample(scenario: Scenario) {
+    focusNextHeading.current = true;
+    choose(scenario);
+  }
   const {scenario, observation} = view;
+  useLayoutEffect(() => {
+    if (focusNextHeading.current) card.current?.querySelector<HTMLElement>('[data-journey-heading]')?.focus();
+    focusNextHeading.current = false;
+  }, [scenario]);
   const deposit = observation?.direction === 'deposit' ? observation.value : null;
   const withdrawal = observation?.direction === 'withdrawal' ? observation.value : null;
   const canRefresh = observation !== null || scenario === 'offline';
@@ -98,6 +111,8 @@ export function Checkout({copyPack = {}}: {copyPack?: Partial<Record<keyof typeo
     if (withdrawal) {
       const outcome = playerWithdrawalOutcome(withdrawal);
       if (outcome.status === 'unavailable') return t('withdrawalOutcomeUnavailable');
+      if (outcome.status === 'holdPending') return t('refreshHoldPending');
+      if (outcome.status === 'holdFailed') return t('refreshHoldFailed');
       if (outcome.status === 'confirmed' || outcome.status === 'cancelled') return t('terminalPreviewChecked');
       return t(outcome.status === 'findingAgent' ? 'refreshFinding' : 'refreshProcessing');
     }
@@ -126,7 +141,7 @@ export function Checkout({copyPack = {}}: {copyPack?: Partial<Record<keyof typeo
       </section>
       <section className="checkout-card" aria-label={t('paymentCheckout')}>
         <header className="checkout-topline">{t('paymentCheckout')}</header>
-        <div className="checkout-card-body">
+        <div ref={card} className="checkout-card-body">
           <div className="payment-direction" role="group" aria-label={t('previewPaymentType')}>
             <button type="button" aria-pressed={showingInstructions || !!deposit} disabled={!canSwitchDirection} onClick={() => { if (!showingInstructions && !deposit) choose('submitted'); }}>{t('depositDirection')}</button>
             <button type="button" aria-pressed={reviewingDestination || !!withdrawal} disabled={!canSwitchDirection} onClick={() => { if (!reviewingDestination && !withdrawal) choose('withdrawalFindingAgent'); }}>{t('withdrawalDirection')}</button>
@@ -139,9 +154,9 @@ export function Checkout({copyPack = {}}: {copyPack?: Partial<Record<keyof typeo
           {(scenario === 'revoked' || scenario === 'notfound') &&
             <Notice title={t('thisRecordIsUnavailable')}>{t('returnToTheSiteForHelpWith')}</Notice>}
           {showingInstructions && <DepositInstructions t={t} showSubmitted={() => choose('submitted')} showExpired={() => choose('paymentWindowExpired')}/>}
-          {reviewingDestination && <DestinationReview t={t} showProcessing={() => choose('withdrawalProcessing')}/>}
+          {reviewingDestination && <DestinationReview t={t} showHold={() => openSample('withdrawalHoldPending')} showProcessing={() => choose('withdrawalProcessing')}/>}
           {deposit && <DepositStatus deposit={deposit} stale={scenario === 'offline'} t={t}/>}
-          {withdrawal && <WithdrawalStatus withdrawal={withdrawal} stale={scenario === 'offline'} t={t}/>}
+          {withdrawal && <WithdrawalStatus withdrawal={withdrawal} newSample={() => openSample('withdrawalDestination')} stale={scenario === 'offline'} t={t}/>}
           {canRefresh && <Button kind="primary" onClick={refresh}>{t('refreshPreview')}</Button>}
           {canRefresh && <div role="status">{refreshCount > 0 &&
             <span key={refreshCount}>{refreshMessage()}</span>}</div>}

@@ -22,3 +22,23 @@ describe('player-visible terminal withdrawal samples', () => {
     ]) expect(playerWithdrawalOutcome(invalid)).toMatchObject({status: 'unavailable'});
   });
 });
+
+describe('balance hold projections', () => {
+  const observedAt = '2026-09-10T11:00:00Z';
+  it('keeps an unresolved hold pending without disclosing the provider observation', () => {
+    const result = playerWithdrawalOutcome({status:'HOLD_PENDING', observedAt, providerMessage:'private example'});
+    expect(result).toMatchObject({status:'holdPending', observedAt});
+    expect(result).not.toHaveProperty('providerMessage');
+  });
+  it.each(['balance', 'provider'])('projects only a definitive player-safe failure class %s', failureClass => {
+    expect(playerWithdrawalOutcome({status:'HOLD_FAILED', observedAt, failureClass})).toMatchObject({status:'holdFailed', failureClass});
+  });
+  it('withholds contradictory, unknown or undated hold outcomes', () => {
+    for (const input of [
+      {status:'HOLD_PENDING', observedAt, failureClass:'balance'},
+      {status:'HOLD_FAILED', observedAt, failureClass:'timeout'}, {status:'HOLD_FAILED', observedAt},
+      {status:'HOLD_FAILED', observedAt, failureClass:'provider', finality:'releaseFinal'},
+      {status:'HOLD_FAILED', observedAt:'invalid', failureClass:'provider'},
+    ]) expect(playerWithdrawalOutcome(input)).toEqual({status:'unavailable'});
+  });
+});
