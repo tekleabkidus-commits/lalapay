@@ -1,7 +1,7 @@
 import {compareUtcTimestamps, formatMoney, tryFormatTimestamp} from '@lalapay/shared-utils';
 
 export type DepositState = 'AWAITING_PAYMENT' | 'PAYMENT_SUBMITTED' | 'CONFIRMED' | 'EXPIRED' | 'PAYMENT_NOT_FOUND';
-interface Receipt {
+export interface Receipt {
   tenant:string;
   reference:string;
   at:string;
@@ -56,10 +56,11 @@ function occursBetween(at:string|undefined, start:string, end:string):at is stri
   return at!==undefined && !!utc(at) && compareUtcTimestamps(at,start)>=0 && compareUtcTimestamps(at,end)<=0;
 }
 /** Compare only validated V1 ETB decimals. The direction itself must come from the receipt. */
-function validReceiptAmounts(receipt:Receipt, requested:string, grants:readonly string[]) {
+export function validReceiptAmounts(receipt:Receipt, requested:string) {
+  if (!validDepositAmount(requested)) return false;
   if (receipt.requested!==undefined && receipt.requested!==requested) return false;
   if (receipt.customization==='NONE') return receipt.amount===requested;
-  if (!grants.includes('customized_deposits.view') || receipt.requested!==requested || !validDepositAmount(receipt.amount)) return false;
+  if (receipt.requested!==requested || !validDepositAmount(receipt.amount)) return false;
   const originalMinor=BigInt(requested.replace('.',''));
   const confirmedMinor=BigInt(receipt.amount.replace('.',''));
   return (receipt.customization==='DOWNWARD' && confirmedMinor<originalMinor)
@@ -88,7 +89,8 @@ function validObservation(row:StaffDeposit, view:DepositWindow) {
       && occursBetween(row.submittedAt,row.assignedAt,view.observedAt)
       && !!receipt && receipt.tenant===row.tenant && receipt.reference===row.reference
       && occursBetween(receipt.at,row.submittedAt,view.observedAt)
-      && receipt.currency===row.currency && validReceiptAmounts(receipt,row.requested,view.grants);
+      && receipt.currency===row.currency && (receipt.customization==='NONE' || view.grants.includes('customized_deposits.view'))
+      && validReceiptAmounts(receipt,row.requested);
   }
   if (!view.grants.includes('deposits.view_pending') || row.receipt!==undefined || row.deadline===undefined || !utc(row.deadline)) return false;
   if (row.state==='AWAITING_PAYMENT') return row.submittedAt===undefined && compareUtcTimestamps(row.deadline,row.assignedAt)>=0;

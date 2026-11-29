@@ -1,7 +1,7 @@
 import {compareUtcTimestamps, formatMoney, tryFormatTimestamp} from '@lalapay/shared-utils';
 
-import {notFoundDeposit} from './staff-deposit-fixtures';
-import {validDepositAmount} from './staff-deposit-projection';
+import {confirmedDeposits, notFoundDeposit} from './staff-deposit-fixtures';
+import {validDepositAmount, validReceiptAmounts, type Receipt} from './staff-deposit-projection';
 
 interface Subject {
   staff: string;
@@ -11,11 +11,14 @@ interface Subject {
   player: string;
   reference: string;
 }
-type Routed = Subject & {assignedAt: string; receipt?: never} & (
+type Confirmed = Subject & {state: 'CONFIRMED'; assignedAt: string; submittedAt: string; requested: string; currency: string;
+  receipt: Receipt & Subject & {state: 'CONFIRMED'}; deadline?: never; expiredAt?: never; decision?: never; closure?: never};
+type Closed = Subject & {assignedAt: string; receipt?: never} & (
   {state: 'EXPIRED'; deadline: string; expiredAt: string; submittedAt?: never; decision?: never} |
   {state: 'PAYMENT_NOT_FOUND'; deadline?: never; expiredAt?: never; requested: string; currency: string; submittedAt: string;
     decision: Subject & {state: 'PAYMENT_NOT_FOUND'; at: string; paymentDeadline?: never}}
 );
+type Routed = Closed | Confirmed;
 type Manual = Subject & {state: 'CONFIRMED'; relatedDeposit?: string; reason: 'LATE_PAYMENT';
   draftedAt: string; heldAt: string; pendingAt: string; confirmedAt: string};
 export interface RecoveryWindow {
@@ -39,16 +42,27 @@ const decision = {...identity, player: 'sample-player-52', ...notFoundDeposit.cl
 const notFound = {...identity, player: decision.player, reference: notFoundDeposit.reference, state: notFoundDeposit.state,
   assignedAt: notFoundDeposit.assignedAt, submittedAt: notFoundDeposit.submittedAt, requested: notFoundDeposit.requested,
   currency: notFoundDeposit.currency, decision} satisfies Routed;
+// Opaque staff-snapshot subjects. Checkout receives neither these keys nor the lookup references.
+function confirmedSubject(source: typeof confirmedDeposits[keyof typeof confirmedDeposits], player: string): Confirmed {
+  const scope = {...identity, tenant: source.tenant, player, reference: source.reference};
+  return {...scope, state: source.state, assignedAt: source.assignedAt, submittedAt: source.submittedAt,
+    requested: source.requested, currency: source.currency, receipt: {...scope, state: source.state, ...source.receipt}};
+}
+const exact = confirmedSubject(confirmedDeposits.exact, 'support-subject-a');
+const downward = confirmedSubject(confirmedDeposits.downward, 'support-subject-b');
+const upward = confirmedSubject(confirmedDeposits.upward, 'support-subject-c');
 const observed = {
   realm: 'tenant', ...identity, fresh: true,
   grants: ['support_lookup.view'],
-  routed: [expired, notFound],
+  routed: [expired, notFound, exact, downward, upward],
   manual: {...identity, player, reference: 'MD-LOCAL-RECOVERY-81', state: 'CONFIRMED', relatedDeposit: 'DP-LOCAL-CLOSED-51',
     reason: 'LATE_PAYMENT', draftedAt: at('10:25'), heldAt: at('10:30'), pendingAt: at('10:30'), confirmedAt: at('10:35')},
 } satisfies RecoveryWindow;
 export const recoveryWindows = {
   current: observed,
   notFound: {...observed, routed: notFound, manual: null},
+  downward: {...observed, routed: downward, manual: null},
+  upward: {...observed, routed: upward, manual: null},
   restricted: {...observed, manual: {...observed.manual, relatedDeposit: undefined}},
   stale: {...observed, fresh: false},
   denied: {...observed, grants: []},
@@ -70,16 +84,34 @@ export function canSearchRecovery(view: RecoveryWindow | null): view is Recovery
     && Array.isArray(view.grants) && view.grants.every(text) && view.grants.includes('support_lookup.view') && Boolean(tryFormatTimestamp(view.observedAt, 'UTC'));
 }
 interface Entry {
-  label: 'assigned' | 'deadline' | 'expired' | 'submitted' | 'notFoundDecision' | 'drafted' | 'held' | 'pending' | 'confirmed';
+  label: 'assigned' | 'deadline' | 'expired' | 'submitted' | 'notFoundDecision' | 'drafted' | 'held' | 'pending' | 'confirmed' | 'routedConfirmation';
   at: string;
   maskedReference: string;
   requestedAmount?: string;
+  creditedAmount?: string;
+  customization?: Receipt['customization'];
+}
+
+function confirmedHistory(row: Confirmed, view: RecoveryWindow, maskedReference: string): Entry[] {
+  const receipt = row.receipt;
+  if (!receipt || row.decision !== undefined || row.closure !== undefined || row.deadline !== undefined || row.expiredAt !== undefined
+    || !sameObservation(receipt, view) || receipt.state !== 'CONFIRMED' || receipt.player !== row.player
+    || receipt.reference !== row.reference || row.currency !== 'ETB' || receipt.currency !== row.currency
+    || !ordered([row.assignedAt, row.submittedAt, receipt.at, view.observedAt]) || !validReceiptAmounts(receipt, row.requested)) return [];
+  return [
+    {label: 'assigned', at: row.assignedAt, maskedReference, requestedAmount: formatMoney(row.requested, row.currency)},
+    {label: 'submitted', at: row.submittedAt, maskedReference},
+    {label: 'routedConfirmation', at: receipt.at, maskedReference, creditedAmount: formatMoney(receipt.amount, receipt.currency),
+      customization: receipt.customization},
+  ];
 }
 
 function routedHistory(row: Routed, view: RecoveryWindow): Entry[] {
   const suffix = text(row.reference) && /^DP-LOCAL-[A-Z0-9-]+-(\d{2})$/.exec(row.reference)?.[1];
-  if (!suffix || !text(row.player) || row.receipt !== undefined) return [];
+  if (!suffix || !text(row.player)) return [];
   const maskedReference = `DP-••••-${suffix}`;
+  if (row.state === 'CONFIRMED') return confirmedHistory(row, view, maskedReference);
+  if (row.receipt !== undefined) return [];
   if (row.state === 'EXPIRED' && row.submittedAt === undefined && row.decision === undefined
     && ordered([row.assignedAt, row.deadline, row.expiredAt, view.observedAt])) return [
     {label: 'assigned', at: row.assignedAt, maskedReference}, {label: 'deadline', at: row.deadline, maskedReference},
@@ -121,7 +153,7 @@ export function recoveryTimeline(view: RecoveryWindow | null, query: string): En
   const routed = matches.length === 1 ? matches[0] : undefined;
   const routedRows = routed ? routedHistory(routed, view) : [];
   const closure = routedRows.at(-1);
-  if (routed && closure && manual && manualRows.length && manual.relatedDeposit === routed.reference
+  if (routed && routed.state !== 'CONFIRMED' && closure && manual && manualRows.length && manual.relatedDeposit === routed.reference
     && manual.player === routed.player && compareUtcTimestamps(closure.at, manual.draftedAt) <= 0) {
     return [...routedRows, ...manualRows];
   }
