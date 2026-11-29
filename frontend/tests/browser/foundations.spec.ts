@@ -9,6 +9,7 @@ for(const [index,app] of ['agent-portal','backoffice','saas-admin','iframe-check
    if(app!=='iframe-checkout')expect(response?.headers()['x-frame-options']).toBe('DENY');
    // Compare the same full page of rows; virtual overscan varies with measured row height.
    if(app==='agent-portal')await page.locator('#large-collection').getByRole('radio',{name:'Paged view',exact:true}).check();
+   if(app==='backoffice')await expect(page.getByRole('button',{name:'Next saved page',exact:true})).toBeVisible();
    const controlNames=()=>page.locator(interactiveTargets).evaluateAll(nodes=>nodes.map(n=>n.getAttribute('aria-label')||n.getAttribute('id')||n.textContent));
    const desktopControls=await controlNames();await page.setViewportSize({width,height:900});expect(await controlNames()).toEqual(desktopControls);
    await expect(page.locator('h1')).toBeVisible();

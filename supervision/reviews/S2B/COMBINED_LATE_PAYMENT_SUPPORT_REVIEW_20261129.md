@@ -1,0 +1,8 @@
+# Combined Agent Portal and Backoffice recovery review
+
+**PASS_SCOPED** for the local synthetic UI on merge `f2b5d839fa60b252a1101a0122e26f5b02dc9ae3`. This independent combined check follows the Agent Portal and Backoffice dispositions in `69ad9c1` and `39887b5`. It covers the merged frontend and its data boundaries.
+
+- The full frontend change set comprises six files from agent source `735cc6a` and six disjoint files from staff source `da4c49a`. All twelve matched the reviewed source blobs. Both handoff additions are present in order, byte-for-byte. The original documentation tree retains its baseline object ID.
+- The separately compiled merged apps passed TypeScript, boundaries, all 117 repository unit cases, the four production builds and artifact checks. All sixteen generated files matched the SHA-256 values for the independently reviewed Agent Portal and Backoffice and the baseline SaaS Admin and Iframe Checkout builds.
+- Eighteen Chromium 156 cases passed on separate loopback ports. Two independent 320/1280-pixel journeys followed the original routed expiry from agent identity confirmation through the later masked staff timeline, then opened the original checkout. The 10:15 expiry remained in all three. Only staff displayed the explicit, distinct manual record confirmed at 10:35. No non-GET or external request was observed in the joined journeys.
+- The clean exact-commit local workflow replay passed all 41 executed commands. This review permits refreshing the local demo with the merged frontend. Stage advancement, backend reviews and hosted publication remain separate.
