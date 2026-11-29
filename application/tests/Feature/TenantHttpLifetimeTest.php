@@ -72,6 +72,8 @@ final class TenantHttpLifetimeTest extends TestCase
         $this->app->forgetScopedInstances();
         $kernel->terminate($request, $response);
         self::assertNull($owner->currentOrNull());
+        self::assertNull($this->app->make(TenantContext::class)->currentOrNull());
+        $this->app->forgetScopedInstances();
         self::assertNotSame($owner, $this->app->make(TenantContext::class));
     }
 
