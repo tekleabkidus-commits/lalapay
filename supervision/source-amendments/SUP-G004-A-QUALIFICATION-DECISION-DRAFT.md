@@ -365,3 +365,7 @@ For continuous operation at minimum database compute, allow **about $38–40/mon
 | Business and production authority | Decide permitted data locations, actual peak workload, availability and recovery objectives and production budget before selecting a production region or architecture. No production operation is requested by this packet. |
 
 Follow the staged setup and exact-commit operator procedure above once its entry criteria are satisfied. The proposed Linux fixture needs neither a second cloud application nor a paid database service. Each scope retains its own acceptance record.
+
+## Service-backed alternative requested 29 November 2026
+
+The owner requested a source-reviewed comparison using existing infrastructure. The proposed alternative, independent technical reviews, per-case mapping and reviewable source delta are in [the service-backed decision](SUP-G004-SERVICE-ALTERNATIVE.md). G004-A/B/C remain open.

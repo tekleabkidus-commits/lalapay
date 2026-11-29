@@ -1,0 +1,357 @@
+diff --git a/documentation/CHANGELOG.md b/documentation/CHANGELOG.md
+index 003e22a..b7e6066 100644
+--- a/documentation/CHANGELOG.md
++++ b/documentation/CHANGELOG.md
+@@ -1,10 +1,10 @@
+ ---
+ doc_id: CHANGELOG
+-doc_version: 2.1.0
++doc_version: 3.0.0
+ status: AUDIT
+-changed_on: 2026-09-06
+-change_ref: CHG-0008
+-supersedes: 2.0.0
++changed_on: 2026-11-29
++change_ref: CHG-0009
++supersedes: 2.1.0
+ ---
+ 
+ # CHANGELOG — Lala Pay Engineering Documentation Library
+@@ -13,6 +13,10 @@ Format per `implementation/08`. Each release lists changed documents with the bu
+ 
+ ---
+ 
++## 3.0.0 — 2026-11-29 — CHG-0009 — Service-backed qualification alternative, pending adoption
++
++Mutually exclusive candidate based on 2.1.0. security/09 1.0.0 → 2.0.0 (MAJOR) explicitly admits isolated run-scoped database credentials and the restricted workload exchange class under the documented service profile. It confines PostgreSQL's intrinsic verifier to the protected catalog and defines provider key custody and independently observed lifecycle controls. Proposed disposition is spec-conformant under §37.3. The frozen spec, existing errata and business decisions are unchanged. If qualified review establishes a deviation, submit the corresponding errata in the same adoption PR. database/01 2.1.0 → 2.1.1 links the owner, 97 2.1.0 → 2.2.0 traces the profile, and 00-README 2.1.0 → 2.1.1 records this candidate. No live issuance, provider integration or qualified signature is recorded. This alternative does not combine the unadopted r3 local broker design with the managed design.
++
+ ## 2.1.0 — 2026-09-06 — CHG-0008 — Independent-review follow-up
+ 
+ Add complete scoped capture bounds, historical correction and horizon/coverage rules, proposed admission/cancellation targets and mandatory measured per-tier ceilings; propagate to database/backend/API, operating procedures, load/concurrency scenarios and release gates. Add repeatable schema/totals/RFC8785/manifest/approval checks and negative regressions. Clarify the canonical root inventory; preserve historical archives.
+diff --git a/documentation/PACKAGE-CONTENTS-SHA256.csv b/documentation/PACKAGE-CONTENTS-SHA256.csv
+index a4953b8..b6aaeb0 100644
+--- a/documentation/PACKAGE-CONTENTS-SHA256.csv
++++ b/documentation/PACKAGE-CONTENTS-SHA256.csv
+@@ -1,8 +1,8 @@
+ path,bytes,sha256
+-CHANGELOG.md,41182,5779f626c2f64acb56ca6621c0d3b84544c47a69b3274043120a3bb2ee6ee7f0
+-docs-engineering/00-README-DOCUMENTATION-INDEX.md,31142,bf5702bedc80050efea8d5389b91cc3f76fa4bda9b0650ec0b5d974281d6d364
++CHANGELOG.md,42194,2e2b4ede68e1bc0c043719e88b81632a46fec4bed7c24e45c25d62064d1c760d
++docs-engineering/00-README-DOCUMENTATION-INDEX.md,31109,edec33a8b1ef046a3f78ab3e3f9b81cd98e37b2ab08de9477a3d464cec25b711
+ docs-engineering/01-PRODUCT-DOMAIN-OVERVIEW.md,8550,254fd7267250aabdbe1c1a58876cddc15f3c177896739cf90a94ebb2c5f3f91f
+-docs-engineering/97-CONSISTENCY-MATRIX.md,20309,c3cdc74676a06caf567723d4f8fcf71cb3def1820198c60a1f2bc1a3c5a018f7
++docs-engineering/97-CONSISTENCY-MATRIX.md,20870,ab7ed701b02a66d77cd01d9022758e796ccab7f71adc49debbe2215c12b7ce29
+ docs-engineering/98-OPEN-DECISION-REGISTER.md,22272,6c33e26d62dedfbdbf646a3914a4138f7469408eb83e23ce1c211ef4ae6b9ef1
+ docs-engineering/99-DOCUMENTATION-CONSISTENCY-AUDIT.md,41074,d370f5e2fd6e65bd50eaea56cf4ac0903782a9e78b730e3069236add90ccace8
+ docs-engineering/api/01-API-ARCHITECTURE.md,4726,3a3d61ff76832a066904039ccbcf3e45f68c3c8f65f0f8d1655dfc71e1a342bb
+@@ -29,7 +29,7 @@ docs-engineering/backend/08-AUTHENTICATION-AUTHORIZATION.md,6186,e9c6989c0fdf3e0
+ docs-engineering/backend/09-FILE-STORAGE.md,11405,5e3155ac61c54b218cf76bae83db65d1b73597ed55ec949c6996d43cfd31c1af
+ docs-engineering/backend/10-ERROR-HANDLING.md,11045,903375040fcfd925bd776ff9596bc651f475b83a8bbed92244bb87de499ebaf2
+ docs-engineering/backend/11-MONEY-SCALE-AND-ROUNDING.md,9432,97ef70687ac5af1cad5d3bebb1ebcad1efdb35a23c4c1cad2c26e99ee954c3e9
+-docs-engineering/database/01-POSTGRESQL-ARCHITECTURE.md,18461,f7eb608231b9956df77d083993faad2c77dbdccbe2dbd54683b16e5660cc684f
++docs-engineering/database/01-POSTGRESQL-ARCHITECTURE.md,18635,3c225fab6a542d70c087338a8cdfd4ed867e7cc26fdc1532d7acbedf21f3bc58
+ docs-engineering/database/02-FULL-DATABASE-SCHEMA.md,108871,b97fedfad41385770098b8e80602b547bd4644b3872c133503ff1a1a07a6f35d
+ docs-engineering/database/03-FINANCIAL-LEDGER-SCHEMA.md,26507,d02f5ee1ff1ed4f9cfecc435a4a5814ed61c4246d8660479d53d9f1138c40ea3
+ docs-engineering/database/04-DEPOSIT-SCHEMA.md,13145,0a91b75da83559117ef6c7a6d5d60b8d7f4ca2f2cc20e44bc58a1846d9ea0764
+@@ -132,7 +132,7 @@ docs-engineering/security/05-FINANCIAL-SECURITY.md,14373,e32a17105ebfca248a8ccec
+ docs-engineering/security/06-API-WEBHOOK-SECURITY.md,5406,9ad343d280d6208eff14205710885ee1db5ebd7773fdc4080e9ef495253059fc
+ docs-engineering/security/07-IFRAME-BROWSER-SECURITY.md,4035,8fa9c489c01f5df454a29b27f6ab6bb28ef28dc51a725517ffa445e320eb070e
+ docs-engineering/security/08-FILE-AND-PII-SECURITY.md,4086,f6f00eba9cbf94c610049763b2bba95bd9905268bc9bc63667fefd22e9a11f95
+-docs-engineering/security/09-SECRETS-KEY-MANAGEMENT.md,3498,cfdc47ffca1d828732283db5a1c4c5b01ca9467d606d3dea537ac62c8d934f33
++docs-engineering/security/09-SECRETS-KEY-MANAGEMENT.md,9599,5328584b41f47cb4c66cdf220b0eaa3dcc45c67edb954b91331810ba03e24bb1
+ docs-engineering/security/10-SECURITY-TESTING-PENTEST.md,4003,842f4fd4cc85b15d969a9c510b5c3dd1a8f49cdc47307e91c9ea9a1a64e3c844
+ docs-engineering/security/11-INCIDENT-RESPONSE.md,4062,56479659cb6a140ea783e58ecfa92a39bc72c9115ebbb1613e636c58f39c2a5b
+ docs-engineering/security/12-SECURE-SDLC.md,3955,39416375cf3ff3904bbef2d9f7c75700046b3c64e796cb77bf2bad9a3a192462
+@@ -162,11 +162,11 @@ docs-external/tenant/09-SALES-ONE-PAGER.md,3353,4bf9f33b1f2fea65e5ea3dab1c946e06
+ docs-external/tenant/15-PRODUCT-DECK-OUTLINE.md,4578,995546c006c994ad7ff8ef2a3de2ab01cd69a5ccd3323d554af272b00636a065
+ docs-external/tenant/16-SLA-AND-INCIDENT-COMMUNICATIONS.md,6757,be72a0f2ba9febf28d1e6a4c9738f7299e8728e46b9dce61bd3098bc5266dde9
+ docs-external/web/11-WEBSITE-COPY.md,6511,61646a83a880985d21abfa662686d6a49f17a1dedc86d2b6022fb63faad348d5
+-docs-manifest.json,58431,24c200a9b2e3f05d2399a2d8dee50669cf146b79ddc5e156150f5c68a5ff95b2
+-RELEASE-REVIEW.md,4039,102624be72995975768c857ec6ad156c801496110cd90fb3a155ba4d2d2b9316
++docs-manifest.json,58436,22176aa76e95c5097cb6fe5a514475cc4d20d1c705308171af77421fcaa18317
++RELEASE-REVIEW.md,4310,260c22ce1222d87528984e1180586e4e3a9f0b298be897506583bc98cf504d5f
+ scripts/README.md,8553,cb27f2d5d748510b6b6977be39e9d6335c47e943c26cb2f006814ffd4d78f135
+ scripts/requirements-docs.txt,53,4f8eb04b07552922802adcb91f4a4a8726044fd8dbb06d5ba1d767a4dde12a49
+ scripts/test_verify_documentation.py,17226,da17cb91b1b265440575e1612e6268500c2055f5c0fe6418155bde3d5dd33e96
+ scripts/verify_documentation.py,33182,95e61626107f8eb2f418e1461030444d9835b726f4cbe82f0e3c5b9bd1d5c5d1
+-START-HERE.md,1222,fc54d40546a23f26f9f4b105719f4ba39407862c948dc5b43386b35e2f63d309
+-VERIFICATION-RESULTS.json,28735,c75da4828d8bfafdce96a6c861053b20b28e7f3d16827c65b3199cb2db9377ea
++START-HERE.md,1427,ec559decef84220e7a52b77980b92c618b9419b7f1826fd74019e5ba71e1aa7b
++VERIFICATION-RESULTS.json,28958,f673d6a6e9e48e2b8a80c1c74c4f37545052d9af9626bb9102ef9de96d099f03
+diff --git a/documentation/RELEASE-REVIEW.md b/documentation/RELEASE-REVIEW.md
+index e6155e3..89ab681 100644
+--- a/documentation/RELEASE-REVIEW.md
++++ b/documentation/RELEASE-REVIEW.md
+@@ -1,3 +1,7 @@
++# Service-backed alternative for qualified review
++
++The service-backed candidate is a documentary alternative based on frozen library 2.1.0. Qualified reviewer identities, signed decisions and runtime results are outstanding. The prior review below applies to 2.1.0.
++
+ # LalaPay 2.1.0 — Independent-review follow-up
+ 
+ The supplied 2.0.0 design remains the starting point. This update resolves the confirmed documentation gaps and adds repeatable verification tooling.
+diff --git a/documentation/START-HERE.md b/documentation/START-HERE.md
+index e1e4f5f..76cf7ab 100644
+--- a/documentation/START-HERE.md
++++ b/documentation/START-HERE.md
+@@ -1,3 +1,7 @@
++# Service-backed alternative for qualified review
++
++Read CHANGELOG CHG-0009 and security/09 §§1–5 for the proposed service-backed fixture. Qualified adoption and operational authority are pending.
++
+ # LalaPay 2.1.0 — Reviewed documentation update
+ 
+ This package updates the supplied 2.0.0 documentation after independent review. Start with **RELEASE-REVIEW.md**, then use **docs-engineering/00-README-DOCUMENTATION-INDEX.md** and **CHANGELOG.md**.
+diff --git a/documentation/VERIFICATION-RESULTS.json b/documentation/VERIFICATION-RESULTS.json
+index 8cddbb4..017b0d9 100644
+--- a/documentation/VERIFICATION-RESULTS.json
++++ b/documentation/VERIFICATION-RESULTS.json
+@@ -1,3 +1,8 @@
++{
++  "release": "3.0.0",
++  "change_ref": "CHG-0009",
++  "scope": "Service-backed alternative for qualified review; documentary results in companion handoff. Runtime proof and adoption pending.",
++  "historical_2_1_0":
+ {
+   "release": "2.1.0",
+   "change_ref": "CHG-0008",
+@@ -711,3 +716,4 @@
+   ],
+   "packaging_note": "This report is a package companion. Regenerate PACKAGE-CONTENTS-SHA256.csv after writing it. Final no-skip verification and ZIP round-trip evidence are delivered beside the ZIP, avoiding a self-referential ZIP digest."
+ }
++}
+diff --git a/documentation/docs-engineering/00-README-DOCUMENTATION-INDEX.md b/documentation/docs-engineering/00-README-DOCUMENTATION-INDEX.md
+index 1ce5eea..81833d5 100644
+--- a/documentation/docs-engineering/00-README-DOCUMENTATION-INDEX.md
++++ b/documentation/docs-engineering/00-README-DOCUMENTATION-INDEX.md
+@@ -1,16 +1,16 @@
+ ---
+ doc_id: 00-README
+-doc_version: 2.1.0
++doc_version: 2.1.1
+ status: NORMATIVE
+-changed_on: 2026-09-06
+-change_ref: CHG-0008
+-supersedes: 2.0.0
++changed_on: 2026-11-29
++change_ref: CHG-0009
++supersedes: 2.1.0
+ ---
+ 
+ # 00 — MASTER DOCUMENTATION INDEX
+ ## Multi-Tenant Betting Agent Payment Platform — Engineering Documentation Library
+ 
+-**Library release: 2.1.0** (CHG-0008, 2026-09-06; independent-review follow-up, current review `99 §13`; canonical root `CHANGELOG.md` and `docs-manifest.json`).
++**Library release: 3.0.0** (CHG-0009, service-backed qualification alternative submitted 2026-11-29, pending qualified adoption).
+ **Source of truth:** `agent_payment_platform_authoritative_v4_4_Final.md` (Authoritative V4.4 Specification, frozen prose baseline, 2026-08-19), as amended by `spec/ERRATA-V4.4.md`.
+ **Documentation status:** Updated library delivered for implementation and owner review. See §9 for coverage and `99 §12` for verification limits and enablement gates. Historical audit verdicts are not evidence of application testing.
+ **Authority rule:** Where any engineering document here conflicts with the Authoritative V4.4 Specification, **the specification as amended by the errata wins** and the document must be corrected. Where two engineering documents conflict, the **normative owner** listed in §3 wins.
+diff --git a/documentation/docs-engineering/97-CONSISTENCY-MATRIX.md b/documentation/docs-engineering/97-CONSISTENCY-MATRIX.md
+index b5ba497..2161fe2 100644
+--- a/documentation/docs-engineering/97-CONSISTENCY-MATRIX.md
++++ b/documentation/docs-engineering/97-CONSISTENCY-MATRIX.md
+@@ -1,10 +1,10 @@
+ ---
+ doc_id: 97
+-doc_version: 2.1.0
++doc_version: 2.2.0
+ status: NORMATIVE
+-changed_on: 2026-09-06
+-change_ref: CHG-0008
+-supersedes: 2.0.0
++changed_on: 2026-11-29
++change_ref: CHG-0009
++supersedes: 2.1.0
+ ---
+ 
+ # 97 — CONSISTENCY MATRIX
+@@ -106,3 +106,9 @@ supersedes: 2.0.0
+ | RW-003 honest metadata-only history | implementation/08 §4 | CHANGELOG CHG-0008 historical annotation | 2.0.0 prior-package body/version comparison; four 1.5.1 files separately reconstructed and matched to archived hashes; full original 1.5.1 tree comparison NOT_RUN |
+ | RW-004 repeatable schema/rows/totals/canonical digest | implementation/03 §9; implementation/08 §6 | scripts/verify_documentation.py; scripts/test_verify_documentation.py | positive fixture runs and independent negative regression cases |
+ | RW-005 canonical linked approval vocabulary | database/02 §5.13; database/07 | funding, write-off, transfer and reversal re-credit; implementation/03 | contextual naming check and future runtime approval settlement tests |
++
++## Isolated service-backed qualification profile
++
++| Requirement | Owner | Consumers | Evidence |
++|---|---|---|---|
++| Spec §37.3 and §29.4, scoped PostgreSQL credentials and single authoritative database | security/09 §§1–5, database/01 §§3–5,12 | infrastructure/02 planes, infrastructure/01 V7, approved fixture and native connection owner | Independent audit acknowledgement, TLS pre-authentication, namespace restrictions, grants, observed revocation and cleanup followed by authorized PG01–18. Hosted use requires separate verification. |
+diff --git a/documentation/docs-engineering/database/01-POSTGRESQL-ARCHITECTURE.md b/documentation/docs-engineering/database/01-POSTGRESQL-ARCHITECTURE.md
+index 842e157..f80aeab 100644
+--- a/documentation/docs-engineering/database/01-POSTGRESQL-ARCHITECTURE.md
++++ b/documentation/docs-engineering/database/01-POSTGRESQL-ARCHITECTURE.md
+@@ -1,10 +1,10 @@
+ ---
+ doc_id: database/01
+-doc_version: 2.1.0
++doc_version: 2.1.1
+ status: NORMATIVE
+-changed_on: 2026-09-06
+-change_ref: CHG-0008
+-supersedes: 2.0.0
++changed_on: 2026-11-29
++change_ref: CHG-0009
++supersedes: 2.1.0
+ ---
+ 
+ # DATABASE 01 — POSTGRESQL ARCHITECTURE
+@@ -107,7 +107,7 @@ The admission gate precedes the canonical locks of `backend/04 §5`; the order w
+ 
+ ## 12. Security
+ 
+-Least-privilege roles (§4); TLS-only connections; no database superuser in application configuration; SQL injection posture per Spec §37A.5 is application-owned (parameterized queries, DS-B17) — the database contributes least privilege so a hypothetical injection in a read path cannot mutate financial tables. Secrets for DB credentials live in the platform secret store (`security/09`).
++Least-privilege roles (§4); TLS-only connections; no database superuser in application configuration; SQL injection posture per Spec §37A.5 is application-owned (parameterized queries, DS-B17) — the database contributes least privilege so a hypothetical injection in a read path cannot mutate financial tables. Secrets for DB credentials live in the platform secret store (`security/09`). For the isolated service-backed qualification profile, apply the registry, TLS preflight, use-time resolver, role revocation, evidence and disposal conditions in that owner.
+ 
+ ## 13. Observability
+ 
+diff --git a/documentation/docs-engineering/security/09-SECRETS-KEY-MANAGEMENT.md b/documentation/docs-engineering/security/09-SECRETS-KEY-MANAGEMENT.md
+index 15d769b..061ed0f 100644
+--- a/documentation/docs-engineering/security/09-SECRETS-KEY-MANAGEMENT.md
++++ b/documentation/docs-engineering/security/09-SECRETS-KEY-MANAGEMENT.md
+@@ -1,9 +1,10 @@
+ ---
+ doc_id: security/09
+-doc_version: 1.0.0
++doc_version: 2.0.0
+ status: NORMATIVE
+-changed_on: 2026-08-26
+-change_ref: CHG-0000 (original library 1.0.0)
++changed_on: 2026-11-29
++change_ref: CHG-0009
++supersedes: 1.0.0
+ ---
+ 
+ # SECURITY 09 — SECRETS & KEY MANAGEMENT
+@@ -16,7 +17,9 @@ change_ref: CHG-0000 (original library 1.0.0)
+ 
+ ## 1. The refs-only axiom (normative)
+ 
+-No secret material in PostgreSQL, code, config files, logs, or client bundles — ever. Databases and configs hold **references** into the secret store/KMS; the application resolves at use time through one `SecretResolver` (single audited access path; direct store SDK calls elsewhere are lint-banned). DB-dump scans and repo secret-scans enforce continuously (`security/12`).
++Secret material is prohibited in PostgreSQL, code, config files, logs and client bundles. The sole database exception is the protected server-side verifier specified below. Databases and configs hold **references** into the secret store/KMS; the application resolves at use time through one `SecretResolver` (single audited access path; direct store SDK calls elsewhere are lint-banned). DB-dump scans and repo secret-scans enforce continuously (`security/12`).
++
++A PostgreSQL authentication verifier necessarily resides in the managed server's protected authentication catalog if password authentication is selected under §2. Only a salted SCRAM-SHA-256 verifier for the exact per-run role may reside there. Access is restricted to the approved authentication and provisioning boundary. Application tables, logs, SQL text emitted as evidence, global/catalog dumps and ordinary backups exported as evidence may contain neither the credential nor its verifier. A managed database snapshot may contain only encrypted, access-controlled copies of that verifier bound to an approved retention limit. Raw passwords and other recoverable connection credentials are prohibited in database snapshots. Separate encrypted secret-manager backups remain inside its approved custody boundary. Both backup classes require reviewed access, retention, restore isolation, revocation-on-restore and disposal evidence. This exception applies only to the verifier in that protected custody boundary.
+ 
+ ## 2. Secret inventory (normative registry)
+ 
+@@ -30,9 +33,21 @@ No secret material in PostgreSQL, code, config files, logs, or client bundles 
+ | App keys (session/encryption) | framework | platform-standard rotation with session-impact runbook |
+ | Internal ops tokens (V8 fallback) | `infrastructure/03 §5` | short-lived by construction |
+ | Observability/export credentials | V10 path | provider-standard |
++| Isolated qualification-plane PostgreSQL role credentials and derived SCRAM-SHA-256 verifiers | Single audited use-time resolver and the exact assigned PostgreSQL connection for the credential. The managed server authentication catalog alone consumes or retains the derived verifier, subject to the protected backup condition in §1. Provisioning/teardown principal is separate from runtime, migration, reporting and fixture-only setup principals. | Unique, expiring role credentials per run and purpose. Issuer enforces expiry, rotation and emergency revocation. Refuse new connections and end existing sessions on revocation. |
++| Qualification-plane workload identity assertion and scoped store session, only where a bearer is required | Workload identity provider, exact audience-bound exchange endpoint, and role-bound resolver process only. | Issuance per workload/run, no static bootstrap secret. Short-lived, no cross-run reuse, renewable access or broader token exchange. Bind repository/workflow/revision and allowed phase or equivalent service identity. Enforce replay containment, expiry, revocation and session closure. |
+ 
+ Registry rule: a secret class not in this table cannot be provisioned (the store's namespace policy mirrors the table).
+ 
++### Service-backed qualification profile
++
++Authorization is limited to one isolated synthetic qualification plane and its exact approved run. A provider-operated TLS identity service and encrypted secret manager may substitute for locally implemented fixture key issuance and storage only when the qualified review accepts their actual boundaries and evidence. This profile permits no LalaPay-issued CA, TLS private key, local store root, copied provider encryption key, unmanaged connection password or arbitrary bearer. Provider TLS and store keys stay solely in provider custody. The review must cover ownership, encryption, access segregation, trust, rotation, compromise response, retention and destruction for those keys, including any downstream delegate. All issued secrets must satisfy the approved rotation and overlap rule for their class without broadening per-run access or keeping a failed run alive. Any project-controlled key or uncovered secret class requires its own owner amendment before generation.
++
++The approved pre-material record identifies the exact provider, private endpoint or private transport, environment, workload identity and issuer/audience, per-run role namespaces, encrypted store, database version/profile, verified issuer and hostname, audit custodian, independent cleanup authority and bounded lifetime. Define the complete identity chain for every component, including bootstrap/revocation and audit, and reject undeclared credentials. A runner's injected password, administrator URL, mutable artifact, network location or a secret mask cannot establish authorization. Config and cached config contain approved references only. The one resolver authenticates the exact consumer, purpose, phase, run and role and records acknowledged, tamper-resistant metadata before release. Unavailable audit, undeclared input, stale lease or ambiguous identity stops issuance. Neither secret-bearing arguments nor application configuration, inherited shared environment, CI output or fixtures may convey values. Only the approved native consumer may use returned material in bounded process memory. Prove that sibling workloads, logging and dump paths cannot recover tokens, connection material or plaintext.
++
++Use a separate database/instance and isolated principals and network in the designated plane. Workload requests never receive a privileged provisioning channel. Before sending a database credential, independently verify TLS chain and server hostname, correct peer and endpoint, acceptable protocol and rejection of plaintext, wrong hostname and untrusted or expired trust. Prove the actual native driver enforces those checks on the actual connection and every reconnect on each admitted route before any authentication response. Proposed topology uses separate direct connections for migration and primary observations. Where a pool is in scope, qualify session and transaction-local context independently on the actual pool. A client option or managed-service label alone is insufficient.
++
++A custodian outside the job retains secret-free, append-only audit evidence through cancellation, runner loss, timeout and teardown. An independent deadline controller revokes credentials and exchange authority, disconnects active and pooled sessions, removes resources, disables restore paths that could regain access, and records testable postconditions for backup retention and final disposal. Fail closed if cleanup, independent audit, retention bounds or role isolation cannot be proven. No provider may retain unaccounted-for reusable access. The decision explicitly states any bounded ciphertext or protected verifier retention and its source-approved consequence. Release of fixture material, database application tests, and hosted or staging use each require their separate authorizations. Production access is outside this profile.
++
+ ## 3. Access model
+ 
+ Per-environment stores (no cross-environment read — `infrastructure/02 §1` binding); application roles read only their namespace; humans access via break-glass procedure only (dual-person, time-boxed, fully audited — no routine human secret reads); CI receives scoped short-lived injection for the scans/deploys that need it; the `SecretResolver` logs access metadata (never values) into the audit stream.
+diff --git a/documentation/docs-manifest.json b/documentation/docs-manifest.json
+index 43c088a..99ae23e 100644
+--- a/documentation/docs-manifest.json
++++ b/documentation/docs-manifest.json
+@@ -1,7 +1,7 @@
+ {
+-  "library_release": "2.1.0",
+-  "change_ref": "CHG-0008",
+-  "generated_on": "2026-09-06",
++  "library_release": "3.0.0",
++  "change_ref": "CHG-0009",
++  "generated_on": "2026-11-29",
+   "count": 160,
+   "excluded": [
+     "docs-engineering/archive/*",
+@@ -13,22 +13,22 @@
+     {
+       "path": "CHANGELOG.md",
+       "doc_id": "CHANGELOG",
+-      "doc_version": "2.1.0",
++      "doc_version": "3.0.0",
+       "status": "AUDIT",
+-      "changed_on": "2026-09-06",
+-      "change_ref": "CHG-0008",
+-      "supersedes": "2.0.0",
+-      "sha256": "5779f626c2f64acb56ca6621c0d3b84544c47a69b3274043120a3bb2ee6ee7f0"
++      "changed_on": "2026-11-29",
++      "change_ref": "CHG-0009",
++      "supersedes": "2.1.0",
++      "sha256": "2e2b4ede68e1bc0c043719e88b81632a46fec4bed7c24e45c25d62064d1c760d"
+     },
+     {
+       "path": "docs-engineering/00-README-DOCUMENTATION-INDEX.md",
+       "doc_id": "00-README",
+-      "doc_version": "2.1.0",
++      "doc_version": "2.1.1",
+       "status": "NORMATIVE",
+-      "changed_on": "2026-09-06",
+-      "change_ref": "CHG-0008",
+-      "supersedes": "2.0.0",
+-      "sha256": "bf5702bedc80050efea8d5389b91cc3f76fa4bda9b0650ec0b5d974281d6d364"
++      "changed_on": "2026-11-29",
++      "change_ref": "CHG-0009",
++      "supersedes": "2.1.0",
++      "sha256": "edec33a8b1ef046a3f78ab3e3f9b81cd98e37b2ab08de9477a3d464cec25b711"
+     },
+     {
+       "path": "docs-engineering/01-PRODUCT-DOMAIN-OVERVIEW.md",
+@@ -43,12 +43,12 @@
+     {
+       "path": "docs-engineering/97-CONSISTENCY-MATRIX.md",
+       "doc_id": "97",
+-      "doc_version": "2.1.0",
++      "doc_version": "2.2.0",
+       "status": "NORMATIVE",
+-      "changed_on": "2026-09-06",
+-      "change_ref": "CHG-0008",
+-      "supersedes": "2.0.0",
+-      "sha256": "c3cdc74676a06caf567723d4f8fcf71cb3def1820198c60a1f2bc1a3c5a018f7"
++      "changed_on": "2026-11-29",
++      "change_ref": "CHG-0009",
++      "supersedes": "2.1.0",
++      "sha256": "ab7ed701b02a66d77cd01d9022758e796ccab7f71adc49debbe2215c12b7ce29"
+     },
+     {
+       "path": "docs-engineering/98-OPEN-DECISION-REGISTER.md",
+@@ -280,12 +280,12 @@
+     {
+       "path": "docs-engineering/database/01-POSTGRESQL-ARCHITECTURE.md",
+       "doc_id": "database/01",
+-      "doc_version": "2.1.0",
++      "doc_version": "2.1.1",
+       "status": "NORMATIVE",
+-      "changed_on": "2026-09-06",
+-      "change_ref": "CHG-0008",
+-      "supersedes": "2.0.0",
+-      "sha256": "f7eb608231b9956df77d083993faad2c77dbdccbe2dbd54683b16e5660cc684f"
++      "changed_on": "2026-11-29",
++      "change_ref": "CHG-0009",
++      "supersedes": "2.1.0",
++      "sha256": "3c225fab6a542d70c087338a8cdfd4ed867e7cc26fdc1532d7acbedf21f3bc58"
+     },
+     {
+       "path": "docs-engineering/database/02-FULL-DATABASE-SCHEMA.md",
+@@ -1298,11 +1298,12 @@
+     {
+       "path": "docs-engineering/security/09-SECRETS-KEY-MANAGEMENT.md",
+       "doc_id": "security/09",
+-      "doc_version": "1.0.0",
++      "doc_version": "2.0.0",
+       "status": "NORMATIVE",
+-      "changed_on": "2026-08-26",
+-      "change_ref": "CHG-0000 (original library 1.0.0)",
+-      "sha256": "cfdc47ffca1d828732283db5a1c4c5b01ca9467d606d3dea537ac62c8d934f33"
++      "changed_on": "2026-11-29",
++      "change_ref": "CHG-0009",
++      "sha256": "5328584b41f47cb4c66cdf220b0eaa3dcc45c67edb954b91331810ba03e24bb1",
++      "supersedes": "1.0.0"
+     },
+     {
+       "path": "docs-engineering/security/10-SECURITY-TESTING-PENTEST.md",
