@@ -2,7 +2,7 @@
 export type DepositPreview =
   | {status: 'submitted'; observedAt: string; submittedAt: string}
   | {status: 'confirming'; observedAt: string}
-  | {status: 'confirmed'; observedAt: string; requested: string; credited: string; currency: string; method: string};
+  | {status: 'confirmed'; observedAt: string; requested: string | null; credited: string | null; currency: string; method: string};
 
 const confirmed = {
   status: 'confirmed', observedAt: '2026-09-10T10:05:00Z', requested: '1000.00',
@@ -15,4 +15,5 @@ export const depositPreviews = {
   confirmedExact: {...confirmed, credited: '1000.00'},
   confirmedDownward: {...confirmed, credited: '500.00'},
   confirmedUpward: {...confirmed, credited: '1500.00'},
+  missingReceipt: {...confirmed, credited: null},
 } as const satisfies Record<string, DepositPreview>;

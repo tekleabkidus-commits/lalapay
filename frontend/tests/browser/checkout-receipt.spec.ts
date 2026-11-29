@@ -40,6 +40,13 @@ for (const width of [390, 800, 1280]) {
       await expect(observation.getByText('At the last check, your payment was still being confirmed.')).toBeVisible();
       await expect(observation.locator('dd')).toHaveCount(0);
     }
+    await chooser.selectOption('missingReceipt');
+    await expect(observation.getByRole('heading')).toHaveText('Receipt unavailable');
+    await expect(observation).not.toContainText(/confirmed|credited|ETB|bank transfer/i);
+    await refresh.click();
+    await expect(page.getByRole('status')).toHaveText('Receipt amounts are unavailable.');
+    await chooser.selectOption('offline');
+    await expect(observation).not.toContainText(/confirmed|credited|ETB|bank transfer/i);
     await chooser.selectOption('confirmedUpward');
     expect(await undersizedTargets(page)).toEqual([]);
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);

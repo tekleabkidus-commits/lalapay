@@ -3,7 +3,7 @@ import {Button, ChoiceField, DocumentTitle, Notice, Skeleton, StatusBadge} from 
 import {createTranslator} from '@lalapay/shared-utils';
 import {appCopy} from './app-copy';
 import {depositPreviews, type DepositPreview} from './deposit-preview';
-import {DepositStatus} from './DepositStatus';
+import {DepositStatus, formatReceiptAmounts} from './DepositStatus';
 import '@lalapay/design-system/styles.css';
 
 const scenarios = {
@@ -13,6 +13,7 @@ const scenarios = {
   confirmedExact: 'exactPreview',
   confirmedDownward: 'downwardPreview',
   confirmedUpward: 'upwardPreview',
+  missingReceipt: 'missingReceiptPreview',
   expired: 'sessionEnded',
   revoked: 'accessRemoved',
   offline: 'connectionUnavailable',
@@ -91,7 +92,8 @@ export function Checkout({copyPack = {}}: {copyPack?: Partial<Record<keyof typeo
         {deposit && <DepositStatus deposit={deposit} stale={scenario === 'offline'} t={t}/>}
         {canRefresh && <Button onClick={refresh}>{t('refreshPreview')}</Button>}
         {canRefresh && <div role="status">{refreshCount > 0 &&
-          <span key={refreshCount}>{t(scenario === 'offline' || !deposit ? 'offlineRefresh' : refreshCopy[deposit.status])}</span>}</div>}
+          <span key={refreshCount}>{t(scenario === 'offline' || !deposit ? 'offlineRefresh' :
+            deposit.status === 'confirmed' && !formatReceiptAmounts(deposit) ? 'receiptAmountsUnavailable' : refreshCopy[deposit.status])}</span>}</div>}
         <Button disabled>{t('continue')}</Button>
       </section>
       <p className="hint">{t('paymentDetailsAndAllowedActionsComeFrom')}</p>

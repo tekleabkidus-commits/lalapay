@@ -23,6 +23,8 @@ export const appCopy={
   requestedAmount: "Requested amount",
   creditedAmount: "Credited amount",
   paymentMethod: "Payment method: {method}",
+  missingReceiptPreview: "Incomplete receipt (preview)",
+  receiptUnavailable: "Receipt unavailable",
   receiptAmountsUnavailable: "Receipt amounts are unavailable.",
   confirmingRefresh: "Preview checked. Your payment is still being confirmed.",
   confirmedRefresh: "Preview checked. Your payment was confirmed.",
