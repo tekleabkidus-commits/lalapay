@@ -6,8 +6,11 @@ namespace App\Providers;
 
 use App\Kernel\Clock\Clock;
 use App\Kernel\Clock\SystemClock;
+use App\Kernel\Http\RequestTenantScope;
 use App\Kernel\Tenancy\TenantContext;
 use App\Modules\SystemHealth\Http\Policies\HealthPolicy;
+use Illuminate\Contracts\Foundation\Application;
+use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Gate;
 use Illuminate\Support\ServiceProvider;
 
