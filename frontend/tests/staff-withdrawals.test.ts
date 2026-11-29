@@ -1,6 +1,6 @@
 import {it,expect} from 'vitest';
 import {staffWithdrawalWindows} from '../apps/backoffice/src/staff-withdrawal-fixtures';
-import {withdrawals,withdrawalSummary,assignmentHistory,claimReference,redirectSnapshot,scoped} from '../apps/backoffice/src/staff-withdrawal-projection';
+import {withdrawals,withdrawalSummary,assignmentHistory,claimRecorder,claimReference,redirectSnapshot,scoped} from '../apps/backoffice/src/staff-withdrawal-projection';
 const view=staffWithdrawalWindows.current,[assigned,processing,,paid]=view.rows;
 it('admits only a bound tenant staff read and unambiguous scoped rows',()=>{
   for(const delta of [{tenant:null},{staff:' '},{grants:['withdrawals.view_sensitive']},{realm:'saas'},{revision:' '},{observedAt:'2026-02-30T12:00Z'}])
@@ -31,4 +31,16 @@ it('binds chronological history, immutable redirect snapshots and payout claims 
   expect(claimReference(paid)).toBe('TX-LOCAL-CLAIM-33');
   expect(claimReference({...paid,claim:{...paid.claim!,version:2}})).toBeNull();
   expect(claimReference({...paid,state:'PROCESSING'})).toBeNull();
+});
+
+it('attributes only a bound claim with consistent recorder evidence',()=>{
+  const staff=staffWithdrawalWindows.staffRecorded.rows[0];
+  const recorder=(row:typeof staff)=>claimRecorder(row,assignmentHistory(row));
+  expect(recorder(paid)).toBe('agent');
+  expect(recorder(staff)).toBe('staff');
+  expect(recorder({...staff,claim:{...staff.claim!,resolvedByStaff:false}})).toBeNull();
+  expect(recorder({...paid,claim:{...paid.claim!,resolvedByStaff:true}})).toBeNull();
+  expect(recorder({...staff,claim:{...staff.claim!,tenant:'another-tenant'}})).toBeNull();
+  expect(recorder({...staff,claim:{...staff.claim!,resolvedByStaff:undefined}})).toBeNull();
+  expect(recorder({...staff,events:[]})).toBeNull();
 });

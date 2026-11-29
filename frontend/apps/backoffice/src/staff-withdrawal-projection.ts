@@ -4,7 +4,7 @@ export const staffStates=['AGENT_ASSIGNED','PROCESSING','PAYOUT_CLAIMED','FROZEN
 export type StaffState=typeof staffStates[number];
 type Binding={tenant:string;reference:string};
 export interface AssignmentEvent extends Binding {state:StaffState;version:number;agent:string;agentRef:string;at:string}
-export interface ClaimObservation extends Binding {version:number;payoutReference:string}
+export interface ClaimObservation extends Binding {version:number;payoutReference:string;resolvedByStaff?:boolean}
 export interface ReasonSnapshot extends Binding {assignmentVersion:number;reasonVersion:number;code:string;label:string;category:string;action:'REDIRECT';impact:'NONE'|'NEGATIVE';agentConfirmedUnpaid?:boolean}
 export interface StaffWithdrawal extends Binding {
   state:StaffState;amount:string;currency:string;method:'bank'|'wallet';agent:string;agentRef:string;version:number;redirects:number;
@@ -69,6 +69,16 @@ export function claimReference(row:StaffWithdrawal) {
   const claim=row.claim;
   return row.state==='PAYOUT_CLAIMED'&&claim?.tenant===row.tenant&&claim.reference===row.reference&&claim.version===row.version&&
     matches(/^TX-LOCAL-[A-Z0-9-]+$/,claim.payoutReference)?claim.payoutReference:null;
+}
+
+/** Staff records a verified-paid exit on behalf of the agent. A partial window can lack attribution. */
+export function claimRecorder(row:StaffWithdrawal,history:ReturnType<typeof assignmentHistory>):'staff'|'agent'|null {
+  if(!claimReference(row)||!history)return null;
+  const resolvedByStaff=row.claim?.resolvedByStaff;
+  if(typeof resolvedByStaff!=='boolean')return null;
+  const previous=history.at(-2);
+  if(previous && (previous.state==='FROZEN_FOR_REVIEW')!==resolvedByStaff)return null;
+  return resolvedByStaff?'staff':'agent';
 }
 
 export function redirectSnapshot(row:StaffWithdrawal,prior:AssignmentEvent):ReasonSnapshot|null {
