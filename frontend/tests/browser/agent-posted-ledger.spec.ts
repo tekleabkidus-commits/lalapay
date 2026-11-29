@@ -12,7 +12,7 @@ for(const width of [320,1280]) test('Agent posted ledger follows account cursors
   expect((await new AxeBuilder({page}).include('#posted-ledger').analyze()).violations).toEqual([]);
   expect(await ledger.evaluate(el=>el.scrollWidth<=el.clientWidth+1)).toBe(true);
   await older.click();await expect(ledger.locator('tbody tr')).toHaveCount(3);
-  for(const ref of ['MD-LOCAL-LEDGER-14','DP-LOCAL-LEDGER-13','WD-LOCAL-LEDGER-12']) await expect(ledger.getByText(ref,{exact:true})).toBeVisible();
+  for(const ref of ['MD-LOCAL-LEDGER-14','DP-LOCAL-LEDGER-13','WD-LOCAL-LEDGER-12']) await expect(ledger.getByRole('cell',{name:ref,exact:true})).toBeVisible();
   await older.click();await expect(ledger.locator('tbody tr')).toHaveCount(1);await expect(ledger).toContainText('+10,000.00 ETB');await expect(older).toBeDisabled();
   await newer.click();await expect(ledger).toContainText('DP-LOCAL-LEDGER-13');
   await date.fill('2026-09-17');await expect(ledger).toContainText('Staff top-up');await expect(newer).toBeDisabled();
