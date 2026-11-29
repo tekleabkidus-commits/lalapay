@@ -5,6 +5,8 @@ const twice=(value:string)=>`${value} ${value}`;
 for(const width of [390,800,1280])test(`agent root/gallery copy ${width}px: doubled packs preserve keyboard, state and exact values`,async({page},testInfo)=>{
  await page.setViewportSize({width:1280,height:900});await page.emulateMedia({reducedMotion:'reduce'});await page.goto('http://127.0.0.1:4320/?appcopy=agent-portal&expanded');
  await page.locator('#large-collection').getByRole('radio',{name:'Paged view',exact:true}).check();const controls=()=>page.locator(interactiveTargets).evaluateAll(nodes=>nodes.map(n=>n.getAttribute('aria-label')||n.textContent));const desktop=await controls();await page.setViewportSize({width,height:900});expect(await controls()).toEqual(desktop);
+ const ledger=page.getByRole('region',{name:twice('Posted ledger'),exact:true});
+ await expect(ledger.getByRole('cell',{name:twice('Adjustment credit'),exact:true})).toBeVisible();await expect(ledger.getByRole('cell',{name:'FT-LOCAL-LEDGER-15',exact:true})).toBeVisible();
  const float=page.getByRole('region',{name:twice('Digital float'),exact:true});
  await expect(float.getByLabel(twice('Float account example'))).toBeVisible();
  await expect(float.getByText(twice('Available now'),{exact:true})).toBeVisible();

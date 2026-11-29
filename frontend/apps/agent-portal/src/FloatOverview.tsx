@@ -1,4 +1,4 @@
-import React, {useLayoutEffect, useRef, useState} from 'react';
+import React, {useLayoutEffect, useRef} from 'react';
 import {ChoiceField, StatusBadge} from '@lalapay/design-system';
 import {compareUtcTimestamps, createTranslator, floatFields} from '@lalapay/shared-utils';
 import {agentFloatExamples, agentFloatSnapshot, canReadAgentFloat, type AgentFloatView} from './agent-float';
@@ -17,9 +17,8 @@ type Example = keyof typeof agentFloatExamples;
 function Time({value}:{value:string}) {
   return <time dateTime={value}>{value.replace('T',' ').replace(/Z$|\+00:00$/, ' UTC')}</time>;
 }
-export function FloatOverview({view,copyPack={}}:{view?:AgentFloatView|null;copyPack?:Pack}) {
+export function FloatOverview({view,copyPack={},example,setExample}:{view?:AgentFloatView|null;copyPack?:Pack;example:Example;setExample:(example:Example)=>void}) {
   const t=createTranslator(floatCopy,copyPack);
-  const [example,setExample]=useState<Example>('current');
   const selected=view===undefined?agentFloatExamples[example]:view;
   const authorized=canReadAgentFloat(selected);
   return <section id="float-overview" className="panel float-overview" aria-labelledby="float-overview-title">

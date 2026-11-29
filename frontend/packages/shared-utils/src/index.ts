@@ -85,3 +85,5 @@ export function displayFloatAccount(scope:FloatAccountScope, snapshot:FloatAccou
   return {ledger_balance:display('ledger_balance'),routing_exposure:display('routing_exposure'),
     hard_hold:display('hard_hold'),available_float:display('available_float')};
 }
+export {displayPostedLedgerRow, ledgerTypeLabels, postedLedgerExamples, sameLedgerAccount, validLedgerAccount,
+  type LedgerEntryType, type PostedLedgerRow} from './posted-ledger';
