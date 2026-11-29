@@ -85,3 +85,37 @@ def prepare_postgres_profile(plan, *, consumer, phase, maintenance=False):
         'sslcertmode': 'disable', 'require_auth': 'scram-sha-256', 'passfile': '/dev/null',
     }
     return PostgresProfile(server, '\n'.join(hba) + '\n', tuple(parameters.items()))
+
+
+@dataclass(frozen=True)
+class PostgresPdoInput:
+    """Public PDO arguments. A credential is never part of this representation."""
+    dsn: str
+    username: str
+
+
+def prepare_postgres_pdo_input(plan, public_parameters, *, consumer, phase, maintenance=False):
+    """Translate an in-memory public profile only if it matches this admitted native plan.
+
+    PHP PDO takes the login name separately. Its pgsql DSN uses semicolon-delimited
+    keywords. Do not pass the remaining entries through Laravel's default DSN builder.
+    """
+    profile = prepare_postgres_profile(plan, consumer=consumer, phase=phase, maintenance=maintenance)
+    expected = dict(profile.public_client_parameters)
+    if (type(public_parameters) is not dict or any(type(key) is not str for key in public_parameters)
+            or public_parameters.keys() != expected.keys()):
+        raise ValueError('PDO_PROFILE_MISMATCH')
+    if any(type(public_parameters[key]) is not str or public_parameters[key] != value
+           for key, value in expected.items()):
+        raise ValueError('PDO_PROFILE_MISMATCH')
+
+    # A future profile with a new keyword or a value needing PDO/libpq escaping
+    # needs explicit review. NativePlan constrains the current root and run ID.
+    keywords = ('host', 'hostaddr', 'port', 'dbname', 'sslmode', 'sslrootcert',
+                'ssl_min_protocol_version', 'gssencmode', 'sslcertmode', 'require_auth', 'passfile')
+    if expected.keys() != set(keywords) | {'user'}:
+        raise ValueError('UNSUPPORTED_PDO_PROFILE')
+    allowed_chars = 'abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789/._-'
+    if any(not value or any(char not in allowed_chars for char in value) for value in expected.values()):
+        raise ValueError('UNSUPPORTED_PDO_PROFILE')
+    return PostgresPdoInput('pgsql:' + ';'.join(f'{key}={expected[key]}' for key in keywords), expected['user'])

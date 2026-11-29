@@ -3,7 +3,7 @@ from dataclasses import replace
 import unittest
 
 from native_metadata import NativeMetadataFailure
-from postgres_profile import prepare_postgres_profile
+from postgres_profile import prepare_postgres_pdo_input, prepare_postgres_profile
 from test_native_metadata import plan
 
 
@@ -65,6 +65,48 @@ class PostgresProfileTests(unittest.TestCase):
                         replace(self.plan, contract_sha256='f'*64)):
             with self.assertRaises(NativeMetadataFailure):
                 prepare_postgres_profile(changed, consumer='db.runtime', phase='TEST')
+
+    def test_pdo_boundary_preserves_entire_public_profile_for_each_admitted_target(self):
+        for client, phase, maintenance in (
+            ('db.provision', 'PROVISION', False), ('db.provision', 'PROVISION', True),
+            ('db.provision', 'TEARDOWN', False), ('db.provision', 'TEARDOWN', True),
+            ('db.migrate', 'PROVISION', False), ('db.migrate', 'TEST', False),
+            ('db.runtime', 'TEST', False), ('db.readonly', 'TEST', False),
+        ):
+            with self.subTest(client=client, phase=phase, maintenance=maintenance):
+                admitted = dict(prepare_postgres_profile(
+                    self.plan, consumer=client, phase=phase, maintenance=maintenance
+                ).public_client_parameters)
+                pdo = prepare_postgres_pdo_input(
+                    self.plan, dict(reversed(admitted.items())), consumer=client, phase=phase, maintenance=maintenance
+                )
+                self.assertTrue(pdo.dsn.startswith('pgsql:'))
+                fields = dict(item.split('=', 1) for item in pdo.dsn.removeprefix('pgsql:').split(';'))
+                self.assertNotIn('user', fields)
+                self.assertEqual({**fields, 'user': pdo.username}, admitted)
+
+    def test_pdo_boundary_denies_missing_added_changed_and_rebound_parameters(self):
+        admitted = dict(prepare_postgres_profile(self.plan, consumer='db.runtime', phase='TEST').public_client_parameters)
+        changed = {
+            'hostaddr': '127.0.0.2', 'ssl_min_protocol_version': 'TLSv1.1',
+            'gssencmode': 'prefer', 'sslcertmode': 'allow', 'require_auth': 'none',
+            'passfile': '/unapproved-file', 'sslmode': 'require', 'sslrootcert': '/other/ca.crt',
+            'host': 'other.fixture.invalid', 'user': self.prefix + '_ro', 'dbname': 'postgres',
+            'port': '5432;service=override',
+        }
+        for key, value in changed.items():
+            missing = {k: v for k, v in admitted.items() if k != key}
+            for supplied in (missing, {**admitted, key: value}):
+                with self.subTest(key=key), self.assertRaisesRegex(ValueError, '^PDO_PROFILE_MISMATCH$'):
+                    prepare_postgres_pdo_input(self.plan, supplied, consumer='db.runtime', phase='TEST')
+        for added_key in ('password', 'service', 'options'):
+            with self.subTest(key=added_key), self.assertRaisesRegex(ValueError, '^PDO_PROFILE_MISMATCH$'):
+                prepare_postgres_pdo_input(self.plan, {**admitted, added_key: None}, consumer='db.runtime', phase='TEST')
+        for consumer, phase, maintenance in (
+            ('db.readonly', 'TEST', False), ('db.runtime', 'PROVISION', False), ('db.runtime', 'TEST', True)
+        ):
+            with self.subTest(consumer=consumer, phase=phase, maintenance=maintenance), self.assertRaises(ValueError):
+                prepare_postgres_pdo_input(self.plan, admitted, consumer=consumer, phase=phase, maintenance=maintenance)
 
 
 if __name__ == '__main__':
