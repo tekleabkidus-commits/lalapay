@@ -53,6 +53,10 @@ describe('SaaS operational statement revisions',()=>{
       {...b.totals,finalized:{count:3,amount:'3000.00'},exceptions:{count:1,amount:'3300.00'}},
       {...b.totals,exceptions:{count:0,amount:'700.00'}}, {...b.totals,exceptions:{count:1,amount:'0.00'}},
       {...b.totals,finalized:{count:3,amount:'5600.001'}}]) expect(change(totals,totals)).toBeNull();
+    const onlyFinal={confirmed:{count:4,amount:'6300.00'},finalized:{count:4,amount:'6000.00'},exceptions:{count:0,amount:'0.00'}};
+    expect(change(onlyFinal,onlyFinal)).toBeNull();
+    const precise={...onlyFinal,finalized:{count:4,amount:'6300.00'}};
+    expect(change(precise,precise)?.revisions[1].finalized.amount).toBe('6300.00');
     const padded={...b.totals,finalized:{count:3,amount:'005600.00'}};
     expect(change(padded)?.revisions[1].finalized.amount).toBe('005600.00');
   });

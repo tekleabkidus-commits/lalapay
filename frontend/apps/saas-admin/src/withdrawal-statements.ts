@@ -31,6 +31,9 @@ function normalizedGroup(group:Group, control:Group, scale:number) {
   if (principal!==exact(control.amount) || (group.count===0)!==(principal===0n)) return null;
   return {count:group.count, amount:group.amount};
 }
+function admittedSubset(subset:Group, other:Group, total:Group) {
+  return other.count===0 ? exact(subset.amount)===exact(total.amount) : exact(subset.amount)<exact(total.amount);
+}
 function publicationData(pub:Publication, report:WithdrawalStatementReport, scale:number) {
   if (!pub || pub.series!==report.series || pub.state!=='FINAL' || !Number.isSafeInteger(pub.revision) || pub.revision<1
     || !matches(pub.capture,/^DEMO-CAPTURE-[0-9]{3}$/) || !stamp(pub.publishedAt) || (!stamp(report.dataAsOf) || compareUtcTimestamps(pub.publishedAt,report.dataAsOf)>0)) return null;
@@ -52,7 +55,7 @@ function publicationData(pub:Publication, report:WithdrawalStatementReport, scal
   const finalized = normalizedGroup(capture.totals.finalized,control.totals.finalized,scale);
   const exceptions = normalizedGroup(capture.totals.exceptions,control.totals.exceptions,scale);
   if (!confirmed || !finalized || !exceptions || confirmed.count-finalized.count!==exceptions.count
-    || exact(finalized.amount)>exact(confirmed.amount) || exact(exceptions.amount)>exact(confirmed.amount)) return null;
+    || !admittedSubset(finalized,exceptions,confirmed) || !admittedSubset(exceptions,finalized,confirmed)) return null;
   // The upstream complete aggregate supplies all three monetary amounts. No client totals or deltas.
   return {revision:pub.revision, supersedes:pub.supersedes, publishedAt:pub.publishedAt, verifiedAt:capture.verifiedAt,
     corrected:notice!==null, confirmed, finalized, exceptions};
