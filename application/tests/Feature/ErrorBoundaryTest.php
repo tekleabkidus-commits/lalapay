@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Tests\Feature;
 
 use App\Kernel\Diagnostics\SafeLogManager;
+use App\Kernel\Errors\ErrorCode;
 use App\Kernel\Errors\MissingTenantContextException;
 use App\Kernel\Errors\StateConflictException;
 use App\Kernel\Errors\TransientInfraException;
@@ -13,7 +14,9 @@ use Illuminate\Auth\Access\AuthorizationException;
 use Illuminate\Auth\AuthenticationException;
 use Illuminate\Contracts\Debug\ExceptionHandler;
 use Illuminate\Database\Eloquent\ModelNotFoundException;
+use Illuminate\Database\PostgresConnection;
 use Illuminate\Http\Exceptions\HttpResponseException;
+use Illuminate\Routing\Middleware\SubstituteBindings;
 use Illuminate\Support\Facades\Gate;
 use Illuminate\Support\Facades\Route;
 use Illuminate\Support\Facades\Validator;
@@ -99,6 +102,52 @@ final class ErrorBoundaryTest extends TestCase
             self::assertSame('application.error', $log['event']);
             self::assertSame(\App\Kernel\Diagnostics\DiagnosticCause::fromThrowable($error)->value, $log['context']['cause']);
         }
+    }
+
+    public function test_missing_bound_route_resource_matches_an_unregistered_resource(): void
+    {
+        Route::get('/__test/catalog/{code}', static function (ErrorCode $code): never {
+            throw new AuthorizationException();
+        })->middleware(SubstituteBindings::class);
+        $this->withHeader('X-Correlation-Id', self::ID);
+        $unknown = $this->getJson('/__test/unregistered')->assertNotFound();
+        $this->getJson('/__test/catalog/'.self::SECRET)
+            ->assertNotFound()->assertExactJson($unknown->json())
+            ->assertHeader('Content-Type', 'application/problem+json')->assertHeader('X-Correlation-Id', self::ID);
+        $this->getJson('/__test/catalog/RESOURCE_NOT_FOUND')->assertForbidden()->assertJsonPath('code', 'FORBIDDEN');
+        self::assertSame(['RESOURCE_NOT_FOUND', 'RESOURCE_NOT_FOUND', 'FORBIDDEN'], array_column(array_column($this->logs(), 'context'), 'code'));
+    }
+
+    /** @return iterable<string, array{string, int, int, string}> */
+    public static function resourceLookupOutcomes(): iterable
+    {
+        yield 'empty firstOrFail' => ['firstOrFail', 0, 404, 'RESOURCE_NOT_FOUND'];
+        yield 'empty sole' => ['sole', 0, 404, 'RESOURCE_NOT_FOUND'];
+        yield 'ambiguous sole' => ['sole', 2, 500, 'INTERNAL_ERROR'];
+    }
+
+    #[DataProvider('resourceLookupOutcomes')]
+    public function test_query_builder_lookup_reports_absence_separately_from_ambiguity(string $method, int $count, int $status, string $code): void
+    {
+        // Only the returned rows are substituted. Laravel's query builder decides the outcome.
+        $connection = $this->getMockBuilder(PostgresConnection::class)
+            ->setConstructorArgs([static function (): never { throw new \LogicException('Unexpected database I/O'); }])
+            ->onlyMethods(['select'])->getMock();
+        $connection->expects(self::once())->method('select')->willReturn(array_fill(0, $count, (object) ['id' => 1]));
+        Route::get('/__test/lookup', static function () use ($method, $connection): never {
+            $lookup = $connection->table('resource_probe');
+            if ($method === 'firstOrFail') { $lookup->firstOrFail(message: self::SECRET); }
+            else { $lookup->sole(); }
+            throw new \LogicException('Unexpected successful lookup');
+        });
+        $this->withHeader('X-Correlation-Id', self::ID)->getJson('/__test/lookup')
+            ->assertStatus($status)->assertHeader('Content-Type', 'application/problem+json')->assertHeader('X-Correlation-Id', self::ID)
+            ->assertExactJson(['code' => $code, 'message' => $status === 404 ? 'Resource not found.' : 'An internal error occurred.',
+                'detail' => null, 'correlation_id' => self::ID, 'retryable' => false]);
+        $logs = $this->logs();
+        self::assertCount(1, $logs);
+        self::assertSame($code, $logs[0]['context']['code']);
+        self::assertSame(self::ID, $logs[0]['correlation_id']);
     }
 
     public function test_framework_validation_does_not_echo_dynamic_fields_or_custom_messages(): void

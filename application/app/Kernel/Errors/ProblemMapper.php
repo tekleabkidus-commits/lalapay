@@ -7,8 +7,10 @@ namespace App\Kernel\Errors;
 use App\Kernel\Correlation\CorrelationId;
 use Illuminate\Auth\Access\AuthorizationException;
 use Illuminate\Auth\AuthenticationException;
-use Illuminate\Database\Eloquent\ModelNotFoundException;
+use Illuminate\Database\RecordNotFoundException;
+use Illuminate\Database\RecordsNotFoundException;
 use Illuminate\Http\Request;
+use Illuminate\Routing\Exceptions\BackedEnumCaseNotFoundException;
 use Illuminate\Validation\ValidationException;
 use Symfony\Component\HttpKernel\Exception\HttpExceptionInterface;
 use Throwable;
@@ -29,7 +31,10 @@ final class ProblemMapper
         if ($error instanceof AuthorizationException) {
             return $error->status() === 404 ? ErrorCode::ResourceNotFound : ErrorCode::Forbidden;
         }
-        if ($error instanceof ModelNotFoundException) {
+        // The safe handler renders directly, so normalize Laravel's missing-resource
+        // exceptions here. RecordsNotFoundException also covers Eloquent model misses.
+        if ($error instanceof BackedEnumCaseNotFoundException || $error instanceof RecordNotFoundException
+            || $error instanceof RecordsNotFoundException) {
             return ErrorCode::ResourceNotFound;
         }
         if ($error instanceof HttpExceptionInterface) {
