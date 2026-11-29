@@ -9,13 +9,32 @@ type CopyPack=Partial<Record<keyof typeof statementCopy,string>>;
 type Metadata=Pick<StatementDisplayFixture,'day'|'currency'|'timeZone'|'windowFrom'|'windowTo'>;
 type SavedPage={page:StatementPage;metadata:Metadata};
 type Context={store:AuthorityStore;cache:ImmutableStatementCache};
+// V1 tenant withdrawals are denominated in ETB, with two fractional digits.
+function isStatementAmount(amount:unknown):amount is string{
+ return typeof amount==='string'&&/^[0-9]{1,16}\.[0-9]{2}$/.test(amount);
+}
+function unpadAmount(amount:string):string{
+ return amount.replace(/^0+(?=\d)/,'');
+}
 function displayableValues(totals:StatementTotals,rows:readonly StatementRow[],currency:string):boolean{
- try{
-  if(!totals||!Number.isSafeInteger(totals.rowCount)||totals.rowCount<0||!Array.isArray(rows)||rows.length>totals.rowCount)return false;
-  for(const value of [totals.requested,totals.confirmed,totals.cancelled,totals.providerFinalized,totals.providerUnfinalized]){if(typeof value!=='string')return false;formatMoney(value,currency);}
-  for(const row of rows){if(!row||typeof row.reference!=='string'||!['CONFIRMED','CANCELLED'].includes(row.outcome)||![null,'NONE','FINALIZED'].includes(row.providerFinality)||typeof row.requested!=='string'||typeof row.confirmed!=='string')return false;formatMoney(row.requested,currency);formatMoney(row.confirmed,currency);}
-  return true;
- }catch{return false;}
+ if(currency!=='ETB'||!totals||!Number.isSafeInteger(totals.rowCount)||totals.rowCount<0||!Array.isArray(rows)||rows.length>totals.rowCount)return false;
+ const amounts=[totals.requested,totals.confirmed,totals.cancelled,totals.providerFinalized,totals.providerUnfinalized];
+ for(const amount of amounts){
+  if(!isStatementAmount(amount)||(totals.rowCount===0&&unpadAmount(amount)!=='0.00'))return false;
+ }
+ const confirmed=unpadAmount(totals.confirmed),finalized=unpadAmount(totals.providerFinalized),unfinalized=unpadAmount(totals.providerUnfinalized);
+ if(confirmed==='0.00'&&(finalized!=='0.00'||unfinalized!=='0.00'))return false;
+ // Either subset accounts for the whole confirmed amount exactly when the other is zero.
+ if((finalized==='0.00')!==(unfinalized===confirmed))return false;
+ if((unfinalized==='0.00')!==(finalized===confirmed))return false;
+ for(const row of rows){
+  if(!row||typeof row.reference!=='string'||!isStatementAmount(row.requested)||!isStatementAmount(row.confirmed))return false;
+  if(row.outcome==='CONFIRMED'){
+   if(row.providerFinality!=='FINALIZED'&&row.providerFinality!=='NONE')return false;
+   if(unpadAmount(row.confirmed)!==unpadAmount(row.requested))return false;
+  }else if(row.outcome!=='CANCELLED'||row.providerFinality!==null||unpadAmount(row.confirmed)!=='0.00')return false;
+ }
+ return true;
 }
 function displayablePeriod(metadata:Metadata):boolean{
  try{
@@ -91,7 +110,7 @@ function StatementBody({context,record,copyPack}:{context:Context;record:Stateme
  const notice=context.cache.getNotice(scope),metadata=root?.metadata??record,final=!!root;
  const candidate=record.preview,preview=!final&&periodValid&&['OPEN','CLOSING'].includes(record.publication)&&candidate&&Number.isSafeInteger(candidate.ordinal)&&candidate.ordinal>=1&&Number.isSafeInteger(candidate.pageCount)&&candidate.pageCount>=candidate.ordinal&&displayableValues(candidate.totals,candidate.rows,record.currency)?candidate:null;
  const totals=final?root.page.totals:preview?.totals,rows=final?saved?.page.rows:preview?.rows;
- const money=(value:string)=>formatMoney(value,metadata.currency);
+ const money=(value:string)=>formatMoney(unpadAmount(value),metadata.currency);
  const publication=final?'FINAL':record.publication==='FINAL'?'UNAVAILABLE':record.publication;
  const selectRevision=(revision:number)=>{if(context.cache.getArtifact({...scope,revision,cursor:null})){setSelected(revision);setCursor(null);}};
  const renderTotals=(values:StatementTotals)=><dl className="statement-totals"><dt>{t('rows')}</dt><dd>{values.rowCount}</dd><dt>{t('requested')}</dt><dd>{money(values.requested)}</dd><dt>{t('confirmed')}</dt><dd>{money(values.confirmed)}</dd><dt>{t('cancelled')}</dt><dd>{money(values.cancelled)}</dd><dt>{t('finalized')}</dt><dd>{money(values.providerFinalized)}</dd><dt>{t('unfinalized')}</dt><dd>{money(values.providerUnfinalized)}</dd></dl>;
