@@ -1117,3 +1117,7 @@ This repair checks Cloud inputs immediately after dotenv and owned configuration
 Warmed configurations also receive an admission check, including when Cloud inputs have since been removed. The check compares the complete private filesystem configuration with its current owner and verifies the disabled queue, database and Cloud exception states. A rejected pre-existing cache stays in place for its owner to handle. After segregating any old cache under the existing credential incident policy, an operator can generate a new cache from the reviewed release and admitted configuration.
 
 The scoped regression suite exercises actual Artisan caching and cached command startup, the HTTP entry point, both native flag sources, late dotenv input, overwritten and dotted disk names, and older cache shapes. All inputs are inert fixtures. The positive controls exercise ordinary mode and metadata-free Cloud. Deployment, managed services, real credential custody, PostgreSQL cases and Foundation acceptance require their own outstanding gates.
+
+## 2026-11-29 — Use-time audit correlation
+
+The Laravel reference encrypter now carries the admitted HTTP tracking identifier into its secret-access metadata. See the [E0.05 execution record](../E0.05/EXECUTION.md#2026-11-29--request-correlation-at-the-use-time-encryption-audit) for the reproduced failure, synthetic controls and outstanding qualification.
