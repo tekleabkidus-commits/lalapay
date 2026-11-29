@@ -10,6 +10,7 @@ use Illuminate\Http\Request;
 $application = Application::configure(basePath: dirname(__DIR__))
     ->withRouting(using: static function (): void {})
     ->withMiddleware(static function (Middleware $middleware): void {
+        $middleware->replace(Illuminate\Foundation\Http\Middleware\PreventRequestsDuringMaintenance::class, App\Kernel\Http\ApiMaintenance::class);
         $middleware->prepend([App\Kernel\Http\RequestTenantScope::class, App\Kernel\Correlation\CorrelationMiddleware::class]);
         $middleware->alias([
             'correlation' => App\Kernel\Correlation\CorrelationMiddleware::class,
