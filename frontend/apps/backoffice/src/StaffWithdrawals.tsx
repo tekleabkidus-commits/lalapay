@@ -29,7 +29,7 @@ function Worklist({view,t}:{view:StaffWindow;t:ReturnType<typeof createTranslato
   const [filter,setFilter]=useState('all'),[selected,setSelected]=useState<string|null>(null);
   const root=useRef<HTMLDivElement>(null),header=useRef<HTMLHeadingElement>(null),origin=useRef<string|null>(null);
   const rows=withdrawals(view).filter(({row})=>filter==='all'||filter===family(row.state));
-  const subject=(r:typeof rows[number]['row'])=>JSON.stringify([r.reference,r.version,r.state,r.agent]);
+  const subject=(r:typeof rows[number]['row'])=>JSON.stringify([r.reference,r.version,r.state,r.agent,r.agentRef]);
   const detail=view.fresh&&selected?rows.find(({row})=>subject(row)===selected):undefined;
   useLayoutEffect(()=>{
     if(selected&&!detail){setSelected(null);return;}
@@ -40,11 +40,11 @@ function Worklist({view,t}:{view:StaffWindow;t:ReturnType<typeof createTranslato
   const observation=<p>{t('asOf')} <time dateTime={view.observedAt}>{stamp(view.observedAt)} UTC</time></p>;
   if(detail){
     const {row,amount,age}=detail,history=assignmentHistory(row),claim=claimReference(row);
-    const fields=[[t('amount'),amount],[t('method'),t(row.method)],[t('destination'),row.maskedDestination],[t('agent'),row.agent],
+    const fields=[[t('amount'),amount],[t('method'),t(row.method)],[t('destination'),row.maskedDestination],[t('agent'),row.agentRef],
       [t('version'),String(row.version)],[t('redirects'),String(row.redirects)],[t('stateAge'),t('minutes',{count:String(age)})]];
     return <div><h3 ref={header} tabIndex={-1}>{row.reference}</h3><StatusBadge label={t(row.state)}/>{observation}
       <dl className="reason-facts">{fields.map(([label,value])=><div key={label}><dt>{label}</dt><dd>{value}</dd></div>)}</dl>
-      <h4>{t('history')}</h4>{history?<Timeline label={t('history')} entries={history.map(e=>({label:t(e.state),detail:stamp(e.at)+' UTC · '+e.agent+' · '+t('version')+' '+e.version}))}/>:<p>{t('historyMissing')}</p>}
+      <h4>{t('history')}</h4>{history?<Timeline label={t('history')} entries={history.map(e=>({label:t(e.state),detail:stamp(e.at)+' UTC · '+e.agentRef+' · '+t('version')+' '+e.version}))}/>:<p>{t('historyMissing')}</p>}
       {history?.map((prior,i)=>{
         if(history[i+1]?.version!==prior.version+1)return null;
         const snap=redirectSnapshot(row,prior);
@@ -60,6 +60,6 @@ function Worklist({view,t}:{view:StaffWindow;t:ReturnType<typeof createTranslato
     {!view.fresh&&<Notice title={t('staleTitle')}>{t('staleHelp')}</Notice>}
     {rows.length?<ResponsiveTable caption={t('list')} columns={[t('ref'),t('money'),t('assignee'),t('details')]} rows={rows.map(({row,amount,age})=>({
       key:row.reference,cells:[<><strong>{row.reference}</strong><div><StatusBadge label={t(row.state)}/></div></>,
-        <><strong>{amount}</strong><div>{t(row.method)}</div></>,<>{row.agent}<div>{t('version')} {row.version} · {t('redirects')} {row.redirects}</div><div>{t('stateAge')} · {t('minutes',{count:String(age)})}</div></>,
+        <><strong>{amount}</strong><div>{t(row.method)}</div></>,<>{row.agentRef}<div>{t('version')} {row.version} · {t('redirects')} {row.redirects}</div><div>{t('stateAge')} · {t('minutes',{count:String(age)})}</div></>,
         <Button data-withdrawal={row.reference} disabled={!view.fresh} aria-label={t('inspectRef',{ref:row.reference})} onClick={()=>{origin.current=row.reference;setSelected(subject(row));}}>{t('inspect')}</Button>]}))}/>:<p>{t('noRows')}</p>}</div>;
 }
