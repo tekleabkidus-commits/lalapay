@@ -1,14 +1,14 @@
 # Current observed state
 
-Index prepared 2026-11-29 from software `cd4c91f` and combined UI review `2603571`. Prior `48e12a8` covers withdrawal support and environment admission. [Development PR #38](https://github.com/tekleabkidus-commits/lalapay/pull/38).
+Index prepared 2026-11-29 from software `a1ecffa` and combined UI review `f214744`. Prior `d0fba51` covers SaaS portfolios and synchronous tenant reads. [Development PR #39](https://github.com/tekleabkidus-commits/lalapay/pull/39).
 
-E0.05 ties synchronous scoped SELECTs and their returned results to the original tenant execution. Locked PHP passed 535 tests. Real PostgreSQL isolation remains open. [Application handoff](../delivery/engineering/E00/E0.05/EXECUTION.md).
+E0.05 delivers a correlated 503 envelope during bootable file-driver maintenance. True startup failures retain the native prerender boundary. The checked-in PHP suite passed 538 tests. [Application handoff](../delivery/engineering/E00/E0.05/EXECUTION.md).
 
-U0.03 exposes synthetic SaaS operational and commercial portfolios under separate grant pairs. The four-app chooser at port 4350 retains the earlier availability link. [UI handoff](../delivery/ui/U00/U0.03/EXECUTION.md) · [Operational dashboard](../delivery/ui/U00/U0.03/saas-operational-portfolio.png).
+U0.03 adds a SaaS Attention tab with scoped last-request histories and separately authorized aggregate circuit health. The existing four apps remain on port 4350. [UI handoff](../delivery/ui/U00/U0.03/EXECUTION.md) · [Attention dashboard](../delivery/ui/U00/U0.03/saas-attention-lifecycle.png).
 
 Earlier Foundation work covers HTTP correlation, queue callbacks and unsigned artifact evidence. Manual failure from a still-bound job retains its documented deletion/overlap limitation. [Previous integration checkpoint](../supervision/monitoring/FOUNDATION-WITHDRAWAL-FOLLOWUP-20261129.md). E0 and U0 remain in progress. G004 retains the dedicated-host candidate and the proposed service path. After qualification, real PostgreSQL tests require separate authorization. [Provider metadata](https://github.com/tekleabkidus-commits/lalapay/blob/b3ace8bae2969cf9f036d273b9c07bc40150c10a/supervision/source-amendments/g004-service-reviews/available-provider-metadata.md) · [Service proposal](https://github.com/tekleabkidus-commits/lalapay/pull/30).
 
-The next U0 candidate is a read-only SaaS Attention/lifecycle view under domains/20 §8 and frontend/04 §2A. For `last_activity_at`, distinguish known inactivity from missing coverage. Apply existing aggregate health thresholds only where eligible. Health scores, churn inference and unrestricted tenant details remain outside this scope.
+Next U0 candidate under domains/20 §8 is a corrected reporting revision that separates provider-finalized withdrawals from unfinalized exceptions. Use independently supplied aggregate totals, source and reporting period. Keep unrelated tenant and portfolio captures separate and omit tenant transaction rows.
 
 | Area | Observed state |
 | --- | --- |
