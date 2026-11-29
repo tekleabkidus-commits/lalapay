@@ -9,24 +9,25 @@ interface ComponentRow {scope:Ticket;component:FloatComponent;source:Source;refe
 interface Evidence {scope:Ticket;component:FloatComponent;total:string;complete:boolean;rows:ComponentRow[]}
 export type AgentComponents={scope:Ticket} & Record<FloatComponent,Evidence|null>;
 type SampleRow=[Source,string,string];
+type SampleGroup={total:string;rows:SampleRow[]};
 
-function sample(view:AgentFloatView,exposures:SampleRow[],holds:SampleRow[]|null):AgentComponents {
+function sample(view:AgentFloatView,exposures:SampleGroup,holds:SampleGroup|null):AgentComponents {
   const {tenant,agent,account,currency,minorUnits,revision,asOf,realm,session,lifecycle,state,observedAt}=view;
   const scope={tenant,agent,account,currency,minorUnits,revision,asOf,realm,session,lifecycle,state,observedAt};
-  const snapshot=view.response!.snapshot!;
-  const group=(component:FloatComponent,items:SampleRow[]):Evidence=>({scope,component,total:snapshot[component],complete:true,
-    rows:items.map(([source,reference,amount])=>({scope,component,source,reference,status:'ACTIVE',amount}))});
+  const group=(component:FloatComponent,items:SampleGroup):Evidence=>({scope,component,total:items.total,complete:true,
+    rows:items.rows.map(([source,reference,amount])=>({scope,component,source,reference,status:'ACTIVE',amount}))});
   return {scope,routing_exposure:group('routing_exposure',exposures),hard_hold:holds?group('hard_hold',holds):null};
 }
 // Own-agent observations; the separate tenant-staff projection has its own permission and scope.
 const assigned:SampleRow=['DEPOSIT','DP-FLOAT-ASSIGNED','1300.25'], second:SampleRow=['DEPOSIT','DP-FLOAT-SECOND','500.00'];
-const routedHold:SampleRow=['DEPOSIT','DP-FLOAT-CREDIT','700.50'];
+const original:SampleGroup={total:'1800.25',rows:[assigned,second]},refreshed:SampleGroup={total:'1300.25',rows:[assigned]};
+const routedHold:SampleGroup={total:'700.50',rows:[['DEPOSIT','DP-FLOAT-CREDIT','700.50']]},empty:SampleGroup={total:'0.00',rows:[]};
 export const agentComponentExamples:Partial<Record<keyof typeof agentFloatExamples,AgentComponents>>={
-  current:sample(agentFloatExamples.current,[assigned,second],[routedHold]),
-  replacement:sample(agentFloatExamples.replacement,[assigned],[routedHold]),
-  zero:sample(agentFloatExamples.zero,[],[]), missingHold:sample(agentFloatExamples.missingHold,[assigned,second],null),
-  suspended:sample(agentFloatExamples.suspended,[assigned,second],[routedHold]), stale:sample(agentFloatExamples.stale,[assigned,second],[routedHold]),
-  manual:sample(agentFloatExamples.manual,[],[['MANUAL_DEPOSIT','MD-01M2SWF8J0000000000000000A','225.00']]),
+  current:sample(agentFloatExamples.current,original,routedHold),
+  replacement:sample(agentFloatExamples.replacement,refreshed,routedHold),
+  zero:sample(agentFloatExamples.zero,empty,empty), missingHold:sample(agentFloatExamples.missingHold,original,null),
+  suspended:sample(agentFloatExamples.suspended,original,routedHold), stale:sample(agentFloatExamples.stale,original,routedHold),
+  manual:sample(agentFloatExamples.manual,empty,{total:'225.00',rows:[['MANUAL_DEPOSIT','MD-01M2SWF8J0000000000000000A','225.00']]}),
 };
 const unpad=(value:string)=>value.replace(/^0+(?=\d)/,'');
 function sameTicket(view:Ticket,scope:Ticket) {

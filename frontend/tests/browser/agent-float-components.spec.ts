@@ -2,7 +2,7 @@ import {test,expect,type Locator} from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
 async function openDetails(region:Locator) {
   for (const details of await region.locator('details').all())
-    if (!await details.getAttribute('open') && !await details.evaluate(e=>(e as HTMLDetailsElement).open)) await details.locator('summary').click();
+    if (!await details.evaluate(e=>(e as HTMLDetailsElement).open)) await details.locator('summary').click();
 }
 for (const width of [320,1280]) test('Agent inspects own active float sources at '+width+'px',async({page})=>{
   await page.setViewportSize({width,height:900});await page.goto('http://127.0.0.1:4310/');
