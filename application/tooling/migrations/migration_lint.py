@@ -229,6 +229,8 @@ def lint(sql: str, metadata: dict, php: str | None = None) -> list[dict]:
             if table_size in ('large','unknown') and not concurrent: reject('MIG004','Large-table indexes require CONCURRENTLY')
             if concurrent and (transactional is not False or not marker(info.get('invalid_index_recovery')) or retry.get('retry_safe') is not True):
                 reject('MIG004','CONCURRENTLY requires nontransactional retry-safe execution and INVALID-index recovery protocol')
+            if concurrent and len(statements) != 1:
+                reject('MIG004', 'A concurrent index must be the only SQL statement in its migration companion')
             if phase != 'EXPAND': reject('MIG000','New indexes belong to EXPAND')
             continue
         alter = re.match(r'alter table ('+QNAME+r') (.+)',text)
