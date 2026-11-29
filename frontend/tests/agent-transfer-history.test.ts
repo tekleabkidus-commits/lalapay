@@ -95,3 +95,54 @@ describe('own posted transfer receipts',()=>{
     expect(continuesTransfers(previous,previous)).toBe(true);
   });
 });
+
+describe('agent-authorized posted correction linkage',()=>{
+  const later=()=>transferExample('current','later')!;
+  it('joins independently verified own legs in both directions without changing the original receipt',()=>{
+    const prior=ownTransfers(view,capture())!,read=later(),next=ownTransfers(view,read,prior.bindings)!;
+    const [correction,original]=next.pages.flat();
+    expect(continuesTransfers(prior,next)).toBe(true);
+    expect(original).toEqual(prior.pages[0][0]);
+    expect(correction).toMatchObject({kind:'CORRECTION',direction:'IN',gross:'250.00 ETB',signed:'+250.00 ETB',
+      sequence:'12',balance:'12,525.75 ETB',party:'•••• 0042',exact:null});
+    expect(next.links.get(correction.reference)).toEqual({target:original.reference,type:'original',page:1});
+    expect(next.links.get(original.reference)).toEqual({target:correction.reference,type:'correction',page:0});
+    expect(prior.links.size).toBe(0);
+  });
+  it('requires explicit kind, a separate scoped link, matching own posting identifiers and the same bound counterparty',()=>{
+    const edits:((read:ReturnType<typeof later>)=>void)[]=[
+      r=>{r.correctionLinks=[];},
+      r=>{r.correctionLinks![0].tenant='foreign';},
+      r=>{r.correctionLinks![0].session='another';},
+      r=>{r.correctionLinks![0].currency='USD';},
+      r=>{r.correctionLinks![0].originalEntry='another-leg';},
+      r=>{r.correctionLinks![0].correction=r.correctionLinks![0].original;},
+      r=>{r.correctionLinks![0].original='FT-LOCAL-LEDGER-15';},
+      r=>{r.correctionLinks!.push({...r.correctionLinks![0]});},
+      r=>{r.pages[0].rows[0].counterpartyBinding='different-entity-same-mask';},
+      r=>{r.pages[1].rows[0].kind=undefined;},
+      r=>{const a=r.pages[1].rows[0];a.gross='200.00';a.leg.amount='-200.00';},
+    ];
+    for (const edit of edits) {
+      const read=later();edit(read);
+      const result=ownTransfers(view,read)!;
+      expect(result.pages[0][0].signed).toBe('+250.00 ETB');
+      expect(result.links.size).toBe(0);
+    }
+  });
+  it('preserves earlier, missing-link, stale, denied and legacy observations independently',()=>{
+    const full=ownTransfers(view,later())!,partial=ownTransfers(view,transferExample('current','missingLink'),full.bindings)!;
+    expect(partial.olderUnavailable).toBe(true);
+    expect(partial.links.size).toBe(0);
+    expect(ownTransfers(agentFloatExamples.revoked,later())).toBeNull();
+    expect(continuesTransfers(full,ownTransfers(view,capture())!)).toBe(false);
+    const legacy=capture();
+    for(const page of legacy.pages) for(const row of page.rows) {
+      delete row.kind;delete row.counterpartyBinding;
+    }
+    const before=ownTransfers(view,legacy)!,after=ownTransfers(view,later(),before.bindings)!;
+    expect(before.pages.flat().every(row=>row.kind===null)).toBe(true);
+    expect(continuesTransfers(before,after)).toBe(true);
+    expect(after.links.size).toBe(2);
+  });
+});

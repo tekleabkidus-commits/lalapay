@@ -1,5 +1,5 @@
 import {TransferHistory,transferCopy} from './TransferHistory';
-import {transferExample} from './transfer-examples';
+import {transferExample,type TransferObservation} from './transfer-examples';
 import type {AgentTransferRead} from './transfer-history';
 import {FloatComponentDetails,componentCopy} from './FloatComponentDetails';
 import {agentComponentExamples,type AgentComponents} from './float-components';
@@ -46,7 +46,10 @@ export function App({transferRead,transferCopyPack,componentRead,componentCopyPa
  const [floatExample,setFloatExample]=useState<keyof typeof agentFloatExamples>('current');
  const accountView=floatView===undefined?agentFloatExamples[floatExample]:floatView;
  const accountExample=floatExample==='missingHold'?'current':floatExample;
- const transfers=transferRead===undefined?(floatView===undefined?transferExample(accountExample):null):transferRead;
+ const [historyObservation,setHistoryObservation]=useState<TransferObservation>('earlier');
+ const chooseObservation=floatView===undefined && transferRead===undefined && accountExample==='current';
+ const observation=chooseObservation?historyObservation:'earlier';
+ const transfers=transferRead===undefined?(floatView===undefined?transferExample(accountExample,observation):null):transferRead;
  const components=componentRead===undefined?(floatView===undefined?agentComponentExamples[floatExample]??null:null):componentRead;
  const ledger=ledgerRead===undefined?(floatView===undefined?agentLedgerExamples[accountExample]??null:null):ledgerRead;
  const [dialog,setDialog]=useState(false),[drawer,setDrawer]=useState(false),[notice,setNotice]=useState<'updated'|'confirmationInteractionReviewedNoPaymentWasSubmitted'|null>(null),[state,setState]=useState('ready'),[amount,setAmount]=useState('1000.00'),[error,setError]=useState(false),[revision,setRevision]=useState('1');
@@ -60,7 +63,7 @@ export function App({transferRead,transferCopyPack,componentRead,componentCopyPa
   <FloatComponentDetails key={floatView===undefined?'components-'+floatExample:undefined} view={accountView} read={components} copyPack={componentCopyPack}/>
   <PostedLedger key={floatView===undefined?floatExample:undefined} view={accountView} read={ledger} copyPack={ledgerCopyPack}/>
   <FundingHistory view={accountView} read={fundingRead} account={floatView===undefined?accountExample:undefined} copyPack={fundingCopyPack}/>
-  <TransferHistory key={floatView===undefined?'transfers-'+floatExample:undefined} view={accountView} read={transfers} copyPack={transferCopyPack}/>
+  <TransferHistory key={floatView===undefined?'transfers-'+floatExample+'-'+observation:undefined} view={accountView} read={transfers} copyPack={transferCopyPack} observation={chooseObservation?observation:undefined} setObservation={setHistoryObservation}/>
   <AssignedWork fixture={assignedWorkFixture} copyPack={assignedWorkCopyPack} collectionPack={collectionCopyPack}/>
   <RelatedDepositReview fixture={relatedDepositFixture} copyPack={relatedDepositCopyPack}/>
   <div className="grid"><Metric label={t('trueZeroDisplayFixture')} amount="0.00" currency="ETB" state="AVAILABLE" basis={t('aSuppliedZeroRemainsAZero')}/><Metric label={t('statementRevision')} amount={null} currency="ETB" state="UNAVAILABLE" basis={t('viewingSavedRevision',{revision})}/></div>
