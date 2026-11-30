@@ -45,7 +45,7 @@ final class FoundationProofTest extends TestCase
                 self::assertSame([17, $command->probeRef, $command->correlationId->value], $values);
                 return (object) ['id' => 9, 'tenant_id' => 17, 'probe_ref' => $command->probeRef, 'correlation_id' => $command->correlationId->value];
             }
-            self::assertStringContainsString('WHERE tenant_id = ? AND id = ? AND probe_ref = ?::uuid', $sql);
+            self::assertStringContainsString('WHERE tenant_id = ? AND id = ? AND probe_ref = ?', $sql);
             self::assertSame([17, 9, $command->probeRef], $values);
             return (object) ['correlation_id' => $command->correlationId->value];
         });

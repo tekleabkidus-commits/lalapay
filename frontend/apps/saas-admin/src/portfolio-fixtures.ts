@@ -1,3 +1,4 @@
+import {companyExamples} from './company-fixtures';
 import {statementExamples} from './withdrawal-statement-fixtures';
 import {attentionExamples} from './attention-fixtures';
 import {catalog, type MetricId, type PortfolioObservation, type PortfolioRow, type PortfolioView} from './portfolio';
@@ -32,8 +33,11 @@ const billing = ['saas.commercial_metrics.view','cross_tenant.business_metrics']
 const attention = attentionExamples(scope);
 const current: PortfolioView = {...scope, realm:'saas', fresh:true, scales:[{currency:'ETB',minorUnits:2},{currency:'USD',minorUnits:2}], grants:[...ops,...billing,'saas.health.view'], operational, commercial,
   activityTenants:attention.tenants, activity:attention.activity, circuits:attention.circuits};
+const companies = companyExamples(scope);
+const directory = {...current, companyAccess:companies.access, companyRegister:companies.register};
 export const portfolioExamples = {
-  current, ...statementExamples, operationalOnly:{...current, grants:ops}, commercialOnly:{...current, grants:billing},
+  current:directory, directoryOnly:{...directory, grants:[]},
+  directoryListOnly:{...directory, grants:[], companyAccess:{...companies.access, profiles:[]}}, ...statementExamples, operationalOnly:{...current, grants:ops}, commercialOnly:{...current, grants:billing},
   coverageGap:{...current, activity:attention.coverageGap, operational:{...operational, sources:[], rows:operational.rows.map(row => ({...row, availability:'UNAVAILABLE' as const,
     value:null, dataAsOf:null, source:null, coverage:'incomplete' as const, reason:'classification' as const, diagnostic:'DEMO-DIAG-013'}))}},
   quietCircuits:{...current,circuits:attention.quiet}, savedCircuits:{...current,circuits:attention.saved},

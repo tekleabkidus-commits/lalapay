@@ -8,13 +8,14 @@ namespace App\Kernel\Diagnostics;
 enum DiagnosticEvent: string
 {
     case HealthCompleted = 'health.query.completed';
+    case HealthResponse = 'health.http.response';
     case ApplicationError = 'application.error';
     case FoundationProofRecorded = 'foundation.proof.recorded';
 
     public function module(): string
     {
         return match ($this) {
-            self::HealthCompleted => 'SystemHealth',
+            self::HealthCompleted, self::HealthResponse => 'SystemHealth',
             self::ApplicationError => 'Kernel',
             self::FoundationProofRecorded => 'FoundationProof',
         };

@@ -1,5 +1,6 @@
 /** Existing English presentation copy; callers provide reviewed overrides. */
 export const appCopy={
+ workbenchUnavailable:"No staff workspace is available for this session.",
  agentDetails:"Selected agent details",
  deposits:"Deposits",
  supportLookup:"Support lookup",

@@ -11,6 +11,7 @@ import {catalog, displayValue, hasPortfolioAccess, portfolioReport, type Family,
 export const portfolioCopy = {
   ...statementCopy,
   heading:'Business performance', sample:'Portfolio example', current:'Recorded portfolio', coverageGap:'Classification history missing',
+  directoryOnly:'Company directory only', directoryListOnly:'Company list without profiles',
   operationalOnly:'Operational access only', commercialOnly:'Commercial access only', denied:'Access removed',
   operational:'Operational performance', commercial:'Commercial performance', view:'Performance view', access:'Portfolio access unavailable.',
   missing:'The requested portfolio observation is unavailable.', population:'Certified production integrations · sandbox excluded',

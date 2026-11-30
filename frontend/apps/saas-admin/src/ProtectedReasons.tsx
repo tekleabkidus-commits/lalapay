@@ -28,11 +28,14 @@ export function seedStatus(target:string,seed:SeedView|null,code:string):'presen
   if(!rows.length)return 'absent';
   return rows.length===1&&validReason(rows[0])?'present':'conflict';
 }
+export function hasProtectedReasonAccess(current: OperatorView | null | undefined): current is OperatorView {
+  return current?.realm==='saas'&& typeof current.operator==='string'&&!!current.operator.trim()&&
+    typeof current.revision==='string'&&!!current.revision.trim()&&Array.isArray(current.grants)&&current.grants.includes('saas.protected_reasons.manage')&&Array.isArray(current.targets);
+}
 export function ProtectedReasons({view,copyPack}:{view?:OperatorView|null;copyPack?:Partial<typeof protectedCopy>}) {
   const t=createTranslator(protectedCopy,copyPack),[example,setExample]=useState('current');
   const current=view===undefined?(example==='current'?normal:null):view;
-  const allowed=current?.realm==='saas'&& typeof current.operator==='string'&&!!current.operator.trim()&&
-    typeof current.revision==='string'&&!!current.revision.trim()&&Array.isArray(current.grants)&&current.grants.includes('saas.protected_reasons.manage')&&Array.isArray(current.targets);
+  const allowed = hasProtectedReasonAccess(current);
   return <section id="protected-reasons" aria-label={t('heading')} className="panel spaced-panel reason-catalog"><h2>{t('heading')}</h2><p>{t('intro')}</p>
     {view===undefined&&<ChoiceField label={t('example')} value={example} options={['current','denied'].map(k=>({value:k,label:t(k as 'current'|'denied')}))} onChange={setExample}/>}
     {allowed?<PlatformCatalog key={JSON.stringify([current.operator,current.revision])} view={current} t={t}/>:<Notice title={t('scope')}>{t('scopeHelp')}</Notice>}</section>;

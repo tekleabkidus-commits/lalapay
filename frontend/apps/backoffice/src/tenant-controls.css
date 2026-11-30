@@ -1,0 +1,10 @@
+.tenant-controls { overflow-wrap: anywhere; }
+.tenant-controls > section + section { margin-block-start: 1.75rem; }
+.tenant-controls details { border-block-start: 1px solid var(--line); }
+.tenant-controls summary {
+  min-block-size: var(--target);
+  padding-block: .65rem;
+  cursor: pointer;
+  font-weight: 600;
+}
+.tenant-controls details[open] > summary { color: var(--accent); }

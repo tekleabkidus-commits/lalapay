@@ -15,7 +15,7 @@ final readonly class ProbeRepository
     public function insert(RecordFoundationProof $command): ProbeRecord
     {
         $tenant = $this->context->current();
-        $row = $this->db->selectOne('INSERT INTO e0_test.probe_records (tenant_id, probe_ref, correlation_id) VALUES (?, ?::uuid, ?) RETURNING id, tenant_id, probe_ref, correlation_id',
+        $row = $this->db->selectOne('INSERT INTO e0_test.probe_records (tenant_id, probe_ref, correlation_id) VALUES (?, ?, ?) RETURNING id, tenant_id, probe_ref, correlation_id',
             [$tenant->value, $command->probeRef, $command->correlationId->value], false);
         $this->context->assertBinding($tenant);
         $id = ReturnedIdentity::parse($row->id ?? null);
@@ -31,7 +31,7 @@ final readonly class ProbeRepository
     {
         $owner = $this->context->current();
         $this->context->assertMatches($record->tenantId);
-        $row = $this->db->selectOne('SELECT correlation_id FROM e0_test.probe_records WHERE tenant_id = ? AND id = ? AND probe_ref = ?::uuid',
+        $row = $this->db->selectOne('SELECT correlation_id FROM e0_test.probe_records WHERE tenant_id = ? AND id = ? AND probe_ref = ?',
             [$owner->value, $record->id, $record->probeRef], false);
         $this->context->assertBinding($owner);
         if (!is_object($row) || ($row->correlation_id ?? null) !== $record->correlationId->value) {

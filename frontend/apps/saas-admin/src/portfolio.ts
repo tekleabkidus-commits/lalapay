@@ -1,3 +1,4 @@
+import type {CompanyAccess, CompanyRegister} from './company-directory';
 import type {StatementFilter, WithdrawalStatementReport} from './withdrawal-statements';
 import type {ActivityReport, ActivityTenant, CircuitReport} from './attention';
 import {compareUtcTimestamps, formatMoney, tryFormatTimestamp} from '@lalapay/shared-utils';
@@ -43,6 +44,8 @@ export interface PortfolioObservation extends ReportScope {
   family: Family; audit: string; sources: readonly {name:string; revision:string; dataAsOf:string}[]; rows: readonly PortfolioRow[];
 }
 export interface PortfolioView extends PortfolioScope {
+  companyAccess?: CompanyAccess;
+  companyRegister?: CompanyRegister;
   operational?: PortfolioObservation;
   commercial?: PortfolioObservation;
   activityTenants?: readonly ActivityTenant[];

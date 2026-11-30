@@ -19,14 +19,23 @@ final readonly class SafeJsonFormatter implements FormatterInterface
         $id = $diagnostic->correlationId->value ?? $attribution?->correlationId;
         $tenant = $diagnostic !== null ? $diagnostic->tenantId?->value : $attribution?->tenantId;
         $code = $diagnostic?->errorCode;
+        $context = ['code' => $code?->value, 'base' => $code?->category(), 'cause' => $diagnostic?->cause->value,
+            'unstructured_content' => 'REDACTED', 'tenant_context' => $tenant === null ? 'UNAVAILABLE' : 'BOUND'];
+        if ($diagnostic?->httpStatusClass !== null) {
+            $context['metric'] = [
+                'name' => 'platform_system_health_responses_total',
+                'type' => 'counter',
+                'delta' => 1,
+                'labels' => ['module' => $diagnostic->event->module(), 'outcome' => $diagnostic->httpStatusClass->value],
+            ];
+        }
         return json_encode([
             'timestamp' => $record->datetime->setTimezone(new \DateTimeZone('UTC'))->format(DATE_ATOM),
             'level' => strtolower($record->level->getName()), 'tenant_id' => $tenant,
             'module' => $diagnostic?->event->module() ?? 'Kernel',
             'correlation_id' => $id,
             'event' => $diagnostic?->event->value ?? 'diagnostic.redacted',
-            'context' => ['code' => $code?->value, 'base' => $code?->category(), 'cause' => $diagnostic?->cause->value,
-                'unstructured_content' => 'REDACTED', 'tenant_context' => $tenant === null ? 'UNAVAILABLE' : 'BOUND'],
+            'context' => $context,
         ], JSON_THROW_ON_ERROR | JSON_UNESCAPED_SLASHES) . "\n";
     }
 

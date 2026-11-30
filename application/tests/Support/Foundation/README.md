@@ -22,3 +22,15 @@ There is no automatic retry. Retain the same command UUIDs and correlation befor
 Audit/state/probe have UPDATE/DELETE mutation guards and no app_rw mutation grants. E0 outbox has INSERT/SELECT only. Its guard fixes identity, resource, version, payload and creation timestamp; controlled delivery metadata may change only after a later E5 privilege/implementation review. The guard permits deletion only of PUBLISHED rows, but no runtime role receives DELETE here. E5 must additionally enforce policy retention and grant a controlled purge path; PUBLISHED alone is not retention authorization. FAILED/DEAD/unpublished facts cannot be purged by that guard. No publisher/purge is enabled.
 
 Local tests exercise actual context/Eloquent grammar and logger boundaries, plus mocked call order, SQL shapes and failure propagation. They cannot demonstrate real transaction rollback/commit, DDL syntax, isolation, FK/grant enforcement, crash durability or TLS. The actual integration run sheet is `work/dbp/POSTGRESQL-CASES.md`, with every case NOT_RUN/BLOCKED.
+
+### Confirming a retained command
+
+For PG12, retain the original `RecordFoundationProof` before submitting it. A qualified operator can supply a separately verified `app_ro` connection to the primary and bind the original tenant. The call below reads the probe, audit and outbox in one statement. It requires an observer outside an existing transaction.
+
+```php
+$receipt = (new FoundationProofObserver($observerConnection, $tenantContext))->confirm($originalCommand);
+```
+
+The returned receipt identifies the recorded resource and event. Confirmation checks the SYSTEM actor, immutable versions and exact audit and event payloads. Delivery status can change after creation. PG08 separately checks the initial PENDING state. An unconfirmed tuple raises `UnexpectedValueException` and requires investigation. Database failures propagate. The observer does not issue writes or authorize a retry.
+
+`tests/Feature/FoundationProofPersistenceTest.php` runs the existing handler and observer with separate connections to temporary SQLite files. The local test requires PDO SQLite. The statement parameters inherit UUID and JSONB types from the PostgreSQL target columns. SQLite exercises the PHP handlers, persisted values, failed inserts and transaction visibility using its own types. PostgreSQL role enforcement, DB-native types, TLS, crash durability and actual connection loss during COMMIT still require the gated PostgreSQL cases.

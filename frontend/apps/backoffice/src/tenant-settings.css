@@ -1,0 +1,9 @@
+.tenant-settings > .panel + .panel { margin-block-start: 1rem; }
+.tenant-settings dl {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(13rem, 100%), 1fr));
+  gap: 1rem;
+}
+.tenant-settings dt { color: var(--muted); }
+.tenant-settings dd { margin: .2rem 0 0; font-weight: 650; }
+.tenant-settings { min-inline-size: 0; overflow-wrap: anywhere; }
