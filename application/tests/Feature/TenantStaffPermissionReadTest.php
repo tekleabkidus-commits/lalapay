@@ -1,0 +1,185 @@
+<?php
+
+declare(strict_types=1);
+
+namespace Tests\Feature;
+
+use App\Kernel\Tenancy\TenantContext;
+use App\Kernel\Tenancy\TenantId;
+use App\Modules\Authorization\Domain\ValueObjects\TenantPermissionCeiling;
+use App\Modules\Authorization\Domain\ValueObjects\TenantStaffPermission;
+use App\Modules\Authorization\Infrastructure\Repositories\CurrentTenantStaffPermissions;
+use App\Modules\Identity\Infrastructure\Repositories\CurrentTenantStaff;
+use Closure;
+use Illuminate\Database\Connection;
+use Illuminate\Database\Events\QueryExecuted;
+use Illuminate\Database\QueryException;
+use Illuminate\Database\SQLiteConnection;
+use Illuminate\Events\Dispatcher;
+use LogicException;
+use PDO;
+use PHPUnit\Framework\Attributes\RequiresPhpExtension;
+use PHPUnit\Framework\TestCase;
+
+/** Minimal owner-column fixture for current read contracts. Production IAM schema and grants are unqualified. */
+#[RequiresPhpExtension('pdo_sqlite')]
+final class TenantStaffPermissionReadTest extends TestCase
+{
+    private string $file;
+    private PDO $writer;
+    private Connection $db;
+    private TenantContext $context;
+    private TenantId $tenant;
+
+    protected function setUp(): void
+    {
+        $this->file = tempnam(sys_get_temp_dir(), 'iam-read-');
+        $this->writer = new PDO('sqlite:' . $this->file);
+        $this->writer->exec(<<<'SQL'
+            PRAGMA journal_mode=WAL;
+            CREATE TABLE tenant_users (id INTEGER PRIMARY KEY, tenant_id INTEGER, status TEXT, mfa_enrolled INTEGER);
+            CREATE TABLE permissions (id INTEGER PRIMARY KEY, key TEXT UNIQUE, saas_only INTEGER);
+            CREATE TABLE platform_grant_boundaries (permission_id INTEGER UNIQUE);
+            CREATE TABLE roles (id INTEGER PRIMARY KEY, tenant_id INTEGER, active INTEGER, is_template INTEGER);
+            CREATE TABLE user_roles (user_realm TEXT, user_id INTEGER, role_id INTEGER);
+            CREATE TABLE role_permissions (role_id INTEGER, permission_id INTEGER);
+            CREATE TABLE user_permission_overrides (user_realm TEXT, user_id INTEGER, permission_id INTEGER, effect TEXT);
+            INSERT INTO tenant_users VALUES (1,7,'ACTIVE',1),(2,7,'ACTIVE',0),(3,8,'ACTIVE',1),(4,7,'LOCKED',1);
+            INSERT INTO permissions VALUES (1,'float_transfers.correct',0),(2,'agents.view',0),(3,'settings.features.edit',1);
+            INSERT INTO roles VALUES (10,7,1,0),(20,8,1,0),(30,7,0,0),(40,NULL,1,1);
+            INSERT INTO role_permissions VALUES (10,1),(20,1),(30,1),(40,1);
+            INSERT INTO platform_grant_boundaries VALUES (1),(2),(3);
+            INSERT INTO user_roles VALUES ('TENANT',1,10),('TENANT',2,20),('TENANT',2,30),('TENANT',2,40),('AGENT',2,10);
+            INSERT INTO user_permission_overrides VALUES ('TENANT',2,2,'ALLOW'),('SAAS',2,1,'ALLOW'),('TENANT',2,3,'ALLOW');
+            SQL);
+        $observer = new PDO('sqlite::memory:');
+        $observer->prepare('ATTACH DATABASE ? AS public')->execute([$this->file]);
+        $observer->exec('PRAGMA query_only=ON');
+        $this->db = new SQLiteConnection($observer);
+        $this->context = new TenantContext();
+        $this->tenant = $this->context->bind(7);
+    }
+
+    protected function tearDown(): void
+    {
+        $this->context->clear();
+        unset($this->db, $this->writer);
+        foreach (['', '-wal', '-shm'] as $suffix) {
+            if (is_file($this->file . $suffix)) {
+                unlink($this->file . $suffix);
+            }
+        }
+    }
+
+    private function reader(?Closure $readCeiling): CurrentTenantStaffPermissions
+    {
+        return new CurrentTenantStaffPermissions($this->db, $this->context,
+            (new CurrentTenantStaff($this->context))->activeMfaEnrollment(...), $readCeiling);
+    }
+
+    private function fixtureCeiling(): Closure
+    {
+        return static fn (Connection $db, TenantId $tenant): TenantPermissionCeiling =>
+            new TenantPermissionCeiling($tenant, ['agents.view', 'float_transfers.correct', 'settings.features.edit']);
+    }
+
+    public function test_one_snapshot_limits_active_tenant_staff_catalog_roles_overrides_and_ceiling(): void
+    {
+        $reader = $this->reader($this->fixtureCeiling());
+        $facts = $reader->observe('TENANT', 1, 2, 3, 4);
+        self::assertSame([1, 2], array_keys($facts));
+        self::assertTrue($facts[1]->mfaEnrolled);
+        self::assertFalse($facts[2]->mfaEnrolled);
+        $correct = TenantStaffPermission::FloatTransferCorrect;
+        self::assertTrue($facts[1]->holds($this->tenant, 1, $correct));
+        self::assertFalse($facts[2]->holds($this->tenant, 2, $correct));
+        self::assertTrue($facts[2]->holds($this->tenant, 2, TenantStaffPermission::AgentView));
+        self::assertFalse($facts[2]->holds($this->tenant, 2, TenantStaffPermission::FeatureEdit));
+        self::assertSame([], $reader->observe('AGENT', 2));
+        self::assertSame([], $reader->observe('SAAS', 1));
+
+        foreach ([null, fn () => new TenantPermissionCeiling(TenantId::fromInt(8), [$correct->value]),
+            fn () => new TenantPermissionCeiling($this->tenant, [])] as $ceiling) {
+            self::assertFalse($this->reader($ceiling)->observe('TENANT', 1)[1]->holds($this->tenant, 1, $correct));
+        }
+        $this->writer->exec("INSERT INTO user_permission_overrides VALUES ('TENANT',1,1,'DENY')");
+        self::assertFalse($reader->observe('TENANT', 1)[1]->holds($this->tenant, 1, $correct));
+        $this->writer->exec("UPDATE user_permission_overrides SET effect=NULL WHERE user_realm='TENANT' AND user_id=1");
+        self::assertFalse($reader->observe('TENANT', 1)[1]->holds($this->tenant, 1, $correct));
+        $this->writer->exec("UPDATE user_permission_overrides SET effect='ALLOW' WHERE user_realm='TENANT' AND user_id=1");
+        $this->writer->exec("DELETE FROM platform_grant_boundaries WHERE permission_id=1");
+        self::assertFalse($reader->observe('TENANT', 1)[1]->holds($this->tenant, 1, $correct));
+        $this->writer->exec("UPDATE tenant_users SET status='DISABLED' WHERE id=1");
+        self::assertSame([], $reader->observe('TENANT', 1));
+    }
+
+    public function test_a_concurrent_revocation_changes_the_next_snapshot_without_mixing_the_current_reads(): void
+    {
+        $events = new Dispatcher();
+        $fired = false;
+        $events->listen(QueryExecuted::class, function (QueryExecuted $event) use (&$fired): void {
+            if (!$fired && str_contains($event->sql, 'public.tenant_users')) {
+                $fired = true;
+                $this->writer->exec("DELETE FROM user_roles WHERE user_realm='TENANT' AND user_id=1");
+            }
+        });
+        $this->db->setEventDispatcher($events);
+        $reader = $this->reader($this->fixtureCeiling());
+        $key = TenantStaffPermission::FloatTransferCorrect;
+        self::assertTrue($reader->observe('TENANT', 1)[1]->holds($this->tenant, 1, $key));
+        self::assertTrue($fired);
+        self::assertFalse($reader->observe('TENANT', 1)[1]->holds($this->tenant, 1, $key));
+    }
+
+    public function test_ending_and_rebinding_same_tenant_during_grant_read_discards_the_result(): void
+    {
+        $events = new Dispatcher();
+        $events->listen(QueryExecuted::class, function (QueryExecuted $event): void {
+            if (str_contains($event->sql, 'permissions')) {
+                $this->context->clear();
+                $this->context->bind(7);
+            }
+        });
+        $this->db->setEventDispatcher($events);
+        $this->expectException(LogicException::class);
+        $this->reader($this->fixtureCeiling())->observe('TENANT', 1);
+    }
+
+    public function test_uncommitted_writable_or_dirty_read_contexts_cannot_produce_observations(): void
+    {
+        $reader = $this->reader($this->fixtureCeiling());
+        $this->db->beginTransaction();
+        try {
+            $reader->observe('TENANT', 1);
+            self::fail('Existing transaction accepted.');
+        } catch (LogicException $error) {
+            self::assertStringContainsString('fresh committed', $error->getMessage());
+        } finally {
+            $this->db->rollBack();
+        }
+        foreach (['PRAGMA read_uncommitted=ON', 'PRAGMA read_uncommitted=OFF; PRAGMA query_only=OFF'] as $configuration) {
+            $this->db->getPdo()->exec($configuration);
+            try {
+                $reader->observe('TENANT', 1);
+                self::fail('Unsafe observation accepted.');
+            } catch (LogicException $error) {
+                self::assertStringContainsString('consistent snapshot', $error->getMessage());
+            }
+        }
+    }
+
+    public function test_observation_connection_rejects_a_writing_owner_callback(): void
+    {
+        $reader = $this->reader(static function (Connection $db, TenantId $binding): TenantPermissionCeiling {
+            $db->update('UPDATE public.roles SET active=0');
+            return new TenantPermissionCeiling($binding, []);
+        });
+        try {
+            $reader->observe('TENANT', 1);
+            self::fail('Writable callback accepted.');
+        } catch (QueryException $error) {
+            self::assertStringContainsString('readonly', $error->getMessage());
+        }
+        self::assertSame(1, $this->writer->query('SELECT active FROM roles WHERE id=10')->fetchColumn());
+    }
+}
