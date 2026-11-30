@@ -38,45 +38,48 @@ final readonly class ReferenceEncrypter implements EncrypterContract, StringEncr
 
     public function encrypt(#[\SensitiveParameter] mixed $value, mixed $serialize = true): string
     {
-        return $this->cipher()->encrypt($value, $serialize);
+        return (new Encrypter($this->getKey(), $this->cipherName))->encrypt($value, $serialize);
     }
 
     public function decrypt(mixed $payload, mixed $unserialize = true): mixed
     {
-        return $this->cipher()->decrypt($payload, $unserialize);
+        return $this->decryptionCipher()->decrypt($payload, $unserialize);
     }
 
     public function encryptString(#[\SensitiveParameter] mixed $value): string
     {
-        return $this->cipher()->encryptString($value);
+        return $this->encrypt($value, false);
     }
 
     public function decryptString(mixed $payload): string
     {
-        return $this->cipher()->decryptString($payload);
+        return $this->decryptionCipher()->decryptString($payload);
     }
 
-    public function getKey(): string { return $this->keys()[0]; }
+    public function getKey(): string { return $this->keys([])[0]; }
+    /** @return non-empty-list<string> */
+    public function getAllKeys(): array { return $this->keys($this->previous); }
     /** @return list<string> */
-    public function getAllKeys(): array { return $this->keys(); }
-    /** @return list<string> */
-    public function getPreviousKeys(): array { return array_slice($this->keys(), 1); }
+    public function getPreviousKeys(): array { return array_slice($this->getAllKeys(), 1); }
 
-    private function cipher(): Encrypter
+    private function decryptionCipher(): Encrypter
     {
-        $keys = $this->keys();
+        $keys = $this->getAllKeys();
         return (new Encrypter($keys[0], $this->cipherName))->previousKeys(array_slice($keys, 1));
     }
 
-    /** @return non-empty-list<string> */
-    private function keys(): array
+    /**
+     * @param list<SecretReference> $previous
+     * @return non-empty-list<string>
+     */
+    private function keys(array $previous): array
     {
         if ($this->current === null) {
             throw new SecretUnavailableException('Application encryption is not configured.');
         }
         $context = ($this->context)();
         $keys = [$this->decode($this->resolver->resolve($this->current, $context)->reveal())];
-        foreach ($this->previous as $reference) {
+        foreach ($previous as $reference) {
             $keys[] = $this->decode($this->resolver->resolve($reference, $context)->reveal());
         }
         return $keys;

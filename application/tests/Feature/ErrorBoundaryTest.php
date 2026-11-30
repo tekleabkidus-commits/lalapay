@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Tests\Feature;
 
 use App\Kernel\Diagnostics\SafeLogManager;
+use App\Kernel\Errors\ErrorCode;
 use App\Kernel\Errors\MissingTenantContextException;
 use App\Kernel\Errors\StateConflictException;
 use App\Kernel\Errors\TransientInfraException;
@@ -12,8 +13,12 @@ use App\Modules\SystemHealth\Http\Controllers\HealthController;
 use Illuminate\Auth\Access\AuthorizationException;
 use Illuminate\Auth\AuthenticationException;
 use Illuminate\Contracts\Debug\ExceptionHandler;
+use Illuminate\Contracts\Foundation\MaintenanceMode;
 use Illuminate\Database\Eloquent\ModelNotFoundException;
+use Illuminate\Database\PostgresConnection;
 use Illuminate\Http\Exceptions\HttpResponseException;
+use Illuminate\Http\Exceptions\ThrottleRequestsException;
+use Illuminate\Routing\Middleware\SubstituteBindings;
 use Illuminate\Support\Facades\Gate;
 use Illuminate\Support\Facades\Route;
 use Illuminate\Support\Facades\Validator;
@@ -67,6 +72,20 @@ final class ErrorBoundaryTest extends TestCase
         yield 'secret access' => [new \App\Kernel\Secrets\SecretAccessDeniedException(self::SECRET), 500, 'INTERNAL_ERROR', false];
         yield 'no invented media code' => [new HttpException(415, self::SECRET), 500, 'INTERNAL_ERROR', false];
         yield 'rate limit' => [new HttpException(429, self::SECRET, null, ['Retry-After' => '60', 'X-Secret' => self::SECRET]), 429, 'RATE_LIMITED', true];
+        $throttled = new \Illuminate\Http\Response(self::SECRET, 429, ['Retry-After' => '60', 'X-Secret' => self::SECRET]);
+        yield 'rate limit from native header bag' => [
+            new ThrottleRequestsException(self::SECRET, null, $throttled->headers->all()), 429, 'RATE_LIMITED', true,
+        ];
+        yield 'rate limit from raw response' => [new HttpResponseException($throttled), 429, 'RATE_LIMITED', true];
+        yield 'multiple retry intervals' => [
+            new HttpException(429, self::SECRET, null, ['Retry-After' => ['60', '61']]), 500, 'INTERNAL_ERROR', false,
+        ];
+        yield 'zero throttle interval' => [
+            new HttpException(429, self::SECRET, null, ['Retry-After' => ['0']]), 500, 'INTERNAL_ERROR', false,
+        ];
+        yield 'throttle does not accept date' => [new HttpException(429, self::SECRET, null, ['Retry-After' => 'Sun, 06 Nov 1994 08:49:37 GMT']), 500, 'INTERNAL_ERROR', false];
+        yield 'ambiguous case-variant service hints' => [new HttpException(503, self::SECRET, null, ['Retry-After' => '30', 'retry-after' => '60']), 503, 'SERVICE_UNAVAILABLE', true];
+        yield 'unrelated status ignores hint' => [new HttpException(403, self::SECRET, null, ['Retry-After' => '5']), 403, 'FORBIDDEN', false];
         yield 'rate metadata absent' => [new HttpException(429, self::SECRET), 500, 'INTERNAL_ERROR', false];
         yield 'rate metadata unsafe' => [new HttpException(429, self::SECRET, null, ['Retry-After' => self::SECRET]), 500, 'INTERNAL_ERROR', false];
         yield 'response exception cannot bypass' => [new HttpResponseException(new \Illuminate\Http\Response(self::SECRET, 200)), 500, 'INTERNAL_ERROR', false];
@@ -99,6 +118,101 @@ final class ErrorBoundaryTest extends TestCase
             self::assertSame('application.error', $log['event']);
             self::assertSame(\App\Kernel\Diagnostics\DiagnosticCause::fromThrowable($error)->value, $log['context']['cause']);
         }
+    }
+
+    public function test_maintenance_read_preserves_operator_retry_hint_in_safe_problem(): void
+    {
+        $maintenance = $this->createStub(MaintenanceMode::class);
+        $maintenance->method('active')->willReturn(true);
+        $maintenance->method('data')->willReturn(['retry' => 27, 'refresh' => 5, 'template' => self::SECRET]);
+        $this->app->instance(MaintenanceMode::class, $maintenance);
+        $this->withHeader('X-Correlation-Id', self::ID);
+        foreach ([$this->getJson('/internal/health'), $this->get('/internal/health')] as $response) {
+            $response->assertStatus(503)->assertHeader('Retry-After', '27')->assertHeaderMissing('Refresh')
+                ->assertHeader('Content-Type', 'application/problem+json')->assertHeader('X-Correlation-Id', self::ID)
+                ->assertJsonPath('code', 'SERVICE_UNAVAILABLE')->assertJsonPath('retryable', true);
+            self::assertStringNotContainsString(self::SECRET, $response->getContent());
+        }
+    }
+
+    public static function unavailableRetryHints(): iterable
+    {
+        yield 'zero' => ['0', '0'];
+        yield 'decimal interval' => ['120', '120'];
+        yield 'leading zeroes' => ['0003', '3'];
+        yield 'HTTP date' => ['Sun, 06 Nov 1994 08:49:37 GMT', 'Sun, 06 Nov 1994 08:49:37 GMT'];
+        yield 'single header value array' => [['30'], '30'];
+        yield 'no hint' => [null, null];
+        yield 'unknown text' => [self::SECRET, null];
+        yield 'nonexistent date' => ['Fri, 31 Feb 2025 12:00:00 GMT', null];
+        yield 'inconsistent weekday' => ['Tue, 06 Nov 1994 08:49:37 GMT', null];
+        yield 'multiple delays' => [['12', '13'], null];
+    }
+
+    #[DataProvider('unavailableRetryHints')]
+    public function test_native_and_raw_read_failures_only_publish_one_valid_retry_hint(
+        string|array|null $value, ?string $expected
+    ): void {
+        $headers = ['X-Fixture-Private' => self::SECRET];
+        if ($value !== null) { $headers['rEtRy-AfTeR'] = $value; }
+        Route::get('/__test/unavailable', static function () use ($headers): never {
+            throw new HttpException(503, self::SECRET, null, $headers);
+        });
+        Route::get('/__test/unavailable-raw', static fn () => response(self::SECRET, 503, $headers));
+        foreach (['/__test/unavailable', '/__test/unavailable-raw'] as $path) {
+            $response = $this->withHeader('X-Correlation-Id', self::ID)->getJson($path)
+                ->assertStatus(503)->assertJsonPath('code', 'SERVICE_UNAVAILABLE')
+                ->assertJsonPath('retryable', true)->assertJsonPath('correlation_id', self::ID)
+                ->assertHeaderMissing('X-Fixture-Private');
+            self::assertSame($expected, $response->headers->get('Retry-After'));
+            self::assertStringNotContainsString(self::SECRET, $response->getContent());
+        }
+    }
+
+    public function test_missing_bound_route_resource_matches_an_unregistered_resource(): void
+    {
+        Route::get('/__test/catalog/{code}', static function (ErrorCode $code): never {
+            throw new AuthorizationException();
+        })->middleware(SubstituteBindings::class);
+        $this->withHeader('X-Correlation-Id', self::ID);
+        $unknown = $this->getJson('/__test/unregistered')->assertNotFound();
+        $this->getJson('/__test/catalog/'.self::SECRET)
+            ->assertNotFound()->assertExactJson($unknown->json())
+            ->assertHeader('Content-Type', 'application/problem+json')->assertHeader('X-Correlation-Id', self::ID);
+        $this->getJson('/__test/catalog/RESOURCE_NOT_FOUND')->assertForbidden()->assertJsonPath('code', 'FORBIDDEN');
+        self::assertSame(['RESOURCE_NOT_FOUND', 'RESOURCE_NOT_FOUND', 'FORBIDDEN'], array_column(array_column($this->logs(), 'context'), 'code'));
+    }
+
+    /** @return iterable<string, array{string, int, int, string}> */
+    public static function resourceLookupOutcomes(): iterable
+    {
+        yield 'empty firstOrFail' => ['firstOrFail', 0, 404, 'RESOURCE_NOT_FOUND'];
+        yield 'empty sole' => ['sole', 0, 404, 'RESOURCE_NOT_FOUND'];
+        yield 'ambiguous sole' => ['sole', 2, 500, 'INTERNAL_ERROR'];
+    }
+
+    #[DataProvider('resourceLookupOutcomes')]
+    public function test_query_builder_lookup_reports_absence_separately_from_ambiguity(string $method, int $count, int $status, string $code): void
+    {
+        // Only the returned rows are substituted. Laravel's query builder decides the outcome.
+        $connection = $this->getMockBuilder(PostgresConnection::class)
+            ->setConstructorArgs([static function (): never { throw new \LogicException('Unexpected database I/O'); }])
+            ->onlyMethods(['select'])->getMock();
+        $connection->expects(self::once())->method('select')->willReturn(array_fill(0, $count, (object) ['id' => 1]));
+        Route::get('/__test/lookup', static function () use ($method, $connection): never {
+            $lookup = $connection->table('resource_probe');
+            if ($method === 'firstOrFail') { $lookup->firstOrFail(message: self::SECRET); }
+            else { $lookup->sole(); }
+            throw new \LogicException('Unexpected successful lookup');
+        });
+        $this->withHeader('X-Correlation-Id', self::ID)->getJson('/__test/lookup')
+            ->assertStatus($status)->assertHeader('Content-Type', 'application/problem+json')->assertHeader('X-Correlation-Id', self::ID)
+            ->assertExactJson(['code' => $code, 'message' => $status === 404 ? 'Resource not found.' : 'An internal error occurred.',
+                'detail' => null, 'correlation_id' => self::ID, 'retryable' => false]);
+        $logs = $this->logs();
+        self::assertCount(1, $logs);
+        self::assertSame($code, $logs[0]['context']['code']);
+        self::assertSame(self::ID, $logs[0]['correlation_id']);
     }
 
     public function test_framework_validation_does_not_echo_dynamic_fields_or_custom_messages(): void

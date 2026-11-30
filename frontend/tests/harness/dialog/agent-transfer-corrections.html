@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <link rel="icon" href="data:,">
+  <title>Agent transfer correction observation</title>
+</head>
+<body>
+  <div id="root"></div>
+  <script type="module">
+    import {createElement} from 'react';
+    import {createRoot} from 'react-dom/client';
+    import {App} from '../../../apps/agent-portal/src/App';
+    import {transferCopy} from '../../../apps/agent-portal/src/TransferHistory';
+    import {transferExample} from '../../../apps/agent-portal/src/transfer-examples';
+    import {agentFloatExamples} from '../../../apps/agent-portal/src/agent-float';
+
+    const root = createRoot(document.getElementById('root'));
+    const expanded = Object.fromEntries(Object.entries(transferCopy).map(([key, value]) => [key, value + ' ' + value]));
+    function render(name) {
+      const read = transferExample('current', name === 'earlier' ? 'earlier' : 'later');
+      if (name === 'samePage') {
+        const [first, second] = read.pages;
+        first.rows.push(...second.rows);
+        first.next = second.next;
+        read.pages.splice(1, 1);
+      }
+      if (name === 'foreignLink') read.correctionLinks[0].tenant = 'foreign-tenant';
+      root.render(createElement(App, {
+        floatView: name === 'revoked' ? agentFloatExamples.revoked : agentFloatExamples.current,
+        transferRead: read, transferCopyPack: expanded,
+      }));
+    }
+    render('earlier');
+    window.addEventListener('agent-transfer-observation', event => render(event.detail));
+  </script>
+</body>
+</html>

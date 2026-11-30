@@ -20,6 +20,17 @@ final class FoundationBootTest extends TestCase
         $this->assertStringEndsWith('+00:00', $summary->observedAt);
     }
 
+    public function test_health_observation_serializes_the_supplied_instant_in_utc(): void
+    {
+        $clock = $this->createStub(Clock::class);
+        $clock->method('now')->willReturn(new \DateTimeImmutable('2026-11-30T01:15:20+03:00'));
+        $this->app->instance(Clock::class, $clock);
+
+        $summary = $this->app->make(HealthQueryHandler::class)->handle(new HealthQuery(CorrelationId::mint()));
+
+        self::assertSame('2026-11-29T22:15:20+00:00', $summary->toResponseData()['observed_at']);
+    }
+
     public function test_internal_health_denies_access_before_ops_credentials_exist(): void
     {
         $this->getJson('/internal/health')->assertForbidden();

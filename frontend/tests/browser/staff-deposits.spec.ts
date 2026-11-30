@@ -1,0 +1,72 @@
+import {expect,test} from '@playwright/test';
+import AxeBuilder from '@axe-core/playwright';
+
+for(const width of [320,390,1280])test(`staff deposit history and read access at ${width}px`,async({page})=>{
+  const errors:string[]=[],calls:string[]=[];
+  page.on('pageerror',e=>errors.push(e.message));
+  page.on('request',r=>{
+    if(r.method()!=='GET'||['fetch','xhr'].includes(r.resourceType())||new URL(r.url()).origin!=='http://127.0.0.1:4311')calls.push(r.url());
+  });
+  await page.setViewportSize({width,height:844});
+  await page.goto('http://127.0.0.1:4311/?tenant=another&deposit=DP-PRIVATE');
+  await page.getByRole('link',{name:'Deposits',exact:true}).click();
+  const region=page.getByRole('region',{name:'Deposits',exact:true});
+  const filter=region.getByRole('combobox',{name:'Deposit status'});
+  const sample=region.getByRole('combobox',{name:'Deposit worklist example'});
+  const open=(ref:string)=>region.getByRole('button',{name:'Inspect '+ref});
+  const back=region.getByRole('button',{name:'Back to deposit worklist'});
+
+  await expect(region.getByRole('button')).toHaveCount(3);
+  await filter.selectOption('PAYMENT_SUBMITTED');await open('DP-LOCAL-DOWN').click();
+  await expect(region.getByRole('heading',{name:'DP-LOCAL-DOWN'})).toBeFocused();
+  await expect(region).toContainText('1,000.00 ETB');await expect(region).toContainText('•••• 4321');
+  await expect(region).toContainText('Confirmation outstanding');await expect(region).toContainText('Submission SLA deadline');
+  await expect(region.locator('time[datetime="2026-09-10T09:03:00Z"]')).toBeVisible();
+  await expect(region).not.toContainText(/Payment window ends|800\.00|DP-PRIVATE|agent-demo/);
+  await back.click();await expect(open('DP-LOCAL-DOWN')).toBeFocused();await expect(filter).toHaveValue('PAYMENT_SUBMITTED');
+  await filter.selectOption('AWAITING_PAYMENT');await open('DP-LOCAL-WALLET').click();
+  await expect(region).toContainText('350.00 ETB');await expect(region).toContainText('Mobile money');
+  await expect(region).toContainText('Payment window ends');await expect(region).not.toContainText('Submission SLA deadline');
+  await back.click();await filter.selectOption('CONFIRMED');await open('DP-LOCAL-STAFF-EXACT-41').click();
+  await expect(region.getByText('225.50 ETB',{exact:true})).toHaveCount(2);
+  await expect(region).toContainText('Confirmation recorded');
+  const audit=await new AxeBuilder({page}).include('#staff-deposits').withTags(['wcag2a','wcag2aa','wcag21aa']).analyze();
+  expect(audit.violations.filter(v=>v.impact==='serious'||v.impact==='critical')).toEqual([]);
+  expect(await region.evaluate(el=>el.scrollWidth<=el.clientWidth)).toBe(true);
+  await sample.selectOption('listOnly');await expect(open('DP-LOCAL-STAFF-EXACT-41')).toBeDisabled();
+  await expect(region).not.toContainText('Recorded history');await expect(region).toContainText('No active timer');
+  await filter.selectOption('PAYMENT_SUBMITTED');
+  await expect(open('DP-LOCAL-DOWN')).toBeDisabled();
+  await expect(region).toContainText('Submission SLA deadline');
+  await expect(region.locator('time[datetime="2026-09-10T09:03:00Z"]')).toBeVisible();
+  expect(await region.evaluate(el=>el.scrollWidth<=el.clientWidth)).toBe(true);
+  await filter.selectOption('CONFIRMED');
+  await sample.selectOption('current');await expect(open('DP-LOCAL-STAFF-EXACT-41')).toBeEnabled();
+  await open('DP-LOCAL-STAFF-EXACT-41').click();await sample.selectOption('stale');
+  await expect(open('DP-LOCAL-STAFF-EXACT-41')).toBeDisabled();
+  await sample.selectOption('empty');await expect(region).toContainText('No deposits in this selection.');
+  await sample.selectOption('denied');await expect(region).toContainText('Deposit worklist unavailable');
+  await expect(region).not.toContainText(/DP-LOCAL|AG-LOCAL|ETB|••••/);
+  expect(errors).toEqual([]);expect(calls).toEqual([]);
+});
+
+test('agent and staff observe the same submitted deposit without publishing the agent review amount',async({page})=>{
+  await page.goto('http://127.0.0.1:4310/');
+  const queue=page.getByRole('region',{name:'Assigned work',exact:true});
+  await queue.getByRole('button',{name:'Open DP-LOCAL-DOWN'}).click();
+  await expect(queue).toContainText('1,000.00 ETB');
+  await expect(queue).toContainText('Submission SLA remaining');
+  await expect(queue).toContainText('3 min');
+  await expect(queue).toContainText('•••• 4321');
+  await page.goto('http://127.0.0.1:4311/');
+  await page.getByRole('link',{name:'Deposits',exact:true}).click();
+  const staff=page.getByRole('region',{name:'Deposits',exact:true});
+  await staff.getByRole('button',{name:'Inspect DP-LOCAL-DOWN'}).click();
+  await expect(staff).toContainText('1,000.00 ETB');
+  await expect(staff).toContainText('Payment submitted');
+  await expect(staff).toContainText('•••• 4321');
+  await expect(staff).toContainText('Confirmation outstanding');
+  await expect(staff).not.toContainText('800.00');
+  await expect(staff.locator('time[datetime="2026-09-10T09:00:00Z"]')).toBeVisible();
+  await expect(staff.locator('time[datetime="2026-09-10T09:03:00Z"]')).toBeVisible();
+});

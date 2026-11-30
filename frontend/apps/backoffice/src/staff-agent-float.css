@@ -1,0 +1,9 @@
+.staff-agent-float { overflow-wrap: anywhere; }
+.staff-agent-float .field { max-width: 28rem; }
+.staff-float-balances { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr)); gap: 1rem; }
+.staff-float-balances div { border-block-start: 2px solid var(--line); padding-block: .6rem; }
+.staff-float-balances div:last-child { border-color: var(--accent); }
+.staff-float-balances dt { color: var(--muted); }
+.staff-float-balances dd { margin: .25rem 0 0; font-size: 1.25rem; font-weight: 600; font-variant-numeric: tabular-nums; }
+.float-inspection { border-block-start: 1px solid var(--line); }
+.float-inspection summary { min-height: var(--target); padding-block: .65rem; cursor: pointer; font-weight: 600; }

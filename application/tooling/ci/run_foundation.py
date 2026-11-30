@@ -6,6 +6,7 @@ from dataclasses import dataclass
 from datetime import datetime, timezone
 import hashlib
 import json
+import re
 import os
 from pathlib import Path
 import platform
@@ -105,6 +106,99 @@ def aggregate(results: list[dict], input_changes: list[str]) -> str:
     return 'COMMANDS_PASSED'
 
 
+def check_backend_candidate(local, directory):
+    """Reconcile a claimed clean scan with the files retained by this invocation."""
+    if local['status'] != 'COMMAND_PASSED':
+        return
+
+    def evidence(relative):
+        path = directory / relative
+        if not path.is_file() or path.resolve(strict=True) != path:
+            raise ValueError('Expected regular backend candidate evidence')
+        return path
+
+    def receipt(relative):
+        return json.loads(evidence(relative).read_bytes())
+
+    def successful_command(label):
+        record = receipt(label + '.command.json')
+        if type(record['exit_code']) is not int or record['exit_code'] != 0 or record['failure_type'] is not None:
+            raise ValueError('Missing successful backend candidate command')
+        return record
+
+    successful_command('backend-candidate-build')
+    successful_command('backend-local-candidate')
+    scan = receipt('backend-local-candidate.result.json')
+    clean = {'status': 'COMMAND_PASSED', 'scanner_started': True, 'scanner_exit_code': 0,
+             'finding_count': 0, 'findings': []}
+    for key, expected in clean.items():
+        for record in (local, scan):
+            if type(record[key]) is not type(expected) or record[key] != expected:
+                raise ValueError('Missing clean backend scan')
+    if local['name'] != 'backend-local-candidate':
+        raise ValueError('Unexpected backend scanner receipt')
+    build = receipt('backend-candidate/build/artifact.json')
+    profile = json.loads((Path(__file__).resolve().parents[1] / 'security/toolchain.json').read_bytes())['backend_candidate']
+    if (build != local['build'] or build['artifact'] != 'backend-runtime.tar.gz'
+            or build['provenance'] != 'LOCAL_UNSIGNED' or build['image'] != profile['image']
+            or build['distribution_provenance_sha256'] != profile['distribution_provenance_sha256']
+            or type(build['production_packages']) is not int or build['production_packages'] < 1
+            or type(local['regular_files']) is not int or local['regular_files'] < 1
+            or not all(re.fullmatch('[0-9a-f]{40}', build[key]) for key in ('revision', 'application_tree'))
+            or not re.fullmatch('[0-9a-f]{64}', build['composer_lock_sha256'])):
+        raise ValueError('Invalid backend candidate build identity')
+    for label, field in [('revision', 'revision'), ('final-revision', 'revision'), ('tree', 'application_tree')]:
+        command_label = 'backend-candidate-' + label
+        output = evidence(command_label + '.stdout').read_bytes()
+        if (successful_command(command_label)['stdout_sha256'] != sha(output)
+                or output.strip() != build[field].encode('ascii')):
+            raise ValueError('Backend candidate differs from observed Git inputs')
+    # The private Git lock command retains a digest of its exact output bytes.
+    if successful_command('backend-candidate-lock')['stdout_sha256'] != build['composer_lock_sha256']:
+        raise ValueError('Backend candidate differs from observed Composer lock')
+    with evidence('backend-candidate/build/backend-runtime.tar.gz').open('rb') as archive:
+        if hashlib.file_digest(archive, 'sha256').hexdigest() != build['artifact_sha256']:
+            raise ValueError('Retained backend artifact differs from scanned candidate')
+
+
+def check_frontend_candidate(local):
+    apps = ('agent-portal', 'backoffice', 'saas-admin', 'iframe-checkout')
+    rows = local['apps']
+    if not isinstance(rows, list) or any(row['status'] == 'FAIL' for row in rows) and local['status'] != 'FAIL':
+        raise ValueError('Frontend candidate masks a failed app')
+    if local['status'] != 'COMMAND_PASSED':
+        return
+    build = local['build']
+    if (build['provenance'] != 'LOCAL_UNSIGNED'
+            or not all(re.fullmatch('[0-9a-f]{40}', build[key]) for key in ('revision', 'frontend_tree'))
+            or not all(re.fullmatch('[0-9a-f]{64}', build[key]) for key in ('lock_sha256', 'node_archive_sha256'))
+            or not re.fullmatch('sha256:[0-9a-f]{64}', build['image']) or build['tracked_files'] <= 0
+            or not build['npm_content_sha512'] or not all(re.fullmatch('[0-9a-f]{128}', value)
+                                                          for value in build['npm_content_sha512'])):
+        raise ValueError('Missing frontend candidate build identity')
+    steps = build['steps']
+    if ([s['name'] for s in steps] != ['npm-ci', *apps] or
+            any(s['exit_code'] != 0 or not re.fullmatch('[0-9a-f]{64}', s['log_sha256']) for s in steps)):
+        raise ValueError('Missing successful offline build steps')
+    if [row['name'] for row in rows] != ['frontend-local-' + app for app in apps]:
+        raise ValueError('Incomplete frontend candidate application population')
+    for row in rows:
+        files = row['files']
+        names = [member['path'] for member in files]
+        if (row['status'] != 'COMMAND_PASSED' or row['scanner_started'] is not True
+                or row['scanner_exit_code'] != 0 or row['finding_count'] != 0 or row['findings'] != []
+                or sha(json.dumps(files, sort_keys=True, separators=(',', ':')).encode()) != row['files_sha256']
+                or len(set(names)) != len(names) or not {'index.html', '.vite/manifest.json'}.issubset(names)
+                or not any(name.startswith('assets/') and name.endswith('.js') for name in names)):
+            raise ValueError('Missing clean scan or sealed frontend build members')
+        for member in files:
+            path = Path(member['path'])
+            if (path.is_absolute() or '..' in path.parts or '\\' in member['path'] or not path.name
+                    or type(member['bytes']) is not int or member['bytes'] < 0
+                    or not re.fullmatch('[0-9a-f]{64}', member['sha256'])):
+                raise ValueError('Invalid frontend candidate member identity')
+
+
 def read_scan_result(lane: Lane, log: bytes, code: int, run_dir: Path) -> dict:
     """Validate the fixed scanner's nested result; exit zero alone is insufficient."""
     try:
@@ -128,9 +222,25 @@ def read_scan_result(lane: Lane, log: bytes, code: int, run_dir: Path) -> dict:
             raise ValueError('Exit/summary/result mismatch')
         if report['acceptance'] != 'NOT_GRANTED':
             raise ValueError('Invalid acceptance claim')
+        if lane.name == 'secret_scan':
+            for artifact in (row for row in rows if row['name'] in ('backend-built-artifact', 'current-frontend-build')):
+                if artifact['status'] == 'COMMAND_PASSED':
+                    raise ValueError('Missing qualified release identity')
+                if not ('local_candidate' in artifact or 'intended_release' in artifact):
+                    continue  # Pre-candidate receipts retain their original blocked status.
+                local = artifact['local_candidate']['status']
+                release = artifact['intended_release']['status']
+                if local not in ('COMMAND_PASSED', 'FAIL', 'BLOCKED') or release != 'BLOCKED':
+                    raise ValueError('Invalid candidate scan or release identity state')
+                if artifact['status'] != ('FAIL' if local == 'FAIL' else 'BLOCKED'):
+                    raise ValueError('Artifact summary masks a required outcome')
+                if artifact['name'] == 'current-frontend-build':
+                    check_frontend_candidate(artifact['local_candidate'])
+                else:
+                    check_backend_candidate(artifact['local_candidate'], report_path.parent)
         # Failed infrastructure may terminate early, but cannot become a complete clean lane.
         if status != 'FAIL':
-            required = {'composer-lock-validation', 'composer-install', 'npm-ci', 'composer-audit', 'npm-audit', 'seeded-dependency-enforcement'} if lane.name == 'dependency_audit' else {
+            required = {'composer-lock-validation', 'composer-install', 'npm-ci', 'composer-audit', 'npm-audit', 'seeded-dependency-enforcement', 'frozen-frontend-comparison'} if lane.name == 'dependency_audit' else {
                 'repository-history', 'diff', 'current-frontend-build', 'backend-built-artifact', 'seeded-secret-enforcement',
                 'artifact-0', 'artifact-1', 'artifact-2', 'artifact-3'}
             if not required.issubset(names) or (lane.name == 'secret_scan' and not any(n.startswith('source-') for n in names)):
