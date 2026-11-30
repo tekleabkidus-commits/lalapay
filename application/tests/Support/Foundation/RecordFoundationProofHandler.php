@@ -28,10 +28,17 @@ final readonly class RecordFoundationProofHandler
             $this->context->assertBinding($owner);
             return new ProofResult($record, $command->eventId);
         }, 1);
+        // Commit listeners run after the database has committed and before transaction() returns.
+        $this->context->assertBinding($owner);
+        $diagnosticFailed = false;
         try {
             $this->log->info('foundation.proof.recorded', ['diagnostic' => DiagnosticContext::foundationProof(
                 $result->record->correlationId, $result->record->tenantId)]);
         } catch (\Throwable) {
+            $diagnosticFailed = true;
+        }
+        $this->context->assertBinding($owner);
+        if ($diagnosticFailed) {
             throw new ProofCommittedButDiagnosticFailed($result);
         }
         return $result;

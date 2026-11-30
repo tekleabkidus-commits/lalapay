@@ -9,11 +9,10 @@ use App\Kernel\Tenancy\TenantId;
 use App\Modules\Authorization\Domain\ValueObjects\TenantPermissionCeiling;
 use App\Modules\Authorization\Domain\ValueObjects\TenantStaffPermission;
 use App\Modules\Authorization\Domain\ValueObjects\TenantStaffPermissions;
+use App\Kernel\Financial\TenantReadSnapshot;
 use Closure;
 use Illuminate\Database\Connection;
 use Illuminate\Database\Query\JoinClause;
-use LogicException;
-use PDO;
 
 /** An offline observation, with identity and tenant ceiling supplied by their owners on the same primary snapshot. */
 final readonly class CurrentTenantStaffPermissions
@@ -32,24 +31,17 @@ final readonly class CurrentTenantStaffPermissions
     /** @return array<int, TenantStaffPermissions> Indexed by observed active tenant user ID. */
     public function observe(string $callerRealm, int ...$userIds): array
     {
-        $tenant = $this->context->current();
+        $this->context->current();
         if ($callerRealm !== 'TENANT' || $userIds === [] || min($userIds) < 1) {
             return [];
         }
-        if ($this->connection->transactionLevel() !== 0 || $this->connection->getPdo()->inTransaction()) {
-            throw new LogicException('Permission observation requires a fresh committed snapshot.');
-        }
-
-        $observations = $this->connection->transaction(function () use ($tenant, $userIds): array {
-            $this->context->assertBinding($tenant);
-            $this->requireConsistentReads($tenant);
-            $this->context->assertBinding($tenant);
-
-            $ceiling = $this->readTenantCeiling === null ? null : ($this->readTenantCeiling)($this->connection, $tenant);
+        $snapshot = new TenantReadSnapshot($this->connection, $this->context);
+        return $snapshot->run(function (Connection $primary, TenantId $tenant) use ($userIds): array {
+            $ceiling = $this->readTenantCeiling === null ? null : ($this->readTenantCeiling)($primary, $tenant);
             $this->context->assertBinding($tenant);
             $observations = [];
             foreach (array_unique($userIds) as $userId) {
-                $enrolled = ($this->readActiveMfaEnrollment)($this->connection, $tenant, $userId);
+                $enrolled = ($this->readActiveMfaEnrollment)($primary, $tenant, $userId);
                 $this->context->assertBinding($tenant);
                 if ($enrolled !== null) {
                     $observations[$userId] = $this->readGrants($tenant, $userId, $enrolled, $ceiling);
@@ -57,33 +49,6 @@ final readonly class CurrentTenantStaffPermissions
             }
             return $observations;
         });
-        $this->context->assertBinding($tenant);
-        return $observations;
-    }
-
-    private function requireConsistentReads(TenantId $binding): void
-    {
-        $pdo = $this->connection->getPdo();
-        $driver = $pdo->getAttribute(PDO::ATTR_DRIVER_NAME);
-        if ($driver === 'sqlite') {
-            $readOnly = $pdo->query('PRAGMA query_only');
-            $this->context->assertBinding($binding);
-            $dirtyReads = $pdo->query('PRAGMA read_uncommitted');
-            $this->context->assertBinding($binding);
-            if ($readOnly !== false && in_array($readOnly->fetchColumn(), [1, '1'], true)
-                && $dirtyReads !== false && in_array($dirtyReads->fetchColumn(), [0, '0'], true)) {
-                return;
-            }
-        }
-        if ($driver === 'pgsql') {
-            $settings = $this->connection->selectOne(<<<'SQL'
-                SELECT current_setting('transaction_isolation') AS isolation, current_setting('transaction_read_only') AS read_only
-                SQL, [], false);
-            if (in_array($settings?->isolation, ['repeatable read', 'serializable'], true) && $settings->read_only === 'on') {
-                return;
-            }
-        }
-        throw new LogicException('Permission observation requires a read-only, consistent snapshot.');
     }
 
     private function readGrants(TenantId $tenant, int $userId, bool $enrolled, ?TenantPermissionCeiling $ceiling): TenantStaffPermissions

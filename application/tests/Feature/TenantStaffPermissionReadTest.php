@@ -113,6 +113,21 @@ final class TenantStaffPermissionReadTest extends TestCase
         self::assertSame([], $reader->observe('TENANT', 1));
     }
 
+    public function test_an_observation_from_a_previous_binding_cannot_supply_a_grant_after_revocation(): void
+    {
+        $reader = $this->reader($this->fixtureCeiling());
+        $permission = TenantStaffPermission::FloatTransferCorrect;
+        $previous = $reader->observe('TENANT', 1)[1];
+        self::assertTrue($previous->holds($this->tenant, 1, $permission));
+
+        $this->context->clear();
+        $this->writer->exec("DELETE FROM user_roles WHERE user_realm='TENANT' AND user_id=1");
+        $rebound = $this->context->bind(7);
+
+        self::assertFalse($reader->observe('TENANT', 1)[1]->holds($rebound, 1, $permission));
+        self::assertFalse($previous->holds($rebound, 1, $permission));
+    }
+
     public function test_a_concurrent_revocation_changes_the_next_snapshot_without_mixing_the_current_reads(): void
     {
         $events = new Dispatcher();

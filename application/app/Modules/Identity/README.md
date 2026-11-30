@@ -7,3 +7,7 @@ Supply the current session row for each decision. Use the decision clock and the
 Sources: `backend/08 §§2–5`, `database/07 §§3,6`, `security/03 §5`.
 
 `CurrentTenantStaff::activeMfaEnrollment` reads the enrollment flag only for an ACTIVE tenant user, by bound tenant and user ID. It supplies the Identity portion of an offline permission observation on the caller's snapshot. Enrollment alone does not attest a fresh challenge.
+
+`TenantSessionRevocationReader::inspect` uses the staff identity in the current tenant binding to read one visibility row from `user_sessions`. The lookup matches the TENANT realm, staff primary key and exact stored session reference. The caller supplies an opaque, already-hashed reference from the server. The hashing profile and the production session-store reader still await integration.
+
+`Recorded` means the matching row has a revocation marker. `NoRecordedRevocation` means the row has no marker. An expired, rotated or independently revoked server session can still have such a row. `Missing` covers any record outside the scoped query, including a row removed under retention. `ForeignBinding` identifies an incompatible supplied realm or execution binding. Ambiguous rows and failed database reads return `Unavailable`. Every protected use still requires the authoritative live server session and the applicable authorization checks. [Projection tests](../../../tests/Feature/TenantSessionRevocationReaderTest.php)

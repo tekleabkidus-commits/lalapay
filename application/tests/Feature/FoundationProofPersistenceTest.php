@@ -7,6 +7,7 @@ namespace Tests\Feature;
 use App\Kernel\Correlation\CorrelationId;
 use App\Kernel\Errors\MissingTenantContextException;
 use App\Kernel\Tenancy\TenantContext;
+use App\Kernel\Tenancy\TenantMismatchException;
 use Illuminate\Database\Connection;
 use Illuminate\Database\Events\TransactionCommitted;
 use Illuminate\Database\QueryException;
@@ -138,6 +139,53 @@ final class FoundationProofPersistenceTest extends TestCase
         $this->expectException(\LogicException::class);
         $this->expectExceptionMessage('execution unit has ended');
         $this->observer->confirm($this->command);
+    }
+
+    /** @return iterable<string, array{string, int, bool}> */
+    public static function receiptBoundaries(): iterable
+    {
+        yield 'tenant changed by commit listener' => ['commit', 18, false];
+        yield 'same tenant rebound while delivering diagnostic' => ['log', 17, false];
+        yield 'tenant replaced before diagnostic failure' => ['log', 18, true];
+    }
+
+    #[DataProvider('receiptBoundaries')]
+    public function test_ended_execution_cannot_receive_an_already_committed_receipt(
+        string $boundary, int $nextTenant, bool $loggerFails,
+    ): void {
+        $rebind = function () use ($nextTenant): void {
+            $this->context->clear();
+            $this->context->bind($nextTenant);
+        };
+        $logger = $this->createMock(LoggerInterface::class);
+        if ($boundary === 'commit') {
+            $events = new Dispatcher();
+            $events->listen(TransactionCommitted::class, $rebind);
+            $this->writer->setEventDispatcher($events);
+            $logger->expects(self::never())->method('info');
+        } else {
+            $logger->expects(self::once())->method('info')->willReturnCallback(
+                static function () use ($rebind, $loggerFails): void {
+                    $rebind();
+                    if ($loggerFails) {
+                        throw new \RuntimeException('Synthetic diagnostic failure');
+                    }
+                },
+            );
+        }
+
+        try {
+            (new RecordFoundationProofHandler($this->writer, $this->context, $logger))->handle($this->command);
+            self::fail('Committed receipt crossed an execution boundary');
+        } catch (TenantMismatchException|\LogicException $error) {
+            self::assertInstanceOf($nextTenant === 17 ? \LogicException::class
+                : TenantMismatchException::class, $error);
+            self::assertNull($error->getPrevious());
+        }
+        self::assertSame([1, 1, 1], $this->counts());
+        $this->context->clear();
+        $this->context->bind(17);
+        self::assertSame($this->command->eventId, $this->observer->confirm($this->command)->eventId);
     }
 
     public static function faultTables(): iterable

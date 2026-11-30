@@ -21,6 +21,12 @@ final readonly class SessionBinding
         }
     }
 
+    /** The opaque, already-stored session reference used by the Identity projection reader. */
+    public function storedReference(): string
+    {
+        return $this->sessionRef;
+    }
+
     public function matches(self $other): bool
     {
         return $this->realm === $other->realm

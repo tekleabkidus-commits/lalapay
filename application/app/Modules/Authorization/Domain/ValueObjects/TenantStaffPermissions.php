@@ -6,7 +6,7 @@ namespace App\Modules\Authorization\Domain\ValueObjects;
 
 use App\Kernel\Tenancy\TenantId;
 
-/** One person's tenant-scoped IAM observation. Only active assigned roles feed roleGrants. */
+/** One person's IAM observation for a single tenant-context binding. Only active assigned roles feed roleGrants. */
 final readonly class TenantStaffPermissions
 {
     /**
@@ -31,7 +31,7 @@ final readonly class TenantStaffPermissions
     {
         $key = $permission->value;
         if ($this->realm !== 'TENANT' || !$this->active || $userId < 1 || $userId !== $this->userId
-            || $tenant->value !== $this->tenant->value || !in_array($key, $this->boundary, true)
+            || $tenant !== $this->tenant || !in_array($key, $this->boundary, true)
             || in_array($key, $this->denies, true)) {
             return false;
         }
