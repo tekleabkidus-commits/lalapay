@@ -7,6 +7,7 @@ namespace App\Modules\Agents\Application\Queries;
 use App\Kernel\Tenancy\TenantId;
 use App\Modules\Agents\Domain\Rules\AgentCapabilityGate;
 use App\Modules\Agents\Domain\ValueObjects\AgentCapability;
+use App\Modules\Agents\Domain\ValueObjects\AgentStatus;
 use App\Modules\Agents\Domain\ValueObjects\LifecycleDisposition;
 use App\Modules\Agents\Infrastructure\Repositories\TenantAgentStatusReader;
 
@@ -19,10 +20,12 @@ final readonly class AgentCapabilityObservation
     public function forAgent(TenantId $binding, int $agentId): ?array
     {
         $status = $this->statuses->observe($binding, $agentId);
-        if ($status === null) {
-            return null;
-        }
+        return $status === null ? null : self::forStatus($status);
+    }
 
+    /** @return array<string, 'conditional'|'restricted'> */
+    public static function forStatus(AgentStatus $status): array
+    {
         $assessments = [];
         foreach ([
             'depositRouting' => AgentCapability::NewDepositRouting,

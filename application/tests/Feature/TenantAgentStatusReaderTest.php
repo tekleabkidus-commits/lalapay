@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Tests\Feature;
 
 use App\Kernel\Tenancy\TenantContext;
+use App\Kernel\Tenancy\TenantMismatchException;
 use App\Modules\Agents\Application\Queries\AgentCapabilityObservation;
 use App\Modules\Agents\Domain\ValueObjects\AgentStatus;
 use App\Modules\Agents\Infrastructure\Repositories\TenantAgentStatusReader;
@@ -37,6 +38,33 @@ final class TenantAgentStatusReaderTest extends TestCase
         self::assertNull($query->forAgent($tenant, 43));
         $context->clear();
         self::assertSame(['conditional'], array_values(array_unique($query->forAgent($context->bind(8), 41) ?? [])));
+    }
+
+    public function test_profile_exposes_only_unambiguous_same_tenant_public_identity_and_lifecycle(): void
+    {
+        $pdo = new PDO('sqlite::memory:');
+        $pdo->exec(<<<'SQL'
+            ATTACH DATABASE ':memory:' AS public;
+            CREATE TABLE public.agents (tenant_id INTEGER, id INTEGER, public_ref TEXT, status TEXT);
+            INSERT INTO public.agents VALUES
+                (7,4,'same','SUSPENDED'),(8,4,'same','RISK_FROZEN'),(7,5,'collision','ACTIVE'),
+                (7,6,'collision','ACTIVE'),(7,7,'valid','UNKNOWN'),(7,8,' ','BLOCKED'),(7,9,'a','ACTIVE'),(7,9,'b','ACTIVE');
+            PRAGMA query_only=ON;
+            SQL);
+        $context = new TenantContext();
+        $reader = new TenantAgentStatusReader(new SQLiteConnection($pdo), $context);
+        $east = $context->bind(7);
+        $profile = $reader->profile($east, 4);
+        self::assertNotNull($profile);
+        self::assertSame('same', $profile->publicReference);
+        self::assertSame(AgentStatus::Suspended, $profile->status);
+        foreach ([0, 5, 6, 7, 8, 9, 10] as $id) {
+            self::assertNull($reader->profile($east, $id));
+        }
+        $context->clear();
+        self::assertSame(AgentStatus::RiskFrozen, $reader->profile($context->bind(8), 4)?->status);
+        $this->expectException(TenantMismatchException::class);
+        $reader->profile($east, 4);
     }
 
     public function test_scoped_exact_committed_observation_fails_closed_on_corrupt_or_missing_data(): void

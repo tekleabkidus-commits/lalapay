@@ -38,14 +38,15 @@ export interface CompanyRegister extends Binding {
 }
 const refPattern = /^DEMO-TENANT-[0-9]{3}$/;
 const text = (value: unknown): value is string => typeof value === 'string' && !!value.trim();
-function bound(view: PortfolioView, record: Binding) {
+function bound(view: Binding, record: Binding) {
   return record.operator === view.operator && record.revision === view.revision && record.observedAt === view.observedAt;
 }
 function validRefs(refs: readonly string[]) {
   return Array.isArray(refs) && [...refs].every(ref => typeof ref === 'string' && refPattern.test(ref))
     && new Set(refs).size === refs.length;
 }
-export function directoryAccess(view: PortfolioView | null) {
+export type DirectoryViewer = Pick<PortfolioView,'realm'|'fresh'|'operator'|'revision'|'observedAt'|'companyAccess'>;
+export function directoryAccess(view: DirectoryViewer | null) {
   const policy = view?.companyAccess;
   return view && view.realm === 'saas' && view.fresh === true && text(view.operator) && text(view.revision)
     && tryFormatTimestamp(view.observedAt, 'UTC') && policy?.list === true && bound(view, policy)

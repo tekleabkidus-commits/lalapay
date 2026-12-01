@@ -18,4 +18,13 @@ enum TenantStaffPermission: string
     case DebtWriteOffPropose = 'debt_writeoffs.propose';
     case DebtWriteOffApprove = 'debt_writeoffs.approve';
     case DebtRecoveryRecord = 'debt_writeoffs.record_recovery';
+    /** security/03 §§3,14–14.1. The feature-edit action also depends on the specific key. */
+    public function dangerousClass(): bool
+    {
+        return match ($this) {
+            self::AgentView, self::FloatTransferView, self::DebtWriteOffView => false,
+            self::FloatTransferCorrect, self::FeatureEdit, self::AgentRiskFreeze, self::StatementCorrect,
+            self::DebtPolicyManage, self::DebtWriteOffPropose, self::DebtWriteOffApprove, self::DebtRecoveryRecord => true,
+        };
+    }
 }

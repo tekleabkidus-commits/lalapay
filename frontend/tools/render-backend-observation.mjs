@@ -1,0 +1,41 @@
+import {execFileSync} from 'node:child_process';
+import {fileURLToPath} from 'node:url';
+import {createElement} from 'react';
+import {renderToStaticMarkup} from 'react-dom/server';
+import {createServer} from 'vite';
+
+const tenant = process.argv[2] ?? 'east';
+if (!['east', 'west'].includes(tenant)) throw new Error('Expected east or west.');
+const surface = process.argv[3] ?? 'agent';
+if (!['agent', 'company'].includes(surface)) throw new Error('Expected agent or company.');
+const selected = tenant === 'east' ? 'DEMO-TENANT-001' : 'DEMO-TENANT-002';
+const producer = fileURLToPath(new URL('../../application/tests/Fixtures/emit-offline-agent-observation.php', import.meta.url));
+const observation = JSON.parse(execFileSync('php', [producer, tenant, surface], {encoding: 'utf8'}));
+
+// This viewer is a local test input independent of the producer. Its grants only exercise display paths.
+const context = {tenant:selected, agent: 'AG-EXAMPLE', staff: 'local-reviewer', session: 'offline-session', revision: 1,
+  asOf: '2026-12-01T00:00:00Z', realm: 'tenant', current: true,
+  grants: ['agents.view', 'settings.financial.view', 'agent_payment_accounts.view', 'agents.view_balance', 'float_transfers.view', 'integrations.logs.view']};
+const root = fileURLToPath(new URL('../', import.meta.url));
+const vite = await createServer({root, configFile: false, appType: 'custom', logLevel: 'error',
+  server: {middlewareMode: true, hmr: false, watch: null}});
+try {
+  let content;
+  if (surface === 'company') {
+    const {OfflineCompanyProfile} = await vite.ssrLoadModule('/apps/saas-admin/src/CompanyDirectory.tsx');
+    const stamp = {operator:'local-company-reviewer', revision:'local-1', observedAt:context.asOf};
+    const viewer = {...stamp, realm:'saas', session:'offline-company-session', fresh:true,
+      companyAccess:{...stamp, list:true, visible:[selected], profiles:[selected]}};
+    content = createElement('main', null, createElement('h1', null, 'Offline company observation'),
+      createElement('p', null, 'Synthetic records read from an isolated SQLite database.'),
+      createElement(OfflineCompanyProfile, {viewer, selected, observation}));
+  } else {
+    const {OfflineAgentPanels} = await vite.ssrLoadModule('/apps/backoffice/src/OfflineAgentPanels.tsx');
+    content = createElement(OfflineAgentPanels, {context, observation});
+  }
+  const markup = renderToStaticMarkup(content);
+  process.stdout.write('<!doctype html><html lang="en"><meta charset="utf-8"><title>Offline agent observation</title><body>'
+    + markup + '</body></html>\n');
+} finally {
+  await vite.close();
+}

@@ -1,3 +1,3 @@
 # Idempotency
 
-Canonical module skeleton only. Empty layers are reserved; no business behavior, permission or financial authority is implemented by folder presence. See architecture/modules.json and the frozen owner documents.
+`TenantProviderReplayReader` observes a credential-scoped claim and permanent integration-scoped intent binding together in a read-only tenant snapshot. An unexpired matching request hash can show an in-flight claim or a stored response status. A different hash records a mismatch. Expiry and credential rotation can remove the response-cache match while the resource binding persists. Returning a cached body, taking a new claim and executing a financial operation require their respective owners.

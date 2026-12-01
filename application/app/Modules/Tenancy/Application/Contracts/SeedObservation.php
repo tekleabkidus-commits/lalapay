@@ -11,4 +11,9 @@ enum SeedObservation
     case Absent;
     case Failed;
     case Unverified;
+    case Unavailable;
+    case Incomplete;
+    case Malformed;
+    case Inconsistent;
+    case Advanced; // A later valid reporting checkpoint must never be bootstrapped again.
 }

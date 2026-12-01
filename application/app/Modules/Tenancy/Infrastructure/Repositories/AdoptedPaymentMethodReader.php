@@ -6,6 +6,9 @@ namespace App\Modules\Tenancy\Infrastructure\Repositories;
 
 use App\Kernel\Tenancy\TenantContext;
 use App\Modules\Tenancy\Domain\Models\AdoptedPaymentMethod;
+use App\Modules\Tenancy\Application\Contracts\SeedObservation;
+use App\Modules\Tenancy\Application\Contracts\TenantSeedIntent;
+use App\Kernel\Tenancy\TenantId;
 use Illuminate\Database\Connection;
 use UnexpectedValueException;
 
@@ -35,6 +38,47 @@ final readonly class AdoptedPaymentMethodReader
             $tenant, $tenantMethodId, $row->code, $this->flag($row->deposit_enabled),
             $this->flag($row->withdrawal_enabled), $this->flag($row->maintenance),
         );
+    }
+
+    /** Compare required catalog identities with the tenant's persisted adoption skeleton on the caller's snapshot. */
+    public function seedState(Connection $primary, TenantId $tenant, ?TenantSeedIntent $intent): SeedObservation
+    {
+        $this->context->assertBinding($tenant);
+        if ($primary !== $this->connection) {
+            throw new \LogicException('Method adoption requires the current primary snapshot.');
+        }
+        $rows = $primary->select(<<<'SQL'
+            SELECT m.id, m.catalog_id, c.code, m.deposit_enabled, m.withdrawal_enabled, m.maintenance
+            FROM public.tenant_payment_methods m LEFT JOIN public.payment_methods_catalog c ON c.id = m.catalog_id
+            WHERE m.tenant_id = ?
+            SQL, [$tenant->value], false);
+        $this->context->assertBinding($tenant);
+        $codes = $ids = [];
+        foreach ($rows as $row) {
+            if ($row->code === null || isset($ids[$row->id]) || isset($codes[$row->code])) {
+                return SeedObservation::Inconsistent;
+            }
+            if (!is_string($row->code) || trim($row->code) === '' || filter_var($row->id, FILTER_VALIDATE_INT, ['options' => ['min_range' => 1]]) === false) {
+                return SeedObservation::Malformed;
+            }
+            try {
+                $this->flag($row->deposit_enabled);
+                $this->flag($row->withdrawal_enabled);
+                $this->flag($row->maintenance);
+            } catch (UnexpectedValueException) {
+                return SeedObservation::Malformed;
+            }
+            $codes[$row->code] = true;
+            $ids[$row->id] = true;
+        }
+        $expected = $intent?->belongsTo($tenant) ? $intent->methodCodes : null;
+        if ($expected === null || $expected === []) {
+            return SeedObservation::Unverified;
+        }
+        if ($codes === []) {
+            return SeedObservation::Absent;
+        }
+        return array_diff($expected, array_keys($codes)) === [] ? SeedObservation::Verified : SeedObservation::Incomplete;
     }
 
     private function flag(mixed $value): bool

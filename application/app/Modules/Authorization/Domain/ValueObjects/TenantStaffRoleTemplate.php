@@ -176,6 +176,32 @@ enum TenantStaffRoleTemplate: string
         'reports.statements.correct' => ['OWN', 'FIN', 'RSK'],
     ];
 
+    public function sourceName(): string
+    {
+        return match ($this) {
+            self::Owner => 'Tenant Owner',
+            self::Admin => 'Tenant Admin',
+            self::Finance => 'Finance Manager',
+            self::AgentManager => 'Agent Manager',
+            self::Risk => 'Risk/Fraud Manager',
+            self::Support => 'Support',
+            self::Reporting => 'Reporting User',
+            self::ReadOnly => 'Read Only',
+        };
+    }
+
+    /** @return list<string> Named defaults before tenant-specific intersection. */
+    public function fixedDefaults(): array
+    {
+        return array_keys(array_filter(self::GRANTS, fn (array $roles): bool => in_array($this->value, $roles, true)));
+    }
+
+    /** @return list<string> Explicit staff permissions assigned by the source matrix. */
+    public static function allocatedKeys(): array
+    {
+        return array_keys(self::GRANTS);
+    }
+
     /**
      * Preview only explicit defaults for keys in both the platform catalog and the current tenant ceiling.
      * Config-generated report and fraud-page keys require a catalog-owner mapping.

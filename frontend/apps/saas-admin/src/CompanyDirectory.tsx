@@ -1,8 +1,8 @@
 import React, {useState} from 'react';
 import {ChoiceField, ResponsiveTable, StatusBadge} from '@lalapay/design-system';
-import {createTranslator} from '@lalapay/shared-utils';
+import {createTranslator,tryFormatTimestamp} from '@lalapay/shared-utils';
 import {activityHistory} from './attention';
-import {companyDirectory, companyProfile, directoryAccess, type Company} from './company-directory';
+import {companyDirectory, companyProfile, directoryAccess, lifecycleStates, type DirectoryViewer, type Company} from './company-directory';
 import {hasPortfolioAccess, type PortfolioView} from './portfolio';
 import {Instant} from './ReportTime';
 
@@ -40,17 +40,42 @@ const detailKeys = {
 } as const;
 type Translator = ReturnType<typeof createTranslator<typeof companyCopy>>;
 
-function Profile({view, company, t}: {view:PortfolioView; company:Company; t:Translator}) {
-  const profile = companyProfile(view, company.ref);
-  if (!profile) return <p role="status">{t('noProfile')}</p>;
-  return <section aria-label={company.name}>
+function CompanyFacts({company, timezone, firstActiveAt, t}: {company:Pick<Company,'name'|'status'|'currency'>;
+  timezone:string; firstActiveAt:string|null; t:Translator}) {
+  return <>
     <h3>{company.name}</h3><StatusBadge label={t(statusKeys[company.status])}/>
     <p>{t(detailKeys[company.status])}</p>
     <dl className="reason-facts">
       <div><dt>{t('currency')}</dt><dd>{company.currency}</dd></div>
-      <div><dt>{t('zone')}</dt><dd>{profile.timezone}</dd></div>
-      <div><dt>{t('first')}</dt><dd>{profile.firstActiveAt ? <Instant value={profile.firstActiveAt}/> : t('unverified')}</dd></div>
+      <div><dt>{t('zone')}</dt><dd>{timezone}</dd></div>
+      <div><dt>{t('first')}</dt><dd>{firstActiveAt ? <Instant value={firstActiveAt}/> : t('unverified')}</dd></div>
     </dl>
+  </>;
+}
+
+/** One explicitly selected, synthetic SaaS operator scope. The PHP observation supplies no access policy. */
+export function OfflineCompanyProfile({viewer, selected, observation, copyPack={}}: {
+  viewer: DirectoryViewer & {session:string}; selected:string; observation:unknown; copyPack?: CompanyPack;
+}) {
+  const t = createTranslator(companyCopy, copyPack);
+  const policy = directoryAccess(viewer);
+  if (!policy || !viewer.session.trim() || !policy.visible.includes(selected) || !policy.profiles.includes(selected)
+    || typeof observation !== 'object' || observation === null || Array.isArray(observation)) return null;
+  const v = observation as Record<string,unknown>;
+  const status = lifecycleStates.find(state => state === v.status);
+  if (v.source !== 'offline-company-sqlite-v1' || v.realm !== 'saas' || v.operator !== viewer.operator
+    || v.session !== viewer.session || v.revision !== viewer.revision || v.observedAt !== viewer.observedAt || v.ref !== selected
+    || !status || status === 'TERMINATED' || typeof v.name !== 'string' || !v.name.trim() || v.currency !== 'ETB'
+    || typeof v.timezone !== 'string' || !v.timezone.trim() || !tryFormatTimestamp(viewer.observedAt,v.timezone)) return null;
+  return <section aria-label={t('profile')}><CompanyFacts company={{name:v.name,status,currency:v.currency}}
+    timezone={v.timezone} firstActiveAt={null} t={t}/></section>;
+}
+
+function Profile({view, company, t}: {view:PortfolioView; company:Company; t:Translator}) {
+  const profile = companyProfile(view, company.ref);
+  if (!profile) return <p role="status">{t('noProfile')}</p>;
+  return <section aria-label={company.name}>
+    <CompanyFacts company={company} timezone={profile.timezone} firstActiveAt={profile.firstActiveAt} t={t}/>
     <h4>{t('prerequisites')}</h4><p>{t('core')}</p>
     <ResponsiveTable caption={t('prerequisites')} columns={[t('check'), t('evidence')]}
       rows={profile.checks.map(({key,result}) => ({key, cells:[t(key), t(result)]}))}/>

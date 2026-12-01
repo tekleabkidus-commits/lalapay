@@ -26,6 +26,8 @@ final class ProtectedReasonSeedTest extends TestCase
         $this->db = new SQLiteConnection(new PDO('sqlite::memory:'));
         $this->db->unprepared(<<<'SQL'
             ATTACH DATABASE ':memory:' AS public;
+            CREATE TABLE public.tenants(id INTEGER PRIMARY KEY);
+            INSERT INTO public.tenants VALUES (1),(2);
             CREATE TABLE public.tenant_withdrawal_reasons(tenant_id INTEGER, code TEXT, action TEXT, category TEXT,
                 performance_impact TEXT DEFAULT 'NONE', active BOOLEAN DEFAULT 1, protected_by_saas BOOLEAN DEFAULT 1,
                 version INTEGER DEFAULT 1, display_label TEXT);
@@ -72,7 +74,8 @@ final class ProtectedReasonSeedTest extends TestCase
         $application->register(OfflineTenantOnboardingServiceProvider::class);
         $result = $application->make(TenantSeedVerificationReader::class)->inspect();
         self::assertSame([OnboardingSeedGroup::ProtectedWithdrawalReasons], $result->groupsWith($expected));
-        self::assertCount(6, $result->groupsWith(SeedObservation::Unverified));
+        self::assertCount(2, $result->groupsWith(SeedObservation::Unverified));
+        self::assertCount(4, $result->groupsWith(SeedObservation::Unavailable));
         self::assertFalse($result->verifiedFor($this->context->current()));
     }
 }

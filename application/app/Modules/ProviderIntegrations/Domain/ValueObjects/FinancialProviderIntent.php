@@ -24,6 +24,11 @@ final readonly class FinancialProviderIntent
         }
     }
 
+    public function hasTransactionReference(string $reference): bool
+    {
+        return $this->transactionReference === $reference;
+    }
+
     public function sameKeyAs(self $other): bool
     {
         return $this->tenant->value === $other->tenant->value

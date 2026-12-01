@@ -24,7 +24,7 @@ export function TenantSettings({context, snapshot, copyPack}: {
   const title = useId();
   const t = createTranslator(tenantSettingsCopy, copyPack);
   const {access, branding, financial, history} = readTenantSettings(context, snapshot);
-  const seconds = (value: number) => t('seconds', {value: String(value)});
+  const seconds = (value: number | null) => value === null ? t('unavailable') : t('seconds', {value: String(value)});
   const time = (utc: string) => <time dateTime={utc}>{formatTimestamp(utc, 'UTC')}</time>;
   return <section aria-labelledby={title} className="tenant-settings">
     <h2 id={title}>{t('heading')}</h2>

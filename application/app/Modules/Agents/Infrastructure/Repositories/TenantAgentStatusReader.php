@@ -7,6 +7,7 @@ namespace App\Modules\Agents\Infrastructure\Repositories;
 use App\Kernel\Financial\TenantReadSnapshot;
 use App\Kernel\Tenancy\TenantContext;
 use App\Kernel\Tenancy\TenantId;
+use App\Modules\Agents\Domain\ValueObjects\AgentProfileObservation;
 use App\Modules\Agents\Domain\ValueObjects\AgentStatus;
 use Illuminate\Database\Connection;
 use LogicException;
@@ -43,5 +44,30 @@ final readonly class TenantAgentStatusReader
             $this->context->assertBinding($binding);
             return null;
         }
+    }
+
+    public function profile(TenantId $binding, int $agentId): ?AgentProfileObservation
+    {
+        $this->context->assertBinding($binding);
+        if ($agentId < 1) {
+            return null;
+        }
+        return (new TenantReadSnapshot($this->primary, $this->context))->run(
+            static function (Connection $db, TenantId $tenant) use ($agentId): ?AgentProfileObservation {
+                $rows = $db->select(<<<'SQL'
+                    SELECT a.public_ref, a.status FROM public.agents a
+                    WHERE a.tenant_id = ? AND a.id = ?
+                      AND NOT EXISTS (SELECT 1 FROM public.agents other
+                        WHERE other.tenant_id = a.tenant_id AND other.public_ref = a.public_ref AND other.id <> a.id)
+                    LIMIT 2
+                    SQL, [$tenant->value, $agentId], false);
+                if (count($rows) !== 1 || !is_string($rows[0]->public_ref) || trim($rows[0]->public_ref) === ''
+                    || !is_string($rows[0]->status)) {
+                    return null;
+                }
+                $status = AgentStatus::tryFrom($rows[0]->status);
+                return $status === null ? null : new AgentProfileObservation($tenant, $agentId, $rows[0]->public_ref, $status);
+            }
+        );
     }
 }

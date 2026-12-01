@@ -14,7 +14,7 @@ interface SettingsVersion {
   effectiveFrom: string;
   timezone: string;
   depositExpirySeconds: number;
-  fundingReviewSeconds: number;
+  fundingReviewSeconds: number | null;
 }
 
 interface Observed<T> {
@@ -69,7 +69,7 @@ function validVersion(row: SettingsVersion, asOf: string) {
   return Number.isSafeInteger(row.version) && row.version > 0
     && !!tryFormatTimestamp(row.effectiveFrom, row.timezone) && compareUtcTimestamps(row.effectiveFrom, asOf) <= 0
     && Number.isSafeInteger(row.depositExpirySeconds) && row.depositExpirySeconds > 0
-    && Number.isSafeInteger(row.fundingReviewSeconds) && row.fundingReviewSeconds > 0;
+    && (row.fundingReviewSeconds === null || (Number.isSafeInteger(row.fundingReviewSeconds) && row.fundingReviewSeconds > 0));
 }
 
 function completeHistory(context: TenantAdminContext, current: SettingsVersion, rows: readonly HistoryEntry[]) {

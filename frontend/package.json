@@ -17,7 +17,9 @@
     "check:boundaries": "node tools/check-boundaries.mjs",
     "build": "npm run build --workspaces --if-present",
     "check:artifacts": "node tools/check-artifacts.mjs",
-    "verify": "npm run typecheck && npm run check:boundaries && npm test && npm run build && npm run check:artifacts"
+    "verify": "npm run typecheck && npm run check:boundaries && npm test && npm run build && npm run check:artifacts",
+    "test:backend-observations": "vitest run --mode backend-observations",
+    "render:backend-observation": "node tools/render-backend-observation.mjs"
   },
   "dependencies": {
     "react": "19.2.8",
