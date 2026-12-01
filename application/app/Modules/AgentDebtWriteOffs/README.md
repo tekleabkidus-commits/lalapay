@@ -1,3 +1,5 @@
-# AgentDebtWriteOffs
+# Agent debt write-offs
 
-Canonical module skeleton only. Empty layers are reserved; no business behavior, permission or financial authority is implemented by folder presence. See architecture/modules.json and the frozen owner documents.
+The read-only original-entry inspection compares the tenant's ledger and pending-reversal lineage with the debt owner's executed cases on one primary snapshot. It distinguishes direct reversal, an outstanding obligation, a posted full recovery, a full written-off obligation and inconsistent evidence. Transfer legs and reversal entries are ineligible originals. A write-off leaves the original intact and has no reversal posting. The inspection covers case linkage and amount. Policy approval, external recovery and live execution require their separate owner contracts. [Original reversal inspection](Infrastructure/Repositories/OriginalReversalInspection.php)
+
+FloatLedger independently checks the recorded items in a permanent staff evaluation receipt, their full linked debits, exclusive attribution to the staff receipt, FIFO order, AVAILABLE reduction and the unaffordable stop. An omitted, potentially older obligation or an exhausted lookup budget produces an incomplete result. The historical account-lock snapshot and PostgreSQL transaction behavior remain separate qualification requirements. [Receipt inspection](../FloatLedger/Infrastructure/Repositories/RecoveryReceiptInspection.php) · [Regression cases](../../../tests/Feature/ReversalIntegrityTest.php)

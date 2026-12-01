@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Kernel\Errors;
 
 use App\Kernel\Correlation\CorrelationId;
+use App\Kernel\Correlation\RequestCorrelationScope;
 use App\Kernel\Diagnostics\DiagnosticContext;
 use App\Kernel\Diagnostics\DiagnosticCause;
 use App\Kernel\Tenancy\TenantContext;
@@ -19,8 +20,7 @@ final class SafeExceptionHandler extends Handler
 {
     public function report(Throwable $e): void
     {
-        $request = $this->container->bound('request') ? $this->container->make('request') : null;
-        $id = $request instanceof Request ? CorrelationId::forRequest($request) : CorrelationId::mint();
+        $id = RequestCorrelationScope::current($this->container) ?? CorrelationId::mint();
         $code = (new ProblemMapper())->code($e);
         $this->container->make(LoggerInterface::class)->log($code->status() >= 500 ? 'error' : 'warning',
             'application.error', ['diagnostic' => DiagnosticContext::failure($id, $code, DiagnosticCause::fromThrowable($e),

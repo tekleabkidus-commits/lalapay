@@ -12,7 +12,7 @@ for(const width of [390,800,1280]) {
   await testInfo.attach('target-measurements',{body:JSON.stringify({width,defaultState,errorState},null,2),contentType:'application/json'});
   await errorLink.click();await expect(page.getByRole('textbox',{name:'Amount (ETB)'})).toBeFocused();
   const disclosure=page.locator('summary').filter({hasText:'Support details'});
-  await disclosure.focus();await page.keyboard.press('Enter');await expect(page.locator('details')).toHaveAttribute('open','');
+  await disclosure.focus();await page.keyboard.press('Enter');await expect(page.locator('details').filter({has:disclosure})).toHaveAttribute('open','');
   await page.screenshot({path:testInfo.outputPath(`targets-${width}.png`),fullPage:true});
   expect({defaultState,errorState}).toEqual({defaultState:[],errorState:[]});
  });

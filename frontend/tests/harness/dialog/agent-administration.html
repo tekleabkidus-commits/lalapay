@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Agent administration observations</title>
+</head>
+<body>
+  <div id="root"></div>
+  <script type="module">
+    import {createElement} from 'react';
+    import {createRoot} from 'react-dom/client';
+    import {App} from '../../../apps/backoffice/src/App';
+    import {agentAdminContexts} from '../../../apps/backoffice/src/agent-admin-scope';
+    import {agentAdminProfileCopy} from '../../../apps/backoffice/src/AgentAdminProfiles';
+    import {agentCapabilityCopy} from '../../../apps/backoffice/src/AgentCapabilities';
+    import {agentHierarchyCopy} from '../../../apps/backoffice/src/AgentHierarchy';
+    import {agentLifecycleCopy} from '../../../apps/backoffice/src/agent-lifecycle-copy';
+    import {paymentAccountCopy} from '../../../apps/backoffice/src/AgentPaymentAccounts';
+
+    import {agentOpsPresenceCopy} from '../../../apps/backoffice/src/agent-ops-presence';
+    import {agentOpsWorkCopy} from '../../../apps/backoffice/src/agent-ops-work-panel';
+    import {agentOpsRankingCopy} from '../../../apps/backoffice/src/agent-ops-ranking-panel';
+
+    const root = createRoot(document.getElementById('root'));
+    const current = agentAdminContexts.current;
+    const observations = {
+      current,
+      pending: agentAdminContexts.zero,
+      profileOnly: {...current, grants: ['agents.view']},
+      presenceOnly: {...current, grants: ['agents.view', 'presence.view']},
+      depositsOnly: {...current, grants: ['agents.view', 'deposits.view', 'deposits.view_pending']},
+      withdrawalsOnly: {...current, grants: ['agents.view', 'withdrawals.view', 'withdrawals.view_pending']},
+      listOnly: {...current, grants: ['agents.view', 'deposits.view', 'withdrawals.view']},
+      rankOnly: {...current, grants: ['agents.view', 'ranking.view']},
+      performanceOnly: {...current, grants: ['agents.view', 'ranking.view', 'agents.view_performance']},
+      noCase: {...current, grants: current.grants.filter(grant => grant !== 'withdrawals.view')},
+      noAccountHistory: {...current, grants: ['agents.view', 'agent_payment_accounts.view']},
+      denied: {...current, grants: []},
+      stale: {...current, revision: current.revision + 1},
+      foreign: {...current, tenant: 'other-tenant'},
+      expired: {...current, current: false},
+      saas: {...current, realm: 'saas'}
+    };
+    const packs = {profiles: agentAdminProfileCopy, capabilities: agentCapabilityCopy, hierarchy: agentHierarchyCopy,
+      lifecycle: agentLifecycleCopy, accounts: paymentAccountCopy, presence: agentOpsPresenceCopy,
+      work: agentOpsWorkCopy, ranking: agentOpsRankingCopy};
+    const doubled = table => Object.fromEntries(Object.entries(table).map(([key, value]) => [key, value + ' ' + value]));
+    const agentAdminCopy = location.search === '?expanded'
+      ? Object.fromEntries(Object.entries(packs).map(([key, pack]) => [key, doubled(pack)])) : undefined;
+    function render(agentAdminContext) {
+      root.render(createElement(App, {agentAdminContext, agentAdminCopy, onSelectAgent: render}));
+    }
+    render(current);
+    window.addEventListener('agent-admin-observation', event => render(observations[event.detail] ?? null));
+  </script>
+</body>
+</html>

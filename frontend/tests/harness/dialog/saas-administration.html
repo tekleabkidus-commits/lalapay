@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><title>SaaS authority observations</title></head>
+<body>
+  <div id="root"></div>
+  <script type="module">
+    import {createElement} from 'react';
+    import {createRoot} from 'react-dom/client';
+    import {App} from '../../../apps/saas-admin/src/App';
+    import {portfolioExamples} from '../../../apps/saas-admin/src/portfolio-fixtures';
+    import {seededReasons} from '@lalapay/shared-utils';
+
+    const root = createRoot(document.getElementById('root'));
+    const portfolio = portfolioExamples.current, target = 'fixture-reason-tenant';
+    const reasons = {
+      realm:'saas', operator:portfolio.operator, revision:'reason-revision', grants:['saas.protected_reasons.manage'],
+      targets:[{id:target, label:'Scoped seed company', seed:{tenant:target, complete:true, rows:seededReasons(target)}}],
+    };
+    const examples = {
+      demo:{}, directory:{portfolioView:portfolioExamples.directoryOnly}, portfolioDenied:{portfolioView:null},
+      reasons:{protectedView:reasons}, reasonsDenied:{protectedView:null}, loading:{protectedView:undefined},
+      joined:{protectedView:reasons, portfolioView:portfolio},
+      removed:{protectedView:{...reasons, grants:[]}, portfolioView:portfolioExamples.directoryListOnly},
+      foreign:{protectedView:{...reasons, operator:'other-operator'}, portfolioView:portfolio},
+      tenant:{protectedView:{...reasons, realm:'tenant'}, portfolioView:portfolio},
+    };
+    window.addEventListener('saas-authority', event => root.render(createElement(App, examples[event.detail])));
+    root.render(createElement(App));
+  </script>
+</body>
+</html>

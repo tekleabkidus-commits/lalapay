@@ -1,6 +1,15 @@
 /** Existing English presentation copy; callers provide reviewed overrides. */
 export const appCopy={
+ workbenchUnavailable:"No staff workspace is available for this session.",
+ agentDetails:"Selected agent details",
+ deposits:"Deposits",
+ supportLookup:"Support lookup",
+ withdrawals:"Withdrawals",
+ withdrawalReasons:"Withdrawal reasons",
  documentTitle:"LalaPay · Tenant backoffice",
+  "fundingRequests": "Funding requests",
+  "postedLedger": "Posted ledger",
+  "agentFloat": "Agent float",
   "tenantBackoffice": "Tenant backoffice",
   "u0ContractFixtures": "U0 · Contract fixtures",
   "reviewWorkbench": "Review workbench",

@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Tenant administration</title></head>
+<body>
+  <div id="root"></div>
+  <script type="module">
+    import {createElement} from 'react';
+    import {createRoot} from 'react-dom/client';
+    import {App} from '../../../apps/backoffice/src/App';
+    import {tenantAdminFixtureContext} from '../../../apps/backoffice/src/tenant-admin-scope';
+    import {tenantAdministrationCopy} from '../../../apps/backoffice/src/TenantAdministration';
+    import {tenantSettingsCopy} from '../../../apps/backoffice/src/TenantSettings';
+    import {tenantControlsCopy} from '../../../apps/backoffice/src/TenantControls';
+    import {staffAccessCopy} from '../../../apps/backoffice/src/StaffAccess';
+    import {staffFloatExamples} from '../../../apps/backoffice/src/staff-float-fixtures';
+    import {agentAdminContexts} from '../../../apps/backoffice/src/agent-admin-scope';
+    const query = new URLSearchParams(location.search);
+    const agentAdminContext = query.has('with-agent') ? agentAdminContexts.current : undefined;
+    const floatView = query.has('with-float') ? staffFloatExamples.zero : undefined;
+    const viewer = floatView ? {...tenantAdminFixtureContext, ...floatView.selected, grants: floatView.grants}
+      : query.has('matching') && agentAdminContext ? {...tenantAdminFixtureContext,
+          tenant: agentAdminContext.tenant, staff: agentAdminContext.staff, session: agentAdminContext.session,
+          grants: [...tenantAdminFixtureContext.grants, ...agentAdminContext.grants]} : tenantAdminFixtureContext;
+
+    const packs = {shell: tenantAdministrationCopy, settings: tenantSettingsCopy, controls: tenantControlsCopy, staff: staffAccessCopy};
+    const expanded = Object.fromEntries(Object.entries(packs).map(([key, pack]) => [key,
+      Object.fromEntries(Object.entries(pack).map(([name, text]) => [name, text + ' ' + text]))]));
+    const tenantAdminCopy = location.search === '?expanded' ? expanded : undefined;
+    const root = createRoot(document.getElementById('root'));
+    function render(patch) {
+      root.render(createElement(App, {tenantAdminCopy, agentAdminContext, floatView, tenantAdminContext: patch === null ? null : {...viewer, ...patch}}));
+    }
+    if (query.has('loading')) root.render(createElement(App, {tenantAdminContext: undefined}));
+    else render({});
+    window.addEventListener('tenant-admin-unbind', () => root.render(createElement(App, {tenantAdminCopy, floatView, agentAdminContext})));
+    window.addEventListener('tenant-admin-observation', event => render(event.detail));
+  </script>
+</body>
+</html>

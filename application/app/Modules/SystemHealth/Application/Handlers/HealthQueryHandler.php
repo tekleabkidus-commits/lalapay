@@ -16,7 +16,8 @@ final readonly class HealthQueryHandler
 
     public function handle(HealthQuery $query): HealthSummary
     {
-        $summary = new HealthSummary('booted', $this->clock->now()->format(DATE_ATOM), $query->correlationId);
+        $observation = $this->clock->now()->setTimezone(new \DateTimeZone('UTC'));
+        $summary = new HealthSummary('booted', $observation->format(DATE_ATOM), $query->correlationId);
         $this->logger->info('health.query.completed', ['diagnostic' => DiagnosticContext::health($query->correlationId)]);
         return $summary;
     }

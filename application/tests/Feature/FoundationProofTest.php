@@ -45,7 +45,7 @@ final class FoundationProofTest extends TestCase
                 self::assertSame([17, $command->probeRef, $command->correlationId->value], $values);
                 return (object) ['id' => 9, 'tenant_id' => 17, 'probe_ref' => $command->probeRef, 'correlation_id' => $command->correlationId->value];
             }
-            self::assertStringContainsString('WHERE tenant_id = ? AND id = ? AND probe_ref = ?::uuid', $sql);
+            self::assertStringContainsString('WHERE tenant_id = ? AND id = ? AND probe_ref = ?', $sql);
             self::assertSame([17, 9, $command->probeRef], $values);
             return (object) ['correlation_id' => $command->correlationId->value];
         });
@@ -116,10 +116,49 @@ final class FoundationProofTest extends TestCase
     public function test_loader_rejects_application_or_migration_identity_before_io(): void
     {
         $db = $this->createMock(ConnectionInterface::class); $db->expects(self::never())->method('selectOne');
-        foreach (['app_rw','app_ro','app_migrate','postgres'] as $role) {
+        $runRolePrefix = 'lp_'.str_repeat('a', 32).'_';
+        foreach (['app_rw','app_ro','app_migrate','postgres', $runRolePrefix.'admin', $runRolePrefix.'migrate',
+            $runRolePrefix.'rw', $runRolePrefix.'ro', $runRolePrefix.'catalog', $runRolePrefix.'trigger'] as $role) {
             try { (new FixtureLoader($db, new TenantContext()))->load('synthetic_disposable', $role, $this->command()); self::fail('Disallowed loader role'); }
             catch (\InvalidArgumentException) { self::assertTrue(true); }
         }
+    }
+
+    public function test_run_specific_loader_must_belong_to_the_exact_disposable_database(): void
+    {
+        $run = 'lp_'.str_repeat('a', 32);
+        $other = 'lp_'.str_repeat('b', 32);
+        $db = $this->createMock(ConnectionInterface::class);
+        $db->expects(self::never())->method('transaction');
+        foreach ([[$run, $other.'_loader'], [$run, 'fixture_loader'], ['synthetic_disposable', $run.'_loader'],
+            [$run, $run.'_catalog'], [$run, $run.'_trigger'], [$run, $run.'_other_loader']] as [$database, $role]) {
+            try {
+                (new FixtureLoader($db, new TenantContext()))->load($database, $role, $this->command());
+                self::fail('Unexpected database and loader pair.');
+            } catch (\InvalidArgumentException) {
+                self::assertTrue(true);
+            }
+        }
+    }
+
+    public function test_loader_stops_before_catalog_or_writes_when_the_role_catalog_rejects_a_login(): void
+    {
+        $db = $this->createMock(ConnectionInterface::class);
+        $db->method('transactionLevel')->willReturn(0);
+        $db->expects(self::once())->method('transaction')->with(self::isCallable(), 1)
+            ->willReturnCallback(static fn ($operation) => $operation());
+        $db->expects(self::once())->method('selectOne')->willReturnCallback(
+            static function (string $sql, array $bindings, bool $useReadPdo) {
+                self::assertStringContainsString('pg_catalog.pg_has_role', $sql);
+                self::assertSame([], $bindings);
+                self::assertFalse($useReadPdo);
+                return null;
+            }
+        );
+        $db->expects(self::never())->method('insert');
+        $this->expectException(\LogicException::class);
+        $run = 'lp_'.str_repeat('a', 32);
+        (new FixtureLoader($db, new TenantContext()))->load($run, $run.'_loader', $this->command());
     }
 
     public function test_each_writer_failure_escapes_transaction_without_success_log(): void
@@ -162,6 +201,30 @@ final class FoundationProofTest extends TestCase
             try { new RecordFoundationProof($invalid, $this->command()->eventId, CorrelationId::mint()); self::fail('Invalid reference accepted'); }
             catch (\InvalidArgumentException) { self::assertTrue(true); }
         }
+    }
+
+    public function test_loader_validates_write_session_inside_transaction_before_catalog_or_tenant_work(): void
+    {
+        $context = new TenantContext();
+        $began = false;
+        $db = $this->createMock(ConnectionInterface::class);
+        $db->method('transactionLevel')->willReturn(0);
+        $db->expects(self::once())->method('transaction')->with(self::isCallable(), 1)
+            ->willReturnCallback(static function ($operation) use (&$began) {
+                $began = true;
+                return $operation();
+            });
+        $db->expects(self::once())->method('selectOne')->willReturnCallback(
+            static function ($sql, $bindings, $useReadPdo) use (&$began) {
+                self::assertTrue($began);
+                self::assertStringContainsString('session_user', $sql);
+                self::assertFalse($useReadPdo);
+                return (object) ['database' => 'synthetic_disposable', 'role' => 'fixture_loader', 'session_role' => 'other_role'];
+            }
+        );
+        $db->expects(self::never())->method('insert');
+        $this->expectExceptionMessage('Fixture connection identity differs from the qualified execution plan.');
+        (new FixtureLoader($db, $context))->load('synthetic_disposable', 'fixture_loader', $this->command());
     }
 
     public function test_fresh_fixture_loader_creates_only_tenants_with_truthful_creation_audits_and_clears_context(): void

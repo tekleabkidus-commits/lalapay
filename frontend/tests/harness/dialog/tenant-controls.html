@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Tenant control observations</title></head>
+<body><main><h1>Tenant configuration</h1><div id="root"></div></main>
+<script type="module">
+  import {createElement} from 'react';
+  import {createRoot} from 'react-dom/client';
+  import {TenantControls} from '../../../apps/backoffice/src/TenantControls';
+  import {tenantAdminFixtureContext as current} from '../../../apps/backoffice/src/tenant-admin-scope';
+  import {tenantControlsFixture as read} from '../../../apps/backoffice/src/tenant-control-fixtures';
+  import '@lalapay/design-system/styles.css';
+  import '../../../apps/backoffice/src/reasons.css';
+  const root = createRoot(document.getElementById('root'));
+  function render(context, source) { root.render(createElement(TenantControls, {context, read: source})); }
+  render(current, read);
+  window.addEventListener('control-observation', ({detail}) => {
+    if (detail === 'audit') return render({...current, grants: ['audit.view_configuration']}, read);
+    if (detail === 'stale') return render({...current, revision: current.revision + 1}, read);
+    if (detail === 'empty') return render(current, {...read, emergencies: {...read.emergencies, rows: []}});
+    if (detail === 'denied') return render({...current, current: false}, read);
+    render(current, read);
+  });
+</script></body></html>

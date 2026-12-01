@@ -4,7 +4,9 @@ declare(strict_types=1);
 
 namespace App\Kernel\Tenancy;
 
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
+use LogicException;
 
 /**
  * @mixin Model
@@ -12,10 +14,32 @@ use Illuminate\Database\Eloquent\Model;
  */
 trait BelongsToTenant
 {
+    public function newEloquentBuilder($query)
+    {
+        // Match Laravel's attribute precedence, then validate the selected class before construction.
+        $attribute = $this->resolveCustomBuilderClass();
+        $builder = $attribute && is_subclass_of($attribute, Builder::class) ? $attribute : static::$builder;
+        if ($builder === Builder::class) { $builder = TenantModelBuilder::class; }
+        if (!is_a($builder, TenantModelBuilder::class, true)) {
+            throw new LogicException('Tenant models require a tenant-aware Eloquent builder.');
+        }
+        return new $builder($query);
+    }
+
     protected function newBaseQueryBuilder(): TenantQueryBuilder
     {
         $connection = $this->getConnection();
         return new TenantQueryBuilder($connection, $connection->getQueryGrammar(), $connection->getPostProcessor());
+    }
+
+    /**
+     * Eloquent starts instance reloads and relationship aggregate projections at
+     * this builder, before ordinary global scopes are registered.
+     * @return \Illuminate\Database\Eloquent\Builder<static>
+     */
+    public function newModelQuery()
+    {
+        return parent::newModelQuery()->withGlobalScope(TenantScope::class, new TenantScope());
     }
 
     /** @param array<string,mixed> $options */

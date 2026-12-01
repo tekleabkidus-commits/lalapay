@@ -5,10 +5,14 @@ declare(strict_types=1);
 namespace App\Kernel\Errors;
 
 use App\Kernel\Correlation\CorrelationId;
+use DateTimeImmutable;
+use DateTimeZone;
 use Illuminate\Auth\Access\AuthorizationException;
 use Illuminate\Auth\AuthenticationException;
-use Illuminate\Database\Eloquent\ModelNotFoundException;
+use Illuminate\Database\RecordNotFoundException;
+use Illuminate\Database\RecordsNotFoundException;
 use Illuminate\Http\Request;
+use Illuminate\Routing\Exceptions\BackedEnumCaseNotFoundException;
 use Illuminate\Validation\ValidationException;
 use Symfony\Component\HttpKernel\Exception\HttpExceptionInterface;
 use Throwable;
@@ -29,7 +33,10 @@ final class ProblemMapper
         if ($error instanceof AuthorizationException) {
             return $error->status() === 404 ? ErrorCode::ResourceNotFound : ErrorCode::Forbidden;
         }
-        if ($error instanceof ModelNotFoundException) {
+        // The safe handler renders directly, so normalize Laravel's missing-resource
+        // exceptions here. RecordsNotFoundException also covers Eloquent model misses.
+        if ($error instanceof BackedEnumCaseNotFoundException || $error instanceof RecordNotFoundException
+            || $error instanceof RecordsNotFoundException) {
             return ErrorCode::ResourceNotFound;
         }
         if ($error instanceof HttpExceptionInterface) {
@@ -63,21 +70,32 @@ final class ProblemMapper
             $body['resource_version'] = $error->resourceVersion;
         }
         $headers = ['Content-Type' => 'application/problem+json', 'X-Correlation-Id' => $id->value];
-        if ($code === ErrorCode::RateLimited && $error instanceof HttpExceptionInterface) {
-            $headers['Retry-After'] = $this->retryAfter($error);
+        if ($error instanceof HttpExceptionInterface && in_array($code, [ErrorCode::RateLimited, ErrorCode::ServiceUnavailable], true)) {
+            $retryAfter = $this->retryAfter($error);
+            if ($retryAfter !== null) { $headers['Retry-After'] = $retryAfter; }
         }
         return new ProblemResponse($body, $code->status(), $headers);
     }
 
     private function retryAfter(HttpExceptionInterface $error): ?string
     {
-        // Closed delta-seconds format. Never forward arbitrary exception headers/cookies.
-        foreach ($error->getHeaders() as $key => $value) {
-            if (strtolower($key) === 'retry-after' && (is_string($value) || is_int($value))
-                && preg_match('/\A[1-9][0-9]{0,7}\z/D', (string) $value) === 1) {
-                return (string) $value;
-            }
+        // Project only this field from owner metadata. Multiple values are ambiguous.
+        $headers = array_filter($error->getHeaders(), static fn ($name) => is_string($name)
+            && strcasecmp($name, 'Retry-After') === 0, ARRAY_FILTER_USE_KEY);
+        if (count($headers) !== 1) { return null; }
+        $value = reset($headers);
+        if (is_array($value) && array_keys($value) === [0]) { $value = $value[0]; }
+        if (!is_string($value) && !is_int($value)) { return null; }
+        $text = (string) $value;
+        if ($error->getStatusCode() !== 503) {
+            // Foundation's existing closed throttle profile.
+            return preg_match('/\A[1-9][0-9]{0,7}\z/D', $text) === 1 ? $text : null;
         }
-        return null;
+        if (ctype_digit($text)) { return ltrim($text, '0') ?: '0'; }
+
+        // Only canonical, calendar-valid HTTP dates can cross the response boundary.
+        if (preg_match('/\A[\x20-\x7E]{29}\z/D', $text) !== 1) { return null; }
+        $date = DateTimeImmutable::createFromFormat('!'.DATE_RFC7231, $text, new DateTimeZone('UTC'));
+        return $date !== false && $date->format(DATE_RFC7231) === $text ? $text : null;
     }
 }

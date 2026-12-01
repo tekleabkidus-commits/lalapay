@@ -5,10 +5,138 @@ declare(strict_types=1);
 namespace App\Kernel\Tenancy;
 
 use Illuminate\Database\Query\Builder;
+use Illuminate\Support\Collection;
+use Illuminate\Support\LazyCollection;
+use LogicException;
 
-/** Eloquent's underlying mutation boundary, including passthrough and eventless APIs. */
+/** Tenant ownership for deferred row reads and Eloquent mutations. */
 final class TenantQueryBuilder extends Builder
 {
+    use ReadsTenantChunks;
+
+    private ?TenantId $readOwner = null;
+    private ?TenantId $paginationOwner = null;
+
+    /**
+     * Laravel can skip reads, retrieve successive chunks or count and fetch on separate clones.
+     * Keep their common execution separate from the predicate applied by TenantScope.
+     * @template TResult
+     * @param \Closure(): TResult $paginate
+     * @return TResult
+     */
+    public function duringPagination(\Closure $paginate): mixed
+    {
+        $this->assertReadOwner();
+        $previous = $this->paginationOwner;
+        $this->paginationOwner = app(TenantContext::class)->current();
+        try {
+            $result = $paginate();
+            $this->assertReadOwner();
+            return $result;
+        } finally {
+            $this->paginationOwner = $previous;
+        }
+    }
+
+    private function paginationQuery(): self
+    {
+        // toBase() has applied the model scope. getQuery() alone has no tenant predicate.
+        if (!$this->hasTenantConstraint()) {
+            app(TenantContext::class)->current();
+            throw new LogicException('Tenant chunk reads require an applied model scope.');
+        }
+        return $this;
+    }
+
+    public function newQuery(): self
+    {
+        $query = new self($this->connection, $this->grammar, $this->processor);
+        // A grouped pagination count wraps the scoped SQL in a fresh aggregate query.
+        $query->paginationOwner = $this->paginationOwner;
+        return $query;
+    }
+
+    public function getCountForPagination($columns = ['*'])
+    {
+        if ($this->paginationOwner !== null && !$this->hasTenantConstraint()) {
+            throw new LogicException('Tenant pagination count requires an applied tenant scope.');
+        }
+        return parent::getCountForPagination($columns);
+    }
+
+    public function constrainToTenant(string $column, TenantId $tenant): void
+    {
+        $this->assertReadOwner();
+        $this->where($column, $tenant->value);
+        $this->readOwner = $tenant;
+    }
+
+    public function hasTenantConstraint(): bool { return $this->readOwner !== null; }
+
+    private function assertReadOwner(): void
+    {
+        if ($this->paginationOwner !== null) {
+            app(TenantContext::class)->assertBinding($this->paginationOwner);
+        }
+        if ($this->readOwner !== null) {
+            app(TenantContext::class)->assertBinding($this->readOwner);
+        }
+    }
+
+    /** @return array<mixed> */
+    protected function runSelect()
+    {
+        $this->assertReadOwner();
+        return $this->selectRows($this->toSql(), $this->fetchUsing);
+    }
+
+    public function exists()
+    {
+        $this->assertReadOwner();
+        $this->applyBeforeQueryCallbacks();
+        $rows = $this->selectRows($this->grammar->compileExists($this), []);
+        return isset($rows[0]) && (bool) ((array) $rows[0])['exists'];
+    }
+
+    /**
+     * SQL compilation can run user-supplied before-query callbacks.
+     * @param array<mixed> $fetch
+     * @return array<mixed>
+     */
+    private function selectRows(string $sql, array $fetch): array
+    {
+        $this->assertReadOwner();
+        $rows = $this->connection->select($sql, $this->getBindings(), !$this->useWritePdo, $fetch);
+        $this->assertReadOwner();
+        return $rows;
+    }
+
+    public function applyAfterQueryCallbacks($result)
+    {
+        $this->assertReadOwner();
+        $result = parent::applyAfterQueryCallbacks($result);
+        $this->assertReadOwner();
+        return $result;
+    }
+
+    /** @return LazyCollection<int, \stdClass> */
+    public function cursor(): LazyCollection
+    {
+        // Eloquent applies TenantScope before handing the lazy cursor to its caller.
+        // Keep the binding that supplied the SQL predicate until iteration finishes.
+        $owner = $this->readOwner ?? throw new LogicException('Tenant cursor requires an applied model scope.');
+        app(TenantContext::class)->assertBinding($owner);
+        $this->columns ??= ['*'];
+        $rows = new TenantCursor(function () use ($owner) {
+            $sql = $this->toSql();
+            // A before-query callback can run during SQL compilation.
+            app(TenantContext::class)->assertBinding($owner);
+            yield from $this->connection->cursor($sql, $this->getBindings(), !$this->useWritePdo, $this->fetchUsing);
+        });
+        return $rows->map(fn ($row) => $this->applyAfterQueryCallbacks(new Collection([$row]))->first())
+            ->reject(static fn ($row) => $row === null);
+    }
+
     /** @param array<array-key,mixed> $values */
     public function insert(array $values)
     {

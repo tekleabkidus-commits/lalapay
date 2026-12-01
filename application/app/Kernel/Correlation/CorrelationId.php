@@ -17,6 +17,11 @@ final readonly class CorrelationId
         return new self((string) Str::uuid());
     }
 
+    public static function accepts(string $value): bool
+    {
+        return preg_match('/\A[a-zA-Z0-9_-]{16,64}\z/D', $value) === 1;
+    }
+
     public static function forRequest(Request $request): self
     {
         $existing = $request->attributes->get(self::class);
@@ -25,10 +30,10 @@ final readonly class CorrelationId
         }
         $values = $request->headers->all('X-Correlation-Id');
         $incoming = count($values) === 1 ? $values[0] : null;
-        $id = is_string($incoming) && preg_match('/\A[a-zA-Z0-9_-]{16,64}\z/D', $incoming) === 1
+        $id = is_string($incoming) && self::accepts($incoming)
             ? new self($incoming) : self::mint();
         $request->attributes->set(self::class, $id);
-        // Existing use-time secret resolver consumes this string attribute.
+        // Retain the string attribute for existing internal callers.
         $request->attributes->set('correlation_id', $id->value);
         return $id;
     }

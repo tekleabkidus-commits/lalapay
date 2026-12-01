@@ -6,6 +6,8 @@ import unittest
 import contextlib
 import io
 import json
+import shutil
+import subprocess
 import tempfile
 from pathlib import Path
 import migration_lint as ml
@@ -38,7 +40,7 @@ class MigrationRules(unittest.TestCase):
 
     def good(self,sql,metadata=None):
         m=metadata or meta(sql)
-        self.assertEqual([],ml.lint(sql,m,ml.php_wrapper(m['migration_id'],m['transactional'])))
+        self.assertEqual([],ml.lint(sql,m,ml.php_wrapper(m['migration_id'],m['transactional'],sql)))
 
     def test_rule01_all_floating_money_types_rejected(self):
         for data_type in ['float4','float8','real','double precision','FLOAT','float(24)']:
@@ -78,6 +80,22 @@ class MigrationRules(unittest.TestCase):
         m=meta(sql);m['tables']['agents']['size']='large';m['transactional']=False
         m['indexes']={'ix_agents_display':{'table':'agents','consumer_query':'fixture:agent roster','invalid_index_recovery':'fixture:catalog check and same-index drop/retry'}}
         self.good(sql,m)
+
+    def test_concurrent_index_is_the_only_statement_sent_by_the_wrapper(self):
+        concurrent = 'CREATE UNIQUE INDEX CONCURRENTLY IF NOT EXISTS ix_agents_ref ON agents (external_ref);'
+        add_column = 'ALTER TABLE agents ADD COLUMN IF NOT EXISTS note TEXT;'
+        index_metadata = {'table': 'agents', 'consumer_query': 'fixture:public lookup',
+                          'invalid_index_recovery': 'fixture:index inspection before retry'}
+        for sql in (add_column + concurrent, concurrent + add_column, concurrent + concurrent):
+            with self.subTest(sql=sql):
+                declaration = meta(sql)
+                declaration.update(transactional=False, indexes={'ix_agents_ref': index_metadata})
+                self.bad(sql, 'MIG004', declaration)
+
+        sql = '-- a comment; contains no command\n' + concurrent + ' /* trailing; comment */ ;'
+        declaration = meta(sql)
+        declaration.update(transactional=False, indexes={'ix_agents_ref': index_metadata})
+        self.good(sql, declaration)
 
     def test_rule05_contract_without_lag_or_telemetry_rejected(self):
         sql='ALTER TABLE agents DROP COLUMN IF EXISTS old_display;'
@@ -181,6 +199,59 @@ class MigrationRules(unittest.TestCase):
         m=meta('','CONTRACT');m['contract']={};self.bad('','MIG005',m)
         m=meta('','TOLERATE');self.good('',m)
         m=meta('','ENABLE');m['tolerate_fleet_evidence']='fixture:every web and worker';self.good('',m)
+
+    def test_contract_requires_schema_cleanup_even_with_complete_release_evidence(self):
+        for sql in ('', ' \n', '-- deferred cleanup\n', '; /* no schema change */ ;'):
+            with self.subTest(sql=sql):
+                self.bad(sql, 'MIG000', meta(sql, 'CONTRACT'))
+        sql = 'ALTER TABLE agents DROP COLUMN IF EXISTS previous_name;'
+        self.good(sql, meta(sql, 'CONTRACT'))
+
+    def test_metadata_only_wrappers_bind_the_reviewed_bytes_and_phase(self):
+        for phase in ('TOLERATE', 'ENABLE'):
+            sql = '-- staged release gate\n/* no schema changes */ ;\n'
+            m = meta(sql, phase)
+            m['tolerate_fleet_evidence'] = 'fixture: web and workers'
+            wrapper = ml.php_wrapper(m['migration_id'], sql=sql)
+            self.assertEqual([], ml.lint(sql, m, wrapper))
+            self.assertNotIn('DB::unprepared', wrapper)
+            self.assertIn(m['sql_sha256'], wrapper)
+            empty_wrapper = ml.php_wrapper(m['migration_id'])
+            self.assertIn('MIG000', {e['rule'] for e in ml.lint(sql, m, empty_wrapper)})
+            expand_stem = meta(sql)['migration_id']
+            old_wrapper = ml.php_wrapper(expand_stem).replace(expand_stem, m['migration_id'])
+            self.assertIn('MIG000', {e['rule'] for e in ml.lint(sql, m, old_wrapper)})
+            with self.assertRaises(ValueError):
+                ml.php_wrapper(m['migration_id'], sql='CREATE TABLE example (id bigint);')
+            if phase == 'ENABLE':
+                del m['tolerate_fleet_evidence']
+                self.assertIn('MIG010', {e['rule'] for e in ml.lint(sql, m, wrapper)})
+
+    @unittest.skipUnless(shutil.which('php'), 'PHP CLI required to execute the generated wrapper')
+    def test_generated_gate_up_rejects_changed_bytes_before_dispatch(self):
+        # No DB facade exists in this process. Any SQL dispatch fails the positive control.
+        run_up = (r'namespace Illuminate\Database\Migrations { class Migration {} } '
+                  r'namespace { $gate = require $argv[1]; $gate->up(); }')
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            (root / 'sql').mkdir()
+            for phase, sql in [('TOLERATE', ''), ('ENABLE', '-- reviewed gate\n')]:
+                stem = meta(sql, phase)['migration_id']
+                wrapper = root / (stem + '.php')
+                companion = root / 'sql' / (stem + '.sql')
+                wrapper.write_text(ml.php_wrapper(stem, sql=sql), encoding='utf-8')
+                companion.write_bytes(sql.encode('utf-8'))
+                command = ['php', '-r', run_up, str(wrapper)]
+                positive = subprocess.run(command, capture_output=True, text=True)
+                self.assertEqual(0, positive.returncode, positive.stdout + positive.stderr)
+                companion.write_bytes(b'-- changed bytes\n')
+                changed = subprocess.run(command, capture_output=True, text=True)
+                self.assertNotEqual(0, changed.returncode)
+                self.assertIn('Metadata-only migration companion digest differs.', changed.stdout + changed.stderr)
+                companion.unlink()
+                missing = subprocess.run(command, capture_output=True, text=True)
+                self.assertNotEqual(0, missing.returncode)
+                self.assertIn('Missing immutable migration SQL companion.', missing.stdout + missing.stderr)
 
     def test_function_calls_are_unsupported_not_assumed_pure(self):
         for sql in ["CREATE TABLE IF NOT EXISTS audit_events (note TEXT DEFAULT pg_read_file('/path'));",

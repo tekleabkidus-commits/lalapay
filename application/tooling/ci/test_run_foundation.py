@@ -25,6 +25,113 @@ class FoundationRunnerTests(unittest.TestCase):
     def fake_lane(self, name, code='pass', **kwargs):
         return Lane(name, (sys.executable, '-c', code), self.app, 'Synthetic orchestration control.', **kwargs)
 
+    def test_nested_artifact_cannot_hide_local_finding_or_grant_release(self):
+        lane = self.fake_lane('secret_scan', scan_report=True)
+        path = self.out/'scans'/'run.json'
+        path.parent.mkdir()
+        def adjudicate(outer, local, release):
+            row = {'name': 'backend-built-artifact', 'status': outer,
+                   'local_candidate': {'status': local}, 'intended_release': {'status': release}}
+            path.write_text(json.dumps({'lane': 'secret_scan', 'status': outer,
+                                        'results': [row], 'acceptance': 'NOT_GRANTED'}))
+            pointer = json.dumps({'lane': 'secret_scan', 'status': outer, 'report': str(path)}).encode()
+            return read_scan_result(lane, pointer, {'FAIL': 1, 'BLOCKED': 2}[outer], self.out)
+        self.assertIn('scan_results', adjudicate('FAIL', 'FAIL', 'BLOCKED'))
+        self.assertIn('reason', adjudicate('BLOCKED', 'FAIL', 'BLOCKED'))
+        self.assertIn('reason', adjudicate('FAIL', 'FAIL', 'COMMAND_PASSED'))
+
+    def test_backend_local_success_requires_scanner_receipt_and_retained_build(self):
+        lane = self.fake_lane('secret_scan', scan_report=True)
+        directory = self.out/'scans'
+        build_dir = directory/'backend-candidate/build'
+        build_dir.mkdir(parents=True)
+        report = directory/'run.json'
+        profile = json.loads((Path(__file__).resolve().parents[1]/'security/toolchain.json').read_bytes())['backend_candidate']
+        archive = build_dir/'backend-runtime.tar.gz'
+        archive.write_bytes(b'fixture archive')
+        build = {**profile, 'provenance': 'LOCAL_UNSIGNED', 'revision': '1'*40, 'application_tree': '2'*40,
+                 'artifact': archive.name, 'artifact_sha256': sha(archive.read_bytes()), 'production_packages': 1,
+                 'composer_lock_sha256': sha(b'fixture lock')}
+        (build_dir/'artifact.json').write_text(json.dumps(build))
+        scan = {'status': 'COMMAND_PASSED', 'scanner_started': True, 'scanner_exit_code': 0,
+                'finding_count': 0, 'findings': []}
+        scanner = directory/'backend-local-candidate.result.json'
+        scanner.write_text(json.dumps(scan))
+        success = {'exit_code': 0, 'failure_type': None}
+        for label, field in [('revision', 'revision'), ('final-revision', 'revision'), ('tree', 'application_tree')]:
+            output = (build[field] + '\n').encode()
+            (directory/f'backend-candidate-{label}.stdout').write_bytes(output)
+            (directory/f'backend-candidate-{label}.command.json').write_text(json.dumps({
+                **success, 'stdout_sha256': sha(output)}))
+        for label in ('backend-local-candidate', 'backend-candidate-build'):
+            (directory/f'{label}.command.json').write_text(json.dumps(success))
+        (directory/'backend-candidate-lock.command.json').write_text(json.dumps({
+            **success, 'stdout_sha256': build['composer_lock_sha256']}))
+        local = {**scan, 'name': 'backend-local-candidate', 'regular_files': 12, 'build': build}
+
+        def parse(candidate):
+            rows = [{'name': 'backend-built-artifact', 'status': 'BLOCKED', 'local_candidate': candidate,
+                     'intended_release': {'status': 'BLOCKED'}}, {'name': 'diff', 'status': 'FAIL'}]
+            report.write_text(json.dumps({'lane': lane.name, 'status': 'FAIL', 'acceptance': 'NOT_GRANTED', 'results': rows}))
+            pointer = json.dumps({'lane': lane.name, 'status': 'FAIL', 'report': str(report)}).encode()
+            return read_scan_result(lane, pointer, 1, self.out)
+
+        self.assertIn('scan_results', parse(local))
+        self.assertIn('reason', parse({'status': 'COMMAND_PASSED'}))
+        for key, value in [('scanner_started', False), ('scanner_exit_code', False), ('findings', ['fixture']),
+                           ('regular_files', 0), ('build', {**build, 'revision': '3'*40})]:
+            with self.subTest(key=key):
+                self.assertIn('reason', parse({**local, key: value}))
+        scanner.write_text(json.dumps({**scan, 'scanner_exit_code': 20}))
+        self.assertIn('reason', parse(local))
+        scanner.write_text(json.dumps(scan))
+        archive.write_bytes(b'different archive')
+        self.assertIn('reason', parse(local))
+        archive.write_bytes(b'fixture archive')
+        for label in ('revision', 'final-revision', 'tree'):
+            command = directory/f'backend-candidate-{label}.command.json'
+            original = json.loads(command.read_bytes())
+            for field, value in [('exit_code', 1), ('stdout_sha256', 'a'*64)]:
+                with self.subTest(command=label, field=field):
+                    command.write_text(json.dumps({**original, field: value}))
+                    self.assertIn('reason', parse(local))
+            command.write_text(json.dumps(original))
+        (directory/'backend-candidate-final-revision.stdout').write_text('4'*40)
+        self.assertIn('reason', parse(local))
+
+    def test_frontend_local_success_requires_four_complete_builds_and_never_releases(self):
+        lane = self.fake_lane('secret_scan', scan_report=True)
+        path = self.out/'scans'/'run.json'
+        path.parent.mkdir()
+        apps = ('agent-portal', 'backoffice', 'saas-admin', 'iframe-checkout')
+        files = [{'path': name, 'bytes': 1, 'sha256': 'a'*64} for name in ('index.html', '.vite/manifest.json', 'assets/a.js')]
+        seal = sha(json.dumps(files, sort_keys=True, separators=(',', ':')).encode())
+        local = {'status': 'COMMAND_PASSED',
+                 'build': {'provenance': 'LOCAL_UNSIGNED', 'revision': '0'*40, 'frontend_tree': '1'*40,
+                           'lock_sha256': '2'*64, 'node_archive_sha256': '3'*64, 'image': 'sha256:'+'4'*64,
+                           'tracked_files': 1, 'npm_content_sha512': ['5'*128],
+                           'steps': [{'name': app, 'exit_code': 0, 'log_sha256': '6'*64} for app in ('npm-ci', *apps)]},
+                 'apps': [{'name': 'frontend-local-'+app, 'status': 'COMMAND_PASSED', 'scanner_started': True,
+                           'scanner_exit_code': 0, 'finding_count': 0, 'findings': [], 'files': files,
+                           'files_sha256': seal} for app in apps]}
+        def parse(candidate, release='BLOCKED'):
+            artifact = {'name': 'current-frontend-build', 'status': 'BLOCKED', 'local_candidate': candidate,
+                        'intended_release': {'status': release}}
+            rows = [artifact, {'name': 'other-existing-failure', 'status': 'FAIL'}]
+            path.write_text(json.dumps({'lane': lane.name, 'status': 'FAIL', 'acceptance': 'NOT_GRANTED', 'results': rows}))
+            pointer = json.dumps({'lane': lane.name, 'status': 'FAIL', 'report': str(path)}).encode()
+            return read_scan_result(lane, pointer, 1, self.out)
+        self.assertIn('scan_results', parse(local))
+        self.assertIn('reason', parse(local, 'COMMAND_PASSED'))
+        for key in ('build', 'apps'):
+            changed = copy.deepcopy(local)
+            del changed[key]
+            self.assertIn('reason', parse(changed))
+        for field, value in [('status', 'FAIL'), ('files', []), ('finding_count', 1), ('files_sha256', 'f'*64)]:
+            changed = copy.deepcopy(local)
+            changed['apps'][0][field] = value
+            self.assertIn('reason', parse(changed))
+
     def test_success_does_not_conceal_failed_or_missing_postgres_lane(self):
         rows = [{'name': name, 'status': 'COMMAND_PASSED'} for name in REQUIRED]
         self.assertEqual('COMMANDS_PASSED', aggregate(rows, []))
@@ -37,7 +144,8 @@ class FoundationRunnerTests(unittest.TestCase):
         self.assertEqual('FAIL', aggregate(rows, ['changed.php']))
 
     def test_fixed_plan_uses_actual_migrations_and_no_success_placeholders(self):
-        lanes = plan(self.root, self.out)
+        with patch('run_foundation.shutil.which', return_value='php'):
+            lanes = plan(self.root, self.out)
         self.assertEqual(REQUIRED, tuple(l.name for l in lanes))
         migration = next(l for l in lanes if l.name == 'migration_lint')
         self.assertIn(str(self.app / 'database/migrations'), migration.argv)
@@ -53,11 +161,19 @@ class FoundationRunnerTests(unittest.TestCase):
             self.assertIn('scan_gates.py', ' '.join(lane.argv))
             self.assertTrue(lane.scan_report)
 
+    def test_missing_php_blocks_every_php_lane(self):
+        with patch('run_foundation.shutil.which', return_value=None):
+            lanes = plan(self.root, self.out)
+        for name in ('unit_feature', 'architecture', 'static_analysis'):
+            lane = next(lane for lane in lanes if lane.name == name)
+            self.assertIsNone(lane.argv)
+            self.assertIn('PHP executable unavailable', lane.blocked_reason)
+
     def test_nested_scanner_blocks_propagate_and_incomplete_reports_fail(self):
         directory = self.out / 'scans' / 'synthetic'; directory.mkdir(parents=True)
         path = directory / 'run.json'
         lane = next(l for l in plan(self.root, self.out) if l.name == 'dependency_audit')
-        names = ['composer-lock-validation', 'composer-install', 'npm-ci', 'composer-audit', 'npm-audit', 'seeded-dependency-enforcement']
+        names = ['composer-lock-validation', 'composer-install', 'npm-ci', 'composer-audit', 'npm-audit', 'seeded-dependency-enforcement', 'frozen-frontend-comparison']
         for status, code in [('COMMAND_PASSED', 0), ('BLOCKED', 2), ('FAIL', 1)]:
             report = {'lane': lane.name, 'status': status, 'acceptance': 'NOT_GRANTED',
                       'results': [{'name': n, 'status': status} for n in names]}
@@ -69,6 +185,11 @@ class FoundationRunnerTests(unittest.TestCase):
         path.write_text(json.dumps(report))
         pointer = json.dumps({'lane': lane.name, 'status': 'COMMAND_PASSED', 'report': str(path)}).encode()
         self.assertEqual('FAIL', read_scan_result(lane, pointer, 0, self.out)['status'])
+        incomplete = {'lane': lane.name, 'status': 'COMMAND_PASSED', 'acceptance': 'NOT_GRANTED',
+                      'results': [{'name': n, 'status': 'COMMAND_PASSED'} for n in names if n != 'frozen-frontend-comparison']}
+        path.write_text(json.dumps(incomplete))
+        clean_pointer = json.dumps({'lane': lane.name, 'status': 'COMMAND_PASSED', 'report': str(path)}).encode()
+        self.assertEqual('FAIL', read_scan_result(lane, clean_pointer, 0, self.out)['status'])
         self.assertEqual('FAIL', read_scan_result(lane, b'not-json', 0, self.out)['status'])
         report['results'] *= 2; path.write_text(json.dumps(report))
         self.assertEqual('FAIL', read_scan_result(lane, pointer, 0, self.out)['status'])

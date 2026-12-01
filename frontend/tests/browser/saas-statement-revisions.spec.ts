@@ -1,0 +1,31 @@
+import {expect,test} from '@playwright/test';
+import AxeBuilder from '@axe-core/playwright';
+
+for (const width of [320,1280]) test(`SaaS replaces aggregate withdrawal classifications in the original period at ${width}px`,async({page})=>{
+  await page.setViewportSize({width,height:900}); await page.goto('http://127.0.0.1:4312/');
+  await page.getByRole('link',{name:'Business performance'}).click();
+  const dashboard=page.getByRole('region',{name:'Business performance'}), example=dashboard.getByLabel('Portfolio example');
+  await example.selectOption('statementCorrected');
+  const panel=dashboard.getByRole('tabpanel',{name:'Operational performance'}), report=panel.getByRole('region',{name:'Withdrawal statement revisions'});
+  const revision=report.getByLabel('Statement revision'), table=report.getByRole('table',{name:'Confirmed withdrawal principal'});
+  const amounts=()=>table.locator('tbody tr td:last-child').allTextContents();
+  await expect(revision).toHaveValue('2');
+  expect((await amounts()).map(s=>s.replace('Withdrawal principal',''))).toEqual(['6,300.00 ETB','5,600.00 ETB','700.00 ETB']);
+  await expect(report).toContainText('Supersedes revision 1.');
+  await expect(report.locator('time').first()).toHaveAttribute('datetime','2026-09-14T21:00:00Z');
+  await expect(report.locator('time').nth(1)).toHaveAttribute('datetime','2026-09-15T21:00:00Z');
+  await expect(report).toContainText('2026-09-17 07:20:00 UTC');
+  await revision.selectOption('1'); await expect(report).toContainText('Historical publication');
+  expect((await amounts()).map(s=>s.replace('Withdrawal principal',''))).toEqual(['6,300.00 ETB','3,600.00 ETB','2,700.00 ETB']);
+  await expect(report).toContainText('2026-09-15 21:10:00 UTC');
+  await expect(report).not.toContainText(/DEMO-CAPTURE|DEMO-SERIES|DP-LOCAL|WD-LOCAL|DEMO-TENANT|receipt reference/i);
+  expect((await new AxeBuilder({page}).include('#business-performance').analyze()).violations).toEqual([]);
+  expect(await report.evaluate(el=>el.scrollWidth<=el.clientWidth+1)).toBe(true);
+  await example.selectOption('statementPending'); await expect(report).toContainText('Correction pending.');
+  await expect(revision).toHaveCount(0); await expect(table).toContainText('3,600.00 ETB');
+  await example.selectOption('statementClosing'); await expect(report).toContainText('DEMO-DIAG-021'); await expect(table).toHaveCount(0);
+  await example.selectOption('statementSaved'); await expect(report).toContainText('Stale aggregate observation');
+  await expect(report).toContainText('2026-09-17 08:55:00 UTC'); await expect(table).toContainText('5,600.00 ETB');
+  await example.selectOption('commercialOnly'); await expect(report).toHaveCount(0);
+  await expect(dashboard).not.toContainText(/5,600.00|DEMO-AUD-W/);
+});

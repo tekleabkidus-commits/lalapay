@@ -62,3 +62,132 @@ for(const width of [390,800,1280])test(`statement expanded copy at ${width} keep
  await page.setViewportSize({width,height:900});await page.emulateMedia({reducedMotion:'reduce'});await page.goto(`${url}/?statement=corrected&expanded`);const section=page.locator('#statement-display-examples'),second=section.getByRole('button',{name:'View revision 2 View revision 2',exact:true});await second.focus();await page.keyboard.press('Enter');await expect(section.getByRole('status')).toHaveText('Page 1 of 2 Page 1 of 2');const nextPage=section.getByRole('button',{name:`${statementCopy.next} ${statementCopy.next}`,exact:true});await nextPage.focus();await page.keyboard.press('Enter');await expect(section.getByRole('status')).toHaveText('Page 2 of 2 Page 2 of 2');const previousPage=section.getByRole('button',{name:`${statementCopy.previous} ${statementCopy.previous}`,exact:true});await previousPage.focus();await page.keyboard.press('Enter');await expect(section.getByRole('status')).toHaveText('Page 1 of 2 Page 1 of 2');
  expect(await undersizedTargets(page)).toEqual([]);expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);const result=await new AxeBuilder({page}).include('#statement-display-examples').withTags(['wcag2a','wcag2aa','wcag21aa']).analyze();expect(result.violations.filter(v=>['serious','critical'].includes(v.impact??''))).toEqual([]);await section.screenshot({path:info.outputPath(`statement-${width}.png`)});
 });
+test('historical time rejects invalid Final periods and publication dates',async({page})=>{
+ const section=await open(page,'unavailable');
+ for(const [index,patch] of [
+  {day:'2026-02-30'},
+  {windowTo:statementFixtures.final.windowFrom},
+  {windowFrom:'2026-09-08T20:59:59.000009Z',windowTo:'2026-09-08T20:59:59.000008Z'},
+  {timeZone:'+03:00'},
+  {windowTo:'2026-09-09T00:15:00.000001Z'},
+  {pages:statementFixtures.final.pages.map(p=>({...p,publishedAt:'2026-02-30T00:00:00Z'}))}
+ ].entries()){
+  await update(page,{case:'final',patch:{...patch,lineage:'invalid-period-'+index}});
+  await expect(section.getByText(statementCopy.unavailableState,{exact:true}).first()).toBeVisible();
+  await expect(section.getByText(statementCopy.noPreview,{exact:true})).toBeVisible();
+  await expect(section.locator('.statement-totals,table,time')).toHaveCount(0);
+ }
+});
+test('historical time preserves supplied short long and submillisecond periods',async({page})=>{
+ const section=await open(page,'unavailable');
+ for(const [day,from,to] of [
+  ['2026-03-08','2026-03-08T05:00:00Z','2026-03-09T04:00:00Z'],
+  ['2026-11-01','2026-11-01T04:00:00Z','2026-11-02T05:00:00Z'],
+  ['2026-11-02','2026-11-02T05:00:00.000008Z','2026-11-02T05:00:00.000009Z']
+ ]){
+  const publishedAt=to;
+  await update(page,{case:'final',patch:{day,timeZone:'America/New_York',windowFrom:from,windowTo:to,pages:statementFixtures.final.pages.map(p=>({...p,publishedAt}))}});
+  await expect(value(section,statementCopy.window)).toHaveText(from+' → '+to);
+  await expect(section.locator('time')).toHaveAttribute('datetime',publishedAt);
+  await expect(value(section,statementCopy.confirmed)).toHaveText('8,000.00 ETB');
+ }
+});
+test('historical time gates provisional data and contradictory publication states',async({page})=>{
+ const section=await open(page,'unavailable');
+ for(const publication of ['OPEN','CLOSING','UNAVAILABLE']){
+  await update(page,{case:'final',patch:{publication,timeZone:'',preview:statementFixtures.open.preview,lineage:'contradiction-'+publication}});
+  await expect(section.getByText(statementCopy.noPreview,{exact:true})).toBeVisible();
+  await expect(value(section,statementCopy.zone)).toHaveCount(0);
+  await expect(section.locator('.statement-totals,table,time')).toHaveCount(0);
+  await update(page,{patch:{timeZone:'UTC'}});
+  await expect(value(section,statementCopy.zone)).toHaveText('UTC');
+  await expect(section.locator('time')).toHaveCount(0);
+  await expect(section.getByText(statementCopy.finalState,{exact:true})).toHaveCount(0);
+  if(publication!=='UNAVAILABLE')await expect(section.getByText(statementCopy.provisional,{exact:true})).toBeVisible();
+ }
+});
+test('historical time rejects inconsistent late pages and admits a matching retry',async({page})=>{
+ const section=await open(page,'missingPage');
+ await next(section).click();
+ const continuation=statementFixtures.final.pages[1];
+ for(const [index,patch] of [
+  {timeZone:'UTC'}, {windowFrom:'2026-09-07T21:00:00.000001Z'},
+  {pages:[{...continuation,publishedAt:'2026-09-09T00:15:00.000001Z'}]}
+ ].entries()){
+  const heading='Historical statement '+index;
+  await update(page,{case:'final',patch:{pages:[continuation],...patch},copy:{heading}});
+  await expect(section.getByRole('heading',{name:heading})).toBeVisible();
+  await expect(section.getByText(statementCopy.pageUnavailable,{exact:true})).toBeVisible();
+  await expect(section.getByRole('table')).toHaveCount(0);
+ }
+ await update(page,{case:'final',patch:{pages:[{...continuation,publishedAt:'2026-09-09T00:15:00.000000Z'}]}});
+ await expect(section.getByRole('row',{name:/WD-LOCAL-04/})).toBeVisible();
+ await expect(value(section,statementCopy.zone)).toHaveText('Africa/Addis_Ababa');
+});
+
+test('withdrawal rows and whole totals reject contradictory supplied outcomes and money',async({page})=>{
+ const section=await open(page,'unavailable');
+ const root=statementFixtures.final.pages[0],confirmed=root.rows[0],cancelled=statementFixtures.final.pages[1].rows[1];
+ const invalid=[
+  {rows:[{...confirmed,providerFinality:null}]},
+  {rows:[{...cancelled,providerFinality:'FINALIZED'}]},
+  {rows:[{...cancelled,providerFinality:'NONE'}]},
+  {rows:[{...confirmed,confirmed:'1999.99'}]},
+  {rows:[{...cancelled,confirmed:'0.01'}]},
+  {rows:[{...confirmed,requested:'2000.0',confirmed:'2000.0'}]},
+  {rows:[{...confirmed,requested:'00000000000002000.00',confirmed:'00000000000002000.00'}]},
+  {totals:{...root.totals,providerFinalized:'6000.000'}},
+  {totals:{...root.totals,confirmed:'0.00'}},
+  {totals:{...root.totals,providerFinalized:'0.00'}},
+  {totals:{...root.totals,providerUnfinalized:'00.00'}},
+  {totals:{...root.totals,providerUnfinalized:'8000.00'}},
+  {totals:{...root.totals,cancelled:'-2000.00'}}
+ ];
+ for(const [index,changes] of invalid.entries()){
+  const heading='Invalid withdrawal statement '+index;
+  await update(page,{case:'final',patch:{lineage:'bad-withdrawal-'+index,pages:[{...root,...changes}]},copy:{heading}});
+  await expect(section.getByRole('heading',{name:heading})).toBeVisible();
+  await expect(section.getByText(statementCopy.noPreview,{exact:true})).toBeVisible();
+  await expect(section.locator('.statement-totals,table,time')).toHaveCount(0);
+  await update(page,{case:'open',patch:{preview:{...statementFixtures.open.preview,...changes}}});
+  await expect(section.getByText(statementCopy.openState,{exact:true})).toBeVisible();
+  await expect(section.getByText(statementCopy.noPreview,{exact:true})).toBeVisible();
+  await expect(section.locator('.statement-totals,table')).toHaveCount(0);
+ }
+ await update(page,{case:'final',patch:{currency:'USD',lineage:'not-enabled-for-v1'}});
+ await expect(section.getByText(statementCopy.unavailableState,{exact:true}).first()).toBeVisible();
+ await expect(section.locator('.statement-totals,table')).toHaveCount(0);
+});
+
+test('zero activity requires every supplied whole amount to be zero',async({page})=>{
+ const section=await open(page,'unavailable'),empty=statementFixtures.zero.pages[0];
+ for(const field of ['requested','confirmed','cancelled','providerFinalized','providerUnfinalized']){
+  const bad={...empty,totals:{...empty.totals,[field]:'0.01'}};
+  await update(page,{case:'zero',patch:{lineage:'contradictory-zero-'+field,pages:[bad]},copy:{heading:field}});
+  await expect(section.getByRole('heading',{name:field,exact:true})).toBeVisible();
+  await expect(section.getByText(statementCopy.noPreview,{exact:true})).toBeVisible();
+  await expect(section.getByText(statementCopy.noActivity,{exact:true})).toHaveCount(0);
+  await update(page,{case:'closing',patch:{preview:bad}});
+  await expect(section.getByText(statementCopy.closingBody,{exact:true})).toBeVisible();
+  await expect(section.locator('.statement-totals,table')).toHaveCount(0);
+ }
+ await update(page,{case:'zero',patch:{pages:[{...empty,totals:{...empty.totals,providerUnfinalized:'000.00'}}]}});
+ await expect(section.getByText(statementCopy.noActivity,{exact:true})).toBeVisible();
+ await expect(value(section,statementCopy.unfinalized)).toHaveText('0.00 ETB');
+});
+
+test('valid padded withdrawal amounts survive a contradictory continuation and admit its valid retry',async({page})=>{
+ const section=await open(page,'missingPage'),continuation=statementFixtures.final.pages[1];
+ await next(section).click();
+ await update(page,{patch:{pages:[{...continuation,rows:[{...continuation.rows[1],providerFinality:'FINALIZED'}]}]}});
+ await expect(section.getByText(statementCopy.pageUnavailable,{exact:true})).toBeVisible();
+ await expect(section.getByRole('table')).toHaveCount(0);
+ await expect(value(section,statementCopy.confirmed)).toHaveText('8,000.00 ETB');
+ await update(page,{patch:{pages:[{...continuation,rows:[
+  {...continuation.rows[0],requested:'0000000000002000.00'},
+  {...continuation.rows[1],confirmed:'000.00'}
+ ]}]}});
+ await expect(section.getByRole('row',{name:/WD-LOCAL-04/})).toContainText('Not finalized');
+ await expect(section.getByRole('row',{name:/WD-LOCAL-05/})).toContainText('Not applicable');
+ await expect(section.getByRole('row',{name:/WD-LOCAL-04/})).toContainText('2,000.00 ETB');
+});

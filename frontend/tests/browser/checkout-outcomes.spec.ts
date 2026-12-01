@@ -1,0 +1,64 @@
+import {expect, test} from '@playwright/test';
+import AxeBuilder from '@axe-core/playwright';
+import {undersizedTargets} from './target-audit';
+
+for (const width of [390, 800, 1280]) {
+  test(`checkout separates payment not found, elapsed payment window and ended session at ${width}px`, async ({page}) => {
+    const errors: string[] = [], external: string[] = [], dataRequests: string[] = [];
+    page.on('pageerror', e => errors.push(e.message));
+    page.on('request', request => {
+      if (new URL(request.url()).origin !== 'http://127.0.0.1:4313') external.push(request.url());
+      if (!['GET','HEAD'].includes(request.method()) || ['xhr','fetch'].includes(request.resourceType())) dataRequests.push(request.url());
+    });
+    await page.setViewportSize({width, height: 900});
+    await page.goto('http://127.0.0.1:4313/?ref=untrusted-example&support=https%3A%2F%2Fexample.invalid');
+    const chooser = page.getByRole('combobox', {name: 'Review session state'});
+    const observation = page.getByRole('region', {name: 'Example deposit status'});
+    const refresh = page.getByRole('button', {name: 'Refresh preview status'});
+    const proceed = page.getByRole('button', {name: 'Continue', exact: true});
+    await expect(chooser.getByRole('option', {name: 'Payment not found (preview)'})).toBeAttached();
+    await chooser.selectOption('confirmedDownward');
+    await expect(observation).toContainText('500.00 ETB');
+    await chooser.selectOption('paymentNotFound');
+    await expect(observation.getByRole('heading')).toHaveText('Payment not found');
+    await expect(observation).toContainText('Recheck your payment details.');
+    await expect(observation).toContainText("contact the site's support and quote the deposit reference if you have it");
+    await expect(observation).not.toContainText(/ETB|credited|start a new deposit|payment window/i);
+    await expect(observation.locator('button,a,input')).toHaveCount(0);
+    await expect(proceed).toBeDisabled();
+    await chooser.focus(); await page.keyboard.press('Tab');
+    await expect(refresh).toBeFocused(); await page.keyboard.press('Enter');
+    await expect(page.getByRole('status')).toHaveText('Preview checked. A matching payment could not be found.');
+    await chooser.selectOption('offline');
+    await expect(observation.getByRole('heading')).toHaveText('Last known payment status');
+    await expect(observation).toContainText('At the last check, this deposit was closed');
+    await expect(observation.locator('time')).toHaveAttribute('datetime','2026-09-10T10:06:00Z');
+    await chooser.selectOption('paymentWindowExpired');
+    await expect(observation.getByRole('heading')).toHaveText('Payment window expired');
+    await expect(observation).toContainText("If you already paid, contact the site's support");
+    await expect(observation).toContainText('If you have not paid, return to the site to start a new deposit in a fresh checkout session.');
+    await expect(observation).not.toContainText(/could not be found|credited|ETB/);
+    await expect(observation.locator('button,a,input')).toHaveCount(0);
+    await refresh.click(); await expect(page.getByRole('status')).toHaveText('Preview checked. The payment window has expired.');
+    await chooser.selectOption('offline');
+    await expect(observation).toContainText('At the last check, the payment window had closed');
+    await expect(observation.locator('time')).toHaveAttribute('datetime','2026-09-10T10:15:00Z');
+    expect(await undersizedTargets(page)).toEqual([]);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+    const audit = await new AxeBuilder({page}).withTags(['wcag2a','wcag2aa','wcag21aa']).analyze();
+    expect(audit.violations.filter(v => ['critical','serious'].includes(v.impact ?? ''))).toEqual([]);
+    await chooser.selectOption('expired');
+    await expect(observation).toHaveCount(0);
+    await expect(page.getByText('This checkout session has ended')).toBeVisible();
+    await expect(page.getByText(/A payment already submitted can continue to be processed/)).toBeVisible();
+    await expect(page.locator('time')).toHaveCount(0);
+    await expect(refresh).toHaveCount(0);
+    await chooser.selectOption('offline'); await expect(observation).toHaveCount(0);
+    await chooser.selectOption('submitted'); await refresh.click();
+    await expect(observation.getByRole('heading')).toHaveText('Payment submitted');
+    await expect(observation).not.toContainText(/payment window expired|payment not found|start a new deposit/i);
+    await expect(page.locator('body')).not.toContainText(/untrusted-example|example\.invalid/);
+    expect(await page.evaluate(() => [localStorage.length,sessionStorage.length])).toEqual([0,0]);
+    expect({errors, external, dataRequests}).toEqual({errors: [], external: [], dataRequests: []});
+  });
+}

@@ -1,0 +1,99 @@
+{
+  "version": "tenant-provisioning/1",
+  "source_release": "2.1.0",
+  "purpose": "Prospective seed definition for a new tenant. Historical verification requires the original accepted record.",
+  "settings_defaults": {
+    "version": 1,
+    "deposit_expiry_seconds": 1200,
+    "max_reassignments": 2,
+    "player_withdrawal_cancels_per_day": 3,
+    "funding_request_review_sla_seconds": 14400,
+    "funding_full_cashout_only": false,
+    "min_hold_headroom_seconds": 900,
+    "withdrawal_accept_sla_seconds": 300,
+    "withdrawal_processing_sla_seconds": 900,
+    "withdrawal_routing_retry_seconds": 30,
+    "withdrawal_routing_max_window_seconds": 600
+  },
+  "settings_sources": [
+    "V4.4 §§12.6,49.7",
+    "database/02 §6 CHG-0005 and R-005"
+  ],
+  "presence_guidance_seconds": {
+    "active_window": 120,
+    "idle_after": 120,
+    "away_after": 300,
+    "offline_after": 600,
+    "heartbeat_loss": 90,
+    "binding": "V4.4 §11.3 recommended timings; physical tenant fields must come from the selected schema. V4.4 recommends 300s mobile grace and domains/13 §4 gives 180s for retention of current work. Preserve their respective scopes; no new-routing allowance follows from grace."
+  },
+  "method_selection": "Select tenant-adopted stable codes from the versioned SaaS catalog. V4.4 §7 names Telebirr, CBE/CBE Birr, M-Pesa, Awash and Dashen as examples, and supplies no universal enablement list.",
+  "editable_reason_templates": {
+    "agent_unable": {
+      "code": "AGENT_UNABLE_TO_PROCESS",
+      "action": "REDIRECT",
+      "category": "AGENT",
+      "performance_impact": "NEGATIVE",
+      "active": true
+    },
+    "method_unavailable": {
+      "action": "REDIRECT",
+      "allowed_categories": [
+        "AGENT",
+        "EXTERNAL"
+      ],
+      "allowed_performance_impacts": [
+        "NONE",
+        "NEGATIVE"
+      ],
+      "active": true
+    },
+    "network_outage": {
+      "category": "EXTERNAL",
+      "allowed_actions": [
+        "REDIRECT",
+        "CANCEL"
+      ],
+      "performance_impact": "NONE",
+      "active": true
+    }
+  },
+  "protected_reason_codes": [
+    "ACCOUNT_NAME_MISMATCH_WITH_DEPOSIT",
+    "INVALID_ACCOUNT_NUMBER",
+    "ACCOUNT_NOT_FOUND",
+    "ROUTING_EXHAUSTED",
+    "AGENT_UNAVAILABLE_SYSTEM",
+    "HOLD_HORIZON_SYSTEM",
+    "PLAYER_CANCELLED_SYSTEM",
+    "PROVIDER_HOLD_REVOKED_SYSTEM"
+  ],
+  "report_checkpoint": {
+    "safe_through": "-infinity",
+    "generation": 0,
+    "latest_capture_id": null
+  },
+  "grant_boundary": "Requires separately adopted, explicit tenant membership. No manifest value grants a permission.",
+  "owner_selections": {
+    "settings": [
+      "timezone",
+      "agent_action_sla_seconds (V4.4 §12.11 gives no numeric universal default)",
+      "applicable additional typed schema values lacking source defaults"
+    ],
+    "methods": "Selected stable method codes, their source catalog version and the agreed per-method deposit, withdrawal and maintenance flags.",
+    "editable_reasons": "Stable method-unavailable and network-outage codes, method-unavailable attribution category/impact and network-outage action.",
+    "branding": "Tenant-selected structured §4.1 fields and approved private asset references, or an explicit empty selection.",
+    "catalogs": "Applicable payment-method catalog, report inventory and fraud-page inventory versions. Role assignments follow security/13 and the adopted tenant ceiling."
+  },
+  "tenant_identity": {
+    "operating_currency": "ETB",
+    "minor_units": 2,
+    "source": "V4.4 §4.2 and backend/11 §3.1. One immutable operating currency; ETB is the only enabled V1 currency."
+  },
+  "provisioner_generated": [
+    "tenant binding",
+    "new provisioning reference",
+    "initial effective_from recorded by provisioning",
+    "immutable owner inventory revision references"
+  ]
+}
