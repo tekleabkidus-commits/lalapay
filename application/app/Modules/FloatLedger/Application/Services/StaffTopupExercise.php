@@ -5,11 +5,13 @@ declare(strict_types=1);
 namespace App\Modules\FloatLedger\Application\Services;
 
 use App\Kernel\Financial\FinancialWriteOperation;
+use App\Kernel\Secrets\SecretValue;
 use App\Kernel\Shared\Money\CurrencyMismatch;
 use App\Kernel\Tenancy\TenantContext;
 use App\Modules\FloatLedger\Application\Contracts\StaffTopupAuditContext;
 use App\Modules\FloatLedger\Application\Contracts\StaffTopupCommitRecord;
 use App\Modules\FloatLedger\Application\Contracts\StaffTopupIntent;
+use App\Modules\FloatLedger\Application\Contracts\StaffTopupIntentSeal;
 use App\Modules\FloatLedger\Application\Contracts\StaffTopupLedgerReceipt;
 use App\Modules\FloatLedger\Application\Contracts\StaffTopupWriteSet;
 use App\Modules\FloatLedger\Domain\ValueObjects\AccountFloatSnapshot;
@@ -22,7 +24,9 @@ use App\Modules\FloatLedger\Domain\ValueObjects\LedgerEntryType;
 use App\Modules\FloatLedger\Domain\ValueObjects\LedgerMovement;
 use DomainException;
 use InvalidArgumentException;
+use JsonException;
 use OverflowException;
+use SensitiveParameter;
 
 /** Offline Flow 17 composition. It does not open a transaction, take a lock, or persist any effect. */
 final readonly class StaffTopupExercise
@@ -104,6 +108,36 @@ final readonly class StaffTopupExercise
         return $intent->sameIntent($recorded)
             ? FinancialCommitDisposition::ReturnRecordedOutcome
             : FinancialCommitDisposition::RefuseConflictingIntent;
+    }
+
+    /**
+     * The audit owner supplies the committed seal and exact historical key version.
+     * Missing private or paired effect evidence leaves the original attempt unresolved.
+     */
+    public function resolveSealedLedger(
+        #[SensitiveParameter] StaffTopupIntent $requested,
+        StaffTopupLedgerReceipt $ledger,
+        #[SensitiveParameter] StaffTopupIntent $recordedIntent,
+        int $effectLedgerId,
+        string $effectCorrelation,
+        bool $auditAndOutboxVerified,
+        StaffTopupIntentSeal $seal,
+        string $resolvedKeyVersion,
+        SecretValue $key,
+    ): FinancialCommitDisposition {
+        $this->tenantContext->assertBinding($requested->account->tenantId);
+        if (!$auditAndOutboxVerified || $effectLedgerId !== $ledger->entryId || $effectCorrelation !== $ledger->correlation) {
+            return FinancialCommitDisposition::ResolveOnPrimary;
+        }
+        try {
+            if (!$seal->verifies($recordedIntent, $effectLedgerId, $effectCorrelation, $resolvedKeyVersion, $key)) {
+                return FinancialCommitDisposition::ResolveOnPrimary;
+            }
+        } catch (InvalidArgumentException|JsonException) {
+            return FinancialCommitDisposition::ResolveOnPrimary;
+        }
+
+        return $this->resolveObservedLedger($requested, $ledger, $recordedIntent, $effectLedgerId, $effectCorrelation, true);
     }
 
     /**

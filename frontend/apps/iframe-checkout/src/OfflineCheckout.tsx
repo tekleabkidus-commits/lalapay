@@ -22,6 +22,11 @@ export function OfflineCheckout({viewer, observation}: {viewer:CheckoutViewer; o
     </>}
     {status === 'confirming' && <DepositStatus deposit={{status, observedAt}} stale={false} t={t}/>}
     {status === 'instructionsUnavailable' && <section><h2>Payment instructions unavailable</h2></section>}
+    {status === 'withdrawalPaid' && <WithdrawalStatus withdrawal={{status:'confirmed',finality:'payoutFinal',observedAt,
+      destinationSuffix:result.destinationSuffix}} stale={false} t={t}/>}
+    {status === 'withdrawalCancelled' && <WithdrawalStatus withdrawal={{status:'cancelled',finality:'releaseFinal',observedAt,
+      category:result.category}} stale={false} t={t}/>}
+    {status === 'withdrawalCancellationPending' && <section><h2>{t('cancellationPendingTitle')}</h2><p>{t('cancellationPendingExplanation')}</p></section>}
     {status === 'processing' && <WithdrawalStatus withdrawal={{status,observedAt,elapsedMinutes:null}} stale={false} t={t}/>}
     {status === 'holdPending' && <WithdrawalStatus withdrawal={{status:'HOLD_PENDING',observedAt}} stale={false} t={t}/>}
   </main>;

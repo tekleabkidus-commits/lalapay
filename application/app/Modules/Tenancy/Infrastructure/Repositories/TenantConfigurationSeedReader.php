@@ -21,15 +21,6 @@ final readonly class TenantConfigurationSeedReader
         'withdrawal_routing_retry_seconds' => 1, 'withdrawal_routing_max_window_seconds' => 1,
     ];
 
-    /** Offline storage mapping for the optional structured fields in Spec §4.1. */
-    private const BRANDING_FIELDS = [
-        'brand_name', 'short_name', 'primary_logo', 'secondary_logo', 'light_mode_logo', 'dark_mode_logo', 'favicon',
-        'pwa_app_icon', 'primary_color', 'secondary_color', 'accent_color', 'background_color', 'text_color',
-        'login_background', 'login_title', 'login_subtitle', 'backoffice_display_name', 'agent_portal_display_name',
-        'support_telegram_link', 'support_phone', 'support_email', 'languages', 'currency', 'timezone',
-        'date_time_format', 'number_format', 'notification_branding',
-    ];
-
     public function __construct(private ?TenantSeedIntent $intent) {}
 
     public function branding(Connection $db, TenantId $tenant): SeedObservation
@@ -52,8 +43,16 @@ final readonly class TenantConfigurationSeedReader
         if ($expected === null || $fields === []) {
             return SeedObservation::Unverified;
         }
-        if (array_diff(array_keys($fields), self::BRANDING_FIELDS) !== [] ||
-            array_filter($fields, static fn (?string $value): bool => $value !== null && trim($value) !== '') === []) {
+        if (array_diff(array_keys($fields), TenantSeedIntent::BRANDING_FIELDS) !== []) {
+            return SeedObservation::Incomplete;
+        }
+        if ($this->intent?->prospective === true) {
+            if (array_diff(array_keys($expected), array_keys($fields)) !== []) {
+                return SeedObservation::Incomplete;
+            }
+            // An explicit empty choice is distinguishable from a missing historical manifest.
+            $expected += array_fill_keys(array_keys($fields), null);
+        } elseif (array_filter($fields, static fn (?string $value): bool => $value !== null && trim($value) !== '') === []) {
             return SeedObservation::Incomplete;
         }
         ksort($fields);

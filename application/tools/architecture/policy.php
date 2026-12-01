@@ -102,6 +102,7 @@ return [
         'manual_deposits',
         'withdrawal_requests',
         'withdrawal_assignments',
+        'withdrawal_payout_destination_snapshots',
         'withdrawal_reason_snapshots',
         'provider_operations',
         'inbound_provider_callbacks',
@@ -165,6 +166,7 @@ return [
         'manual_deposits' => 'ManualDeposits',
         'withdrawal_requests' => 'Withdrawals',
         'withdrawal_assignments' => 'Withdrawals',
+        'withdrawal_payout_destination_snapshots' => 'Withdrawals', // database/05 §5 and domains/10 §9.1
         'withdrawal_reason_snapshots' => 'WithdrawalReasons',
         'provider_operations' => 'ProviderIntegrations',
         'inbound_provider_callbacks' => 'ProviderIntegrations',

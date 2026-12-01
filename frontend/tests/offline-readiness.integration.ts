@@ -3,7 +3,7 @@ import {fileURLToPath} from 'node:url';
 import {createElement} from 'react';
 import {renderToStaticMarkup} from 'react-dom/server';
 import {describe, expect, it} from 'vitest';
-import {OfflineSeedChecks,OfflineCompanyFeature} from '../apps/saas-admin/src/OfflineSeedChecks';
+import {OfflineSeedChecks,OfflineCompanyFeature,OfflineCancellationReasons} from '../apps/saas-admin/src/OfflineSeedChecks';
 import {OfflineAgentPanels} from '../apps/backoffice/src/OfflineAgentPanels';
 import type {AgentAdminContext} from '../apps/backoffice/src/agent-admin-scope';
 
@@ -77,5 +77,23 @@ describe('independently authorized feature and assignment observations', () => {
     const malformed = {...east,pendingDeposits:[...east.pendingDeposits,...east.pendingDeposits]};
     expect(cap(all,malformed)).toContain('Assignment data unavailable');
     expect(cap(all,{...east,pendingDeposits:[{...east.pendingDeposits[0],assignedAt:'2030-12-01T00:00:00Z'}]})).not.toContain('DP-01M2');
+  });
+});
+
+describe('protected cancellation reason versions', () => {
+  it('reads the selected company’s two protected versions under an independent permit', () => {
+    const west = 'DEMO-TENANT-002';
+    const westViewer = {...viewer,companyAccess:{...viewer.companyAccess,visible:[west],profiles:[west]},
+      reasonAccess:{...viewer.onboardingAccess,tenant:west,grant:'saas.protected_reasons.manage' as const}};
+    const data = read('west','company');
+    const show = (scope:Parameters<typeof OfflineCancellationReasons>[0]['viewer'], item:unknown) =>
+      renderToStaticMarkup(createElement(OfflineCancellationReasons,{viewer:scope,selected:west,observation:item}));
+    expect(show(westViewer,data)).toContain('Verified version 3');
+    expect(show(westViewer,data)).toContain('Verified version 2');
+    expect(show({...westViewer,reasonAccess:undefined},data)).toBe('');
+    expect(show({...westViewer,reasonAccess:{...westViewer.reasonAccess,tenant:selected}},data)).toBe('');
+    expect(show(westViewer,company)).toBe('');
+    expect(show(westViewer,{...data,cancellationReasonVersions:{...data.cancellationReasonVersions,PLAYER_CANCELLED_SYSTEM:-1}})).toBe('');
+    expect(show(westViewer,data)).not.toMatch(/WD-|agent_confirmed_unpaid|<button|<input/);
   });
 });

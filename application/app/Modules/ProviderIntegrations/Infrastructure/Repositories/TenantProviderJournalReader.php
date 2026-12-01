@@ -11,6 +11,9 @@ use App\Kernel\Tenancy\TenantId;
 use App\Modules\ProviderIntegrations\Application\Contracts\JournalFinality;
 use App\Modules\ProviderIntegrations\Application\Contracts\JournalFinalityReader;
 use App\Modules\ProviderIntegrations\Application\Contracts\JournalIntent;
+use App\Modules\ProviderIntegrations\Application\Contracts\WithdrawalJournalPath;
+use App\Modules\ProviderIntegrations\Application\Contracts\WithdrawalJournalReader;
+use App\Modules\ProviderIntegrations\Domain\ValueObjects\FinancialAdapterMethod as Method;
 use App\Modules\ProviderIntegrations\Domain\ValueObjects\FinancialProviderIntent;
 use App\Modules\ProviderIntegrations\Domain\ValueObjects\JournalAttempt;
 use App\Modules\ProviderIntegrations\Domain\ValueObjects\ProviderJournalStatus;
@@ -22,7 +25,7 @@ use PDOException;
 use UnexpectedValueException;
 
 /** Observe one committed journal marker. Ledger effects and retry legality require separate proof. */
-final readonly class TenantProviderJournalReader implements JournalFinalityReader
+final readonly class TenantProviderJournalReader implements JournalFinalityReader, WithdrawalJournalReader
 {
     public function __construct(private Connection $primary, private TenantContext $context) {}
 
@@ -61,7 +64,7 @@ final readonly class TenantProviderJournalReader implements JournalFinalityReade
     public function stillMatches(RecoveryCandidate $candidate, FinancialProviderIntent $expected): bool
     {
         $this->context->assertBinding($expected->tenant);
-        if ($candidate->tenant->value !== $expected->tenant->value || $candidate->integrationId !== $expected->integrationId
+        if ($candidate->tenant !== $expected->tenant || $candidate->integrationId !== $expected->integrationId
             || $candidate->method !== $expected->method) {
             return false;
         }
@@ -96,6 +99,66 @@ final readonly class TenantProviderJournalReader implements JournalFinalityReade
         $this->context->assertBinding($tenant);
         return new JournalFinality($attempt, $marker['status'] === ProviderJournalStatus::Success
             && $resourceFinalityRef !== null && $marker['reference'] === $resourceFinalityRef);
+    }
+
+    /** Read the hold and follow-up operation from the same tenant/integration. Additional attempts with another
+     * journal identity require a separately corroborated recovery path. */
+    public function withdrawalPath(Connection $db, TenantId $tenant, int $journalId, JournalIntent $intent,
+        string $reference, string $holdReference, ?string $finalityReference, ?int $priorId = null, ?JournalIntent $priorIntent = null): ?WithdrawalJournalPath
+    {
+        if (!$intent instanceof FinancialProviderIntent || !$intent->hasTransactionReference($reference)
+            || !in_array($intent->method, [Method::Confirm, Method::Release, Method::Refund], true)) {
+            return null;
+        }
+        $priorFailureAt = null;
+        if ($priorId !== null || $priorIntent !== null) {
+            if ($priorId === null || $priorIntent === null || $priorId === $journalId || $intent->method === Method::Confirm
+                || !$priorIntent->isWithdrawalConfirmation() || $priorIntent->tenantBinding() !== $tenant
+                || $priorIntent->integration() !== $intent->integration() || !$priorIntent->hasTransactionReference($reference)) {
+                return null;
+            }
+            $failure = $this->finality($db,$tenant,$priorId,$priorIntent,null);
+            if (!$failure?->isFailed() || ($priorFailureAt = $failure->lastAttemptAt()) === null) {
+                return null;
+            }
+        }
+        $action = $this->finality($db, $tenant, $journalId, $intent, $finalityReference);
+        if ($action === null) {
+            return null;
+        }
+        $rows = $db->select(<<<'SQL'
+            SELECT id, operation_type, transaction_ref, idempotency_key, payload_hash, status, provider_ref, attempt_count, last_attempt_at, created_at
+            FROM public.provider_operations WHERE tenant_id=? AND integration_id=? AND transaction_ref=?
+              AND operation_type IN ('holdWithdrawal','confirmWithdrawal','releaseWithdrawal','refundWithdrawal')
+            ORDER BY id LIMIT 4
+            SQL, [$tenant->value,$intent->integrationId,$reference], false);
+        $this->context->assertBinding($tenant);
+        if (count($rows) !== ($priorId === null ? 2 : 3)) {
+            return null;
+        }
+        $holds = array_values(array_filter($rows, static fn ($r) => $r->operation_type === Method::Hold->value));
+        $actions = array_values(array_filter($rows, static fn ($r) => (string) $r->id === (string) $journalId
+            && $r->operation_type === $intent->method->value));
+        $hold = $holds[0] ?? null;
+        if (count($holds) !== 1 || count($actions) !== 1 || !$hold || $hold->status !== 'SUCCESS' || $hold->transaction_ref !== $reference
+            || !is_string($hold->idempotency_key) || trim($hold->idempotency_key) === '' || !is_string($hold->payload_hash) || trim($hold->payload_hash) === ''
+            || !is_string($hold->provider_ref) || $hold->provider_ref !== $holdReference || trim($holdReference) === ''
+            || filter_var($hold->attempt_count, FILTER_VALIDATE_INT, ['options'=>['min_range'=>1]]) === false) {
+            return null;
+        }
+        $holdId = filter_var($hold->id, FILTER_VALIDATE_INT, ['options'=>['min_range'=>1]]);
+        $attempt = StoredInstant::tryParse($hold->last_attempt_at);
+        $holdCreated = StoredInstant::tryParse($hold->created_at);
+        $actionCreated = StoredInstant::tryParse($actions[0]->created_at);
+        $priorCreated = null;
+        if ($priorId !== null) {
+            $priorRows = array_values(array_filter($rows, static fn ($r) => (string) $r->id === (string) $priorId && $r->operation_type === Method::Confirm->value));
+            if (count($priorRows) !== 1 || ($priorCreated = StoredInstant::tryParse($priorRows[0]->created_at)) === null) {
+                return null;
+            }
+        }
+        return $holdId === false || $holdId === $journalId || $holdId === $priorId || !$attempt || !$holdCreated || !$actionCreated ? null
+            : new WithdrawalJournalPath($holdId,$holdCreated,$attempt,$actionCreated,$action,$intent->method !== Method::Confirm,$priorFailureAt,$priorCreated);
     }
 
     /** @return array{status: ProviderJournalStatus, reference: ?string}|null */

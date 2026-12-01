@@ -64,7 +64,7 @@ final readonly class AdoptedPaymentMethodReader implements DepositMethodRead
             WHERE m.tenant_id = ?
             SQL, [$tenant->value], false);
         $this->context->assertBinding($tenant);
-        $codes = $ids = [];
+        $codes = $ids = $storedChoices = [];
         foreach ($rows as $row) {
             if ($row->code === null || isset($ids[$row->id]) || isset($codes[$row->code])) {
                 return SeedObservation::Inconsistent;
@@ -73,9 +73,10 @@ final readonly class AdoptedPaymentMethodReader implements DepositMethodRead
                 return SeedObservation::Malformed;
             }
             try {
-                $this->flag($row->deposit_enabled);
-                $this->flag($row->withdrawal_enabled);
-                $this->flag($row->maintenance);
+                $storedChoices[$row->code] = [
+                    'deposit_enabled' => $this->flag($row->deposit_enabled), 'withdrawal_enabled' => $this->flag($row->withdrawal_enabled),
+                    'maintenance' => $this->flag($row->maintenance),
+                ];
             } catch (UnexpectedValueException) {
                 return SeedObservation::Malformed;
             }
@@ -83,6 +84,19 @@ final readonly class AdoptedPaymentMethodReader implements DepositMethodRead
             $ids[$row->id] = true;
         }
         $expected = $intent?->belongsTo($tenant) ? $intent->methodCodes : null;
+        if ($intent?->belongsTo($tenant) && $intent->methodChoices !== null && $rows !== []) {
+            if (count($intent->methodChoices) !== count($storedChoices)) {
+                return SeedObservation::Incomplete;
+            }
+            foreach ($intent->methodChoices as $code => $flags) {
+                $stored = $storedChoices[$code] ?? [];
+                ksort($flags);
+                ksort($stored);
+                if ($flags !== $stored) {
+                    return SeedObservation::Incomplete;
+                }
+            }
+        }
         if ($expected === null || $expected === []) {
             return SeedObservation::Unverified;
         }

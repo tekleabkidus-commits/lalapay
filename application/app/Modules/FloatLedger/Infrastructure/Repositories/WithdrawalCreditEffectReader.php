@@ -20,6 +20,32 @@ final readonly class WithdrawalCreditEffectReader implements WithdrawalCreditRea
 {
     public function __construct(private TenantContext $context) {}
 
+    public function journalIsUnposted(Connection $db, TenantId $tenant, int $journalId): bool
+    {
+        $this->context->assertBinding($tenant);
+        if ($db->transactionLevel() !== 1 || !$db->getPdo()->inTransaction()) {
+            throw new LogicException('Withdrawal effect observation requires an active primary snapshot.');
+        }
+        $rows = $db->select('SELECT id FROM public.agent_float_ledger_entries WHERE tenant_id=? AND provider_operation_id=? LIMIT 1',
+            [$tenant->value,$journalId], false);
+        $this->context->assertBinding($tenant);
+        return $rows === [];
+    }
+
+    public function untouched(Connection $db, TenantId $tenant, string $reference, int $holdJournalId, int $actionJournalId): bool
+    {
+        $this->context->assertBinding($tenant);
+        if ($db->transactionLevel() !== 1 || !$db->getPdo()->inTransaction()) {
+            throw new LogicException('Withdrawal effect observation requires an active primary snapshot.');
+        }
+        $row = $db->selectOne(<<<'SQL'
+            SELECT id FROM public.agent_float_ledger_entries
+            WHERE tenant_id=? AND (transaction_reference=? OR provider_operation_id IN (?,?)) LIMIT 1
+            SQL, [$tenant->value,$reference,$holdJournalId,$actionJournalId], false);
+        $this->context->assertBinding($tenant);
+        return $row === null;
+    }
+
     public function inspect(
         Connection $db, TenantId $tenant, string $reference, int $agentId, int $successJournalId, Money $amount, DateTimeImmutable $finalizedAt,
         ?int $expectedFailedJournalId = null,

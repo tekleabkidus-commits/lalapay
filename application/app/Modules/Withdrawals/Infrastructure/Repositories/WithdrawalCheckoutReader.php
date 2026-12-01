@@ -18,7 +18,7 @@ final readonly class WithdrawalCheckoutReader
     {
         $this->context->assertBinding($tenant);
         $rows = $primary->select(<<<'SQL'
-            SELECT 'WITHDRAWAL' AS direction, tenant_id, integration_id, player_ref_id, currency, status,
+            SELECT 'WITHDRAWAL' AS direction, id, tenant_id, integration_id, player_ref_id, currency, status,
                 amount AS amount, created_at, updated_at FROM public.withdrawal_requests
             WHERE tenant_id = ? AND checkout_session_id = ? LIMIT 2
             SQL, [$tenant->value, $sessionId], false);

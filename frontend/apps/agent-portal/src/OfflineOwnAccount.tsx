@@ -1,5 +1,5 @@
 import React from 'react';
-import {decodeAgentSelf, type AgentSelfViewer} from '@lalapay/api-client';
+import {decodeAgentSelf, decodeAssignedWithdrawal, type AssignedWithdrawalViewer, type AgentSelfViewer} from '@lalapay/api-client';
 import {FloatOverview} from './FloatOverview';
 import type {AgentFloatView} from './agent-float';
 
@@ -28,5 +28,14 @@ export function OfflineOwnAccount({viewer, observation}: {viewer:AgentSelfViewer
     {own && <section><h2>Approved payment account</h2>
       <p>{own.paymentVersion ? own.paymentVersion.method + ' · version ' + own.paymentVersion.number : 'Unavailable'}</p>
     </section>}
+  </main>;
+}
+
+export function OfflineOwnWithdrawal({viewer,observation}:{viewer:AssignedWithdrawalViewer;observation:unknown}) {
+  const row = viewer.realm === 'agent' ? decodeAssignedWithdrawal(observation,viewer) : null;
+  if (!row) return <main><h1>Withdrawal unavailable</h1></main>;
+  return <main><h1>Your assigned withdrawal</h1><p>{row.reference} · {row.amount} ETB</p>
+    <h2>{row.status === 'paid' ? 'Payout confirmed' : row.status === 'claimRecorded' ? 'Payout claim recorded' : 'Withdrawal cancelled'}</h2>
+    {row.status === 'cancelledWithAttestation' && <p>Your unpaid attestation was recorded.</p>}
   </main>;
 }

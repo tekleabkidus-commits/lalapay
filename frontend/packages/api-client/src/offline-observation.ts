@@ -180,6 +180,18 @@ export function decodeCheckout(value:unknown, viewer:CheckoutViewer) {
   if (!positive(viewer.revision) || value.scope.revision !== viewer.revision || value.currency !== 'ETB'
     || !text(value.requested) || !/^(?:0|[1-9]\d{0,15})\.\d{2}$/.test(value.requested) || value.requested === '0.00') return null;
   const {status, requested} = value;
+  if (viewer.direction === 'WITHDRAWAL' && (status === 'withdrawalPaid' || status === 'withdrawalCancelled')) {
+    if (['credited','method','submittedAt','publicReference'].some(key => key in value)) return null;
+    if (status === 'withdrawalPaid') {
+      if ('category' in value || typeof value.destinationSuffix !== 'string' || !/^[A-Z0-9]{4}$/.test(value.destinationSuffix)) return null;
+      return {status, requested, currency:'ETB', destinationSuffix:value.destinationSuffix, observedAt:viewer.asOf} as const;
+    }
+    const {category} = value;
+    if ('destinationSuffix' in value || (category !== 'destinationIssue' && category !== 'operational' && category !== 'generic'
+      && category !== 'playerCancelled' && category !== 'providerCancelled')) return null;
+    return {status, requested, currency:'ETB', category, observedAt:viewer.asOf} as const;
+  }
+  if ('destinationSuffix' in value || 'category' in value) return null;
   if (viewer.direction === 'DEPOSIT' && status === 'confirmed') {
     if ('submittedAt' in value || 'publicReference' in value || !text(value.credited) || !/^(?:0|[1-9]\d{0,15})\.\d{2}$/.test(value.credited) || value.credited === '0.00'
       || !text(value.method) || !/^[A-Z][A-Z0-9_-]{0,63}$/.test(value.method)) return null;
@@ -197,8 +209,29 @@ export function decodeCheckout(value:unknown, viewer:CheckoutViewer) {
   }
   if ('submittedAt' in value || 'publicReference' in value) return null;
   if (viewer.direction === 'DEPOSIT' && (status === 'confirming' || status === 'instructionsUnavailable')
-    || viewer.direction === 'WITHDRAWAL' && (status === 'processing' || status === 'holdPending')) {
+    || viewer.direction === 'WITHDRAWAL' && (status === 'processing' || status === 'holdPending' || status === 'withdrawalCancellationPending')) {
     return {status, requested, currency:'ETB', observedAt:viewer.asOf} as const;
   }
   return null;
+}
+
+export interface AssignedWithdrawalViewer {
+  realm:'tenant'|'agent';tenant:string;agent:string;session:string;asOf:string;revision:number;current:boolean;
+  staff?:string;grants?:readonly string[];
+}
+
+export function decodeAssignedWithdrawal(value:unknown, viewer:AssignedWithdrawalViewer) {
+  if (!viewer || viewer.current !== true || !positive(viewer.revision) || !tryFormatTimestamp(viewer.asOf,'UTC')
+    || (viewer.realm !== 'tenant' && viewer.realm !== 'agent') || !record(value)
+    || value.source !== 'offline-assigned-withdrawal-v1' || value.realm !== viewer.realm || !record(value.scope)) return null;
+  for (const field of ['tenant','agent','session','asOf'] as const) {
+    if (!text(viewer[field]) || value.scope[field] !== viewer[field]) return null;
+  }
+  if (value.scope.revision !== viewer.revision || (viewer.realm === 'tenant' && (!text(viewer.staff) || value.scope.staff !== viewer.staff
+    || !Array.isArray(viewer.grants) || !viewer.grants.includes('withdrawals.view') || !viewer.grants.includes('agents.view')))
+    || (viewer.realm === 'agent' && ('staff' in value.scope || viewer.staff !== undefined))) return null;
+  if (!text(value.reference) || !/^WD-[0-7][0-9A-HJKMNP-TV-Z]{25}$/.test(value.reference) || value.currency !== 'ETB'
+    || !text(value.amount) || !/^(?:0|[1-9]\d{0,15})\.\d{2}$/.test(value.amount) || value.amount === '0.00'
+    || (value.status !== 'paid' && value.status !== 'cancelledWithAttestation' && value.status !== 'claimRecorded')) return null;
+  return {reference:value.reference,amount:value.amount,currency:'ETB',status:value.status} as const;
 }

@@ -1,4 +1,4 @@
-import {decodeOfflineObservation} from '@lalapay/api-client';
+import {decodeAssignedWithdrawal,decodeOfflineObservation,type AssignedWithdrawalViewer} from '@lalapay/api-client';
 import {createTranslator} from '@lalapay/shared-utils';
 import {AgentCapabilities} from './AgentCapabilities';
 import {AgentLifecycle} from './AgentLifecycle';
@@ -63,5 +63,14 @@ export function OfflineAgentPanels({context, observation, capDay, copyPack}: Pro
         <dd>{read?.paymentVersion ? t('methodVersion', {method: read.paymentVersion.method,
           version: String(read.paymentVersion.number)}) : t('unavailable')}</dd></>}
     </dl>
+  </main>;
+}
+
+export function OfflineStaffWithdrawal({viewer,observation}:{viewer:AssignedWithdrawalViewer;observation:unknown}) {
+  const row = viewer.realm === 'tenant' ? decodeAssignedWithdrawal(observation,viewer) : null;
+  if (!row) return <main><h1>Withdrawal unavailable</h1></main>;
+  return <main><h1>Assigned withdrawal</h1><p>{row.reference} · {row.amount} ETB</p>
+    <h2>{row.status === 'paid' ? 'Payout confirmed' : row.status === 'claimRecorded' ? 'Payout claim recorded' : 'Withdrawal cancelled'}</h2>
+    {row.status === 'cancelledWithAttestation' && <p>The assigned agent recorded an unpaid attestation.</p>}
   </main>;
 }

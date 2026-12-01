@@ -42,7 +42,8 @@ export function WithdrawalStatus({withdrawal, stale, newSample, t}: {
       </>}
       {outcome.status === 'cancelled' && <>
         <p>{t(stale ? 'lastCancelledObservation' : 'cancelledObservation')}</p>
-        <p>{t(outcome.category === 'destinationIssue' ? 'destinationIssueGuidance' : 'operationalGuidance')}</p>
+        <p>{t(({destinationIssue:'destinationIssueGuidance',operational:'operationalGuidance',generic:'operationalGuidance',
+          playerCancelled:'playerCancelledGuidance',providerCancelled:'providerCancelledGuidance'} as const)[outcome.category])}</p>
       </>}
       <p>{t('observedAt')} <time dateTime={outcome.observedAt}>{outcome.formattedTime} UTC</time></p>
     </section>;

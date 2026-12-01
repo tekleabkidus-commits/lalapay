@@ -66,6 +66,24 @@ final class ProviderRecoverySchedulingTest extends TestCase
         $page(0);
     }
 
+    public function test_reacquiring_the_same_tenant_cannot_revive_an_old_deposit_recovery_candidate(): void
+    {
+        $db = new OfflineProviderDatabase();
+        $db->store("INSERT INTO public.provider_operations VALUES (1,7,3,'creditPlayer','DP-1','key','hash','PENDING',NULL,0,NULL)");
+        $scan = new TenantProviderRecoveryScan($db->snapshot);
+        $asOf = new DateTimeImmutable('2026-09-01T12:00:00Z');
+        $stale = $scan->page($db->tenant, 3, Method::Credit, 0, 1, $asOf, 60, 1)->candidates[0];
+
+        $db->context->clear();
+        $currentTenant = $db->context->bind($db->tenant->value);
+        $intent = new FinancialProviderIntent($currentTenant, 3, Method::Credit, 'DP-1', 'key', 'hash');
+        $journal = new TenantProviderJournalReader($db->connection, $db->context);
+        self::assertFalse($journal->stillMatches($stale, $intent));
+
+        $current = $scan->page($currentTenant, 3, Method::Credit, 0, 1, $asOf, 60, 1)->candidates[0];
+        self::assertTrue($journal->stillMatches($current, $intent));
+    }
+
     public function test_failed_publish_retry_budget_and_unknown_dispatch_do_not_show_completion(): void
     {
         $db = new OfflineProviderDatabase();

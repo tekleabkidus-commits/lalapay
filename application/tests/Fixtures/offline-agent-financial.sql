@@ -1,7 +1,7 @@
 CREATE TABLE public.agent_float_accounts(tenant_id INTEGER,id INTEGER,agent_id INTEGER,currency TEXT,ledger_balance TEXT,last_sequence INTEGER);
 CREATE TABLE public.agent_float_ledger_entries(tenant_id INTEGER,id INTEGER,float_account_id INTEGER,sequence INTEGER,
     entry_type TEXT,amount TEXT,balance_after TEXT,currency TEXT,transaction_reference TEXT,transfer_id INTEGER,
-    operation_reference TEXT,provider_operation_id INTEGER,reversal_of INTEGER);
+    operation_reference TEXT,provider_operation_id INTEGER,reversal_of INTEGER,created_at TEXT);
 CREATE TABLE public.routing_exposures(tenant_id INTEGER,id INTEGER,float_account_id INTEGER,deposit_id INTEGER,
     amount TEXT,released_amount TEXT,status TEXT);
 CREATE TABLE public.float_holds(tenant_id INTEGER,id INTEGER,float_account_id INTEGER,source_type TEXT,source_id INTEGER,
@@ -18,12 +18,12 @@ CREATE TABLE public.provider_operations(id INTEGER,tenant_id INTEGER,integration
     transaction_ref TEXT,idempotency_key TEXT,payload_hash TEXT,status TEXT,provider_ref TEXT);
 INSERT INTO public.agent_float_accounts VALUES (1,10,4,'ETB','73.51',2),(1,20,6,'ETB','1.49',1),(2,10,4,'ETB','2.00',0);
 INSERT INTO public.agent_float_ledger_entries VALUES
-    (1,10,10,1,'ADMIN_TOPUP','75.00','75.00','ETB',NULL,NULL,NULL,NULL,NULL),
-    (1,11,10,2,'TRANSFER_OUT','-1.49','73.51','ETB',NULL,1,'FT-01M2QJ2WP00000000000000001-OUT',NULL,NULL),
-    (1,12,20,1,'TRANSFER_IN','1.49','1.49','ETB',NULL,1,'FT-01M2QJ2WP00000000000000001-IN',NULL,NULL);
+    (1,10,10,1,'ADMIN_TOPUP','75.00','75.00','ETB',NULL,NULL,NULL,NULL,NULL,'2026-11-01T00:00:00Z'),
+    (1,11,10,2,'TRANSFER_OUT','-1.49','73.51','ETB',NULL,1,'FT-01M2QJ2WP00000000000000001-OUT',NULL,NULL,'2026-11-01T10:15:00Z'),
+    (1,12,20,1,'TRANSFER_IN','1.49','1.49','ETB',NULL,1,'FT-01M2QJ2WP00000000000000001-IN',NULL,NULL,'2026-11-01T10:15:00Z');
 INSERT INTO public.float_transfers VALUES
     (1,1,'FT-01M2QJ2WP00000000000000001','PARENT_TO_CHILD','POSTED',4,10,6,20,'1.49','ETB',11,12,
-    '2026-11-01','2026-11-01',NULL,NULL,'aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa',
+    '2026-11-01T10:15:00Z','2026-11-01T10:15:00Z',NULL,NULL,'aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa',
     'AGENT',4,NULL,NULL,'[]');
 INSERT INTO public.deposit_requests VALUES (1,1,'DP-1','10.00',NULL,'ETB','AWAITING_PAYMENT');
 INSERT INTO public.deposit_assignments VALUES (1,1,4);

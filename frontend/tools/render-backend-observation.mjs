@@ -11,7 +11,8 @@ const titles = {agent:'Tenant Backoffice · Agent profile',company:'SaaS Adminis
   self:'Agent Portal · Own account','player-deposit':'Player Checkout · Deposit','player-withdrawal':'Player Checkout · Withdrawal'};
 if (!Object.hasOwn(titles,surface)) throw new Error('Unknown offline observation surface.');
 const example = process.argv[4] ?? 'status';
-if (example !== 'status' && !(surface === 'player-deposit' && ['receipt','submitted','expired','not-found'].includes(example))) throw new Error('Unknown read example.');
+const withdrawalExample = ['paid','claimed','cancelled-agent','cancelled-player','cancelled-destination','refunded-agent','restoration','recovery','exception','lapsed-unpaid'].includes(example);
+if (!(withdrawalExample && ['agent','self','player-withdrawal'].includes(surface)) && example !== 'status' && !(surface === 'player-deposit' && ['receipt','submitted','expired','not-found'].includes(example))) throw new Error('Unknown read example.');
 const selected = tenant === 'east' ? 'DEMO-TENANT-001' : 'DEMO-TENANT-002';
 const producer = fileURLToPath(new URL('../../application/tests/Fixtures/emit-offline-agent-observation.php', import.meta.url));
 const observation = JSON.parse(execFileSync('php', [producer, tenant, surface, example], {encoding: 'utf8'}));
@@ -25,23 +26,33 @@ const vite = await createServer({root, configFile: false, appType: 'custom', log
   server: {middlewareMode: true, hmr: false, watch: null}});
 try {
   let content;
-  if (surface === 'company') {
+  if (withdrawalExample && (surface === 'agent' || surface === 'self')) {
+    const staff = surface === 'agent';
+    const viewer = {realm:staff ? 'tenant' : 'agent',current:true,tenant:tenant === 'east' ? 'DEMO-WITHDRAWAL-007' : 'DEMO-WITHDRAWAL-008',
+      agent:'AG-WITHDRAWAL-021',session:'local-'+tenant+'-'+surface+'-'+example,revision:1,asOf:'2026-09-01T12:08:00Z',
+      ...(staff ? {staff:'local-withdrawal-reviewer',grants:['agents.view','withdrawals.view']} : {})};
+    const panel = staff ? (await vite.ssrLoadModule('/apps/backoffice/src/OfflineAgentPanels.tsx')).OfflineStaffWithdrawal
+      : (await vite.ssrLoadModule('/apps/agent-portal/src/OfflineOwnAccount.tsx')).OfflineOwnWithdrawal;
+    content = createElement(panel,{viewer,observation});
+  } else if (surface === 'company') {
     const {OfflineCompanyProfile} = await vite.ssrLoadModule('/apps/saas-admin/src/CompanyDirectory.tsx');
-    const {OfflineSeedChecks,OfflineCompanyFeature} = await vite.ssrLoadModule('/apps/saas-admin/src/OfflineSeedChecks.tsx');
+    const {OfflineSeedChecks,OfflineCompanyFeature,OfflineCancellationReasons} = await vite.ssrLoadModule('/apps/saas-admin/src/OfflineSeedChecks.tsx');
     const stamp = {operator:'local-company-reviewer', revision:'local-1', observedAt:context.asOf};
     const viewer = {...stamp, realm:'saas', session:'offline-company-session', fresh:true,
       companyAccess:{...stamp, list:true, visible:[selected], profiles:[selected]},
       onboardingAccess:{...stamp,session:'offline-company-session',tenant:selected},
+      reasonAccess:{...stamp,session:'offline-company-session',tenant:selected,grant:'saas.protected_reasons.manage'},
       featureAccess:{...stamp,session:'offline-company-session',tenant:selected,grant:'saas.feature_boundaries.manage'}};
     content = createElement('main', null, createElement('h1', null, 'Offline company observation'),
       createElement('p', null, 'Synthetic records read from an isolated SQLite database.'),
       createElement(OfflineCompanyProfile, {viewer, selected, observation}),
       createElement(OfflineSeedChecks, {viewer, selected, observation}),
+      createElement(OfflineCancellationReasons,{viewer,selected,observation}),
       createElement(OfflineCompanyFeature, {viewer,selected,observation}));
   } else if (surface.startsWith('player-')) {
     const {OfflineCheckout} = await vite.ssrLoadModule('/apps/iframe-checkout/src/OfflineCheckout.tsx');
-    const viewer = {realm:'player',current:true,tenant:selected,session:'local-'+tenant+'-'+surface+(example === 'status' ? '' : '-'+example),
-      direction:surface === 'player-deposit' ? 'DEPOSIT' : 'WITHDRAWAL',revision:1,asOf:'2026-12-01T00:00:00Z'};
+    const viewer = {realm:'player',current:true,tenant:withdrawalExample ? (tenant === 'east' ? 'DEMO-WITHDRAWAL-007' : 'DEMO-WITHDRAWAL-008') : selected,session:'local-'+tenant+'-'+surface+(example === 'status' ? '' : '-'+example),
+      direction:surface === 'player-deposit' ? 'DEPOSIT' : 'WITHDRAWAL',revision:1,asOf:withdrawalExample ? '2026-09-01T12:08:00Z' : '2026-12-01T00:00:00Z'};
     content = createElement(OfflineCheckout, {viewer, observation});
   } else if (surface === 'self') {
     const {OfflineOwnAccount} = await vite.ssrLoadModule('/apps/agent-portal/src/OfflineOwnAccount.tsx');

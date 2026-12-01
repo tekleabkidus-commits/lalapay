@@ -44,6 +44,11 @@ final readonly class DefaultReasonSeedReader
                 $intent?->networkOutageReasonCode => $row->category === 'EXTERNAL' && $row->performance_impact === 'NONE',
                 default => false,
             };
+            $choice = $intent?->reasonChoices[$row->code] ?? null;
+            if ($choice !== null && (($choice['category'] ?? null) !== $row->category || ($choice['action'] ?? null) !== $row->action
+                || ($choice['performance_impact'] ?? null) !== $row->performance_impact)) {
+                return SeedObservation::Inconsistent;
+            }
             if (!$valid || !in_array($row->active, [true, 1, '1'], true)) {
                 return SeedObservation::Inconsistent;
             }

@@ -43,7 +43,7 @@ final class TransferPairIntegrityTest extends TestCase
             CREATE TABLE public.agent_float_accounts(tenant_id INTEGER,id INTEGER,agent_id INTEGER,currency TEXT);
             CREATE TABLE public.agent_float_ledger_entries(
                 tenant_id INTEGER,id INTEGER,float_account_id INTEGER,entry_type TEXT,transfer_id INTEGER,amount TEXT,
-                currency TEXT,operation_reference TEXT,transaction_reference TEXT,provider_operation_id INTEGER,reversal_of INTEGER
+                currency TEXT,operation_reference TEXT,transaction_reference TEXT,provider_operation_id INTEGER,reversal_of INTEGER,created_at TEXT
             );
             CREATE TABLE public.dual_approval_requests(
                 tenant_id INTEGER,id INTEGER,action_type TEXT,resource_type TEXT,resource_id INTEGER,payload_hash TEXT,
@@ -72,7 +72,7 @@ final class TransferPairIntegrityTest extends TestCase
         $this->insert('agent_float_accounts', [1,10,100,'ETB']);
         $this->insert('agent_float_accounts', [1,20,200,'ETB']);
         $this->insert('float_transfers', [1,1,self::REF,'PARENT_TO_CHILD','POSTED',100,10,200,20,self::AMOUNT,'ETB',11,12,
-            '2026-01-01','2026-01-01',null,null,str_repeat('a',64),'AGENT',100,null,null,'[]']);
+            '2026-01-01T00:00:00.000001Z','2026-01-01T00:00:00.000001Z',null,null,str_repeat('a',64),'AGENT',100,null,null,'[]']);
         $this->leg(11,1,10,false,self::REF);
         $this->leg(12,1,20,true,self::REF);
     }
@@ -80,7 +80,8 @@ final class TransferPairIntegrityTest extends TestCase
     private function leg(int $id, int $transfer, int $account, bool $incoming, string $ref): void
     {
         $this->insert('agent_float_ledger_entries', [1,$id,$account,$incoming ? 'TRANSFER_IN':'TRANSFER_OUT',$transfer,
-            ($incoming ? '':'-').self::AMOUNT,'ETB',$ref.($incoming ? '-IN':'-OUT'),null,null,null]);
+            ($incoming ? '':'-').self::AMOUNT,'ETB',$ref.($incoming ? '-IN':'-OUT'),null,null,null,
+            $ref === self::CORRECTION ? '2026-01-02T00:00:00Z' : '2026-01-01T00:00:00.000001Z']);
     }
 
     private function correction(string $state = 'POSTED'): void
@@ -91,7 +92,7 @@ final class TransferPairIntegrityTest extends TestCase
         };
         $posted = $state === 'POSTED';
         $this->insert('float_transfers', [1,2,self::CORRECTION,'CORRECTION',$state,200,20,100,10,self::AMOUNT,'ETB',
-            $posted ? 21:null,$posted ? 22:null,$posted ? '2026-01-02':null,$posted ? '2026-01-02':null,1,
+            $posted ? 21:null,$posted ? 22:null,$posted ? '2026-01-02T00:00:00Z':null,$posted ? '2026-01-02T00:00:00Z':null,1,
             $approval===null ? null:15,str_repeat('b',64),'TENANT_USER',null,90,'Reviewed correction','["fixture"]']);
         if ($approval !== null) {
             $this->insert('dual_approval_requests',[1,15,'TRANSFER_CORRECTION','float_transfer',2,str_repeat('b',64),90,
@@ -118,11 +119,21 @@ final class TransferPairIntegrityTest extends TestCase
         self::assertSame(Status::Empty,$this->inspect());
         $this->base();
         $this->correction();
-        $this->insert('agent_float_ledger_entries',[1,35,20,'REVERSAL',null,'-300.00','ETB','recovery',null,null,500]);
+        $this->insert('agent_float_ledger_entries',[1,35,20,'REVERSAL',null,'-300.00','ETB','recovery',null,null,500,null]);
         self::assertSame(Status::Verified,$this->inspect(4));
         self::assertSame(Status::Incomplete,$this->inspect(3));
         $this->pdo->exec('DELETE FROM public.float_transfers WHERE tenant_id=1 AND id=1');
         self::assertSame(Status::Inconsistent,$this->inspect());
+    }
+
+    public function test_pair_time_compares_the_exact_instant_across_stored_offsets(): void
+    {
+        $this->base();
+        $this->pdo->exec("UPDATE public.agent_float_ledger_entries SET created_at='2026-01-01T03:00:00.000001+03:00' WHERE id=12");
+        $this->pdo->exec("UPDATE public.float_transfers SET completed_at='2025-12-31T19:00:00.000001-05:00' WHERE id=1");
+        self::assertSame(Status::Verified, $this->inspect());
+        $this->pdo->exec("UPDATE public.float_transfers SET completed_at='2026-01-01T00:00:00.000002Z' WHERE id=1");
+        self::assertSame(Status::Verified, $this->inspect());
     }
 
     public function test_foreign_rows_with_colliding_ids_cannot_supply_or_invalidate_a_pair(): void
@@ -201,8 +212,8 @@ final class TransferPairIntegrityTest extends TestCase
     {
         yield 'orphan ledger leg' => ["UPDATE public.agent_float_ledger_entries SET transfer_id=999 WHERE id=11"];
         yield 'unattributed transfer' => ["UPDATE public.agent_float_ledger_entries SET transfer_id=NULL WHERE id=11"];
-        yield 'duplicate incoming' => ['INSERT INTO public.agent_float_ledger_entries SELECT tenant_id,101,float_account_id,entry_type,transfer_id,amount,currency,operation_reference,transaction_reference,provider_operation_id,reversal_of FROM public.agent_float_ledger_entries WHERE id=12'];
-        yield 'duplicate permanent reference on another type' => ["INSERT INTO public.agent_float_ledger_entries VALUES (1,101,10,'REVERSAL',NULL,'-1.00','ETB','".self::REF."-IN',NULL,NULL,100)"];
+        yield 'duplicate incoming' => ['INSERT INTO public.agent_float_ledger_entries SELECT tenant_id,101,float_account_id,entry_type,transfer_id,amount,currency,operation_reference,transaction_reference,provider_operation_id,reversal_of,created_at FROM public.agent_float_ledger_entries WHERE id=12'];
+        yield 'duplicate permanent reference on another type' => ["INSERT INTO public.agent_float_ledger_entries VALUES (1,101,10,'REVERSAL',NULL,'-1.00','ETB','".self::REF."-IN',NULL,NULL,100,NULL)"];
         yield 'wrong direction' => ["UPDATE public.agent_float_ledger_entries SET amount='1.00' WHERE id=11"];
         yield 'created float one cent' => ["UPDATE public.agent_float_ledger_entries SET amount='900719925474100.00' WHERE id=12"];
         yield 'provider entry' => ["UPDATE public.agent_float_ledger_entries SET provider_operation_id=1 WHERE id=12"];
@@ -216,6 +227,11 @@ final class TransferPairIntegrityTest extends TestCase
         yield 'unknown catalog scale' => ["UPDATE public.float_transfers SET amount='1.1' WHERE id=1"];
         yield 'lost transfer link' => ["UPDATE public.float_transfers SET out_entry_id=NULL WHERE id=1"];
         yield 'same leg referenced' => ["UPDATE public.float_transfers SET out_entry_id=in_entry_id WHERE id=1"];
+        yield 'transfer instant has no offset' => ["UPDATE public.float_transfers SET confirmed_at='2026-01-01 00:00:00' WHERE id=1"];
+        yield 'completion precedes the admitted instant by one microsecond' => ["UPDATE public.float_transfers SET completed_at='2026-01-01T00:00:00Z' WHERE id=1"];
+        yield 'malformed completion' => ["UPDATE public.float_transfers SET completed_at='tomorrow' WHERE id=1"];
+        yield 'out leg time differs by one microsecond' => ["UPDATE public.agent_float_ledger_entries SET created_at='2026-01-01T00:00:00.000002Z' WHERE id=11"];
+        yield 'in leg time is absent' => ["UPDATE public.agent_float_ledger_entries SET created_at=NULL WHERE id=12"];
         yield 'invalid timestamp state' => ["UPDATE public.float_transfers SET completed_at=NULL WHERE id=1"];
         yield 'duplicate identity' => ["INSERT INTO public.float_transfers SELECT * FROM public.float_transfers WHERE id=1"];
         yield 'duplicate reference' => ["UPDATE public.float_transfers SET reference='".self::REF."' WHERE id=2"];
@@ -244,10 +260,10 @@ final class TransferPairIntegrityTest extends TestCase
     public function test_permanent_transfer_reference_without_any_case_or_typed_leg_is_inconsistent(): void
     {
         $this->insert('agent_float_ledger_entries',[1,73,20,'ADMIN_TOPUP',null,'3.00','ETB',
-            '6f291f89-05cf-4186-8660-c6def83809d2',null,null,null]);
+            '6f291f89-05cf-4186-8660-c6def83809d2',null,null,null,null]);
         self::assertSame(Status::Empty,$this->inspect());
         $this->insert('agent_float_ledger_entries',[1,74,20,'ADMIN_TOPUP',null,'3.00','ETB',
-            self::REF.'-IN',null,null,null]);
+            self::REF.'-IN',null,null,null,null]);
         self::assertSame(Status::Inconsistent,$this->inspect());
     }
 

@@ -8,6 +8,7 @@ use App\Kernel\Tenancy\TenantContext;
 use App\Kernel\Tenancy\TenantId;
 use App\Modules\Tenancy\Application\Contracts\SeedObservation as State;
 use App\Modules\Tenancy\Application\Contracts\TenantSeedIntent;
+use App\Modules\Tenancy\Application\Contracts\ProspectiveTenantSeedManifest;
 use App\Modules\Tenancy\Domain\Models\OnboardingSeedVerification;
 use App\Modules\Tenancy\Domain\ValueObjects\OnboardingSeedGroup as Group;
 use App\Modules\Tenancy\Infrastructure\Repositories\TenantSeedVerificationReader;
@@ -76,6 +77,101 @@ final class OnboardingOwnerIntegrationTest extends TestCase
     {
         return new TenantSeedIntent($binding ?? $this->bound, $reference, 'v1', 'TENANT_METHOD', 'TENANT_OUTAGE', $methods,
             self::SETTINGS, ['brand_name' => 'Example', 'primary_color' => '#123456']);
+    }
+
+    private function futureChoices(): array
+    {
+        return [
+            'settings' => ['timezone'=>'Africa/Addis_Ababa','agent_action_sla_seconds'=>90,'effective_from'=>'2026-01-01T00:00:00Z'],
+            'methods' => ['METHOD-A'=>['deposit_enabled'=>false,'withdrawal_enabled'=>true,'maintenance'=>true]],
+            'catalogs' => ['payment_methods'=>'payment-v1','reports'=>'report-v1','fraud_pages'=>'fraud-v1'],
+            'branding' => ['brand_name'=>'Example','primary_color'=>'#123456'],
+            'editable_reasons' => ['method_unavailable'=>['code'=>'TENANT_METHOD','category'=>'AGENT','performance_impact'=>'NONE'],
+                'network_outage'=>['code'=>'TENANT_OUTAGE','action'=>'CANCEL']],
+        ];
+    }
+
+    public function test_versioned_future_choices_supply_source_defaults_and_compare_against_persisted_groups(): void
+    {
+        $choices = $this->futureChoices();
+        $accept = fn (array $input) => ProspectiveTenantSeedManifest::accept($this->bound,'new-request',$input,'payment-v1',['METHOD-A','METHOD-B']);
+        $intent = $accept($choices);
+        self::assertSame(1200,$intent->settings['deposit_expiry_seconds']);
+        self::assertSame(2,$intent->settings['max_reassignments']);
+        self::assertSame(14400,$intent->settings['funding_request_review_sla_seconds']);
+        self::assertFalse($intent->settings['funding_full_cashout_only']);
+        $report = $this->inspect($intent);
+        foreach ([Group::MethodAdoption,Group::DefaultReasonTemplates,Group::SettingsDefaults,Group::BrandingDefaults] as $group) {
+            self::assertContains($group,$report->groupsWith(State::Verified));
+        }
+        self::assertContains(Group::GrantBoundary,$report->groupsWith(State::Unverified));
+        $changed = $choices;
+        $changed['methods']['METHOD-A']['maintenance'] = false;
+        self::assertFalse($intent->sameRequest($accept($changed)));
+        self::assertContains(Group::MethodAdoption,$this->inspect($accept($changed))->groupsWith(State::Incomplete));
+        $changed = $choices;
+        $changed['editable_reasons']['network_outage']['action'] = 'REDIRECT';
+        self::assertFalse($intent->sameRequest($accept($changed)));
+        self::assertContains(Group::DefaultReasonTemplates,$this->inspect($accept($changed))->groupsWith(State::Inconsistent));
+        $changed = $choices;
+        $changed['catalogs']['reports'] = 'report-v2';
+        self::assertFalse($intent->sameRequest($accept($changed)));
+        $choices['methods']['METHOD-A'] = array_reverse($choices['methods']['METHOD-A'],true);
+        self::assertTrue($intent->sameRequest($accept($choices)));
+    }
+
+    public function test_prospective_unset_branding_is_distinct_from_unknown_history_and_unselected_content(): void
+    {
+        $choices = $this->futureChoices();
+        $choices['branding'] = ['brand_name'=>'Example'];
+        $partial = ProspectiveTenantSeedManifest::accept($this->bound,'new-request',$choices,'payment-v1',['METHOD-A']);
+        $this->db->unprepared('UPDATE public.tenant_branding SET primary_color=NULL');
+        self::assertContains(Group::BrandingDefaults,$this->inspect($partial)->groupsWith(State::Verified));
+        $choices['branding'] = [];
+        $empty = ProspectiveTenantSeedManifest::accept($this->bound,'new-request',$choices,'payment-v1',['METHOD-A']);
+        self::assertContains(Group::BrandingDefaults,$this->inspect($empty)->groupsWith(State::Incomplete));
+        $this->db->unprepared('PRAGMA query_only=OFF; UPDATE public.tenant_branding SET brand_name=NULL');
+        self::assertContains(Group::BrandingDefaults,$this->inspect($empty)->groupsWith(State::Verified));
+        self::assertContains(Group::BrandingDefaults,$this->inspect(null)->groupsWith(State::Unverified));
+        self::assertContains(Group::BrandingDefaults,$this->inspect($this->intent())->groupsWith(State::Incomplete));
+    }
+
+    public function test_additional_setting_requires_the_schema_owner_field_and_exact_value_type(): void
+    {
+        $choices = $this->futureChoices();
+        $choices['settings']['fixture_threshold_seconds'] = 12;
+        $accept = fn (array $fields) => ProspectiveTenantSeedManifest::accept($this->bound,'new-request',$choices,'payment-v1',['METHOD-A'],$fields);
+        self::assertSame(12,$accept(['fixture_threshold_seconds'=>'int'])->settings['fixture_threshold_seconds']);
+        $this->expectException(\InvalidArgumentException::class);
+        $accept(['fixture_threshold_seconds'=>'bool']);
+    }
+
+    public static function incompleteFutureManifest(): iterable
+    {
+        yield ['catalogs','reports',null];
+        yield ['catalogs','payment_methods','unknown-revision'];
+        yield ['settings','timezone','Mars/Unknown'];
+        yield ['settings','agent_action_sla_seconds',null];
+        yield ['settings','effective_from','2026-55-16T12:00:00Z'];
+        yield ['settings','deposit_expiry_seconds',-1];
+        yield ['settings','funding_full_cashout_only',1];
+        yield ['settings','version',2];
+        yield ['settings','tenant_id',8];
+        yield ['settings','unregistered_scalar',12];
+        yield ['branding','unregistered_field','x'];
+        yield ['branding','brand_name','<script>fixture</script>'];
+        yield ['methods','UNAVAILABLE-METHOD',['deposit_enabled'=>true,'withdrawal_enabled'=>true,'maintenance'=>false]];
+        yield ['editable_reasons','network_outage',['code'=>'ROUTING_EXHAUSTED','action'=>'CANCEL']];
+        yield ['editable_reasons','method_unavailable',['code'=>'TENANT_METHOD','category'=>'AGENT','performance_impact'=>'unknown']];
+    }
+
+    #[DataProvider('incompleteFutureManifest')]
+    public function test_unresolved_or_invalid_choice_cannot_be_accepted(string $group,string $key,mixed $value): void
+    {
+        $choices = $this->futureChoices();
+        $choices[$group][$key] = $value;
+        $this->expectException(\InvalidArgumentException::class);
+        ProspectiveTenantSeedManifest::accept($this->bound,'new-request',$choices,'payment-v1',['METHOD-A']);
     }
 
     private function inspect(?TenantSeedIntent $original): OnboardingSeedVerification

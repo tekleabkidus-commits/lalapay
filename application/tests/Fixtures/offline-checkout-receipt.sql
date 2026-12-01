@@ -5,7 +5,6 @@ ALTER TABLE public.deposit_requests ADD COLUMN customization_type TEXT;
 ALTER TABLE public.deposit_requests ADD COLUMN provider_reversal_status TEXT;
 ALTER TABLE public.provider_operations ADD COLUMN attempt_count INTEGER;
 ALTER TABLE public.provider_operations ADD COLUMN last_attempt_at TEXT;
-ALTER TABLE public.agent_float_ledger_entries ADD COLUMN created_at TEXT;
 CREATE TABLE public.deposit_payment_account_snapshots (tenant_id INTEGER,deposit_id INTEGER,payment_method_id INTEGER,
     amount_displayed TEXT,snapshotted_at TEXT);
 INSERT INTO public.deposit_payment_account_snapshots VALUES(1,70,17,'132.84','2026-11-30T23:48:00Z');

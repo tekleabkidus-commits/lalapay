@@ -22,6 +22,7 @@ use App\Modules\Deposits\Infrastructure\Repositories\DepositDailyUsageReader;
 use App\Kernel\Financial\TenantReadSnapshot;
 use App\Kernel\Tenancy\TenantContext;
 use App\Modules\Deposits\Infrastructure\Repositories\DepositCheckoutReader;
+use App\Modules\WithdrawalReasons\Infrastructure\Repositories\ProtectedReasonSeedReader;
 use App\Modules\Withdrawals\Infrastructure\Repositories\WithdrawalCheckoutReader;
 use App\Modules\Iframe\Infrastructure\Repositories\CheckoutStatusReader;
 use App\Modules\AgentHierarchy\Infrastructure\Repositories\HistoricalLineageReader;
@@ -61,6 +62,15 @@ if (!in_array($surface, ['agent', 'company', 'self', 'player-deposit', 'player-w
 $tenantId = match ($argv[1] ?? '') {
     'east' => 1, 'west' => 2, default => throw new InvalidArgumentException('Expected east or west.'),
 };
+$selectedWithdrawal = $argv[3] ?? '';
+if (in_array($selectedWithdrawal,['paid','claimed','cancelled-agent','cancelled-player','cancelled-destination','refunded-agent','restoration','recovery','exception','lapsed-unpaid'],true)) {
+    if (!in_array($surface,['player-withdrawal','self','agent'],true)) {
+        throw new InvalidArgumentException('This surface has no individual withdrawal scope.');
+    }
+    $produce = require __DIR__.'/emit-offline-withdrawal-disposition.php';
+    echo json_encode($produce($argv[1],$surface,$selectedWithdrawal),JSON_THROW_ON_ERROR)."\n";
+    exit;
+}
 $pdo = new PDO('sqlite::memory:');
 $pdo->exec(<<<'SQL'
     ATTACH DATABASE ':memory:' AS public;
@@ -97,9 +107,6 @@ $pdo->exec(<<<'SQL'
 $pdo->exec(file_get_contents(__DIR__.'/offline-agent-financial.sql'));
 if ($surface === 'company') {
     $pdo->exec(file_get_contents(__DIR__.'/offline-onboarding.sql'));
-} elseif ($surface === 'self') {
-    $pdo->exec("ALTER TABLE public.agent_float_ledger_entries ADD COLUMN created_at TEXT;
-        UPDATE public.agent_float_ledger_entries SET created_at='2026-11-01T10:15:00Z' WHERE entry_type IN ('TRANSFER_IN','TRANSFER_OUT')");
 } elseif ($surface === 'agent') {
     $pdo->exec(file_get_contents(__DIR__.'/offline-deposit-cap.sql'));
 }
@@ -205,6 +212,7 @@ if ($surface === 'company') {
     echo json_encode([
         'source' => 'offline-company-sqlite-v1', 'realm' => 'saas', 'operator' => 'local-company-reviewer',
         'session' => 'offline-company-session', 'revision' => 'local-1', 'observedAt' => $at->format('Y-m-d\TH:i:s\Z'),
+        'cancellationReasonVersions' => $snapshot->run(fn ($primary, $tenant) => (new ProtectedReasonSeedReader($context))->cancellationVersions($primary, $tenant)),
         'ref' => $tenant->publicRef, 'name' => $tenant->name, 'status' => $tenant->status->value,
         'currency' => $tenant->operatingCurrency, 'timezone' => $settings->timezone->getName(), 'seedChecks' => $groups, 'withdrawalCancelFeature' => $cancelFeature,
     ], JSON_THROW_ON_ERROR)."\n";

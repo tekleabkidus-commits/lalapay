@@ -4,12 +4,14 @@ declare(strict_types=1);
 
 namespace App\Modules\FloatTransfers\Infrastructure\Repositories;
 
+use App\Kernel\Clock\StoredInstant;
 use App\Kernel\Shared\Money\Money;
 use App\Kernel\Tenancy\TenantId;
 use App\Kernel\Financial\TenantReadSnapshot;
 use App\Modules\Authorization\Application\Contracts\TransferApprovalReader;
 use App\Modules\FloatLedger\Application\Contracts\TransferLedgerReader;
 use App\Modules\FloatTransfers\Domain\ValueObjects\TransferPairStatus;
+use DateTimeImmutable;
 use DomainException;
 use Illuminate\Database\Connection;
 use InvalidArgumentException;
@@ -148,15 +150,17 @@ final readonly class TransferPairIntegrityRepository
             }
 
             if ($transfer->status === 'POSTED') {
-                if ($transfer->completed_at === null || $transfer->confirmed_at === null) {
-                    throw new DomainException('Posted transfer lacks posting instants.');
+                $admittedAt = StoredInstant::tryParse($transfer->confirmed_at);
+                $completedAt = StoredInstant::tryParse($transfer->completed_at);
+                if ($admittedAt === null || $completedAt === null || $completedAt < $admittedAt) {
+                    throw new DomainException('Posted transfer must complete at or after its admitted instant.');
                 }
                 $out = $this->id($transfer->out_entry_id);
                 $in = $this->id($transfer->in_entry_id);
                 $this->verifyLeg($entries[$out] ?? null, $id, $transfer->source_account_id,
-                    'TRANSFER_OUT', $amount->negate(), $ref.'-OUT');
+                    'TRANSFER_OUT', $amount->negate(), $ref.'-OUT', $admittedAt);
                 $this->verifyLeg($entries[$in] ?? null, $id, $transfer->destination_account_id,
-                    'TRANSFER_IN', $amount, $ref.'-IN');
+                    'TRANSFER_IN', $amount, $ref.'-IN', $admittedAt);
                 $consumed[$out] = $consumed[$in] = true;
             } elseif (!in_array($transfer->status, ['DRAFT','APPROVAL_PENDING','APPROVED','REJECTED','WITHDRAWN','SUPERSEDED'], true)
                 || $transfer->in_entry_id !== null || $transfer->out_entry_id !== null || $transfer->completed_at !== null) {
@@ -181,12 +185,13 @@ final readonly class TransferPairIntegrityRepository
     }
 
     private function verifyLeg(?stdClass $leg, int $transfer, mixed $account, string $type,
-        Money $expected, string $operationReference): void
+        Money $expected, string $operationReference, DateTimeImmutable $admittedAt): void
     {
         if ($leg === null || $this->id($leg->transfer_id) !== $transfer
             || $leg->entry_type !== $type || $leg->operation_reference !== $operationReference
             || $this->id($leg->float_account_id) !== $this->id($account)
             || $leg->transaction_reference !== null || $leg->provider_operation_id !== null || $leg->reversal_of !== null
+            || StoredInstant::tryParse($leg->created_at) != $admittedAt
             || !$expected->equals(Money::fromWire(['amount' => $leg->amount, 'currency' => $leg->currency]))) {
             throw new DomainException('Invalid posted transfer leg.');
         }

@@ -20,6 +20,7 @@ final readonly class CheckoutStatusReader
      * @param Closure(Connection, TenantId, int): (?array<int, stdClass>) $withdrawals
      * @param null|Closure(Connection,TenantId,int,stdClass,DateTimeImmutable):(?array{credited:string,method:string}) $depositReceipt
      * @param null|Closure(Connection,TenantId,int,stdClass,DateTimeImmutable):(?array{status:string,publicReference?:string,submittedAt?:string}) $depositWindow
+     * @param null|Closure(Connection,TenantId,int,stdClass,DateTimeImmutable):(?array{status:string,destinationSuffix?:string,category?:string}) $withdrawalOutcome
      */
     public function __construct(
         private TenantReadSnapshot $snapshot,
@@ -27,9 +28,10 @@ final readonly class CheckoutStatusReader
         private Closure $withdrawals,
         private ?Closure $depositReceipt = null,
         private ?Closure $depositWindow = null,
+        private ?Closure $withdrawalOutcome = null,
     ) {}
 
-    /** @return array{direction: string, status: string, requested: string, currency: string, credited?:string, method?:string, publicReference?:string, submittedAt?:string}|null */
+    /** @return array{direction: string, status: string, requested: string, currency: string, credited?:string, method?:string, publicReference?:string, submittedAt?:string,destinationSuffix?:string,category?:string}|null */
     public function observe(int $sessionId, string $sessionHash, DateTimeImmutable $at): ?array
     {
         if ($sessionId < 1 || $sessionHash === '') {
@@ -85,6 +87,10 @@ final readonly class CheckoutStatusReader
                 && $this->depositWindow !== null) {
                 $window = ($this->depositWindow)($db,$tenant,$sessionId,$row,$at);
                 return $window === null ? null : ['direction'=>'DEPOSIT','requested'=>$row->amount,'currency'=>$row->currency,...$window];
+            }
+            if ($row->direction === 'WITHDRAWAL' && $this->withdrawalOutcome !== null) {
+                $outcome = ($this->withdrawalOutcome)($db, $tenant, $sessionId, $row, $at);
+                return $outcome === null ? null : ['direction'=>'WITHDRAWAL', 'requested'=>$row->amount, 'currency'=>$row->currency, ...$outcome];
             }
             return self::projection($row);
         });

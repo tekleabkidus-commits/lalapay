@@ -6,7 +6,7 @@ export type TerminalWithdrawal = {
   observedAt: string;
   finality: 'payoutFinal' | 'releaseFinal' | null;
   destinationSuffix?: string;
-  category?: 'destinationIssue' | 'operational';
+  category?: 'destinationIssue' | 'operational' | 'generic' | 'playerCancelled' | 'providerCancelled';
 };
 
 export const terminalWithdrawals = {
@@ -51,7 +51,7 @@ export function playerWithdrawalOutcome(projection: unknown) {
     return {status: 'confirmed', masked: '•••• ' + value.destinationSuffix, ...time} as const;
   }
   if (value.status === 'cancelled' && value.finality === 'releaseFinal' && value.destinationSuffix === undefined &&
-    (value.category === 'destinationIssue' || value.category === 'operational')) {
+    (value.category === 'destinationIssue' || value.category === 'operational' || value.category === 'generic' || value.category === 'playerCancelled' || value.category === 'providerCancelled')) {
     return {status: 'cancelled', category: value.category, ...time} as const;
   }
   return unavailable;

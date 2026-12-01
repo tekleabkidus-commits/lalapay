@@ -7,6 +7,7 @@ namespace Tests\Unit;
 use App\Kernel\Correlation\CorrelationId;
 use App\Kernel\Financial\FinancialOperationGateFamily;
 use App\Kernel\Financial\FinancialWriteOperation;
+use App\Kernel\Secrets\SecretValue;
 use App\Kernel\Shared\Money\Currency;
 use App\Kernel\Shared\Money\Money;
 use App\Kernel\Tenancy\TenantContext;
@@ -14,6 +15,8 @@ use App\Kernel\Tenancy\TenantId;
 use App\Modules\FloatLedger\Application\Contracts\StaffTopupAuditContext;
 use App\Modules\FloatLedger\Application\Contracts\StaffTopupCommitRecord;
 use App\Modules\FloatLedger\Application\Contracts\StaffTopupIntent;
+use App\Modules\FloatLedger\Application\Contracts\StaffTopupIntentSeal;
+use App\Modules\FloatLedger\Application\Contracts\StaffTopupLedgerReceipt;
 use App\Modules\FloatLedger\Application\Contracts\StaffTopupWriteSet;
 use App\Modules\FloatLedger\Application\Services\StaffTopupExercise;
 use App\Modules\FloatLedger\Domain\ValueObjects\AccountFloatSnapshot;
@@ -85,6 +88,39 @@ final class StaffTopupExerciseTest extends TestCase
         self::assertSame(1000, $plan->after->balance->activeHolds->toMinor());
         self::assertSame('agents.topup_balance', StaffTopupWriteSet::PERMISSION);
         self::assertSame('agent.float_changed', StaffTopupWriteSet::OUTBOX_EVENT);
+    }
+
+    public function test_private_seal_binds_the_exact_optional_reference_and_committed_row(): void
+    {
+        $context = new TenantContext;
+        $tenant = $context->bind(9);
+        $stored = self::intent($tenant);
+        $exercise = new StaffTopupExercise($context);
+        $amount = self::money(3701);
+        $entry = new LedgerMovement($stored->account, 1, LedgerEntryType::AdminTopup, $amount, $amount);
+        $ledger = new StaffTopupLedgerReceipt($stored->reference, 71, 53, 31, $stored->movement->reason,
+            'synthetic-correlation', new DateTimeImmutable('2026-12-01T00:00:00Z'), $entry, null);
+        $key = new SecretValue(str_repeat('a', 32));
+        $seal = StaffTopupIntentSeal::issue($stored, 71, $ledger->correlation, 'fixture-v1', $key);
+        $noBank = new StaffTopupIntent($stored->account, 53, 31, $stored->reference, $stored->movement, null);
+        $otherBank = new StaffTopupIntent($stored->account, 53, 31, $stored->reference, $stored->movement, 'Synthetic-bank-ref');
+
+        self::assertSame(FinancialCommitDisposition::ReturnRecordedOutcome,
+            $exercise->resolveSealedLedger($stored, $ledger, $stored, 71, $ledger->correlation, true, $seal, 'fixture-v1', $key));
+        self::assertSame(FinancialCommitDisposition::RefuseConflictingIntent,
+            $exercise->resolveSealedLedger($noBank, $ledger, $stored, 71, $ledger->correlation, true, $seal, 'fixture-v1', $key));
+        self::assertSame(FinancialCommitDisposition::ResolveOnPrimary,
+            $exercise->resolveSealedLedger($stored, $ledger, $noBank, 71, $ledger->correlation, true, $seal, 'fixture-v1', $key));
+        self::assertSame(FinancialCommitDisposition::ResolveOnPrimary,
+            $exercise->resolveSealedLedger($stored, $ledger, $stored, 72, $ledger->correlation, true, $seal, 'fixture-v1', $key));
+        self::assertSame(FinancialCommitDisposition::ResolveOnPrimary,
+            $exercise->resolveSealedLedger($stored, $ledger, $stored, 71, $ledger->correlation, false, $seal, 'fixture-v1', $key));
+        self::assertFalse($seal->verifies($stored, 71, $ledger->correlation, 'fixture-v2', $key));
+        self::assertFalse($seal->verifies($stored, 71, 'other-correlation', 'fixture-v1', $key));
+        self::assertFalse($seal->verifies($otherBank, 71, $ledger->correlation, 'fixture-v1', $key));
+        self::assertFalse($seal->verifies($stored, 71, $ledger->correlation, 'fixture-v1', new SecretValue(str_repeat('b', 32))));
+        self::assertTrue(StaffTopupIntentSeal::issue($noBank, 71, $ledger->correlation, 'fixture-v1', $key)
+            ->verifies($noBank, 71, $ledger->correlation, 'fixture-v1', $key));
     }
 
     public function test_operation_family_mapping_preserves_source_equivalence_and_tenant_before_actor(): void

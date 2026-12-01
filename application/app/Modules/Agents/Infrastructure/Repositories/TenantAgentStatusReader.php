@@ -65,21 +65,28 @@ final readonly class TenantAgentStatusReader implements DepositLifecycleRead
             return null;
         }
         return (new TenantReadSnapshot($this->primary, $this->context))->run(
-            static function (Connection $db, TenantId $tenant) use ($agentId): ?AgentProfileObservation {
-                $rows = $db->select(<<<'SQL'
-                    SELECT a.public_ref, a.status FROM public.agents a
-                    WHERE a.tenant_id = ? AND a.id = ?
-                      AND NOT EXISTS (SELECT 1 FROM public.agents other
-                        WHERE other.tenant_id = a.tenant_id AND other.public_ref = a.public_ref AND other.id <> a.id)
-                    LIMIT 2
-                    SQL, [$tenant->value, $agentId], false);
-                if (count($rows) !== 1 || !is_string($rows[0]->public_ref) || trim($rows[0]->public_ref) === ''
-                    || !is_string($rows[0]->status)) {
-                    return null;
-                }
-                $status = AgentStatus::tryFrom($rows[0]->status);
-                return $status === null ? null : new AgentProfileObservation($tenant, $agentId, $rows[0]->public_ref, $status);
-            }
+            fn (Connection $primary, TenantId $tenant): ?AgentProfileObservation => $this->profileOnPrimary($primary, $tenant, $agentId)
         );
+    }
+
+    public function profileOnPrimary(Connection $db, TenantId $tenant, int $agentId): ?AgentProfileObservation
+    {
+        $this->context->assertBinding($tenant);
+        if ($db !== $this->primary || $agentId < 1 || $db->transactionLevel() !== 1 || !$db->getPdo()->inTransaction()) {
+            return null;
+        }
+        $rows = $db->select(<<<'SQL'
+            SELECT a.public_ref, a.status FROM public.agents a
+            WHERE a.tenant_id = ? AND a.id = ?
+              AND NOT EXISTS (SELECT 1 FROM public.agents other
+                WHERE other.tenant_id = a.tenant_id AND other.public_ref = a.public_ref AND other.id <> a.id)
+            LIMIT 2
+            SQL, [$tenant->value, $agentId], false);
+        if (count($rows) !== 1 || !is_string($rows[0]->public_ref) || trim($rows[0]->public_ref) === ''
+            || !is_string($rows[0]->status)) {
+            return null;
+        }
+        $status = AgentStatus::tryFrom($rows[0]->status);
+        return $status === null ? null : new AgentProfileObservation($tenant, $agentId, $rows[0]->public_ref, $status);
     }
 }

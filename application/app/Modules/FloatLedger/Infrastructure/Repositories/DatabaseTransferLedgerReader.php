@@ -21,7 +21,7 @@ final readonly class DatabaseTransferLedgerReader implements TransferLedgerReade
         }
         $rows = $connection->select(<<<'SQL'
             SELECT e.id, e.transfer_id, e.float_account_id, e.entry_type, e.amount, e.currency,
-                   e.operation_reference, e.transaction_reference, e.provider_operation_id, e.reversal_of
+                   e.operation_reference, e.transaction_reference, e.provider_operation_id, e.reversal_of, e.created_at
             FROM public.agent_float_ledger_entries e
             WHERE e.tenant_id = ? AND (e.transfer_id IS NOT NULL OR e.entry_type IN ('TRANSFER_OUT','TRANSFER_IN')
                 OR e.operation_reference LIKE 'FT-%-OUT' OR e.operation_reference LIKE 'FT-%-IN')

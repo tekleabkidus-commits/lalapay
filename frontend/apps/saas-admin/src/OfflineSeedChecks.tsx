@@ -8,7 +8,7 @@ const groups = {ProtectedWithdrawalReasons:'Protected withdrawal reasons',Defaul
 const states = ['Verified','Absent','Failed','Unverified','Unavailable','Incomplete','Malformed','Inconsistent','Advanced'];
 interface Permit {operator:string;session:string;revision:string;observedAt:string;tenant:string}
 type Viewer = DirectoryViewer & {session:string; onboardingAccess?:Permit; featureAccess?:
-  Permit & {grant:'saas.feature_boundaries.manage'}};
+  Permit & {grant:'saas.feature_boundaries.manage'}; reasonAccess?:Permit & {grant:'saas.protected_reasons.manage'}};
 
 function boundCompany(viewer:Viewer, selected:string, observation:unknown, permit:Permit|undefined):Record<string,unknown>|null {
 
@@ -45,4 +45,17 @@ export function OfflineSeedChecks({viewer, selected, observation}: {viewer:Viewe
   return <section><h2>Onboarding seed evidence</h2><dl>{Object.entries(groups).map(([key,label]) =>
     <div key={key}><dt>{label}</dt><dd>{String(checks[key])}</dd></div>)}</dl>
     <p>Activation readiness remains unverified.</p></section>;
+}
+
+export function OfflineCancellationReasons({viewer,selected,observation}: {viewer:Viewer;selected:string;observation:unknown}) {
+  if (viewer.reasonAccess?.grant !== 'saas.protected_reasons.manage') return null;
+  const data = boundCompany(viewer,selected,observation,viewer.reasonAccess);
+  if (!data) return null;
+  const versions = data.cancellationReasonVersions;
+  const keys = {PLAYER_CANCELLED_SYSTEM:'Player cancellation',PROVIDER_HOLD_REVOKED_SYSTEM:'Provider hold revocation'};
+  if (typeof versions !== 'object' || !versions || Array.isArray(versions) || Object.keys(versions).length !== 2) return null;
+  const rows = versions as Record<string,unknown>;
+  if (Object.keys(keys).some(key => rows[key] !== null && (typeof rows[key] !== 'number' || !Number.isSafeInteger(rows[key]) || Number(rows[key]) < 1))) return null;
+  return <section><h2>Protected cancellation reasons</h2><dl>{Object.entries(keys).map(([key,label]) => <div key={key}>
+    <dt>{label}</dt><dd>{rows[key] === null ? 'Unverified' : 'Verified version '+rows[key]}</dd></div>)}</dl></section>;
 }

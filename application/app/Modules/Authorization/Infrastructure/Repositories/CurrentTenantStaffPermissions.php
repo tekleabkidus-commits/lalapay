@@ -42,6 +42,27 @@ final readonly class CurrentTenantStaffPermissions
     }
 
     /**
+     * Compare one current permission before invoking a subject owner in the same primary snapshot.
+     * @template T
+     * @param Closure(Connection, TenantId): T $readSubject
+     * @return T|null
+     */
+    public function readPermitted(
+        TenantId $binding, string $realm, int $actorId, TenantStaffPermission $permission, Closure $readSubject,
+    ): mixed {
+        $this->context->assertBinding($binding);
+        if ($realm !== 'TENANT' || $actorId < 1 || $permission->dangerousClass()) {
+            return null;
+        }
+        return (new TenantReadSnapshot($this->connection, $this->context))->run(
+            function (Connection $primary, TenantId $tenant) use ($actorId, $permission, $readSubject): mixed {
+                $actor = $this->readActors($primary, $tenant, [$actorId])[$actorId] ?? null;
+                return $actor?->holds($tenant, $actorId, $permission) === true ? $readSubject($primary, $tenant) : null;
+            }
+        );
+    }
+
+    /**
      * Missing tenant-specific ceiling evidence cannot establish either a covered or an empty grant set.
      * @param Closure(Connection, TenantId, int): array<array-key, mixed> $readEnrollments Identity owner, complete under the supplied budget.
      */
