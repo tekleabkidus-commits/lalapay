@@ -8,6 +8,8 @@ use App\Kernel\Clock\Clock;
 use App\Kernel\Tenancy\TenantContext;
 use App\Kernel\Tenancy\TenantId;
 use App\Modules\Authorization\Domain\ValueObjects\ApprovalAction;
+use App\Modules\Authorization\Domain\ValueObjects\PermissionCatalogInventory;
+use App\Modules\Authorization\Infrastructure\Repositories\RealmCatalogReader;
 use App\Modules\Authorization\Domain\ValueObjects\ApprovalBinding;
 use App\Modules\Authorization\Domain\ValueObjects\TenantStaffPermission;
 use App\Modules\Authorization\Domain\ValueObjects\TenantStaffRoleTemplate;
@@ -74,6 +76,63 @@ final class OfflineAuthorizationEvidenceTest extends TestCase
         $this->pdo->exec('PRAGMA query_only=OFF');
         $this->pdo->exec($sql);
         $this->pdo->exec('PRAGMA query_only=ON');
+    }
+
+    public function test_qualified_generated_and_realm_metadata_come_from_actual_permission_rows(): void
+    {
+        $inventory = new PermissionCatalogInventory($this->tenant, ['fixture'=>['financial']], ['cases']);
+        $reader = new RealmCatalogReader($this->db, $this->context);
+        $expected = $inventory->generatedDanger + PermissionCatalogInventory::SAAS + PermissionCatalogInventory::AGENT;
+        self::assertSame(array_keys($expected), $reader->inspect($inventory)['missing']);
+        $this->pdo->exec('PRAGMA query_only=OFF');
+        $add = $this->pdo->prepare('INSERT INTO public.permissions (key,saas_only,dangerous) VALUES (?,?,?)');
+        foreach ($expected as $key => $dangerous) {
+            $add->execute([$key, (int) array_key_exists($key, PermissionCatalogInventory::SAAS), (int) $dangerous]);
+        }
+        $this->pdo->exec('PRAGMA query_only=ON');
+        self::assertSame(['missing'=>[], 'invalid'=>[]], $reader->inspect($inventory));
+        $this->change("UPDATE public.permissions SET saas_only=0 WHERE key='saas.impersonate';
+            UPDATE public.permissions SET dangerous=0 WHERE key='reports.fixture.export';
+            UPDATE public.permissions SET dangerous=2 WHERE key='funding_requests.create';
+            DELETE FROM public.permissions WHERE key='fraud.cases.view';
+            INSERT INTO public.permissions (key,saas_only,dangerous) VALUES ('manual_deposits.create',0,1)");
+        $result = $reader->inspect($inventory);
+        self::assertSame(['fraud.cases.view'], $result['missing']);
+        self::assertEqualsCanonicalizing(['saas.impersonate','reports.fixture.export','funding_requests.create','manual_deposits.create'], $result['invalid']);
+        $this->expectException(LogicException::class);
+        $reader->inspect(new PermissionCatalogInventory(TenantId::fromInt($this->tenant->value), [], []));
+    }
+
+    public function test_generated_matrix_uses_only_supplied_classifications_and_named_overrides(): void
+    {
+        $inventory = new PermissionCatalogInventory($this->tenant, [
+            'fees'=>['financial'], 'quality'=>['performance','risk'], 'tickets'=>['operations'],
+            'other'=>[], 'float_control'=>['financial'],
+        ], ['cases','rules']);
+        $viewers = [
+            'fees'=>'OWN ADM FIN RPT RO', 'quality'=>'OWN ADM AGM RSK RPT RO', 'tickets'=>'OWN ADM SUP RPT RO',
+            'other'=>'OWN ADM RPT RO', 'float_control'=>'OWN FIN RSK RPT',
+        ];
+        foreach (TenantStaffRoleTemplate::cases() as $role) {
+            $expected = $inventory->expectedStaffGrants($role);
+            foreach ($viewers as $id => $view) {
+                self::assertSame(in_array($role->value, explode(' ', $view), true), in_array("reports.{$id}.view", $expected, true));
+                $export = in_array($role->value, ['OWN','RPT'], true) || ($role->value === 'FIN' && in_array($id, ['fees','float_control'], true));
+                self::assertSame($export, in_array("reports.{$id}.export", $expected, true));
+            }
+            self::assertSame(in_array($role->value, ['OWN','AGM','RSK','SUP','RPT'], true), in_array('fraud.cases.view', $expected, true));
+        }
+        $role = TenantStaffRoleTemplate::ReadOnly;
+        $this->change("INSERT INTO public.roles VALUES (1,'Read Only',NULL,1,1,NULL);
+            INSERT INTO public.permissions (id,key,saas_only,dangerous) VALUES (1,'reports.fees.view',0,0),(2,'manual_deposits.create',0,1);
+            INSERT INTO public.role_permissions VALUES (1,1),(1,2)");
+        $actual = (new StaffTemplateGrantReader($this->db, $this->context))->inspectInventory($role, $inventory);
+        self::assertNotNull($actual);
+        self::assertContains('reports.other.view', $actual['missing']);
+        self::assertNotContains('reports.fees.view', $actual['missing']);
+        self::assertSame(['manual_deposits.create'], $actual['unexpected']);
+        $this->expectException(\InvalidArgumentException::class);
+        new PermissionCatalogInventory($this->tenant, ['*'=>[]], []);
     }
 
     public function test_fixed_catalog_reports_exact_absent_invalid_and_forbidden_names(): void

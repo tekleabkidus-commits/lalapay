@@ -1,0 +1,20 @@
+import React from 'react';
+import {decodeCheckout, type CheckoutViewer} from '@lalapay/api-client';
+import {createTranslator, formatMoney} from '@lalapay/shared-utils';
+import {DepositStatus} from './DepositStatus';
+import {WithdrawalStatus} from './WithdrawalStatus';
+import {appCopy} from './app-copy';
+
+export function OfflineCheckout({viewer, observation}: {viewer:CheckoutViewer; observation:unknown}) {
+  const result = decodeCheckout(observation,viewer);
+  const t = createTranslator(appCopy,{});
+  if (!result) return <main><h1>Checkout status unavailable</h1></main>;
+  const {status, observedAt} = result;
+  return <main><h1>Checkout status</h1><p>Synthetic records read from an isolated SQLite database.</p>
+    <dl><dt>{t('requestedAmount')}</dt><dd>{formatMoney(result.requested,result.currency)}</dd></dl>
+    {status === 'confirming' && <DepositStatus deposit={{status, observedAt}} stale={false} t={t}/>}
+    {status === 'instructionsUnavailable' && <section><h2>Payment instructions unavailable</h2></section>}
+    {status === 'processing' && <WithdrawalStatus withdrawal={{status,observedAt,elapsedMinutes:null}} stale={false} t={t}/>}
+    {status === 'holdPending' && <WithdrawalStatus withdrawal={{status:'HOLD_PENDING',observedAt}} stale={false} t={t}/>}
+  </main>;
+}

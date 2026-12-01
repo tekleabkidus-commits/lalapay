@@ -50,6 +50,22 @@ final class OfflineProviderDatabase
         $this->snapshot = new TenantReadSnapshot($this->connection, $this->context);
     }
 
+    public function installRoutedDepositSchema(): void
+    {
+        $this->pdo->exec(<<<'SQL'
+            PRAGMA query_only=OFF;
+            CREATE TABLE public.deposit_requests (tenant_id INTEGER, id INTEGER, integration_id INTEGER, reference TEXT,
+                player_ref_id INTEGER, status TEXT, confirmed_amount TEXT, currency TEXT, finalized_at TEXT, provider_finality_ref TEXT, checkout_session_id INTEGER);
+            CREATE TABLE public.deposit_assignments (tenant_id INTEGER, deposit_id INTEGER, agent_id INTEGER);
+            CREATE TABLE public.agent_float_ledger_entries (tenant_id INTEGER, id INTEGER, float_account_id INTEGER,
+                provider_operation_id INTEGER, transaction_reference TEXT, entry_type TEXT, amount TEXT, currency TEXT, reversal_of INTEGER, transfer_id INTEGER);
+            CREATE TABLE public.float_holds (tenant_id INTEGER, source_type TEXT, source_id INTEGER, float_account_id INTEGER,
+                amount TEXT, status TEXT, converted_ledger_entry_id INTEGER);
+            CREATE TABLE public.agent_float_accounts (tenant_id INTEGER, id INTEGER, agent_id INTEGER, currency TEXT);
+            PRAGMA query_only=ON;
+            SQL);
+    }
+
     /** @param list<int|string|null> $values */
     public function store(string $sql, array $values = []): int
     {

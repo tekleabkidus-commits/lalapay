@@ -35,20 +35,43 @@ final readonly class CurrentTenantStaffPermissions
         if ($callerRealm !== 'TENANT' || $userIds === [] || min($userIds) < 1) {
             return [];
         }
-        $snapshot = new TenantReadSnapshot($this->connection, $this->context);
-        return $snapshot->run(function (Connection $primary, TenantId $tenant) use ($userIds): array {
-            $ceiling = $this->readTenantCeiling === null ? null : ($this->readTenantCeiling)($primary, $tenant);
-            $this->context->assertBinding($tenant);
-            $observations = [];
-            foreach (array_unique($userIds) as $userId) {
-                $enrolled = ($this->readActiveMfaEnrollment)($primary, $tenant, $userId);
-                $this->context->assertBinding($tenant);
-                if ($enrolled !== null) {
-                    $observations[$userId] = $this->readGrants($tenant, $userId, $enrolled, $ceiling);
-                }
+        return (new TenantReadSnapshot($this->connection, $this->context))->run(
+            fn (Connection $primary, TenantId $tenant): array => $this->readActors($primary, $tenant, $userIds)
+        );
+    }
+
+    /** @param Closure(Connection, TenantId, array<int, TenantStaffPermissions>): bool $compare */
+    public function compareActors(string $callerRealm, int $makerId, int $checkerId, Closure $compare): bool
+    {
+        $this->context->current();
+        if ($callerRealm !== 'TENANT' || min($makerId, $checkerId) < 1 || $makerId === $checkerId) {
+            return false;
+        }
+        return (new TenantReadSnapshot($this->connection, $this->context))->run(
+            function (Connection $primary, TenantId $tenant) use ($makerId, $checkerId, $compare): bool {
+                $actors = $this->readActors($primary, $tenant, [$makerId, $checkerId]);
+                return isset($actors[$makerId], $actors[$checkerId]) && $compare($primary, $tenant, $actors);
             }
-            return $observations;
-        });
+        );
+    }
+
+    /**
+     * @param array<array-key, int> $userIds
+     * @return array<int, TenantStaffPermissions>
+     */
+    private function readActors(Connection $primary, TenantId $tenant, array $userIds): array
+    {
+        $ceiling = $this->readTenantCeiling === null ? null : ($this->readTenantCeiling)($primary, $tenant);
+        $this->context->assertBinding($tenant);
+        $observations = [];
+        foreach (array_unique($userIds) as $userId) {
+            $enrolled = ($this->readActiveMfaEnrollment)($primary, $tenant, $userId);
+            $this->context->assertBinding($tenant);
+            if ($enrolled !== null) {
+                $observations[$userId] = $this->readGrants($tenant, $userId, $enrolled, $ceiling);
+            }
+        }
+        return $observations;
     }
 
     private function readGrants(TenantId $tenant, int $userId, bool $enrolled, ?TenantPermissionCeiling $ceiling): TenantStaffPermissions

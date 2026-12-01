@@ -1,0 +1,107 @@
+<?php
+
+declare(strict_types=1);
+
+namespace App\Modules\FloatLedger\Application\Services;
+
+use App\Kernel\Financial\FinancialWriteOperation;
+use App\Kernel\Shared\Money\CurrencyMismatch;
+use App\Kernel\Tenancy\TenantContext;
+use App\Modules\FloatLedger\Application\Contracts\StaffTopupAuditContext;
+use App\Modules\FloatLedger\Application\Contracts\StaffTopupCommitRecord;
+use App\Modules\FloatLedger\Application\Contracts\StaffTopupIntent;
+use App\Modules\FloatLedger\Application\Contracts\StaffTopupWriteSet;
+use App\Modules\FloatLedger\Domain\ValueObjects\AccountFloatSnapshot;
+use App\Modules\FloatLedger\Domain\ValueObjects\FinancialCommitDisposition;
+use App\Modules\FloatLedger\Domain\ValueObjects\FinancialCommitEvidence;
+use App\Modules\FloatLedger\Domain\ValueObjects\FinancialEventTime;
+use App\Modules\FloatLedger\Domain\ValueObjects\FinancialRowLockOrder;
+use App\Modules\FloatLedger\Domain\ValueObjects\LedgerAppend;
+use App\Modules\FloatLedger\Domain\ValueObjects\LedgerEntryType;
+use App\Modules\FloatLedger\Domain\ValueObjects\LedgerMovement;
+use DomainException;
+use InvalidArgumentException;
+use OverflowException;
+
+/** Offline Flow 17 composition. It does not open a transaction, take a lock, or persist any effect. */
+final readonly class StaffTopupExercise
+{
+    public const OPERATION = FinancialWriteOperation::StaffKeyedTopup;
+
+    public function __construct(private TenantContext $tenantContext) {}
+
+    /** Report admission must precede these rows; the operation registry is adopted separately. */
+    public function rowPlan(StaffTopupIntent $intent): FinancialRowLockOrder
+    {
+        $tenant = $intent->account->tenantId;
+        $this->tenantContext->assertBinding($tenant);
+
+        return new FinancialRowLockOrder($tenant, [], [$intent->account], [$intent->agentId]);
+    }
+
+    /**
+     * Only the active account fixture with a complete empty outstanding-obligation observation is in scope.
+     * The future writer supplies the state from one locked attempt after the original security/policy gates.
+     */
+    public function compose(
+        StaffTopupIntent $intent,
+        StaffTopupAuditContext $audit,
+        AccountFloatSnapshot $before,
+        ?LedgerMovement $ledgerHead,
+        FinancialEventTime $eventTime,
+        int $observedAgentId,
+        string $observedAgentStatus,
+        ?int $outstandingObligationCount,
+    ): StaffTopupWriteSet {
+        $tenant = $intent->account->tenantId;
+        $this->tenantContext->assertBinding($tenant);
+        $this->tenantContext->assertBinding($eventTime->tenant);
+        if (!$intent->account->equals($before->account) || $observedAgentId !== $intent->agentId) {
+            throw new DomainException('Top-up account projection and agent must match the bound intent.');
+        }
+        if ($observedAgentStatus !== 'ACTIVE' || $outstandingObligationCount !== 0) {
+            throw new DomainException('The bounded top-up exercise requires an active agent and verified empty obligations.');
+        }
+
+        $movement = $intent->movement;
+        $append = LedgerAppend::next($intent->account, $before->balance, $ledgerHead, $movement->type, $movement->signedAmount);
+        $after = $movement->project($before);
+
+        return new StaffTopupWriteSet($intent, $audit, $eventTime, $append, $before, $after);
+    }
+
+    /** Never use a computed write set as durable evidence. A missing record alone cannot imply rollback. */
+    public function resolveCommit(
+        StaffTopupIntent $intent,
+        FinancialCommitEvidence $attemptEvidence,
+        ?StaffTopupCommitRecord $primaryRecord,
+    ): FinancialCommitDisposition {
+        $this->tenantContext->assertBinding($intent->account->tenantId);
+        if ($attemptEvidence === FinancialCommitEvidence::MatchingDurableOutcome
+            || $attemptEvidence === FinancialCommitEvidence::ConflictingDurableOutcome) {
+            throw new InvalidArgumentException('Durable commit evidence must come from the primary record.');
+        }
+        if ($primaryRecord === null) {
+            return FinancialCommitDisposition::fromEvidence($attemptEvidence);
+        }
+        $recorded = $primaryRecord->intent;
+        if (!$intent->reference->equals($recorded->reference)) {
+            return FinancialCommitDisposition::ResolveOnPrimary;
+        }
+        $entry = $primaryRecord->postedEntry;
+        if (!$recorded->account->equals($entry->account) || $entry->type !== LedgerEntryType::AdminTopup
+            || !$recorded->movement->signedAmount->equals($entry->amount) || !$primaryRecord->auditAndOutboxVerified) {
+            return FinancialCommitDisposition::ResolveOnPrimary;
+        }
+
+        try {
+            $entry->assertFollows($primaryRecord->priorEntry);
+        } catch (DomainException|CurrencyMismatch|OverflowException) {
+            return FinancialCommitDisposition::ResolveOnPrimary;
+        }
+
+        return $intent->sameIntent($recorded)
+            ? FinancialCommitDisposition::ReturnRecordedOutcome
+            : FinancialCommitDisposition::RefuseConflictingIntent;
+    }
+}

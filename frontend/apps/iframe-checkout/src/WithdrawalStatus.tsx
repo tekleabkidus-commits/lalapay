@@ -11,12 +11,12 @@ export const withdrawalPreviews = {
   // At the shared 09:00 sample observation, the public processing status has lasted four minutes.
   withdrawalProcessing: {status: 'processing', observedAt: '2026-09-10T09:00:00Z', elapsedMinutes: 4},
 } as const;
-export type WithdrawalPreview = typeof withdrawalPreviews['withdrawalFindingAgent' | 'withdrawalProcessing'] | TerminalWithdrawal | typeof holdPreviews[keyof typeof holdPreviews];
+export type WithdrawalPreview = {status:'findingAgent' | 'processing'; observedAt:string; elapsedMinutes:number|null} | TerminalWithdrawal | {status:'HOLD_PENDING'; observedAt:string} | typeof holdPreviews[keyof typeof holdPreviews];
 
 export function WithdrawalStatus({withdrawal, stale, newSample, t}: {
   withdrawal: WithdrawalPreview;
   stale: boolean;
-  newSample: () => void;
+  newSample?: () => void;
   t: (key: keyof typeof appCopy, values?: Record<string, string>) => string;
 }) {
   const outcome = playerWithdrawalOutcome(withdrawal);
@@ -29,7 +29,7 @@ export function WithdrawalStatus({withdrawal, stale, newSample, t}: {
       {pending ? <p><span aria-hidden="true" className={stale ? undefined : 'hold-spinner'}/>{t(stale ? 'lastHoldPending' : 'holdPendingMessage')}</p>
         : <p>{t(outcome.failureClass === 'balance' ? 'holdBalanceMessage' : 'holdProviderMessage')}</p>}
       <p>{t('observedAt')} <time dateTime={outcome.observedAt}>{outcome.formattedTime} UTC</time></p>
-      {!pending && !stale && <Button kind="primary" onClick={newSample}>{t('newSampleWithdrawal')}</Button>}
+      {!pending && !stale && newSample && <Button kind="primary" onClick={newSample}>{t('newSampleWithdrawal')}</Button>}
     </section>;
   }
   if (outcome.status === 'confirmed' || outcome.status === 'cancelled') {
@@ -48,14 +48,14 @@ export function WithdrawalStatus({withdrawal, stale, newSample, t}: {
     </section>;
   }
   const finding = outcome.status === 'findingAgent';
-  const minutes = new Intl.NumberFormat('en-ET', {style: 'unit', unit: 'minute', unitDisplay: 'long'}).format(outcome.elapsedMinutes);
+  const minutes = outcome.elapsedMinutes === null ? null : new Intl.NumberFormat('en-ET', {style: 'unit', unit: 'minute', unitDisplay: 'long'}).format(outcome.elapsedMinutes);
   return <section className="withdrawal-observation" aria-label={t('boundWithdrawalPreview')}>
     <h2>{t(stale ? 'lastKnownWithdrawal' : finding ? 'findingAgent' : 'withdrawalProcessingTitle')}</h2>
     <p>{t(stale
       ? finding ? 'lastFindingAgent' : 'lastProcessing'
       : finding ? 'findingAgentDetail' : 'processingDetail')}</p>
     <dl className="withdrawal-times">
-      <div><dt>{t(finding ? 'elapsedWithdrawal' : 'processingElapsed')}</dt><dd>{minutes}</dd></div>
+      {minutes !== null && <div><dt>{t(finding ? 'elapsedWithdrawal' : 'processingElapsed')}</dt><dd>{minutes}</dd></div>}
       <div><dt>{t('observedAt')}</dt><dd><time dateTime={outcome.observedAt}>{outcome.formattedTime} UTC</time></dd></div>
     </dl>
   </section>;

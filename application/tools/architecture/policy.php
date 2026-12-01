@@ -141,6 +141,7 @@ return [
         'payment_methods_catalog' => 'Tenancy',
         'tenant_payment_methods' => 'Tenancy',
         'agents' => 'Agents',
+        'cap_consumptions' => 'Limits', // database/02 §5.20 (domains/24)
         'agent_limit_overrides' => 'Limits', // database/06 §5 and backend/02 Limits resolution
         'agent_status_history' => 'Agents',
         'agent_hierarchy_current' => 'AgentHierarchy',
@@ -178,6 +179,7 @@ return [
         'report_captures' => 'Reporting',
         'report_closure_checkpoints' => 'Reporting',
         'report_capture_rows' => 'Reporting',
+        'statement_day_windows' => 'Reporting', // database/02 §5.19 and domains/20 §2.9.2
         'statement_publications' => 'Reporting',
         'statement_revision_notices' => 'Reporting',
         'statement_correction_requests' => 'Reporting',

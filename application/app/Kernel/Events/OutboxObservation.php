@@ -48,6 +48,33 @@ final readonly class OutboxObservation
         return OutboxDeliveryDisposition::RequiresConsumerGuards;
     }
 
+    public function reviewDispatch(self $fresh, DateTimeImmutable $asOf, OutboxDispatchEvidence $evidence, int $maximumRetries): OutboxPublishAssessment
+    {
+        if ($maximumRetries < 0) {
+            throw new InvalidArgumentException('Outbox retry policy must be nonnegative.');
+        }
+        if ($this->tenant->value !== $fresh->tenant->value || $this->eventId !== $fresh->eventId
+            || $this->eventType !== $fresh->eventType || $this->schemaVersion !== $fresh->schemaVersion
+            || $this->resourceType !== $fresh->resourceType || $this->resourceId !== $fresh->resourceId
+            || $this->resourceVersion !== $fresh->resourceVersion) {
+            throw new InvalidArgumentException('Dispatch observations identify different outbox events.');
+        }
+        if ($this->status !== $fresh->status || $this->attemptCount !== $fresh->attemptCount
+            || $this->availableAt != $fresh->availableAt || $this->publishedAt != $fresh->publishedAt) {
+            return OutboxPublishAssessment::StaleObservation;
+        }
+        if (!$fresh->dueForPublication($asOf)) {
+            return OutboxPublishAssessment::NotDue;
+        }
+        return match ($evidence) {
+            OutboxDispatchEvidence::AllDispatched => OutboxPublishAssessment::PublicationRecordExpected,
+            OutboxDispatchEvidence::OutcomeUnknown => OutboxPublishAssessment::DeliveryUncertain,
+            // The next failed attempt exceeds the configured maximum at this boundary.
+            OutboxDispatchEvidence::DispatchFailed => $fresh->attemptCount >= $maximumRetries
+                ? OutboxPublishAssessment::DeadLetterAndAlert : OutboxPublishAssessment::RetryAfterBackoff,
+        };
+    }
+
     public function dueForPublication(DateTimeImmutable $asOf): bool
     {
         return ($this->status === OutboxPublication::Pending || $this->status === OutboxPublication::Failed)

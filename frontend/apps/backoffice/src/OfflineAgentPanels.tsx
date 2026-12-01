@@ -16,10 +16,10 @@ const copy = {
   SUCCESS: 'Success recorded in journal', FAILED: 'Failure recorded in journal',
   version: 'Current payment account version', methodVersion: '{method} · version {version}'
 };
-type Props = {context: AgentAdminContext; observation: unknown; copyPack?: Partial<typeof copy>};
+type Props = {context: AgentAdminContext; observation: unknown; capDay?:string; copyPack?: Partial<typeof copy>};
 
 /** Offline rendering entry. The independently supplied viewer owns the surface, principal and display grants. */
-export function OfflineAgentPanels({context, observation, copyPack}: Props) {
+export function OfflineAgentPanels({context, observation, capDay, copyPack}: Props) {
   const t = createTranslator(copy, copyPack);
   const read = decodeOfflineObservation(observation, context);
   const lifecycle = read && {scope: read.scope, status: read.status, history: null, emergencyStop: null};
@@ -40,6 +40,11 @@ export function OfflineAgentPanels({context, observation, copyPack}: Props) {
     <AgentLifecycle context={context} read={lifecycle}/>
     <AgentCapabilities context={context} read={capabilities}/>
     <StaffAgentFloat view={floatView}/>
+    {capDay && canReadAgentAdmin(context, 'agents.view') && canReadAgentAdmin(context, 'deposits.view') &&
+      <section><h2>Historical deposit cap consumption</h2>{read?.historicalDepositCap?.day === capDay
+        ? <dl><dt>Consumption day</dt><dd>{capDay}</dd><dt>Retained amount</dt><dd>{read.historicalDepositCap.retained} ETB</dd>
+          <dt>Assignments</dt><dd>{read.historicalDepositCap.assignmentCount}</dd></dl>
+        : <p>Historical consumption unavailable</p>}</section>}
     <dl>
       {canReadAgentAdmin(context, 'float_transfers.view') && <><dt>{t('transferPairs')}</dt>
         <dd>{read?.tenantTransferPairs ? t(read.tenantTransferPairs) : t('unavailable')}</dd></>}

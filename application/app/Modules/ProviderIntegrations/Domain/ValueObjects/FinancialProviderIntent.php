@@ -5,11 +5,12 @@ declare(strict_types=1);
 namespace App\Modules\ProviderIntegrations\Domain\ValueObjects;
 
 use App\Kernel\Tenancy\TenantId;
+use App\Modules\ProviderIntegrations\Application\Contracts\JournalIntent;
 use InvalidArgumentException;
 use SensitiveParameter;
 
 /** Comparison of persisted journal identity. Construct only from the bound operation and its pinned payload. */
-final readonly class FinancialProviderIntent
+final readonly class FinancialProviderIntent implements JournalIntent
 {
     public function __construct(
         public TenantId $tenant,
@@ -22,6 +23,26 @@ final readonly class FinancialProviderIntent
         if ($integrationId < 1 || trim($transactionReference) === '' || trim($idempotencyKey) === '' || trim($payloadHash) === '') {
             throw new InvalidArgumentException('Incomplete provider journal identity.');
         }
+    }
+
+    public function tenantBinding(): TenantId
+    {
+        return $this->tenant;
+    }
+
+    public function integration(): int
+    {
+        return $this->integrationId;
+    }
+
+    public function isPlayerCredit(): bool
+    {
+        return $this->method === FinancialAdapterMethod::Credit;
+    }
+
+    public function isWithdrawalConfirmation(): bool
+    {
+        return $this->method === FinancialAdapterMethod::Confirm;
     }
 
     public function hasTransactionReference(string $reference): bool

@@ -7,7 +7,10 @@ namespace App\Modules\ProviderIntegrations\Infrastructure\Repositories;
 use App\Kernel\Clock\StoredInstant;
 use App\Kernel\Financial\TenantReadSnapshot;
 use App\Kernel\Tenancy\TenantId;
+use App\Modules\ProviderIntegrations\Domain\ValueObjects\CallbackFinancialContent;
 use App\Modules\ProviderIntegrations\Domain\ValueObjects\CallbackInboxState;
+use App\Modules\ProviderIntegrations\Domain\ValueObjects\CallbackProcessingDisposition;
+use App\Modules\ProviderIntegrations\Domain\ValueObjects\FinancialProviderIntent;
 use Illuminate\Database\Connection;
 use InvalidArgumentException;
 use PDO;
@@ -17,6 +20,21 @@ use UnexpectedValueException;
 final readonly class TenantCallbackInboxReader
 {
     public function __construct(private TenantReadSnapshot $snapshot) {}
+
+    /** Compare adapter-normalized, previously authenticated contents to the bound Phase-A facts (INV-020). */
+    public function reviewFinancialContent(FinancialProviderIntent $intent, CallbackFinancialContent $expected, string $eventRef,
+        string $eventType, string $bodyDigest, CallbackFinancialContent $received): CallbackProcessingDisposition
+    {
+        $stored = $this->observe($intent->tenant, $intent->integrationId, $eventRef, $eventType, $bodyDigest);
+        if ($stored === CallbackInboxState::NoMatchingRow || $stored === CallbackInboxState::InvalidSignatureRecorded) {
+            return CallbackProcessingDisposition::Unmatched;
+        }
+        if ($stored === CallbackInboxState::ContentConflict || !$expected->belongsTo($intent) || !$expected->matches($received)) {
+            return CallbackProcessingDisposition::Contradiction;
+        }
+        return $stored === CallbackInboxState::AwaitingProcessing
+            ? CallbackProcessingDisposition::AwaitOwnerFinalityReview : CallbackProcessingDisposition::PreviouslyProcessed;
+    }
 
     public function observe(TenantId $owner, int $integrationId, string $eventRef, string $eventType, string $bodyDigest): CallbackInboxState
     {

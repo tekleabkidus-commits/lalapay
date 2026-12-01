@@ -42,7 +42,8 @@ export function playerWithdrawalOutcome(projection: unknown) {
     return unavailable;
   }
   if (value.status === 'findingAgent' || value.status === 'processing') {
-    if (typeof value.elapsedMinutes !== 'number' || !Number.isSafeInteger(value.elapsedMinutes) || value.elapsedMinutes < 0) return unavailable;
+    if (value.elapsedMinutes !== null && (typeof value.elapsedMinutes !== 'number'
+      || !Number.isSafeInteger(value.elapsedMinutes) || value.elapsedMinutes < 0)) return unavailable;
     return {status: value.status, elapsedMinutes: value.elapsedMinutes, ...time} as const;
   }
   if (value.status === 'confirmed' && value.finality === 'payoutFinal' && value.category === undefined &&

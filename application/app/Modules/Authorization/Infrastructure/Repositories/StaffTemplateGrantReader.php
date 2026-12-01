@@ -6,6 +6,7 @@ namespace App\Modules\Authorization\Infrastructure\Repositories;
 
 use App\Kernel\Financial\TenantReadSnapshot;
 use App\Kernel\Tenancy\TenantContext;
+use App\Modules\Authorization\Domain\ValueObjects\PermissionCatalogInventory;
 use App\Modules\Authorization\Domain\ValueObjects\TenantStaffRoleTemplate;
 use Illuminate\Database\Connection;
 use InvalidArgumentException;
@@ -21,6 +22,39 @@ final readonly class StaffTemplateGrantReader
      * @return array{missing: list<string>, unexpectedFixed: list<string>, outsideFixedCatalog: int}|null
      */
     public function inspect(TenantStaffRoleTemplate $template, int $rowBudget = 1024): ?array
+    {
+        $assigned = $this->readAssigned($template, $rowBudget);
+        if ($assigned === null) {
+            return null;
+        }
+        $fixed = [...TenantStaffRoleTemplate::allocatedKeys(), 'settings.notifications.edit'];
+        $expected = $template->fixedDefaults();
+
+        return [
+            'missing' => array_values(array_diff($expected, $assigned)),
+            'unexpectedFixed' => array_values(array_intersect(array_diff($fixed, $expected), $assigned)),
+            'outsideFixedCatalog' => count(array_diff($assigned, $fixed)),
+        ];
+    }
+
+    /** @return array{missing: list<string>, unexpected: list<string>}|null All grants are compared to the supplied inventory. */
+    public function inspectInventory(TenantStaffRoleTemplate $template, PermissionCatalogInventory $inventory, int $rowBudget = 1024): ?array
+    {
+        $this->context->assertBinding($inventory->tenant);
+        $assigned = $this->readAssigned($template, $rowBudget);
+        if ($assigned === null) {
+            return null;
+        }
+        $expected = $inventory->expectedStaffGrants($template);
+
+        return [
+            'missing' => array_values(array_diff($expected, $assigned)),
+            'unexpected' => array_values(array_diff($assigned, $expected)),
+        ];
+    }
+
+    /** @return list<string>|null */
+    private function readAssigned(TenantStaffRoleTemplate $template, int $rowBudget): ?array
     {
         if ($rowBudget < 1 || $rowBudget === PHP_INT_MAX) {
             throw new InvalidArgumentException('Invalid role grant read budget.');
@@ -56,14 +90,7 @@ final readonly class StaffTemplateGrantReader
                     }
                     $present[$grant->key] = true;
                 }
-                $fixed = [...TenantStaffRoleTemplate::allocatedKeys(), 'settings.notifications.edit'];
-                $expected = $template->fixedDefaults();
-                $assigned = array_keys($present);
-                return [
-                    'missing' => array_values(array_diff($expected, $assigned)),
-                    'unexpectedFixed' => array_values(array_intersect(array_diff($fixed, $expected), $assigned)),
-                    'outsideFixedCatalog' => count(array_diff($assigned, $fixed)),
-                ];
+                return array_keys($present);
             }
         );
     }

@@ -1,3 +1,5 @@
+import {compareUtcTimestamps, tryFormatTimestamp} from '@lalapay/shared-utils';
+
 // Local read models for the PHP/SQLite demonstration. The enclosing session owns authority.
 export interface OfflineObservationScope {
   tenant: string;
@@ -24,6 +26,7 @@ export interface OfflineAgentObservation {
   capabilities: Record<Action, 'conditional' | 'restricted'>;
   lineage: readonly string[] | null;
   float: FloatAmounts | null;
+  historicalDepositCap: {day:string;retained:string;assignmentCount:number} | null;
   tenantTransferPairs: typeof pairStatuses[number] | null;
   providerJournal: typeof journalStatuses[number] | null;
   paymentVersion: {method: string; number: number} | null;
@@ -36,7 +39,7 @@ function record(value: unknown): value is Record<string, unknown> {
 const positive = (value: unknown): value is number => Number.isSafeInteger(value) && Number(value) > 0;
 const text = (value: unknown): value is string => typeof value === 'string' && value.trim().length > 0;
 
-function floatAmounts(value: unknown): FloatAmounts | null {
+export function offlineFloatAmounts(value: unknown): FloatAmounts | null {
   if (!record(value) || value.currency !== 'ETB') return null;
   const decimals = (v: unknown): v is string => typeof v === 'string' && /^(?:0|[1-9][0-9]{0,15})\.[0-9]{2}$/.test(v);
   const {ledger_balance, routing_exposure, hard_hold, available_float} = value;
@@ -70,9 +73,87 @@ export function decodeOfflineObservation(value: unknown, expected: OfflineObserv
     && text(s.timezone) && positive(s.depositExpirySeconds)
     ? {currency: 'ETB' as const, version: s.version, effectiveFrom: s.effectiveFrom, timezone: s.timezone,
       depositExpirySeconds: s.depositExpirySeconds} : null;
+  const cap = value.historicalDepositCap;
+  const historicalDepositCap = record(cap) && cap.currency === 'ETB' && text(cap.day) && /^\d{4}-\d{2}-\d{2}$/.test(cap.day)
+    && tryFormatTimestamp(cap.day + 'T00:00:00Z', 'UTC') && text(cap.retained) && /^(?:0|[1-9]\d{0,15})\.\d{2}$/.test(cap.retained)
+    && typeof cap.assignmentCount === 'number' && Number.isSafeInteger(cap.assignmentCount) && cap.assignmentCount >= 0
+    ? {day:cap.day,retained:cap.retained,assignmentCount:cap.assignmentCount} : null;
   const {tenant, staff, session, agent, revision, asOf} = expected;
   return {scope: {tenant, staff, session, agent, revision, asOf}, status: value.status as Status,
-    capabilities, lineage, paymentVersion, settings, float:floatAmounts(value.float),
+    capabilities, lineage, paymentVersion, settings, historicalDepositCap, float:offlineFloatAmounts(value.float),
     tenantTransferPairs:pairStatuses.find(status => status === value.tenantTransferPairs) ?? null,
     providerJournal:journalStatuses.find(status => status === value.providerJournal) ?? null};
+}
+
+export interface AgentSelfViewer {
+  realm: 'agent' | 'tenant' | 'saas';
+  current: boolean;
+  tenant: string;
+  agent: string;
+  account: string;
+  session: string;
+  revision: number;
+  asOf: string;
+}
+
+interface OwnPostedTransfer {reference:string; sequence:number; movement:string; balanceAfter:string; postedAt:string}
+function ownPostedTransfers(value:unknown, asOf:string):OwnPostedTransfer[] | null {
+  if (!Array.isArray(value) || value.length > 20) return null;
+  const rows:OwnPostedTransfer[] = [];
+  const seen = new Set<string>();
+  for (const row of value) {
+    if (!record(row) || !text(row.reference) || !/^FT-[0-7][0-9A-HJKMNP-TV-Z]{25}$/.test(row.reference)
+      || seen.has(row.reference) || !positive(row.sequence) || row.sequence <= (rows.at(-1)?.sequence ?? 0)
+      || !text(row.movement) || !/^-?(?:0|[1-9]\d{0,15})\.\d{2}$/.test(row.movement) || /^-?0\.00$/.test(row.movement)
+      || !text(row.balanceAfter) || !/^(?:0|[1-9]\d{0,15})\.\d{2}$/.test(row.balanceAfter)
+      || !text(row.postedAt) || !tryFormatTimestamp(row.postedAt,'UTC') || compareUtcTimestamps(row.postedAt,asOf) > 0) return null;
+    if (!text(row.balanceBefore) || !/^(?:0|[1-9]\d{0,15})\.\d{2}$/.test(row.balanceBefore)) return null;
+    const minor = (s:string) => BigInt(s.replace('.', ''));
+    if (minor(row.balanceBefore) + minor(row.movement) !== minor(row.balanceAfter)) return null;
+    seen.add(row.reference);
+    rows.push({reference:row.reference,sequence:row.sequence,movement:row.movement,balanceAfter:row.balanceAfter,postedAt:row.postedAt});
+  }
+  return rows;
+}
+
+export function decodeAgentSelf(value: unknown, viewer: AgentSelfViewer) {
+  if (viewer.current !== true || !tryFormatTimestamp(viewer.asOf, 'UTC') || viewer.realm !== 'agent' || !record(value) || value.source !== 'offline-agent-self-v1'
+    || value.realm !== 'agent' || !record(value.scope)) return null;
+  for (const field of ['tenant', 'agent', 'account', 'session', 'asOf'] as const) {
+    if (!text(viewer[field]) || value.scope[field] !== viewer[field]) return null;
+  }
+  if (!positive(viewer.revision) || value.scope.revision !== viewer.revision
+    || (value.lifecycle !== 'SUSPENDED' && value.lifecycle !== 'ACTIVE')) return null;
+  const version = value.paymentVersion;
+  const paymentVersion = record(version) && text(version.method) && positive(version.number)
+    ? {method:version.method, number:version.number} : null;
+  const amounts = offlineFloatAmounts(value.float);
+  return {lifecycle:value.lifecycle as 'ACTIVE' | 'SUSPENDED', amounts, paymentVersion,
+    postedTransfers:amounts ? ownPostedTransfers(value.postedTransfers,viewer.asOf) : null};
+}
+
+export interface CheckoutViewer {
+  realm:'player'|'agent'|'tenant'|'saas';
+  current:boolean;
+  tenant:string;
+  session:string;
+  direction:'DEPOSIT'|'WITHDRAWAL';
+  revision:number;
+  asOf:string;
+}
+
+export function decodeCheckout(value:unknown, viewer:CheckoutViewer) {
+  if (viewer.realm !== 'player' || viewer.current !== true || !tryFormatTimestamp(viewer.asOf, 'UTC')
+    || !record(value) || value.source !== 'offline-checkout-v1' || value.realm !== 'player' || !record(value.scope)) return null;
+  for (const field of ['tenant','session','direction','asOf'] as const) {
+    if (!text(viewer[field]) || value.scope[field] !== viewer[field]) return null;
+  }
+  if (!positive(viewer.revision) || value.scope.revision !== viewer.revision || value.currency !== 'ETB'
+    || !text(value.requested) || !/^(?:0|[1-9]\d{0,15})\.\d{2}$/.test(value.requested) || value.requested === '0.00') return null;
+  const {status, requested} = value;
+  if (viewer.direction === 'DEPOSIT' && (status === 'confirming' || status === 'instructionsUnavailable')
+    || viewer.direction === 'WITHDRAWAL' && (status === 'processing' || status === 'holdPending')) {
+    return {status, requested, currency:'ETB' as const, observedAt:viewer.asOf};
+  }
+  return null;
 }

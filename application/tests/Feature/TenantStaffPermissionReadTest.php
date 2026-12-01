@@ -4,7 +4,12 @@ declare(strict_types=1);
 
 namespace Tests\Feature;
 
+use App\Kernel\Clock\Clock;
 use App\Kernel\Tenancy\TenantContext;
+use App\Modules\Authorization\Domain\ValueObjects\ApprovalAction;
+use App\Modules\Authorization\Domain\ValueObjects\ApprovalBinding;
+use App\Modules\Authorization\Infrastructure\Repositories\TenantApprovalSubjectReader;
+use DateTimeImmutable;
 use App\Kernel\Tenancy\TenantId;
 use App\Modules\Authorization\Domain\ValueObjects\TenantPermissionCeiling;
 use App\Modules\Authorization\Domain\ValueObjects\TenantStaffPermission;
@@ -81,6 +86,45 @@ final class TenantStaffPermissionReadTest extends TestCase
     {
         return static fn (Connection $db, TenantId $tenant): TenantPermissionCeiling =>
             new TenantPermissionCeiling($tenant, ['agents.view', 'float_transfers.correct', 'settings.features.edit']);
+    }
+
+    public function test_approval_matches_subject_and_current_actor_prerequisites_on_one_snapshot(): void
+    {
+        $ref = 'ffffffff-0000-4000-8000-000000000001';
+        $intent = new ApprovalBinding($this->tenant, 4, ApprovalAction::TransferCorrection, 'transfer', 6, hash('sha256','fixture'));
+        $clock = new class implements Clock {
+            public function now(): DateTimeImmutable { return new DateTimeImmutable('2026-12-01T10:00:00Z'); }
+        };
+        $this->writer->exec(<<<'SQL'
+            CREATE TABLE dual_approval_requests (id INTEGER, public_ref TEXT, tenant_id INTEGER, action_type TEXT, resource_type TEXT,
+                resource_id INTEGER, payload_hash TEXT, initiated_by INTEGER, approved_by INTEGER, status TEXT, created_at TEXT, decided_at TEXT, executed_at TEXT);
+            INSERT INTO user_roles VALUES ('TENANT',2,10);
+            UPDATE tenant_users SET mfa_enrolled=1 WHERE id=2;
+            SQL);
+        $this->writer->prepare("INSERT INTO dual_approval_requests VALUES (4,?,7,'TRANSFER_CORRECTION','transfer',6,?,1,2,'APPROVED',
+            '2026-12-01T09:00:00Z','2026-12-01T09:30:00Z',NULL)")->execute([$ref, hash('sha256','fixture')]);
+        $reader = new TenantApprovalSubjectReader($this->db, $this->context);
+        $eligible = fn (Closure $deadline, ?Closure $ceiling, string $realm = 'TENANT'): bool =>
+            $reader->matchesCurrentPrerequisites($ref, $intent, 1, $realm, 2, $this->reader($ceiling), $deadline, $clock);
+        $future = static fn (): DateTimeImmutable => new DateTimeImmutable('2026-12-01T11:00:00Z');
+        self::assertFalse($eligible($future, null));
+        self::assertFalse($eligible($future, $this->fixtureCeiling(), 'SAAS'));
+        self::assertFalse($eligible(static fn () => null, $this->fixtureCeiling()));
+        self::assertFalse($eligible($clock->now(...), $this->fixtureCeiling()));
+        $revokeAtRead = function (Connection $db, ApprovalBinding $bound) use ($intent, $future): DateTimeImmutable {
+            self::assertSame($this->db, $db);
+            self::assertSame(1, $db->transactionLevel());
+            self::assertTrue($intent->matches($bound));
+            $this->writer->exec("UPDATE tenant_users SET mfa_enrolled=0 WHERE id=1");
+            return $future();
+        };
+        self::assertTrue($eligible($revokeAtRead, $this->fixtureCeiling()));
+        self::assertFalse($eligible($future, $this->fixtureCeiling()));
+        $this->writer->exec("UPDATE tenant_users SET mfa_enrolled=1 WHERE id=1;
+            INSERT INTO user_permission_overrides VALUES ('TENANT',2,1,'DENY')");
+        self::assertFalse($eligible($future, $this->fixtureCeiling()));
+        $this->writer->exec("DELETE FROM user_permission_overrides; UPDATE dual_approval_requests SET status='EXECUTED'");
+        self::assertFalse($eligible($future, $this->fixtureCeiling()));
     }
 
     public function test_one_snapshot_limits_active_tenant_staff_catalog_roles_overrides_and_ceiling(): void
