@@ -176,6 +176,7 @@ return [
         'debt_write_off_recoveries' => 'AgentDebtWriteOffs',
         'float_transfers' => 'FloatTransfers',
         'float_funding_requests' => 'FundingRequests',
+        'funding_proof_blocklist' => 'FundingRequests', // database/02 §5.16
         'tenant_features' => 'FeatureToggles',
         'tenant_features_history' => 'FeatureToggles',
         'agent_feature_allowances' => 'FeatureToggles',

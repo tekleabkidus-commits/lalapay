@@ -46,7 +46,7 @@ final class OfflineProviderRecoveryTest extends TestCase
         $owner = $this->db->tenant;
         $journal = new TenantProviderJournalReader($this->db->connection, $this->db->context);
         $intent = new FinancialProviderIntent($owner, 3, FinancialAdapterMethod::Credit, 'DP-1', 'key', 'hash');
-        $this->db->store("INSERT INTO public.provider_operations VALUES (8,7,3,'creditPlayer','DP-1','key','hash','PENDING',NULL,0,NULL)");
+        $this->db->store("INSERT INTO public.provider_operations (id,tenant_id,integration_id,operation_type,transaction_ref,idempotency_key,payload_hash,status,provider_ref,attempt_count,last_attempt_at) VALUES (8,7,3,'creditPlayer','DP-1','key','hash','PENDING',NULL,0,NULL)");
         self::assertSame(Status::Pending, $journal->observeAttempt(8, $intent)?->status);
 
         $this->db->store("UPDATE public.provider_operations SET status='IN_FLIGHT',attempt_count=1,last_attempt_at='2026-09-01 12:00:00.123456+00'");

@@ -9,6 +9,7 @@ use App\Kernel\Tenancy\TenantId;
 use App\Modules\Tenancy\Application\Contracts\SeedObservation as State;
 use App\Modules\Tenancy\Application\Contracts\TenantSeedIntent;
 use App\Modules\Tenancy\Application\Contracts\ProspectiveTenantSeedManifest;
+use App\Modules\Tenancy\Application\Contracts\ProspectiveTenantSeedRecord;
 use App\Modules\Tenancy\Domain\Models\OnboardingSeedVerification;
 use App\Modules\Tenancy\Domain\ValueObjects\OnboardingSeedGroup as Group;
 use App\Modules\Tenancy\Infrastructure\Repositories\TenantSeedVerificationReader;
@@ -89,6 +90,58 @@ final class OnboardingOwnerIntegrationTest extends TestCase
             'editable_reasons' => ['method_unavailable'=>['code'=>'TENANT_METHOD','category'=>'AGENT','performance_impact'=>'NONE'],
                 'network_outage'=>['code'=>'TENANT_OUTAGE','action'=>'CANCEL']],
         ];
+    }
+
+    public function test_original_prospective_record_restores_the_bound_choices_for_seven_group_verification(): void
+    {
+        $choices = $this->futureChoices();
+        $bytes = ProspectiveTenantSeedRecord::capture($this->bound, 'request-1', $choices, 'payment-v1', ['METHOD-A']);
+        $receipt = hash('sha256', $bytes);
+        $reordered = array_reverse($choices, true);
+        $reordered['methods']['METHOD-A'] = array_reverse($choices['methods']['METHOD-A'], true);
+        self::assertSame($bytes, ProspectiveTenantSeedRecord::capture($this->bound, 'request-1', $reordered, 'payment-v1', ['METHOD-A']));
+        $record = json_decode($bytes, true, flags: JSON_THROW_ON_ERROR);
+        self::assertSame(900, $record['choices']['settings']['withdrawal_processing_sla_seconds']);
+        $restored = ProspectiveTenantSeedRecord::restore($this->bound, 'request-1', $bytes, $receipt, 'payment-v1', ['METHOD-A']);
+        $original = ProspectiveTenantSeedManifest::accept($this->bound, 'request-1', $choices, 'payment-v1', ['METHOD-A']);
+        self::assertTrue($restored->sameRequest($original));
+        $report = $this->inspect($restored);
+        self::assertContains(Group::MethodAdoption, $report->groupsWith(State::Verified));
+        self::assertContains(Group::GrantBoundary, $report->groupsWith(State::Unverified));
+    }
+
+    public static function unusableOriginalRecords(): iterable
+    {
+        foreach (['wrong digest','foreign tenant','foreign request','obsolete definition','wrong format','missing applied default',
+            'duplicate JSON key','unknown field','changed catalog','absent adopted code','changed type contract'] as $case) {
+            yield $case => [$case];
+        }
+    }
+
+    #[DataProvider('unusableOriginalRecords')]
+    public function test_prospective_record_rejects_wrong_provenance_or_incomplete_choices(string $case): void
+    {
+        $choices = $this->futureChoices();
+        $choices['settings']['owner_field'] = 8;
+        $types = ['owner_field'=>'int'];
+        $bytes = ProspectiveTenantSeedRecord::capture($this->bound, 'request-1', $choices, 'payment-v1', ['METHOD-A'], $types);
+        $record = json_decode($bytes, true, flags: JSON_THROW_ON_ERROR);
+        switch ($case) {
+            case 'obsolete definition': $record['definition_sha256'] = str_repeat('0', 64); break;
+            case 'wrong format': $record['manifest_version'] = 'other'; break;
+            case 'missing applied default': unset($record['choices']['settings']['withdrawal_processing_sla_seconds']); break;
+            case 'unknown field': $record['unknown'] = true; break;
+        }
+        $bytes = json_encode($record, JSON_THROW_ON_ERROR | JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE);
+        if ($case === 'duplicate JSON key') {
+            $bytes = '{"tenant_id":9,'.substr($bytes, 1);
+        }
+        $digest = $case === 'wrong digest' ? str_repeat('1', 64) : hash('sha256', $bytes);
+        $this->expectException(\InvalidArgumentException::class);
+        ProspectiveTenantSeedRecord::restore($case === 'foreign tenant' ? TenantId::fromInt(999) : $this->bound,
+            $case === 'foreign request' ? 'other' : 'request-1', $bytes, $digest,
+            $case === 'changed catalog' ? 'other' : 'payment-v1', $case === 'absent adopted code' ? [] : ['METHOD-A'],
+            $case === 'changed type contract' ? ['owner_field'=>'?int'] : $types);
     }
 
     public function test_versioned_future_choices_supply_source_defaults_and_compare_against_persisted_groups(): void

@@ -62,6 +62,7 @@ final readonly class WithdrawalPlayerOutcomeReader
                 ? ['status'=>'withdrawalCancelled','category'=>$category] : null;
         }
         return match ($disposition) {
+            WithdrawalDisposition::HeldAwaitingAssignment => ['status'=>'findingAgent'],
             WithdrawalDisposition::PayoutClaimRecorded, WithdrawalDisposition::ConfirmationRecovery => ['status'=>'processing'],
             WithdrawalDisposition::RestorationPending => ['status'=>'withdrawalCancellationPending'],
             default => null,

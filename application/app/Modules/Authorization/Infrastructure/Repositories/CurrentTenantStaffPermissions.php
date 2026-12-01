@@ -11,12 +11,13 @@ use App\Modules\Authorization\Domain\ValueObjects\TenantPermissionCeiling;
 use App\Modules\Authorization\Domain\ValueObjects\TenantStaffPermission;
 use App\Modules\Authorization\Domain\ValueObjects\TenantStaffPermissions;
 use App\Kernel\Financial\TenantReadSnapshot;
+use App\Modules\Authorization\Application\Contracts\FundingReviewerAccess;
 use Closure;
 use Illuminate\Database\Connection;
 use Illuminate\Database\Query\JoinClause;
 
 /** An offline observation, with identity and tenant ceiling supplied by their owners on the same primary snapshot. */
-final readonly class CurrentTenantStaffPermissions
+final readonly class CurrentTenantStaffPermissions implements FundingReviewerAccess
 {
     /**
      * @param Closure(Connection, TenantId, int): ?bool $readActiveMfaEnrollment NULL for an absent/inactive tenant user.
@@ -60,6 +61,11 @@ final readonly class CurrentTenantStaffPermissions
                 return $actor?->holds($tenant, $actorId, $permission) === true ? $readSubject($primary, $tenant) : null;
             }
         );
+    }
+
+    public function forFundingReviewer(TenantId $binding, string $realm, int $actorId, Closure $read): mixed
+    {
+        return $this->readPermitted($binding, $realm, $actorId, TenantStaffPermission::FundingRequestReview, $read);
     }
 
     /**

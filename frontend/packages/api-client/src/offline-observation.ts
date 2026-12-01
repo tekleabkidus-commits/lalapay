@@ -1,4 +1,4 @@
-import {compareUtcTimestamps, tryFormatTimestamp} from '@lalapay/shared-utils';
+import {compareUtcTimestamps, fundingStatuses, tryFormatTimestamp, type FundingStatus} from '@lalapay/shared-utils';
 
 // Local read models for the PHP/SQLite demonstration. The enclosing session owns authority.
 export interface OfflineObservationScope {
@@ -209,7 +209,7 @@ export function decodeCheckout(value:unknown, viewer:CheckoutViewer) {
   }
   if ('submittedAt' in value || 'publicReference' in value) return null;
   if (viewer.direction === 'DEPOSIT' && (status === 'confirming' || status === 'instructionsUnavailable')
-    || viewer.direction === 'WITHDRAWAL' && (status === 'processing' || status === 'holdPending' || status === 'withdrawalCancellationPending')) {
+    || viewer.direction === 'WITHDRAWAL' && (status === 'findingAgent' || status === 'processing' || status === 'holdPending' || status === 'withdrawalCancellationPending')) {
     return {status, requested, currency:'ETB', observedAt:viewer.asOf} as const;
   }
   return null;
@@ -234,4 +234,47 @@ export function decodeAssignedWithdrawal(value:unknown, viewer:AssignedWithdrawa
     || !text(value.amount) || !/^(?:0|[1-9]\d{0,15})\.\d{2}$/.test(value.amount) || value.amount === '0.00'
     || (value.status !== 'paid' && value.status !== 'cancelledWithAttestation' && value.status !== 'claimRecorded')) return null;
   return {reference:value.reference,amount:value.amount,currency:'ETB',status:value.status} as const;
+}
+
+export interface FundingObservationViewer extends AssignedWithdrawalViewer {reference:string}
+export interface FundingObservationInput {viewer:FundingObservationViewer;observation:unknown}
+
+const fundingProofStates = ['ABSENT','UPLOADED','AVAILABLE','QUARANTINED','EXPIRED'] as const;
+const fundingApprovalStates = ['NONE','PENDING','APPROVED','REJECTED','EXPIRED','EXECUTED'] as const;
+const approvalsForStatus:Record<FundingStatus,readonly string[]> = {
+  SUBMITTED:['NONE'], UNDER_REVIEW:['NONE','EXPIRED'], APPROVED:['PENDING','APPROVED'],
+  WITHDRAWN:['NONE','EXPIRED','REJECTED'], REJECTED:['NONE','EXPIRED','REJECTED'], EXECUTED:['NONE','EXPIRED','EXECUTED'],
+};
+function contains<T extends string>(choices:readonly T[],value:unknown):value is T {
+  return typeof value === 'string' && (choices as readonly string[]).includes(value);
+}
+
+export function decodeFundingObservation(input:FundingObservationInput, realm:'tenant'|'agent') {
+  const {viewer,observation:value}=input;
+  if (!viewer || viewer.current !== true || viewer.realm !== realm || !positive(viewer.revision)
+    || !tryFormatTimestamp(viewer.asOf,'UTC') || !record(value) || value.source !== 'offline-funding-request-v1'
+    || value.realm !== realm || !record(value.scope) || value.scope.revision !== viewer.revision) return null;
+  for (const field of ['tenant','agent','session','reference','asOf'] as const) {
+    if (!text(viewer[field]) || viewer[field] !== value.scope[field]) return null;
+  }
+  if (realm === 'tenant' && (!text(viewer.staff) || value.scope.staff !== viewer.staff
+      || !Array.isArray(viewer.grants) || !viewer.grants.includes('funding_requests.view'))) return null;
+  if (realm === 'agent' && (viewer.staff !== undefined || 'staff' in value.scope
+      || 'proof' in value || 'approval' in value || 'reviewSlaAt' in value)) return null;
+  const {reference,kind,amount,currency,status,posted,resubmittable,createdAt,updatedAt}=value;
+  if (reference !== viewer.reference || !/^FR-[0-7][0-9A-HJKMNP-TV-Z]{25}$/.test(reference)
+    || (kind !== 'TOPUP' && kind !== 'CASHOUT') || currency !== 'ETB' || !text(amount)
+    || !/^(?:0|[1-9]\d{0,15})\.\d{2}$/.test(amount) || amount === '0.00' || !text(status) || !Object.hasOwn(fundingStatuses,status)
+    || posted !== (status === 'EXECUTED') || (status === 'REJECTED' ? typeof resubmittable !== 'boolean' : resubmittable !== null)
+    || !text(createdAt) || !text(updatedAt) || !tryFormatTimestamp(createdAt,'UTC') || !tryFormatTimestamp(updatedAt,'UTC')
+    || compareUtcTimestamps(createdAt,updatedAt) > 0 || compareUtcTimestamps(updatedAt,viewer.asOf) > 0) return null;
+  const row={reference,kind,amount,currency,status:status as FundingStatus,posted,resubmittable:resubmittable as boolean|null,createdAt,updatedAt} as const;
+  if (realm === 'agent') return {...row,review:null};
+  const {proof,approval,reviewSlaAt}=value;
+  if (!contains(fundingProofStates,proof) || !contains(fundingApprovalStates,approval) || !text(reviewSlaAt)
+    || !tryFormatTimestamp(reviewSlaAt,'UTC') || compareUtcTimestamps(reviewSlaAt,createdAt) < 0
+    || (proof === 'QUARANTINED' && (status !== 'REJECTED' || resubmittable !== false))
+    || (proof === 'UPLOADED' && (status === 'APPROVED' || status === 'EXECUTED' || status === 'UNDER_REVIEW'))
+    || !approvalsForStatus[row.status].includes(approval) || (kind === 'CASHOUT' && posted && approval !== 'EXECUTED')) return null;
+  return {...row,review:{proof,approval,reviewSlaAt}};
 }

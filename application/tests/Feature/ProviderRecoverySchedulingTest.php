@@ -28,7 +28,7 @@ final class ProviderRecoverySchedulingTest extends TestCase
         $at = new DateTimeImmutable('2026-09-02T00:00:00.000001Z');
         $db->pdo->exec(<<<'SQL'
             PRAGMA query_only=OFF;
-            INSERT INTO public.provider_operations VALUES
+            INSERT INTO public.provider_operations (id,tenant_id,integration_id,operation_type,transaction_ref,idempotency_key,payload_hash,status,provider_ref,attempt_count,last_attempt_at) VALUES
             (1,7,3,'creditPlayer','DP-1','key1','hash','IN_FLIGHT',NULL,1,'2026-09-01T23:59:00.000001Z'),
             (2,7,3,'creditPlayer','DP-2','key2','hash','IN_FLIGHT',NULL,1,'2026-09-01T23:59:00.000000Z'),
             (3,7,3,'creditPlayer','DP-3','key3','hash','AMBIGUOUS',NULL,2,'2026-09-02T00:00:00.000002Z'),
@@ -69,7 +69,7 @@ final class ProviderRecoverySchedulingTest extends TestCase
     public function test_reacquiring_the_same_tenant_cannot_revive_an_old_deposit_recovery_candidate(): void
     {
         $db = new OfflineProviderDatabase();
-        $db->store("INSERT INTO public.provider_operations VALUES (1,7,3,'creditPlayer','DP-1','key','hash','PENDING',NULL,0,NULL)");
+        $db->store("INSERT INTO public.provider_operations (id,tenant_id,integration_id,operation_type,transaction_ref,idempotency_key,payload_hash,status,provider_ref,attempt_count,last_attempt_at) VALUES (1,7,3,'creditPlayer','DP-1','key','hash','PENDING',NULL,0,NULL)");
         $scan = new TenantProviderRecoveryScan($db->snapshot);
         $asOf = new DateTimeImmutable('2026-09-01T12:00:00Z');
         $stale = $scan->page($db->tenant, 3, Method::Credit, 0, 1, $asOf, 60, 1)->candidates[0];
@@ -82,6 +82,32 @@ final class ProviderRecoverySchedulingTest extends TestCase
 
         $current = $scan->page($currentTenant, 3, Method::Credit, 0, 1, $asOf, 60, 1)->candidates[0];
         self::assertTrue($journal->stillMatches($current, $intent));
+    }
+
+    public function test_scan_and_recheck_bind_recovery_to_the_original_phase_a_instant(): void
+    {
+        $db = new OfflineProviderDatabase();
+        $asOf = new DateTimeImmutable('2026-09-01T10:00:00.000000Z');
+        $db->store("INSERT INTO public.provider_operations
+            (id,tenant_id,integration_id,operation_type,transaction_ref,idempotency_key,payload_hash,status,attempt_count,created_at)
+            VALUES (1,7,3,'creditPlayer','DP-1','key','hash','PENDING',0,'2026-09-01T10:00:00.000001Z'),
+                   (2,7,3,'creditPlayer','DP-2','key2','hash','PENDING',0,'2026-09-01T13:00:00+03:00')");
+        $scan = new TenantProviderRecoveryScan($db->snapshot);
+        $first = $scan->page($db->tenant, 3, Method::Credit, 0, 1, $asOf, 60, 0);
+        self::assertSame([], $first->candidates);
+        self::assertSame(1, $first->continueAfterJournalId);
+        $page = $scan->page($db->tenant, 3, Method::Credit, 1, 1, $asOf, 60, 0);
+        [$candidate] = $page->candidates;
+        self::assertEquals($asOf, $candidate->createdAt);
+        $journal = new TenantProviderJournalReader($db->connection, $db->context);
+        $intent = new FinancialProviderIntent($db->tenant, 3, Method::Credit, 'DP-2', 'key2', 'hash');
+        self::assertTrue($journal->stillMatches($candidate, $intent));
+        $db->store("UPDATE public.provider_operations SET created_at='2026-09-01T09:59:59.999999Z' WHERE id=2");
+        self::assertFalse($journal->stillMatches($candidate, $intent));
+        $db->store("UPDATE public.provider_operations SET status='AMBIGUOUS', attempt_count=1,
+            last_attempt_at='2026-09-01T09:59:59.999998Z' WHERE id=2");
+        $this->expectException(\UnexpectedValueException::class);
+        $scan->page($db->tenant, 3, Method::Credit, 1, 1, $asOf, 60, 0);
     }
 
     public function test_failed_publish_retry_budget_and_unknown_dispatch_do_not_show_completion(): void

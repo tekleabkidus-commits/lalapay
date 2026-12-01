@@ -35,7 +35,7 @@ final readonly class TenantProviderRecoveryScan
                 throw new InvalidArgumentException('Recovery scan requires its current tenant binding.');
             }
             $rows = $db->select(<<<'SQL'
-                SELECT id, operation_type, status, attempt_count, last_attempt_at FROM public.provider_operations
+                SELECT id, operation_type, status, attempt_count, last_attempt_at, created_at FROM public.provider_operations
                 WHERE tenant_id = ? AND integration_id = ? AND operation_type = ?
                   AND status IN ('PENDING','AMBIGUOUS','IN_FLIGHT') AND id > ? ORDER BY id LIMIT ?
                 SQL, [$tenant->value, $integrationId, $method->value, $afterId, $budget + 1], false);
@@ -56,11 +56,15 @@ final readonly class TenantProviderRecoveryScan
                     throw new UnexpectedValueException('Invalid recovery journal markers.');
                 }
                 $attempt = new JournalAttempt($status, $count, $row->last_attempt_at === null ? null : StoredInstant::parse($row->last_attempt_at));
-                if ($attempt->lastAttemptAt !== null && $attempt->lastAttemptAt > $asOf) {
+                $createdAt = StoredInstant::parse($row->created_at);
+                if ($attempt->lastAttemptAt !== null && $attempt->lastAttemptAt < $createdAt) {
+                    throw new UnexpectedValueException('The provider attempt predates its Phase A journal row.');
+                }
+                if ($createdAt > $asOf || ($attempt->lastAttemptAt !== null && $attempt->lastAttemptAt > $asOf)) {
                     continue;
                 }
                 if ($status === Status::Pending || $status === Status::Ambiguous || $attempt->isStaleInFlight($asOf, $timeoutSeconds, $marginSeconds)) {
-                    $candidates[] = new RecoveryCandidate($owner, $integrationId, $method, $id, $attempt);
+                    $candidates[] = new RecoveryCandidate($owner, $integrationId, $method, $id, $attempt, $createdAt);
                 }
             }
             return new RecoveryCandidatePage($candidates, null);

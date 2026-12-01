@@ -47,7 +47,7 @@ final class TransferPairIntegrityTest extends TestCase
             );
             CREATE TABLE public.dual_approval_requests(
                 tenant_id INTEGER,id INTEGER,action_type TEXT,resource_type TEXT,resource_id INTEGER,payload_hash TEXT,
-                initiated_by INTEGER,approved_by INTEGER,status TEXT
+                initiated_by INTEGER,approved_by INTEGER,status TEXT,created_at TEXT,decided_at TEXT,executed_at TEXT
             );
             SQL);
         $this->context = new TenantContext();
@@ -96,7 +96,9 @@ final class TransferPairIntegrityTest extends TestCase
             $approval===null ? null:15,str_repeat('b',64),'TENANT_USER',null,90,'Reviewed correction','["fixture"]']);
         if ($approval !== null) {
             $this->insert('dual_approval_requests',[1,15,'TRANSFER_CORRECTION','float_transfer',2,str_repeat('b',64),90,
-                $approval === 'PENDING' ? null:91,$approval]);
+                $approval === 'PENDING' ? null:91,$approval, '2026-01-01T00:00:01Z',
+                $approval === 'PENDING' ? null : '2026-01-01T01:00:00Z',
+                $approval === 'EXECUTED' ? '2026-01-02T00:00:00Z' : null]);
         }
         if ($posted) {
             $this->leg(21,2,20,false,self::CORRECTION);
@@ -124,6 +126,14 @@ final class TransferPairIntegrityTest extends TestCase
         self::assertSame(Status::Incomplete,$this->inspect(3));
         $this->pdo->exec('DELETE FROM public.float_transfers WHERE tenant_id=1 AND id=1');
         self::assertSame(Status::Inconsistent,$this->inspect());
+    }
+
+    public function test_executed_correction_accepts_offset_normalized_approval_timing(): void
+    {
+        $this->base();
+        $this->correction();
+        $this->pdo->exec("UPDATE public.dual_approval_requests SET decided_at='2026-01-02T03:00:00+03:00', executed_at='2026-01-02T03:00:00+03:00'");
+        self::assertSame(Status::Verified, $this->inspect());
     }
 
     public function test_pair_time_compares_the_exact_instant_across_stored_offsets(): void
@@ -173,7 +183,7 @@ final class TransferPairIntegrityTest extends TestCase
         $another = 'FT-01M2QJ2WP00000000000000003';
         $this->insert('float_transfers', [1,3,$another,'CORRECTION','POSTED',200,20,100,10,self::AMOUNT,'ETB',31,32,
             '2026-01-03','2026-01-03',1,16,str_repeat('c',64),'TENANT_USER',null,90,'Second attempt','["fixture"]']);
-        $this->insert('dual_approval_requests',[1,16,'TRANSFER_CORRECTION','float_transfer',3,str_repeat('c',64),90,92,'EXECUTED']);
+        $this->insert('dual_approval_requests',[1,16,'TRANSFER_CORRECTION','float_transfer',3,str_repeat('c',64),90,92,'EXECUTED', '2026-01-01T00:00:00Z', '2026-01-01T01:00:00Z', '2026-01-02T00:00:00Z']);
         $this->leg(31,3,20,false,$another);
         $this->leg(32,3,10,true,$another);
         self::assertSame(Status::Inconsistent,$this->inspect());
@@ -240,6 +250,14 @@ final class TransferPairIntegrityTest extends TestCase
         yield 'same-direction correction' => ["UPDATE public.float_transfers SET source_account_id=10,destination_account_id=20 WHERE id=2"];
         yield 'different approval hash' => ["UPDATE public.dual_approval_requests SET payload_hash='bad'"];
         yield 'wrong approval resource' => ["UPDATE public.dual_approval_requests SET resource_type='debt_case'"];
+        yield 'executed approval lacks decision time' => ["UPDATE public.dual_approval_requests SET decided_at=NULL"];
+        yield 'executed approval lacks execution time' => ["UPDATE public.dual_approval_requests SET executed_at=NULL"];
+        yield 'approval decided before creation' => ["UPDATE public.dual_approval_requests SET decided_at='2025-12-31T23:59:59Z'"];
+        yield 'approval executed before decision' => ["UPDATE public.dual_approval_requests SET executed_at='2026-01-01T00:59:59.999999Z'"];
+        yield 'approval decided after posting by one microsecond' => ["UPDATE public.dual_approval_requests SET decided_at='2026-01-02T00:00:00.000001Z',executed_at='2026-01-02T00:00:00.000001Z'"];
+        yield 'approval consumed before transfer admission' => ["UPDATE public.dual_approval_requests SET executed_at='2026-01-01T23:59:59.999999Z'"];
+        yield 'approval consumed after transfer completion' => ["UPDATE public.dual_approval_requests SET executed_at='2026-01-02T00:00:00.000001Z'"];
+        yield 'approval execution is not a stored instant' => ["UPDATE public.dual_approval_requests SET executed_at='2026-01-02T00:00:00'"];
         yield 'approval not consumed' => ["UPDATE public.dual_approval_requests SET status='APPROVED'"];
         yield 'same maker checker' => ["UPDATE public.dual_approval_requests SET approved_by=initiated_by"];
         yield 'foreign approval' => ["UPDATE public.dual_approval_requests SET tenant_id=2"];

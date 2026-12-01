@@ -37,6 +37,25 @@ final class WithdrawalPlayerOutcomeReaderTest extends TestCase
 
     public static function observations(): iterable
     {
+        yield ['held','',['status'=>'findingAgent']];
+        yield ['held','UPDATE public.withdrawal_requests SET hold_expires_at=NULL',['status'=>'findingAgent']];
+        foreach ([
+            'hold expires at observation'=>"UPDATE public.withdrawal_requests SET hold_expires_at='2026-09-01T12:08:00Z'",
+            'malformed horizon'=>"UPDATE public.withdrawal_requests SET hold_expires_at='never'",
+            'hold attempt after held event'=>"UPDATE public.provider_operations SET last_attempt_at='2026-09-01T12:02:00.000001Z'",
+            'hold journal after pending'=>"UPDATE public.provider_operations SET created_at='2026-09-01T12:01:00.000001Z'",
+            'holder mismatch'=>"UPDATE public.withdrawal_requests SET provider_hold_ref='unrelated'",
+            'wrong hold intent'=>"UPDATE public.provider_operations SET payload_hash='some-other-intent'",
+            'unexpected journal'=>"INSERT INTO public.provider_operations SELECT 93,tenant_id,integration_id,'releaseWithdrawal',transaction_ref,'other',payload_hash,
+                status,provider_ref,attempt_count,last_attempt_at,created_at FROM public.provider_operations WHERE id=11",
+            'premature payout registry'=>"INSERT INTO public.external_transaction_refs VALUES (99,7,'WITHDRAWAL_PAYOUT',41,'ACTIVE','2026-09-01T12:02:00Z','2026-09-01T12:02:00Z')",
+            'premature staff resolution'=>'UPDATE public.withdrawal_requests SET resolved_by_staff=1',
+            'contradictory posting'=>"INSERT INTO public.agent_float_ledger_entries VALUES (7,91,70,11,'other','WITHDRAWAL_CREDIT','10.01','ETB',NULL,NULL,'2026-09-01T12:02:00Z')",
+            'contradictory assignment'=>"INSERT INTO public.withdrawal_assignments VALUES (7,41,1,21,'2026-09-01T12:03:00Z',NULL,NULL)",
+            'wrong player event'=>"UPDATE public.transaction_state_events SET actor_id=86 WHERE to_status='CREATED'",
+        ] as $name=>$sql) {
+            yield $name=>['held',$sql,null];
+        }
         yield ['paid','',['status'=>'withdrawalPaid','destinationSuffix'=>'4321']];
         yield ['cancelled-player','',['status'=>'withdrawalCancelled','category'=>'playerCancelled']];
         yield ['cancelled-agent','',['status'=>'withdrawalCancelled','category'=>'generic']];

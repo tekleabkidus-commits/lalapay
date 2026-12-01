@@ -100,7 +100,7 @@ final class ProviderConvergenceJourneyTest extends TestCase
         $db->store('INSERT INTO public.deposit_assignments VALUES (7,2,21)');
         $db->store("INSERT INTO public.agent_float_accounts VALUES (7,4,21,'ETB')");
         $db->store("INSERT INTO public.float_holds VALUES (7,'DEPOSIT',2,4,'10.01','ACTIVE',NULL)");
-        $db->store("INSERT INTO public.provider_operations VALUES (8,7,3,'creditPlayer','DP-1','credit-key','pinned-hash','PENDING',NULL,0,NULL)");
+        $db->store("INSERT INTO public.provider_operations (id,tenant_id,integration_id,operation_type,transaction_ref,idempotency_key,payload_hash,status,provider_ref,attempt_count,last_attempt_at) VALUES (8,7,3,'creditPlayer','DP-1','credit-key','pinned-hash','PENDING',NULL,0,NULL)");
         $intent = new FinancialProviderIntent($owner, 3, Method::Credit, 'DP-1', 'credit-key', 'pinned-hash');
         $journal = new TenantProviderJournalReader($db->connection, $db->context);
         $review = new RoutedCreditReconciliation($db->snapshot, $journal, new RoutedDepositDebitReader($db->context));

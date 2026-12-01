@@ -67,6 +67,19 @@ describe('independently authorized feature and assignment observations', () => {
     expect(feature(granted,read('west','company'))).toBe('');
     expect(feature(granted,company)).not.toMatch(/<button|<form|cancellable/);
   });
+  it('shows tenant settings for both funding directions without deriving a permission to submit', () => {
+    const granted={...viewer,featureAccess:permit};
+    const html=feature(granted,company);
+    expect(html).toContain('Top-up requests</dt><dd>Enableable · Enabled');
+    expect(html).toContain('Cash-out requests</dt><dd>Enableable · Disabled');
+    expect(html).not.toMatch(/Submit a request|FR-01|<button/);
+    expect(feature(viewer,company)).not.toContain('Agent funding');
+    expect(feature(granted,{...company,fundingConfiguration:{topup:{enableable:'yes',configured:true},cashout:{}}})).toContain('Funding configuration unavailable');
+    const west='DEMO-TENANT-002', operator={...granted,companyAccess:{...granted.companyAccess,visible:[west],profiles:[west]},
+      featureAccess:{...permit,tenant:west}};
+    const westMarkup=renderToStaticMarkup(createElement(OfflineCompanyFeature,{viewer:operator,selected:west,observation:read('west','company')}));
+    expect(westMarkup).toContain('Cash-out entry requires an enableable top-up boundary.');
+  });
   it('staff needs the selected agent and pending-work grant, feature setting uses its own grant', () => {
     const all = {...tenant,grants:['agents.view','deposits.view_pending','settings.features.edit']};
     const markup = cap(all,east);

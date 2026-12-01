@@ -7,7 +7,7 @@ namespace App\Modules\Authorization\Infrastructure\Repositories;
 use App\Kernel\Financial\TenantReadSnapshot;
 use App\Kernel\Tenancy\TenantContext;
 use App\Modules\Authorization\Domain\ValueObjects\TenantStaffPermission;
-use App\Modules\Authorization\Domain\ValueObjects\TenantStaffRoleTemplate;
+use App\Modules\Authorization\Domain\ValueObjects\PermissionCatalogInventory;
 use Illuminate\Database\Connection;
 use UnexpectedValueException;
 
@@ -30,8 +30,7 @@ final readonly class FixedStaffCatalogReader
      */
     public function inspect(): array
     {
-        // security/13 §7 registers this settings key even though §4 assigns it to no template.
-        $required = [...TenantStaffRoleTemplate::allocatedKeys(), 'settings.notifications.edit'];
+        $required = PermissionCatalogInventory::fixedStaffKeys();
         return (new TenantReadSnapshot($this->connection, $this->context))->run(
             static function (Connection $primary) use ($required): array {
                 $keys = [...$required, ...self::SHORTHAND];

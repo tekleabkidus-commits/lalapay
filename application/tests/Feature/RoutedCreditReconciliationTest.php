@@ -31,7 +31,7 @@ final class RoutedCreditReconciliationTest extends TestCase
             PRAGMA query_only=OFF;
             INSERT INTO public.deposit_requests VALUES (7,2,3,'DP-1',9,'CONFIRMED','90071992547409.93','ETB','2026-09-01T12:00:00Z','success-ref',64);
             INSERT INTO public.deposit_assignments VALUES (7,2,21);
-            INSERT INTO public.provider_operations VALUES (8,7,3,'creditPlayer','DP-1','key','hash','SUCCESS','success-ref',1,'2026-09-01T11:59:00Z');
+            INSERT INTO public.provider_operations (id,tenant_id,integration_id,operation_type,transaction_ref,idempotency_key,payload_hash,status,provider_ref,attempt_count,last_attempt_at) VALUES (8,7,3,'creditPlayer','DP-1','key','hash','SUCCESS','success-ref',1,'2026-09-01T11:59:00Z');
             INSERT INTO public.agent_float_accounts VALUES (7,4,21,'ETB');
             INSERT INTO public.float_holds VALUES (7,'DEPOSIT',2,4,'90071992547409.93','CONVERTED',88);
             INSERT INTO public.agent_float_ledger_entries VALUES (7,88,4,8,'DP-1','DEPOSIT_DEBIT','-90071992547409.93','ETB',NULL,NULL,'2026-09-01T12:00:00Z');

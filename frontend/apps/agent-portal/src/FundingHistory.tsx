@@ -1,6 +1,7 @@
 import React,{useLayoutEffect,useRef,useState} from 'react';
 import {ChoiceField,StatusBadge} from '@lalapay/design-system';
-import {createTranslator,fundingStatuses} from '@lalapay/shared-utils';
+import {decodeFundingObservation,type FundingObservationInput} from '@lalapay/api-client';
+import {createTranslator,formatMoney,fundingStatuses} from '@lalapay/shared-utils';
 import {agentFloatExamples,canReadAgentFloat,type AgentFloatView} from './agent-float';
 import {continuesFundingHistory,exampleFundingRead,fundingPostingBindings,ownFundingHistory,type AgentFundingRead,type FundingExample} from './funding-history';
 
@@ -12,13 +13,28 @@ export const fundingHistoryCopy={...fundingStatuses,title:'Funding request histo
   amount:'Requested amount',status:'Request status',direction:'Direction',timeline:'Request timeline',first:'First approval recorded',
   closure:'Ledger posting',posted:'Posted',operation:'Posting reference',
   ADMIN_TOPUP:'Staff top-up',ADMIN_DEDUCTION:'Staff deduction',reason:'Reason for rejection',reuse:'You may resubmit with the same proof.',
+  recorded:'Approval recorded',posting:'Float posting recorded',noPosting:'No float posting is recorded for this request.',updated:'Last updated',
   blocked:'This proof cannot be used again.'};
 type Pack=Partial<Record<keyof typeof fundingHistoryCopy,string>>;
 type T=ReturnType<typeof createTranslator<typeof fundingHistoryCopy>>;
 function At({value}:{value:string}) {return <time dateTime={value}>{value.replace('T',' ').replace(/Z$|\+00:00$/,' UTC')}</time>;}
-export function FundingHistory({view,read,account,copyPack}:{view:AgentFloatView|null;read?:AgentFundingRead|null;
-  account?:keyof typeof agentFloatExamples;copyPack?:Pack}) {
+export function FundingHistory({view,read,account,copyPack,currentRequest}:{view:AgentFloatView|null;read?:AgentFundingRead|null;
+  account?:keyof typeof agentFloatExamples;copyPack?:Pack;currentRequest?:FundingObservationInput}) {
   const t=createTranslator(fundingHistoryCopy,copyPack),[example,setExample]=useState<FundingExample>('current');
+  if (currentRequest !== undefined) {
+    const row=decodeFundingObservation(currentRequest,'agent');
+    return <section id="funding-history" className="panel funding-history" aria-labelledby="funding-history-title">
+      <h2 id="funding-history-title">{t('title')}</h2>
+      {row ? <><h3>{row.reference}</h3><StatusBadge label={t(row.status==='APPROVED'?'recorded':row.status)}/>
+        <dl className="funding-summary">
+          <div><dt>{t('direction')}</dt><dd>{t(row.kind)}</dd></div>
+          <div><dt>{t('amount')}</dt><dd>{formatMoney(row.amount,row.currency)}</dd></div>
+          <div><dt>{t('updated')}</dt><dd><At value={row.updatedAt}/></dd></div>
+        </dl><p>{t(row.posted?'posting':'noPosting')}</p>
+        {row.resubmittable!==null && <p>{t(row.resubmittable?'reuse':'blocked')}</p>}</>
+        : <p role="status">{t('unavailable')}</p>}
+    </section>;
+  }
   const demo=read===undefined && account!==undefined;
   const source=demo?exampleFundingRead(account,example):read??null;
   return <section id="funding-history" className="panel funding-history" aria-labelledby="funding-history-title">

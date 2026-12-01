@@ -119,6 +119,55 @@ final class AgentHistoryObservationTest extends TestCase
         self::assertNull($this->accountWithBasis(fn ($db,$v,$at) => AccountApprovalBasis::automatic($foreign,$at,null,true)));
     }
 
+    private function coverage(int $budget, Closure $basis, ?TenantId $tenant = null): ?array
+    {
+        $this->pdo->exec('PRAGMA query_only=ON');
+        $clock = new class implements Clock {
+            public function now(): DateTimeImmutable { return new DateTimeImmutable('2026-04-02T00:00:00Z'); }
+        };
+        return $this->accounts->approvedDepositAccounts($tenant ?? $this->tenant->current(), 4, $budget,
+            new TenantAgentStatusReader($this->db, $this->tenant), new AdoptedPaymentMethodReader($this->db, $this->tenant), $basis, $clock);
+    }
+
+    private function secondCandidate(): void
+    {
+        $this->pdo->exec(<<<'SQL'
+            INSERT INTO public.tenant_payment_methods VALUES (23,1,8,1,0,0);
+            INSERT INTO public.payment_methods_catalog VALUES (8,'SECOND');
+            INSERT INTO public.agent_payment_accounts VALUES (103,1,4,23,'ACTIVE',59),(104,1,5,29,'ACTIVE',60);
+            INSERT INTO public.agent_payment_account_versions VALUES (59,103,1,'2026-04-01T00:00:00Z');
+            INSERT INTO public.agent_payment_account_approvals VALUES (1,103,59,'AUTO_APPROVE','APPROVED',NULL,'2026-04-01T00:05:00Z');
+            SQL);
+    }
+
+    public function test_coverage_reads_each_scoped_active_candidate_against_its_approval_mode_and_method(): void
+    {
+        $this->agentAndMethod();
+        $this->secondCandidate();
+        $basis = function (Connection $db, PaymentAccountVersion $version, DateTimeImmutable $at, string $mode) {
+            self::assertSame($this->db, $db);
+            self::assertSame(1, $db->transactionLevel());
+            return $mode === 'AUTO_APPROVE' ? AccountApprovalBasis::automatic($version, $at, null, true)
+                : AccountApprovalBasis::manual($version, $at, 'AGENT', 4, 7, true, true);
+        };
+        self::assertSame([55,59], array_column($this->coverage(2, $basis), 'versionId'));
+        self::assertNull($this->coverage(2, $basis, TenantId::fromInt(1)));
+        $this->pdo->exec("PRAGMA query_only=OFF; UPDATE public.tenant_payment_methods SET maintenance=1 WHERE id=23");
+        self::assertSame([55], array_column($this->coverage(2, $basis), 'versionId'));
+        $this->pdo->exec("PRAGMA query_only=OFF; INSERT INTO public.agent_payment_accounts VALUES (105,1,4,17,'ACTIVE',NULL)");
+        self::assertSame([], $this->coverage(2, $basis));
+        $this->pdo->exec("PRAGMA query_only=OFF; UPDATE public.agents SET status='SUSPENDED' WHERE tenant_id=1");
+        self::assertNull($this->coverage(2, $basis));
+    }
+
+    public function test_coverage_budget_rejects_partial_listing_before_any_approval_is_read(): void
+    {
+        $this->agentAndMethod();
+        $this->secondCandidate();
+        $this->expectException(LengthException::class);
+        $this->coverage(1, static function () { self::fail('An over-budget observation consulted an approval.'); });
+    }
+
     public static function excludedAccounts(): iterable
     {
         yield 'pending agent' => ["UPDATE public.agents SET status='PENDING' WHERE tenant_id=1"];

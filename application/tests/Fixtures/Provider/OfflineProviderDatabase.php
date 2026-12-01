@@ -26,7 +26,8 @@ final class OfflineProviderDatabase
             ATTACH DATABASE ':memory:' AS public;
             CREATE TABLE public.provider_operations (
                 id INTEGER, tenant_id INTEGER, integration_id INTEGER, operation_type TEXT, transaction_ref TEXT,
-                idempotency_key TEXT, payload_hash TEXT, status TEXT, provider_ref TEXT, attempt_count INTEGER, last_attempt_at TEXT);
+                idempotency_key TEXT, payload_hash TEXT, status TEXT, provider_ref TEXT, attempt_count INTEGER, last_attempt_at TEXT,
+                created_at TEXT NOT NULL DEFAULT '2026-09-01T00:00:00Z');
             CREATE TABLE public.inbound_provider_callbacks (
                 id INTEGER PRIMARY KEY, tenant_id INTEGER, integration_id INTEGER, provider_event_ref TEXT COLLATE NOCASE, event_type TEXT,
                 body_digest TEXT, signature_valid BOOLEAN, received_at TEXT, processed_at TEXT, processing_result TEXT,

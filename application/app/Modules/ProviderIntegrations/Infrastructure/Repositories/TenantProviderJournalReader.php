@@ -19,6 +19,7 @@ use App\Modules\ProviderIntegrations\Domain\ValueObjects\JournalAttempt;
 use App\Modules\ProviderIntegrations\Domain\ValueObjects\ProviderJournalStatus;
 use App\Modules\ProviderIntegrations\Domain\ValueObjects\RecoveryCandidate;
 use Illuminate\Database\Connection;
+use DateTimeImmutable;
 use LogicException;
 use PDO;
 use PDOException;
@@ -68,9 +69,18 @@ final readonly class TenantProviderJournalReader implements JournalFinalityReade
             || $candidate->method !== $expected->method) {
             return false;
         }
-        $current = $this->observeAttempt($candidate->journalId, $expected);
-        return $current !== null && $current->status === $candidate->attempt->status && $current->count === $candidate->attempt->count
-            && $current->lastAttemptAt == $candidate->attempt->lastAttemptAt;
+        return (new TenantReadSnapshot($this->primary, $this->context))->run(function (Connection $db, TenantId $binding) use ($candidate, $expected): bool {
+            $current = $this->finality($db, $binding, $candidate->journalId, $expected, null)?->attempt;
+            if ($current === null || $current->status !== $candidate->attempt->status
+                || $current->count !== $candidate->attempt->count || $current->lastAttemptAt != $candidate->attempt->lastAttemptAt) {
+                return false;
+            }
+            $row = $db->selectOne('SELECT created_at FROM public.provider_operations WHERE tenant_id = ? AND integration_id = ? AND id = ?',
+                [$binding->value, $expected->integrationId, $candidate->journalId], false);
+            $createdAt = StoredInstant::tryParse($row?->created_at);
+            return $createdAt !== null && $createdAt == $candidate->createdAt
+                && ($current->lastAttemptAt === null || $current->lastAttemptAt >= $createdAt);
+        });
     }
 
     public function finality(Connection $db, TenantId $tenant, int $journalId, JournalIntent $expected, ?string $resourceFinalityRef): ?JournalFinality
@@ -99,6 +109,23 @@ final readonly class TenantProviderJournalReader implements JournalFinalityReade
         $this->context->assertBinding($tenant);
         return new JournalFinality($attempt, $marker['status'] === ProviderJournalStatus::Success
             && $resourceFinalityRef !== null && $marker['reference'] === $resourceFinalityRef);
+    }
+
+    public function initialHoldMatches(Connection $db, TenantId $tenant, int $journalId, JournalIntent $intent,
+        string $reference, string $holdReference, DateTimeImmutable $createdAt, DateTimeImmutable $pendingAt, DateTimeImmutable $heldAt): bool
+    {
+        if (!$intent instanceof FinancialProviderIntent || $intent->method !== Method::Hold || !$intent->hasTransactionReference($reference)) {
+            return false;
+        }
+        $hold = $this->finality($db,$tenant,$journalId,$intent,$holdReference);
+        if (!$hold || !$hold->matchesResourceFinalityRef || !$hold->succeededBy($heldAt) || $hold->lastAttemptAt() < $pendingAt) {
+            return false;
+        }
+        // A release/refund/confirmation or competing hold cannot coexist with the original waiting observation.
+        $rows = $db->select('SELECT id, created_at FROM public.provider_operations
+            WHERE tenant_id=? AND integration_id=? AND transaction_ref=? LIMIT 2',[$tenant->value,$intent->integration(),$reference],false);
+        $inserted = count($rows) === 1 ? StoredInstant::tryParse($rows[0]->created_at) : null;
+        return $inserted !== null && (string) $rows[0]->id === (string) $journalId && $inserted >= $createdAt && $inserted <= $pendingAt;
     }
 
     /** Read the hold and follow-up operation from the same tenant/integration. Additional attempts with another

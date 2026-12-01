@@ -17,7 +17,7 @@ const checkout = (viewer:CheckoutViewer,observation:unknown) => renderToStaticMa
 
 describe('reconciled player withdrawals', () => {
   it.each([
-    ['paid','Withdrawal paid','4321'],['cancelled-player','Withdrawal cancelled','You cancelled'],
+    ['held','Finding an agent','Looking for an agent'],['paid','Withdrawal paid','4321'],['cancelled-player','Withdrawal cancelled','You cancelled'],
     ['cancelled-destination','Withdrawal cancelled','payout details'],['claimed','being processed','10.01'],
     ['cancelled-agent','Withdrawal cancelled','could not be completed'],['refunded-agent','Withdrawal cancelled','funds were returned'],
     ['recovery','being processed','10.01'],['restoration','Cancellation pending','waiting for confirmation'],
@@ -28,7 +28,7 @@ describe('reconciled player withdrawals', () => {
     expect(html).not.toMatch(/WD-01|PAYOUT_CLAIMED|EXCEPTION_REVIEW|AG-WITHDRAWAL|PAYMENT_METHOD|<input|<button/);
     expect(JSON.stringify(read)).not.toMatch(/phase-a|pinned-payload|BANK_NOT_SUPPORTED|external_ref|withdrawal_id|agent_confirmed_unpaid|provider_finality_ref/);
     expect(checkout({...player(example),session:'foreign'},read)).toContain('unavailable');
-    if (example === 'restoration' || example === 'recovery' || example === 'claimed') expect(html).not.toMatch(/funds were returned|successfully paid/i);
+    if (example === 'held' || example === 'restoration' || example === 'recovery' || example === 'claimed') expect(html).not.toMatch(/funds were returned|successfully paid/i);
   });
   it.each(['exception','lapsed-unpaid'])('withholds unsupported disposition or tenant-specific copy in %s', example => {
     expect(fromDatabase('player-withdrawal',example)).toBeNull();

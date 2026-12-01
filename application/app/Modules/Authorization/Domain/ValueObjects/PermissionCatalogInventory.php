@@ -71,6 +71,12 @@ final readonly class PermissionCatalogInventory
         $this->generatedDanger = $danger;
     }
 
+    /** @return list<string> Registered fixed tenant-staff keys, including the unassigned notifications setting. */
+    public static function fixedStaffKeys(): array
+    {
+        return [...TenantStaffRoleTemplate::allocatedKeys(), 'settings.notifications.edit'];
+    }
+
     /** @return list<string> Includes specific named exceptions such as reports.float_control.view. */
     public function expectedStaffGrants(TenantStaffRoleTemplate $template): array
     {

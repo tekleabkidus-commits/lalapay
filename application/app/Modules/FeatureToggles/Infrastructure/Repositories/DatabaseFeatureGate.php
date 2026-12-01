@@ -40,24 +40,42 @@ final readonly class DatabaseFeatureGate implements FeatureGate
     {
         return (new TenantReadSnapshot($this->connection, $this->context))->run(function (Connection $db, TenantId $tenant) {
             $key = FeatureKey::PlayerWithdrawalCancel;
-            $boundary = $db->select('SELECT key FROM public.platform_feature_boundaries WHERE tenant_id=? AND key=? LIMIT 2',
-                [$tenant->value, $key->value], false);
-            $toggles = $db->select('SELECT enabled FROM public.tenant_features WHERE tenant_id=? AND key=? LIMIT 2',
-                [$tenant->value, $key->value], false);
-            if (count($boundary) > 1 || count($toggles) > 1) {
+            $configured = $this->storedConfiguration($db,$tenant,$key);
+            return $configured === null ? null : [...$configured, 'effective'=>$this->tenantEnabled($key)];
+        });
+    }
+
+    /** Company-level configuration across a single snapshot. Agent allowance and Files readiness are separate owners.
+     * @return array{topup:array{enableable:bool,configured:?bool},cashout:array{enableable:bool,configured:?bool}}|null */
+    public function fundingConfiguration(): ?array
+    {
+        return (new TenantReadSnapshot($this->connection,$this->context))->run(function (Connection $db,TenantId $tenant) {
+            $topup = $this->storedConfiguration($db,$tenant,FeatureKey::AgentTopupRequests);
+            $cashout = $this->storedConfiguration($db,$tenant,FeatureKey::AgentCashoutRequests);
+            return $topup !== null && $cashout !== null ? ['topup'=>$topup,'cashout'=>$cashout] : null;
+        });
+    }
+
+    /** @return array{enableable:bool,configured:?bool}|null */
+    private function storedConfiguration(Connection $db,TenantId $tenant,FeatureKey $key): ?array
+    {
+        $boundary = $db->select('SELECT key FROM public.platform_feature_boundaries WHERE tenant_id=? AND key=? LIMIT 2',
+            [$tenant->value, $key->value], false);
+        $toggles = $db->select('SELECT key, enabled FROM public.tenant_features WHERE tenant_id=? AND key=? LIMIT 2',
+            [$tenant->value, $key->value], false);
+        if (count($boundary) > 1 || count($toggles) > 1 || ($boundary !== [] && $boundary[0]->key !== $key->value)
+            || ($toggles !== [] && $toggles[0]->key !== $key->value)) {
+            return null;
+        }
+        $configured = null;
+        if ($toggles !== []) {
+            $flag = $toggles[0]->enabled;
+            if (!in_array($flag, [true,false,1,0,'1','0'], true)) {
                 return null;
             }
-            $configured = null;
-            if ($toggles !== []) {
-                $flag = $toggles[0]->enabled;
-                if (!in_array($flag, [true,false,1,0,'1','0'], true)) {
-                    return null;
-                }
-                $configured = in_array($flag, [true,1,'1'], true);
-            }
-            // This feature has no agent allowance or additional dependency. Actual order cancellability is a separate read.
-            return ['enableable' => $boundary !== [], 'configured' => $configured, 'effective' => $this->tenantEnabled($key)];
-        });
+            $configured = in_array($flag, [true,1,'1'], true);
+        }
+        return ['enableable'=>$boundary !== [],'configured'=>$configured];
     }
 
     private function enabled(FeatureKey $key, ?int $agentId): bool

@@ -74,10 +74,6 @@ final readonly class WithdrawalDispositionReconciliation implements WithdrawalDi
             if (!Money::fromWire(['amount'=>$r->amount,'currency'=>$r->currency])->equals($amount)) {
                 return D::Unavailable;
             }
-            $path = $this->journals->withdrawalPath($db,$tenant,$journalId,$intent,$r->reference,$r->provider_hold_ref,$r->provider_finality_ref,$prior?->journalId,$prior?->intent);
-            if (!$path) {
-                return D::Unavailable;
-            }
             $events = [];
             $previous = null;
             $witness = static function (stdClass $e,DateTimeImmutable $at) use (&$events,&$previous,$created,$updated,$final,$playerRefId): bool {
@@ -107,9 +103,27 @@ final readonly class WithdrawalDispositionReconciliation implements WithdrawalDi
                 return D::Unavailable;
             }
             $heldAt = $events['PLAYER_BALANCE_HELD'][1] ?? null;
+            $holdPending = $events['HOLD_PENDING'][1] ?? null;
+            if ($r->status === 'PLAYER_BALANCE_HELD') {
+                if ($prior !== null || $agentId !== null || $r->payout_external_ref_id !== null || $r->agent_confirmed_unpaid !== null
+                    || $r->hold_disposition !== null || !in_array($r->resolved_by_staff,[false,0,'0','f'],true)
+                    || (string) $r->assignment_version !== '0' || !$heldAt || !$holdPending || $destinationAt > $holdPending
+                    || !$this->journals->initialHoldMatches($db,$tenant,$journalId,$intent,$r->reference,$r->provider_hold_ref,$created,$holdPending,$heldAt)
+                    || !(($this->registry)($db,$tenant,$withdrawalId,null,'ABSENT',null,null))
+                    || !$this->funds->untouched($db,$tenant,$r->reference,$journalId,$journalId)) {
+                    return D::Unavailable;
+                }
+                $rows = $db->select('SELECT hold_expires_at FROM public.withdrawal_requests WHERE tenant_id=? AND id=? LIMIT 2',
+                    [$tenant->value,$withdrawalId],false);
+                $horizon = count($rows) === 1 ? $rows[0]->hold_expires_at : '';
+                return $horizon === null || (StoredInstant::tryParse($horizon) > $asOf) ? D::HeldAwaitingAssignment : D::Unavailable;
+            }
+            $path = $this->journals->withdrawalPath($db,$tenant,$journalId,$intent,$r->reference,$r->provider_hold_ref,$r->provider_finality_ref,$prior?->journalId,$prior?->intent);
+            if (!$path) {
+                return D::Unavailable;
+            }
             $origin = $events[$path->restoration && $prior === null ? 'CANCEL_PENDING' : 'PAYOUT_CLAIMED'] ?? null;
             $attempt = $path->operation->lastAttemptAt();
-            $holdPending = $events['HOLD_PENDING'][1] ?? null;
             $lastAssignment = $events['AGENT_ASSIGNED'][1] ?? null;
             if (!$heldAt || !$holdPending || $destinationAt > $holdPending || $path->holdAttemptAt < $holdPending || $path->holdAttemptAt > $heldAt || !$origin
                 || $path->holdCreatedAt < $created || $path->holdCreatedAt > $holdPending

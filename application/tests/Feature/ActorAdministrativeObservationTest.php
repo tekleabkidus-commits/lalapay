@@ -32,6 +32,25 @@ final class ActorAdministrativeObservationTest extends TestCase
         self::assertSame($expected,$gate->playerCancellationConfiguration());
     }
 
+    public function test_case_insensitive_storage_never_aliases_a_catalog_identity(): void
+    {
+        $pdo = new PDO('sqlite::memory:');
+        $pdo->exec("ATTACH DATABASE ':memory:' AS public");
+        $fixture = (string) file_get_contents(__DIR__.'/../Fixtures/offline-tenant-feature.sql');
+        $pdo->exec(str_replace('key TEXT','key TEXT COLLATE NOCASE',$fixture));
+        $pdo->exec("UPDATE public.platform_feature_boundaries SET key='AGENT_TOPUP_REQUESTS' WHERE tenant_id=1 AND key='agent_topup_requests';
+            UPDATE public.tenant_features SET key='PLAYER_WITHDRAWAL_CANCEL' WHERE tenant_id=1 AND key='player_withdrawal_cancel';
+            PRAGMA query_only=ON");
+        $context = new TenantContext();
+        $context->bind(1);
+        $deps = new class implements FeatureDependencies {
+            public function metFor(TenantId $tenant, FeatureKey $key, ?int $agentId): bool { throw new \LogicException('Unexpected dependency'); }
+        };
+        $gate = new DatabaseFeatureGate(new SQLiteConnection($pdo),$context,$deps);
+        self::assertNull($gate->fundingConfiguration());
+        self::assertNull($gate->playerCancellationConfiguration());
+    }
+
     public static function flagCases(): iterable
     {
         yield ['',['enableable'=>true,'configured'=>true,'effective'=>true]];

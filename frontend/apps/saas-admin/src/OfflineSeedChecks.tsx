@@ -29,10 +29,27 @@ export function OfflineCompanyFeature({viewer,selected,observation}: {viewer:Vie
   const v = boundCompany(viewer,selected,observation,viewer.featureAccess);
   if (!v) return null;
   const flag = decodeCancellationFeature(v.withdrawalCancelFeature);
-  return <section><h2>Player withdrawal cancellation feature</h2>{flag ? <dl>
+  return <><section><h2>Player withdrawal cancellation feature</h2>{flag ? <dl>
     <dt>Platform boundary</dt><dd>{flag.enableable ? 'Enableable' : 'Excised'}</dd>
     <dt>Tenant toggle</dt><dd>{flag.configured === null ? 'Unseeded' : flag.configured ? 'Enabled' : 'Disabled'}</dd>
-    <dt>Effective setting</dt><dd>{flag.effective ? 'On' : 'Off'}</dd></dl> : <p>Feature configuration unavailable</p>}</section>;
+    <dt>Effective setting</dt><dd>{flag.effective ? 'On' : 'Off'}</dd></dl> : <p>Feature configuration unavailable</p>}</section>
+    <FundingConfiguration data={v.fundingConfiguration}/></>;
+}
+
+function FundingConfiguration({data}:{data:unknown}) {
+  const flag=(row:unknown) => {
+    if (!row || typeof row!=='object' || Array.isArray(row)) return null;
+    const item=row as Record<string,unknown>;
+    return typeof item.enableable==='boolean' && (item.configured===null || typeof item.configured==='boolean')
+      ? {enableable:item.enableable,configured:item.configured} : null;
+  };
+  const value = data && typeof data==='object' ? data as Record<string,unknown> : {};
+  const topup=flag(value.topup),cashout=flag(value.cashout);
+  return <section><h2>Agent funding request settings</h2>{topup && cashout ? <>
+    <dl>{([['Top-up requests',topup],['Cash-out requests',cashout]] as const).map(([label,key])=>
+      <div key={label}><dt>{label}</dt><dd>{key.enableable ? 'Enableable' : 'Excised'} · {key.configured===null ? 'Unseeded' : key.configured ? 'Enabled' : 'Disabled'}</dd></div>)}</dl>
+    {cashout.enableable && cashout.configured && !topup.enableable && <p>Cash-out entry requires an enableable top-up boundary.</p>}
+  </> : <p>Funding configuration unavailable</p>}</section>;
 }
 
 export function OfflineSeedChecks({viewer, selected, observation}: {viewer:Viewer; selected:string; observation:unknown}) {

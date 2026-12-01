@@ -8,11 +8,16 @@ use App\Kernel\Financial\FinancialWriteOperation;
 use App\Kernel\Secrets\SecretValue;
 use App\Kernel\Shared\Money\CurrencyMismatch;
 use App\Kernel\Tenancy\TenantContext;
+use App\Modules\FloatLedger\Application\Contracts\StaffTopupAttemptObservation;
+use App\Modules\FloatLedger\Application\Contracts\StaffTopupAttemptOrigin;
 use App\Modules\FloatLedger\Application\Contracts\StaffTopupAuditContext;
 use App\Modules\FloatLedger\Application\Contracts\StaffTopupCommitRecord;
 use App\Modules\FloatLedger\Application\Contracts\StaffTopupIntent;
 use App\Modules\FloatLedger\Application\Contracts\StaffTopupIntentSeal;
+use App\Modules\FloatLedger\Application\Contracts\StaffTopupLedgerObservation;
 use App\Modules\FloatLedger\Application\Contracts\StaffTopupLedgerReceipt;
+use App\Modules\FloatLedger\Application\Contracts\StaffTopupPreviewFacts;
+use App\Modules\FloatLedger\Application\Contracts\StaffTopupSealedReadback;
 use App\Modules\FloatLedger\Application\Contracts\StaffTopupWriteSet;
 use App\Modules\FloatLedger\Domain\ValueObjects\AccountFloatSnapshot;
 use App\Modules\FloatLedger\Domain\ValueObjects\FinancialCommitDisposition;
@@ -42,6 +47,65 @@ final readonly class StaffTopupExercise
         $this->tenantContext->assertBinding($tenant);
 
         return new FinancialRowLockOrder($tenant, [], [$intent->account], [$intent->agentId]);
+    }
+
+    /**
+     * Select a durable readback outcome or prepare the existing bounded offline write-set preview.
+     * A no-claim snapshot cannot establish an unsubmitted attempt, rollback, lock or authority.
+     */
+    public function prepare(
+        #[SensitiveParameter] StaffTopupIntent $intent,
+        #[SensitiveParameter] StaffTopupAttemptObservation $attempt,
+        StaffTopupLedgerObservation $ledger,
+        ?StaffTopupPreviewFacts $previewFacts = null,
+        #[SensitiveParameter] ?StaffTopupSealedReadback $readback = null,
+        ?SecretValue $key = null,
+    ): FinancialCommitDisposition|StaffTopupWriteSet {
+        $this->tenantContext->assertBinding($intent->account->tenantId);
+        $this->tenantContext->assertBinding($intent->reference->tenant);
+        $this->tenantContext->assertBinding($attempt->intent->account->tenantId);
+        $this->tenantContext->assertBinding($attempt->intent->reference->tenant);
+        $this->tenantContext->assertBinding($ledger->reference->tenant);
+        if (!$intent->reference->equals($ledger->reference) || !$intent->sameIntent($attempt->intent)) {
+            throw new InvalidArgumentException('Preparation requires evidence for the same bound permanent intent.');
+        }
+
+        if ($ledger->claimVisible) {
+            if ($ledger->receipt === null || $readback === null || $key === null) {
+                return FinancialCommitDisposition::ResolveOnPrimary;
+            }
+
+            $this->tenantContext->assertBinding($ledger->receipt->entry->account->tenantId);
+            $this->tenantContext->assertBinding($readback->recordedIntent->account->tenantId);
+            $this->tenantContext->assertBinding($readback->recordedIntent->reference->tenant);
+
+            return $this->resolveSealedLedger(
+                $intent, $ledger->receipt, $readback->recordedIntent, $readback->effectLedgerId,
+                $readback->effectCorrelation, $readback->auditAndOutboxVerified, $readback->seal,
+                $readback->resolvedKeyVersion, $key,
+            );
+        }
+
+        if ($readback !== null || $attempt->origin === StaffTopupAttemptOrigin::Unresolved) {
+            return FinancialCommitDisposition::ResolveOnPrimary;
+        }
+        if ($attempt->origin === StaffTopupAttemptOrigin::ConfirmedOtherRollback) {
+            return FinancialCommitDisposition::ReturnRollbackFailure;
+        }
+        if ($previewFacts === null) {
+            throw new InvalidArgumentException('Offline preparation requires the bounded account and event observations.');
+        }
+
+        if ($intent->movement->signedAmount->toMinor() !== 1) {
+            throw new InvalidArgumentException('The first exercise preview is restricted to a 0.01 ETB credit.');
+        }
+
+        $this->tenantContext->assertBinding($previewFacts->account->account->tenantId);
+
+        return $this->compose(
+            $intent, $previewFacts->audit, $previewFacts->account, $previewFacts->head, $previewFacts->eventTime,
+            $previewFacts->agentId, $previewFacts->agentStatus, $previewFacts->outstandingObligationCount,
+        );
     }
 
     /**

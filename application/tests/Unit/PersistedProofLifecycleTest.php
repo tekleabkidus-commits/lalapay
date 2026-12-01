@@ -115,6 +115,15 @@ final class PersistedProofLifecycleTest extends TestCase
         $this->reader->complete($this->object($env,$type,$uuid),1,1);
     }
 
+    public function test_write_once_key_can_include_an_owner_recorded_extension_but_not_a_second_path(): void
+    {
+        $period = new DateTimeImmutable('2026-08-01T00:00:00Z');
+        $file = new ProofStorageVersion($this->context->current(),'test','funding_request',27,$period,self::UUID,'store-v1','png');
+        self::assertSame('test/proof/t7/2026/08/funding_request/27/'.self::UUID.'.png',$file->key);
+        $this->expectException(InvalidArgumentException::class);
+        new ProofStorageVersion($this->context->current(),'test','funding_request',27,$period,self::UUID,'store-v1','png/other');
+    }
+
     public function test_old_execution_binding_cannot_read_even_when_tenant_number_is_reused(): void
     {
         $this->context->clear();

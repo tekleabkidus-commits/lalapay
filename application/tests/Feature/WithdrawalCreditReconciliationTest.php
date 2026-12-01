@@ -40,7 +40,7 @@ final class WithdrawalCreditReconciliationTest extends TestCase
             INSERT INTO public.withdrawal_requests VALUES
                 (7,2,3,'WD-1',9,'CONFIRMED','90071992547409.93','ETB','2026-09-01T12:00:00Z','success-ref',NULL,5,2);
             INSERT INTO public.withdrawal_assignments VALUES (7,2,11,1,'2026-09-01T11:00:00Z'),(7,2,21,2,NULL);
-            INSERT INTO public.provider_operations VALUES (8,7,3,'confirmWithdrawal','WD-1','key','hash','SUCCESS','success-ref',1,'2026-09-01T11:59:00Z');
+            INSERT INTO public.provider_operations (id,tenant_id,integration_id,operation_type,transaction_ref,idempotency_key,payload_hash,status,provider_ref,attempt_count,last_attempt_at) VALUES (8,7,3,'confirmWithdrawal','WD-1','key','hash','SUCCESS','success-ref',1,'2026-09-01T11:59:00Z');
             INSERT INTO public.agent_float_accounts VALUES (7,4,21,'ETB');
             INSERT INTO public.agent_float_ledger_entries VALUES (7,88,4,8,'WD-1','WITHDRAWAL_CREDIT','90071992547409.93','ETB',NULL,NULL,'2026-09-01T12:00:00Z');
             PRAGMA query_only=ON;
@@ -93,7 +93,7 @@ final class WithdrawalCreditReconciliationTest extends TestCase
     {
         $this->db->store("UPDATE public.withdrawal_requests SET status='EXCEPTION_RESOLVED_CREDIT_AGENT', hold_disposition='LIVE_CONFIRM_REJECTED'");
         $this->db->store("UPDATE public.agent_float_ledger_entries SET entry_type='WITHDRAWAL_EXCEPTION_CREDIT', provider_operation_id=7");
-        $this->db->store("INSERT INTO public.provider_operations VALUES
+        $this->db->store("INSERT INTO public.provider_operations (id,tenant_id,integration_id,operation_type,transaction_ref,idempotency_key,payload_hash,status,provider_ref,attempt_count,last_attempt_at) VALUES
             (7,7,3,'confirmWithdrawal','WD-1','prior-key','prior-hash','FAILED',NULL,1,'2026-09-01T11:00:00Z')");
         $prior = new FinancialProviderIntent($this->db->tenant, 3, FinancialAdapterMethod::Confirm, 'WD-1', 'prior-key', 'prior-hash');
         self::assertSame(Assessment::PriorFailureUnverified, $this->assessment());

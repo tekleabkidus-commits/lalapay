@@ -16,6 +16,7 @@ use App\Kernel\Tenancy\TenantId;
 use App\Modules\AgentPaymentAccounts\Domain\ValueObjects\PaymentAccountVersion;
 use Illuminate\Database\Connection;
 use InvalidArgumentException;
+use LengthException;
 use UnexpectedValueException;
 
 /** Observe the baseline single-active selection with a recorded manual decision (database/06 §7). */
@@ -52,21 +53,67 @@ final readonly class PaymentAccountVersionReader
                 || !$methods->enabledForDeposit($db, $tenant, $methodId)) {
                 return null;
             }
-            $decision = $this->decision($db, $tenant, $agentId, $methodId);
-            if ($decision === null) {
-                return null;
-            }
-            [$version, $mode, $at, $decider] = $decision;
-            $created = $db->table('public.agent_payment_account_versions')->where('account_id', $version->accountId)
-                ->where('id', $version->versionId)->where('version_no', $version->versionNumber)
-                ->useWritePdo()->value('created_at');
-            $createdAt = StoredInstant::tryParse($created);
-            if ($createdAt === null || $at < $createdAt || $at > $clock->now()) {
-                return null;
-            }
-            $basis = $readBasis($db, $version, $at, $mode, $decider);
-            return $basis?->matches($version, $at, $mode, $decider) === true ? $version : null;
+            return $this->approvedOnMethod($db, $tenant, $agentId, $methodId, $clock->now(), $readBasis);
         });
+    }
+
+    /**
+     * Observed account coverage for a lifecycle-eligible agent, using the single-active-per-method baseline.
+     * Only proven deposit methods are returned. Presence, float, caps and assignment remain routing concerns.
+     * @param Closure(Connection, PaymentAccountVersion, DateTimeImmutable, string, ?int): ?AccountApprovalBasis $readBasis
+     * @return list<PaymentAccountVersion>|null Null when the binding or agent lifecycle is unavailable/ineligible.
+     */
+    public function approvedDepositAccounts(
+        TenantId $binding, int $agentId, int $maximumMethods, DepositLifecycleRead $agents,
+        DepositMethodRead $methods, Closure $readBasis, Clock $clock,
+    ): ?array {
+        if ($maximumMethods < 1 || $maximumMethods === PHP_INT_MAX) {
+            throw new InvalidArgumentException('Invalid deposit method observation budget.');
+        }
+        return $this->snapshot->run(function (Connection $db, TenantId $tenant) use (
+            $binding, $agentId, $maximumMethods, $agents, $methods, $readBasis, $clock
+        ): ?array {
+            if ($binding !== $tenant || $agentId < 1 || !$agents->permitsNewDeposit($db, $tenant, $agentId)) {
+                return null;
+            }
+            $methodIds = $db->table('public.agent_payment_accounts')->where('tenant_id', $tenant->value)
+                ->where('agent_id', $agentId)->where('status', 'ACTIVE')->distinct()->orderBy('payment_method_id')
+                ->limit($maximumMethods + 1)->useWritePdo()->pluck('payment_method_id');
+            if ($methodIds->count() > $maximumMethods) {
+                throw new LengthException('Deposit account coverage exceeds the observation budget.');
+            }
+            $asOf = $clock->now();
+            $versions = [];
+            foreach ($methodIds as $id) {
+                $methodId = self::id($id);
+                if ($methods->enabledForDeposit($db, $tenant, $methodId)) {
+                    $version = $this->approvedOnMethod($db, $tenant, $agentId, $methodId, $asOf, $readBasis);
+                    if ($version !== null) {
+                        $versions[] = $version;
+                    }
+                }
+            }
+            return $versions;
+        });
+    }
+
+    /** @param Closure(Connection, PaymentAccountVersion, DateTimeImmutable, string, ?int): ?AccountApprovalBasis $readBasis */
+    private function approvedOnMethod(
+        Connection $db, TenantId $tenant, int $agentId, int $methodId, DateTimeImmutable $asOf, Closure $readBasis,
+    ): ?PaymentAccountVersion {
+        $decision = $this->decision($db, $tenant, $agentId, $methodId);
+        if ($decision === null) {
+            return null;
+        }
+        [$version, $mode, $at, $decider] = $decision;
+        $created = $db->table('public.agent_payment_account_versions')->where('account_id', $version->accountId)
+            ->where('id', $version->versionId)->where('version_no', $version->versionNumber)->useWritePdo()->value('created_at');
+        $createdAt = StoredInstant::tryParse($created);
+        if ($createdAt === null || $at < $createdAt || $at > $asOf) {
+            return null;
+        }
+        $basis = $readBasis($db, $version, $at, $mode, $decider);
+        return $basis?->matches($version, $at, $mode, $decider) === true ? $version : null;
     }
 
     /** @return array{PaymentAccountVersion, string, DateTimeImmutable, ?int}|null */

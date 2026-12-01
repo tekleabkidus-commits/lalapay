@@ -63,7 +63,12 @@ $tenantId = match ($argv[1] ?? '') {
     'east' => 1, 'west' => 2, default => throw new InvalidArgumentException('Expected east or west.'),
 };
 $selectedWithdrawal = $argv[3] ?? '';
-if (in_array($selectedWithdrawal,['paid','claimed','cancelled-agent','cancelled-player','cancelled-destination','refunded-agent','restoration','recovery','exception','lapsed-unpaid'],true)) {
+if (str_starts_with($selectedWithdrawal,'funding-')) {
+    $produce = require __DIR__.'/emit-offline-funding-observation.php';
+    echo json_encode($produce($argv[1],$surface,substr($selectedWithdrawal,8)),JSON_THROW_ON_ERROR)."\n";
+    exit;
+}
+if (in_array($selectedWithdrawal,['held','paid','claimed','cancelled-agent','cancelled-player','cancelled-destination','refunded-agent','restoration','recovery','exception','lapsed-unpaid'],true)) {
     if (!in_array($surface,['player-withdrawal','self','agent'],true)) {
         throw new InvalidArgumentException('This surface has no individual withdrawal scope.');
     }
@@ -191,7 +196,8 @@ if ($surface === 'company' || $surface === 'agent') {
     $dependencies = new class implements FeatureDependencies {
         public function metFor(TenantId $tenant, FeatureKey $key, ?int $agentId): bool { return false; }
     };
-    $cancelFeature = (new DatabaseFeatureGate($db, $context, $dependencies))->playerCancellationConfiguration();
+    $features = new DatabaseFeatureGate($db,$context,$dependencies);
+    $cancelFeature = $features->playerCancellationConfiguration();
 }
 if ($surface === 'company') {
     if ($tenant === null || $settings === null) {
@@ -212,6 +218,7 @@ if ($surface === 'company') {
     echo json_encode([
         'source' => 'offline-company-sqlite-v1', 'realm' => 'saas', 'operator' => 'local-company-reviewer',
         'session' => 'offline-company-session', 'revision' => 'local-1', 'observedAt' => $at->format('Y-m-d\TH:i:s\Z'),
+        'fundingConfiguration'=>$features->fundingConfiguration(),
         'cancellationReasonVersions' => $snapshot->run(fn ($primary, $tenant) => (new ProtectedReasonSeedReader($context))->cancellationVersions($primary, $tenant)),
         'ref' => $tenant->publicRef, 'name' => $tenant->name, 'status' => $tenant->status->value,
         'currency' => $tenant->operatingCurrency, 'timezone' => $settings->timezone->getName(), 'seedChecks' => $groups, 'withdrawalCancelFeature' => $cancelFeature,

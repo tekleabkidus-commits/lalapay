@@ -20,7 +20,7 @@ final readonly class DatabaseTransferApprovalReader implements TransferApprovalR
             throw new \InvalidArgumentException('Observation limit must be positive.');
         }
         $rows = $connection->select(<<<'SQL'
-            SELECT id, resource_id, resource_type, payload_hash, initiated_by, approved_by, status
+            SELECT id, resource_id, resource_type, payload_hash, initiated_by, approved_by, status, created_at, decided_at, executed_at
             FROM public.dual_approval_requests
             WHERE tenant_id = ? AND action_type = 'TRANSFER_CORRECTION'
             ORDER BY id LIMIT ?

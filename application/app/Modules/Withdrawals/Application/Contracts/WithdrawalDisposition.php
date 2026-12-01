@@ -8,6 +8,7 @@ namespace App\Modules\Withdrawals\Application\Contracts;
 enum WithdrawalDisposition
 {
     case Unavailable;
+    case HeldAwaitingAssignment;
     case ConfirmedCredit;
     case CancelledWithAgentAttestation;
     case CancelledBeforeProcessing;

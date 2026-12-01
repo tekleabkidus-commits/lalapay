@@ -132,10 +132,19 @@ final readonly class TransferPairIntegrityRepository
             $this->verifyAccount($accounts[$this->id($transfer->source_account_id)] ?? null, $transfer->source_agent_id, $amount);
             $this->verifyAccount($accounts[$this->id($transfer->destination_account_id)] ?? null, $transfer->destination_agent_id, $amount);
 
+            $admittedAt = $completedAt = null;
+            if ($transfer->status === 'POSTED') {
+                $admittedAt = StoredInstant::tryParse($transfer->confirmed_at);
+                $completedAt = StoredInstant::tryParse($transfer->completed_at);
+                if ($admittedAt === null || $completedAt === null || $completedAt < $admittedAt) {
+                    throw new DomainException('Posted transfer must complete at or after its admitted instant.');
+                }
+            }
+
             if ($transfer->kind === 'CORRECTION') {
                 $originalId = $this->id($transfer->correction_of_transfer_id);
                 $original = $transfers[$originalId] ?? null;
-                $this->verifyCorrection($transfer, $amount, $original, $approvals);
+                $this->verifyCorrection($transfer, $amount, $original, $approvals, $admittedAt, $completedAt);
                 if (in_array($transfer->status, ['DRAFT','APPROVAL_PENDING','APPROVED','POSTED'], true)) {
                     if (isset($corrections[$originalId])) {
                         throw new DomainException('Another open or posted correction targets this original.');
@@ -149,12 +158,7 @@ final readonly class TransferPairIntegrityRepository
                 throw new DomainException('Invalid normal transfer relationship.');
             }
 
-            if ($transfer->status === 'POSTED') {
-                $admittedAt = StoredInstant::tryParse($transfer->confirmed_at);
-                $completedAt = StoredInstant::tryParse($transfer->completed_at);
-                if ($admittedAt === null || $completedAt === null || $completedAt < $admittedAt) {
-                    throw new DomainException('Posted transfer must complete at or after its admitted instant.');
-                }
+            if ($admittedAt !== null) {
                 $out = $this->id($transfer->out_entry_id);
                 $in = $this->id($transfer->in_entry_id);
                 $this->verifyLeg($entries[$out] ?? null, $id, $transfer->source_account_id,
@@ -198,8 +202,10 @@ final readonly class TransferPairIntegrityRepository
     }
 
     /** @param array<int, stdClass> $approvals */
-    private function verifyCorrection(stdClass $correction, Money $amount, ?stdClass $original, array $approvals): void
-    {
+    private function verifyCorrection(
+        stdClass $correction, Money $amount, ?stdClass $original, array $approvals,
+        ?DateTimeImmutable $admittedAt, ?DateTimeImmutable $completedAt,
+    ): void {
         $makerId = $this->id($correction->actor_staff_id);
         $evidence = is_string($correction->evidence_refs) ? json_decode($correction->evidence_refs) : null;
         if ($correction->created_by_actor_type !== 'TENANT_USER' || $correction->actor_agent_id !== null
@@ -237,9 +243,21 @@ final readonly class TransferPairIntegrityRepository
             || $approval->payload_hash !== $correction->payload_hash) {
             throw new DomainException('Correction approval does not match the transfer, payload and state.');
         }
-        if (in_array($approval->status, ['APPROVED','EXECUTED'], true)
-            && $this->id($approval->approved_by) === $this->id($approval->initiated_by)) {
-            throw new DomainException('Correction requires a distinct checker.');
+        if (in_array($approval->status, ['APPROVED','EXECUTED'], true)) {
+            if ($this->id($approval->approved_by) === $this->id($approval->initiated_by)) {
+                throw new DomainException('Correction requires a distinct checker.');
+            }
+            $createdAt = StoredInstant::tryParse($approval->created_at);
+            $decidedAt = StoredInstant::tryParse($approval->decided_at);
+            $executedAt = StoredInstant::tryParse($approval->executed_at);
+            if ($createdAt === null || $decidedAt === null || $decidedAt < $createdAt
+                || ($approval->status === 'EXECUTED' ? $executedAt === null || $executedAt < $decidedAt : $approval->executed_at !== null)) {
+                throw new DomainException('Correction approval has inconsistent decision or execution evidence.');
+            }
+            if ($approval->status === 'EXECUTED' && ($admittedAt === null || $completedAt === null
+                || $decidedAt > $admittedAt || $executedAt < $admittedAt || $executedAt > $completedAt)) {
+                throw new DomainException('Correction approval must precede and be consumed within the posting interval.');
+            }
         }
     }
 }

@@ -27,7 +27,7 @@ final readonly class StaffTemplateGrantReader
         if ($assigned === null) {
             return null;
         }
-        $fixed = [...TenantStaffRoleTemplate::allocatedKeys(), 'settings.notifications.edit'];
+        $fixed = PermissionCatalogInventory::fixedStaffKeys();
         $expected = $template->fixedDefaults();
 
         return [

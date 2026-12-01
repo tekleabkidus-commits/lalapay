@@ -1,6 +1,7 @@
 import {useId,useLayoutEffect,useRef,useState} from 'react';
 import {Button,ChoiceField,Notice,StatusBadge} from '@lalapay/design-system';
-import {compareUtcTimestamps,createTranslator,formatTimestamp,fundingStatuses} from '@lalapay/shared-utils';
+import {decodeFundingObservation,type FundingObservationInput} from '@lalapay/api-client';
+import {compareUtcTimestamps,createTranslator,formatMoney,formatTimestamp,fundingStatuses} from '@lalapay/shared-utils';
 import {fundingMinutesRemaining,fundingPosting,fundingQueue,observeFunding,staffFundingAccess,type QueueHistory,type QueueItem,type StaffFundingView} from './staff-funding';
 import {staffFundingExamples} from './staff-funding-fixtures';
 import './staff-funding.css';
@@ -19,6 +20,9 @@ export const staffFundingCopy={...fundingStatuses,
  pendingDual:'Awaiting a distinct second approval.',noPosting:'No posted float change is recorded for this request.',
  execution:'Recorded execution',operation:'Funding operation reference',executedAt:'Posted at',ADMIN_TOPUP:'Posted top-up',ADMIN_DEDUCTION:'Posted deduction',
  postedRecord:'Posted ledger details',missingPosting:'The linked posting is unavailable in the authorized ledger observation.',balanceAfter:'Book balance after posting',
+ approvalState:'Linked approval',approvalNone:'No linked approval',approvalPending:'Second approval pending',approvalGranted:'Second approval recorded',
+ approvalRejected:'Approval rejected',approvalExpired:'Approval expired',approvalExecuted:'Approval executed',expiredProof:'Proof expired',
+ recorded:'Approval recorded',posting:'Float posting recorded',
  postedActor:'Recorded ledger actor',correlation:'Ledger correlation ID'
 } as const;
 type Pack=Partial<Record<keyof typeof staffFundingCopy,string>>;
@@ -30,8 +34,23 @@ function Deadline({row,at,t}:{row:QueueItem;at:string;t:T}){
  const order=compareUtcTimestamps(row.deadline,at),minutes=fundingMinutesRemaining(row.deadline,at);
  return <><Time at={row.deadline}/>{pending&&<span className="funding-sla"> · {order<0?t('overdue'):order===0?t('dueNow'):t('remaining',{minutes:String(minutes)})}</span>}</>;
 }
-export function StaffFundingRequests({view,copyPack}:{view?:StaffFundingView|null;copyPack?:Pack}){
+export function StaffFundingRequests({view,copyPack,currentRequest}:{view?:StaffFundingView|null;copyPack?:Pack;currentRequest?:FundingObservationInput}){
  const t=createTranslator(staffFundingCopy,copyPack),heading=useId(),[example,setExample]=useState<Example>('current');
+ if (currentRequest !== undefined) {
+  const row=decodeFundingObservation(currentRequest,'tenant');
+  const proofLabels={ABSENT:'PERMITTED_WITHOUT_PROOF',UPLOADED:'SCAN_PENDING',AVAILABLE:'AVAILABLE',QUARANTINED:'QUARANTINED',EXPIRED:'expiredProof'} as const;
+  const approvalLabels={NONE:'approvalNone',PENDING:'approvalPending',APPROVED:'approvalGranted',REJECTED:'approvalRejected',EXPIRED:'approvalExpired',EXECUTED:'approvalExecuted'} as const;
+  return <section id="staff-funding-requests" aria-labelledby={heading} className="panel spaced-panel staff-funding">
+   <h2 id={heading}>{t('heading')}</h2>
+   {row?.review ? <><h3>{row.reference}</h3><StatusBadge label={t(row.status==='APPROVED'?'recorded':row.status)}/>
+    <dl className="reason-facts">
+     <div><dt>{t('kind')}</dt><dd>{t(row.kind)}</dd></div><div><dt>{t('requested')}</dt><dd>{formatMoney(row.amount,row.currency)}</dd></div>
+     <div><dt>{t('deadline')}</dt><dd><Time at={row.review.reviewSlaAt}/></dd></div>
+     <div><dt>{t('proof')}</dt><dd>{t(proofLabels[row.review.proof])}</dd></div>
+     <div><dt>{t('approvalState')}</dt><dd>{t(approvalLabels[row.review.approval])}</dd></div>
+    </dl><p>{t(row.posted?'posting':'noPosting')}</p></> : <Notice title={t('unavailable')}/>}
+  </section>;
+ }
  const source=view===undefined?staffFundingExamples[example]:view;
  const key=staffFundingAccess(source)&&Array.isArray(source.agents)?JSON.stringify([source.scope.tenant,source.scope.staff,source.scope.session,
   source.agents.map(a=>a&&[a.agent,a.account,a.alias]),view===undefined?example:null]):null;

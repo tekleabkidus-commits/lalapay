@@ -38,9 +38,11 @@ final readonly class OfflineWithdrawalDisposition
     public function __construct(string $scenario = 'paid')
     {
         $this->db = new OfflineProviderDatabase();
-        $this->journalId = 12;
+        $waiting = $scenario === 'held';
+        $this->journalId = $waiting ? 11 : 12;
         $this->amount = Money::of('10.01',Currency::ETB);
         $statuses = match ($scenario) {
+            'held' => [],
             'paid' => ['PAYOUT_CLAIMED','PROVIDER_CONFIRM_PENDING','CONFIRMED'],
             'claimed' => ['PAYOUT_CLAIMED'],
             'recovery' => ['PAYOUT_CLAIMED','PROVIDER_CONFIRM_PENDING','RECOVERY_PENDING'],
@@ -50,24 +52,29 @@ final readonly class OfflineWithdrawalDisposition
             'restoration' => ['CANCEL_PENDING','PROVIDER_RELEASE_PENDING'],
             default => throw new InvalidArgumentException('Unknown offline withdrawal scenario.'),
         };
-        $cancel = $statuses[0] === 'CANCEL_PENDING';
-        $unassigned = $scenario === 'cancelled-unassigned-player';
+        $cancel = ($statuses[0] ?? null) === 'CANCEL_PENDING';
+        $unassigned = $waiting || $scenario === 'cancelled-unassigned-player';
         $isPlayer = $scenario === 'cancelled-player' || $unassigned;
         $liveException = in_array($scenario,['live-unpaid','exception-restoration','exception-release-failed'],true);
         $method = !$cancel && !$liveException ? Method::Confirm : ($scenario === 'refunded-agent' ? Method::Refund : Method::Release);
-        $this->intent = new FinancialProviderIntent($this->db->tenant,3,$method,self::REFERENCE,'phase-a-key','pinned-payload');
+        $this->intent = $waiting ? new FinancialProviderIntent($this->db->tenant,3,Method::Hold,self::REFERENCE,'hold-key','hold-payload')
+            : new FinancialProviderIntent($this->db->tenant,3,$method,self::REFERENCE,'phase-a-key','pinned-payload');
         $this->prior = $liveException ? new WithdrawalPriorConfirmation(13,
             new FinancialProviderIntent($this->db->tenant,3,Method::Confirm,self::REFERENCE,'original-confirm','pinned-confirm')) : null;
         $this->install();
-        $status = end($statuses);
+        $status = $waiting ? 'PLAYER_BALANCE_HELD' : end($statuses);
         $terminal = in_array($status,['CONFIRMED','CANCELLED','EXCEPTION_RESOLVED_UNPAID'],true);
         $success = in_array($status,['CONFIRMED','CANCELLED'],true);
         $exception = in_array($status,['EXCEPTION_REVIEW','EXCEPTION_RESOLVED_UNPAID'],true);
         $request = [7,41,55,57,3,self::REFERENCE,'10.01','ETB',4,$status,$unassigned ? 0 : 1,0,3,'hold-ref',
-            $cancel ? null : 81,$success ? 'final-ref' : null,$cancel && !$isPlayer ? 1 : null,
+            $cancel || $waiting ? null : 81,$success ? 'final-ref' : null,$cancel && !$isPlayer ? 1 : null,
             $exception ? ($liveException ? 'LIVE_CONFIRM_REJECTED' : 'LAPSED_OR_NOT_FOUND') : null,$status === 'EXCEPTION_RESOLVED_UNPAID' ? 1 : 0,null,
             self::at(0),self::at(7),$terminal ? self::at(7) : null];
         $this->db->store('INSERT INTO public.withdrawal_requests VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)',$request);
+        if ($waiting) {
+            $this->db->store('ALTER TABLE public.withdrawal_requests ADD COLUMN hold_expires_at TEXT');
+            $this->db->store('UPDATE public.withdrawal_requests SET hold_expires_at=?,updated_at=? WHERE tenant_id=7 AND id=41',[self::at(15),self::at(2)]);
+        }
         if (!$unassigned) {
             $this->db->store('INSERT INTO public.withdrawal_assignments VALUES (7,41,1,21,?,?,?)',
             [self::at(3),$cancel && ($terminal || $isPlayer) ? self::at($isPlayer ? 5 : 7) : null,
@@ -82,14 +89,16 @@ final readonly class OfflineWithdrawalDisposition
                 [self::REFERENCE,self::at(6),self::at(5)]);
             $journalStatus = match ($scenario) { 'live-unpaid'=>'SUCCESS', 'exception-restoration'=>'AMBIGUOUS', default=>'FAILED' };
         }
-        $this->db->store('INSERT INTO public.provider_operations VALUES (12,7,3,?,?,?,?,?,?,?,?,?)',
-            [$method->value,self::REFERENCE,'phase-a-key','pinned-payload',$journalStatus,$journalStatus === 'SUCCESS' ? 'final-ref' : null,
-            $journalStatus === 'PENDING' ? 0 : 1,$journalStatus === 'PENDING' ? null : self::at($liveException ? 7 : 6),self::at($liveException ? 7 : 5)]);
+        if (!$waiting) {
+            $this->db->store('INSERT INTO public.provider_operations VALUES (12,7,3,?,?,?,?,?,?,?,?,?)',
+                [$method->value,self::REFERENCE,'phase-a-key','pinned-payload',$journalStatus,$journalStatus === 'SUCCESS' ? 'final-ref' : null,
+                $journalStatus === 'PENDING' ? 0 : 1,$journalStatus === 'PENDING' ? null : self::at($liveException ? 7 : 6),self::at($liveException ? 7 : 5)]);
+        }
         if ($cancel) {
             $this->db->store('INSERT INTO public.withdrawal_reason_snapshots VALUES (71,7,41,?,?,1,?,?,?,?,?,?)',
                 [$unassigned ? 0 : 1,$isPlayer ? 'PLAYER_CANCELLED_SYSTEM' : 'BANK_NOT_SUPPORTED',$isPlayer ? 'PLAYER_DETAILS' : 'PAYMENT_METHOD',
                 'CANCEL','NONE',$isPlayer ? 'PLAYER' : 'AGENT',$isPlayer ? 57 : 21,$isPlayer ? null : 1]);
-        } else {
+        } elseif (!$waiting) {
             $this->db->store("INSERT INTO public.external_transaction_refs VALUES (81,7,'WITHDRAWAL_PAYOUT',41,?,?,?)",
                 [$status === 'CONFIRMED' ? 'SUCCESSFUL' : ($status === 'EXCEPTION_RESOLVED_UNPAID' ? 'TERMINAL_FAILED' : 'ACTIVE'),self::at(5),self::at($terminal ? 7 : 5)]);
         }
@@ -148,7 +157,6 @@ final readonly class OfflineWithdrawalDisposition
     {
         $this->db->pdo->exec(<<<'SQL'
             PRAGMA query_only=OFF;
-            ALTER TABLE public.provider_operations ADD COLUMN created_at TEXT;
             CREATE TABLE public.withdrawal_requests (tenant_id INTEGER,id INTEGER,checkout_session_id INTEGER,player_ref_id INTEGER,integration_id INTEGER,reference TEXT,
                 amount TEXT,currency TEXT,payment_method_id INTEGER,status TEXT,assignment_version INTEGER,redirect_count INTEGER,max_reassignments INTEGER,provider_hold_ref TEXT,
                 payout_external_ref_id INTEGER,provider_finality_ref TEXT,agent_confirmed_unpaid INTEGER,hold_disposition TEXT,resolved_by_staff INTEGER,frozen_at TEXT,
