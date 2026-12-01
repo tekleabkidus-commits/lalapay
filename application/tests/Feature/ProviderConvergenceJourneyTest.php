@@ -133,7 +133,7 @@ final class ProviderConvergenceJourneyTest extends TestCase
 
         $inbox = new TenantCallbackInboxReader($db->snapshot);
         $content = new CallbackFinancialContent($credit, 'DP-1', 'bound-player');
-        $event = "INSERT OR IGNORE INTO public.inbound_provider_callbacks VALUES (7,3,'evt-3','credit','digest',1,'2026-09-01T23:59:59Z',NULL,NULL)";
+        $event = "INSERT OR IGNORE INTO public.inbound_provider_callbacks (tenant_id,integration_id,provider_event_ref,event_type,body_digest,signature_valid,received_at,processed_at,processing_result) VALUES (7,3,'evt-3','credit','digest',1,'2026-09-01T23:59:59Z',NULL,NULL)";
         self::assertSame(1, $db->store($event));
         self::assertSame(0, $db->store($event));
         self::assertSame(Callback::Contradiction, $inbox->reviewFinancialContent($intent, $content, 'evt-3','credit','digest',
@@ -155,10 +155,10 @@ final class ProviderConvergenceJourneyTest extends TestCase
             INSERT INTO public.transaction_state_events VALUES
                 (7,7,'DEPOSIT',2,'RECOVERY_PENDING','CONFIRMED',NULL,'2026-09-02T00:00:00Z','PROVIDER',NULL);
             UPDATE public.deposit_requests SET status='CONFIRMED',finalized_at='2026-09-02T00:00:00Z',provider_finality_ref='ref-3';
-            INSERT INTO public.agent_float_ledger_entries VALUES (7,88,4,8,'DP-1','DEPOSIT_DEBIT','-10.01','ETB',NULL,NULL);
+            INSERT INTO public.agent_float_ledger_entries VALUES (7,88,4,8,'DP-1','DEPOSIT_DEBIT','-10.01','ETB',NULL,NULL,'2026-09-02T00:00:00Z');
             UPDATE public.float_holds SET status='CONVERTED',converted_ledger_entry_id=88;
             UPDATE public.inbound_provider_callbacks SET processed_at='2026-09-02T00:00:00Z',processing_result='PROCESSED';
-            INSERT INTO public.outbox_messages VALUES (7,'70000000-0000-4000-8000-000000000003','deposit.confirmed','deposit',2,3,1,
+            INSERT INTO public.outbox_messages (tenant_id,event_id,event_type,resource_type,resource_id,resource_version,schema_version,status,attempt_count,created_at,available_at,published_at) VALUES (7,'70000000-0000-4000-8000-000000000003','deposit.confirmed','deposit',2,3,1,
                 'PENDING',0,'2026-09-02T00:00:00Z','2026-09-02T00:00:00Z',NULL);
             COMMIT;
             PRAGMA query_only=ON;

@@ -70,7 +70,7 @@ final class ProviderRecoverySchedulingTest extends TestCase
     {
         $db = new OfflineProviderDatabase();
         $id = '70000000-0000-4000-8000-000000000002';
-        $db->store("INSERT INTO public.outbox_messages VALUES (7,?,'deposit.confirmed','deposit',2,3,1,'FAILED',1,'2026-09-01T00:00:00Z','2026-09-02T00:00:00Z',NULL)",[$id]);
+        $db->store("INSERT INTO public.outbox_messages (tenant_id,event_id,event_type,resource_type,resource_id,resource_version,schema_version,status,attempt_count,created_at,available_at,published_at) VALUES (7,?,'deposit.confirmed','deposit',2,3,1,'FAILED',1,'2026-09-01T00:00:00Z','2026-09-02T00:00:00Z',NULL)",[$id]);
         $read = new TenantOutboxReader($db->snapshot);
         $failed = $read->observe($db->tenant,$id);
         self::assertNotNull($failed);

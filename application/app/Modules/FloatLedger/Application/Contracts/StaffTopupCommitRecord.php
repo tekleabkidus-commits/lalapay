@@ -8,8 +8,7 @@ use App\Modules\FloatLedger\Domain\ValueObjects\LedgerMovement;
 
 /**
  * Projection of a primary readback by permanent reference, separate from a proposed write set.
- * The eventual owner reader must bind the UUID to its posted ledger row and verify the paired
- * audit/outbox identities and payloads for that row before supplying verified side-effect evidence.
+ * The effect reader must independently verify the private audit and paired outbox rows.
  */
 final readonly class StaffTopupCommitRecord
 {

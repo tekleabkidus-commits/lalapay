@@ -17,5 +17,7 @@ interface JournalIntent
 
     public function isWithdrawalConfirmation(): bool;
 
+    public function sharesIdempotencyKey(self $other): bool;
+
     public function hasTransactionReference(string $reference): bool;
 }

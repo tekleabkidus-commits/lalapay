@@ -52,6 +52,22 @@ final readonly class TenantReadSnapshot
         return $result;
     }
 
+    /** Require the caller's existing tenant-bound read snapshot before an owner contributes evidence to it. */
+    public function assertActive(Connection $primary, TenantId $tenant): void
+    {
+        $this->context->assertBinding($tenant);
+        if ($primary !== $this->connection) {
+            throw new LogicException('Owner read requires its bound primary connection.');
+        }
+        $pdo = $primary->getPdo();
+        if ($pdo->getAttribute(PDO::ATTR_ERRMODE) !== PDO::ERRMODE_EXCEPTION) {
+            throw new LogicException('Tenant observation requires database errors to throw.');
+        }
+        $this->assertReadTransaction($pdo);
+        $this->requireConsistentReads($pdo, $tenant);
+        $this->context->assertBinding($tenant);
+    }
+
     private function assertReadTransaction(PDO $pdo): void
     {
         if ($this->connection->getPdo() !== $pdo || !$pdo->inTransaction() || $this->connection->transactionLevel() !== 1) {

@@ -11,4 +11,5 @@ enum WithdrawalCreditAssessment
     case NormalCreditMatched;
     case LateSuccessWithLapsedExceptionCredit;
     case PriorFailureUnverified;
+    case LateSuccessWithLinkedFailedConfirmation;
 }

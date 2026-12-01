@@ -34,7 +34,7 @@ final class RoutedCreditReconciliationTest extends TestCase
             INSERT INTO public.provider_operations VALUES (8,7,3,'creditPlayer','DP-1','key','hash','SUCCESS','success-ref',1,'2026-09-01T11:59:00Z');
             INSERT INTO public.agent_float_accounts VALUES (7,4,21,'ETB');
             INSERT INTO public.float_holds VALUES (7,'DEPOSIT',2,4,'90071992547409.93','CONVERTED',88);
-            INSERT INTO public.agent_float_ledger_entries VALUES (7,88,4,8,'DP-1','DEPOSIT_DEBIT','-90071992547409.93','ETB',NULL,NULL);
+            INSERT INTO public.agent_float_ledger_entries VALUES (7,88,4,8,'DP-1','DEPOSIT_DEBIT','-90071992547409.93','ETB',NULL,NULL,'2026-09-01T12:00:00Z');
             PRAGMA query_only=ON;
             SQL);
         $this->review = new RoutedCreditReconciliation($this->db->snapshot, new TenantProviderJournalReader($this->db->connection, $this->db->context),
@@ -69,6 +69,8 @@ final class RoutedCreditReconciliationTest extends TestCase
 
     public static function mismatches(): iterable
     {
+        yield 'ledger event differs from finality' => ["UPDATE public.agent_float_ledger_entries SET created_at='2026-09-01T12:00:00.000001Z'"];
+        yield 'ledger event has no offset' => ["UPDATE public.agent_float_ledger_entries SET created_at='2026-09-01T12:00:00'"];
         yield 'journal only' => ['DELETE FROM public.agent_float_ledger_entries'];
         yield 'ledger without success' => ["UPDATE public.provider_operations SET status='AMBIGUOUS', provider_ref=NULL"];
         yield 'entry belongs to another journal' => ['UPDATE public.agent_float_ledger_entries SET provider_operation_id=86'];

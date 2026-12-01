@@ -24,6 +24,11 @@ final readonly class SealedEvidenceVersion
         }
     }
 
+    public function digest(): string
+    {
+        return $this->sha256;
+    }
+
     public function matches(self $other): bool
     {
         return $this->tenant->value === $other->tenant->value

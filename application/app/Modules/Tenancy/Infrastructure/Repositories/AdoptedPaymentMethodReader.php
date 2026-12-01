@@ -7,12 +7,13 @@ namespace App\Modules\Tenancy\Infrastructure\Repositories;
 use App\Kernel\Tenancy\TenantContext;
 use App\Modules\Tenancy\Domain\Models\AdoptedPaymentMethod;
 use App\Modules\Tenancy\Application\Contracts\SeedObservation;
+use App\Modules\Tenancy\Application\Contracts\DepositMethodRead;
 use App\Modules\Tenancy\Application\Contracts\TenantSeedIntent;
 use App\Kernel\Tenancy\TenantId;
 use Illuminate\Database\Connection;
 use UnexpectedValueException;
 
-final readonly class AdoptedPaymentMethodReader
+final readonly class AdoptedPaymentMethodReader implements DepositMethodRead
 {
     public function __construct(private Connection $connection, private TenantContext $context) {}
 
@@ -38,6 +39,16 @@ final readonly class AdoptedPaymentMethodReader
             $tenant, $tenantMethodId, $row->code, $this->flag($row->deposit_enabled),
             $this->flag($row->withdrawal_enabled), $this->flag($row->maintenance),
         );
+    }
+
+    public function enabledForDeposit(Connection $primary, TenantId $tenant, int $tenantMethodId): bool
+    {
+        $this->context->assertBinding($tenant);
+        if ($primary !== $this->connection || $tenantMethodId < 1) {
+            return false;
+        }
+        $method = $this->find($tenantMethodId);
+        return $method !== null && $method->depositEnabled && !$method->maintenance;
     }
 
     /** Compare required catalog identities with the tenant's persisted adoption skeleton on the caller's snapshot. */

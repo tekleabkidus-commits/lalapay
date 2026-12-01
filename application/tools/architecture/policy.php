@@ -96,6 +96,8 @@ return [
         'pending_reversals',
         'deposit_requests',
         'deposit_assignments',
+        'deposit_payment_account_snapshots',
+        'deposit_payment_submissions',
         'deposit_customization_metadata',
         'manual_deposits',
         'withdrawal_requests',
@@ -157,6 +159,8 @@ return [
         'obligation_evaluation_runs' => 'FloatLedger',
         'deposit_requests' => 'Deposits',
         'deposit_assignments' => 'Deposits',
+        'deposit_payment_account_snapshots' => 'Deposits', // database/04 §4.2 and domains/07 §5.2
+        'deposit_payment_submissions' => 'Deposits', // database/04 §4.3 and domains/07 §5.4
         'deposit_customization_metadata' => 'CustomizedDeposits',
         'manual_deposits' => 'ManualDeposits',
         'withdrawal_requests' => 'Withdrawals',

@@ -16,7 +16,9 @@ describe('self-only agent portal', () => {
   it('reads the four verified own amounts and approved version in a permitted suspended session', () => {
     const markup = render(viewer,east);
     for (const text of ['73.51','61.01','10.00','2.50','version 2','suspended']) expect(markup).toContain(text);
-    expect(Object.keys(east).sort()).toEqual(['source','realm','scope','lifecycle','float','paymentVersion','postedTransfers'].sort());
+    expect(Object.keys(east).sort()).toEqual(['source','realm','scope','lifecycle','float','paymentVersion','postedTransfers','pendingDeposits'].sort());
+    expect(markup).toContain('DP-01M2QJ2WP00000000000000001');
+    expect(markup).not.toContain('987.50');
     expect(markup).not.toMatch(/AG-EAST-PARENT|Ambiguous|<button|<select/);
   });
   it('shows the posted own debit and own historical balance without exposing the other party’s leg', () => {

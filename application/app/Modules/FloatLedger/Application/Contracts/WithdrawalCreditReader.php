@@ -13,5 +13,6 @@ interface WithdrawalCreditReader
 {
     public function inspect(
         Connection $db, TenantId $tenant, string $reference, int $agentId, int $successJournalId, Money $amount, DateTimeImmutable $finalizedAt,
+        ?int $expectedFailedJournalId = null,
     ): WithdrawalCreditEvidence;
 }

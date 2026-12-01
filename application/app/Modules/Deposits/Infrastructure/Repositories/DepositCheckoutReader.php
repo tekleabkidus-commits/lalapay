@@ -18,7 +18,7 @@ final readonly class DepositCheckoutReader
     {
         $this->context->assertBinding($tenant);
         $rows = $primary->select(<<<'SQL'
-            SELECT 'DEPOSIT' AS direction, tenant_id, integration_id, player_ref_id, currency, status,
+            SELECT 'DEPOSIT' AS direction, id, tenant_id, integration_id, player_ref_id, currency, status,
                 requested_amount AS amount, created_at, updated_at FROM public.deposit_requests
             WHERE tenant_id = ? AND checkout_session_id = ? LIMIT 2
             SQL, [$tenant->value, $sessionId], false);

@@ -22,6 +22,7 @@ final readonly class WithdrawalCreditEffectReader implements WithdrawalCreditRea
 
     public function inspect(
         Connection $db, TenantId $tenant, string $reference, int $agentId, int $successJournalId, Money $amount, DateTimeImmutable $finalizedAt,
+        ?int $expectedFailedJournalId = null,
     ): Evidence {
         $this->context->assertBinding($tenant);
         if ($db->transactionLevel() !== 1 || !$db->getPdo()->inTransaction()) {
@@ -38,10 +39,10 @@ final readonly class WithdrawalCreditEffectReader implements WithdrawalCreditRea
                     WHERE unique_account.tenant_id = a.tenant_id AND unique_account.agent_id = a.agent_id) AS agent_accounts
             FROM public.agent_float_ledger_entries l LEFT JOIN public.agent_float_accounts a
               ON a.tenant_id = l.tenant_id AND a.id = l.float_account_id
-            WHERE l.tenant_id = ? AND (l.provider_operation_id = ? OR
+            WHERE l.tenant_id = ? AND (l.provider_operation_id = ? OR l.provider_operation_id = ? OR
                (l.transaction_reference = ? AND l.entry_type IN ('WITHDRAWAL_CREDIT','WITHDRAWAL_EXCEPTION_CREDIT')))
             LIMIT 2
-            SQL, [$tenant->value, $successJournalId, $reference], false);
+            SQL, [$tenant->value, $successJournalId, $expectedFailedJournalId, $reference], false);
         $this->context->assertBinding($tenant);
         $entry = $rows[0] ?? null;
         if (count($rows) !== 1 || $entry === null || $entry->transaction_reference !== $reference
@@ -66,8 +67,15 @@ final readonly class WithdrawalCreditEffectReader implements WithdrawalCreditRea
             return Evidence::ExceptionWithoutPriorJournal;
         }
 
-        return self::positiveId($entry->provider_operation_id) && (int) $entry->provider_operation_id !== $successJournalId
-            ? Evidence::ExceptionWithPriorJournal : Evidence::Inconsistent;
+        if (!self::positiveId($entry->provider_operation_id) || (int) $entry->provider_operation_id === $successJournalId) {
+            return Evidence::Inconsistent;
+        }
+        if ($expectedFailedJournalId === null) {
+            return Evidence::ExceptionWithPriorJournal;
+        }
+
+        return (int) $entry->provider_operation_id === $expectedFailedJournalId
+            ? Evidence::ExceptionWithMatchedPriorJournal : Evidence::Inconsistent;
     }
 
     private static function positiveId(mixed $id): bool

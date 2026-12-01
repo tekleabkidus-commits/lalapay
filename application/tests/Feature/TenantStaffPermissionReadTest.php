@@ -11,6 +11,8 @@ use App\Modules\Authorization\Domain\ValueObjects\ApprovalBinding;
 use App\Modules\Authorization\Infrastructure\Repositories\TenantApprovalSubjectReader;
 use DateTimeImmutable;
 use App\Kernel\Tenancy\TenantId;
+use App\Modules\Tenancy\Application\Contracts\ActivationStaffCoverage;
+use App\Modules\Tenancy\Domain\Rules\ActivationReadiness;
 use App\Modules\Authorization\Domain\ValueObjects\TenantPermissionCeiling;
 use App\Modules\Authorization\Domain\ValueObjects\TenantStaffPermission;
 use App\Modules\Authorization\Infrastructure\Repositories\CurrentTenantStaffPermissions;
@@ -86,6 +88,57 @@ final class TenantStaffPermissionReadTest extends TestCase
     {
         return static fn (Connection $db, TenantId $tenant): TenantPermissionCeiling =>
             new TenantPermissionCeiling($tenant, ['agents.view', 'float_transfers.correct', 'settings.features.edit']);
+    }
+
+    public function test_tenant_activation_coverage_counts_current_distinct_eligible_holders_for_each_core_action(): void
+    {
+        $keys = [...ActivationStaffCoverage::CORE_DUAL, 'emergency.activate'];
+        $this->writer->exec("UPDATE tenant_users SET mfa_enrolled=1 WHERE id=2;
+            INSERT INTO tenant_users VALUES (5,7,'ACTIVE',0);
+            INSERT INTO user_roles VALUES ('TENANT',2,10),('TENANT',3,10),('TENANT',4,10)");
+        $perm = $this->writer->prepare('INSERT INTO permissions VALUES (?,?,0)');
+        foreach ($keys as $offset => $key) {
+            $id = 10 + $offset;
+            $perm->execute([$id, $key]);
+            $this->writer->exec("INSERT INTO platform_grant_boundaries VALUES ($id)");
+            if ($key === 'emergency.activate') {
+                $this->writer->exec("INSERT INTO user_permission_overrides VALUES ('TENANT',5,$id,'ALLOW')");
+            } else {
+                $this->writer->exec("INSERT INTO role_permissions VALUES (10,$id)");
+            }
+        }
+        $identity = new CurrentTenantStaff($this->context);
+        $grants = $this->reader(fn () => new TenantPermissionCeiling($this->tenant, $keys));
+        $coverage = $grants->activationCoverage($identity->enrollments(...), 3);
+        self::assertNotNull($coverage);
+        self::assertTrue($coverage->hasEmergencyActivator);
+        foreach (ActivationStaffCoverage::CORE_DUAL as $key) {
+            self::assertSame([1,2], $coverage->activeMfaHolders[$key]);
+        }
+        self::assertSame(['seed_verification'], ActivationReadiness::withObservedStaff($this->tenant,false,true,true,$coverage)->outstanding());
+        $this->writer->exec("INSERT INTO user_permission_overrides VALUES ('TENANT',2,14,'DENY')");
+        $changed = $grants->activationCoverage($identity->enrollments(...), 3);
+        self::assertSame(['withdrawals.resolve_post_payout_exception'],
+            ActivationReadiness::withObservedStaff($this->tenant,true,true,true,$changed)->outstanding());
+        $this->writer->exec('UPDATE tenant_users SET mfa_enrolled=0 WHERE id=1; DELETE FROM platform_grant_boundaries WHERE permission_id=15');
+        $changed = $grants->activationCoverage($identity->enrollments(...), 3);
+        self::assertFalse($changed->hasEmergencyActivator);
+        self::assertSame([2], $changed->activeMfaHolders['deposits.resolve_on_behalf_confirm']);
+        self::assertSame([], $changed->activeMfaHolders['withdrawals.resolve_post_payout_exception']);
+        self::assertNull($this->reader(null)->activationCoverage($identity->enrollments(...), 3));
+        self::assertNull($this->reader(fn () => new TenantPermissionCeiling(TenantId::fromInt(7), $keys))->activationCoverage($identity->enrollments(...),3));
+        $this->context->clear();
+        $rebound = $this->context->bind(7);
+        self::assertSame(['emergency.activate',...ActivationStaffCoverage::CORE_DUAL],
+            ActivationReadiness::withObservedStaff($rebound,true,true,true,$coverage)->outstanding());
+    }
+
+    public function test_incomplete_active_identity_inventory_never_certifies_activation_coverage(): void
+    {
+        $grants = $this->reader($this->fixtureCeiling());
+        $readIds = (new CurrentTenantStaff($this->context))->enrollments(...);
+        $this->expectException(\LengthException::class);
+        $grants->activationCoverage($readIds, 1);
     }
 
     public function test_approval_matches_subject_and_current_actor_prerequisites_on_one_snapshot(): void

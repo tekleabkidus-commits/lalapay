@@ -13,6 +13,7 @@ use App\Modules\FloatLedger\Application\Contracts\WithdrawalCreditReader;
 use App\Modules\ProviderIntegrations\Application\Contracts\JournalFinalityReader;
 use App\Modules\ProviderIntegrations\Application\Contracts\JournalIntent;
 use App\Modules\Withdrawals\Domain\ValueObjects\WithdrawalCreditAssessment as Assessment;
+use App\Modules\Withdrawals\Domain\ValueObjects\WithdrawalPriorConfirmation;
 use Illuminate\Database\Connection;
 use InvalidArgumentException;
 use UnexpectedValueException;
@@ -22,13 +23,13 @@ final readonly class WithdrawalCreditReconciliation
 {
     public function __construct(private TenantReadSnapshot $snapshot, private JournalFinalityReader $journal, private WithdrawalCreditReader $ledger) {}
 
-    public function inspect(int $withdrawalId, int $journalId, JournalIntent $intent, int $playerRefId, Money $amount): Assessment
+    public function inspect(int $withdrawalId, int $journalId, JournalIntent $intent, int $playerRefId, Money $amount, ?WithdrawalPriorConfirmation $prior = null): Assessment
     {
         if (min($withdrawalId, $journalId, $playerRefId) < 1 || !$amount->isPositive() || !$intent->isWithdrawalConfirmation()) {
             throw new InvalidArgumentException('Expected a withdrawal confirmation identity.');
         }
 
-        return $this->snapshot->run(function (Connection $db, TenantId $tenant) use ($withdrawalId, $journalId, $intent, $playerRefId, $amount) {
+        return $this->snapshot->run(function (Connection $db, TenantId $tenant) use ($withdrawalId, $journalId, $intent, $playerRefId, $amount, $prior) {
             if ($tenant !== $intent->tenantBinding()) {
                 throw new InvalidArgumentException('Withdrawal review requires its current tenant binding.');
             }
@@ -55,6 +56,12 @@ final readonly class WithdrawalCreditReconciliation
                 return Assessment::ConflictingEvidence;
             }
 
+            if ($prior !== null && ($row->status !== 'EXCEPTION_RESOLVED_CREDIT_AGENT' || $prior->journalId === $journalId
+                || $prior->intent->tenantBinding() !== $tenant || $prior->intent->integration() !== $intent->integration()
+                || !$prior->intent->hasTransactionReference($row->reference) || $prior->intent->sharesIdempotencyKey($intent))) {
+                return Assessment::ConflictingEvidence;
+            }
+
             try {
                 $finalizedAt = StoredInstant::parse($row->finalized_at);
                 if (!Money::fromWire(['amount' => $row->amount, 'currency' => $row->currency])->equals($amount)) {
@@ -67,7 +74,20 @@ final readonly class WithdrawalCreditReconciliation
                 if (!$journal->isSuccessful() || !$journal->matchesResourceFinalityRef) {
                     return Assessment::ConflictingEvidence;
                 }
-                $effect = $this->ledger->inspect($db, $tenant, $row->reference, (int) $row->agent_id, $journalId, $amount, $finalizedAt);
+                $effect = $this->ledger->inspect($db, $tenant, $row->reference, (int) $row->agent_id, $journalId, $amount, $finalizedAt, $prior?->journalId);
+                if ($prior !== null) {
+                    if ($effect !== Evidence::ExceptionWithMatchedPriorJournal || $row->hold_disposition === null) {
+                        return Assessment::ConflictingEvidence;
+                    }
+                    $failure = $this->journal->finality($db, $tenant, $prior->journalId, $prior->intent, null);
+                    if ($failure === null) {
+                        return Assessment::PriorFailureUnverified;
+                    }
+                    $lastAttemptAt = $failure->lastAttemptAt();
+
+                    return $failure->isFailed() && $lastAttemptAt !== null && $lastAttemptAt <= $finalizedAt
+                        ? Assessment::LateSuccessWithLinkedFailedConfirmation : Assessment::ConflictingEvidence;
+                }
             } catch (UnexpectedValueException|InvalidArgumentException) {
                 return Assessment::ConflictingEvidence;
             }

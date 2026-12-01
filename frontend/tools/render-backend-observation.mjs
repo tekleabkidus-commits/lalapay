@@ -10,14 +10,16 @@ const surface = process.argv[3] ?? 'agent';
 const titles = {agent:'Tenant Backoffice · Agent profile',company:'SaaS Administration · Company profile',
   self:'Agent Portal · Own account','player-deposit':'Player Checkout · Deposit','player-withdrawal':'Player Checkout · Withdrawal'};
 if (!Object.hasOwn(titles,surface)) throw new Error('Unknown offline observation surface.');
+const example = process.argv[4] ?? 'status';
+if (example !== 'status' && !(surface === 'player-deposit' && ['receipt','submitted','expired','not-found'].includes(example))) throw new Error('Unknown read example.');
 const selected = tenant === 'east' ? 'DEMO-TENANT-001' : 'DEMO-TENANT-002';
 const producer = fileURLToPath(new URL('../../application/tests/Fixtures/emit-offline-agent-observation.php', import.meta.url));
-const observation = JSON.parse(execFileSync('php', [producer, tenant, surface], {encoding: 'utf8'}));
+const observation = JSON.parse(execFileSync('php', [producer, tenant, surface, example], {encoding: 'utf8'}));
 
 // This viewer is a local test input independent of the producer. Its grants only exercise display paths.
 const context = {tenant:selected, agent: 'AG-EXAMPLE', staff: 'local-reviewer', session: 'offline-session', revision: 1,
   asOf: '2026-12-01T00:00:00Z', realm: 'tenant', current: true,
-  grants: ['agents.view', 'settings.financial.view', 'agent_payment_accounts.view', 'agents.view_balance', 'float_transfers.view', 'integrations.logs.view', 'deposits.view']};
+  grants: ['agents.view', 'settings.financial.view', 'agent_payment_accounts.view', 'agents.view_balance', 'float_transfers.view', 'integrations.logs.view', 'deposits.view','deposits.view_pending','settings.features.edit']};
 const root = fileURLToPath(new URL('../', import.meta.url));
 const vite = await createServer({root, configFile: false, appType: 'custom', logLevel: 'error',
   server: {middlewareMode: true, hmr: false, watch: null}});
@@ -25,18 +27,20 @@ try {
   let content;
   if (surface === 'company') {
     const {OfflineCompanyProfile} = await vite.ssrLoadModule('/apps/saas-admin/src/CompanyDirectory.tsx');
-    const {OfflineSeedChecks} = await vite.ssrLoadModule('/apps/saas-admin/src/OfflineSeedChecks.tsx');
+    const {OfflineSeedChecks,OfflineCompanyFeature} = await vite.ssrLoadModule('/apps/saas-admin/src/OfflineSeedChecks.tsx');
     const stamp = {operator:'local-company-reviewer', revision:'local-1', observedAt:context.asOf};
     const viewer = {...stamp, realm:'saas', session:'offline-company-session', fresh:true,
       companyAccess:{...stamp, list:true, visible:[selected], profiles:[selected]},
-      onboardingAccess:{...stamp,session:'offline-company-session',tenant:selected}};
+      onboardingAccess:{...stamp,session:'offline-company-session',tenant:selected},
+      featureAccess:{...stamp,session:'offline-company-session',tenant:selected,grant:'saas.feature_boundaries.manage'}};
     content = createElement('main', null, createElement('h1', null, 'Offline company observation'),
       createElement('p', null, 'Synthetic records read from an isolated SQLite database.'),
       createElement(OfflineCompanyProfile, {viewer, selected, observation}),
-      createElement(OfflineSeedChecks, {viewer, selected, observation}));
+      createElement(OfflineSeedChecks, {viewer, selected, observation}),
+      createElement(OfflineCompanyFeature, {viewer,selected,observation}));
   } else if (surface.startsWith('player-')) {
     const {OfflineCheckout} = await vite.ssrLoadModule('/apps/iframe-checkout/src/OfflineCheckout.tsx');
-    const viewer = {realm:'player',current:true,tenant:selected,session:'local-'+tenant+'-'+surface,
+    const viewer = {realm:'player',current:true,tenant:selected,session:'local-'+tenant+'-'+surface+(example === 'status' ? '' : '-'+example),
       direction:surface === 'player-deposit' ? 'DEPOSIT' : 'WITHDRAWAL',revision:1,asOf:'2026-12-01T00:00:00Z'};
     content = createElement(OfflineCheckout, {viewer, observation});
   } else if (surface === 'self') {

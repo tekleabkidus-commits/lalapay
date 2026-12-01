@@ -2,6 +2,19 @@
 
 declare(strict_types=1);
 
+use App\Modules\CustomizedDeposits\Infrastructure\Repositories\ReceiptCustomizationReader;
+use App\Modules\Deposits\Infrastructure\Repositories\PlayerDepositReceiptReader;
+use App\Modules\Deposits\Infrastructure\Repositories\PlayerDepositWindowReader;
+use App\Modules\Deposits\Infrastructure\Repositories\RoutedDepositTimelineReader;
+use App\Modules\Audit\Infrastructure\Repositories\RecordedPaymentEventReader;
+use App\Modules\Deposits\Infrastructure\Repositories\RoutedCreditReconciliation;
+use App\Modules\FloatLedger\Infrastructure\Repositories\RoutedDepositDebitReader;
+use App\Kernel\Shared\Money\Money;
+use App\Modules\Deposits\Infrastructure\Repositories\AgentPendingDepositReader;
+use App\Modules\FeatureToggles\Infrastructure\Repositories\DatabaseFeatureGate;
+use App\Modules\FeatureToggles\Application\Contracts\FeatureDependencies;
+use App\Modules\FeatureToggles\Application\Contracts\FeatureKey;
+use App\Kernel\Tenancy\TenantId;
 use App\Kernel\Clock\StoredInstant;
 use App\Modules\Reporting\Infrastructure\Repositories\StoredDayWindowReader;
 use App\Modules\CustomizedDeposits\Infrastructure\Repositories\DepositCapHistoryReader;
@@ -90,9 +103,28 @@ if ($surface === 'company') {
 } elseif ($surface === 'agent') {
     $pdo->exec(file_get_contents(__DIR__.'/offline-deposit-cap.sql'));
 }
+if (in_array($surface, ['company','agent'], true)) {
+    $pdo->exec(file_get_contents(__DIR__.'/offline-tenant-feature.sql'));
+}
+if (in_array($surface, ['agent','self'], true)) {
+    $pdo->exec(file_get_contents(__DIR__.'/offline-pending-work.sql'));
+}
 $at = new DateTimeImmutable('2026-12-01T00:00:00Z');
 if (str_starts_with($surface, 'player-')) {
     $pdo->exec(file_get_contents(__DIR__.'/offline-checkout.sql'));
+    $exampleState = $argv[3] ?? 'status';
+    if (!in_array($exampleState, ['status','receipt','submitted','expired','not-found'], true) || ($exampleState !== 'status' && $surface !== 'player-deposit')) {
+        throw new InvalidArgumentException('Unknown player observation.');
+    }
+    if ($exampleState === 'receipt') {
+        $pdo->exec(file_get_contents(__DIR__.'/offline-checkout-receipt.sql'));
+    }
+    if (in_array($exampleState,['submitted','expired','not-found'],true)) {
+        $pdo->exec(file_get_contents(__DIR__.'/offline-checkout-window.sql'));
+        if ($exampleState !== 'submitted') {
+            $pdo->exec(file_get_contents(__DIR__.'/offline-checkout-window-'.$exampleState.'.sql'));
+        }
+    }
     $seed = $pdo->prepare("INSERT INTO public.checkout_sessions VALUES (?,?,?,?,?,'CONSUMED','ETB',?,?,?)");
     foreach (['east' => 1, 'west' => 2] as $example => $owner) {
         foreach (['DEPOSIT' => 1, 'WITHDRAWAL' => 2] as $direction => $number) {
@@ -115,13 +147,28 @@ if (str_starts_with($surface, 'player-')) {
     $context = new TenantContext();
     $context->bind((int) $rows[0]->tenant_id);
     $tenant = (new CurrentTenantRepository($db, $context))->current();
-    $observed = (new CheckoutStatusReader(new TenantReadSnapshot($db, $context), (new DepositCheckoutReader($context))->forSession(...), (new WithdrawalCheckoutReader($context))->forSession(...)))
-        ->observe((int) $rows[0]->id, $hash, $at);
+    $snapshot = new TenantReadSnapshot($db, $context);
+    $credits = new RoutedCreditReconciliation($snapshot, new TenantProviderJournalReader($db, $context), new RoutedDepositDebitReader($context));
+    $methods = new AdoptedPaymentMethodReader($db, $context);
+    $receipt = new PlayerDepositReceiptReader($snapshot, $credits, static fn ($primary, $bound, $methodId) =>
+        $methods->find($methodId)?->catalogCode, (new ReceiptCustomizationReader($snapshot))->matches(...));
+    // Expected original intent identity is supplied from a separate synthetic Phase-A input, never copied from the result row.
+    $attest = static function ($primary, $bound, $sessionId, $row, $cutoff) use ($receipt): ?array {
+        $intent = new FinancialProviderIntent($bound, 3, FinancialAdapterMethod::Credit, 'DP-EXAMPLE-A',
+            'expected-receipt-key', 'expected-receipt-payload');
+        return $receipt->forSession($primary, $bound, $sessionId, (int) $row->id, (int) $row->player_ref_id,
+            Money::fromWire(['amount'=>$row->amount, 'currency'=>$row->currency]),
+            Money::fromWire(['amount'=>'125.31','currency'=>'ETB']), 22, $intent, $cutoff);
+    };
+    $window = new PlayerDepositWindowReader($snapshot,new RoutedDepositTimelineReader($snapshot,new RecordedPaymentEventReader($context)),
+        require __DIR__.'/offline-checkout-window.php',require __DIR__.'/offline-checkout-window-funds.php');
+    $observed = (new CheckoutStatusReader($snapshot, (new DepositCheckoutReader($context))->forSession(...),
+        (new WithdrawalCheckoutReader($context))->forSession(...), $attest,$window->forSession(...)))->observe((int) $rows[0]->id, $hash, $at);
     echo json_encode($tenant === null || $observed === null ? null : [
         'source' => 'offline-checkout-v1', 'realm' => 'player', 'scope' => ['tenant' => $tenant->publicRef,
-            'session' => 'local-'.$argv[1].'-'.$surface, 'direction' => $observed['direction'], 'revision' => 1,
+            'session' => 'local-'.$argv[1].'-'.$surface.($exampleState === 'status' ? '' : '-'.$exampleState), 'direction' => $observed['direction'], 'revision' => 1,
             'asOf' => $at->format('Y-m-d\TH:i:s\Z')],
-        'status' => $observed['status'], 'requested' => $observed['requested'], 'currency' => $observed['currency'],
+        ...array_intersect_key($observed, array_flip(['status', 'requested', 'currency', 'credited', 'method', 'submittedAt', 'publicReference'])),
     ], JSON_THROW_ON_ERROR)."\n";
     exit;
 }
@@ -132,6 +179,13 @@ $binding = $context->bind($tenantId);
 $snapshot = new TenantReadSnapshot($db, $context);
 $tenant = (new CurrentTenantRepository($db, $context))->current();
 $settings = (new TenantSettingsHistory($db, $context))->at($at);
+$cancelFeature = null;
+if ($surface === 'company' || $surface === 'agent') {
+    $dependencies = new class implements FeatureDependencies {
+        public function metFor(TenantId $tenant, FeatureKey $key, ?int $agentId): bool { return false; }
+    };
+    $cancelFeature = (new DatabaseFeatureGate($db, $context, $dependencies))->playerCancellationConfiguration();
+}
 if ($surface === 'company') {
     if ($tenant === null || $settings === null) {
         throw new UnexpectedValueException('Required fixture company observation unavailable.');
@@ -152,7 +206,7 @@ if ($surface === 'company') {
         'source' => 'offline-company-sqlite-v1', 'realm' => 'saas', 'operator' => 'local-company-reviewer',
         'session' => 'offline-company-session', 'revision' => 'local-1', 'observedAt' => $at->format('Y-m-d\TH:i:s\Z'),
         'ref' => $tenant->publicRef, 'name' => $tenant->name, 'status' => $tenant->status->value,
-        'currency' => $tenant->operatingCurrency, 'timezone' => $settings->timezone->getName(), 'seedChecks' => $groups,
+        'currency' => $tenant->operatingCurrency, 'timezone' => $settings->timezone->getName(), 'seedChecks' => $groups, 'withdrawalCancelFeature' => $cancelFeature,
     ], JSON_THROW_ON_ERROR)."\n";
     exit;
 }
@@ -175,6 +229,7 @@ $balance = count($owned) === 1 ? (new LedgerReplayRepository($db, $context))->in
 $amounts = $balance === null ? null : ['currency' => 'ETB', 'ledger_balance' => $balance->ledgerBalance->toString(),
     'routing_exposure' => $balance->activeExposure->toString(), 'hard_hold' => $balance->activeHolds->toString(),
     'available_float' => $balance->available->toString()];
+$pendingDeposits = (new AgentPendingDepositReader($snapshot))->read($profile->agentId, $at, 20);
 $paymentVersion = $version === null ? null : ['method' => $method->catalogCode, 'number' => $version->versionNumber];
 if ($surface === 'self') {
     // This fixture's principal owns agent 4. The CLI never accepts a selected agent or an account identifier.
@@ -185,7 +240,7 @@ if ($surface === 'self') {
         'scope' => ['tenant' => $tenant->publicRef, 'agent' => $profile->publicReference,
             'session' => 'local-agent-session', 'account' => 'own-etb-account', 'revision' => 1,
             'asOf' => $at->format('Y-m-d\TH:i:s\Z')],
-        'lifecycle' => $profile->status->value, 'float' => $amounts, 'paymentVersion' => $paymentVersion, 'postedTransfers' => $legs,
+        'lifecycle' => $profile->status->value, 'float' => $amounts, 'paymentVersion' => $paymentVersion, 'postedTransfers' => $legs, 'pendingDeposits' => $pendingDeposits,
     ], JSON_THROW_ON_ERROR)."\n";
     exit;
 }
@@ -252,7 +307,7 @@ echo json_encode([
     'lineage' => $references === [] ? null : $references,
     'paymentVersion' => $paymentVersion,
     'float' => $amounts,
-    'tenantTransferPairs' => $pairs->name, 'historicalDepositCap' => $depositCap,
+    'tenantTransferPairs' => $pairs->name, 'pendingDeposits' => $pendingDeposits, 'withdrawalCancelFeature' => $cancelFeature, 'historicalDepositCap' => $depositCap,
     'providerJournal' => $journal?->value,
     'settings' => $settings === null ? null : ['currency' => $tenant->operatingCurrency, 'version' => $settings->version,
         'effectiveFrom' => $settings->effectiveFrom->setTimezone(new DateTimeZone('UTC'))->format('Y-m-d\TH:i:s.u\Z'),

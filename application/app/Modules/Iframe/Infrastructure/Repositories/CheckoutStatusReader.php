@@ -18,14 +18,18 @@ final readonly class CheckoutStatusReader
     /**
      * @param Closure(Connection, TenantId, int): (?array<int, stdClass>) $deposits
      * @param Closure(Connection, TenantId, int): (?array<int, stdClass>) $withdrawals
+     * @param null|Closure(Connection,TenantId,int,stdClass,DateTimeImmutable):(?array{credited:string,method:string}) $depositReceipt
+     * @param null|Closure(Connection,TenantId,int,stdClass,DateTimeImmutable):(?array{status:string,publicReference?:string,submittedAt?:string}) $depositWindow
      */
     public function __construct(
         private TenantReadSnapshot $snapshot,
         private Closure $deposits,
         private Closure $withdrawals,
+        private ?Closure $depositReceipt = null,
+        private ?Closure $depositWindow = null,
     ) {}
 
-    /** @return array{direction: string, status: string, requested: string, currency: string}|null */
+    /** @return array{direction: string, status: string, requested: string, currency: string, credited?:string, method?:string, publicReference?:string, submittedAt?:string}|null */
     public function observe(int $sessionId, string $sessionHash, DateTimeImmutable $at): ?array
     {
         if ($sessionId < 1 || $sessionHash === '') {
@@ -69,6 +73,19 @@ final readonly class CheckoutStatusReader
             if (!$created || !$updated || $created < $start || $updated < $created || $updated > $at) {
                 return null;
             }
+            if (!is_string($row->amount) || $row->amount === '0.00' || preg_match('/\A(?:0|[1-9]\d{0,15})\.\d{2}\z/', $row->amount) !== 1) {
+                return null;
+            }
+            if ($row->direction === 'DEPOSIT' && $row->status === 'CONFIRMED' && $this->depositReceipt !== null) {
+                $receipt = ($this->depositReceipt)($db, $tenant, $sessionId, $row, $at);
+                return $receipt === null ? null : ['direction'=>'DEPOSIT', 'status'=>'confirmed', 'requested'=>$row->amount,
+                    'currency'=>$row->currency, 'credited'=>$receipt['credited'], 'method'=>$receipt['method']];
+            }
+            if ($row->direction === 'DEPOSIT' && in_array($row->status,['PAYMENT_SUBMITTED','PAYMENT_NOT_FOUND','EXPIRED'],true)
+                && $this->depositWindow !== null) {
+                $window = ($this->depositWindow)($db,$tenant,$sessionId,$row,$at);
+                return $window === null ? null : ['direction'=>'DEPOSIT','requested'=>$row->amount,'currency'=>$row->currency,...$window];
+            }
             return self::projection($row);
         });
     }
@@ -76,9 +93,6 @@ final readonly class CheckoutStatusReader
     /** @return array{direction: string, status: string, requested: string, currency: string}|null */
     private static function projection(stdClass $row): ?array
     {
-        if (!is_string($row->amount) || $row->amount === '0.00' || preg_match('/\A(?:0|[1-9]\d{0,15})\.\d{2}\z/', $row->amount) !== 1) {
-            return null;
-        }
         $status = $row->direction === 'DEPOSIT' ? match ($row->status) {
             'PROVIDER_CREDIT_PENDING', 'RECOVERY_PENDING' => 'confirming',
             // The immutable account snapshot and its reveal authority are additional owners.

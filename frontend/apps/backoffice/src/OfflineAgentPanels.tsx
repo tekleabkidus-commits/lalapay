@@ -45,7 +45,14 @@ export function OfflineAgentPanels({context, observation, capDay, copyPack}: Pro
         ? <dl><dt>Consumption day</dt><dd>{capDay}</dd><dt>Retained amount</dt><dd>{read.historicalDepositCap.retained} ETB</dd>
           <dt>Assignments</dt><dd>{read.historicalDepositCap.assignmentCount}</dd></dl>
         : <p>Historical consumption unavailable</p>}</section>}
+    {canReadAgentAdmin(context,'agents.view') && canReadAgentAdmin(context,'deposits.view_pending') &&
+      <section><h2>Pending deposits for this agent</h2>{read?.pendingDeposits
+        ? read.pendingDeposits.length === 0 ? <p>No pending deposits</p> : <ul>{read.pendingDeposits.map(row =>
+          <li key={row.reference}>{row.reference} · {row.status === 'PAYMENT_SUBMITTED' ? 'Payment submitted' : 'Awaiting payment'} · {row.requested} ETB</li>)}</ul>
+        : <p>Assignment data unavailable</p>}</section>}
     <dl>
+      {canReadAgentAdmin(context,'settings.features.edit') && <><dt>Player withdrawal cancellation feature</dt>
+        <dd>{read?.withdrawalCancelFeature ? read.withdrawalCancelFeature.effective ? 'Effective' : 'Off' : 'Unavailable'}</dd></>}
       {canReadAgentAdmin(context, 'float_transfers.view') && <><dt>{t('transferPairs')}</dt>
         <dd>{read?.tenantTransferPairs ? t(read.tenantTransferPairs) : t('unavailable')}</dd></>}
       {canReadAgentAdmin(context, 'integrations.logs.view') && <><dt>{t('providerJournal')}</dt>

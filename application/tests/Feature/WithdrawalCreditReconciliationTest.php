@@ -11,6 +11,7 @@ use App\Modules\ProviderIntegrations\Domain\ValueObjects\FinancialProviderIntent
 use App\Modules\ProviderIntegrations\Infrastructure\Repositories\TenantProviderJournalReader;
 use App\Modules\Withdrawals\Domain\ValueObjects\WithdrawalCreditAssessment as Assessment;
 use App\Modules\Withdrawals\Infrastructure\Repositories\WithdrawalCreditReconciliation;
+use App\Modules\Withdrawals\Domain\ValueObjects\WithdrawalPriorConfirmation;
 use InvalidArgumentException;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
@@ -86,6 +87,54 @@ final class WithdrawalCreditReconciliationTest extends TestCase
         $this->db->store("INSERT INTO public.agent_float_ledger_entries VALUES
             (7,99,4,8,'WD-1','WITHDRAWAL_CREDIT','90071992547409.93','ETB',NULL,NULL,'2026-09-01T12:00:00Z')");
         self::assertSame(Assessment::ConflictingEvidence, $this->assessment());
+    }
+
+    public function test_exception_credit_checks_the_exact_linked_failed_confirm_in_the_same_snapshot(): void
+    {
+        $this->db->store("UPDATE public.withdrawal_requests SET status='EXCEPTION_RESOLVED_CREDIT_AGENT', hold_disposition='LIVE_CONFIRM_REJECTED'");
+        $this->db->store("UPDATE public.agent_float_ledger_entries SET entry_type='WITHDRAWAL_EXCEPTION_CREDIT', provider_operation_id=7");
+        $this->db->store("INSERT INTO public.provider_operations VALUES
+            (7,7,3,'confirmWithdrawal','WD-1','prior-key','prior-hash','FAILED',NULL,1,'2026-09-01T11:00:00Z')");
+        $prior = new FinancialProviderIntent($this->db->tenant, 3, FinancialAdapterMethod::Confirm, 'WD-1', 'prior-key', 'prior-hash');
+        self::assertSame(Assessment::PriorFailureUnverified, $this->assessment());
+        self::assertSame(Assessment::LateSuccessWithLinkedFailedConfirmation,
+            $this->review->inspect(2, 8, $this->intent, 9, $this->amount, new WithdrawalPriorConfirmation(7, $prior)));
+        self::assertSame(Assessment::ConflictingEvidence,
+            $this->review->inspect(2, 8, $this->intent, 9, $this->amount, new WithdrawalPriorConfirmation(6, $prior)));
+        $wrong = new FinancialProviderIntent($this->db->tenant, 3, FinancialAdapterMethod::Confirm, 'WD-1', 'prior-key', 'wrong-hash');
+        self::assertSame(Assessment::PriorFailureUnverified,
+            $this->review->inspect(2, 8, $this->intent, 9, $this->amount, new WithdrawalPriorConfirmation(7, $wrong)));
+        $this->db->store("UPDATE public.provider_operations SET last_attempt_at='2026-09-01T12:00:00.000001Z' WHERE id=7");
+        self::assertSame(Assessment::ConflictingEvidence,
+            $this->review->inspect(2, 8, $this->intent, 9, $this->amount, new WithdrawalPriorConfirmation(7, $prior)));
+        $this->db->store("UPDATE public.provider_operations SET last_attempt_at='2026-09-01T07:00:00-05:00' WHERE id=7");
+        self::assertSame(Assessment::LateSuccessWithLinkedFailedConfirmation,
+            $this->review->inspect(2, 8, $this->intent, 9, $this->amount, new WithdrawalPriorConfirmation(7, $prior)));
+        $this->db->store("UPDATE public.provider_operations SET idempotency_key='key' WHERE id=7");
+        $duplicate = new FinancialProviderIntent($this->db->tenant, 3, FinancialAdapterMethod::Confirm, 'WD-1', 'key', 'prior-hash');
+        self::assertSame(Assessment::ConflictingEvidence,
+            $this->review->inspect(2, 8, $this->intent, 9, $this->amount, new WithdrawalPriorConfirmation(7, $duplicate)));
+        $this->db->store("UPDATE public.provider_operations SET status='AMBIGUOUS', idempotency_key='prior-key' WHERE id=7");
+        self::assertSame(Assessment::ConflictingEvidence,
+            $this->review->inspect(2, 8, $this->intent, 9, $this->amount, new WithdrawalPriorConfirmation(7, $prior)));
+    }
+
+    public function test_provider_key_equality_is_scoped_and_earlier_intent_requires_the_current_binding(): void
+    {
+        $tenant = $this->db->tenant;
+        self::assertTrue($this->intent->sharesIdempotencyKey(
+            new FinancialProviderIntent($tenant, 3, FinancialAdapterMethod::Confirm, 'WD-2', 'key', 'different-hash')));
+        self::assertFalse($this->intent->sharesIdempotencyKey(
+            new FinancialProviderIntent($tenant, 4, FinancialAdapterMethod::Confirm, 'WD-1', 'key', 'hash')));
+        self::assertFalse($this->intent->sharesIdempotencyKey(
+            new FinancialProviderIntent($tenant, 3, FinancialAdapterMethod::Hold, 'WD-1', 'key', 'hash')));
+        self::assertFalse($this->intent->sharesIdempotencyKey(new FinancialProviderIntent(
+            \App\Kernel\Tenancy\TenantId::fromInt(8), 3, FinancialAdapterMethod::Confirm, 'WD-1', 'key', 'hash')));
+        $foreign = new FinancialProviderIntent(
+            \App\Kernel\Tenancy\TenantId::fromInt(7), 3, FinancialAdapterMethod::Confirm, 'WD-1', 'prior-key', 'prior-hash');
+        $this->db->store("UPDATE public.withdrawal_requests SET status='EXCEPTION_RESOLVED_CREDIT_AGENT', hold_disposition='LIVE_CONFIRM_REJECTED'");
+        self::assertSame(Assessment::ConflictingEvidence,
+            $this->review->inspect(2, 8, $this->intent, 9, $this->amount, new WithdrawalPriorConfirmation(7, $foreign)));
     }
 
     #[DataProvider('inconsistentRows')]

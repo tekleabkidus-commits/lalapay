@@ -20,12 +20,39 @@ type FloatAmounts = {ledger_balance:string; routing_exposure:string; hard_hold:s
 const journalStatuses = ['PENDING','IN_FLIGHT','SUCCESS','FAILED','AMBIGUOUS'] as const;
 const pairStatuses = ['Empty','Verified','Inconsistent','Incomplete'] as const;
 
+export interface PendingDeposit {reference:string; status:'AWAITING_PAYMENT'|'PAYMENT_SUBMITTED'; requested:string; assignedAt:string}
+export interface CancellationFeature {enableable:boolean; configured:boolean|null; effective:boolean}
+
+export function decodeCancellationFeature(value:unknown):CancellationFeature | null {
+  if (!record(value) || typeof value.enableable !== 'boolean' || typeof value.effective !== 'boolean'
+    || (value.configured !== null && typeof value.configured !== 'boolean')
+    || value.effective !== (value.enableable && value.configured === true)) return null;
+  return {enableable:value.enableable, configured:value.configured, effective:value.effective};
+}
+
+function decodePendingDeposits(value:unknown, asOf:string):PendingDeposit[] | null {
+  if (!Array.isArray(value) || value.length > 20 || !tryFormatTimestamp(asOf,'UTC')) return null;
+  const rows:PendingDeposit[] = [];
+  const seen = new Set<string>();
+  for (const row of value) {
+    if (!record(row) || !text(row.reference) || !/^DP-[0-7][0-9A-HJKMNP-TV-Z]{25}$/.test(row.reference)
+      || seen.has(row.reference) || (row.status !== 'AWAITING_PAYMENT' && row.status !== 'PAYMENT_SUBMITTED')
+      || !text(row.requested) || !/^(?:0|[1-9]\d{0,15})\.\d{2}$/.test(row.requested) || row.requested === '0.00'
+      || !text(row.assignedAt) || !tryFormatTimestamp(row.assignedAt,'UTC') || compareUtcTimestamps(row.assignedAt,asOf) > 0) return null;
+    seen.add(row.reference);
+    rows.push({reference:row.reference,status:row.status,requested:row.requested,assignedAt:row.assignedAt});
+  }
+  return rows;
+}
+
 export interface OfflineAgentObservation {
   scope: OfflineObservationScope;
   status: Status;
   capabilities: Record<Action, 'conditional' | 'restricted'>;
   lineage: readonly string[] | null;
   float: FloatAmounts | null;
+  pendingDeposits: PendingDeposit[] | null;
+  withdrawalCancelFeature: CancellationFeature | null;
   historicalDepositCap: {day:string;retained:string;assignmentCount:number} | null;
   tenantTransferPairs: typeof pairStatuses[number] | null;
   providerJournal: typeof journalStatuses[number] | null;
@@ -80,7 +107,8 @@ export function decodeOfflineObservation(value: unknown, expected: OfflineObserv
     ? {day:cap.day,retained:cap.retained,assignmentCount:cap.assignmentCount} : null;
   const {tenant, staff, session, agent, revision, asOf} = expected;
   return {scope: {tenant, staff, session, agent, revision, asOf}, status: value.status as Status,
-    capabilities, lineage, paymentVersion, settings, historicalDepositCap, float:offlineFloatAmounts(value.float),
+    capabilities, lineage, paymentVersion, settings, historicalDepositCap,
+    pendingDeposits:decodePendingDeposits(value.pendingDeposits,asOf), withdrawalCancelFeature:decodeCancellationFeature(value.withdrawalCancelFeature), float:offlineFloatAmounts(value.float),
     tenantTransferPairs:pairStatuses.find(status => status === value.tenantTransferPairs) ?? null,
     providerJournal:journalStatuses.find(status => status === value.providerJournal) ?? null};
 }
@@ -129,6 +157,7 @@ export function decodeAgentSelf(value: unknown, viewer: AgentSelfViewer) {
     ? {method:version.method, number:version.number} : null;
   const amounts = offlineFloatAmounts(value.float);
   return {lifecycle:value.lifecycle as 'ACTIVE' | 'SUSPENDED', amounts, paymentVersion,
+    pendingDeposits:decodePendingDeposits(value.pendingDeposits,viewer.asOf),
     postedTransfers:amounts ? ownPostedTransfers(value.postedTransfers,viewer.asOf) : null};
 }
 
@@ -151,9 +180,25 @@ export function decodeCheckout(value:unknown, viewer:CheckoutViewer) {
   if (!positive(viewer.revision) || value.scope.revision !== viewer.revision || value.currency !== 'ETB'
     || !text(value.requested) || !/^(?:0|[1-9]\d{0,15})\.\d{2}$/.test(value.requested) || value.requested === '0.00') return null;
   const {status, requested} = value;
+  if (viewer.direction === 'DEPOSIT' && status === 'confirmed') {
+    if ('submittedAt' in value || 'publicReference' in value || !text(value.credited) || !/^(?:0|[1-9]\d{0,15})\.\d{2}$/.test(value.credited) || value.credited === '0.00'
+      || !text(value.method) || !/^[A-Z][A-Z0-9_-]{0,63}$/.test(value.method)) return null;
+    return {status, requested, currency:'ETB' as const, credited:value.credited, method:value.method, observedAt:viewer.asOf} as const;
+  }
+  if ('credited' in value || 'method' in value) return null;
+  if (viewer.direction === 'DEPOSIT' && status === 'submitted') {
+    if ('publicReference' in value || !text(value.submittedAt) || !tryFormatTimestamp(value.submittedAt,'UTC')
+      || compareUtcTimestamps(value.submittedAt,viewer.asOf) > 0) return null;
+    return {status, requested, currency:'ETB', submittedAt:value.submittedAt, observedAt:viewer.asOf} as const;
+  }
+  if (viewer.direction === 'DEPOSIT' && (status === 'paymentWindowExpired' || status === 'paymentNotFound')) {
+    if ('submittedAt' in value || !text(value.publicReference) || !/^DP-[0-7][0-9A-HJKMNP-TV-Z]{25}$/.test(value.publicReference)) return null;
+    return {status, requested, currency:'ETB', publicReference:value.publicReference, observedAt:viewer.asOf} as const;
+  }
+  if ('submittedAt' in value || 'publicReference' in value) return null;
   if (viewer.direction === 'DEPOSIT' && (status === 'confirming' || status === 'instructionsUnavailable')
     || viewer.direction === 'WITHDRAWAL' && (status === 'processing' || status === 'holdPending')) {
-    return {status, requested, currency:'ETB' as const, observedAt:viewer.asOf};
+    return {status, requested, currency:'ETB', observedAt:viewer.asOf} as const;
   }
   return null;
 }

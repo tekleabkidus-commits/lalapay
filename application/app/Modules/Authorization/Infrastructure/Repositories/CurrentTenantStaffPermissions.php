@@ -6,6 +6,7 @@ namespace App\Modules\Authorization\Infrastructure\Repositories;
 
 use App\Kernel\Tenancy\TenantContext;
 use App\Kernel\Tenancy\TenantId;
+use App\Modules\Tenancy\Application\Contracts\ActivationStaffCoverage;
 use App\Modules\Authorization\Domain\ValueObjects\TenantPermissionCeiling;
 use App\Modules\Authorization\Domain\ValueObjects\TenantStaffPermission;
 use App\Modules\Authorization\Domain\ValueObjects\TenantStaffPermissions;
@@ -37,6 +38,48 @@ final readonly class CurrentTenantStaffPermissions
         }
         return (new TenantReadSnapshot($this->connection, $this->context))->run(
             fn (Connection $primary, TenantId $tenant): array => $this->readActors($primary, $tenant, $userIds)
+        );
+    }
+
+    /**
+     * Missing tenant-specific ceiling evidence cannot establish either a covered or an empty grant set.
+     * @param Closure(Connection, TenantId, int): array<array-key, mixed> $readEnrollments Identity owner, complete under the supplied budget.
+     */
+    public function activationCoverage(Closure $readEnrollments, int $maximumUsers): ?ActivationStaffCoverage
+    {
+        if ($maximumUsers < 1 || $maximumUsers === PHP_INT_MAX) {
+            throw new \InvalidArgumentException('Invalid activation coverage read budget.');
+        }
+        return (new TenantReadSnapshot($this->connection, $this->context))->run(
+            function (Connection $primary, TenantId $tenant) use ($readEnrollments, $maximumUsers): ?ActivationStaffCoverage {
+                $ceiling = $this->readTenantCeiling === null ? null : ($this->readTenantCeiling)($primary, $tenant);
+                $this->context->assertBinding($tenant);
+                if (!$ceiling?->belongsTo($tenant)) {
+                    return null;
+                }
+                $enrollments = $readEnrollments($primary, $tenant, $maximumUsers);
+                $this->context->assertBinding($tenant);
+                if (count($enrollments) > $maximumUsers) {
+                    throw new \LengthException('Active staff owner exceeded the observation budget.');
+                }
+                $emergency = false;
+                $holders = array_fill_keys(ActivationStaffCoverage::CORE_DUAL, []);
+                foreach ($enrollments as $userId => $enrolled) {
+                    if (!is_int($userId) || $userId < 1 || !is_bool($enrolled)) {
+                        throw new \UnexpectedValueException('Invalid active staff owner observation.');
+                    }
+                    $facts = $this->readGrants($tenant, $userId, $enrolled, $ceiling);
+                    $emergency = $emergency || $facts->holds($tenant, $userId, TenantStaffPermission::EmergencyActivate);
+                    if ($enrolled) {
+                        foreach (ActivationStaffCoverage::CORE_DUAL as $key) {
+                            if ($facts->holds($tenant, $userId, TenantStaffPermission::from($key))) {
+                                $holders[$key][] = $userId;
+                            }
+                        }
+                    }
+                }
+                return new ActivationStaffCoverage($tenant, $emergency, $holders);
+            }
         );
     }
 

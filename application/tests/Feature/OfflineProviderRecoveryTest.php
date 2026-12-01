@@ -71,7 +71,7 @@ final class OfflineProviderRecoveryTest extends TestCase
         $replayed = $fake->attempt($intent, ProviderResult::definitiveFailure('SECOND_SCRIPT'));
         self::assertSame(1, $fake->executionCount());
 
-        $this->db->store("INSERT INTO public.inbound_provider_callbacks VALUES (7,3,'event','credit','digest',1,'2026-09-01T12:02:00Z',NULL,NULL)");
+        $this->db->store("INSERT INTO public.inbound_provider_callbacks (tenant_id,integration_id,provider_event_ref,event_type,body_digest,signature_valid,received_at,processed_at,processing_result) VALUES (7,3,'event','credit','digest',1,'2026-09-01T12:02:00Z',NULL,NULL)");
         self::assertSame(Inbox::AwaitingProcessing, $this->inbox->observe($owner, 3, 'event', 'credit', 'digest'));
         self::assertSame(Inbox::ContentConflict, $this->inbox->observe($owner, 3, 'event', 'credit', 'other-digest'));
         $expected = new CallbackFinancialContent(Money::fromWire(['amount'=>'1.00','currency'=>'ETB']), 'DP-1', 'player');
@@ -114,7 +114,7 @@ final class OfflineProviderRecoveryTest extends TestCase
     public function test_inbox_replays_are_scoped_and_content_conflicts_never_supply_finality(): void
     {
         $owner = $this->db->tenant;
-        $insert = "INSERT OR IGNORE INTO public.inbound_provider_callbacks VALUES (7,3,'event','credit','digest',1,'2026-09-01T12:02:00Z',NULL,NULL)";
+        $insert = "INSERT OR IGNORE INTO public.inbound_provider_callbacks (tenant_id,integration_id,provider_event_ref,event_type,body_digest,signature_valid,received_at,processed_at,processing_result) VALUES (7,3,'event','credit','digest',1,'2026-09-01T12:02:00Z',NULL,NULL)";
         self::assertSame(1, $this->db->store($insert));
         self::assertSame(0, $this->db->store($insert));
         self::assertSame(Inbox::NoMatchingRow, $this->inbox->observe($owner, 4, 'event', 'credit', 'digest'));
@@ -157,7 +157,7 @@ final class OfflineProviderRecoveryTest extends TestCase
 
     public function test_malformed_processing_time_cannot_supply_a_processed_marker(): void
     {
-        $this->db->store("INSERT INTO public.inbound_provider_callbacks VALUES (7,3,'event','credit','digest',1,'2026-09-01T12:02:00Z','yesterday','OK')");
+        $this->db->store("INSERT INTO public.inbound_provider_callbacks (tenant_id,integration_id,provider_event_ref,event_type,body_digest,signature_valid,received_at,processed_at,processing_result) VALUES (7,3,'event','credit','digest',1,'2026-09-01T12:02:00Z','yesterday','OK')");
         $this->expectException(UnexpectedValueException::class);
         $this->inbox->observe($this->db->tenant, 3, 'event', 'credit', 'digest');
     }

@@ -99,7 +99,7 @@ final class ProviderReplayAndOutboxTest extends TestCase
         $old = '00000000-0000-4000-8000-000000000001';
         $new = '00000000-0000-4000-8000-000000000002';
         $sameVersion = '00000000-0000-4000-8000-000000000003';
-        $insert = "INSERT INTO public.outbox_messages VALUES (7,?,'deposit.confirmed','deposit',8,?,1,'PENDING',0,
+        $insert = "INSERT INTO public.outbox_messages (tenant_id,event_id,event_type,resource_type,resource_id,resource_version,schema_version,status,attempt_count,created_at,available_at,published_at) VALUES (7,?,'deposit.confirmed','deposit',8,?,1,'PENDING',0,
             '2026-09-01T12:00:00Z','2026-09-01T14:00:00Z',NULL)";
         foreach ([[$old,1],[$new,2],[$sameVersion,2]] as $values) {
             $this->db->store($insert, $values);
@@ -138,7 +138,7 @@ final class ProviderReplayAndOutboxTest extends TestCase
     public function test_published_marker_without_timestamp_is_inconsistent(): void
     {
         $id = '00000000-0000-4000-8000-000000000005';
-        $this->db->store("INSERT INTO public.outbox_messages VALUES (7,?,'test','deposit',8,NULL,1,'PUBLISHED',1,
+        $this->db->store("INSERT INTO public.outbox_messages (tenant_id,event_id,event_type,resource_type,resource_id,resource_version,schema_version,status,attempt_count,created_at,available_at,published_at) VALUES (7,?,'test','deposit',8,NULL,1,'PUBLISHED',1,
             '2026-09-01T12:00:00Z','2026-09-01T14:00:00Z',NULL)", [$id]);
         $this->expectException(UnexpectedValueException::class);
         (new TenantOutboxReader($this->db->snapshot))->observe($this->db->tenant, $id);

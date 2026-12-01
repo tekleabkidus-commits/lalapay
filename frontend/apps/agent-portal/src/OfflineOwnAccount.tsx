@@ -15,6 +15,9 @@ export function OfflineOwnAccount({viewer, observation}: {viewer:AgentSelfViewer
   }
   return <main><h1>Your account</h1><p>Synthetic records read from an isolated SQLite database.</p>
     <FloatOverview view={view} example="current" setExample={()=>{}}/>
+    {own && <section><h2>Your pending deposits</h2>{own.pendingDeposits === null ? <p>Assignment data unavailable</p>
+      : own.pendingDeposits.length === 0 ? <p>No pending deposits</p> : <ul>{own.pendingDeposits.map(row =>
+        <li key={row.reference}>{row.reference} · {row.status === 'PAYMENT_SUBMITTED' ? 'Payment submitted' : 'Awaiting payment'} · {row.requested} ETB</li>)}</ul>}</section>}
     {own && <section><h2>Your posted transfer movements</h2>
       {own.postedTransfers === null ? <p>Transfer movements unavailable</p> : own.postedTransfers.length === 0
         ? <p>No posted transfer movements</p> : <ul>{own.postedTransfers.map(leg => <li key={leg.reference}>

@@ -5,6 +5,14 @@ declare(strict_types=1);
 namespace Tests\Feature;
 
 use App\Kernel\Financial\TenantReadSnapshot;
+use App\Kernel\Clock\Clock;
+use App\Kernel\Tenancy\TenantId;
+use App\Modules\Agents\Infrastructure\Repositories\TenantAgentStatusReader;
+use App\Modules\Tenancy\Infrastructure\Repositories\AdoptedPaymentMethodReader;
+use App\Modules\AgentPaymentAccounts\Domain\ValueObjects\AccountApprovalBasis;
+use App\Modules\AgentPaymentAccounts\Domain\ValueObjects\PaymentAccountVersion;
+use Closure;
+use Illuminate\Database\Connection;
 use App\Kernel\Tenancy\TenantContext;
 use App\Modules\AgentHierarchy\Infrastructure\Repositories\HistoricalLineageReader;
 use App\Modules\AgentPaymentAccounts\Infrastructure\Repositories\PaymentAccountVersionReader;
@@ -21,6 +29,7 @@ use UnexpectedValueException;
 final class AgentHistoryObservationTest extends TestCase
 {
     private PDO $pdo;
+    private SQLiteConnection $db;
     private TenantContext $tenant;
     private HistoricalLineageReader $hierarchy;
     private PaymentAccountVersionReader $accounts;
@@ -51,9 +60,87 @@ final class AgentHistoryObservationTest extends TestCase
             SQL);
         $this->tenant = new TenantContext();
         $this->tenant->bind(1);
-        $snapshot = new TenantReadSnapshot(new SQLiteConnection($this->pdo), $this->tenant);
+        $this->db = new SQLiteConnection($this->pdo);
+        $snapshot = new TenantReadSnapshot($this->db, $this->tenant);
         $this->hierarchy = new HistoricalLineageReader($snapshot);
         $this->accounts = new PaymentAccountVersionReader($snapshot);
+    }
+
+    private function agentAndMethod(): void
+    {
+        $this->pdo->exec(<<<'SQL'
+            ALTER TABLE public.agent_payment_account_versions ADD COLUMN created_at TEXT;
+            UPDATE public.agent_payment_account_versions SET created_at='2026-03-31T19:00:00-05:00';
+            CREATE TABLE public.agents (id INTEGER,tenant_id INTEGER,status TEXT);
+            CREATE TABLE public.tenant_payment_methods (id INTEGER,tenant_id INTEGER,catalog_id INTEGER,deposit_enabled INTEGER,withdrawal_enabled INTEGER,maintenance INTEGER);
+            CREATE TABLE public.payment_methods_catalog (id INTEGER, code TEXT);
+            INSERT INTO public.agents VALUES (4,1,'ACTIVE'),(4,2,'ACTIVE');
+            INSERT INTO public.tenant_payment_methods VALUES (17,1,6,1,0,0),(17,2,6,1,0,0);
+            INSERT INTO public.payment_methods_catalog VALUES (6,'BANK_TRANSFER');
+            SQL);
+    }
+
+    private function accountWithBasis(Closure $authority, ?TenantId $binding = null): ?PaymentAccountVersion
+    {
+        $this->pdo->exec('PRAGMA query_only=ON');
+        $clock = new class implements Clock {
+            public function now(): DateTimeImmutable { return new DateTimeImmutable('2026-04-02T00:00:00Z'); }
+        };
+        return $this->accounts->depositAccount($binding ?? $this->tenant->current(),4,17,
+            new TenantAgentStatusReader($this->db,$this->tenant), new AdoptedPaymentMethodReader($this->db,$this->tenant),
+            $authority,$clock);
+    }
+
+    public function test_reported_account_binds_actual_agent_method_and_exact_historical_approval_authority(): void
+    {
+        $this->agentAndMethod();
+        $manual = function (Connection $primary, PaymentAccountVersion $version, DateTimeImmutable $at, string $mode, ?int $decider) {
+            self::assertSame($this->db,$primary);
+            self::assertSame(1,$primary->transactionLevel());
+            self::assertSame('ADMIN_APPROVAL_REQUIRED',$mode);
+            self::assertSame(7,$decider);
+            return AccountApprovalBasis::manual($version,$at,'AGENT',4,7,true,true);
+        };
+        $version = $this->accountWithBasis($manual);
+        self::assertSame(55,$version?->versionId);
+        self::assertNull($this->accountWithBasis(fn () => null));
+        self::assertNull($this->accountWithBasis($manual,TenantId::fromInt(1)));
+        self::assertNull($this->accountWithBasis(fn ($db,$v,$at) => AccountApprovalBasis::manual($v,$at,'TENANT_USER',7,7,true,true)));
+        self::assertNull($this->accountWithBasis(fn ($db,$v,$at) => AccountApprovalBasis::manual($v,$at,'AGENT',5,7,true,true)));
+        self::assertNull($this->accountWithBasis(fn ($db,$v,$at) => AccountApprovalBasis::manual($v,$at,'AGENT',4,7,false,true)));
+        self::assertNull($this->accountWithBasis(fn ($db,$v,$at) => AccountApprovalBasis::manual($v,$at,'AGENT',4,7,true,false)));
+        self::assertNull($this->accountWithBasis(fn ($db,$v,$at) => AccountApprovalBasis::manual($v,$at,'AGENT',4,8,true,true)));
+        self::assertNull($this->accountWithBasis(fn ($db,$v,$at) => AccountApprovalBasis::manual($v,$at->modify('-1 microsecond'),'AGENT',4,7,true,true)));
+        self::assertNull($this->accountWithBasis(fn ($db,$v,$at) => AccountApprovalBasis::automatic($v,$at,7,true)));
+        $this->pdo->exec("PRAGMA query_only=OFF; UPDATE public.agent_payment_account_approvals SET mode_applied='AUTO_APPROVE',decided_by=NULL WHERE tenant_id=1");
+        self::assertSame(55,$this->accountWithBasis(fn ($db,$v,$at) => AccountApprovalBasis::automatic($v,$at,null,true))?->versionId);
+        self::assertNull($this->accountWithBasis(fn ($db,$v,$at) => AccountApprovalBasis::automatic($v,$at,null,false)));
+        $foreign = new PaymentAccountVersion(TenantId::fromInt(2), 4, 17, 101, 55, 2);
+        self::assertNull($this->accountWithBasis(fn ($db,$v,$at) => AccountApprovalBasis::automatic($foreign,$at,null,true)));
+    }
+
+    public static function excludedAccounts(): iterable
+    {
+        yield 'pending agent' => ["UPDATE public.agents SET status='PENDING' WHERE tenant_id=1"];
+        yield 'blocked agent' => ["UPDATE public.agents SET status='BLOCKED' WHERE tenant_id=1"];
+        yield 'foreign agent only' => ['DELETE FROM public.agents WHERE tenant_id=1'];
+        yield 'disabled method' => ['UPDATE public.tenant_payment_methods SET deposit_enabled=0 WHERE tenant_id=1'];
+        yield 'maintenance method' => ['UPDATE public.tenant_payment_methods SET maintenance=1 WHERE tenant_id=1'];
+        yield 'foreign method only' => ['DELETE FROM public.tenant_payment_methods WHERE tenant_id=1'];
+        yield 'method not in catalog' => ['DELETE FROM public.payment_methods_catalog'];
+        yield 'after original decision by one microsecond' => ["UPDATE public.agent_payment_account_versions SET created_at='2026-04-01T00:00:00.000001Z'"];
+        yield 'malformed creation offset' => ["UPDATE public.agent_payment_account_versions SET created_at='2026-04-01T00:00:00+19:00'"];
+        yield 'future decision' => ["UPDATE public.agent_payment_account_approvals SET decided_at='2026-04-02T00:00:00.000001Z'"];
+        yield 'invalid stored offset' => ["UPDATE public.agent_payment_account_approvals SET decided_at='2026-04-01T00:00:00+18:00'"];
+        yield 'wrong version approval' => ['UPDATE public.agent_payment_account_approvals SET requested_version_id=53'];
+    }
+
+    #[DataProvider('excludedAccounts')]
+    public function test_missing_ready_account_facts_stop_before_approval_lookup(string $change): void
+    {
+        $this->agentAndMethod();
+        $this->pdo->exec($change);
+        self::assertNull($this->accountWithBasis(static function () { self::fail('Ineligible account reached the approval owner.'); }));
     }
 
     public function test_historical_half_open_intervals_offset_equality_and_tenant_bound_root(): void

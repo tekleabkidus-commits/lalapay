@@ -10,5 +10,6 @@ enum WithdrawalCreditEvidence
     case Normal;
     case ExceptionWithoutPriorJournal;
     case ExceptionWithPriorJournal;
+    case ExceptionWithMatchedPriorJournal;
     case Inconsistent;
 }

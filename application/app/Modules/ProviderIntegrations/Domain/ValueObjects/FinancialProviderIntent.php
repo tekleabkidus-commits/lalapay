@@ -45,6 +45,11 @@ final readonly class FinancialProviderIntent implements JournalIntent
         return $this->method === FinancialAdapterMethod::Confirm;
     }
 
+    public function sharesIdempotencyKey(JournalIntent $other): bool
+    {
+        return $other instanceof self && $this->sameKeyAs($other);
+    }
+
     public function hasTransactionReference(string $reference): bool
     {
         return $this->transactionReference === $reference;

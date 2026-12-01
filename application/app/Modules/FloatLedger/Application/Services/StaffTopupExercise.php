@@ -10,6 +10,7 @@ use App\Kernel\Tenancy\TenantContext;
 use App\Modules\FloatLedger\Application\Contracts\StaffTopupAuditContext;
 use App\Modules\FloatLedger\Application\Contracts\StaffTopupCommitRecord;
 use App\Modules\FloatLedger\Application\Contracts\StaffTopupIntent;
+use App\Modules\FloatLedger\Application\Contracts\StaffTopupLedgerReceipt;
 use App\Modules\FloatLedger\Application\Contracts\StaffTopupWriteSet;
 use App\Modules\FloatLedger\Domain\ValueObjects\AccountFloatSnapshot;
 use App\Modules\FloatLedger\Domain\ValueObjects\FinancialCommitDisposition;
@@ -103,5 +104,28 @@ final readonly class StaffTopupExercise
         return $intent->sameIntent($recorded)
             ? FinancialCommitDisposition::ReturnRecordedOutcome
             : FinancialCommitDisposition::RefuseConflictingIntent;
+    }
+
+    /**
+     * Join the observed ledger with an independently verified permanent intent and its effects.
+     * The private companion owns the bank-reference evidence. A ledger row alone cannot resolve a replay.
+     */
+    public function resolveObservedLedger(
+        StaffTopupIntent $requested,
+        StaffTopupLedgerReceipt $ledger,
+        StaffTopupIntent $recordedIntent,
+        int $effectLedgerId,
+        string $effectCorrelation,
+        bool $auditAndOutboxVerified,
+    ): FinancialCommitDisposition {
+        $this->tenantContext->assertBinding($requested->account->tenantId);
+        if (!$auditAndOutboxVerified || $effectLedgerId !== $ledger->entryId || $effectCorrelation !== $ledger->correlation
+            || !$recordedIntent->reference->equals($ledger->reference) || !$recordedIntent->account->equals($ledger->entry->account)
+            || $recordedIntent->agentId !== $ledger->agentId || $recordedIntent->actorId !== $ledger->staffId
+            || $recordedIntent->movement->reason !== $ledger->reason || !$recordedIntent->movement->signedAmount->equals($ledger->entry->amount)) {
+            return FinancialCommitDisposition::ResolveOnPrimary;
+        }
+        return $this->resolveCommit($requested, FinancialCommitEvidence::Unknown,
+            new StaffTopupCommitRecord($recordedIntent, $ledger->entry, $ledger->previous, true));
     }
 }

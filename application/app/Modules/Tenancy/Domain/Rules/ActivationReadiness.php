@@ -5,18 +5,11 @@ declare(strict_types=1);
 namespace App\Modules\Tenancy\Domain\Rules;
 
 use App\Kernel\Tenancy\TenantId;
+use App\Modules\Tenancy\Application\Contracts\ActivationStaffCoverage;
 
 /** Review of one tenant at one observation. Identity/Authorization supply current eligible holder IDs. */
 final readonly class ActivationReadiness
 {
-    private const CORE_DUAL = [
-        'deposits.resolve_on_behalf_confirm',
-        'withdrawals.resolve_frozen_paid',
-        'withdrawals.resolve_frozen_unpaid_redirect',
-        'withdrawals.resolve_frozen_unpaid_cancel',
-        'withdrawals.resolve_post_payout_exception',
-    ];
-
     /** @param array<string, list<mixed>> $activeMfaHoldersByPermission */
     public function __construct(
         public TenantId $tenant,
@@ -27,6 +20,15 @@ final readonly class ActivationReadiness
         private array $activeMfaHoldersByPermission,
     ) {}
 
+    public static function withObservedStaff(
+        TenantId $tenant, bool $seedsVerified, bool $hasCertifiedIntegration, bool $hasBoundaryGrantedAdmin,
+        ?ActivationStaffCoverage $coverage,
+    ): self {
+        $matching = $coverage?->tenant === $tenant ? $coverage : null;
+        return new self($tenant, $seedsVerified, $hasCertifiedIntegration, $hasBoundaryGrantedAdmin,
+            $matching->hasEmergencyActivator ?? false, $matching->activeMfaHolders ?? []);
+    }
+
     /** @return list<string> Outstanding owner checks. Missing evidence never satisfies a requirement. */
     public function outstanding(): array
     {
@@ -36,7 +38,7 @@ final readonly class ActivationReadiness
             'boundary_granted_admin' => $this->hasBoundaryGrantedAdmin,
             'emergency.activate' => $this->hasActiveEmergencyActivator,
         ];
-        foreach (self::CORE_DUAL as $permission) {
+        foreach (ActivationStaffCoverage::CORE_DUAL as $permission) {
             $distinct = [];
             foreach ($this->activeMfaHoldersByPermission[$permission] ?? [] as $holder) {
                 if (is_int($holder) && $holder > 0) {

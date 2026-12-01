@@ -4,11 +4,13 @@ declare(strict_types=1);
 
 namespace App\Modules\FloatLedger\Infrastructure\Repositories;
 
+use App\Kernel\Clock\StoredInstant;
 use App\Kernel\Shared\Money\Money;
 use App\Kernel\Tenancy\TenantContext;
 use App\Kernel\Tenancy\TenantId;
 use App\Modules\FloatLedger\Application\Contracts\RoutedDebitEvidence as Evidence;
 use App\Modules\FloatLedger\Application\Contracts\RoutedDebitReader;
+use DateTimeImmutable;
 use Illuminate\Database\Connection;
 use InvalidArgumentException;
 use LogicException;
@@ -17,7 +19,7 @@ final readonly class RoutedDepositDebitReader implements RoutedDebitReader
 {
     public function __construct(private TenantContext $context) {}
 
-    public function inspect(Connection $db, TenantId $tenant, int $depositId, string $reference, int $agentId, int $journalId, Money $amount): Evidence
+    public function inspect(Connection $db, TenantId $tenant, int $depositId, string $reference, int $agentId, int $journalId, Money $amount, ?DateTimeImmutable $finalizedAt): Evidence
     {
         $this->context->assertBinding($tenant);
         if ($db->transactionLevel() !== 1 || !$db->getPdo()->inTransaction()) {
@@ -27,7 +29,7 @@ final readonly class RoutedDepositDebitReader implements RoutedDebitReader
             throw new InvalidArgumentException('Incomplete expected deposit effect.');
         }
         $entries = $db->select(<<<'SQL'
-            SELECT id, float_account_id, provider_operation_id, transaction_reference, entry_type, amount, currency, reversal_of, transfer_id
+            SELECT id, float_account_id, provider_operation_id, transaction_reference, entry_type, amount, currency, reversal_of, transfer_id, created_at
             FROM public.agent_float_ledger_entries WHERE tenant_id = ?
               AND (provider_operation_id = ? OR (transaction_reference = ? AND entry_type = 'DEPOSIT_DEBIT')) LIMIT 2
             SQL, [$tenant->value, $journalId, $reference], false);
@@ -63,7 +65,8 @@ final readonly class RoutedDepositDebitReader implements RoutedDebitReader
                 default => Evidence::Inconsistent,
             };
         }
-        return $hold->status === 'CONVERTED' && self::positiveId($entry->id)
+        return $finalizedAt !== null && StoredInstant::parse($entry->created_at) == $finalizedAt
+            && $hold->status === 'CONVERTED' && self::positiveId($entry->id)
             && (string) $hold->converted_ledger_entry_id === (string) $entry->id
             && (string) $hold->float_account_id === (string) $entry->float_account_id
             && $entry->entry_type === 'DEPOSIT_DEBIT' && $entry->transaction_reference === $reference

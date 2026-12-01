@@ -11,6 +11,7 @@ use App\Modules\ProviderIntegrations\Domain\ValueObjects\CallbackFinancialConten
 use App\Modules\ProviderIntegrations\Domain\ValueObjects\CallbackInboxState;
 use App\Modules\ProviderIntegrations\Domain\ValueObjects\CallbackProcessingDisposition;
 use App\Modules\ProviderIntegrations\Domain\ValueObjects\FinancialProviderIntent;
+use App\Modules\ProviderIntegrations\Domain\ValueObjects\VerifiedCallbackBody;
 use Illuminate\Database\Connection;
 use InvalidArgumentException;
 use PDO;
@@ -34,6 +35,11 @@ final readonly class TenantCallbackInboxReader
         }
         return $stored === CallbackInboxState::AwaitingProcessing
             ? CallbackProcessingDisposition::AwaitOwnerFinalityReview : CallbackProcessingDisposition::PreviouslyProcessed;
+    }
+
+    public function observeVerified(VerifiedCallbackBody $body, string $eventRef, string $eventType): CallbackInboxState
+    {
+        return $this->observe($body->tenant, $body->integrationId, $eventRef, $eventType, $body->bodyDigest);
     }
 
     public function observe(TenantId $owner, int $integrationId, string $eventRef, string $eventType, string $bodyDigest): CallbackInboxState
