@@ -10,7 +10,9 @@ use App\Kernel\Tenancy\TenantId;
 use App\Modules\FloatLedger\Application\Contracts\OriginalReversalEvidence;
 use App\Modules\FloatLedger\Application\Contracts\OriginalReversalReader;
 use App\Modules\FloatLedger\Application\Contracts\OriginalReversalStatus as Status;
+use App\Modules\FloatLedger\Domain\ValueObjects\FloatAccountKey;
 use App\Modules\FloatLedger\Domain\ValueObjects\LedgerEntryType;
+use App\Modules\FloatLedger\Domain\ValueObjects\ReversibleOriginal;
 use DomainException;
 use Illuminate\Database\Connection;
 use InvalidArgumentException;
@@ -58,13 +60,13 @@ final readonly class StoredOriginalReversalReader implements OriginalReversalRea
             return new OriginalReversalEvidence(Status::Inconsistent);
         }
         try {
-            return $this->classify($rows[0], $accountId);
+            return $this->classify($rows[0], new FloatAccountKey($tenant, $accountId));
         } catch (InvalidArgumentException|DomainException) {
             return new OriginalReversalEvidence(Status::Inconsistent);
         }
     }
 
-    private function classify(stdClass $row, int $accountId): OriginalReversalEvidence
+    private function classify(stdClass $row, FloatAccountKey $account): OriginalReversalEvidence
     {
         $invalid = new OriginalReversalEvidence(Status::Inconsistent);
         if ($row->original_id === null) {
@@ -92,17 +94,22 @@ final readonly class StoredOriginalReversalReader implements OriginalReversalRea
             StoredLedgerInteger::positive($row->reversal_id);
             $reversed = Money::fromWire(['amount' => $row->reversal_amount, 'currency' => $row->reversal_currency]);
             if ($row->reversal_type !== 'REVERSAL' || $row->reversal_transfer !== null
-                || (string) $row->reversal_account !== (string) $accountId || (int) $row->other_claim !== 0
+                || (string) $row->reversal_account !== (string) $account->accountId || (int) $row->other_claim !== 0
                 || StoredLedgerInteger::positive($row->reversal_sequence) <= $sequence || !$amount->negate()->equals($reversed)) {
                 return $invalid;
             }
         }
         if ($row->obligation === null) {
-            return new OriginalReversalEvidence($row->reversal_id === null ? Status::NoReversal : Status::Direct);
+            if ($row->reversal_id !== null) {
+                return new OriginalReversalEvidence(Status::Direct);
+            }
+            return new OriginalReversalEvidence(Status::NoReversal, reversibleOriginal: new ReversibleOriginal(
+                $account, StoredLedgerInteger::positive($row->original_id), $type, $amount,
+            ));
         }
 
         $debt = Money::fromWire(['amount' => $row->obligation_amount, 'currency' => $row->account_currency]);
-        if ((string) $row->obligation_account !== (string) $accountId || !$debt->isPositive() || !$debt->equals($amount)) {
+        if ((string) $row->obligation_account !== (string) $account->accountId || !$debt->isPositive() || !$debt->equals($amount)) {
             return $invalid;
         }
         $posted = $row->status === 'POSTED';

@@ -1,3 +1,3 @@
-# WithdrawalReasons
+# Withdrawal reasons
 
-Canonical module skeleton only. Empty layers are reserved; no business behavior, permission or financial authority is implemented by folder presence. See architecture/modules.json and the frozen owner documents.
+The protected seed reader verifies the five base reasons in domains/11 §7, HOLD_HORIZON_SYSTEM from R-005, and the two CHG-0005 additions. It checks the locked actions, seed classifications, impact, active and protected flags, positive versions, and uniqueness by code on the current tenant. R-005 specifies the system actor and zero impact for HOLD_HORIZON_SYSTEM. Its category has no assigned default, so the reader requires a populated field and leaves category assignment to the owner. Labels and ordering may change. A partially seeded or inconsistent group requires owner investigation before resuming provisioning. The read-only onboarding composition supplies the transaction and tenant binding. Withdrawals owns runtime reason selection, snapshots and transition enforcement. [Seed verification tests](../../../tests/Feature/ProtectedReasonSeedTest.php)

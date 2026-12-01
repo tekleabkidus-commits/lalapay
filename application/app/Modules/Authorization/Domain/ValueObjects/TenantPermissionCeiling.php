@@ -14,6 +14,11 @@ final readonly class TenantPermissionCeiling
 
     public function includes(TenantId $binding, TenantStaffPermission $permission): bool
     {
-        return $this->binding === $binding && in_array($permission->value, $this->keys, true);
+        return $this->includesKey($binding, $permission->value);
+    }
+
+    public function includesKey(TenantId $binding, string $key): bool
+    {
+        return $this->binding === $binding && in_array($key, $this->keys, true);
     }
 }

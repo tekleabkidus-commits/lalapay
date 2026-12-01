@@ -5,9 +5,14 @@ declare(strict_types=1);
 namespace Tests\Feature;
 
 use App\Kernel\Financial\TenantReadSnapshot;
+use App\Kernel\Shared\Money\Currency;
+use App\Kernel\Shared\Money\Money;
 use App\Kernel\Tenancy\TenantContext;
 use App\Modules\AgentDebtWriteOffs\Infrastructure\Repositories\OriginalReversalInspection;
 use App\Modules\FloatLedger\Application\Contracts\OriginalReversalStatus as Path;
+use App\Modules\FloatLedger\Domain\ValueObjects\AccountFloatSnapshot;
+use App\Modules\FloatLedger\Domain\ValueObjects\FloatAccountKey;
+use App\Modules\FloatLedger\Domain\ValueObjects\FloatBalance;
 use App\Modules\FloatLedger\Domain\ValueObjects\RecoveryReceiptStatus as Receipt;
 use App\Modules\FloatLedger\Infrastructure\Repositories\RecoveryReceiptInspection;
 use App\Modules\FloatLedger\Infrastructure\Repositories\StoredOriginalReversalReader;
@@ -92,6 +97,25 @@ final class ReversalIntegrityTest extends TestCase
         self::assertSame(Path::Direct, $this->lineage->inspect(1, 10));
         self::assertSame(Path::IneligibleOriginal, $this->lineage->inspect(1, 20));
         self::assertSame(Receipt::Missing, $this->receipts->inspect(1, 'evaluation', 1));
+    }
+
+    public function test_only_an_unclaimed_original_supplies_a_scoped_reversal_projection(): void
+    {
+        $reader = new StoredOriginalReversalReader($this->context);
+        $tenant = $this->context->current();
+        $db = new SQLiteConnection($this->pdo);
+        $original = $reader->read($db, $tenant, 1, 10)->reversibleOriginal;
+        self::assertNotNull($original);
+        self::assertSame(10, $original->entryId);
+        self::assertSame('10.00', $original->signedOriginalAmount->toString());
+        $zero = Money::of('0', Currency::ETB);
+        $balance = new FloatBalance(Money::of('13', Currency::ETB), $zero, Money::of('3', Currency::ETB));
+        $after = $original->directBalanceAfter(new AccountFloatSnapshot(new FloatAccountKey($tenant, 1), $balance));
+        self::assertSame('0.00', $after?->balance->available->toString());
+        self::assertNull($reader->read($db, $tenant, 2, 10)->reversibleOriginal);
+        self::assertNull($reader->read($db, $tenant, 2, 13)->reversibleOriginal);
+        $this->writtenOff();
+        self::assertNull($reader->read($db, $tenant, 1, 10)->reversibleOriginal);
     }
 
     public function test_posted_and_outstanding_paths_do_not_confuse_recipient_credit_with_debt_recovery(): void

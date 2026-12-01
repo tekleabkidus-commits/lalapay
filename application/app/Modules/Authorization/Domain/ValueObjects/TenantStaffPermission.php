@@ -14,6 +14,8 @@ enum TenantStaffPermission: string
     case AgentRiskFreeze = 'agents.risk_freeze';
     case StatementCorrect = 'reports.statements.correct';
     case DebtPolicyManage = 'debt_writeoffs.policy.manage';
+    case DebtWriteOffView = 'debt_writeoffs.view';
+    case DebtWriteOffPropose = 'debt_writeoffs.propose';
     case DebtWriteOffApprove = 'debt_writeoffs.approve';
     case DebtRecoveryRecord = 'debt_writeoffs.record_recovery';
 }

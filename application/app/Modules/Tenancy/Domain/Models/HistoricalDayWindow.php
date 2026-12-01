@@ -5,12 +5,13 @@ declare(strict_types=1);
 namespace App\Modules\Tenancy\Domain\Models;
 
 use App\Kernel\Tenancy\TenantId;
+use App\Modules\Tenancy\Application\Contracts\HistoricalDay;
 use DateTimeImmutable;
 use DateTimeZone;
 use InvalidArgumentException;
 
 /** Stored day membership. Its label, zone and bounds belong to the version that generated it. */
-final readonly class HistoricalDayWindow
+final readonly class HistoricalDayWindow implements HistoricalDay
 {
     public function __construct(
         public TenantId $tenant,
@@ -26,6 +27,32 @@ final readonly class HistoricalDayWindow
             || $to->setTimezone(new DateTimeZone('UTC'))->modify('-1 microsecond')->setTimezone($timezone)->format('Y-m-d') !== $day) {
             throw new InvalidArgumentException('Invalid historical day window.');
         }
+    }
+
+    public function tenantId(): TenantId
+    {
+        return $this->tenant;
+    }
+
+    public function startsAt(): DateTimeImmutable
+    {
+        return $this->from;
+    }
+
+    public function endsAt(): DateTimeImmutable
+    {
+        return $this->to;
+    }
+
+    public function sameWindow(HistoricalDay $other): bool
+    {
+        return $other instanceof self
+            && $this->tenant->value === $other->tenant->value
+            && $this->settingsHistoryId === $other->settingsHistoryId
+            && $this->day === $other->day
+            && $this->timezone->getName() === $other->timezone->getName()
+            && $this->from == $other->from
+            && $this->to == $other->to;
     }
 
     /**
